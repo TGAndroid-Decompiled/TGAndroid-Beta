@@ -1,20 +1,19 @@
 package defpackage;
-public final class p5c extends d5a implements Runnable {
-    public final long f;
 
-    public p5c(long j, nz2 nz2Var) {
-        super(nz2Var, nz2Var.getContext());
-        this.f = j;
-    }
+import java.util.regex.Pattern;
+public final class p5c {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final n16 e = n16.p(2, "auto", "none");
+    public static final n16 f = n16.p(3, "dot", "sesame", "circle");
+    public static final n16 g = n16.p(2, "filled", "open");
+    public static final n16 h = n16.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override
-    public final void run() {
-        pwe.b(this.d);
-        i(new o5c("Timed out waiting for " + this.f + " ms", this));
+    public p5c(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

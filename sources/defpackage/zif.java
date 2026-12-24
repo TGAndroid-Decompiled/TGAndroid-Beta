@@ -1,46 +1,49 @@
 package defpackage;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class zif extends c4 {
-    public static final Parcelable.Creator<zif> CREATOR = new fjf((byte) 6);
-    public final int a;
-    public final Bundle b;
-
-    public zif(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
-    }
-
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zif.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
+public abstract class zif {
+    public static Intent a(Context context, ComponentName componentName) {
+        String b = b(context, componentName);
+        if (b == null) {
+            return null;
         }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
+        if (b(context, componentName2) == null) {
+            return Intent.makeMainActivity(componentName2);
+        }
+        return new Intent().setComponent(componentName2);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.b(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    public static String b(Context context, ComponentName componentName) {
+        int i;
+        String string;
+        PackageManager packageManager = context.getPackageManager();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            i = 269222528;
+        } else if (i2 >= 24) {
+            i = 787072;
+        } else {
+            i = 640;
+        }
+        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
+        String str = activityInfo.parentActivityName;
+        if (str != null) {
+            return str;
+        }
+        Bundle bundle = activityInfo.metaData;
+        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
+            return null;
+        }
+        if (string.charAt(0) == '.') {
+            return context.getPackageName() + string;
+        }
+        return string;
     }
 }

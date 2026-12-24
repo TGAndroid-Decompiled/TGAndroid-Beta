@@ -1,46 +1,103 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewPropertyAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class qm8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final PhotoViewer c;
+public final class qm8 extends dv5 {
+    public final io d;
+    public final io e;
+    public final jh1 f;
+    public final io h;
+    public final io n;
+    public boolean r;
+    public boolean s;
+    public final hn8 w;
+    public final lwb x;
+    public final jn8 y;
 
-    public qm8(PhotoViewer photoViewer, int i, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = i;
+    public qm8(jn8 jn8Var, Context context, hn8 hn8Var, lwb lwbVar) {
+        super(context);
+        this.y = jn8Var;
+        this.w = hn8Var;
+        this.x = lwbVar;
+        m93 m93Var = m93.f;
+        this.d = new io(150L, this, m93Var);
+        this.e = new io(150L, this, m93Var);
+        this.f = new jh1(32, 102, 240);
+        io ioVar = new io(this);
+        this.h = ioVar;
+        io ioVar2 = new io(this);
+        this.n = ioVar2;
+        ioVar.g = 500L;
+        ioVar2.g = 100L;
+    }
+
+    public final void b(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm8.b(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        byte b2 = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                rm8 rm8Var = photoViewer.O1;
-                rm8Var.e.setVisibility(0);
-                FrameLayout frameLayout = rm8Var.r;
-                frameLayout.setVisibility(0);
-                frameLayout.setTranslationY(bm.M(18.0f));
-                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
-                a73 a73Var = a73.h;
-                vu8.u(translationY, a73Var, 320L);
-                rm8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(a73Var).setDuration(320L).start();
-                photoViewer.t4 = b2;
-                photoViewer.p6 = null;
-                photoViewer.n6 = -1;
-                return;
-            default:
-                photoViewer.t4 = b2;
-                photoViewer.p6 = null;
-                photoViewer.n6 = -1;
-                return;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm8.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        fn6 fn6Var;
+        jn8 jn8Var = this.y;
+        u50 u50Var = jn8Var.q2;
+        if (jn8Var.o1 && !jn8Var.G2 && ((iz) u50Var.e) != null && (fn6Var = (fn6) u50Var.b) != null && fn6Var.p() && ((iz) u50Var.e).dispatchTouchEvent(motionEvent)) {
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.y.N0) {
+            if (this.r) {
+                w51 w51Var = w51.x;
+                if (w51Var != null && view == w51Var.e) {
+                    if (this.s) {
+                        return super.drawChild(canvas, view, j);
+                    }
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            }
+            return super.drawChild(canvas, view, j);
+        }
+        return true;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y.O0.i();
+        setTag(2131296353, new k00(this, (byte) 16));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        jn8 jn8Var = this.y;
+        jn8Var.O0.j();
+        setTag(2131296353, null);
+        fn8 fn8Var = jn8Var.u1;
+        if (fn8Var != null) {
+            lwb lwbVar = ((cwb) fn8Var).d;
+            lwbVar.b1 = false;
+            lwbVar.U();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.y.c0.getLayoutParams();
+        layoutParams.rightMargin = cn.M(42.0f);
+        layoutParams.topMargin = cn.M(15.0f);
+        super.onMeasure(i, i2);
     }
 }

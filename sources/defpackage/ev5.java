@@ -1,22 +1,20 @@
 package defpackage;
-public abstract class ev5 {
-    public static int b(int i, int i2) {
-        if (i2 >= 0) {
-            if (i2 <= i) {
-                return i;
-            }
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
+public abstract class ev5 extends oqb {
+    @Override
+    public final void invalidate() {
+        if (dv5.c) {
+            dv5.b.add(this);
+        } else {
+            super.invalidate();
         }
-        vi6.i("cannot store more than MAX_VALUE elements");
-        return 0;
     }
 
-    public abstract ev5 a(Object obj);
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (dv5.c) {
+            dv5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
+    }
 }

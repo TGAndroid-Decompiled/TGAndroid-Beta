@@ -1,121 +1,186 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class ccb implements jq4, bx4, kq4 {
-    public static final long e = cy.a.objectFieldOffset(ccb.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public dcb[] a;
-    public int b;
-    public int c;
-    public int d;
-
-    public ccb(Object obj) {
-        this._state$volatile = obj;
-    }
-
-    public final void a(dcb dcbVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            dcbVar.getClass();
-            dcbVar.a.set(null);
-        }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = hud.c;
-        }
-        d(null, obj);
-    }
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
+public final class ccb implements Runnable {
+    public final byte a;
 
     @Override
-    public final Object c(Object obj, nz2 nz2Var) {
-        b(obj);
-        return emc.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        dcb[] dcbVarArr;
-        kf3 kf3Var;
-        synchronized (this) {
-            Unsafe unsafe = cy.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !ry5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (ry5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                dcb[] dcbVarArr2 = this.a;
-                while (true) {
-                    if (dcbVarArr2 != null) {
-                        for (dcb dcbVar : dcbVarArr2) {
-                            if (dcbVar != null) {
-                                AtomicReference atomicReference = dcbVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (kf3Var = lwd.b)) {
-                                        kf3 kf3Var2 = lwd.a;
-                                        if (obj3 == kf3Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, kf3Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, kf3Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((gc1) obj3).resumeWith(emc.a);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        dcbVarArr = this.a;
-                    }
-                    dcbVarArr2 = dcbVarArr;
-                    i3 = i;
+    public final void run() {
+        d61 Y;
+        e j0;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                e T = LaunchActivity.T();
+                if ((T instanceof m5d) && (j0 = ((m5d) T).j0()) != null) {
+                    T = j0;
                 }
-            } else {
-                this.d = i2 + 2;
-                return true;
+                if (T != null) {
+                    Y = d61.b0(T);
+                } else {
+                    Y = d61.Y();
+                }
+                w51 Q = Y.Q(2131624068, 36, xo6.M0(2131750095, null));
+                Q.u = true;
+                Q.j();
+                return;
+            case 1:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    ied iedVar = new ied();
+                    chd chdVar = iedVar.r0;
+                    if (chdVar != null) {
+                        chdVar.b(false);
+                    }
+                    if (!iedVar.o0) {
+                        iedVar.Q0 = true;
+                    } else {
+                        iedVar.Q0 = false;
+                        iedVar.n0 = 1;
+                        gu1 gu1Var = iedVar.A0;
+                        if (gu1Var != null) {
+                            gu1Var.setPosition(1);
+                        }
+                    }
+                    T2.presentFragment(iedVar);
+                    return;
+                }
+                return;
+            case 2:
+                tz0.APP_ERROR.a();
+                return;
+            case 3:
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    T3.presentFragment(new djb());
+                    return;
+                }
+                return;
+            case 4:
+                j38.f(hwc.w0).m(222, new Object[0]);
+                return;
+            case 5:
+                pq7.f1().edit().putInt("storydualhint", pq7.f1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 6:
+                q0c.x = null;
+                return;
+            case 7:
+                SharedPreferences.Editor edit = pq7.f1().edit();
+                t7c.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                SharedPreferences.Editor edit2 = pq7.f1().edit();
+                t7c.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 9:
+                l8c.N = false;
+                l8c.B(false);
+                return;
+            case 10:
+                rnc.X = null;
+                HashMap hashMap = rnc.W;
+                ArrayList arrayList = new ArrayList(hashMap.values());
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    rnc.B((fi7) obj);
+                }
+                hashMap.clear();
+                return;
+            case 11:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 12:
+                k8d.b();
+                return;
+            case 13:
+                l8d.d();
+                return;
+            case 14:
+                VoIPPreNotificationService.d();
+                return;
+            case 15:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 16:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 17:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 18:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 19:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 20:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 21:
+                PhotoViewer.r0().C(false, false);
+                return;
+            case 22:
+                return;
+            case 23:
+                break;
+            case 24:
+                ood.i();
+                return;
+            default:
+                if (z.a()) {
+                    ood.f.clear();
+                    for (lod lodVar : ood.a.values()) {
+                        wod wodVar = lodVar.v;
+                        if (wodVar != null && wodVar.e != null) {
+                            wodVar.n();
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
+        while (true) {
+            try {
+                synchronized (k6e.a) {
+                    while (k6e.b == 0) {
+                        k6e.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
+                return;
             }
         }
     }
 
-    @Override
-    public final java.lang.Object e(defpackage.kq4 r14, defpackage.nz2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ccb.e(kq4, nz2):java.lang.Object");
+    public ccb(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final jq4 q(int i, d21 d21Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && d21Var == d21.b) || ((i == 0 || i == -3) && d21Var == d21.a)) {
-            return this;
-        }
-        return new sj1(this, t54.a, i, d21Var, (byte) 1);
+    private final void a() {
     }
 }

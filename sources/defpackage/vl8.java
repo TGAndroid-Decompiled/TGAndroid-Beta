@@ -1,46 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.ui.PhotoViewer;
-public final class vl8 extends huc {
-    private final Path t0;
-    public final en0 u0;
-    public final PhotoViewer v0;
+import android.animation.ValueAnimator;
+public final class vl8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final jn8 b;
 
-    public vl8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.v0 = photoViewer;
-        this.t0 = new Path();
-        this.u0 = new en0(photoViewer.c0, this, 0, false);
+    public vl8(jn8 jn8Var, byte b) {
+        this.a = b;
+        this.b = jn8Var;
     }
 
     @Override
-    public final void c(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        PhotoViewer photoViewer = this.v0;
-        canvas.translate((-getX()) - photoViewer.Y7.getX(), (-getY()) - photoViewer.Y7.getY());
-        photoViewer.Q(canvas, this.u0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (hqa.X && ((b = this.v0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.v0.f0.invalidate();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jn8 jn8Var = this.b;
+        switch (b) {
+            case 0:
+                jn8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn8Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn8Var.X2 = floatValue;
+                jn8Var.V2.setTransitionProgress(floatValue);
+                return;
+            default:
+                jn8Var.x0(valueAnimator);
+                return;
         }
     }
 }

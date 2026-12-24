@@ -1,210 +1,36 @@
 package defpackage;
+public final class bzf extends h7g {
+    private static final bzf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private p7g zzh = d9g.d;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class bzf extends nwf implements RandomAccess, dyf, rzf {
-    public static final bzf d = new bzf(new long[0], 0, false);
-    public long[] b;
-    public int c;
-
-    public bzf(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    static {
+        bzf bzfVar = new bzf();
+        zzb = bzfVar;
+        h7g.e(bzf.class, bzfVar);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            long[] jArr = this.b;
-            if (i2 < jArr.length) {
-                System.arraycopy(jArr, i, jArr, i3, i2 - i);
-            } else {
-                long[] jArr2 = new long[j47.y(i2, 3, 2, 1)];
-                System.arraycopy(jArr, 0, jArr2, 0, i);
-                System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-                this.b = jArr2;
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new g7g(zzb);
+                }
+                return new bzf();
             }
-            this.b[i] = longValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+            return new e9g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", zyf.class});
         }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = gyf.a;
-        collection.getClass();
-        if (!(collection instanceof bzf)) {
-            return super.addAll(collection);
-        }
-        bzf bzfVar = (bzf) collection;
-        int i = bzfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            long[] jArr = this.b;
-            if (i3 > jArr.length) {
-                jArr = Arrays.copyOf(jArr, i3);
-                this.b = jArr;
-            }
-            System.arraycopy(bzfVar.b, 0, jArr, this.c, bzfVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bzf)) {
-            return super.equals(obj);
-        }
-        bzf bzfVar = (bzf) obj;
-        if (this.c != bzfVar.c) {
-            return false;
-        }
-        long[] jArr = bzfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = gyf.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
-            return -1;
-        }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 >= i) {
-            long[] jArr = this.b;
-            System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        xu3.e("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        i(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final fyf zzg(int i) {
-        if (i >= this.c) {
-            return new bzf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        ze8.h();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[j47.y(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
+        return (byte) 1;
     }
 }

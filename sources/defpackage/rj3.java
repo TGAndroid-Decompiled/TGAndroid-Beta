@@ -1,198 +1,207 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
+import android.content.Context;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.util.SparseArray;
 import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBox;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class rj3 implements View.OnClickListener {
-    public final byte a;
-    public final om3 b;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.concurrent.ScheduledExecutorService;
+public final class rj3 implements v95 {
+    public final oo4 a;
+    public final cx7 b;
+    public final ct4 c;
+    public final b73 d;
+    public final a1d e;
+    public boolean g;
+    public tq2 l;
+    public EGLDisplay m;
+    public EGLSurface n;
+    public int o = -1;
+    public final SparseArray f = new SparseArray();
+    public final k7c h = new k7c(1, false);
+    public final s25 i = new s25(1);
+    public final s25 j = new s25(1);
+    public wuf k = wuf.e;
 
-    public rj3(om3 om3Var, byte b) {
-        this.a = b;
-        this.b = om3Var;
+    public rj3(Context context, ct4 ct4Var, ScheduledExecutorService scheduledExecutorService, oo4 oo4Var, cx7 cx7Var) {
+        this.a = oo4Var;
+        this.b = cx7Var;
+        this.c = ct4Var;
+        this.d = new b73(context);
+        a1d a1dVar = new a1d(scheduledExecutorService, false, new wq2(oo4Var, (byte) 21));
+        this.e = a1dVar;
+        a1dVar.f(new nj3(this, (byte) 2), true);
     }
 
     @Override
-    public final void onClick(View view) {
-        cl3 cl3Var;
-        cl3 cl3Var2;
-        ArrayList arrayList;
-        CharSequence charSequence;
+    public final void a(long j) {
+        this.e.f(new mj3(this, j, (byte) 0), true);
+    }
+
+    public final synchronized zq9 b() {
+        if (this.h.d() == 0) {
+            bw4 bw4Var = b16.b;
+            return zq9.e;
+        }
+        for (int i = 0; i < this.f.size(); i++) {
+            if (((qj3) this.f.valueAt(i)).a.isEmpty()) {
+                bw4 bw4Var2 = b16.b;
+                return zq9.e;
+            }
+        }
+        ?? u06Var = new u06(4);
+        pj3 pj3Var = (pj3) ((qj3) this.f.get(this.o)).a.element();
+        u06Var.c(pj3Var);
+        for (int i2 = 0; i2 < this.f.size(); i2++) {
+            if (this.f.keyAt(i2) != this.o) {
+                qj3 qj3Var = (qj3) this.f.valueAt(i2);
+                if (qj3Var.a.size() == 1 && !qj3Var.b) {
+                    bw4 bw4Var3 = b16.b;
+                    return zq9.e;
+                }
+                Iterator it = qj3Var.a.iterator();
+                long j = Long.MAX_VALUE;
+                pj3 pj3Var2 = null;
+                while (it.hasNext()) {
+                    pj3 pj3Var3 = (pj3) it.next();
+                    long j2 = pj3Var3.b.b;
+                    long abs = Math.abs(j2 - pj3Var.b.b);
+                    if (abs < j) {
+                        pj3Var2 = pj3Var3;
+                        j = abs;
+                    }
+                    if (j2 > pj3Var.b.b || (!it.hasNext() && qj3Var.b)) {
+                        pj3Var2.getClass();
+                        u06Var.c(pj3Var2);
+                        break;
+                    }
+                }
+            }
+        }
+        zq9 g = u06Var.g();
+        if (g.d != this.f.size()) {
+            bw4 bw4Var4 = b16.b;
+            return zq9.e;
+        }
+        return g;
+    }
+
+    public final synchronized void c() {
+        zq9 b = b();
+        if (b.isEmpty()) {
+            return;
+        }
+        pj3 pj3Var = (pj3) b.get(this.o);
+        ime.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
         int i = 0;
-        switch (this.a) {
-            case 0:
-                om3 om3Var = this.b;
-                om3Var.l5(true, false, true, false);
-                om3Var.Z.b(true);
-                bm.h3(new mj3(om3Var, (byte) 24), 100L);
-                return;
-            case 1:
-                om3 om3Var2 = this.b;
-                if (om3Var2.H0 && (cl3Var = om3Var2.F0) != null && !cl3Var.g()) {
-                    om3Var2.S4(true, true);
-                    return;
-                } else {
-                    om3Var2.m5();
-                    return;
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < b.d) {
+            u95 u95Var = ((pj3) b.get(i2)).b.a;
+            d6b d6bVar = new d6b(u95Var.c, u95Var.d);
+            int i4 = i3 + 1;
+            int b2 = v06.b(objArr.length, i4);
+            if (b2 > objArr.length) {
+                objArr = Arrays.copyOf(objArr, b2);
+            }
+            objArr[i3] = d6bVar;
+            i2++;
+            i3 = i4;
+        }
+        wuf wufVar = this.k;
+        zq9 o = b16.o(i3, objArr);
+        wufVar.getClass();
+        d6b d6bVar2 = (d6b) o.get(0);
+        this.h.c(this.c, d6bVar2.a, d6bVar2.b);
+        u95 f = this.h.f();
+        long j = pj3Var.b.b;
+        this.i.b(j);
+        ime.b(4, "initialCapacity");
+        Object[] objArr2 = new Object[4];
+        int i5 = 0;
+        while (i < b.d) {
+            l95 l95Var = new l95(((pj3) b.get(i)).b.a, ((pj3) b.get(i)).c);
+            int i6 = i5 + 1;
+            int b3 = v06.b(objArr2.length, i6);
+            if (b3 > objArr2.length) {
+                objArr2 = Arrays.copyOf(objArr2, b3);
+            }
+            objArr2[i5] = l95Var;
+            i++;
+            i5 = i6;
+        }
+        this.d.m(b16.o(i5, objArr2), f);
+        this.j.b(q2e.j());
+        fx7 fx7Var = this.b.a;
+        alf.q(!fx7Var.q);
+        re3.c();
+        fx7Var.i.add(new rcc(f, j));
+        fx7Var.j.put(f.a, new dx7(this, j));
+        fx7Var.b();
+        qj3 qj3Var = (qj3) this.f.get(this.o);
+        f(qj3Var, 1);
+        d();
+        if (this.g && qj3Var.a.isEmpty()) {
+            this.a.s();
+        }
+    }
+
+    public final synchronized void d() {
+        for (int i = 0; i < this.f.size(); i++) {
+            if (this.f.keyAt(i) != this.o) {
+                e((qj3) this.f.valueAt(i));
+            }
+        }
+    }
+
+    public final synchronized void e(qj3 qj3Var) {
+        final long j;
+        int e;
+        qj3 qj3Var2 = (qj3) this.f.get(this.o);
+        if (qj3Var2.a.isEmpty() && qj3Var2.b) {
+            f(qj3Var, qj3Var.a.size());
+            return;
+        }
+        pj3 pj3Var = (pj3) qj3Var2.a.peek();
+        if (pj3Var != null) {
+            j = pj3Var.b.b;
+        } else {
+            j = -9223372036854775807L;
+        }
+        n76 n76Var = new n76(qj3Var.a, new q09() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (((pj3) obj).b.b <= j) {
+                    return true;
                 }
-            case 2:
-                om3 om3Var3 = this.b;
-                if (om3Var3.H0 && (cl3Var2 = om3Var3.F0) != null && !cl3Var2.g()) {
-                    om3Var3.S4(true, true);
-                    return;
-                } else {
-                    om3Var3.m5();
-                    return;
+                return false;
+            }
+        });
+        if (n76Var instanceof Collection) {
+            e = ((Collection) n76Var).size();
+        } else {
+            Iterator it = n76Var.iterator();
+            long j2 = 0;
+            while (true) {
+                o76 o76Var = (o76) it;
+                if (!o76Var.hasNext()) {
+                    break;
                 }
-            case 3:
-                om3 om3Var4 = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", om3Var4.a3);
-                om3Var4.presentFragment(new rq2(bundle));
-                return;
-            case 4:
-                om3 om3Var5 = this.b;
-                ArrayList arrayList2 = om3Var5.K2;
-                if (om3Var5.E2 != null && !arrayList2.isEmpty()) {
-                    om3Var5.O2 = false;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (i < arrayList2.size()) {
-                        arrayList3.add(dn7.a(((Long) arrayList2.get(i)).longValue(), 0L));
-                        i++;
-                    }
-                    om3Var5.E2.r(om3Var5, arrayList3, om3Var5.D1.getFieldText(), false, om3Var5.L2, om3Var5.M2, om3Var5.N2, null);
-                    return;
-                }
-                return;
-            case 5:
-                this.b.A3(true);
-                return;
-            case 6:
-                this.b.finishPreviewFragment();
-                return;
-            case 7:
-                om3 om3Var6 = this.b;
-                om3Var6.A0.setIsEditing(false);
-                om3Var6.e5(false);
-                return;
-            case 8:
-                om3 om3Var7 = this.b;
-                om3Var7.showDialog(new lv8((e) om3Var7, 2, true));
-                return;
-            case 9:
-                om3 om3Var8 = this.b;
-                om3Var8.getContactsController().B();
-                om3Var8.g5();
-                return;
-            case 10:
-                this.b.F4(view);
-                return;
-            case 11:
-                om3 om3Var9 = this.b;
-                if (om3Var9.z3() && (arrayList = om3Var9.F2) != null && !arrayList.isEmpty() && om3Var9.getParentActivity() != null) {
-                    xv6 xv6Var = (xv6) om3Var9.F2.get(0);
-                    vk3 vk3Var = om3Var9.D1;
-                    if (vk3Var != null) {
-                        charSequence = vk3Var.getFieldText();
-                    } else {
-                        charSequence = xv6Var.a;
-                    }
-                    ArrayList arrayList4 = om3Var9.F2;
-                    int size = arrayList4.size();
-                    while (i < size) {
-                        Object obj = arrayList4.get(i);
-                        i++;
-                        ((xv6) obj).a = charSequence;
-                    }
-                    PhotoViewer.s0().U1(null, om3Var9, om3Var9.getResourceProvider());
-                    PhotoViewer.s0().w7 = true;
-                    PhotoViewer.s0().x7 = charSequence;
-                    ArrayList arrayList5 = new ArrayList(om3Var9.F2);
-                    boolean[] zArr = new boolean[om3Var9.F2.size()];
-                    Arrays.fill(zArr, true);
-                    PhotoViewer.s0().p1(arrayList5, 0, 0, false, new ql3(om3Var9, zArr), null);
-                    PhotoViewer s0 = PhotoViewer.s0();
-                    s0.f4 = true;
-                    CheckBox checkBox = s0.O0;
-                    if (checkBox != null) {
-                        checkBox.setVisibility(8);
-                    }
-                    PhotoViewer.CounterView counterView = s0.P0;
-                    if (counterView != null) {
-                        counterView.setVisibility(8);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 12:
-                this.b.i4();
-                return;
-            case 13:
-                this.b.n4();
-                return;
-            case 14:
-                this.b.p4();
-                return;
-            case 15:
-                om3 om3Var10 = this.b;
-                om3Var10.showDialog((ry0) dk.l(om3Var10.getParentActivity(), wi6.M0(2131751194, null), wi6.M0(2131751199, null), null, new nj3(om3Var10, (byte) 1), new mj3(om3Var10, (byte) 6), false, false, om3Var10.getResourceProvider()).b);
-                return;
-            case 16:
-                this.b.s4();
-                return;
-            case 17:
-                this.b.t4();
-                return;
-            case 18:
-                om3 om3Var11 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment.k0 = true;
-                om3Var11.presentFragment(premiumPreviewFragment);
-                bm.h3(new mj3(om3Var11, (byte) 20), 250L);
-                return;
-            case 19:
-                this.b.H4();
-                return;
-            case 20:
-                this.b.j4();
-                return;
-            case 21:
-                om3 om3Var12 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment2.k0 = true;
-                om3Var12.presentFragment(premiumPreviewFragment2);
-                bm.h3(new mj3(om3Var12, (byte) 3), 250L);
-                return;
-            case 22:
-                om3 om3Var13 = this.b;
-                om3Var13.presentFragment(new i81());
-                bm.h3(new mj3(om3Var13, (byte) 1), 250L);
-                return;
-            case 23:
-                this.b.G4();
-                return;
-            case 24:
-                this.b.w4();
-                return;
-            case 25:
-                this.b.k4();
-                return;
-            case 26:
-                om3 om3Var14 = this.b;
-                s11.u(om3Var14.getParentActivity(), om3Var14.getMessagesController().n4.D2.f);
-                return;
-            case 27:
-                this.b.l4();
-                return;
-            default:
-                this.b.Q3();
-                return;
+                o76Var.next();
+                j2++;
+            }
+            e = oef.e(j2);
+        }
+        f(qj3Var, Math.max(e - 1, 0));
+    }
+
+    public final synchronized void f(qj3 qj3Var, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            pj3 pj3Var = (pj3) qj3Var.a.remove();
+            pj3Var.a.a(pj3Var.b.b);
         }
     }
 }

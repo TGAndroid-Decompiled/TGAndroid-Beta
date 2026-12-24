@@ -1,55 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hh5 extends AnimatorListenerAdapter {
+import org.telegram.ui.Wallet.c;
+public final class hh5 implements f38 {
     public final byte a;
-    public final jh5 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public hh5(jh5 jh5Var, byte b) {
+    public hh5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = jh5Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        jh5 jh5Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                jh5Var.F = false;
-                jh5Var.invalidate();
-                return;
-            case 1:
-                ih5 ih5Var = jh5Var.b0;
-                if (!jh5Var.W) {
-                    f = 1.0f;
-                }
-                jh5Var.a0 = f;
-                ih5Var.setAlpha(f);
-                if (jh5Var.W) {
-                    i = 8;
-                }
-                ih5Var.setVisibility(i);
-                jh5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                jh5Var.H0 = null;
-                fh5 fh5Var = jh5Var.a;
-                fh5Var.setRotationY(0.0f);
-                if (!jh5Var.I0) {
-                    fh5Var.d.a();
+                c cVar = (c) obj3;
+                eh5 eh5Var = (eh5) obj2;
+                Runnable[] runnableArr = (Runnable[]) obj;
+                if (((int[]) obj4)[0] == 2 && cVar.C() >= eh5Var.c) {
+                    runnableArr[0].run();
                     return;
                 }
                 return;
-            case 3:
-                jh5Var.F = false;
-                return;
             default:
-                jh5Var.F = false;
+                j38 j38Var = (j38) obj3;
+                f38[] f38VarArr = (f38[]) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (((lf5) obj4).d() != null) {
+                    j38Var.n(f38VarArr[0], 262);
+                    runnable.run();
+                    return;
+                }
                 return;
         }
     }

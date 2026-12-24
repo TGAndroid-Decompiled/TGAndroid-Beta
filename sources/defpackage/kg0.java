@@ -1,36 +1,100 @@
 package defpackage;
-public final class kg0 {
-    public static final kg0 a;
-    public static final kg0 b;
-    public static final kg0 c;
-    public static final kg0 d;
-    public static final kg0[] e;
 
-    static {
-        ?? r0 = new Enum("AZTEC", 0);
-        a = r0;
-        Enum r1 = new Enum("CODABAR", 1);
-        Enum r3 = new Enum("CODE_39", 2);
-        Enum r5 = new Enum("CODE_93", 3);
-        ?? r7 = new Enum("CODE_128", 4);
-        b = r7;
-        Enum r9 = new Enum("DATA_MATRIX", 5);
-        Enum r11 = new Enum("EAN_8", 6);
-        Enum r13 = new Enum("EAN_13", 7);
-        Enum r15 = new Enum("ITF", 8);
-        Enum r2 = new Enum("MAXICODE", 9);
-        ?? r4 = new Enum("PDF_417", 10);
-        c = r4;
-        ?? r6 = new Enum("QR_CODE", 11);
-        d = r6;
-        e = new kg0[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, new Enum("RSS_14", 12), new Enum("RSS_EXPANDED", 13), new Enum("UPC_A", 14), new Enum("UPC_E", 15), new Enum("UPC_EAN_EXTENSION", 16)};
+import android.app.Activity;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class kg0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
+    public static final kg0 e = new kg0();
+    public final AtomicBoolean a = new AtomicBoolean();
+    public final AtomicBoolean b = new AtomicBoolean();
+    public final ArrayList c = new ArrayList();
+    public boolean d = false;
+
+    public static void b(Application application) {
+        kg0 kg0Var = e;
+        synchronized (kg0Var) {
+            if (!kg0Var.d) {
+                application.registerActivityLifecycleCallbacks(kg0Var);
+                application.registerComponentCallbacks(kg0Var);
+                kg0Var.d = true;
+            }
+        }
     }
 
-    public static kg0 valueOf(String str) {
-        return (kg0) Enum.valueOf(kg0.class, str);
+    public final void a(jg0 jg0Var) {
+        synchronized (e) {
+            this.c.add(jg0Var);
+        }
     }
 
-    public static kg0[] values() {
-        return (kg0[]) e.clone();
+    public final void c(boolean z) {
+        synchronized (e) {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((jg0) obj).a(z);
+            }
+        }
+    }
+
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override
+    public final void onTrimMemory(int i) {
+        if (i == 20 && this.a.compareAndSet(false, true)) {
+            this.b.set(true);
+            c(true);
+        }
+    }
+
+    @Override
+    public final void onLowMemory() {
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

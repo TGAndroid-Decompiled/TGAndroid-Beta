@@ -1,53 +1,38 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class lf6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final kw4 b;
+import android.content.ComponentName;
+import android.content.Context;
+public enum lf6 {
+    DEFAULT("DefaultIcon", 2131231499, 2131558426, 2131754190, false),
+    VINTAGE("VintageIcon", 2131231494, 2131558419, 2131754186, false),
+    AQUA("AquaIcon", 2131231488, 2131558426, 2131754192, false),
+    PREMIUM("PremiumIcon", 2131231485, 2131558407, 2131754188, true),
+    TURBO("TurboIcon", 2131231491, 2131558414, 2131754187, true),
+    NOX("NoxIcon", 2131558402, 2131558426, 2131754189, true);
+    
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
 
-    public lf6(List list, kw4 kw4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = kw4Var;
+    lf6(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new kf6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName == null) {
+            String packageName = context.getPackageName();
+            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
+            this.f = componentName2;
+            return componentName2;
+        }
+        return componentName;
     }
 }

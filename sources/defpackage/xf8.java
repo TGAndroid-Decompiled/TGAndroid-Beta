@@ -1,90 +1,93 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 public final class xf8 extends FrameLayout {
-    public final byte a;
-    public final vg8 b;
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
-    public xf8(vg8 vg8Var, Context context, byte b) {
+    public xf8(Context context) {
         super(context);
-        this.a = b;
-        this.b = vg8Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231198);
+        addView(imageView, mgf.e(-1, -1, 119));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(cn.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, mgf.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(cn.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(Integer.MAX_VALUE);
+        textView2.setGravity(17);
+        addView(textView2, mgf.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int x;
-        byte b = this.a;
-        float f = 1.0f;
-        vg8 vg8Var = this.b;
-        switch (b) {
-            case 0:
-                if (vg8Var.g2.getVisibility() == 0 && vg8Var.g2.getLayoutParams().width != (x = (int) (((vg8Var.b2.getX() + vg8Var.b2.getMeasuredWidth()) - vg8Var.g2.getX()) + bm.M(10.0f)))) {
-                    vg8Var.g2.getLayoutParams().width = x;
-                    vg8Var.g2.invalidate();
-                    vg8Var.g2.requestLayout();
-                }
-                super.dispatchDraw(canvas);
-                return;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (vg8Var.e1 && vg8Var.s0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - vg8Var.s0.c()) - bm.M(6.0f), 0.0f);
-                    gn gnVar = vg8Var.u0;
-                    if (!vg8Var.w0) {
-                        f = 0.0f;
-                    }
-                    float f2 = gnVar.f(false, f);
-                    canvas.scale(f2, f2, vg8Var.s0.c() / 2.0f, bm.M(20.0f));
-                    io ioVar = vg8Var.s0;
-                    ioVar.C = 255;
-                    ioVar.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                if (vg8Var.e1 && vg8Var.r0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - vg8Var.r0.c()) - bm.M(6.0f), 0.0f);
-                    gn gnVar2 = vg8Var.t0;
-                    if (!vg8Var.v0) {
-                        f = 0.0f;
-                    }
-                    float f3 = gnVar2.f(false, f);
-                    canvas.scale(f3, f3, vg8Var.r0.c() / 2.0f, bm.M(20.0f));
-                    io ioVar2 = vg8Var.r0;
-                    ioVar2.C = 255;
-                    ioVar2.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        byte b = this.a;
-        vg8 vg8Var = this.b;
-        switch (b) {
-            case 1:
-                if (drawable == vg8Var.s0 || super.verifyDrawable(drawable)) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (drawable == vg8Var.r0 || super.verifyDrawable(drawable)) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.verifyDrawable(drawable);
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
+    }
+
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
+            }
+        } else {
+            str = "+";
         }
+        textView2.setText(str);
     }
 }

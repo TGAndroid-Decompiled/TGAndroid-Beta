@@ -1,3 +1,3 @@
 package defpackage;
-public interface s43 {
+public abstract class s43 {
 }

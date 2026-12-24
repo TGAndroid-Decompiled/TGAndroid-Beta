@@ -1,264 +1,184 @@
 package defpackage;
-public final class dv3 implements Comparable {
-    public static final long b;
-    public static final long c;
-    public static final int d = 0;
-    public final long a;
 
-    static {
-        int i = fv3.a;
-        b = cye.a(4611686018427387903L);
-        c = cye.a(-4611686018427387903L);
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+public final class dv3 {
+    public static final HashSet h = new HashSet(Arrays.asList("a", "an", "and", "the", "but", "so", "or", "to", "of", "in", "on", "at", "for", "with", "it", "it's", "that", "this", "these", "those", "then", "than", "also", "because", "which", "who", "if", "when", "while", "just", "like", "is", "are", "was", "were", "be", "been", "we", "you", "they", "he", "she", "my", "our", "your", "their", "his", "her", "not", "as", "what", "how", "why", "where", "there", "here", "now", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "should", "maybe", "really", "very", "too", "и", "а", "но", "что", "как", "это", "в", "во", "на", "с", "со", "к", "по", "за", "из", "у", "о", "об", "от", "до", "для", "что-то", "где", "почему", "зачем", "сейчас", "не", "ни", "же", "ли", "бы", "то", "так", "там", "тут", "вот", "ну", "или", "если", "когда", "потому", "чтобы", "мы", "вы", "он", "она", "они", "оно", "ты", "я", "мой", "моя", "мне", "меня", "его", "её", "их", "был", "была", "было", "были", "будет", "уже", "ещё", "еще", "тоже", "очень", "просто", "наверное", "может"));
+    public boolean d;
+    public boolean f;
+    public mf3 g;
+    public final StringBuilder a = new StringBuilder();
+    public String b = "";
+    public String c = "";
+    public int e = -1;
+
+    public static String b(String str) {
+        if (str == null) {
+            return "null";
+        }
+        return "<" + str.length() + " chars>";
     }
 
-    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
-        CharSequence charSequence;
-        sb.append(i);
-        if (i2 != 0) {
-            sb.append('.');
-            String valueOf = String.valueOf(i2);
-            valueOf.getClass();
-            if (i3 >= 0) {
-                if (i3 <= valueOf.length()) {
-                    charSequence = valueOf.subSequence(0, valueOf.length());
-                } else {
-                    StringBuilder sb2 = new StringBuilder(i3);
-                    int length = i3 - valueOf.length();
-                    int i4 = 1;
-                    if (1 <= length) {
-                        while (true) {
-                            sb2.append('0');
-                            if (i4 == length) {
-                                break;
-                            }
-                            i4++;
-                        }
-                    }
-                    sb2.append((CharSequence) valueOf);
-                    charSequence = sb2;
+    public static java.lang.String d(java.lang.String r7, java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dv3.d(java.lang.String, java.lang.String):java.lang.String");
+    }
+
+    public static String e(int i, String str) {
+        String[] split = str.trim().split("\\s+");
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < split.length && i3 < i) {
+            if (!j(split[i2]).isEmpty()) {
+                i3++;
+            }
+            i2++;
+        }
+        StringBuilder sb = new StringBuilder();
+        while (i2 < split.length) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(split[i2]);
+            i2++;
+        }
+        return sb.toString();
+    }
+
+    public static String h(String str, String str2) {
+        String trim;
+        String str3 = "";
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
+        }
+        if (str2 != null) {
+            str3 = str2.trim();
+        }
+        if (trim.isEmpty()) {
+            return str3;
+        }
+        if (str3.isEmpty()) {
+            return trim;
+        }
+        boolean z = true;
+        char charAt = trim.charAt(trim.length() - 1);
+        if (charAt != '.' && charAt != '?' && charAt != '!' && charAt != 8230) {
+            z = false;
+        }
+        int codePointAt = str3.codePointAt(0);
+        if (z) {
+            if (Character.isLowerCase(codePointAt)) {
+                str3 = new String(Character.toChars(Character.toUpperCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
+            }
+        } else if (Character.isUpperCase(codePointAt)) {
+            int i = 0;
+            while (true) {
+                if ((i >= str3.length() || !Character.isLetter(str3.charAt(i))) && (i >= str3.length() || str3.charAt(i) != '\'')) {
+                    break;
                 }
-                String obj = charSequence.toString();
-                int i5 = -1;
-                int length2 = obj.length() - 1;
-                if (length2 >= 0) {
-                    while (true) {
-                        int i6 = length2 - 1;
-                        if (obj.charAt(length2) != '0') {
-                            i5 = length2;
-                            break;
-                        } else if (i6 < 0) {
-                            break;
-                        } else {
-                            length2 = i6;
-                        }
-                    }
-                }
-                int i7 = i5 + 1;
-                if (!z && i7 < 3) {
-                    sb.append((CharSequence) obj, 0, i7);
-                } else {
-                    sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
-                }
-            } else {
-                vi6.i(ho4.n(i3, "Desired length ", " is less than zero."));
-                return;
+                i++;
+            }
+            String substring = str3.substring(0, i);
+            Locale locale = Locale.ROOT;
+            String lowerCase = substring.toLowerCase(locale);
+            if (str3.substring(Character.charCount(codePointAt), i).equals(str3.substring(Character.charCount(codePointAt), i).toLowerCase(locale)) && h.contains(lowerCase)) {
+                str3 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
             }
         }
-        sb.append(str);
+        return yz6.m(trim, " ", str3);
     }
 
-    public static int b(long j, long j2) {
-        long j3 = j ^ j2;
-        if (j3 >= 0 && (((int) j3) & 1) != 0) {
-            int i = (((int) j) & 1) - (((int) j2) & 1);
-            if (j < 0) {
-                return -i;
+    public static String j(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isLetterOrDigit(charAt) || charAt == '\'') {
+                sb.append(Character.toLowerCase(charAt));
             }
-            return i;
         }
-        int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        if (i2 < 0) {
-            return -1;
-        }
-        if (i2 != 0) {
-            return 1;
-        }
-        return 0;
+        return sb.toString();
     }
 
-    public static final boolean c(long j) {
-        if (j != b && j != c) {
+    public static boolean k(String str, String str2) {
+        if (str.length() < 3 || str2.length() < 3 || !str.regionMatches(0, str2, 0, Math.min(3, Math.min(str.length(), str2.length()))) || Math.abs(str.length() - str2.length()) > 4) {
             return false;
         }
         return true;
     }
 
-    public static final long d(long j, hv3 hv3Var) {
-        hv3 hv3Var2;
-        if (j == b) {
-            return Long.MAX_VALUE;
-        }
-        if (j == c) {
-            return Long.MIN_VALUE;
-        }
-        long j2 = j >> 1;
-        if ((((int) j) & 1) == 0) {
-            hv3Var2 = hv3.NANOSECONDS;
-        } else {
-            hv3Var2 = hv3.MILLISECONDS;
-        }
-        return hv3Var.a.convert(j2, hv3Var2.a);
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return b(this.a, ((dv3) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof dv3) {
-            if (this.a != ((dv3) obj).a) {
-                return false;
+    public static boolean l(ArrayList arrayList, ArrayList arrayList2, int i) {
+        if (i > 0 && arrayList.size() >= i && arrayList2.size() >= i) {
+            for (int i2 = 0; i2 < i; i2++) {
+                if (((String) arrayList.get(i2)).equals(arrayList2.get(i2))) {
+                }
             }
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
+    public static ArrayList n(String str) {
+        ArrayList arrayList = new ArrayList();
+        if (str != null) {
+            for (String str2 : str.trim().split("\\s+")) {
+                String j = j(str2);
+                if (!j.isEmpty()) {
+                    arrayList.add(j);
+                }
+            }
+        }
+        return arrayList;
     }
 
-    public final String toString() {
-        boolean z;
-        int d2;
-        int d3;
-        int d4;
-        long j;
-        int i;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        long j2 = this.a;
-        int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-        if (i2 == 0) {
-            return "0s";
-        }
-        if (j2 == b) {
-            return "Infinity";
-        }
-        if (j2 == c) {
-            return "-Infinity";
-        }
-        int i3 = 0;
-        if (i2 < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            sb.append('-');
-        }
-        if (i2 < 0) {
-            j2 = (((int) j2) & 1) + ((-(j2 >> 1)) << 1);
-            int i4 = fv3.a;
-        }
-        long d5 = d(j2, hv3.DAYS);
-        if (c(j2)) {
-            d2 = 0;
-        } else {
-            d2 = (int) (d(j2, hv3.HOURS) % 24);
-        }
-        if (c(j2)) {
-            d3 = 0;
-        } else {
-            d3 = (int) (d(j2, hv3.MINUTES) % 60);
-        }
-        if (c(j2)) {
-            d4 = 0;
-        } else {
-            d4 = (int) (d(j2, hv3.SECONDS) % 60);
-        }
-        if (c(j2)) {
-            i = 0;
-        } else {
-            int i5 = ((int) j2) & 1;
-            long j3 = j2 >> 1;
-            if (i5 == 1) {
-                j = (j3 % 1000) * 1000000;
-            } else {
-                j = j3 % 1000000000;
+    public final void a(java.lang.String r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dv3.a(java.lang.String, boolean):void");
+    }
+
+    public final void c(String str) {
+        String h2 = h(this.b, this.c);
+        this.b = "";
+        this.c = "";
+        this.d = false;
+        this.f = false;
+        if (!h2.isEmpty()) {
+            StringBuilder sb = this.a;
+            String d = d(sb.toString(), h2);
+            if (!d.isEmpty()) {
+                String h3 = h(sb.toString(), d);
+                sb.setLength(0);
+                sb.append(h3);
             }
-            i = (int) j;
+            i("session " + this.e + " close(" + str + ") +\"" + b(d) + "\" → " + sb.length() + " chars");
+            return;
         }
-        if (d5 != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+        i("session " + this.e + " close(" + str + ") empty");
+    }
+
+    public final void f(int i, String str) {
+        if (!g(i)) {
+            i("session " + i + " end(" + str + ") for a closed session ignored");
+            return;
         }
-        if (d2 != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
+        c(str);
+    }
+
+    public final boolean g(int i) {
+        if (this.f && i == this.e) {
+            return true;
         }
-        if (d3 != 0) {
-            z4 = true;
-        } else {
-            z4 = false;
+        return false;
+    }
+
+    public final void i(String str) {
+        if (this.g != null) {
+            tk4.b("Dictation: ".concat(str));
         }
-        if (d4 == 0 && i == 0) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (z2) {
-            sb.append(d5);
-            sb.append('d');
-            i3 = 1;
-        }
-        if (z3 || (z2 && (z4 || z5))) {
-            int i6 = i3 + 1;
-            if (i3 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d2);
-            sb.append('h');
-            i3 = i6;
-        }
-        if (z4 || (z5 && (z3 || z2))) {
-            int i7 = i3 + 1;
-            if (i3 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d3);
-            sb.append('m');
-            i3 = i7;
-        }
-        if (z5) {
-            int i8 = i3 + 1;
-            if (i3 > 0) {
-                sb.append(' ');
-            }
-            if (d4 == 0 && !z2 && !z3 && !z4) {
-                if (i >= 1000000) {
-                    a(sb, i / 1000000, i % 1000000, 6, "ms", false);
-                } else if (i >= 1000) {
-                    a(sb, i / 1000, i % 1000, 3, "us", false);
-                } else {
-                    sb.append(i);
-                    sb.append("ns");
-                }
-            } else {
-                a(sb, d4, i, 9, "s", false);
-            }
-            i3 = i8;
-        }
-        if (z && i3 > 1) {
-            sb.insert(1, '(').append(')');
-        }
-        return sb.toString();
+    }
+
+    public final String m() {
+        return h(h(this.a.toString(), this.b), this.c);
     }
 }

@@ -1,56 +1,68 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class i36 extends zv1 {
-    public boolean be;
-    public final boolean ce;
-    public final long de;
-    public final j36 ee;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Components.s;
+public final class i36 implements Runnable {
+    public final byte a;
+    public final s b;
 
-    public i36(j36 j36Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.ee = j36Var;
-        this.ce = z;
-        this.de = j;
-        this.be = false;
-    }
-
-    public final void Md(long j, TLRPC.Chat chat) {
-        boolean z;
-        if (!bm.G1(getParentActivity())) {
-            return;
-        }
-        Activity parentActivity = getParentActivity();
-        int i = this.currentAccount;
-        long j2 = -j;
-        TLRPC.User f = getUserConfig().f();
-        if (chat.admin_rights != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        gwb.c(parentActivity, i, j2, f, null, z, chat.creator, this.ee.H0);
+    public i36(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.be && this.ce) {
-            this.be = true;
-            pk7 messagesController = getMessagesController();
-            long j = this.de;
-            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-            if (bf2.h(M0)) {
-                b41 K = j41.b0(this).K(2131623990, wi6.M0(2131748743, null), wi6.M0(2131748742, null), new bh2(this, j, M0, (byte) 25));
-                K.s = false;
-                K.k(true);
+    public final void run() {
+        e7a e7aVar;
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                r36 r36Var = sVar.x;
+                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.O(true)) {
+                    r36Var.setAlpha(1.0f);
+                    r36Var.setScaleX(1.0f);
+                    r36Var.setScaleY(1.0f);
+                    sVar.K.setAlpha(1.0f);
+                    return;
+                }
                 return;
-            }
-            b41 Q = j41.b0(this).Q(2131623990, 36, wi6.M0(2131748743, null));
-            Q.s = false;
-            Q.k(true);
+            case 1:
+                e7a e7aVar2 = sVar.a0;
+                if (e7aVar2 != null && e7aVar2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = sVar.K0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        sVar.a0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                OvershootInterpolator overshootInterpolator = s.M2;
+                sVar.Y();
+                return;
+            case 3:
+                OvershootInterpolator overshootInterpolator2 = s.M2;
+                sVar.r();
+                return;
+            default:
+                OvershootInterpolator overshootInterpolator3 = s.M2;
+                f7a f7aVar = sVar.V;
+                if (f7aVar != null && (e7aVar = sVar.a0) != null) {
+                    if (e7aVar.a == 3) {
+                        sVar.C();
+                        return;
+                    } else if (e7aVar.e) {
+                        f7aVar.v();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

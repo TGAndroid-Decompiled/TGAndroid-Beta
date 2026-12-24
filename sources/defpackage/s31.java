@@ -1,52 +1,56 @@
 package defpackage;
-
-import android.view.ViewPropertyAnimator;
-public final class s31 extends w21 {
-    public float a;
-    public r31 b;
-    public mf0 c;
-    public jo d;
-    public boolean e;
+public final class s31 extends v31 {
+    @Override
+    public final float a() {
+        return 0.7f;
+    }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+    public final int b() {
+        return -13318311;
     }
 
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
-            }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
-            } else {
-                f2 = 1.0f;
-            }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(a73.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
+    @Override
+    public final float c() {
+        return 0.5f;
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    @Override
+    public final int d() {
+        return 2131624150;
+    }
+
+    @Override
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brushLight";
+            }
+            return "compositeWithMaskLight";
+        }
+        return "blitWithMaskLight";
+    }
+
+    @Override
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232541;
     }
 }

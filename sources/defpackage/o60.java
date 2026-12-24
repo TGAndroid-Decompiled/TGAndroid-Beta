@@ -1,42 +1,26 @@
 package defpackage;
+public interface o60 {
+    void C();
 
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
-public final class o60 extends AbstractAccountAuthenticator {
-    @Override
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+    void Q(sye syeVar);
 
-    @Override
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
+    void Y();
 
-    @Override
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
+    void b0(Exception exc);
 
-    @Override
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
+    void d0();
 
-    @Override
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
+    void h(int i);
 
-    @Override
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
+    void h0(sye syeVar);
 
-    @Override
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
+    void j(boolean z);
+
+    void l(long j);
+
+    void s0();
+
+    void w0(long j, int i, long j2);
+
+    void z();
 }

@@ -1,37 +1,44 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class bnd implements xo {
-    public static final bnd c;
-    public final boolean a;
-    public final String b;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class bnd {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
     static {
-        zob zobVar = new zob((byte) 12, false);
-        zobVar.b = Boolean.FALSE;
-        c = new bnd(zobVar);
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    public bnd(zob zobVar) {
-        this.a = ((Boolean) zobVar.b).booleanValue();
-        this.b = (String) zobVar.c;
+    public static void a(WebView webView, String str, Set set, and andVar) {
+        if (end.c.b()) {
+            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new l11(new tld(andVar, (byte) 0)));
+            return;
+        }
+        yid.d("This method is not supported by the current version of the framework and the current WebView APK");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof bnd)) {
-            return false;
-        }
-        bnd bndVar = (bnd) obj;
-        if (p9f.a(null, null) && this.a == bndVar.a && p9f.a(this.b, bndVar.b)) {
-            return true;
-        }
-        return false;
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    public static gnd c(WebView webView) {
+        if (end.e.b() && a) {
+            WeakHashMap weakHashMap = b;
+            gnd gndVar = (gnd) weakHashMap.get(webView);
+            if (gndVar == null) {
+                gnd gndVar2 = new gnd(fnd.a.createWebView(webView));
+                weakHashMap.put(webView, gndVar2);
+                return gndVar2;
+            }
+            return gndVar;
+        }
+        return new gnd(fnd.a.createWebView(webView));
     }
 }

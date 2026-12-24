@@ -1,28 +1,24 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class fb3 {
-    public static final s23 b = new Object();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final vw2 e = new vw2((byte) 16);
-    public final qm9 a;
+    public final ix4 a;
+    public final b16 b;
+    public final xha c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    public fb3(qm9 qm9Var) {
-        this.a = qm9Var;
-    }
-
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
-        }
-        vi6.i("Invalid input received");
-        return null;
+    public fb3(ix4 ix4Var, ArrayList arrayList, xha xhaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = ix4Var;
+        this.b = b16.q(arrayList);
+        this.c = xhaVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

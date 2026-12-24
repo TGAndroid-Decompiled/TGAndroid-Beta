@@ -1,34 +1,11 @@
 package defpackage;
-public final class mwb extends jwb {
-    public final Runnable c;
 
-    public mwb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class mwb {
+    public abstract void a(Canvas canvas, float f);
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
+    public abstract void b(boolean z);
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(bc3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
-        }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
-    }
+    public abstract void c(View view);
 }

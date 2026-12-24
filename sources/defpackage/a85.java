@@ -1,39 +1,27 @@
 package defpackage;
 
-import org.telegram.tlgen.TLMethod_account_declinePasswordReset;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class a85 implements vd {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class a85 extends gtc {
+    public static final int b = 0;
 
-    public a85(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    static {
+        gtc.h(new gtc());
     }
 
     @Override
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.presentFragment(new lkc(6, null));
-                return;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                return;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TLMethod_account_declinePasswordReset(), new xjc(twoStepVerificationActivity, (byte) 0));
-                return;
-            case 3:
-                twoStepVerificationActivity.d0();
-                return;
-            case 4:
-                twoStepVerificationActivity.A0();
-                return;
-            default:
-                twoStepVerificationActivity.A0();
-                return;
-        }
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rla rlaVar = (rla) view;
+        TLRPC.Chat chat = (TLRPC.Chat) htcVar.H;
+        rlaVar.h(chat.participants_count, chat);
+        rlaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        rla rlaVar = new rla(context, false, false, h8cVar, false);
+        rlaVar.setCellBackgroundVisible(false);
+        return rlaVar;
     }
 }

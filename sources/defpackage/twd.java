@@ -1,54 +1,36 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class twd extends BasePendingResult {
-    public rdd o;
-    public final boolean p;
-    public final sk9 q;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class twd {
+    public static final int a = 0;
 
-    public twd(sk9 sk9Var, boolean z) {
-        super(null);
-        this.q = sk9Var;
-        this.p = z;
+    static {
+        twd.class.getClassLoader();
     }
 
-    @Override
-    public final cp9 d(Status status) {
-        return new cwd(status, (byte) 1);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public abstract void n();
-
-    public final lsd o() {
-        rdd rddVar = this.o;
-        if (rddVar == null) {
-            rdd rddVar2 = new rdd(this, (byte) 6);
-            this.o = rddVar2;
-            return rddVar2;
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return rddVar;
+        throw new BadParcelableException(dg9.m(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((rk9) it2.next()).f();
-                }
-            } else {
-                throw j47.l(it);
-            }
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (rrd unused) {
-            a(new cwd(new Status(2100, null, null, null), (byte) 1));
-        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

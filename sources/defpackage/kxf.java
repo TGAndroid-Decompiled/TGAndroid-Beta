@@ -1,55 +1,26 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class kxf implements d6e {
-    public final WeakReference a;
-    public final wvf b = new wvf(this);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class kxf extends c4 implements vv9 {
+    public static final Parcelable.Creator<kxf> CREATOR = new psf((byte) 12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    public kxf(kqf kqfVar) {
-        this.a = new WeakReference(kqfVar);
+    @Override
+    public final Status a() {
+        return this.a;
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        kqf kqfVar = (kqf) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && kqfVar != null) {
-            kqfVar.a = null;
-            kqfVar.b = null;
-            kqfVar.c.i(null);
-            return true;
-        }
-        return cancel;
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof kce;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 1, this.a, i);
+        umf.p(parcel, 2, this.b);
+        umf.m(parcel, 3, this.c);
+        umf.s(parcel, r);
     }
 }

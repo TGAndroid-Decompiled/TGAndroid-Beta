@@ -1,72 +1,121 @@
 package defpackage;
 
+import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class tv7 implements Runnable {
-    public final byte a;
-    public final yv7 b;
-    public final TLRPC.Message c;
+import java.util.Collections;
+public final class tv7 implements xx7 {
+    public static final zq9 h;
+    public static final zq9 n;
+    public final vk4 a;
+    public final omd b;
+    public final xv7 c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public int f;
 
-    public tv7(yv7 yv7Var, TLRPC.Message message, byte b) {
-        this.a = b;
-        this.b = yv7Var;
-        this.c = message;
+    static {
+        bw4 bw4Var = b16.b;
+        Object[] objArr = {"video/av01", "video/3gpp", "video/avc", "video/hevc", "video/mp4v-es", "video/x-vnd.on2.vp9", "video/apv", "video/dolby-vision"};
+        ljf.a(8, objArr);
+        h = b16.o(8, objArr);
+        Object[] objArr2 = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb", "audio/opus", "audio/vorbis", "audio/raw", "audio/iamf"};
+        ljf.a(7, objArr2);
+        n = b16.o(7, objArr2);
+    }
+
+    public tv7(vk4 vk4Var) {
+        this.a = vk4Var;
+        omd omdVar = new omd((byte) 9);
+        this.b = omdVar;
+        this.c = new xv7(vk4Var, omdVar);
+        this.d = new ArrayList();
+        this.e = new ArrayList();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Message message = this.c;
-        yv7 yv7Var = this.b;
-        switch (b) {
-            case 0:
-                if (yv7Var.e(message, yv7.l(yv7Var.a))) {
-                    yv7Var.b.a(message);
-                    return;
-                } else {
-                    yv7Var.b(message, new tv7(yv7Var, message, (byte) 3));
-                    return;
+    public final void close() {
+        Exception exc;
+        boolean z;
+        try {
+            byte[] bArr = new byte[8];
+            int i = 7;
+            while (true) {
+                z = false;
+                if (i < 0) {
+                    break;
                 }
-            case 1:
-                yv7Var.getClass();
-                yv7Var.b(message, new tv7(yv7Var, message, (byte) 2));
-                return;
-            case 2:
-                ArrayList arrayList = yv7Var.i;
-                HashSet hashSet = yv7Var.e;
-                rt7 rt7Var = yv7Var.b;
-                String l = yv7.l(yv7Var.a);
-                if (yv7Var.e(message, l)) {
-                    rt7Var.a(message);
-                    return;
-                }
-                String a = yv7.a(message, l);
-                if (yv7Var.m((String) yv7Var.c.get(yv7.g(message)), l) && !yv7Var.f.contains(a) && !hashSet.contains(a)) {
-                    hashSet.add(a);
-                    arrayList.add(message);
-                    rt7Var.a(message);
-                    yv7Var.k = message.message.length() + yv7Var.k;
-                    if (arrayList.size() < 20 && yv7Var.k < 32000) {
-                        if (yv7Var.j == null) {
-                            hb7 hb7Var = new hb7(yv7Var, (byte) 20);
-                            yv7Var.j = hb7Var;
-                            bm.h3(hb7Var, 80L);
-                            return;
-                        }
-                        return;
-                    }
-                    hb7 hb7Var2 = yv7Var.j;
-                    if (hb7Var2 != null) {
-                        bm.r(hb7Var2);
-                    }
-                    yv7Var.c();
-                    return;
-                }
-                return;
-            default:
-                yv7Var.b.a(message);
-                return;
+                bArr[i] = 0;
+                i--;
+            }
+            if (bArr.length == 8) {
+                z = true;
+            }
+            alf.f(z);
+            this.c.b();
+            exc = null;
+        } catch (IOException e) {
+            exc = new Exception("Failed to finish writing data", e);
         }
+        try {
+            this.a.close();
+        } catch (IOException e2) {
+            if (exc == null) {
+                exc = new Exception("Failed to close output stream", e2);
+            } else {
+                j3e.e("Mp4Muxer", "Failed to close output stream", e2);
+            }
+        }
+        if (exc == null) {
+            return;
+        }
+        throw exc;
+    }
+
+    @Override
+    public final void g(ot7 ot7Var) {
+        alf.e("Unsupported metadata", wif.a(ot7Var));
+        this.b.b(ot7Var);
+    }
+
+    @Override
+    public final void h(int i, ByteBuffer byteBuffer, x31 x31Var) {
+        boolean z;
+        ArrayList arrayList = this.d;
+        boolean z2 = false;
+        if (i < arrayList.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.e("Track id is invalid", z);
+        byteBuffer.getClass();
+        int i2 = x31Var.b;
+        if (byteBuffer.remaining() == i2) {
+            z2 = true;
+        }
+        alf.f(z2);
+        mmc mmcVar = (mmc) arrayList.get(i);
+        try {
+            if (!this.e.contains(mmcVar)) {
+                this.c.h(mmcVar, byteBuffer, x31Var);
+                return;
+            }
+            throw null;
+        } catch (IOException e) {
+            throw new Exception("Failed to write sample for presentationTimeUs=" + x31Var.a + ", size=" + i2, e);
+        }
+    }
+
+    @Override
+    public final int k(ix4 ix4Var) {
+        int i = this.f;
+        this.f = i + 1;
+        mmc mmcVar = new mmc(i, ix4Var);
+        ArrayList arrayList = this.c.c;
+        arrayList.add(mmcVar);
+        Collections.sort(arrayList, new wv7((byte) 0));
+        this.d.add(mmcVar);
+        return i;
     }
 }

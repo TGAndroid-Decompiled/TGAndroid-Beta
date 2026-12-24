@@ -1,6 +1,8 @@
 package defpackage;
-public final class hwb extends p88 {
-    public hwb(String str) {
-        super(str, null, false, 1);
-    }
+public interface hwb {
+    void a0(long j, int i, tm8 tm8Var);
+
+    void h(boolean z);
+
+    boolean r(long j, int i, int i2, int i3, iwb iwbVar);
 }

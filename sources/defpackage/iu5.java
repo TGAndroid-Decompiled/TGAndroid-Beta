@@ -1,59 +1,72 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class iu5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class iu5 implements ot7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public iu5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
+    public iu5(String str, String str2, List list) {
         this.a = str;
-        this.e = i;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    }
+
+    @Override
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && iu5.class == obj.getClass()) {
+            iu5 iu5Var = (iu5) obj;
+            if (TextUtils.equals(this.a, iu5Var.a) && TextUtils.equals(this.b, iu5Var.b) && this.c.equals(iu5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
         if (str != null) {
-            fu5.z().D(this.a);
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return this.c.hashCode() + ((i3 + i2) * 31);
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = y50.k(j19.p(" [", str2, ", "), this.b, "]");
+        } else {
+            str = "";
         }
-        boolean l = fu5.z().l(this.a);
-        if (!fu5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof cd9) {
-                        ((cd9) drawable).y(false);
-                    } else if (drawable instanceof fn) {
-                        ((fn) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
+        return "HlsTrackMetadataEntry".concat(str);
     }
 
-    public iu5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    @Override
+    public final void b(y67 y67Var) {
     }
 }

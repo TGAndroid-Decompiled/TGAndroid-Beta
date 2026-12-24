@@ -1,60 +1,33 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class ocb extends gwc {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final pdb e;
+import android.widget.TextView;
+public final class ocb extends TextView {
+    public final float a;
 
-    public ocb(pdb pdbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = pdbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public ocb(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override
-    public final View d(int i) {
-        pdb pdbVar = this.e;
-        if (pdbVar.o0) {
-            return pdbVar.j0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
+    public final void onMeasure(int i, int i2) {
+        float measureText;
+        float f;
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f2 = this.a;
+            textPaint.setTextSize(f2);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f2 = (float) Math.floor((f2 * f) / measureText);
             }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return pdbVar.j0;
+            if (getTextSize() != f2) {
+                setTextSize(0, f2);
             }
-            i--;
         }
-        if (this.c && i == 0) {
-            return pdbVar.k0;
-        }
-        return this.d;
-    }
-
-    @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
+        super.onMeasure(i, i2);
     }
 }

@@ -1,40 +1,22 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class g13 implements FilenameFilter {
-    public final byte a;
+import android.view.ViewGroup;
+public final class g13 extends o8 {
+    public final l13 p;
 
-    public g13(byte b) {
-        this.a = b;
+    public g13(l13 l13Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = l13Var;
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
+    public final void dismiss() {
+        d(true);
+        p13 p13Var = this.p.a;
+        p13Var.k = null;
+        p13Var.K = false;
+        if (p13Var.R) {
+            p13Var.b();
         }
     }
 }

@@ -1,124 +1,124 @@
 package defpackage;
 
-import java.io.DataInputStream;
-import java.io.EOFException;
-public abstract class jq6 {
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_editMessage;
+public final class jq6 implements Runnable {
     public final byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public final sq6 b;
 
-    public jq6(r61 r61Var, jq6 jq6Var, String str) {
-        this.a = (byte) 0;
-        this.b = r61Var;
-        this.c = jq6Var;
-        this.d = str;
-        this.e = new DataInputStream(r61Var);
+    public jq6(sq6 sq6Var, byte b) {
+        this.a = b;
+        this.b = sq6Var;
     }
 
-    public void a(t4e t4eVar) {
-        t4eVar.v(this);
-    }
-
-    public final void b(jq6 jq6Var) {
-        jq6Var.g();
-        jq6Var.e(this);
-        jq6 jq6Var2 = (jq6) this.d;
-        if (jq6Var2 != null) {
-            jq6Var2.f = jq6Var;
-            jq6Var.e = jq6Var2;
-            this.d = jq6Var;
-            return;
-        }
-        this.c = jq6Var;
-        this.d = jq6Var;
-    }
-
-    public final iq6 c() {
-        nd9 nd9Var;
-        r61 r61Var = (r61) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        iq6 iq6Var = (iq6) this.f;
-        if (iq6Var != null) {
-            while (iq6Var.i() > 0) {
-                if (((nd9) ((r61) iq6Var.b)).skip(iq6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sq6 sq6Var = this.b;
+        switch (b) {
+            case 0:
+                sq6 sq6Var2 = this.b;
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                try {
+                    ArrayList arrayList4 = new ArrayList();
+                    ArrayList arrayList5 = new ArrayList();
+                    SQLiteCursor queryFinalized = sq6Var2.getMessagesStorage().b.queryFinalized("SELECT uid, mid, date, period, message, proximity FROM sharing_locations WHERE 1", new Object[0]);
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.longValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        obj.c = queryFinalized.intValue(2);
+                        obj.d = queryFinalized.intValue(3);
+                        obj.f = queryFinalized.intValue(5);
+                        obj.e = sq6Var2.currentAccount;
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(4);
+                        if (byteBufferValue != null) {
+                            fi7 fi7Var = new fi7(sq6Var2.currentAccount, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false), false, false);
+                            obj.h = fi7Var;
+                            et7.d(fi7Var.k, arrayList4, arrayList5, null);
+                            byteBufferValue.reuse();
+                        }
+                        arrayList.add(obj);
+                        boolean y = km3.y(obj.a);
+                        long j = obj.a;
+                        if (y) {
+                            if (!arrayList5.contains(Long.valueOf(-j))) {
+                                arrayList5.add(Long.valueOf(-obj.a));
+                            }
+                        } else if (km3.D(j) && !arrayList4.contains(Long.valueOf(obj.a))) {
+                            arrayList4.add(Long.valueOf(obj.a));
+                        }
+                    }
+                    queryFinalized.dispose();
+                    if (!arrayList5.isEmpty()) {
+                        sq6Var2.getMessagesStorage().R(TextUtils.join(",", arrayList5), arrayList3);
+                    }
+                    sq6Var2.getMessagesStorage().m0(arrayList4, arrayList2, false);
+                } catch (Exception e) {
+                    tk4.g(e, true);
                 }
-            }
-        }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        String str = new String(bArr, "ISO8859_1");
-        if (readInt == 1) {
-            nd9Var = new nd9(r61Var, 16L, dataInputStream.readLong() - 16);
-        } else {
-            nd9Var = new nd9(r61Var, 8L, readInt - 8);
-        }
-        iq6 iq6Var2 = new iq6(nd9Var, this, str, (byte) 0);
-        this.f = iq6Var2;
-        return iq6Var2;
-    }
-
-    public final iq6 d(String str) {
-        iq6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        vi6.l(ho4.q("atom type mismatch, expected ", str, ", got ", str2));
-        return null;
-    }
-
-    public void e(jq6 jq6Var) {
-        this.b = jq6Var;
-    }
-
-    public String f() {
-        return "";
-    }
-
-    public final void g() {
-        jq6 jq6Var = (jq6) this.e;
-        if (jq6Var != null) {
-            jq6Var.f = (jq6) this.f;
-        } else {
-            jq6 jq6Var2 = (jq6) this.b;
-            if (jq6Var2 != null) {
-                jq6Var2.c = (jq6) this.f;
-            }
-        }
-        jq6 jq6Var3 = (jq6) this.f;
-        if (jq6Var3 != null) {
-            jq6Var3.e = jq6Var;
-        } else {
-            jq6 jq6Var4 = (jq6) this.b;
-            if (jq6Var4 != null) {
-                jq6Var4.d = jq6Var;
-            }
-        }
-        this.b = null;
-        this.f = null;
-        this.e = null;
-    }
-
-    public String toString() {
-        switch (this.a) {
+                if (!arrayList.isEmpty()) {
+                    cn.g3(new xi5(sq6Var2, arrayList2, arrayList3, arrayList, (byte) 13));
+                    return;
+                }
+                return;
             case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
+                sq6Var.M.clear();
+                sq6Var.N.b();
+                sq6.s();
+                j38.e().k(290, new Object[0]);
+                return;
+            case 2:
+                sq6Var.L = 0L;
+                sq6Var.J.clear();
+                sq6Var.a.b();
+                sq6Var.b.clear();
+                sq6Var.s = null;
+                sq6Var.r(true);
+                return;
+            case 3:
+                sq6Var.O = Boolean.FALSE;
+                try {
+                    ((nc5) sq6Var.Q).a.d();
+                    sq6Var.p();
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
+            case 4:
+                sq6 f = sq6.f(sq6Var.getAccountInstance().a);
+                sq6Var.getNotificationCenter().a(f, 1);
+                sq6Var.getNotificationCenter().a(f, 7);
+                sq6Var.getNotificationCenter().a(f, 52);
+                return;
+            case 5:
+                ArrayList arrayList6 = sq6Var.b;
+                for (int i = 0; i < arrayList6.size(); i++) {
+                    rq6 rq6Var = (rq6) arrayList6.get(i);
+                    TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
+                    tLMethod_messages_editMessage.peer = sq6Var.getMessagesController().m1(rq6Var.a);
+                    tLMethod_messages_editMessage.id = rq6Var.b;
+                    TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
+                    tLMethod_messages_editMessage.media = tL_inputMediaGeoLive;
+                    tL_inputMediaGeoLive.stopped = true;
+                    tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+                    sq6Var.getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new kq6(sq6Var, (byte) 0));
+                }
+                arrayList6.clear();
+                sq6Var.a.b();
+                sq6Var.l(null, 2);
+                sq6Var.r(true);
+                cn.g3(new jq6(sq6Var, (byte) 1));
+                return;
             default:
-                return super.toString();
+                sq6Var.a(true);
+                return;
         }
-    }
-
-    public jq6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
     }
 }

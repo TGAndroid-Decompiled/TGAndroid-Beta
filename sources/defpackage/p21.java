@@ -1,31 +1,30 @@
 package defpackage;
-public final class p21 implements Runnable {
-    public final byte a;
-    public final f31 b;
+public final class p21 {
+    public final byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    public p21(f31 f31Var, byte b) {
-        this.a = b;
-        this.b = f31Var;
+    public p21(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        f31 f31Var = this.b;
-        switch (b) {
+    public final String toString() {
+        switch (this.a) {
             case 0:
-                f31Var.onExitTransitionStart();
-                return;
-            case 1:
-                f31Var.onEnterTransitionStart();
-                return;
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return xyb.i(sb, this.d, "}");
             default:
-                try {
-                    f31Var.performHapticFeedback(3, 2);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+                return super.toString();
         }
+    }
+
+    public p21() {
     }
 }

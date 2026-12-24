@@ -1,220 +1,262 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.f0;
-public final class re7 extends View {
-    public static final a73 M = new a73(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final float[][] N = {new float[]{0.17f, 0.56f, 0.37f}, new float[]{0.14f, 0.52f, 0.36f}};
-    public static final boolean[][] O = {new boolean[]{true, false}, new boolean[]{false, false}, new boolean[]{true, true}};
-    public static final float[][] P = {new float[]{0.255f, 0.745f}, new float[]{0.3f, 0.7f}, new float[]{0.275f, 0.715f}};
-    public final float[] E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public ValueAnimator K;
-    public int L;
-    public qe7 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final TextPaint e;
-    private final Path f;
-    public final RectF h;
-    public final RectF[] n;
-    public final float[] r;
-    public final String[] s;
-    public final float[] w;
-    public int x;
-    public final float[] y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class re7 extends LinearLayout {
+    public final yg0 a;
+    public final ac b;
+    public final TextView c;
+    public final le0 d;
+    public final h8c e;
+    public Drawable f;
+    public boolean h;
+    public boolean n;
 
-    public re7(Context context) {
+    public re7(Context context, h8c h8cVar) {
         super(context);
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new TextPaint(1);
-        this.f = new Path();
-        this.h = new RectF();
-        this.n = new RectF[3];
-        this.r = new float[8];
-        this.s = new String[3];
-        this.w = new float[3];
-        this.y = new float[3];
-        this.E = new float[3];
-        this.J = 1.0f;
-        this.L = -1;
-        int i = 0;
-        for (int i2 = 0; i2 < 3; i2++) {
-            this.n[i2] = new RectF();
-        }
-        this.e.setTextSize(bm.M(14.0f));
-        this.e.setTypeface(bm.o());
-        Paint paint = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.d.setStyle(style);
-        this.d.setStrokeWidth(bm.M(2.0f));
-        this.s[0] = wi6.M0(2131748139, null);
-        this.s[1] = wi6.M0(2131748135, null);
-        this.s[2] = wi6.M0(2131748137, null);
-        if (hqa.B0) {
-            i = 1;
-        } else if (hqa.E0) {
-            i = 2;
-        }
-        this.x = i;
-        this.y[i] = 1.0f;
-        this.F = -1.0f;
-        setFocusable(true);
+        this.h = false;
+        this.e = h8cVar;
+        setOrientation(0);
+        le0 le0Var = new le0((h8c) null);
+        this.d = le0Var;
+        le0Var.s(cn.M(18.0f));
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        yg0Var.setRoundRadius(cn.M(14.0f));
+        addView(yg0Var, mgf.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
+        ac acVar = new ac(context, (byte) 26);
+        this.b = acVar;
+        n9c.X(acVar, l8c.A6, h8cVar);
+        acVar.setTextSize(1, 15.0f);
+        acVar.setSingleLine(true);
+        acVar.setGravity(3);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        acVar.setEllipsize(truncateAt);
+        addView(acVar, mgf.t(-2, -2, 16, 12, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        n9c.X(textView, l8c.u6, h8cVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setSingleLine(true);
+        textView.setGravity(3);
+        textView.setEllipsize(truncateAt);
+        addView(textView, mgf.t(-2, -2, 16, 12, 0, 8, 0));
     }
 
-    public static float b(float f, long j, long j2) {
-        return j47.d(f - ((float) j), (float) j2, 1.0f, 0.0f);
-    }
-
-    public final int a(float f) {
-        for (int i = 0; i < 3; i++) {
-            float M2 = bm.M(6.0f);
-            RectF rectF = this.n[i];
-            if (f >= rectF.left - M2 && f <= rectF.right + M2) {
-                return i;
+    public final void a() {
+        this.b.setPadding(0, 0, 0, 0);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof rn) {
+                ((rn) drawable).o(this);
             }
-        }
-        return -1;
-    }
-
-    public final void c(int i) {
-        int[] iArr;
-        if (i != this.x) {
-            try {
-                performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            if (i >= 0 && i < 3 && i != this.x) {
-                ValueAnimator valueAnimator = this.K;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.K = null;
-                }
-                this.x = i;
-                int i2 = (this.F > 0.0f ? 1 : (this.F == 0.0f ? 0 : -1));
-                float[] fArr = this.y;
-                if (i2 < 0) {
-                    int i3 = 0;
-                    while (true) {
-                        float f = 1.0f;
-                        if (i3 >= 3) {
-                            break;
-                        }
-                        if (i3 != i) {
-                            f = 0.0f;
-                        }
-                        fArr[i3] = f;
-                        i3++;
-                    }
-                    this.J = 1.0f;
-                    this.F = -1.0f;
-                    invalidate();
-                } else {
-                    System.arraycopy(fArr, 0, this.E, 0, 3);
-                    this.H = this.F;
-                    this.I = this.G;
-                    this.J = 0.0f;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    this.K = ofFloat;
-                    ofFloat.setDuration(500L);
-                    this.K.setInterpolator(null);
-                    this.K.addUpdateListener(new hg6(this, (byte) 5));
-                    this.K.start();
-                }
-            }
-            qe7 qe7Var = this.a;
-            if (qe7Var != null) {
-                float centerX = this.n[i].centerX();
-                n2a n2aVar = (n2a) qe7Var;
-                ((re7) n2aVar.c).getLocationInWindow(new int[2]);
-                ((f0) n2aVar.b).e.D0(iArr[0] + centerX, i);
-            }
+            this.f = null;
+            invalidate();
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r50) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.re7.onDraw(android.graphics.Canvas):void");
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        super.dispatchDraw(canvas);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof rn) {
+                f = 24.0f;
+            } else {
+                f = 20.0f;
+            }
+            int M = cn.M(f);
+            if (this.f instanceof rn) {
+                f2 = -2.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            int M2 = cn.M(f2);
+            Drawable drawable2 = this.f;
+            ac acVar = this.b;
+            drawable2.setBounds(acVar.getLeft() + M2, ((acVar.getBottom() + acVar.getTop()) - M) / 2, acVar.getLeft() + M2 + M, ((acVar.getBottom() + acVar.getTop()) + M) / 2);
+            Drawable drawable3 = this.f;
+            if (drawable3 instanceof rn) {
+                ((rn) drawable3).p(System.currentTimeMillis());
+            }
+            this.f.draw(canvas);
+        }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        accessibilityNodeInfo.setClickable(true);
-        accessibilityNodeInfo.setText(wi6.M0(2131748140, null) + ", " + this.s[this.x]);
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float width = ((getWidth() - (bm.M(14.0f) << 1)) - (bm.M(12.0f) << 1)) / 3.0f;
-        float round = Math.round(0.66f * width);
-        for (int i5 = 0; i5 < 3; i5++) {
-            float v = nu9.v(width, bm.M(12.0f), i5, bm.M(14.0f));
-            this.n[i5].set(v, bm.M(10.0f), v + width, bm.M(10.0f) + round);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.n = true;
+        Drawable drawable = this.f;
+        if (drawable instanceof rn) {
+            ((rn) drawable).b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n = false;
+        Drawable drawable = this.f;
+        if (drawable instanceof rn) {
+            ((rn) drawable).o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.h) {
+            canvas.drawLine(cn.M(52.0f), getHeight() - 1, getWidth() - cn.M(8.0f), getHeight() - 1, l8c.h0);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, (int) (Math.round((((size - (bm.M(14.0f) << 1)) - (bm.M(12.0f) << 1)) / 3.0f) * 0.66f) + bm.M(10.0f) + bm.M(12.0f) + bm.M(28.0f) + bm.M(14.0f)));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(36.0f), 1073741824));
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            int a = a(motionEvent.getX());
-            this.L = a;
-            if (a < 0) {
-                return false;
-            }
-            return true;
-        } else if (actionMasked == 1) {
-            int a2 = a(motionEvent.getX());
-            if (a2 >= 0 && a2 == this.L) {
-                c(a2);
-            }
-            this.L = -1;
-            return true;
+    public void setChat(TLRPC.Chat chat) {
+        a();
+        ac acVar = this.b;
+        TextView textView = this.c;
+        yg0 yg0Var = this.a;
+        if (chat == null) {
+            acVar.setText("");
+            textView.setText("");
+            yg0Var.setImageDrawable(null);
+            return;
+        }
+        le0 le0Var = this.d;
+        le0Var.p(chat);
+        TLRPC.ChatPhoto chatPhoto = chat.photo;
+        if (chatPhoto != null && chatPhoto.photo_small != null) {
+            yg0Var.g(chat, le0Var);
         } else {
-            if (actionMasked == 3) {
-                this.L = -1;
-            }
-            if (this.L < 0) {
-                return false;
-            }
-            return true;
+            yg0Var.setImageDrawable(le0Var);
+        }
+        acVar.setText(chat.title);
+        String K = hh2.K(chat, false);
+        if (K != null) {
+            textView.setText("@".concat(K));
+        } else {
+            textView.setText("");
+        }
+        yg0Var.setVisibility(0);
+        textView.setVisibility(0);
+    }
+
+    public void setDivider(boolean z) {
+        if (z != this.h) {
+            this.h = z;
+            setWillNotDraw(!z);
+            invalidate();
         }
     }
 
-    @Override
-    public final boolean performClick() {
-        super.performClick();
-        c((this.x + 1) % 3);
-        return true;
+    public void setEmojiSuggestion(t57 t57Var) {
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        String str = t57Var.a;
+        if (str != null && str.startsWith("animated_")) {
+            try {
+                Drawable drawable = this.f;
+                if (drawable instanceof rn) {
+                    ((rn) drawable).o(this);
+                    this.f = null;
+                }
+                rn m = rn.m(hwc.w0, Long.parseLong(t57Var.a.substring(9)), null, 0);
+                this.f = m;
+                if (this.n) {
+                    m.b(this);
+                }
+            } catch (Exception unused) {
+                this.f = u24.g(t57Var.a);
+            }
+        } else {
+            this.f = u24.g(t57Var.a);
+        }
+        Drawable drawable2 = this.f;
+        ac acVar = this.b;
+        if (drawable2 == null) {
+            acVar.setPadding(0, 0, 0, 0);
+            StringBuilder sb = new StringBuilder();
+            sb.append(t57Var.a);
+            sb.append(":  ");
+            sb.append(t57Var.b);
+            acVar.setText(sb);
+            return;
+        }
+        acVar.setPadding(cn.M(22.0f), 0, 0, 0);
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(":  ");
+        sb2.append(t57Var.b);
+        acVar.setText(sb2);
     }
 
-    public void setDelegate(qe7 qe7Var) {
-        this.a = qe7Var;
+    public void setIsDarkTheme(boolean z) {
+        TextView textView = this.c;
+        ac acVar = this.b;
+        if (z) {
+            n9c.q(acVar);
+            n9c.q(textView);
+            acVar.setTextColor(-1);
+            textView.setTextColor(-4473925);
+            return;
+        }
+        int i = l8c.A6;
+        h8c h8cVar = this.e;
+        n9c.X(acVar, i, h8cVar);
+        n9c.X(textView, l8c.u6, h8cVar);
+    }
+
+    public void setText(String str) {
+        a();
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        this.b.setText(str);
+    }
+
+    public void setUser(TLRPC.User user) {
+        a();
+        ac acVar = this.b;
+        TextView textView = this.c;
+        yg0 yg0Var = this.a;
+        if (user == null) {
+            acVar.setText("");
+            textView.setText("");
+            yg0Var.setImageDrawable(null);
+            return;
+        }
+        le0 le0Var = this.d;
+        le0Var.q(user);
+        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+        if (userProfilePhoto != null && userProfilePhoto.photo_small != null) {
+            yg0Var.g(user, le0Var);
+        } else {
+            yg0Var.setImageDrawable(le0Var);
+        }
+        acVar.setText(uwc.r(user));
+        if (uwc.p(user) != null) {
+            textView.setText("@" + uwc.p(user));
+        } else {
+            textView.setText("");
+        }
+        yg0Var.setVisibility(0);
+        textView.setVisibility(0);
     }
 }

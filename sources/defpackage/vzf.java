@@ -1,18 +1,17 @@
 package defpackage;
-public interface vzf {
-    void a(Object obj);
 
-    boolean b(xxf xxfVar, xxf xxfVar2);
+import com.google.android.gms.common.api.Status;
+public final class vzf implements vv9 {
+    public final Status a;
+    public final rxd b;
 
-    void c(Object obj, Object obj2);
+    public vzf(Status status, rxd rxdVar) {
+        this.a = status;
+        this.b = rxdVar;
+    }
 
-    int d(xxf xxfVar);
-
-    int e(xxf xxfVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, yfe yfeVar);
-
-    xxf zzc();
+    @Override
+    public final Status a() {
+        return this.a;
+    }
 }

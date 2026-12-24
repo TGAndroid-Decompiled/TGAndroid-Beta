@@ -1,144 +1,90 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class lm8 extends ctc {
-    public final byte q0;
-    public final tw7 r0;
+import android.widget.FrameLayout;
+public final class lm8 extends FrameLayout {
+    public final byte a;
+    public final jn8 b;
 
-    public lm8(tw7 tw7Var, byte b) {
-        this.q0 = b;
-        this.r0 = tw7Var;
+    public lm8(jn8 jn8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = jn8Var;
     }
 
     @Override
-    public final void f0() {
-        byte b = this.q0;
-        tw7 tw7Var = this.r0;
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        float f = 1.0f;
+        jn8 jn8Var = this.b;
         switch (b) {
             case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.r1(false);
+                if (jn8Var.j2.getVisibility() == 0 && jn8Var.j2.getLayoutParams().width != (x = (int) (((jn8Var.e2.getX() + jn8Var.e2.getMeasuredWidth()) - jn8Var.j2.getX()) + cn.M(10.0f)))) {
+                    jn8Var.j2.getLayoutParams().width = x;
+                    jn8Var.j2.invalidate();
+                    jn8Var.j2.requestLayout();
                 }
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(false);
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
-            default:
-                super.f0();
-                ((SecretMediaViewer) tw7Var).V.a(false, true);
-                return;
-        }
-    }
-
-    @Override
-    public final void g0() {
-        byte b = this.q0;
-        tw7 tw7Var = this.r0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.r1(true);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(true);
-                    return;
-                }
-                return;
-            default:
-                super.g0();
-                ((SecretMediaViewer) tw7Var).V.a(true, true);
-                return;
-        }
-    }
-
-    @Override
-    public final void o0(long j) {
-        switch (this.q0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.r0;
-                if (photoViewer.s1) {
-                    photoViewer.C1(j);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(j);
-                    return;
-                }
-                return;
-            default:
-                super.o0(j);
-                return;
-        }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        bq8 f;
-        switch (this.q0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.r0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.O2();
-                if (!gp.w() && !photoViewer.r) {
-                    z = false;
-                }
-                s0(z);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    o94 o94Var = this.d;
-                    float f2 = 1.0f;
-                    if (o94Var != null && (f = o94Var.f()) != null) {
-                        f2 = f.a;
-                    }
-                    gp.B(f2);
-                    return;
-                }
-                return;
-            default:
-                super.onRenderedFirstFrame();
-                return;
-        }
-    }
-
-    @Override
-    public final void t0(boolean z) {
-        switch (this.q0) {
             case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.r0).V.a(z, true);
+                super.dispatchDraw(canvas);
+                if (jn8Var.h1 && jn8Var.v0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - jn8Var.v0.c()) - cn.M(6.0f), 0.0f);
+                    io ioVar = jn8Var.x0;
+                    if (!jn8Var.z0) {
+                        f = 0.0f;
+                    }
+                    float f2 = ioVar.f(false, f);
+                    canvas.scale(f2, f2, jn8Var.v0.c() / 2.0f, cn.M(20.0f));
+                    jp jpVar = jn8Var.v0;
+                    jpVar.C = 255;
+                    jpVar.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
                 return;
             default:
-                super.t0(z);
+                super.dispatchDraw(canvas);
+                if (jn8Var.h1 && jn8Var.u0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - jn8Var.u0.c()) - cn.M(6.0f), 0.0f);
+                    io ioVar2 = jn8Var.w0;
+                    if (!jn8Var.y0) {
+                        f = 0.0f;
+                    }
+                    float f3 = ioVar2.f(false, f);
+                    canvas.scale(f3, f3, jn8Var.u0.c() / 2.0f, cn.M(20.0f));
+                    jp jpVar2 = jn8Var.u0;
+                    jpVar2.C = 255;
+                    jpVar2.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void u0(float f) {
-        switch (this.q0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.r0).V8) {
-                    gp.B(f);
-                    return;
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        jn8 jn8Var = this.b;
+        switch (b) {
+            case 1:
+                if (drawable == jn8Var.v0 || super.verifyDrawable(drawable)) {
+                    return true;
                 }
-                return;
+                return false;
+            case 2:
+                if (drawable == jn8Var.u0 || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
             default:
-                super.u0(f);
-                return;
+                return super.verifyDrawable(drawable);
         }
     }
 }

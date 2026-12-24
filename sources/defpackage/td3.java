@@ -1,138 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-public final class td3 implements cb4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final vj2 f = new vj2(new tc3((byte) 12));
-    public static final vj2 h = new vj2(new tc3((byte) 13));
-    public gk9 a;
-    public gxf b = new gxf((byte) 17);
-    public boolean c;
-    public boolean d;
+public final class td3 implements tc3 {
+    public final vl4 a;
+    public final eg9 b;
+    public final s23 c;
+    public int f;
+    public dab g;
+    public final qra i;
+    public final omd l;
+    public final r39 d = new r39(new fd3(this, null, (byte) 0), (byte) 10);
+    public final wx7 e = new wx7();
+    public final ew6 h = new ew6((byte) 22);
+    public final d1c j = new d1c(new yc3(this, (byte) 1));
+    public final d1c k = new d1c(new yc3(this, (byte) 0));
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
-                return;
-            case 1:
-                arrayList.add(new h4());
-                return;
-            case 2:
-                arrayList.add(new ob(1));
-                return;
-            case 3:
-                arrayList.add(new kk(1));
-                return;
-            case 4:
-                za4 J = f.J(0);
-                if (J != null) {
-                    arrayList.add(J);
-                    return;
-                } else {
-                    arrayList.add(new zn4());
-                    return;
-                }
-            case 5:
-                arrayList.add(new dr4());
-                return;
-            case 6:
-                arrayList.add(new tt6(this.b, 0));
-                return;
-            case 7:
-                arrayList.add(new ip7(1));
-                return;
-            case 8:
-                gxf gxfVar = this.b;
-                int g = 512 | nv4.g(3);
-                jv5 jv5Var = lv5.b;
-                arrayList.add(new nv4(gxfVar, g, null, gk9.e, null));
-                arrayList.add(new qp7(this.b, 160));
-                return;
-            case 9:
-                arrayList.add(new Object());
-                return;
-            case 10:
-                arrayList.add(new t89());
-                return;
-            case 11:
-                if (this.a == null) {
-                    jv5 jv5Var2 = lv5.b;
-                    this.a = gk9.e;
-                }
-                arrayList.add(new jjc(1, 0, this.b, new w5c(0L), new qd(0, this.a, (byte) 6)));
-                return;
-            case 12:
-                ?? obj = new Object();
-                obj.c = (byte) 0;
-                obj.d = -1L;
-                obj.f = -1;
-                obj.g = -1L;
-                arrayList.add(obj);
-                return;
-            case 13:
-            default:
-                return;
-            case 14:
-                arrayList.add(new um5(this.c ? 1 : 0, (byte) 1));
-                return;
-            case 15:
-                za4 J2 = h.J(new Object[0]);
-                if (J2 != null) {
-                    arrayList.add(J2);
-                    return;
-                }
-                return;
-            case 16:
-                arrayList.add(new be0(0, this.b));
-                return;
-            case 17:
-                arrayList.add(new gn0((byte) 1));
-                return;
-            case 18:
-                arrayList.add(new ee0((byte) 1));
-                return;
-            case 19:
-                arrayList.add(new gn0((byte) 0));
-                return;
-            case 20:
-                arrayList.add(new um5(this.d ? 1 : 0, (byte) 0));
-                return;
-            case 21:
-                arrayList.add(new ee0((byte) 0));
-                return;
-        }
+    public td3(vl4 vl4Var, List list, eg9 eg9Var, s23 s23Var) {
+        this.a = vl4Var;
+        this.b = eg9Var;
+        this.c = s23Var;
+        this.i = new qra(this, list);
+        this.l = new omd(s23Var, new qd3(this, (byte) 0), new nl1(this, null, (byte) 5));
     }
 
     @Override
-    public final synchronized za4[] g(Uri uri, Map map) {
-        ArrayList arrayList;
-        String str;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        if (list != null && !list.isEmpty()) {
-            str = (String) list.get(0);
-        } else {
-            str = null;
+    public final Object a(q15 q15Var, y13 y13Var) {
+        wvc wvcVar = (wvc) y13Var.getContext().get(vrf.e);
+        if (wvcVar != null) {
+            wvcVar.a(this);
         }
-        int a = sze.a(str);
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = sze.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
-            }
-        }
-        return (za4[]) arrayList.toArray(new za4[0]);
+        return bje.c(new wvc(wvcVar, this), new ml1(this, q15Var, null, (byte) 1), y13Var);
+    }
+
+    public final java.lang.Object b(defpackage.y13 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.b(y13):java.lang.Object");
+    }
+
+    public final j46 c() {
+        return (j46) this.k.getValue();
+    }
+
+    public final java.lang.Object d(defpackage.vg7 r10, defpackage.y13 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.d(vg7, y13):java.lang.Object");
+    }
+
+    public final java.lang.Object e(defpackage.y13 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.e(y13):java.lang.Object");
+    }
+
+    public final java.lang.Object f(defpackage.y13 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.f(y13):java.lang.Object");
+    }
+
+    public final java.lang.Object g(boolean r10, defpackage.x13 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.g(boolean, x13):java.lang.Object");
+    }
+
+    @Override
+    public final iv4 getData() {
+        return this.d;
+    }
+
+    public final java.lang.Object h(boolean r11, defpackage.y13 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.h(boolean, y13):java.lang.Object");
+    }
+
+    public final java.lang.Object i(java.lang.Object r10, boolean r11, defpackage.y13 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.td3.i(java.lang.Object, boolean, y13):java.lang.Object");
     }
 }

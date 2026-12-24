@@ -1,63 +1,37 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class i3a implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class i3a extends ViewGroup {
+    public final int a;
+    public final j3a b;
 
-    public i3a(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public i3a(j3a j3aVar, Context context) {
+        super(context);
+        this.b = j3aVar;
+        this.a = cn.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    g7f.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) go7.b.get();
-                saf.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                go7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        l3a l3aVar = this.b.w;
+        int measuredWidth = l3aVar.getMeasuredWidth();
+        int measuredHeight = l3aVar.getMeasuredHeight();
+        int i5 = this.a;
+        l3aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        l3a l3aVar = this.b.w;
+        l3aVar.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
+        int measuredWidth = l3aVar.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), l3aVar.getMeasuredHeight());
     }
 }

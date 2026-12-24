@@ -1,289 +1,247 @@
 package defpackage;
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class n48 extends FrameLayout implements h0c {
-    public static final uxa J;
-    public static final uxa K;
-    public static final uxa L;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public final k0c H;
-    public float I;
-    public final RectF a;
-    public String b;
-    public final Paint c;
-    public final TextPaint d;
-    public final l1b e;
-    public float f;
-    public final l1b h;
-    public float n;
-    public final l1b r;
-    public float s;
-    public final float w;
-    public final float x;
-    public EditTextBoldCursor y;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+public final class n48 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
-    static {
-        uxa uxaVar = new uxa(new ut7((byte) 10), new ut7((byte) 11));
-        uxaVar.c = 100.0f;
-        J = uxaVar;
-        uxa uxaVar2 = new uxa(new ut7((byte) 12), new ut7((byte) 13));
-        uxaVar2.c = 100.0f;
-        K = uxaVar2;
-        uxa uxaVar3 = new uxa(new ut7((byte) 14), new ut7((byte) 15));
-        uxaVar3.c = 100.0f;
-        L = uxaVar3;
+    public n48(Context context) {
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
     }
 
-    public n48(Context context, k0c k0cVar) {
-        super(context);
-        this.a = new RectF();
-        this.b = "";
-        Paint paint = new Paint(1);
-        this.c = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        this.e = new l1b(this, J);
-        this.h = new l1b(this, K);
-        this.r = new l1b(this, L);
-        float max = Math.max(2, bm.M(0.5f));
-        this.w = max;
-        this.x = bm.M(1.6667f);
-        this.H = k0cVar;
-        setWillNotDraw(false);
-        textPaint.setTextSize(bm.M(16.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(max);
-        f();
-        setPadding(0, bm.M(6.0f), 0, 0);
-    }
-
-    public static void d(l1b l1bVar, float f) {
-        float f2 = f * 100.0f;
-        m1b m1bVar = l1bVar.m;
-        if (m1bVar != null && f2 == ((float) m1bVar.i)) {
-            return;
-        }
-        l1bVar.d();
-        m1b m1bVar2 = new m1b(f2);
-        m1bVar2.b(500.0f);
-        m1bVar2.a(1.0f);
-        m1bVar2.i = f2;
-        l1bVar.m = m1bVar2;
-        l1bVar.h();
-    }
-
-    private void setColor(int i) {
-        this.c.setColor(i);
-        invalidate();
-    }
-
-    public final void a(float f) {
-        d(this.r, f);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.B6));
-        hashSet.add(Integer.valueOf(p0c.C6));
-        hashSet.add(Integer.valueOf(p0c.k7));
-        hashSet.add(Integer.valueOf(p0c.e6));
-        hashSet.add(Integer.valueOf(p0c.f6));
-    }
-
-    public final void b(float f, float f2, boolean z) {
-        if (!z) {
-            this.f = f;
-            this.n = f2;
-            if (!this.E) {
-                float f3 = this.x;
-                float f4 = this.w;
-                this.c.setStrokeWidth(((f3 - f4) * f) + f4);
-            }
-            f();
-            return;
-        }
-        d(this.e, f);
-        d(this.h, f2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        float f;
-        float f2 = 0.0f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z2) {
-            f2 = 1.0f;
-        }
-        b(f, f2, true);
-    }
-
-    public final void e(EditTextBoldCursor editTextBoldCursor) {
-        this.y = editTextBoldCursor;
-        invalidate();
-    }
-
-    public final void f() {
-        float f;
-        int i = p0c.B6;
-        k0c k0cVar = this.H;
-        int u0 = p0c.u0(i, k0cVar);
-        int u02 = p0c.u0(p0c.C6, k0cVar);
-        float f2 = 0.0f;
-        if (this.E && !this.G) {
-            f = 0.0f;
-        } else {
-            f = this.n;
-        }
-        int f3 = fp2.f(f, u0, u02);
-        int i2 = p0c.k7;
-        this.d.setColor(fp2.f(this.s, f3, p0c.u0(i2, k0cVar)));
-        int u03 = p0c.u0(p0c.e6, k0cVar);
-        int u04 = p0c.u0(p0c.f6, k0cVar);
-        if (!this.E || this.G) {
-            f2 = this.f;
-        }
-        setColor(fp2.f(this.s, fp2.f(f2, u03, u04), p0c.u0(i2, k0cVar)));
-    }
-
-    public EditText getAttachedEditText() {
-        return this.y;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
+    public final void a(m48 m48Var) {
         boolean z;
-        float f3;
-        float f4;
-        float f5;
-        super.onDraw(canvas);
-        int i = p0c.B6;
-        k0c k0cVar = this.H;
-        int u0 = p0c.u0(i, k0cVar);
-        int u02 = p0c.u0(p0c.C6, k0cVar);
-        if (this.E && !this.G) {
-            f = 0.0f;
-        } else {
-            f = this.n;
+        ArrayDeque arrayDeque = m48Var.d;
+        ComponentName componentName = m48Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
         }
-        int f6 = fp2.f(f, u0, u02);
-        int i2 = p0c.k7;
-        int f7 = fp2.f(this.s, f6, p0c.u0(i2, k0cVar));
-        TextPaint textPaint = this.d;
-        textPaint.setColor(f7);
-        int u03 = p0c.u0(p0c.e6, k0cVar);
-        int u04 = p0c.u0(p0c.f6, k0cVar);
-        if (this.E && !this.G) {
-            f2 = 0.0f;
-        } else {
-            f2 = this.f;
+        if (!arrayDeque.isEmpty()) {
+            if (m48Var.b) {
+                z = true;
+            } else {
+                Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+                Context context = this.a;
+                boolean bindService = context.bindService(component, this, 33);
+                m48Var.b = bindService;
+                if (bindService) {
+                    m48Var.e = 0;
+                } else {
+                    Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                    context.unbindService(this);
+                }
+                z = m48Var.b;
+            }
+            if (z && m48Var.c != null) {
+                while (true) {
+                    k48 k48Var = (k48) arrayDeque.peek();
+                    if (k48Var == null) {
+                        break;
+                    }
+                    try {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Sending task " + k48Var);
+                        }
+                        k48Var.a(m48Var.c);
+                        arrayDeque.remove();
+                    } catch (DeadObjectException unused) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                        }
+                    } catch (RemoteException e) {
+                        Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+                    }
+                }
+                if (!arrayDeque.isEmpty()) {
+                    b(m48Var);
+                    return;
+                }
+                return;
+            }
+            b(m48Var);
         }
-        int f8 = fp2.f(this.s, fp2.f(f2, u03, u04), p0c.u0(i2, k0cVar));
-        Paint paint = this.c;
-        paint.setColor(f8);
-        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - bm.M(1.75f));
-        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
-        EditTextBoldCursor editTextBoldCursor = this.y;
-        if ((editTextBoldCursor == null || editTextBoldCursor.length() != 0 || !TextUtils.isEmpty(this.y.getHint())) && !this.E && !this.F) {
-            z = false;
-        } else {
-            z = true;
-        }
-        boolean z2 = z;
-        if (z2) {
-            float f9 = 1.0f - this.n;
-            paddingTop += (textSize - paddingTop) * f9;
-            f3 = f9 * this.I;
-        } else {
-            f3 = 0.0f;
-        }
-        float f10 = paddingTop;
-        float strokeWidth = paint.getStrokeWidth();
-        float f11 = 0.75f;
-        if (z2) {
-            f11 = ho4.z(1.0f, this.n, 0.25f, 0.75f);
-        }
-        float f12 = f11;
-        float measureText = textPaint.measureText(this.b) * f12;
-        canvas.save();
-        RectF rectF = this.a;
-        rectF.set(bm.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - bm.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
-        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
-        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        canvas.restore();
-        float M = bm.M(10.0f) + getPaddingLeft();
-        float paddingTop2 = getPaddingTop() + strokeWidth;
-        float width = ((getWidth() - strokeWidth) - getPaddingRight()) - bm.M(6.0f);
-        float f13 = (measureText / 2.0f) + M;
-        float M2 = ((M + measureText) + bm.M(10.0f)) - f13;
-        if (z2) {
-            f4 = this.n;
-        } else {
-            f4 = 1.0f;
-        }
-        canvas.drawLine((M2 * f4) + f13, paddingTop2, width, paddingTop2, paint);
-        float M3 = f13 + bm.M(4.0f);
-        float f14 = M - M3;
-        if (z2) {
-            f5 = this.n;
-        } else {
-            f5 = 1.0f;
-        }
-        canvas.drawLine(M, paddingTop2, (f14 * f5) + M3, paddingTop2, paint);
-        canvas.save();
-        canvas.scale(f12, f12, bm.M(18.0f) + getPaddingLeft(), f10);
-        canvas.drawText(this.b, bm.M(14.0f) + getPaddingLeft() + f3, f10, textPaint);
-        canvas.restore();
     }
 
-    public void setForceForceUseCenter(boolean z) {
-        this.E = z;
-        this.G = z;
-        invalidate();
-    }
-
-    public void setForceUseCenter(boolean z) {
-        this.E = z;
-        invalidate();
-    }
-
-    public void setForceUseCenter2(boolean z) {
-        this.F = z;
-    }
-
-    public void setLeftPadding(float f) {
-        this.I = f;
-        invalidate();
-    }
-
-    public void setText(String str) {
-        this.b = str;
-        invalidate();
-    }
-
-    public void updateColors() {
-        try {
-            f();
-        } catch (Exception e) {
-            zf4.g(e, true);
+    public final void b(m48 m48Var) {
+        ComponentName componentName = m48Var.a;
+        ArrayDeque arrayDeque = m48Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
         }
+        int i = m48Var.e;
+        int i2 = i + 1;
+        m48Var.e = i2;
+        if (i2 > 6) {
+            Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + m48Var.e + " retries");
+            arrayDeque.clear();
+            return;
+        }
+        int i3 = (1 << i) * 1000;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+        }
+        handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        kx5 kx5Var = null;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return false;
+                    }
+                    m48 m48Var = (m48) this.c.get((ComponentName) message.obj);
+                    if (m48Var != null) {
+                        a(m48Var);
+                        return true;
+                    }
+                } else {
+                    m48 m48Var2 = (m48) this.c.get((ComponentName) message.obj);
+                    if (m48Var2 != null) {
+                        if (m48Var2.b) {
+                            this.a.unbindService(this);
+                            m48Var2.b = false;
+                        }
+                        m48Var2.c = null;
+                        return true;
+                    }
+                }
+            } else {
+                l48 l48Var = (l48) message.obj;
+                ComponentName componentName = l48Var.a;
+                IBinder iBinder = l48Var.b;
+                m48 m48Var3 = (m48) this.c.get(componentName);
+                if (m48Var3 != null) {
+                    int i2 = jx5.a;
+                    if (iBinder != null) {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface(kx5.g);
+                        if (queryLocalInterface != null && (queryLocalInterface instanceof kx5)) {
+                            kx5Var = (kx5) queryLocalInterface;
+                        } else {
+                            ?? obj = new Object();
+                            obj.a = iBinder;
+                            kx5Var = obj;
+                        }
+                    }
+                    m48Var3.c = kx5Var;
+                    m48Var3.e = 0;
+                    a(m48Var3);
+                    return true;
+                }
+            }
+        } else {
+            k48 k48Var = (k48) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (o48.c) {
+                if (string != null) {
+                    if (!string.equals(o48.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
+                            }
+                        }
+                        o48.e = hashSet2;
+                        o48.d = string;
+                    }
+                }
+                hashSet = o48.e;
+            }
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName2 = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName2 + ", not adding listener record.");
+                        } else {
+                            hashSet3.add(componentName2);
+                        }
+                    }
+                }
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName3 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName3)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName3);
+                        }
+                        this.c.put(componentName3, new m48(componentName3));
+                    }
+                }
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        m48 m48Var4 = (m48) entry.getValue();
+                        if (m48Var4.b) {
+                            this.a.unbindService(this);
+                            m48Var4.b = false;
+                        }
+                        m48Var4.c = null;
+                        it2.remove();
+                    }
+                }
+            }
+            for (m48 m48Var5 : this.c.values()) {
+                m48Var5.d.add(k48Var);
+                a(m48Var5);
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
+        }
+        this.b.obtainMessage(1, new l48(componentName, iBinder)).sendToTarget();
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+        }
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

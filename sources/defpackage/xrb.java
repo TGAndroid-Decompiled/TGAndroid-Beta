@@ -1,178 +1,68 @@
 package defpackage;
 
-import android.graphics.RenderEffect;
-import android.graphics.RuntimeShader;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.ArrayList;
-public final class xrb extends t43 {
-    public final ArrayList b;
-    public final RuntimeShader c;
-    public RenderEffect d;
-    public int e;
-    public int f;
-    public int g;
-    public float h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
+public final class xrb implements Runnable {
+    public final byte a;
+    public final bsb b;
+    public final sj7 c;
 
-    public xrb(View view) {
-        super(view);
-        this.b = new ArrayList();
-        this.i = new float[7];
-        this.j = new float[7];
-        this.k = new float[7];
-        this.l = new float[7];
-        RuntimeShader e = gc.e(bm.z2(null, 2131624240));
-        this.c = e;
-        h(true);
-        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
+    public xrb(bsb bsbVar, sj7 sj7Var, byte b) {
+        this.a = b;
+        this.b = bsbVar;
+        this.c = sj7Var;
     }
 
-    public final void h(boolean z) {
-        RoundedCorner roundedCorner;
-        RoundedCorner roundedCorner2;
-        RoundedCorner roundedCorner3;
-        RoundedCorner roundedCorner4;
-        float f;
-        float radius;
-        float f2;
-        View view = (View) this.a;
-        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - bm.p) <= 0.01f) {
-            return;
-        }
-        RuntimeShader runtimeShader = this.c;
-        int width = view.getWidth();
-        this.f = width;
-        int height = view.getHeight();
-        this.g = height;
-        runtimeShader.setFloatUniform("size", width, height);
-        RuntimeShader runtimeShader2 = this.c;
-        float f3 = bm.p;
-        this.h = f3;
-        runtimeShader2.setFloatUniform("density", f3);
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            roundedCorner4 = null;
-            roundedCorner = null;
-            roundedCorner2 = null;
-            roundedCorner3 = null;
-        } else {
-            roundedCorner = rootWindowInsets.getRoundedCorner(0);
-            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
-            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
-            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
-        }
-        RuntimeShader runtimeShader3 = this.c;
-        float f4 = 0.0f;
-        if (roundedCorner4 != null && (view == view.getRootView() || bm.n <= 0)) {
-            f = roundedCorner4.getRadius();
-        } else {
-            f = 0.0f;
-        }
-        if (roundedCorner2 == null) {
-            radius = 0.0f;
-        } else {
-            radius = roundedCorner2.getRadius();
-        }
-        if (roundedCorner3 != null && (view == view.getRootView() || bm.n <= 0)) {
-            f2 = roundedCorner3.getRadius();
-        } else {
-            f2 = 0.0f;
-        }
-        if (roundedCorner != null) {
-            f4 = roundedCorner.getRadius();
-        }
-        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
-    }
-
-    public final void i() {
-        RenderEffect renderEffect;
-        boolean z;
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        View view = (View) this.a;
-        ArrayList arrayList = this.b;
-        boolean z5 = false;
-        if (!arrayList.isEmpty()) {
-            boolean z6 = true;
-            if (this.e != Math.min(7, arrayList.size())) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.e = Math.min(7, arrayList.size());
-            int i = 0;
-            while (true) {
-                int i2 = this.e;
-                fArr = this.l;
-                fArr2 = this.k;
-                fArr3 = this.j;
-                fArr4 = this.i;
-                if (i >= i2) {
-                    break;
+    @Override
+    public final void run() {
+        xrb xrbVar;
+        byte b = this.a;
+        sj7 sj7Var = this.c;
+        bsb bsbVar = this.b;
+        switch (b) {
+            case 0:
+                sj7Var.a(bsbVar.d1);
+                return;
+            default:
+                bsbVar.getClass();
+                try {
+                    try {
+                        asb asbVar = bsbVar.d1;
+                        asb asbVar2 = asbVar;
+                        if (asbVar == null) {
+                            ?? obj = new Object();
+                            bsbVar.d1 = obj;
+                            asbVar2 = obj;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(bsbVar.L.getAbsolutePath());
+                        int r = MediaController.r(mediaExtractor, false);
+                        mediaExtractor.selectTrack(r);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            asbVar2.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            asbVar2.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        bsbVar.d1 = bsbVar.d1;
+                        xrbVar = new xrb(bsbVar, sj7Var, (byte) 0);
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        bsbVar.d1 = bsbVar.d1;
+                        xrbVar = new xrb(bsbVar, sj7Var, (byte) 0);
+                    }
+                    cn.g3(xrbVar);
+                    return;
+                } catch (Throwable th) {
+                    bsbVar.d1 = bsbVar.d1;
+                    cn.g3(new xrb(bsbVar, sj7Var, (byte) 0));
+                    throw th;
                 }
-                wrb wrbVar = (wrb) arrayList.get(i);
-                if (!z && Math.abs(fArr4[i] - wrbVar.d) <= 0.001f) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                float f = wrbVar.d;
-                float f2 = wrbVar.c;
-                float f3 = wrbVar.b;
-                float f4 = wrbVar.a;
-                fArr4[i] = f;
-                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
-                    z3 = false;
-                } else {
-                    z3 = true;
-                }
-                fArr3[i] = f4;
-                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                fArr2[i] = f3;
-                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                fArr[i] = f2;
-                i++;
-            }
-            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - bm.p) <= 0.01f) {
-                z6 = false;
-            }
-            if (z6) {
-                this.c.setIntUniform("count", this.e);
-                this.c.setFloatUniform("t", fArr4);
-                this.c.setFloatUniform("centerX", fArr3);
-                this.c.setFloatUniform("centerY", fArr2);
-                this.c.setFloatUniform("intensity", fArr);
-                h(false);
-                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
-            }
-            z5 = z6;
-        }
-        if (arrayList.isEmpty()) {
-            renderEffect = null;
-        } else {
-            renderEffect = this.d;
-        }
-        view.setRenderEffect(renderEffect);
-        if (z5) {
-            view.invalidate();
         }
     }
 }

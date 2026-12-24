@@ -1,60 +1,77 @@
 package defpackage;
-public final class b92 implements Runnable {
-    public final byte a;
-    public final l92 b;
 
-    public b92(l92 l92Var, byte b) {
-        this.a = b;
-        this.b = l92Var;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class b92 implements CameraView.CameraViewDelegate {
+    public final ChatAttachAlertPhotoLayout a;
+
+    public b92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        l92 l92Var = this.b;
-        switch (b) {
-            case 0:
-                l92 l92Var2 = this.b;
-                l92Var2.W(true, 2147483646, 0, 0L, false);
-                fe7 fe7Var = l92Var2.l0;
-                if (fe7Var != null) {
-                    fe7Var.f(false);
-                    l92Var2.l0 = null;
-                    return;
+    public final void onCameraInit() {
+        int i;
+        float f;
+        int i2;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.G0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
+        i92 i92Var = chatAttachAlertPhotoLayout.h0;
+        if (i92Var != null && i92Var.getCameraSession() != null) {
+            String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
+            String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
+            if (currentFlashMode != null && nextFlashMode != null) {
+                int i3 = 4;
+                if (currentFlashMode.equals(nextFlashMode)) {
+                    for (int i4 = 0; i4 < 2; i4++) {
+                        imageViewArr[i4].setVisibility(4);
+                        imageViewArr[i4].setAlpha(0.0f);
+                        imageViewArr[i4].setTranslationY(0.0f);
+                    }
+                } else {
+                    ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
+                    for (int i5 = 0; i5 < 2; i5++) {
+                        ImageView imageView2 = imageViewArr[i5];
+                        if (i5 == 0) {
+                            i = 0;
+                        } else {
+                            i = 4;
+                        }
+                        imageView2.setVisibility(i);
+                        ImageView imageView3 = imageViewArr[i5];
+                        if (i5 == 0 && chatAttachAlertPhotoLayout.q0) {
+                            f = 1.0f;
+                        } else {
+                            f = 0.0f;
+                        }
+                        imageView3.setAlpha(f);
+                        imageViewArr[i5].setTranslationY(0.0f);
+                    }
                 }
-                return;
-            case 1:
-                l92 l92Var3 = this.b;
-                l92Var3.W(false, 0, 0, 0L, false);
-                fe7 fe7Var2 = l92Var3.l0;
-                if (fe7Var2 != null) {
-                    fe7Var2.f(true);
-                    l92Var3.l0 = null;
-                    return;
+                if (chatAttachAlertPhotoLayout.h0.isFrontface()) {
+                    i2 = 2131230933;
+                } else {
+                    i2 = 2131230934;
                 }
-                return;
-            case 2:
-                if (!znc.h(l92Var.J).p()) {
-                    new lv8(l92Var.d.k1, l92Var.getContext(), l92Var.J, 43, true).show();
-                    return;
+                imageView.setImageResource(i2);
+                if (chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera()) {
+                    i3 = 0;
                 }
-                return;
-            case 3:
-                if (l92Var.a0 && l92Var.c0 == null && l92Var.d0 == 0) {
-                    l92Var.q0();
-                    return;
+                imageView.setVisibility(i3);
+                if (!chatAttachAlertPhotoLayout.q0) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    chatAttachAlertPhotoLayout.g0 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, View.ALPHA, 0.0f, 1.0f));
+                    chatAttachAlertPhotoLayout.g0.setDuration(180L);
+                    chatAttachAlertPhotoLayout.g0.addListener(new q01(this, (byte) 21));
+                    chatAttachAlertPhotoLayout.g0.start();
                 }
-                return;
-            case 4:
-                mt9 mt9Var = l92Var.L;
-                if (mt9Var != null) {
-                    mt9Var.setSendEnabled(l92Var.K.Q3());
-                    return;
-                }
-                return;
-            default:
-                l92Var.y0();
-                return;
+            }
         }
     }
 }

@@ -1,31 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
-public final class gga implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class gga extends AnimatorListenerAdapter {
     public final byte a;
-    public final pia b;
-    public final TL_update.TL_updateNewMessage c;
+    public final jt8 b;
 
-    public gga(pia piaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public gga(jt8 jt8Var, byte b) {
         this.a = b;
-        this.b = piaVar;
-        this.c = tL_updateNewMessage;
+        this.b = jt8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        pia piaVar = this.b;
+        jt8 jt8Var = this.b;
         switch (b) {
             case 0:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
-            case 1:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) jt8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                gt8 gt8Var = secretMediaViewer.c0;
+                gt8Var.o0 = false;
+                if (gt8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) gt8Var.r0.getLayoutParams()).topMargin = gt8Var.p0;
+                    gt8Var.p0 = -1;
+                    gt8Var.requestLayout();
+                    return;
+                }
                 return;
             default:
-                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                ((SecretMediaViewer) jt8Var.b).b0.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                gt8 gt8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = gt8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(gt8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
                 return;
         }
     }

@@ -1,42 +1,30 @@
 package defpackage;
-public final class je6 extends y1 {
-    public final he6 a;
-    public boolean b;
-    public int c;
 
-    public je6(he6 he6Var) {
-        this.a = he6Var;
+import android.animation.ValueAnimator;
+import org.telegram.ui.LaunchActivity;
+public final class je6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final LaunchActivity b;
+
+    public je6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final boolean b(ql0 ql0Var) {
-        if (!(ql0Var instanceof oe6)) {
-            return false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.J1;
+                launchActivity.y0.invalidate();
+                return;
+            default:
+                String str2 = LaunchActivity.J1;
+                launchActivity.getClass();
+                launchActivity.E0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override
-    public final ql0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final an2 h(ps3 ps3Var) {
-        if (ps3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return an2.a(ps3Var.b);
     }
 }

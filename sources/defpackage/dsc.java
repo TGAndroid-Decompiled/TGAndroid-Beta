@@ -1,352 +1,271 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.AbstractSerializedData;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.RLottieNative;
-public final class dsc {
-    public boolean A;
-    public TLRPC.Document B;
-    public Object C;
-    public RLottieNative D;
-    public float E;
-    public float F;
-    public Bitmap G;
-    public Matrix H;
-    public View I;
-    public Canvas J;
-    public fn K;
-    public boolean L;
-    public Canvas M;
-    public TL_stories.MediaArea N;
-    public TLRPC.MessageMedia O;
-    public fbd P;
-    public float Q;
-    public long R;
-    public long S;
-    public long T;
-    public long U;
-    public long V;
-    public long W;
-    public int[] X;
-    public int Y;
-    public int Z;
-    public byte a;
-    public ld6 a0;
-    public byte b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public String j;
-    public ArrayList k;
-    public int l;
-    public int m;
-    public b68 n;
-    public String o;
-    public int p;
-    public int q;
-    public int r;
-    public float s;
-    public String t;
-    public ov6 u;
-    public float v;
-    public float w;
-    public float x;
-    public float y;
-    public float z;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class dsc implements RequestDelegate {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public dsc(AbstractSerializedData abstractSerializedData, boolean z, boolean z2) {
-        b68 b68Var;
-        int readInt32;
-        this.j = "";
-        this.k = new ArrayList();
-        this.t = "";
-        this.v = 1.0f;
-        this.a = abstractSerializedData.readByte(z2);
-        this.b = abstractSerializedData.readByte(z2);
-        this.c = abstractSerializedData.readFloat(z2);
-        this.d = abstractSerializedData.readFloat(z2);
-        this.e = abstractSerializedData.readFloat(z2);
-        this.f = abstractSerializedData.readFloat(z2);
-        this.g = abstractSerializedData.readFloat(z2);
-        this.j = abstractSerializedData.readString(z2);
-        int readInt322 = abstractSerializedData.readInt32(z2);
-        for (int i = 0; i < readInt322; i++) {
-            TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-            abstractSerializedData.readInt32(z2);
-            tL_messageEntityCustomEmoji.readParams(abstractSerializedData, z2);
-            this.k.add(tL_messageEntityCustomEmoji);
-        }
-        this.l = abstractSerializedData.readInt32(z2);
-        this.m = abstractSerializedData.readInt32(z2);
-        this.q = abstractSerializedData.readInt32(z2);
-        this.r = abstractSerializedData.readInt32(z2);
-        this.p = abstractSerializedData.readInt32(z2);
-        String readString = abstractSerializedData.readString(z2);
-        this.o = readString;
-        b68 b68Var2 = b68.e;
-        ld6 ld6Var = null;
-        if (readString != null && !TextUtils.isEmpty(readString)) {
-            List a = b68.a();
-            for (int i2 = 0; i2 < a.size(); i2++) {
-                b68Var = (b68) a.get(i2);
-                if (b68Var != null && TextUtils.equals(readString, b68Var.a)) {
-                    break;
-                }
-            }
-        }
-        b68Var = null;
-        this.n = b68Var;
-        this.v = abstractSerializedData.readFloat(z2);
-        this.w = abstractSerializedData.readFloat(z2);
-        this.x = abstractSerializedData.readFloat(z2);
-        this.y = abstractSerializedData.readFloat(z2);
-        this.z = abstractSerializedData.readFloat(z2);
-        if (z) {
-            int readInt323 = abstractSerializedData.readInt32(z2);
-            if (readInt323 == 1450380236) {
-                this.B = null;
-            } else {
-                this.B = TLRPC.Document.TLdeserialize(abstractSerializedData, readInt323, z2);
-            }
-        }
+    public dsc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
+    }
+
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        if (b == 3) {
-            this.Q = abstractSerializedData.readFloat(z2);
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            this.O = TLRPC.MessageMedia.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            if (abstractSerializedData.remaining() > 0 && abstractSerializedData.readInt32(z2) == -559038737) {
-                String readString2 = abstractSerializedData.readString(z2);
-                TLRPC.MessageMedia messageMedia = this.O;
-                if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-                    ((TLRPC.TL_messageMediaVenue) messageMedia).emoji = readString2;
-                }
-            }
-        } else if (b == 7) {
-            this.Q = abstractSerializedData.readFloat(z2);
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            int readInt324 = abstractSerializedData.readInt32(z2);
-            if (-625858389 != readInt324) {
-                int i3 = ld6.j;
-            } else {
-                ld6Var = new ld6();
-            }
-            this.a0 = (ld6) TLObject.TLdeserialize(ld6.class, ld6Var, abstractSerializedData, readInt324, z2);
-        } else if (b == 4) {
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-        } else if (b == 5) {
-            this.R = abstractSerializedData.readInt64(z2);
-            this.S = abstractSerializedData.readInt64(z2);
-            this.T = abstractSerializedData.readInt64(z2);
-            this.U = abstractSerializedData.readInt64(z2);
-        } else if (b != 11 && b != 10) {
-            if (b == 2) {
-                this.t = abstractSerializedData.readString(z2);
-                if (abstractSerializedData.readInt32(z2) == 1151577037) {
-                    ov6 ov6Var = new ov6();
-                    this.u = ov6Var;
-                    ov6Var.readParams(abstractSerializedData, z2);
-                }
-            } else if (b == 8 && abstractSerializedData.readInt32(z2) == 132805945) {
-                ?? tLObject = new TLObject();
-                tLObject.a = abstractSerializedData.readDouble(false);
-                tLObject.b = abstractSerializedData.readDouble(false);
-                tLObject.c = abstractSerializedData.readString(false);
-                tLObject.d = abstractSerializedData.readFloat(false);
-                this.P = tLObject;
-            }
-        } else {
-            this.V = abstractSerializedData.readInt64(z2);
-            this.W = abstractSerializedData.readInt64(z2);
-            if (this.a == 11 && (readInt32 = abstractSerializedData.readInt32(z2)) > 0 && readInt32 <= 4096) {
-                this.X = new int[readInt32];
-                for (int i4 = 0; i4 < readInt32; i4++) {
-                    this.X[i4] = abstractSerializedData.readInt32(z2);
-                }
-            }
-            this.a = (byte) 11;
-        }
-    }
-
-    public final dsc a() {
-        dsc dscVar = new dsc();
-        dscVar.a = this.a;
-        dscVar.b = this.b;
-        dscVar.c = this.c;
-        dscVar.d = this.d;
-        dscVar.e = this.e;
-        dscVar.f = this.f;
-        dscVar.g = this.g;
-        dscVar.i = this.i;
-        dscVar.j = this.j;
-        if (this.k != null) {
-            ArrayList arrayList = new ArrayList();
-            dscVar.k = arrayList;
-            arrayList.addAll(this.k);
-        }
-        dscVar.l = this.l;
-        dscVar.m = this.m;
-        dscVar.n = this.n;
-        dscVar.o = this.o;
-        dscVar.p = this.p;
-        dscVar.q = this.q;
-        dscVar.r = this.r;
-        dscVar.s = this.s;
-        dscVar.v = this.v;
-        dscVar.w = this.w;
-        dscVar.x = this.x;
-        dscVar.y = this.y;
-        dscVar.z = this.z;
-        dscVar.B = this.B;
-        dscVar.C = this.C;
-        dscVar.D = this.D;
-        dscVar.E = this.E;
-        dscVar.F = this.F;
-        dscVar.G = this.G;
-        dscVar.I = this.I;
-        dscVar.J = this.J;
-        dscVar.K = this.K;
-        dscVar.M = this.M;
-        dscVar.N = this.N;
-        dscVar.O = this.O;
-        dscVar.Q = this.Q;
-        dscVar.Y = this.Y;
-        dscVar.Z = this.Z;
-        dscVar.R = this.R;
-        dscVar.U = this.U;
-        dscVar.S = this.S;
-        dscVar.T = this.T;
-        dscVar.V = this.V;
-        dscVar.W = this.W;
-        dscVar.X = this.X;
-        dscVar.a0 = this.a0;
-        dscVar.P = this.P;
-        return dscVar;
-    }
-
-    public final void b(AbstractSerializedData abstractSerializedData, boolean z) {
-        String str;
-        int i;
-        abstractSerializedData.writeByte(this.a);
-        abstractSerializedData.writeByte(this.b);
-        abstractSerializedData.writeFloat(this.c);
-        abstractSerializedData.writeFloat(this.d);
-        abstractSerializedData.writeFloat(this.e);
-        abstractSerializedData.writeFloat(this.f);
-        abstractSerializedData.writeFloat(this.g);
-        abstractSerializedData.writeString(this.j);
-        abstractSerializedData.writeInt32(this.k.size());
-        for (int i2 = 0; i2 < this.k.size(); i2++) {
-            ((csc) this.k.get(i2)).serializeToStream(abstractSerializedData);
-        }
-        abstractSerializedData.writeInt32(this.l);
-        abstractSerializedData.writeInt32(this.m);
-        abstractSerializedData.writeInt32(this.q);
-        abstractSerializedData.writeInt32(this.r);
-        abstractSerializedData.writeInt32(this.p);
-        b68 b68Var = this.n;
-        if (b68Var == null) {
-            str = this.o;
-            if (str == null) {
-                str = "";
-            }
-        } else {
-            str = b68Var.a;
-        }
-        abstractSerializedData.writeString(str);
-        abstractSerializedData.writeFloat(this.v);
-        abstractSerializedData.writeFloat(this.w);
-        abstractSerializedData.writeFloat(this.x);
-        abstractSerializedData.writeFloat(this.y);
-        abstractSerializedData.writeFloat(this.z);
-        if (z) {
-            TLRPC.Document document = this.B;
-            if (document == null) {
-                abstractSerializedData.writeInt32(1450380236);
-            } else {
-                document.serializeToStream(abstractSerializedData);
-            }
-        }
-        byte b = this.a;
-        if (b == 3) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            TLRPC.MessageMedia messageMedia = this.O;
-            if (messageMedia.provider == null) {
-                messageMedia.provider = "";
-            }
-            if (messageMedia.venue_id == null) {
-                messageMedia.venue_id = "";
-            }
-            if (messageMedia.venue_type == null) {
-                messageMedia.venue_type = "";
-            }
-            messageMedia.serializeToStream(abstractSerializedData);
-            TLRPC.MessageMedia messageMedia2 = this.O;
-            if ((messageMedia2 instanceof TLRPC.TL_messageMediaVenue) && ((TLRPC.TL_messageMediaVenue) messageMedia2).emoji != null) {
-                abstractSerializedData.writeInt32(-559038737);
-                abstractSerializedData.writeString(((TLRPC.TL_messageMediaVenue) this.O).emoji);
+        final TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.B0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(xo6.M0(2131747393, null), null);
+                                    String M0 = xo6.M0(2131745651, null);
+                                    ef efVar = alertDialog$Builder.a;
+                                    efVar.V = M0;
+                                    efVar.X = xo6.M0(2131745625, null);
+                                    twoStepVerificationActivity2.showDialog(efVar, new fr8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.L0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = xo6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = xo6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = xo6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = xo6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.J0(xo6.M0(2131745651, null), xo6.a0("ResetPasswordWait", null, 2131745650, G));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.L0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
-            abstractSerializedData.writeInt32(1450380236);
-        } else if (b == 7) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            this.a0.serializeToStream(abstractSerializedData);
-        } else if (b == 4) {
-            this.N.serializeToStream(abstractSerializedData);
-        } else if (b == 5) {
-            abstractSerializedData.writeInt64(this.R);
-            abstractSerializedData.writeInt64(this.S);
-            abstractSerializedData.writeInt64(this.T);
-            abstractSerializedData.writeInt64(this.U);
-        } else if (b == 11) {
-            abstractSerializedData.writeInt64(this.V);
-            abstractSerializedData.writeInt64(this.W);
-            int[] iArr = this.X;
-            if (iArr != null && iArr.length <= 4096) {
-                i = iArr.length;
-            } else {
-                i = 0;
-            }
-            abstractSerializedData.writeInt32(i);
-            for (int i3 = 0; i3 < i; i3++) {
-                abstractSerializedData.writeInt32(this.X[i3]);
-            }
-        } else if (b == 2) {
-            abstractSerializedData.writeString(this.t);
-            ov6 ov6Var = this.u;
-            if (ov6Var != null) {
-                ov6Var.serializeToStream(abstractSerializedData);
-            } else {
-                abstractSerializedData.writeInt32(1450380236);
-            }
-        } else if (b == 8) {
-            if (this.P == null) {
-                abstractSerializedData.writeInt32(-559038737);
+            case 1:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.n0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
-            abstractSerializedData.writeInt32(132805945);
-            this.P.serializeToStream(abstractSerializedData);
+            case 2:
+                twoStepVerificationActivity.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.n0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                twoStepVerificationActivity.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.n0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                twoStepVerificationActivity.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.n0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 5:
+                twoStepVerificationActivity.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.n0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.B0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(xo6.M0(2131747393, null), null);
+                                    String M0 = xo6.M0(2131745651, null);
+                                    ef efVar = alertDialog$Builder.a;
+                                    efVar.V = M0;
+                                    efVar.X = xo6.M0(2131745625, null);
+                                    twoStepVerificationActivity2.showDialog(efVar, new fr8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.L0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = xo6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = xo6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = xo6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = xo6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.J0(xo6.M0(2131745651, null), xo6.a0("ResetPasswordWait", null, 2131745650, G));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.L0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    public dsc() {
-        this.j = "";
-        this.k = new ArrayList();
-        this.t = "";
-        this.v = 1.0f;
     }
 }

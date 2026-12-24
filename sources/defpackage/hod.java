@@ -1,44 +1,94 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class hod extends l0g {
-    public final transient kqd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+public final class hod implements apd {
+    public final t13 a;
+    public final String b;
+    public final wod c;
+    public final h8c d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public bpd h;
+    public int n;
+    public boolean r;
 
-    public hod(kqd kqdVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = kqdVar;
-        this.n = objArr;
-        this.r = true;
+    public hod(t13 t13Var, int i, TLRPC.BotInlineResult botInlineResult, h8c h8cVar) {
+        this.a = t13Var;
+        this.d = h8cVar;
+        String w = ood.w(i, botInlineResult);
+        this.b = w;
+        this.c = ood.h(w);
     }
 
-    @Override
-    public final int c(Object[] objArr) {
-        return l().c(objArr);
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        wod wodVar = this.c;
+        if (wodVar != null && (i = this.n) > 0) {
+            int min = Math.min(ood.c(this.b, wodVar, i), cn.M(320.0f));
+            float M = cn.M(yxa.U0);
+            canvas.save();
+            canvas.translate(f, f2);
+            this.f.rewind();
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, this.n, min);
+            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+            canvas.clipPath(this.f);
+            Paint paint = this.e;
+            paint.setColor(l8c.u0(l8c.lb, this.d) | (-16777216));
+            canvas.drawRect(rectF, paint);
+            bpd bpdVar = this.h;
+            if (bpdVar != null && bpdVar.c(canvas, this.n)) {
+                this.a.postInvalidateOnAnimation();
+            }
+            canvas.restore();
+        }
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public final void c(int i) {
+        wod wodVar = this.c;
+        if (wodVar != null && i > 0) {
+            this.n = i;
+            wodVar.m(i);
+            if (!this.r) {
+                this.r = true;
+                wodVar.k(hpd.a(this.d, true));
+                bpd bpdVar = this.h;
+                if (bpdVar == null) {
+                    bpdVar = new bpd(this, cn.p);
+                    this.h = bpdVar;
+                }
+                bpdVar.b(wodVar);
+                this.h.q(true);
+                ood.u(wodVar);
             }
         }
-        return false;
     }
 
     @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
+    public final void h() {
+        this.a.invalidate();
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void k() {
+        t13 t13Var = this.a;
+        t13Var.requestLayout();
+        t13Var.invalidate();
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void b(boolean z) {
+    }
+
+    @Override
+    public final void setCursor(String str) {
     }
 }

@@ -1,94 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zz extends tbb {
-    public final f00 n0;
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.ConnectionsManager;
+public final class zz implements f7b {
+    public final byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    public zz(f00 f00Var, Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.n0 = f00Var;
+    public zz(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override
-    public final boolean d(float f) {
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
+            }
+        } else if (this.c >= i2) {
             return false;
         }
-        f00 f00Var = this.n0;
-        Context context = f00Var.getContext();
-        Activity X = bm.X(context);
-        e R = LaunchActivity.R();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, f00Var.H0, context);
-        String M0 = wi6.M0(2131750257, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = wi6.a0(null, null, 2131750256, Integer.valueOf(f00Var.c2.d.gifts_per_round));
-        b00 b00Var = new b00(context, f00Var.H0, o40.e(context, 2131232790));
-        b00Var.setTextSize(1, 18.0f);
-        r1c.X(b00Var, p0c.d5, f00Var.H0);
-        r1c.l(b00Var, 34, p0c.Gi, f00Var.H0);
-        b00Var.setHintText(wi6.M0(2131750255, null));
-        b00Var.setFocusable(true);
-        b00Var.setInputType(2);
-        b00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        r1c.F(b00Var, p0c.e6, p0c.f6, p0c.j7, f00Var.H0);
-        b00Var.setImeOptions(268435462);
-        b00Var.setBackgroundDrawable(null);
-        b00Var.l1 = bm.M(24.0f);
-        b00Var.setPadding(bm.M(24.0f), bm.M(6.0f), 0, bm.M(6.0f));
-        b00Var.addTextChangedListener(new c00(f00Var, viewArr, (byte) 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(b00Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        deVar.a = bm.M(300.0f);
-        alertDialog$Builder.j(wi6.M0(2131750259, null), new o(f00Var, b00Var, (byte) 15));
-        alertDialog$Builder.g(wi6.M0(2131752564, null), new sz((byte) 0));
-        de[] deVarArr = {deVar};
-        if (R != null) {
-            bm.Y2(X, R.getClassGuid());
-        }
-        deVarArr[0].setOnDismissListener(new xf(b00Var, R, X, (byte) 2));
-        deVarArr[0].setOnShowListener(new ch(b00Var, (byte) 1));
-        deVarArr[0].show();
-        View d = deVarArr[0].d(-1);
-        viewArr[0] = d;
-        d.setAlpha(0.6f);
-        deVarArr[0].k0 = false;
-        b00Var.setSelection(b00Var.getText().length());
         return true;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - bm.M(48.0f)) {
-            return false;
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            if (b != 3) {
+                return 14;
+            }
+            return 16;
         }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
+        return 15;
     }
 
-    @Override
-    public final void e(int i) {
-        this.n0.W0(i);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                String str = ayc.a;
+                int i = this.c;
+                sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return xyb.i(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
     }
 
-    @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.W0(i);
+    public zz(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    public zz(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

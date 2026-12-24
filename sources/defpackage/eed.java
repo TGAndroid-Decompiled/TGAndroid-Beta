@@ -1,178 +1,215 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class eed implements za4 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final w5c b;
-    public final gxf d;
-    public final boolean e;
-    public bb4 f;
-    public int h;
-    public final m88 c = new m88();
-    public byte[] g = new byte[1024];
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Scroller;
+public final class eed extends jp9 {
+    public za a;
+    public za c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public final ied j;
+    public final e92 b = new e92(this);
+    public final g8d i = new g8d(this, (byte) 10);
 
-    public eed(String str, w5c w5cVar, gxf gxfVar, boolean z) {
-        this.a = str;
-        this.b = w5cVar;
-        this.d = gxfVar;
-        this.e = z;
+    public eed(ied iedVar) {
+        this.j = iedVar;
+    }
+
+    public static int d(di6 di6Var, int i) {
+        View m = di6Var.m(i);
+        if (m != null) {
+            return new int[]{0, gp9.y(m) - di6Var.E()}[1];
+        }
+        if (i < di6Var.K0()) {
+            return -1073741824;
+        }
+        return 1073741823;
     }
 
     @Override
-    public final int b(ab4 ab4Var, b31 b31Var) {
-        String n;
-        int length;
-        this.f.getClass();
-        int i2 = (int) ((sd3) ab4Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            if (i2 != -1) {
-                length = i2;
-            } else {
-                length = bArr.length;
+    public final boolean a(int i, int i2) {
+        int minFlingVelocity;
+        int i3;
+        int i4;
+        boolean z = this.f;
+        if (z) {
+            if (z) {
+                this.d = true;
             }
-            bArr = Arrays.copyOf(bArr, (length * 3) / 2);
-            this.g = bArr;
-        }
-        int i4 = this.h;
-        int read = ((sd3) ab4Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        m88 m88Var = new m88(this.g);
-        fed.d(m88Var);
-        String n2 = m88Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (!TextUtils.isEmpty(n2)) {
-                if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                    Matcher matcher2 = i.matcher(n2);
-                    if (matcher2.find()) {
-                        Matcher matcher3 = j.matcher(n2);
-                        if (matcher3.find()) {
-                            String group = matcher2.group(1);
-                            group.getClass();
-                            j3 = fed.c(group);
-                            String group2 = matcher3.group(1);
-                            group2.getClass();
-                            long parseLong = Long.parseLong(group2);
-                            String str = spc.a;
-                            j2 = spc.b0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
+            gp9 layoutManager = this.a.getLayoutManager();
+            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof di6))) {
+                e7b e7bVar = new e7b(this, this.a.getContext());
+                if (this.c != null && this.f && Math.abs(i2) >= cn.M(600.0f)) {
+                    ied iedVar = this.j;
+                    if (iedVar.B0()) {
+                        if (i2 > 0) {
+                            i4 = 1;
                         } else {
-                            throw p88.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
+                            i4 = -1;
                         }
-                    } else {
-                        throw p88.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                    }
-                }
-                n2 = m88Var.n(StandardCharsets.UTF_8);
-            } else {
-                while (true) {
-                    String n3 = m88Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    } else if (fed.a.matcher(n3).matches()) {
-                        do {
-                            n = m88Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
+                        yuc z0 = iedVar.z0();
+                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || z0 == null || !z0.canScrollVertically(-1))) {
+                            int[] h = h(layoutManager);
+                            if (i4 > 0) {
+                                int length = h.length;
+                                for (int i5 = 0; i5 < length; i5++) {
+                                    i3 = h[i5];
+                                    if (d((di6) layoutManager, i3) > cn.M(2.0f)) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
+                                    if (d((di6) layoutManager, h[length2]) < (-cn.M(2.0f))) {
+                                        i3 = h[length2];
+                                        break;
+                                    }
+                                }
                             }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher4 = ded.a.matcher(n3);
-                        if (matcher4.matches()) {
-                            matcher = matcher4;
-                            break;
                         }
                     }
                 }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
+                i3 = -1;
+                if (i3 != -1) {
+                    e7bVar.a = i3;
+                    layoutManager.v0(e7bVar);
+                    return true;
                 }
-                String group3 = matcher.group(1);
-                group3.getClass();
-                long c = fed.c(group3);
-                String str2 = spc.a;
-                long b = this.b.b(spc.b0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                wec g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                m88 m88Var2 = this.c;
-                m88Var2.L(i6, bArr2);
-                g.e(this.h, m88Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
+            }
+        }
+        return false;
+    }
+
+    public final void b(za zaVar) {
+        za zaVar2 = this.c;
+        if (zaVar2 != null) {
+            zaVar2.removeCallbacks(this.i);
+        }
+        this.c = zaVar;
+        za zaVar3 = this.a;
+        if (zaVar3 != zaVar) {
+            e92 e92Var = this.b;
+            if (zaVar3 != null) {
+                zaVar3.w0(e92Var);
+                this.a.setOnFlingListener(null);
+            }
+            this.a = zaVar;
+            if (zaVar != null) {
+                if (zaVar.getOnFlingListener() == null) {
+                    this.a.l(e92Var);
+                    this.a.setOnFlingListener(this);
+                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
+                    g();
+                    return;
+                }
+                w5c.h("An instance of OnFlingListener already set.");
             }
         }
     }
 
-    @Override
-    public final boolean c(ab4 ab4Var) {
-        sd3 sd3Var = (sd3) ab4Var;
-        sd3Var.d(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        m88 m88Var = this.c;
-        m88Var.L(6, bArr);
-        if (fed.a(m88Var)) {
-            return true;
+    public final void c() {
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        za zaVar = this.c;
+        if (zaVar != null) {
+            zaVar.removeCallbacks(this.i);
         }
-        sd3Var.d(this.g, 6, 3, false);
-        m88Var.L(9, this.g);
-        return fed.a(m88Var);
     }
 
-    @Override
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override
-    public final List e() {
-        jv5 jv5Var = lv5.b;
-        return gk9.e;
-    }
-
-    @Override
-    public final void f(bb4 bb4Var) {
-        if (this.e) {
-            bb4Var = new sl4(bb4Var, this.d);
+    public final View e(gp9 gp9Var) {
+        za zaVar;
+        ied iedVar;
+        yuc z0;
+        int abs;
+        View view = null;
+        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((z0 = (iedVar = this.j).z0()) == null || z0.getScrollState() == 0) && this.d)) {
+            this.d = false;
+            if (iedVar.B0()) {
+                int i = Integer.MAX_VALUE;
+                for (int i2 : h(gp9Var)) {
+                    View m = gp9Var.m(i2);
+                    if (m != null && (abs = Math.abs(new int[]{0, gp9.y(m) - gp9Var.E()}[1])) < i) {
+                        view = m;
+                        i = abs;
+                    }
+                }
+            }
         }
-        this.f = bb4Var;
-        bb4Var.u0(new zd0(-9223372036854775807L));
+        return view;
     }
 
-    public final wec g(long j2) {
-        wec r0 = this.f.r0(0, 3);
-        hs4 hs4Var = new hs4();
-        hs4Var.s = yn7.n("text/vtt");
-        hs4Var.d = this.a;
-        hs4Var.x = j2;
-        m0c.v(hs4Var, r0);
-        this.f.j0();
-        return r0;
+    public final void f(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            c();
+            this.e = true;
+            this.g = motionEvent.getX();
+            this.h = motionEvent.getY();
+        } else if (actionMasked == 3) {
+            c();
+        } else if (actionMasked == 2 || actionMasked == 1) {
+            float abs = Math.abs(motionEvent.getX() - this.g);
+            float abs2 = Math.abs(motionEvent.getY() - this.h);
+            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f = z;
+            if (!z) {
+                this.d = false;
+            }
+            if (actionMasked == 1) {
+                this.e = false;
+            }
+        }
     }
 
-    @Override
-    public final za4 a() {
-        return this;
+    public final void g() {
+        gp9 layoutManager;
+        View e;
+        za zaVar = this.a;
+        if (zaVar != null && (layoutManager = zaVar.getLayoutManager()) != null && (e = e(layoutManager)) != null) {
+            int[] iArr = {0, gp9.y(e) - layoutManager.E()};
+            int i = iArr[0];
+            if (i == 0 && iArr[1] == 0) {
+                return;
+            }
+            this.a.C0(i, iArr[1], null);
+        }
     }
 
-    @Override
-    public final void release() {
+    public final int[] h(gp9 gp9Var) {
+        za zaVar;
+        int A = gp9Var.A() - 1;
+        ied iedVar = this.j;
+        int i = -1;
+        if (iedVar.g0 && iedVar.f0 != null && (zaVar = this.c) != null && zaVar.j3 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.j3.H.size()) {
+                    htc G = this.c.j3.G(i2);
+                    if (G != null && G.c == iedVar.f0) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (i > 0 && i < A) {
+            return new int[]{0, i, A};
+        }
+        return new int[]{0, A};
     }
 }

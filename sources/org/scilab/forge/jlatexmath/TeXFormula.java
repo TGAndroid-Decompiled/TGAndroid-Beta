@@ -119,10 +119,10 @@ public class TeXFormula {
                     teXIcon.isColored = teXEnvironment.isColored;
                     return teXIcon;
                 }
-                cub.b("A size is required. Use setStyle()");
+                w5c.h("A size is required. Use setStyle()");
                 return null;
             }
-            cub.b("A style is required. Use setStyle()");
+            w5c.h("A style is required. Use setStyle()");
             return null;
         }
 
@@ -137,7 +137,7 @@ public class TeXFormula {
                 this.interLineSpacing = Float.valueOf(f);
                 return this;
             }
-            cub.b("Cannot set inter line spacing without having specified a width!");
+            w5c.h("Cannot set inter line spacing without having specified a width!");
             return null;
         }
 
@@ -149,7 +149,7 @@ public class TeXFormula {
                 this.isMaxWidth = z;
                 return this;
             }
-            cub.b("Cannot set 'isMaxWidth' without having specified a width!");
+            w5c.h("Cannot set 'isMaxWidth' without having specified a width!");
             return null;
         }
 

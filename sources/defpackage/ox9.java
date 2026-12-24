@@ -1,104 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
-public final class ox9 extends z2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+import android.text.Editable;
+public interface ox9 {
+    void F1(px9 px9Var);
 
-    public ox9(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i >= 0) {
-            if (i <= objArr.length) {
-                this.b = objArr.length;
-                this.d = i;
-                return;
-            }
-            StringBuilder m = nu9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            m.append(objArr.length);
-            throw new IllegalArgumentException(m.toString().toString());
-        }
-        ila.j(nu9.k(i, "ring buffer filled size should not be negative but it is "));
-        throw null;
-    }
+    boolean L(px9 px9Var);
 
-    @Override
-    public final int c() {
-        return this.d;
-    }
+    boolean N1(boolean z);
 
-    @Override
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i >= 0 && i < i2) {
-            return this.a[(this.c + i) % this.b];
-        }
-        xu3.e(o40.i(i, i2, "index: ", ", size: "));
-        return null;
-    }
+    void Y0(CharSequence charSequence);
 
-    public final void i() {
-        if (20 <= this.d) {
-            int i = this.c;
-            int i2 = this.b;
-            int i3 = (i + 20) % i2;
-            Object[] objArr = this.a;
-            if (i > i3) {
-                Arrays.fill(objArr, i, i2, (Object) null);
-                Arrays.fill(objArr, 0, i3, (Object) null);
-            } else {
-                Arrays.fill(objArr, i, i3, (Object) null);
-            }
-            this.c = i3;
-            this.d -= 20;
-            return;
-        }
-        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
-    }
+    void a(px9 px9Var);
 
-    @Override
-    public final Iterator iterator() {
-        return new nx9(this);
-    }
+    boolean g();
 
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
+    void t(int i, int i2);
 
-    @Override
-    public final Object[] toArray() {
-        return toArray(new Object[c()]);
-    }
+    boolean v0(px9 px9Var);
+
+    void v1(Editable editable);
+
+    void w0();
+
+    void x(px9 px9Var, int i, int i2);
 }

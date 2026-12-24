@@ -1,32 +1,20 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
 public abstract class mu2 {
-    public final String a;
-    public String b;
-    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
-
-    public mu2(String str) {
-        this.a = str;
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
     }
 
-    public final void a(Runnable runnable) {
-        this.c.addIfAbsent(runnable);
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
     }
 
-    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
-
-    public abstract boolean c(SharedPreferences.Editor editor);
-
-    public abstract void d(SharedPreferences sharedPreferences);
-
-    public final String e() {
-        String str = this.b;
-        if (str != null) {
-            return str;
-        }
-        return this.a;
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

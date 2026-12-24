@@ -1,55 +1,122 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-public abstract class ah0 implements x93 {
-    private da3 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<ufc> listeners = new ArrayList<>(1);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ah0 extends Drawable implements Drawable.Callback {
+    public static int[] s;
+    public final Context a;
+    public final jp b;
+    public Drawable c;
+    public Drawable d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public ah0(boolean z) {
-        this.isNetwork = z;
+    public ah0(Context context) {
+        this.a = context;
+        jp jpVar = new jp(false, false, false);
+        this.b = jpVar;
+        jpVar.x(cn.r1("fonts/rcondensedbold.ttf"));
+        jpVar.n(0.2f, 160L, m93.h);
+        jpVar.w(cn.M(10.0f));
+        jpVar.b = 17;
+        jpVar.setCallback(this);
+        jpVar.U = true;
+        if (s != null) {
+            return;
+        }
+        s = new int[]{2131232616, 2131232617, 2131232620, 2131232621, 2131232624, 2131232625, 2131232628, 2131232629, 2131232632, 2131232633, 2131232636, 2131232637, 2131232640, 2131232641, 2131232644, 2131232645, 2131232648, 2131232649, 2131232614, 2131232615, 2131232618, 2131232619, 2131232622, 2131232623, 2131232626, 2131232627, 2131232630, 2131232631, 2131232634, 2131232635, 2131232638, 2131232639, 2131232642, 2131232643, 2131232646, 2131232647, 2131232650, 2131232651};
     }
 
     @Override
-    public final void addTransferListener(ufc ufcVar) {
-        ufcVar.getClass();
-        if (!this.listeners.contains(ufcVar)) {
-            this.listeners.add(ufcVar);
-            this.listenerCount++;
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.d;
+        if (drawable != null && this.c != null) {
+            drawable.draw(canvas);
+            this.c.draw(canvas);
+            canvas.save();
+            canvas.translate(getBounds().exactCenterX(), getBounds().exactCenterY());
+            this.b.draw(canvas);
+            canvas.restore();
         }
-    }
-
-    public final void bytesTransferred(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah0.bytesTransferred(int):void");
     }
 
     @Override
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
     }
 
-    public final void transferEnded() {
-        da3 da3Var = this.dataSpec;
-        String str = spc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((bd3) this.listeners.get(i)).g(da3Var, this.isNetwork);
-        }
-        this.dataSpec = null;
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
     }
 
-    public final void transferInitializing(da3 da3Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+        }
+        Drawable drawable2 = this.d;
+        if (drawable2 != null) {
+            drawable2.setBounds(getBounds());
         }
     }
 
-    public final void transferStarted(da3 da3Var) {
-        this.dataSpec = da3Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((bd3) this.listeners.get(i)).h(da3Var, this.isNetwork);
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        int p = or2.p(this.e, i);
+        if (this.e != p) {
+            this.e = p;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setColorFilter(p, PorterDuff.Mode.MULTIPLY);
+                invalidateSelf();
+            }
         }
+        int p2 = or2.p(this.f, i);
+        if (this.f != p2) {
+            this.f = p2;
+            if (this.c != null) {
+                this.d.setColorFilter(p2, PorterDuff.Mode.MULTIPLY);
+                invalidateSelf();
+            }
+        }
+        int p3 = or2.p(this.h, i);
+        if (this.h != p3) {
+            this.h = p3;
+            this.b.v(p3, false);
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

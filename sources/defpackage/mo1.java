@@ -1,57 +1,39 @@
 package defpackage;
-public final class mo1 implements Runnable {
+public final class mo1 implements cyc {
     public final byte a;
-    public final g16 b;
+    public final yx1 b;
 
-    public mo1(g16 g16Var, byte b) {
+    public mo1(yx1 yx1Var, byte b) {
         this.a = b;
-        this.b = g16Var;
+        this.b = yx1Var;
     }
 
     @Override
-    public final void run() {
+    public final Object run() {
         byte b = this.a;
-        g16 g16Var = this.b;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                g16Var.s();
-                return;
-            case 1:
-                g16Var.s();
-                return;
-            case 2:
-                g16Var.s();
-                return;
-            case 3:
-                z06 z06Var = g16Var.m;
-                if (z06Var != null) {
-                    bm.x1(z06Var.getContentView());
-                    return;
-                }
-                return;
-            case 4:
-                z06 z06Var2 = g16Var.m;
-                if (z06Var2 != null) {
-                    bm.x1(z06Var2.getContentView());
-                    return;
-                }
-                return;
-            case 5:
-                z06 z06Var3 = g16Var.m;
-                if (z06Var3 != null) {
-                    bm.x1(z06Var3.getContentView());
-                    return;
-                }
-                return;
-            case 6:
-                g16Var.s();
-                return;
-            case 7:
-                g16Var.s();
-                return;
+                return yx1Var.getSimpleMenuOverlay();
             default:
-                g16Var.v();
-                return;
+                if (ol6.e(65536) && t7c.c()) {
+                    t7c t7cVar = yx1Var.C0;
+                    if (t7cVar == null || t7cVar.e) {
+                        if (yx1Var.getParentActivity() != null && t7c.c() && yx1Var.E0 != null && yx1Var.q1 != null) {
+                            t7c t7cVar2 = yx1Var.C0;
+                            if (t7cVar2 != null) {
+                                cn.F2(t7cVar2);
+                            }
+                            t7c t7cVar3 = new t7c(yx1Var.getParentActivity(), new dl1(yx1Var, r1, (byte) 5));
+                            yx1Var.C0 = t7cVar3;
+                            t7c[] t7cVarArr = {t7cVar3};
+                            lw1 lw1Var = yx1Var.q1;
+                            lw1Var.addView(t7cVar3, lw1Var.indexOfChild(yx1Var.E0) + 1, mgf.c(-1.0f, -1));
+                        }
+                    }
+                    return yx1Var.C0;
+                }
+                return null;
         }
     }
 }

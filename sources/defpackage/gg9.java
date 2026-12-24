@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class gg9 extends AnimatorListenerAdapter {
-    public final fg9 a;
-    public final hg9 b;
+import android.graphics.PointF;
+public final class gg9 {
+    public final String a;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    public gg9(hg9 hg9Var, fg9 fg9Var) {
-        this.b = hg9Var;
-        this.a = fg9Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        fg9 fg9Var = this.a;
-        fg9Var.setLayerType(0, null);
-        this.b.d.removeView(fg9Var);
+    public gg9(String str, PointF[] pointFArr) {
+        this.a = str;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
+        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

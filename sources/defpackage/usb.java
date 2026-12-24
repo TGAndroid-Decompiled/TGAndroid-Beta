@@ -1,367 +1,275 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FilterInputStream;
-import java.io.InputStream;
-import java.io.StringReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.a;
-import org.xml.sax.Attributes;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
-public abstract class usb {
-    public static final double[] a = new double[128];
-    public static final Pattern b;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+public final class usb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    static {
-        int i = 0;
-        while (true) {
-            double[] dArr = a;
-            if (i < 128) {
-                dArr[i] = Math.pow(10.0d, i);
-                i++;
-            } else {
-                b = Pattern.compile("(?<=\\))\\s*(?=[A-Za-z])");
+    public usb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        View view;
+        byte b = this.a;
+        boolean z = true;
+        int i2 = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                xsb xsbVar = (xsb) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xsbVar.r = floatValue;
+                kyc kycVar = xsbVar.y;
+                if (kycVar != null) {
+                    kycVar.a(Float.valueOf(Utilities.i(floatValue, 1.0f, -1.0f)));
+                }
+                xsbVar.a.invalidate();
                 return;
-            }
-        }
-    }
-
-    public static String a(byte[] bArr) {
-        try {
-            StringBuilder sb = new StringBuilder(bArr.length << 1);
-            sb.append('M');
-            for (byte b2 : bArr) {
-                int i = b2 & 255;
-                if (i >= 192) {
-                    sb.append("AACAAAAHAAALMAAAQASTAVAAAZaacaaaahaaalmaaaqastava.az0123456789-,".charAt(i - 192));
+            case 1:
+                ((rtb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                ((ttb) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                oyb oybVar = (oyb) obj;
+                oybVar.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oybVar.a.invalidate();
+                return;
+            case 4:
+                y6c y6cVar = (y6c) obj;
+                y6cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y6cVar.C.invalidate();
+                return;
+            case 5:
+                c9c c9cVar = (c9c) obj;
+                c9cVar.getClass();
+                c9cVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c9cVar.getTextView().setAlpha(c9cVar.I);
+                c9cVar.requestLayout();
+                c9cVar.invalidate();
+                return;
+            case 6:
+                hbc hbcVar = (hbc) obj;
+                hbcVar.getClass();
+                hbcVar.t1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hbcVar.C0.invalidate();
+                hbcVar.H0.invalidate();
+                hbcVar.W1.setAlpha(hbcVar.t1);
+                hbcVar.V1.invalidate();
+                hbcVar.f1();
+                return;
+            case 7:
+                hbc hbcVar2 = ((wac) obj).a;
+                hbcVar2.t1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hbcVar2.C0.invalidate();
+                hbcVar2.H0.invalidate();
+                hbcVar2.W1.setAlpha(hbcVar2.t1);
+                hbcVar2.V1.invalidate();
+                hbcVar2.f1();
+                return;
+            case 8:
+                jbc jbcVar = (jbc) ((js3) ((jb) obj).b).b;
+                jbcVar.getTransitionParams().N1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jbcVar.invalidate();
+                return;
+            case 9:
+                sbc sbcVar = (sbc) obj;
+                sbcVar.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sbcVar.invalidate();
+                return;
+            case 10:
+                aic aicVar = (aic) obj;
+                aicVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int childCount = aicVar.a.getChildCount();
+                while (i2 < childCount) {
+                    int U = RecyclerView.U(aicVar.a.getChildAt(i2));
+                    int i3 = aicVar.d.e;
+                    if (U >= i3 && i3 > 0) {
+                        aicVar.a.getChildAt(i2).setAlpha(aicVar.I);
+                    } else {
+                        aicVar.a.getChildAt(i2).setAlpha(1.0f);
+                    }
+                    i2++;
+                }
+                return;
+            case 11:
+                uic uicVar = (uic) obj;
+                uicVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uicVar.invalidate();
+                return;
+            case 12:
+                qkc qkcVar = (qkc) obj;
+                qkcVar.getClass();
+                qkcVar.e1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 13:
+                nkc nkcVar = (nkc) obj;
+                nkcVar.m5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nkcVar.l0();
+                return;
+            case 14:
+                ((okc) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 15:
+                imc imcVar = (imc) obj;
+                imcVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                imcVar.m();
+                return;
+            case 16:
+                ((inc) obj).g(valueAnimator);
+                return;
+            case 17:
+                uqc uqcVar = (uqc) obj;
+                uqcVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uqcVar.invalidate();
+                return;
+            case 18:
+                ((usc) obj).D0(valueAnimator);
+                return;
+            case 19:
+                ivc ivcVar = (ivc) obj;
+                ivcVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ivcVar.f0 = valueAnimator.getAnimatedFraction();
+                ivcVar.invalidate();
+                return;
+            case 20:
+                pxc pxcVar = (pxc) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pxcVar.b = floatValue2;
+                pxcVar.setTranslationY(floatValue2);
+                return;
+            case 21:
+                y5d y5dVar = (y5d) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y5dVar.setAnimationIdicatorProgress(floatValue3);
+                x5d x5dVar = y5dVar.H;
+                if (x5dVar != null) {
+                    x5dVar.a(floatValue3);
+                    return;
+                }
+                return;
+            case 22:
+                z6d z6dVar = (z6d) obj;
+                z6dVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z6dVar.invalidate();
+                return;
+            case 23:
+                r7d r7dVar = (r7d) obj;
+                r7dVar.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r7dVar.x();
+                return;
+            case 24:
+                k8d k8dVar = (k8d) obj;
+                k8dVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k8dVar.b.invalidate();
+                return;
+            case 25:
+                ydd yddVar = (ydd) obj;
+                yddVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yddVar.invalidate();
+                return;
+            case 26:
+                ged gedVar = (ged) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gedVar.c.setRotationY(floatValue4);
+                if (floatValue4 <= 90.0f) {
+                    z = false;
+                }
+                FrameLayout frameLayout = gedVar.d;
+                if (z) {
+                    i = 4;
                 } else {
-                    if (i >= 128) {
-                        sb.append(',');
-                    } else if (i >= 64) {
-                        sb.append('-');
-                    }
-                    sb.append(b2 & 63);
+                    i = 0;
                 }
-            }
-            sb.append('z');
-            return sb.toString();
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return "";
-        }
-    }
-
-    public static android.graphics.Path b(java.lang.String r50) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.usb.b(java.lang.String):android.graphics.Path");
-    }
-
-    public static Bitmap c(float f, int i, int i2, int i3, int i4, int i5) {
-        try {
-            InputStream openRawResource = a.b.getResources().openRawResource(i);
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            rsb rsbVar = new rsb(i2, i3, Integer.valueOf(i4), false, f, i5);
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(openRawResource));
-            Bitmap bitmap = rsbVar.b;
-            if (openRawResource != null) {
-                openRawResource.close();
-            }
-            return bitmap;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Bitmap d(int i, int i2, int i3, int i4) {
-        return c(1.0f, i, i2, i3, i4, 1);
-    }
-
-    public static Bitmap e(int i, int i2, String str) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            rsb rsbVar = new rsb(i, i2, null, false);
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(new StringReader(str)));
-            return rsbVar.b;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Bitmap f(FilterInputStream filterInputStream, int i, int i2) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            rsb rsbVar = new rsb(i, i2, null, false);
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(filterInputStream));
-            return rsbVar.b;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static tsb g(int i, Integer num) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            rsb rsbVar = new rsb(0, 0, num, true);
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(a.b.getResources().openRawResource(i)));
-            return rsbVar.c;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static tsb h(String str) {
-        try {
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            rsb rsbVar = new rsb(0, 0, null, true);
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(new StringReader(str)));
-            return rsbVar.c;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static tsb i(int i, int i2, Path path) {
-        try {
-            tsb tsbVar = new tsb();
-            tsbVar.a.add(path);
-            tsbVar.b.put(path, new Paint(1));
-            tsbVar.d = i;
-            tsbVar.e = i2;
-            return tsbVar;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static Float j(String str, Attributes attributes) {
-        String k = k(str, attributes);
-        if (k == null) {
-            return null;
-        }
-        if (k.endsWith("px")) {
-            k = xu2.l(2, 0, k);
-        } else if (k.endsWith("mm")) {
-            return null;
-        }
-        return Float.valueOf(Float.parseFloat(k));
-    }
-
-    public static String k(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (attributes.getLocalName(i).equals(str)) {
-                return attributes.getValue(i);
-            }
-        }
-        return null;
-    }
-
-    public static rsb l(File file, int i, int i2, boolean z) {
-        Integer num;
-        try {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-            if (z) {
-                num = -1;
-            } else {
-                num = null;
-            }
-            rsb rsbVar = new rsb(i, i2, num, false);
-            if (!z) {
-                rsbVar.F = true;
-            }
-            xMLReader.setContentHandler(rsbVar);
-            xMLReader.parse(new InputSource(fileInputStream));
-            fileInputStream.close();
-            return rsbVar;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return null;
-        }
-    }
-
-    public static wl9 m(String str) {
-        int length = str.length();
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        boolean z = false;
-        for (int i2 = 1; i2 < length; i2++) {
-            if (z) {
-                z = false;
-            } else {
-                char charAt = str.charAt(i2);
-                switch (charAt) {
-                    case '\t':
-                    case '\n':
-                    case ' ':
-                    case ',':
-                    case '-':
-                        if (charAt == '-' && str.charAt(i2 - 1) == 'e') {
-                            break;
+                frameLayout.setVisibility(i);
+                FrameLayout frameLayout2 = gedVar.e;
+                if (!z) {
+                    i2 = 4;
+                }
+                frameLayout2.setVisibility(i2);
+                return;
+            case 27:
+                dfd dfdVar = (dfd) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bfd bfdVar = dfdVar.q;
+                ofd ofdVar = dfdVar.i;
+                RectF rectF = dfdVar.n;
+                RectF rectF2 = dfdVar.o;
+                if (!dfdVar.v) {
+                    dfdVar.e();
+                    float interpolation = dfdVar.k.getInterpolation(Math.min(1.0f, floatValue5 * 2.0f));
+                    a52 a52Var = dfdVar.c;
+                    if (a52Var != null) {
+                        a52Var.V0(interpolation);
+                    } else {
+                        dfdVar.b.setTranslationY(view.getHeight() * interpolation);
+                    }
+                    if (dfdVar.p != null && !rectF2.isEmpty()) {
+                        sk2 T6 = dfdVar.e.T6(dfdVar.f);
+                        sk2 sk2Var = dfdVar.p;
+                        if (T6 != sk2Var) {
+                            sk2Var.H0.q(false);
+                            dfdVar.p = T6;
                         } else {
-                            String substring = str.substring(i, i2);
-                            if (substring.trim().length() > 0) {
-                                arrayList.add(Float.valueOf(Float.parseFloat(substring)));
-                                if (charAt == '-') {
-                                    i = i2;
-                                    break;
-                                } else {
-                                    i = i2 + 1;
-                                    z = true;
-                                    break;
+                            T6 = sk2Var;
+                        }
+                        if (T6 != null && !dfdVar.s) {
+                            T6.H0.q(true);
+                            lcd lcdVar = dfdVar.p.H0.m;
+                            if (lcdVar != null && lcdVar.isAttachedToWindow()) {
+                                rectF2.set(dfdVar.c(lcdVar));
+                                dfdVar.r = floatValue5;
+                                float j = ax2.j(floatValue5, 0.25f, 0.5f, 1.0f, 0.0f);
+                                float B = xyb.B(j, 2.0f, 3.0f, j * j);
+                                ofdVar.setAlpha((1.0f - B) * dfdVar.l);
+                                bfdVar.setAlpha(B);
+                                dfdVar.d();
+                                float f = 1.0f - floatValue5;
+                                float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
+                                float min = Math.min(rectF.centerY(), rectF2.centerY()) - cn.M(150.0f);
+                                float f2 = f * f;
+                                float f3 = f * 2.0f * floatValue5;
+                                float f4 = floatValue5 * floatValue5;
+                                float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
+                                float centerY = (rectF2.centerY() * f4) + (f3 * min) + (rectF.centerY() * f2);
+                                dfdVar.b(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue5) + rectF.width());
+                                if (floatValue5 < 0.92f) {
+                                    dfdVar.j.g(centerX2, centerY);
                                 }
-                            } else {
-                                i++;
-                                continue;
+                                dfdVar.h.invalidate();
+                                return;
                             }
+                            rectF2.setEmpty();
+                            ofdVar.setAlpha(0.0f);
+                            bfdVar.setAlpha(0.0f);
+                            return;
                         }
-                    case ')':
-                    case 'A':
-                    case 'C':
-                    case 'H':
-                    case 'L':
-                    case 'M':
-                    case 'Q':
-                    case 'S':
-                    case 'T':
-                    case 'V':
-                    case 'Z':
-                    case 'a':
-                    case 'c':
-                    case 'h':
-                    case 'l':
-                    case 'm':
-                    case 'q':
-                    case 's':
-                    case 't':
-                    case 'v':
-                    case 'z':
-                        String substring2 = str.substring(i, i2);
-                        if (substring2.trim().length() > 0) {
-                            arrayList.add(Float.valueOf(Float.parseFloat(substring2)));
-                        }
-                        return new wl9(arrayList);
+                        rectF2.setEmpty();
+                        ofdVar.setAlpha(0.0f);
+                        bfdVar.setAlpha(0.0f);
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
+            case 28:
+                ofd ofdVar2 = (ofd) obj;
+                ofdVar2.m0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ofdVar2.b();
+                return;
+            default:
+                ((agd) obj).n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        String substring3 = str.substring(i);
-        if (substring3.length() > 0) {
-            try {
-                arrayList.add(Float.valueOf(Float.parseFloat(substring3)));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return new wl9(arrayList);
-    }
-
-    public static Matrix n(String str) {
-        List<String> list;
-        Matrix matrix;
-        Matrix matrix2;
-        Matrix matrix3 = new Matrix();
-        if (str == null) {
-            list = Collections.EMPTY_LIST;
-        } else {
-            String trim = str.trim();
-            if (trim.isEmpty()) {
-                list = Collections.EMPTY_LIST;
-            } else {
-                String[] split = b.split(trim);
-                ArrayList arrayList = new ArrayList(split.length);
-                for (String str2 : split) {
-                    String trim2 = str2.trim();
-                    if (!trim2.isEmpty()) {
-                        arrayList.add(trim2);
-                    }
-                }
-                list = arrayList;
-            }
-        }
-        for (String str3 : list) {
-            float f = 0.0f;
-            if (str3.startsWith("matrix(")) {
-                ArrayList arrayList2 = m(str3.substring(7)).a;
-                if (arrayList2.size() == 6) {
-                    matrix = new Matrix();
-                    matrix.setValues(new float[]{((Float) arrayList2.get(0)).floatValue(), ((Float) arrayList2.get(2)).floatValue(), ((Float) arrayList2.get(4)).floatValue(), ((Float) arrayList2.get(1)).floatValue(), ((Float) arrayList2.get(3)).floatValue(), ((Float) arrayList2.get(5)).floatValue(), 0.0f, 0.0f, 1.0f});
-                }
-                matrix = null;
-            } else if (str3.startsWith("translate(")) {
-                ArrayList arrayList3 = m(str3.substring(10)).a;
-                if (arrayList3.size() > 0) {
-                    float floatValue = ((Float) arrayList3.get(0)).floatValue();
-                    if (arrayList3.size() > 1) {
-                        f = ((Float) arrayList3.get(1)).floatValue();
-                    }
-                    matrix2 = new Matrix();
-                    matrix2.postTranslate(floatValue, f);
-                    matrix = matrix2;
-                }
-                matrix = null;
-            } else {
-                if (str3.startsWith("scale(")) {
-                    ArrayList arrayList4 = m(str3.substring(6)).a;
-                    if (arrayList4.size() > 0) {
-                        float floatValue2 = ((Float) arrayList4.get(0)).floatValue();
-                        if (arrayList4.size() > 1) {
-                            f = ((Float) arrayList4.get(1)).floatValue();
-                        }
-                        matrix2 = new Matrix();
-                        matrix2.postScale(floatValue2, f);
-                        matrix = matrix2;
-                    }
-                } else if (str3.startsWith("skewX(")) {
-                    ArrayList arrayList5 = m(str3.substring(6)).a;
-                    if (arrayList5.size() > 0) {
-                        float floatValue3 = ((Float) arrayList5.get(0)).floatValue();
-                        matrix = new Matrix();
-                        matrix.postSkew((float) Math.tan(floatValue3), 0.0f);
-                    }
-                } else if (str3.startsWith("skewY(")) {
-                    ArrayList arrayList6 = m(str3.substring(6)).a;
-                    if (arrayList6.size() > 0) {
-                        float floatValue4 = ((Float) arrayList6.get(0)).floatValue();
-                        matrix = new Matrix();
-                        matrix.postSkew(0.0f, (float) Math.tan(floatValue4));
-                    }
-                } else if (str3.startsWith("rotate(")) {
-                    ArrayList arrayList7 = m(str3.substring(7)).a;
-                    if (arrayList7.size() > 0) {
-                        matrix = new Matrix();
-                        float floatValue5 = ((Float) arrayList7.get(0)).floatValue();
-                        if (arrayList7.size() > 2) {
-                            matrix.postRotate(floatValue5, ((Float) arrayList7.get(1)).floatValue(), ((Float) arrayList7.get(2)).floatValue());
-                        } else {
-                            matrix.postRotate(floatValue5);
-                        }
-                    }
-                }
-                matrix = null;
-            }
-            if (matrix != null) {
-                matrix3.preConcat(matrix);
-            }
-        }
-        return matrix3;
     }
 }

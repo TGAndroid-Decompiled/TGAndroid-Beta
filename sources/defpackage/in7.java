@@ -1,28 +1,29 @@
 package defpackage;
-public final class in7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final gn7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
 
-    public in7(long j, String str, String str2, gn7 gn7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = gn7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+import android.content.DialogInterface;
+public final class in7 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final pq7 b;
+    public final int c;
+
+    public in7(pq7 pq7Var, int i, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = i;
+    }
+
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                pq7Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            default:
+                pq7Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+        }
     }
 }

@@ -1,59 +1,62 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.Arrays;
-public final class iz {
-    public float B;
-    public int C;
-    public float D;
-    public float E;
-    public float F;
-    public float G;
-    public float H;
-    public int K;
-    public Object M;
-    public Object N;
-    public int a;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.widget.FrameLayout;
+public class iz extends FrameLayout {
+    public final hz a;
+    public float b;
     public int c;
-    public int d;
+    public boolean d;
     public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public float j;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public boolean r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public int w;
-    public boolean x;
-    public float z;
-    public final int[] b = new int[2];
-    public final float[] k = new float[2];
-    public final RectF y = new RectF();
-    public final RectF A = new RectF();
-    public float[] I = new float[48];
-    public float[] J = new float[48];
-    public int L = -1;
+    public final Matrix f;
 
-    public final void a(float f) {
-        int i = this.K;
-        float[] fArr = this.I;
-        if (i == fArr.length) {
-            this.I = Arrays.copyOf(fArr, i << 1);
-            this.J = Arrays.copyOf(this.J, this.K << 1);
+    public iz(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new hz(this, (byte) 0);
+    }
+
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
-        float[] fArr2 = this.I;
-        int i2 = this.K;
-        this.K = i2 + 1;
-        fArr2[i2] = f;
+    }
+
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    @Override
+    public void onMeasure(int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz.onMeasure(int, int):void");
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
+    }
+
+    public void setAspectRatioListener(gz gzVar) {
     }
 }

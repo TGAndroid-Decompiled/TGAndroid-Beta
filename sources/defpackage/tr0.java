@@ -1,131 +1,310 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class tr0 extends FrameLayout {
-    public final j1b a;
-    public final ImageView b;
-    public final TL_keyboard.KeyboardButton c;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.security.keystore.KeyGenParameterSpec;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.IvParameterSpec;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class tr0 {
+    public static final WeakHashMap k = new WeakHashMap();
+    public static KeyStore l;
+    public final Context a;
+    public final int b;
+    public final long c;
     public boolean d;
     public boolean e;
     public boolean f;
-    public boolean h;
-    public final vr0 n;
+    public String g;
+    public String h;
+    public n4a i;
+    public ej2 j;
 
-    public tr0(vr0 vr0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
-        super(context);
-        this.n = vr0Var;
-        this.c = keyboardButton;
-        j1b j1bVar = new j1b(context);
-        this.a = j1bVar;
-        j1bVar.r = false;
-        j1bVar.setTextSize(1, 14.0f);
-        j1bVar.setTypeface(bm.o());
-        xw7.i(j1bVar);
-        addView(j1bVar, o6f.e(-2, -2, 17));
-        xw7.i(j1bVar);
-        setTag(keyboardButton);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
-        if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
-            spannableStringBuilder.append((CharSequence) "* ");
-            spannableStringBuilder.setSpan(new bn(keyboardButton.style.icon, j1bVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        spannableStringBuilder.append(sy3.m(keyboardButton.text, j1bVar.getPaint().getFontMetricsInt(), false, null, 0));
-        ImageView imageView = new ImageView(getContext());
-        this.b = imageView;
-        r1c.s(imageView, p0c.Jf, vr0Var.a, PorterDuff.Mode.SRC_ATOP);
-        if (rtb.b(keyboardButton)) {
-            imageView.setImageResource(2131230902);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        addView(imageView, o6f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-        j1bVar.setText(spannableStringBuilder);
+    public tr0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        f();
     }
 
-    public final void a() {
-        int i;
-        int i2;
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("2botbiometry_" + i, 0).edit().clear().apply();
+        }
+        k.clear();
+    }
+
+    public static tr0 b(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        WeakHashMap weakHashMap = k;
+        tr0 tr0Var = (tr0) weakHashMap.get(pair);
+        if (tr0Var == null) {
+            tr0 tr0Var2 = new tr0(context, i, j);
+            weakHashMap.put(pair, tr0Var2);
+            return tr0Var2;
+        }
+        return tr0Var;
+    }
+
+    public static void c(Activity activity, int i, kyc kycVar) {
+        int i2 = 0;
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
+        ArrayList arrayList = new ArrayList();
+        for (Map.Entry<String, ?> entry : sharedPreferences.getAll().entrySet()) {
+            String key = entry.getKey();
+            if (key.endsWith("_requested")) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                }
+            }
+        }
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Long l2 = (Long) obj;
+            tr0 b = b(activity, i, l2.longValue());
+            if (b.e && b.f) {
+                hashMap.put(l2, Boolean.valueOf(!b.d));
+            }
+        }
+        if (arrayList.isEmpty()) {
+            kycVar.a(new ArrayList());
+        } else {
+            et7.a0(i).a.b(new u27(i, arrayList, hashMap, kycVar));
+        }
+    }
+
+    public final SecretKey d() {
+        if (l == null) {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            l = keyStore;
+            keyStore.load(null);
+        }
+        KeyStore keyStore2 = l;
+        StringBuilder sb = new StringBuilder("9bot_");
+        long j = this.c;
+        sb.append(j);
+        if (keyStore2.containsAlias(sb.toString())) {
+            KeyStore keyStore3 = l;
+            return (SecretKey) keyStore3.getKey("9bot_" + j, null);
+        }
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(yz6.l(j, "9bot_"), 3);
+        builder.setBlockModes("CBC");
+        builder.setEncryptionPaddings("PKCS7Padding");
+        builder.setUserAuthenticationRequired(true);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            builder.setUserAuthenticationParameters(60, 2);
+        }
+        if (i >= 24) {
+            builder.setInvalidatedByBiometricEnrollment(true);
+        }
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        keyGenerator.init(builder.build());
+        return keyGenerator.generateKey();
+    }
+
+    public final org.json.JSONObject e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tr0.e():org.json.JSONObject");
+    }
+
+    public final void f() {
         boolean z;
-        int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        int i6;
-        int p1;
-        int l;
-        int M = bm.M(21.0f);
-        int M2 = bm.M(11.0f);
-        int i7 = p0c.Kf;
-        k0c k0cVar = this.n.a;
-        int u0 = p0c.u0(i7, k0cVar);
-        int u02 = p0c.u0(p0c.Lf, k0cVar);
-        int u03 = p0c.u0(p0c.Jf, k0cVar);
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_primary) {
-                p1 = p0c.p1(0.8f, p0c.u0(p0c.Ml, k0cVar));
-                l = fp2.l(p0c.u0(p0c.c6, k0cVar), p1);
-            } else if (keyboardButtonStyle.bg_danger) {
-                p1 = p0c.p1(0.8f, p0c.u0(p0c.Nl, k0cVar));
-                l = fp2.l(p0c.u0(p0c.c6, k0cVar), p1);
-            } else if (keyboardButtonStyle.bg_success) {
-                p1 = p0c.p1(0.8f, p0c.u0(p0c.Ol, k0cVar));
-                l = fp2.l(p0c.u0(p0c.c6, k0cVar), p1);
-            }
-            i = p1;
-            i2 = l;
-            u03 = -1;
-            this.b.setColorFilter(u03);
-            this.a.setTextColor(u03);
-            z = this.d;
-            if (!z && this.e) {
-                i3 = M;
-            } else {
-                i3 = M2;
-            }
-            z2 = this.f;
-            if (!z2 && this.e) {
-                i4 = M;
-            } else {
-                i4 = M2;
-            }
-            if (!z2 && this.h) {
-                i5 = M;
-            } else {
-                i5 = M2;
-            }
-            if (!z && this.h) {
-                i6 = M;
-            } else {
-                i6 = M2;
-            }
-            setBackground(p0c.h0(i3, i4, i5, i6, i, i2, i2));
+        SharedPreferences l2 = ds1.l(new StringBuilder("2botbiometry_"), this.b, this.a, 0);
+        long j = this.c;
+        this.g = l2.getString(String.valueOf(j), null);
+        this.h = l2.getString(String.valueOf(j) + "_iv", null);
+        boolean z2 = true;
+        if (this.g != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        i = u0;
-        i2 = u02;
-        this.b.setColorFilter(u03);
-        this.a.setTextColor(u03);
-        z = this.d;
+        this.e = z;
         if (!z) {
+            if (!l2.getBoolean(j + "_requested", false)) {
+                z2 = false;
+            }
         }
-        i3 = M2;
-        z2 = this.f;
-        if (!z2) {
+        this.f = z2;
+        this.d = l2.getBoolean(j + "_disabled", false);
+    }
+
+    public final cm0 g(boolean z) {
+        try {
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            SecretKey d = d();
+            if (z) {
+                cipher.init(2, d, new IvParameterSpec(Utilities.v(this.h)));
+            } else {
+                cipher.init(1, d);
+            }
+            return new cm0(cipher);
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return null;
         }
-        i4 = M2;
-        if (!z2) {
+    }
+
+    public final void h(String str, boolean z, String str2, fyc fycVar) {
+        cm0 cm0Var;
+        int i;
+        this.j = null;
+        try {
+            if (this.i == null) {
+                this.i = new n4a(LaunchActivity.O1, ue.k(this.a), new rr0(this, (byte) 0));
+            }
+            cm0 g = g(z);
+            TLRPC.User a2 = pq7.v1(this.b).a2(Long.valueOf(this.c));
+            dm0 dm0Var = new dm0();
+            dm0Var.a = uwc.r(a2);
+            dm0Var.c = xo6.M0(2131753710, null);
+            dm0Var.d = (byte) 15;
+            if (!TextUtils.isEmpty(str)) {
+                dm0Var.b = str;
+            }
+            dm0 a = dm0Var.a();
+            if (g != null) {
+                Cipher cipher = g.b;
+                if (!z && Build.VERSION.SDK_INT >= 30) {
+                    try {
+                        if (TextUtils.isEmpty(str2)) {
+                            this.g = null;
+                        } else {
+                            this.g = Utilities.f(cipher.doFinal(str2.getBytes(StandardCharsets.UTF_8)));
+                            this.h = Utilities.f(cipher.getIV());
+                        }
+                        i();
+                        fycVar.a(Boolean.TRUE, null, null);
+                        return;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        g = g(z);
+                    }
+                }
+            }
+            if (g != null && Build.VERSION.SDK_INT < 30) {
+                cm0Var = g;
+            } else {
+                cm0Var = null;
+            }
+            this.j = new ej2(fycVar, cm0Var, (byte) 5);
+            if (g != null && (i = Build.VERSION.SDK_INT) < 30) {
+                n4a n4aVar = this.i;
+                n4aVar.getClass();
+                int a3 = sge.a(a, g);
+                if ((a3 & 255) != 255) {
+                    if (i < 30 && sge.b(a3)) {
+                        wo6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
+                        return;
+                    } else {
+                        n4aVar.J(a, g);
+                        return;
+                    }
+                }
+                wo6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+                return;
+            }
+            this.i.J(a, null);
+        } catch (Exception e2) {
+            tk4.g(e2, true);
+            fycVar.a(Boolean.FALSE, null, null);
         }
-        i5 = M2;
-        if (!z) {
+    }
+
+    public final void i() {
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("2botbiometry_" + this.b, 0).edit();
+        boolean z = this.f;
+        long j = this.c;
+        if (z) {
+            edit.putBoolean(j + "_requested", true);
+        } else {
+            edit.remove(j + "_requested");
         }
-        i6 = M2;
-        setBackground(p0c.h0(i3, i4, i5, i6, i, i2, i2));
+        if (this.e) {
+            String valueOf = String.valueOf(j);
+            String str = this.g;
+            String str2 = "";
+            if (str == null) {
+                str = "";
+            }
+            edit.putString(valueOf, str);
+            String str3 = String.valueOf(j) + "_iv";
+            String str4 = this.h;
+            if (str4 != null) {
+                str2 = str4;
+            }
+            edit.putString(str3, str2);
+        } else {
+            edit.remove(String.valueOf(j));
+            edit.remove(String.valueOf(j) + "_iv");
+        }
+        if (this.d) {
+            edit.putBoolean(j + "_disabled", true);
+        } else {
+            edit.remove(j + "_disabled");
+        }
+        edit.apply();
+    }
+
+    public final void j(String str, final String str2, final se seVar) {
+        h(str, false, str2, new fyc() {
+            @Override
+            public final void a(Object obj, Object obj2, Object obj3) {
+                String str3 = str2;
+                Boolean bool = (Boolean) obj;
+                bm0 bm0Var = (bm0) obj2;
+                cm0 cm0Var = (cm0) obj3;
+                tr0 tr0Var = tr0.this;
+                tr0Var.getClass();
+                if (bm0Var != null) {
+                    try {
+                        if (TextUtils.isEmpty(str3)) {
+                            tr0Var.g = null;
+                            tr0Var.h = null;
+                        } else {
+                            if (Build.VERSION.SDK_INT >= 30) {
+                                cm0Var = tr0Var.g(false);
+                            }
+                            if (cm0Var != null) {
+                                Cipher cipher = cm0Var.b;
+                                tr0Var.g = Utilities.f(cipher.doFinal(str3.getBytes(StandardCharsets.UTF_8)));
+                                tr0Var.h = Utilities.f(cipher.getIV());
+                            } else {
+                                throw new RuntimeException("No cryptoObject found");
+                            }
+                        }
+                        tr0Var.i();
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        bool = Boolean.FALSE;
+                    }
+                }
+                seVar.a(bool);
+            }
+        });
     }
 }

@@ -1,7 +1,47 @@
 package defpackage;
-public final class ij extends uz7 {
+
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ij implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public ij(o8 o8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, h8c h8cVar) {
+        this.a = (byte) 14;
+        this.c = o8Var;
+        this.d = arrayList;
+        this.e = tL_messages_stickerSet;
+        this.b = eVar;
+        this.f = h8cVar;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return wi6.G(i, "Hours", new Object[0]);
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij.onClick(android.view.View):void");
+    }
+
+    public ij(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public ij(AtomicReference atomicReference, yf0 yf0Var, hx5 hx5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+        this.a = (byte) 1;
+        this.c = atomicReference;
+        this.d = yf0Var;
+        this.e = hx5Var;
+        this.f = tL_forumTopic;
+        this.b = eVar;
     }
 }

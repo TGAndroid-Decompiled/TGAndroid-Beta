@@ -1,91 +1,59 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public interface dz2 {
-    void A(TLRPC.Document document);
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class dz2 implements Runnable {
+    public final byte a;
+    public final ContactsActivity b;
 
-    boolean B();
+    public dz2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
+    }
 
-    boolean C(TLRPC.Document document);
-
-    void D(TLRPC.Document document);
-
-    String E(boolean z);
-
-    void G(TLRPC.Document document);
-
-    boolean H();
-
-    g16 I(ViewGroup viewGroup);
-
-    void K(iia iiaVar);
-
-    void L(Object obj, Object obj2);
-
-    boolean M();
-
-    void N();
-
-    void P();
-
-    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean R(TLRPC.Document document);
-
-    void S(String str);
-
-    Boolean T(TLRPC.Document document);
-
-    boolean U();
-
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    TLRPC.TL_messageMediaPoll d();
-
-    boolean e(TLRPC.Document document);
-
-    boolean f();
-
-    TLRPC.PollAnswer g();
-
-    boolean h();
-
-    void i(CharSequence charSequence, String str, nx1 nx1Var);
-
-    boolean j();
-
-    boolean k(int i);
-
-    void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void m(String str);
-
-    void n(TLRPC.Document document);
-
-    boolean o();
-
-    void p(TLRPC.Document document);
-
-    void q();
-
-    void r();
-
-    void s(TLRPC.Document document);
-
-    void t(TLRPC.StickerSet stickerSet, String str);
-
-    boolean u();
-
-    void v(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void w(String str);
-
-    fc7 y();
-
-    boolean z();
+    @Override
+    public final void run() {
+        float f;
+        int i;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.i0 = null;
+                return;
+            default:
+                ig4 ig4Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                ig4Var.c(f);
+                hz2 hz2Var = contactsActivity.b;
+                float f2 = ig4Var.f;
+                ArrayList arrayList = hz2Var.R;
+                hz2Var.P = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((yf6) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                hz2 hz2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                hz2Var2.Y(i, false);
+                contactsActivity.d.B0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(m93.h).withEndAction(new dz2(contactsActivity, (byte) 0));
+                contactsActivity.i0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    ig4Var.e = (byte) 80;
+                    ig4Var.a(1.0f);
+                    return;
+                }
+                return;
+        }
+    }
 }

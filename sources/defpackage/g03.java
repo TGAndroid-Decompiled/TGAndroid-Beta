@@ -1,31 +1,30 @@
 package defpackage;
+
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class g03 {
-    public static final g03 a;
-    public static final g03 b;
-    public static final g03 c;
-    public static final g03 d;
-    public static final g03 e;
-    public static final g03[] f;
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public final ArrayList e = new ArrayList(4);
+    public final ArrayList f = new ArrayList(4);
+    public final ArrayList g = new ArrayList(4);
+    public final ArrayList h = new ArrayList(4);
+    public String i;
+    public String j;
+    public boolean k;
+    public int l;
+    public TLRPC.User m;
 
-    static {
-        ?? r0 = new Enum("CPU_ACQUIRED", 0);
-        a = r0;
-        ?? r1 = new Enum("BLOCKING", 1);
-        b = r1;
-        ?? r3 = new Enum("PARKING", 2);
-        c = r3;
-        ?? r5 = new Enum("DORMANT", 3);
-        d = r5;
-        ?? r7 = new Enum("TERMINATED", 4);
-        e = r7;
-        f = new g03[]{r0, r1, r3, r5, r7};
-    }
-
-    public static g03 valueOf(String str) {
-        return (g03) Enum.valueOf(g03.class, str);
-    }
-
-    public static g03[] values() {
-        return (g03[]) f.clone();
+    public static String a(String str, String str2) {
+        if (!TextUtils.isEmpty(str)) {
+            return str.substring(0, 1);
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            return str2.substring(0, 1);
+        }
+        return "#";
     }
 }

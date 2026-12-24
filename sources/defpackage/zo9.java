@@ -1,33 +1,142 @@
 package defpackage;
-public abstract class zo9 extends yg0 implements yw4 {
-    public final byte a;
 
-    public zo9(int i, nz2 nz2Var) {
-        super(nz2Var);
-        if (nz2Var != null && nz2Var.getContext() != t54.a) {
-            vi6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
+import android.content.Context;
+import android.database.Observable;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+public abstract class zo9 {
+    public final ap9 a = new Observable();
+    public boolean b = false;
+
+    public void B(bp9 bp9Var) {
+        this.a.registerObserver(bp9Var);
+    }
+
+    public final void C(boolean z) {
+        if (!this.a.a()) {
+            this.b = z;
         } else {
-            this.a = i;
+            w5c.h("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
         }
     }
 
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override
-    public final a03 getContext() {
-        return t54.a;
-    }
-
-    @Override
-    public final String toString() {
-        if (getCompletion() == null) {
-            pj9.a.getClass();
-            return qj9.a(this);
+    public final vp9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = kmc.a;
+            Trace.beginSection("RV CreateView");
+            vp9 x = x(viewGroup, i);
+            if (x.a.getParent() == null) {
+                x.f = i;
+                Trace.endSection();
+                return x;
+            }
+            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
+        } catch (Throwable th) {
+            int i3 = kmc.a;
+            Trace.endSection();
+            throw th;
         }
-        return super.toString();
+    }
+
+    public int b() {
+        return 14;
+    }
+
+    public long c(int i) {
+        return -1L;
+    }
+
+    public int d(int i) {
+        return 0;
+    }
+
+    public int e() {
+        return b();
+    }
+
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void m(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void w(vp9 vp9Var, int i, List list) {
+        t(vp9Var, i);
+    }
+
+    public vp9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        ?? linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setPadding(cn.M(16.0f), cn.M(8.0f), cn.M(16.0f), cn.M(8.0f));
+        ac acVar = new ac(context, (byte) 13);
+        linearLayout.b = acVar;
+        j38.i(acVar);
+        acVar.setTextSize(1, 16.0f);
+        int i2 = l8c.A6;
+        n9c.X(acVar, i2, null);
+        acVar.setTag(Integer.valueOf(i2));
+        acVar.setMaxLines(2);
+        acVar.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(acVar, mgf.q(-1, -2, 1.0f, 16, 0, 0, cn.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        linearLayout.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = l8c.s6;
+        n9c.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        linearLayout.addView(textView, mgf.p(-2, -2, 0.0f, 16));
+        linearLayout.setLayoutParams(new hp9(-1, -2));
+        return new vp9(linearLayout);
+    }
+
+    public void A(vp9 vp9Var) {
+    }
+
+    public void y(vp9 vp9Var) {
+    }
+
+    public void z(vp9 vp9Var) {
+    }
+
+    public void t(vp9 vp9Var, int i) {
     }
 }

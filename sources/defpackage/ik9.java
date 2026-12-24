@@ -1,54 +1,84 @@
 package defpackage;
+public final class ik9 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public int d;
 
-import java.util.Map;
-public final class ik9 extends xv5 {
-    public final transient pv5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-
-    public ik9(pv5 pv5Var, Object[] objArr, int i, int i2) {
-        this.d = pv5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ik9(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
+    public final ik9 a(ik9 ik9Var, String str) {
+        ik9 ik9Var2;
+        long j;
+        String c = brf.c(str, this.c);
+        if (ik9Var != null) {
+            long j2 = ik9Var.b;
+            if (c.equals(brf.c(str, ik9Var.c))) {
+                long j3 = this.b;
+                long j4 = -1;
+                if (j3 != -1) {
+                    j = j2;
+                    long j5 = this.a;
+                    ik9Var2 = null;
+                    if (j5 + j3 == ik9Var.a) {
+                        if (j != -1) {
+                            j4 = j3 + j;
+                        }
+                        return new ik9(j5, j4, c);
+                    }
+                } else {
+                    ik9Var2 = null;
+                    j = j2;
+                }
+                if (j != -1) {
+                    long j6 = ik9Var.a;
+                    if (j6 + j == this.a) {
+                        if (j3 != -1) {
+                            j4 = j + j3;
+                        }
+                        return new ik9(j6, j4, c);
+                    }
+                }
+                return ik9Var2;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ik9.class == obj.getClass()) {
+            ik9 ik9Var = (ik9) obj;
+            if (this.a == ik9Var.a && this.b == ik9Var.b && this.c.equals(ik9Var.c)) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return c().i(i, objArr);
+    public final int hashCode() {
+        int i = this.d;
+        if (i == 0) {
+            int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+            this.d = hashCode;
+            return hashCode;
+        }
+        return i;
     }
 
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final xmc iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override
-    public final lv5 r() {
-        return new hk9(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return yz6.p(sb, this.b, ")");
     }
 }

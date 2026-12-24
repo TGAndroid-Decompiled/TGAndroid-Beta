@@ -1,59 +1,30 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ck2 implements v9a {
-    public final int a;
-    public final int[] b;
-    public final long[] c;
-    public final long[] d;
-    public final long[] e;
-    public final long f;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ck2 implements ai2 {
+    public final TLObject a;
+    public final qk2 b;
 
-    public ck2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.b = iArr;
-        this.c = jArr;
-        this.d = jArr2;
-        this.e = jArr3;
-        int length = iArr.length;
-        this.a = length;
-        if (length > 0) {
-            int i = length - 1;
-            this.f = jArr2[i] + jArr3[i];
-            return;
+    public ck2(qk2 qk2Var, TLObject tLObject) {
+        this.b = qk2Var;
+        this.a = tLObject;
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
+        this.b.E0(user);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-        this.f = 0L;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final u9a f(long j) {
-        long[] jArr = this.e;
-        int f = spc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.c;
-        x9a x9aVar = new x9a(j2, jArr2[f]);
-        if (j2 < j && f != this.a - 1) {
-            int i = f + 1;
-            return new u9a(x9aVar, new x9a(jArr[i], jArr2[i]));
-        }
-        return new u9a(x9aVar, x9aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

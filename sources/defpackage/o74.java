@@ -1,20 +1,26 @@
 package defpackage;
-public enum o74 {
-    L(1),
-    M(0),
-    Q(3),
-    H(2);
-    
-    public static final o74[] e;
-    public final byte a;
 
-    static {
-        o74 o74Var;
-        o74 o74Var2 = L;
-        e = new o74[]{M, o74Var2, H, o74Var};
+import android.content.Context;
+public final class o74 extends ei6 {
+    public final int r;
+
+    public o74(Context context, int i) {
+        super(context);
+        this.r = i;
     }
 
-    o74(int i) {
-        this.a = i;
+    @Override
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override
+    public final int p() {
+        return -1;
     }
 }

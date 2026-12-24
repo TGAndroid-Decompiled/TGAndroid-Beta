@@ -1,54 +1,128 @@
 package defpackage;
-public abstract class aud {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, 16000, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+public final class aud implements Runnable {
+    public final dud a;
+    public final byte b;
+    public final dud c;
+    public final Object d;
+
+    public aud(dud dudVar, Object obj, byte b) {
+        this.b = b;
+        this.c = dudVar;
+        this.a = dudVar;
+        this.d = obj;
+    }
+
+    public final void a() {
+        t3b t3bVar;
+        Set set;
+        byte b = this.b;
+        int i = 0;
+        Object obj = this.d;
+        dud dudVar = this.c;
+        switch (b) {
+            case 0:
+                dc5 dc5Var = dudVar.d;
+                eud eudVar = dudVar.a.e;
+                Context context = dudVar.c;
+                s8b s8bVar = new s8b(dc5Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = (HashMap) obj;
+                for (yb5 yb5Var : hashMap.keySet()) {
+                    if (yb5Var.v() && !((ytd) hashMap.get(yb5Var)).c) {
+                        arrayList.add(yb5Var);
+                    } else {
+                        arrayList2.add(yb5Var);
+                    }
+                }
+                int i2 = -1;
+                if (arrayList.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        i2 = s8bVar.G(context, (yb5) arrayList2.get(i));
+                        i++;
+                        if (i2 == 0) {
+                        }
+                    }
+                } else {
+                    int size2 = arrayList.size();
+                    while (i < size2) {
+                        i2 = s8bVar.G(context, (yb5) arrayList.get(i));
+                        i++;
+                        if (i2 != 0) {
+                        }
+                    }
+                }
+                if (i2 != 0) {
+                    eudVar.sendMessage(eudVar.obtainMessage(1, new ztd(this, dudVar, new vx2(i2, null, null))));
+                    return;
+                }
+                if (dudVar.y && (t3bVar = dudVar.w) != null) {
+                    t3bVar.a(new cj0(t3bVar));
+                }
+                for (yb5 yb5Var2 : hashMap.keySet()) {
+                    bj0 bj0Var = (bj0) hashMap.get(yb5Var2);
+                    if (yb5Var2.v() && s8bVar.G(context, yb5Var2) != 0) {
+                        eudVar.sendMessage(eudVar.obtainMessage(1, new wtd(this, dudVar, bj0Var)));
+                    } else {
+                        yb5Var2.a(bj0Var);
+                    }
+                }
+                return;
+            default:
+                lud ludVar = dudVar.a;
+                gud gudVar = ludVar.o;
+                am4 am4Var = dudVar.L;
+                if (am4Var == null) {
+                    set = Collections.EMPTY_SET;
+                } else {
+                    HashSet hashSet = new HashSet((Set) am4Var.b);
+                    Map map = (Map) am4Var.d;
+                    for (bq bqVar : map.keySet()) {
+                        if (!ludVar.i.containsKey(bqVar.b)) {
+                            map.get(bqVar).getClass();
+                            w5c.o();
+                            return;
+                        }
+                    }
+                    set = hashSet;
+                }
+                gudVar.J = set;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    ((yb5) arrayList3.get(i)).j(dudVar.I, ludVar.o.J);
+                    i++;
+                }
+                return;
         }
-        int i8 = b[i5];
-        if (i2 == 2) {
-            i8 /= 2;
-        } else if (i2 == 0) {
-            i8 /= 4;
-        }
-        int i9 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = c[i4 - 1];
-            } else {
-                i7 = d[i4 - 1];
+    }
+
+    @Override
+    public final void run() {
+        dud dudVar = this.a;
+        ReentrantLock reentrantLock = dudVar.b;
+        reentrantLock.lock();
+        try {
+            try {
+                if (!Thread.interrupted()) {
+                    a();
+                }
+            } catch (RuntimeException e) {
+                eud eudVar = dudVar.a.e;
+                eudVar.sendMessage(eudVar.obtainMessage(2, e));
             }
-            return j47.y(i7, 12, i8, i9) << 2;
+        } finally {
+            reentrantLock.unlock();
         }
-        if (i2 == 3) {
-            if (i3 == 2) {
-                i6 = e[i4 - 1];
-            } else {
-                i6 = f[i4 - 1];
-            }
-        } else {
-            i6 = g[i4 - 1];
-        }
-        int i10 = 144;
-        if (i2 == 3) {
-            return j47.y(i6, 144, i8, i9);
-        }
-        if (i3 == 1) {
-            i10 = 72;
-        }
-        return j47.y(i10, i6, i8, i9);
     }
 }

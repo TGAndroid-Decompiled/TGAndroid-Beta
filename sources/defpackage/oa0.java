@@ -1,70 +1,17 @@
 package defpackage;
-public final class oa0 extends h23 {
-    public final Double a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
+public final class oa0 implements y68 {
+    public static final oa0 a = new Object();
+    public static final jj4 b = jj4.c("eventType");
+    public static final jj4 c = jj4.c("sessionData");
+    public static final jj4 d = jj4.c("applicationInfo");
 
-    public oa0(Double d, int i, boolean z, int i2, long j, long j2) {
-        this.a = d;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof h23) {
-            h23 h23Var = (h23) obj;
-            Double d = this.a;
-            if (d != null ? d.equals(((oa0) h23Var).a) : ((oa0) h23Var).a == null) {
-                oa0 oa0Var = (oa0) h23Var;
-                if (this.b == oa0Var.b && this.c == oa0Var.c && this.d == oa0Var.d && this.e == oa0Var.e && this.f == oa0Var.f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i;
-        Double d = this.a;
-        if (d == null) {
-            hashCode = 0;
-        } else {
-            hashCode = d.hashCode();
-        }
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ this.b) * 1000003;
-        if (this.c) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        long j = this.e;
-        long j2 = this.f;
-        return ((((((i2 ^ i) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
-        sb.append(this.a);
-        sb.append(", batteryVelocity=");
-        sb.append(this.b);
-        sb.append(", proximityOn=");
-        sb.append(this.c);
-        sb.append(", orientation=");
-        sb.append(this.d);
-        sb.append(", ramUsed=");
-        sb.append(this.e);
-        sb.append(", diskUsed=");
-        return j47.p(sb, this.f, "}");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        qsa qsaVar = (qsa) obj;
+        z68 z68Var = (z68) obj2;
+        qsaVar.getClass();
+        z68Var.a(b, lc4.SESSION_START);
+        z68Var.a(c, qsaVar.a);
+        z68Var.a(d, qsaVar.b);
     }
 }

@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class an9 implements z4b, aqc {
-    public final ho9 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class an9 extends AnimatorListenerAdapter {
+    public final zm9 a;
+    public final bn9 b;
 
-    public an9(ho9 ho9Var) {
-        this.a = ho9Var;
+    public an9(bn9 bn9Var, zm9 zm9Var) {
+        this.b = bn9Var;
+        this.a = zm9Var;
     }
 
     @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.k0(tL_starGiftUnique, j, z);
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.p0((ykc) obj);
+    public final void onAnimationEnd(Animator animator) {
+        zm9 zm9Var = this.a;
+        zm9Var.setLayerType(0, null);
+        this.b.d.removeView(zm9Var);
     }
 }

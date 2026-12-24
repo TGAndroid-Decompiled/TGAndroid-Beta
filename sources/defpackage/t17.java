@@ -1,84 +1,90 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
 import java.util.ArrayList;
-import java.util.List;
-public final class t17 extends MediaRouter2$TransferCallback {
-    public final u17 a;
+import org.telegram.tgnet.TLRPC;
+public abstract class t17 {
+    public s17 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public fi7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public c27 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public n0d s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    public t17(u17 u17Var) {
-        this.a = u17Var;
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
+        }
+        n0d n0dVar = this.s;
+        if (n0dVar != null && (n0dVar.u || n0dVar.a > 0 || n0dVar.b > 0)) {
+            return true;
+        }
+        s17 s17Var = this.A;
+        if ((s17Var == null || s17Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
+            return false;
+        }
+        return true;
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        u17 u17Var = this.a;
-        k37 k37Var = (k37) u17Var.w.remove(routingController);
-        if (k37Var != null) {
-            h65 h65Var = (h65) u17Var.s.b;
-            if (k37Var == h65Var.e) {
-                s37 c = h65Var.c();
-                if (h65Var.e() != c) {
-                    h65Var.j(c, 2);
-                    return;
-                }
-                return;
-            }
-            int i = h65.F;
-            return;
+    public final boolean c() {
+        Boolean bool = this.z;
+        if (bool == null) {
+            return yxa.d1;
         }
-        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+        return bool.booleanValue();
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        s37 s37Var;
-        u17 u17Var = this.a;
-        u17Var.w.remove(routingController);
-        if (routingController2 == u17Var.r.getSystemController()) {
-            h65 h65Var = (h65) u17Var.s.b;
-            s37 c = h65Var.c();
-            if (h65Var.e() != c) {
-                h65Var.j(c, 3);
-                return;
-            }
-            return;
+    public boolean d() {
+        if ((this instanceof a27) && ((a27) this).d()) {
+            return true;
         }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
-        }
-        int i = 0;
-        String id = vi6.f(selectedRoutes.get(0)).getId();
-        u17Var.w.put(routingController2, new q17(u17Var, routingController2, id));
-        h65 h65Var2 = (h65) u17Var.s.b;
-        ArrayList arrayList = h65Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                s37Var = (s37) obj;
-                if (s37Var.c() == h65Var2.r && TextUtils.equals(id, s37Var.b)) {
-                    break;
-                }
-            } else {
-                s37Var = null;
-                break;
-            }
-        }
-        if (s37Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
-        } else {
-            h65Var2.j(s37Var, 3);
-        }
-        u17Var.r(routingController2);
+        return false;
     }
 
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

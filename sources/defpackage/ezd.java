@@ -1,17 +1,46 @@
 package defpackage;
-public final class ezd implements m08 {
-    public static final ezd a = new Object();
+public final class ezd extends mzd {
+    public final transient int r;
+    public final transient int s;
+    public final mzd w;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public ezd(mzd mzdVar, int i, int i2) {
+        super((byte) 2);
+        this.w = mzdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        dzf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final mzd subList(int i, int i2) {
+        dzf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.widget.TextView;
+import java.util.Arrays;
 public final class iq {
-    public final TextView a;
-    public final gm3 b;
+    public final int a;
+    public final bq b;
+    public final yp c;
+    public final String d;
 
-    public iq(TextView textView) {
-        this.a = textView;
-        this.b = new gm3(textView);
+    public iq(bq bqVar, yp ypVar, String str) {
+        this.b = bqVar;
+        this.c = ypVar;
+        this.d = str;
+        this.a = Arrays.hashCode(new Object[]{bqVar, ypVar, str});
     }
 
-    public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, wc9.i, i, 0);
-        try {
-            boolean z = true;
-            if (obtainStyledAttributes.hasValue(14)) {
-                z = obtainStyledAttributes.getBoolean(14, true);
-            }
-            obtainStyledAttributes.recycle();
-            c(z);
-        } catch (Throwable th) {
-            obtainStyledAttributes.recycle();
-            throw th;
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof iq)) {
+            return false;
+        }
+        iq iqVar = (iq) obj;
+        if (!tjf.a(this.b, iqVar.b) || !tjf.a(this.c, iqVar.c) || !tjf.a(this.d, iqVar.d)) {
+            return false;
+        }
+        return true;
     }
 
-    public final void b(boolean z) {
-        ((qye) this.b.b).b(z);
-    }
-
-    public final void c(boolean z) {
-        ((qye) this.b.b).c(z);
+    public final int hashCode() {
+        return this.a;
     }
 }

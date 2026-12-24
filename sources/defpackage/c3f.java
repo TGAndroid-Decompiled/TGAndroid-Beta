@@ -1,21 +1,17 @@
 package defpackage;
+public final class c3f implements y68 {
+    public static final c3f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class c3f {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

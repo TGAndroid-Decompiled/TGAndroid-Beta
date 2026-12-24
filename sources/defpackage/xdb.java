@@ -1,22 +1,12 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class xdb extends BasePendingResult {
-    public final byte o;
+import org.telegram.tgnet.tl.TL_stars;
+public final class xdb extends tdb {
+    public final TL_stars.starGiftAttributePattern c;
 
-    public xdb(bld bldVar, byte b) {
-        super(bldVar);
-        this.o = b;
-    }
-
-    @Override
-    public final cp9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new cwd(status, (byte) 0);
-        }
+    public xdb(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.a = stargiftattributepattern.name;
+        this.b = stargiftattributepattern.getRarityPermille();
+        this.c = stargiftattributepattern;
     }
 }

@@ -1,23 +1,6 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class kw5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
-
-    public kw5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
+import android.view.MotionEvent;
+public interface kw5 {
+    boolean a(MotionEvent motionEvent, vc5 vc5Var);
 }

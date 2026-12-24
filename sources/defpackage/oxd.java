@@ -1,26 +1,26 @@
 package defpackage;
-public final class oxd extends gtd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public oxd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.content.Context;
+public final class oxd implements i5e, pz3, mv2, l7g {
+    @Override
+    public final int a(Context context, String str, boolean z) {
+        return rz3.d(context, str, z);
     }
 
     @Override
-    public final Object get(int i) {
-        dmf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final int b(Context context, String str) {
+        return rz3.a(context, str);
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final Object w(rq2 rq2Var) {
+        return new nr9(rq2Var.c(sye.class));
     }
 }

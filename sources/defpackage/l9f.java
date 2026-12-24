@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class l9f {
-    public static String[] a;
+public final class l9f implements y68 {
+    public static final l9f a = new Object();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

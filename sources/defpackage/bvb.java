@@ -1,26 +1,32 @@
 package defpackage;
-public final class bvb extends fvb {
-    public int d;
+public final class bvb implements mt4 {
+    public final svb a;
 
-    @Override
-    public final int a(ovb ovbVar, hvb hvbVar, avb avbVar, int i, boolean z) {
-        return Math.max(0, this.a - avbVar.a(hvbVar, i));
+    public bvb(svb svbVar) {
+        this.a = svbVar;
     }
 
     @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final void setInvert(float f) {
+        boolean z;
+        svb svbVar = this.a;
+        rvb rvbVar = svbVar.n;
+        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        cn.n3(rvbVar, z);
+        rvb rvbVar2 = svbVar.n;
+        if (i > 0) {
+            z2 = true;
+        }
+        cn.q3(rvbVar2, z2);
     }
 
     @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
-    }
-
-    @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final void invalidate() {
     }
 }

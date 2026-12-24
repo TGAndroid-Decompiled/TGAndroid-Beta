@@ -1,12 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public interface xfd {
-    void P();
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class xfd implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final dyc c;
 
-    View R();
+    public xfd(AtomicBoolean atomicBoolean, dyc dycVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = dycVar;
+    }
 
-    void p(bhd bhdVar);
-
-    void w();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dyc dycVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, dycVar);
+                return;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, dycVar);
+                return;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, dycVar);
+                return;
+        }
+    }
 }

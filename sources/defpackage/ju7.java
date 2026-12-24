@@ -1,69 +1,75 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ju7 extends si9 {
-    public final int a;
-    public final nu7 b;
-    public final ou7 c;
-    public final su7 d;
+import android.util.Pair;
+public final class ju7 implements nha {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
 
-    public ju7(su7 su7Var, int i, nu7 nu7Var, ou7 ou7Var) {
-        this.d = su7Var;
-        this.a = i;
-        this.b = nu7Var;
-        this.c = ou7Var;
+    public ju7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? ayc.X(jArr2[jArr2.length - 1]) : j;
+    }
+
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        double d;
+        int f = ayc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+        }
+        long j4 = jArr[i];
+        long j5 = jArr2[i];
+        if (j4 == j2) {
+            d = 0.0d;
+        } else {
+            d = (j - j2) / (j4 - j2);
+        }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            su7 su7Var = this.d;
-            ku7[] ku7VarArr = su7Var.Y;
-            int i2 = this.a;
-            ku7VarArr[i2] = null;
-            if (i2 != 2) {
-                if (su7Var.N && TextUtils.isEmpty(su7Var.R)) {
-                    su7Var.x0();
-                }
-            } else if (su7Var.getParentActivity() != null) {
-                bm.x1(su7Var.getParentActivity().getCurrentFocus());
-            }
-        }
+    public final long a() {
+        return -1L;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        su7 su7Var = this.d;
-        in5 in5Var = su7Var.B0;
-        if (in5Var != null) {
-            in5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 == 0) {
-            su7Var.u1();
-        }
-        if (i3 != 2) {
-            su7Var.f2();
-            su7Var.W1(i3);
-            su7Var.c2(i3, true);
-        }
-        ou7 ou7Var = this.c;
-        if (i2 >= 0) {
-            nu7 nu7Var = this.b;
-            if (nu7Var.f3.M0() >= nu7Var.g3.E.size() - 5 && !ou7Var.w) {
-                su7Var.r1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            su7Var.s1(ou7Var);
-        }
-        if (su7Var.V0()) {
-            return;
-        }
-        su7Var.X1(i3);
-        su7Var.e2(i3);
-        su7Var.C1(i3);
-        su7Var.A1(i3);
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final long d(long j) {
+        return ayc.X(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final hha f(long j) {
+        Pair i = i(ayc.n0(ayc.k(j, 0L, this.c)), this.b, this.a);
+        kha khaVar = new kha(ayc.X(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new hha(khaVar, khaVar);
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

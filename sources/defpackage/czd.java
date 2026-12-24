@@ -1,58 +1,83 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class czd extends sxd implements Set, j$.util.Set {
-    public transient jyd b;
+import java.util.ListIterator;
+public final class czd extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final vzd d;
+
+    public czd(vzd vzdVar, int i) {
+        super((byte) 5);
+        int size = vzdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = vzdVar;
+            return;
+        }
+        hv3.e(wyf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
         }
         return false;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        return i2;
+        return false;
     }
 
     @Override
-    public jyd k() {
-        jyd jydVar = this.b;
-        if (jydVar == null) {
-            jyd n = n();
-            this.b = n;
-            return n;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
         }
-        return jydVar;
+        ff5.o();
+        return null;
     }
 
-    public jyd n() {
-        Object[] array = toArray(sxd.a);
-        xxd xxdVar = jyd.b;
-        return jyd.o(array.length, array);
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

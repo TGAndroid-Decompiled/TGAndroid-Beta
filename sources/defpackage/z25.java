@@ -1,27 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class z25 extends xkc {
-    public static final int b = 0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class z25 extends lp9 {
+    public final byte a;
+    public final i35 b;
 
-    static {
-        xkc.h(new xkc());
+    public z25(i35 i35Var, byte b) {
+        this.a = b;
+        this.b = i35Var;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        aea aeaVar = (aea) view;
-        aeaVar.setUser((TLRPC.User) ykcVar.H);
-        aeaVar.c(ykcVar.e, false);
-        aeaVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, true, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        i35 i35Var = this.b;
+        switch (b) {
+            case 0:
+                i35Var.invalidate();
+                return;
+            default:
+                t7 t7Var = i35Var.K;
+                if (i35Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
+                    cn.x1(t7Var.getSearchContainer());
+                    return;
+                }
+                return;
+        }
     }
 }

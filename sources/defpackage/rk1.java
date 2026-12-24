@@ -1,87 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewParent;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class rk1 extends FrameLayout {
-    public final k0c a;
-    public final an b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class rk1 extends FrameLayout implements e8c {
+    public final h8c a;
+    public final b9c b;
+    public final di6 c;
+    public final int d;
+    public int e;
 
-    public rk1(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        LinearLayout i = nu9.i(context, 1);
-        addView(i, o6f.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        r1c.X(textView, p0c.A6, k0cVar);
-        i.addView(textView, o6f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        r1c.X(textView2, p0c.s6, k0cVar);
-        i.addView(textView2, o6f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        an anVar = new an(context);
-        this.b = anVar;
-        anVar.setTypeface(bm.o());
-        anVar.setTextSize(1, 13.0f);
-        addView(anVar, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public rk1(int i, h8c h8cVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = h8cVar;
+        b9c b9cVar = new b9c(activity, h8cVar, (byte) 1);
+        this.b = b9cVar;
+        b9cVar.setPadding(cn.M(6.0f), cn.M(5.0f), cn.M(6.0f), 0);
+        b9cVar.setClipToPadding(false);
+        b9cVar.setAdapter(new pk1(this, activity, h8cVar, i));
+        di6 di6Var = new di6();
+        this.c = di6Var;
+        di6Var.i1(0);
+        b9cVar.setLayoutManager(di6Var);
+        addView(b9cVar, mgf.c(-1.0f, -1));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.f) {
-            k0c k0cVar = this.a;
-            if (k0cVar != null) {
-                paint = k0cVar.c("paintDivider");
-            } else {
-                paint = p0c.h0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (wi6.a0) {
-                    M = 0.0f;
+    public final void a(int i, boolean z) {
+        gq7 gq7Var = pq7.v1(this.d).K3;
+        int i2 = 0;
+        if (gq7Var != null) {
+            ArrayList arrayList = gq7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
+                } else if (((fq7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
                 } else {
-                    M = bm.M(17.0f);
+                    i3++;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (wi6.a0) {
-                    i = bm.M(17.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
             }
+        }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (cn.q.x - cn.M(56.0f)) / 2);
+            }
+            cn.e0(this.b, new va((byte) 1, this, z));
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        cn.e0(this.b, new x0(this, pq7.v1(this.d).K3, (byte) 17));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

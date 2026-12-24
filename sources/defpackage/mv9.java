@@ -1,3 +1,5 @@
 package defpackage;
-public final class mv9 extends sv9 {
+
+import android.content.res.Resources;
+public abstract class mv9 extends Resources {
 }

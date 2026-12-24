@@ -1,67 +1,74 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class wg3 extends rxa implements wqb {
-    public final String r;
-    public final frb s;
+import android.content.Context;
+import android.media.metrics.LogSessionId;
+public final class wg3 {
+    public final Context a;
+    public final dw2 b;
+    public final unc c;
+    public final cyf d;
+    public final yj3 e;
+    public final tg3 f;
+    public final zq9 g;
+    public final r39 h;
+    public final rq2 i;
+    public final h1c j;
+    public final LogSessionId k;
+    public final boolean l;
+    public final ei3 m;
+    public final String n;
+    public final ye4 o = new ye4();
+    public final n4a p = new n4a(this, (byte) 29);
+    public coc q;
 
-    public wg3(String str, frb frbVar) {
-        super(new brb[2], new crb[2]);
-        this.r = str;
-        q(1024);
-        this.s = frbVar;
+    public wg3(Context context, dw2 dw2Var, unc uncVar, cyf cyfVar, yj3 yj3Var, tg3 tg3Var, zq9 zq9Var, r39 r39Var, rq2 rq2Var, h1c h1cVar, LogSessionId logSessionId, boolean z, ei3 ei3Var, String str) {
+        this.a = context;
+        this.b = dw2Var;
+        this.c = uncVar;
+        this.d = cyfVar;
+        this.e = yj3Var;
+        this.f = tg3Var;
+        this.g = zq9Var;
+        this.h = r39Var;
+        this.i = rq2Var;
+        this.j = h1cVar;
+        this.k = logSessionId;
+        this.m = ei3Var;
+        this.n = str;
+        this.l = z;
     }
 
-    @Override
-    public final ic3 f() {
-        return new brb();
-    }
-
-    @Override
-    public final kc3 g() {
-        return new wxa(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final gc3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final gc3 i(ic3 ic3Var, kc3 kc3Var, boolean z) {
-        brb brbVar = (brb) ic3Var;
-        crb crbVar = (crb) kc3Var;
-        try {
-            ByteBuffer byteBuffer = brbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            frb frbVar = this.s;
-            if (z) {
-                frbVar.reset();
+    public final void a() {
+        coc cocVar = this.q;
+        if (cocVar != null) {
+            synchronized (cocVar.s) {
+                if (!cocVar.B) {
+                    cocVar.e();
+                    cocVar.i.d(null, 4, 1, 0).b();
+                    cocVar.o.b();
+                    cocVar.o.d();
+                    RuntimeException runtimeException = cocVar.y;
+                    if (runtimeException == null) {
+                        return;
+                    }
+                    throw runtimeException;
+                }
             }
-            vqb k = frbVar.k(0, limit, array);
-            long j = brbVar.e;
-            long j2 = brbVar.r;
-            crbVar.timeUs = j;
-            crbVar.a = k;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            crbVar.b = j;
-            crbVar.shouldBeSkipped = false;
-            return null;
-        } catch (xqb e) {
-            return e;
         }
     }
 
-    @Override
-    public final void b(long j) {
+    public final int b(z50 z50Var) {
+        int i;
+        coc cocVar = this.q;
+        if (cocVar == null) {
+            return 0;
+        }
+        synchronized (cocVar.q) {
+            i = cocVar.z;
+            if (i == 2) {
+                z50Var.a = cocVar.A;
+            }
+        }
+        return i;
     }
 }

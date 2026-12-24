@@ -1,61 +1,182 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hq9 implements azb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final jq9 d;
+import java.lang.ref.Reference;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class hq9 implements Iterable {
+    public final boolean a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public boolean e;
+    public final Semaphore f;
+    public hq9 h;
+    public gq9 n;
 
-    public hq9(jq9 jq9Var, Layout layout, int i, int i2) {
-        this.d = jq9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        vl0 vl0Var = this.d.f;
-        if (vl0Var != null) {
-            TL_iv.PageBlock pageBlock = vl0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                return fx9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
-            }
-            return "";
+    public hq9(int i, boolean z) {
+        Semaphore semaphore;
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        if (z) {
+            semaphore = new Semaphore(1);
+        } else {
+            semaphore = null;
         }
-        return "";
+        this.f = semaphore;
+        this.a = true;
+        this.b = new ArrayList();
+    }
+
+    public final boolean add(Object obj) {
+        Object obj2;
+        synchronized (this.b) {
+            boolean z = false;
+            if (indexOf(obj) != -1) {
+                return false;
+            }
+            if (this.e) {
+                ArrayList arrayList = this.d;
+                boolean z2 = false;
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    Reference reference = (Reference) arrayList.get(size);
+                    if (reference != null) {
+                        obj2 = reference.get();
+                    } else {
+                        obj2 = null;
+                    }
+                    if (obj2 == null) {
+                        arrayList.remove(size);
+                    } else if (obj2 == obj) {
+                        z2 = true;
+                    }
+                }
+                if (!z2) {
+                    arrayList.add(new WeakReference(obj));
+                    z = true;
+                }
+                cmf.a(this.c, obj);
+                return z;
+            }
+            this.b.add(new WeakReference(obj));
+            return true;
+        }
+    }
+
+    public final void clear() {
+        synchronized (this.b) {
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    Reference reference = (Reference) obj;
+                    if (!this.c.contains(reference)) {
+                        this.c.add(reference);
+                    }
+                    cmf.a(this.d, reference.get());
+                }
+            } else {
+                arrayList.clear();
+            }
+        }
+    }
+
+    public final int indexOf(Object obj) {
+        if (obj != null) {
+            ArrayList arrayList = this.b;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((Reference) arrayList.get(size)).get() == obj) {
+                    return size;
+                }
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final boolean isEmpty() {
+        boolean z;
+        synchronized (this.b) {
+            boolean z2 = this.e;
+            ArrayList arrayList = this.b;
+            if (z2) {
+                if (arrayList.isEmpty() && this.d.isEmpty()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                return z;
+            }
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 2; size >= 0; size--) {
+                    if (((Reference) arrayList.get(size)).get() == null) {
+                        arrayList.remove(size);
+                    }
+                }
+            }
+            return this.b.isEmpty();
+        }
     }
 
     @Override
-    public final int getX() {
-        return this.b;
+    public final Iterator iterator() {
+        gq9 gq9Var;
+        Semaphore semaphore = this.f;
+        if (semaphore != null) {
+            semaphore.acquireUninterruptibly();
+        }
+        synchronized (this.b) {
+            if (this.a) {
+                if (!this.e) {
+                    this.e = true;
+                    gq9 gq9Var2 = this.n;
+                    if (gq9Var2 == null) {
+                        gq9Var = new gq9(this);
+                        this.n = gq9Var;
+                    } else {
+                        gq9Var2.a = this.b.size();
+                        gq9Var = this.n;
+                        gq9Var.b = null;
+                    }
+                    return gq9Var;
+                }
+                throw new IllegalStateException();
+            } else if (this.b.isEmpty()) {
+                return Collections.emptyIterator();
+            } else {
+                return new gq9(this);
+            }
+        }
     }
 
-    @Override
-    public final int getY() {
-        return this.c;
+    public final boolean remove(Object obj) {
+        synchronized (this.b) {
+            int indexOf = indexOf(obj);
+            if (indexOf == -1) {
+                return false;
+            }
+            boolean z = this.e;
+            ArrayList arrayList = this.b;
+            if (z) {
+                Reference reference = (Reference) arrayList.get(indexOf);
+                if (!this.c.contains(reference)) {
+                    this.c.add(reference);
+                }
+                cmf.a(this.d, reference.get());
+            } else {
+                arrayList.remove(indexOf);
+            }
+            return true;
+        }
+    }
+
+    public hq9() {
+        this(0, false);
     }
 }

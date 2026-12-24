@@ -1,33 +1,28 @@
 package defpackage;
-public final class eqf extends xxf {
-    private static final eqf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(eqf.class, xxfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", llf.s});
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class eqf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            lic.a(view, charSequence);
+            return;
         }
-        return (byte) 1;
+        nic nicVar = nic.w;
+        if (nicVar != null && nicVar.a == view) {
+            nic.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            nic nicVar2 = nic.x;
+            if (nicVar2 != null && nicVar2.a == view) {
+                nicVar2.a();
+            }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
+        }
+        new nic(view, charSequence);
     }
 }

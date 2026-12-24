@@ -1,96 +1,79 @@
 package defpackage;
 
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class cx1 implements xpc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.ui.ActionBar.e;
+public final class cx1 extends jxa {
+    public final fi7 T2;
+    public final ix1 U2;
 
-    public cx1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public cx1(ix1 ix1Var, Activity activity, yx1 yx1Var, ArrayList arrayList, boolean z, boolean z2, h8c h8cVar, boolean z3, fi7 fi7Var) {
+        super(activity, yx1Var, arrayList, null, null, z, null, null, false, false, z2, null, h8cVar);
+        this.U2 = ix1Var;
+        this.T2 = fi7Var;
+        this.U1 = z3;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                i1d i1dVar = (i1d) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                int i = ChatActivityEnterView.V7;
-                ow1 ow1Var = chatActivityEnterView.o6;
-                boolean z = false;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.N0 = System.currentTimeMillis();
-                    i1dVar.run();
-                    long L2 = chatActivityEnterView.L2(str, new hp1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    if (num.intValue() == 0) {
-                        z = true;
-                    }
-                    chatActivityEnterView.n6 = z;
-                    bm.r(ow1Var);
-                    bm.h3(ow1Var, L2 + 500);
-                    return;
-                }
-                return;
-            case 1:
-                c cVar = (c) obj7;
-                cqc cqcVar = (cqc) obj6;
-                byte[] bArr = (byte[]) obj5;
-                j95 j95Var = (j95) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
-                int i2 = cVar.a;
-                if (tL_error != null) {
-                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        if (str2 == null) {
-                            str2 = "NULL_ERROR";
-                        }
-                        cqcVar.a(str2);
+    public final void D() {
+        int i;
+        yx1 yx1Var = this.U2.a;
+        Activity parentActivity = yx1Var.getParentActivity();
+        i = ((e) yx1Var).classGuid;
+        cn.Z2(parentActivity, i);
+        super.D();
+        if (yx1Var.e0.getVisibility() == 0) {
+            yx1Var.fragmentView.requestLayout();
+        }
+    }
+
+    @Override
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int i2;
+        yx1 yx1Var = this.U2.a;
+        int i3 = yx1.Xd;
+        yx1Var.o6();
+        if (yx1Var.R3 != null && z) {
+            if (mv6Var.m() == 1) {
+                if (((TLRPC.Dialog) mv6Var.n(0)).id == yx1Var.getUserConfig().e()) {
+                    i2 = i;
+                    if (d61.b0(yx1Var).h0(i2, ((TLRPC.Dialog) mv6Var.n(0)).id)) {
                         return;
                     }
-                    return;
-                }
-                cVar.G0(walletState);
-                new y95(i2, c.E(), cVar.A()).q(znc.h(i2).e(), bArr, j95Var, cqcVar);
-                cVar.f0();
-                return;
-            default:
-                m8d m8dVar = (m8d) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                cqc cqcVar2 = (cqc) obj3;
-                if (!c.b(m8dVar.f, cVar2.A())) {
-                    cqcVar2.a("WALLET_CHANGED");
-                    return;
                 } else {
-                    cVar2.u0(user, str3, 0L, str4, null, m8dVar.e, null, new a7d(m8dVar, cqcVar2, (byte) 2), null);
-                    return;
+                    i2 = i;
                 }
+                yx1Var.R3.k(((TLRPC.Dialog) mv6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+                return;
+            }
+            yx1Var.R3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(mv6Var.m()), null, null);
         }
+    }
+
+    @Override
+    public final void I0(View view) {
+        mvb mvbVar;
+        yx1 yx1Var = this.U2.a;
+        ai7 ai7Var = null;
+        if (view instanceof mxa) {
+            mvbVar = ovb.b((mxa) view);
+        } else {
+            mvbVar = null;
+        }
+        ArrayList arrayList = new ArrayList();
+        fi7 fi7Var = this.T2;
+        if (fi7Var.g1() != 0) {
+            ai7Var = (ai7) yx1Var.T6.f(fi7Var.g1());
+        }
+        if (ai7Var != null) {
+            arrayList.addAll(ai7Var.d);
+        } else {
+            arrayList.add(fi7Var);
+        }
+        svb D = svb.D(yx1Var.getParentActivity(), this.a);
+        D.V = new xw1(this, D, view, (byte) 0);
+        D.U(mvbVar, bsb.x(arrayList));
     }
 }

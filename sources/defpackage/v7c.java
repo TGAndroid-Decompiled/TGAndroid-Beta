@@ -1,22 +1,50 @@
 package defpackage;
-public enum v7c extends t9c {
-    public v7c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+public final class v7c implements kyc {
+    public final byte a;
+    public final boolean b;
+    public final String c;
+
+    public v7c(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            d7cVar.d(false);
-            y6c y6cVar = d7cVar.i;
-            char i = rl1Var.i();
-            y6cVar.getClass();
-            y6cVar.y(String.valueOf(i));
-            d7cVar.h.append(rl1Var.i());
-            d7cVar.a(t9c.Q);
-            return;
+    public final void a(Object obj) {
+        byte b = this.a;
+        j8c j8cVar = null;
+        g8c g8cVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        xid xidVar = (xid) obj;
+        switch (b) {
+            case 0:
+                if (xidVar != null && z && l8c.vm.add(str)) {
+                    k8c k8cVar = l8c.I;
+                    if (k8cVar != null) {
+                        j8cVar = k8cVar.i(false);
+                    }
+                    if (j8cVar != null && str.equals(j8cVar.o)) {
+                        l8c.t1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (xidVar != null && z && l8c.vm.add(str)) {
+                    k8c k8cVar2 = l8c.I;
+                    if (k8cVar2 != null) {
+                        g8cVar = k8cVar2.m0;
+                    }
+                    if (g8cVar != null && str.equals(g8cVar.c)) {
+                        l8c.t1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        d7cVar.h("</");
-        d7cVar.c = t9c.L;
     }
 }

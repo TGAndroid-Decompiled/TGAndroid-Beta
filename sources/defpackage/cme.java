@@ -1,17 +1,16 @@
 package defpackage;
-public final class cme implements m08 {
-    public static final cme a = new Object();
+public final class cme extends f73 {
+    public final fu7 b;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+    public cme(fu7 fu7Var) {
+        super((byte) 4);
+        this.b = fu7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        e7g b = m7g.b();
+        fu7 fu7Var = this.b;
+        return new jff(fu7Var, (lyb) obj, b, new s8b(fu7Var.b()));
     }
 }

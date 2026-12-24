@@ -1,24 +1,22 @@
 package defpackage;
+public enum ay5 {
+    c(-15431455, "BLUE"),
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
+    
+    public final int a;
+    public final int b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ay5 extends c4 {
-    public static final Parcelable.Creator<ay5> CREATOR = new fjf((byte) 8);
-    public String a;
-    public String b;
-    public int c;
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
-        }
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        vcf.s(parcel, r);
+    ay5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

@@ -1,37 +1,22 @@
 package defpackage;
+
+import org.telegram.tgnet.tl.TL_iv;
 public final class v3a {
-    public final long a;
-    public final long b;
-    public final long c;
+    public final TL_iv.PageBlock a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
 
-    public v3a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public v3a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        this.a = pageBlock;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || v3a.class != obj.getClass()) {
-            return false;
-        }
-        v3a v3aVar = (v3a) obj;
-        if (this.a == v3aVar.a && this.c == v3aVar.c && this.b == v3aVar.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    public v3a(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, false, false);
     }
 }

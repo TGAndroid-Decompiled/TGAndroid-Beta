@@ -1,22 +1,22 @@
 package defpackage;
+public enum zj9 implements fl {
+    RS256(-257),
+    RS384(-258),
+    RS512(-259),
+    LEGACY_RS1(-262),
+    PS256(-37),
+    PS384(-38),
+    PS512(-39),
+    RS1(-65535);
+    
+    public final int a;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class zj9 {
-    public final ak9 a;
-
-    public zj9(ak9 ak9Var) {
-        this.a = ak9Var;
+    zj9(int i) {
+        this.a = i;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        ak9 ak9Var = this.a;
-        ak9Var.g = string;
-        ak9Var.h = bundle.getString("transferableTitle");
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

@@ -1,12 +1,15 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class cqd extends iid {
-    public cqd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
-    }
+import android.os.Build;
+import android.view.animation.Interpolator;
+public final class cqd {
+    public bqd a;
 
-    public final void Z() {
-        W(R(), 1);
+    public cqd(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new aqd(si3.b(i, interpolator, j));
+        } else {
+            this.a = new bqd(i, interpolator, j);
+        }
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class s6f implements m08 {
-    public static final s6f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class s6f {
+    public static defpackage.uw4 a(android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6f.a(android.content.Context):uw4");
     }
 }

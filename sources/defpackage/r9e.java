@@ -2,23 +2,17 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-public final class r9e extends c4 {
-    public static final Parcelable.Creator<r9e> CREATOR = new u8e((byte) 2);
-    public final int a;
-    public final ArrayList b;
+public abstract class r9e {
+    public static final int a = 0;
 
-    public r9e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        r9e.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.p(parcel, 3, this.b);
-        vcf.s(parcel, r);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

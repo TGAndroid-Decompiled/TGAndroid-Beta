@@ -1,36 +1,98 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class bt8 implements Comparator {
-    public final it8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.SurfaceView;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class bt8 extends iz {
+    public final byte h;
+    public final Object n;
 
-    public bt8(it8 it8Var) {
-        this.a = it8Var;
-    }
-
-    public final int a(ht8 ht8Var) {
-        TLRPC.Poll poll = this.a.o1;
-        int size = poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (Arrays.equals(poll.answers.get(i).option, ht8Var.d)) {
-                return i;
-            }
-        }
-        return 0;
+    public bt8(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((ht8) obj);
-        int a2 = a((ht8) obj2);
-        if (a > a2) {
-            return 1;
+    public final void draw(Canvas canvas) {
+        switch (this.h) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                super.draw(canvas);
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
-        if (a < a2) {
-            return -1;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.h) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) this.n;
+                if (view == photoViewer.H3 && photoViewer.j4) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        return 0;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
+                    layoutParams.width = getMeasuredWidth();
+                    layoutParams.height = getMeasuredHeight();
+                }
+                TextureView textureView = photoViewer.F2;
+                if (textureView instanceof j0d) {
+                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
+                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
+                } else {
+                    if (textureView != null) {
+                        textureView.setPivotX(0.0f);
+                    }
+                    SurfaceView surfaceView = photoViewer.G2;
+                    if (surfaceView != null) {
+                        surfaceView.setPivotX(0.0f);
+                    }
+                    photoViewer.I2.setPivotX(0.0f);
+                }
+                photoViewer.u();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                kmd kmdVar = (kmd) obj;
+                if (kmdVar.f != null) {
+                    ViewGroup.LayoutParams layoutParams2 = kmdVar.d.getLayoutParams();
+                    layoutParams2.width = getMeasuredWidth();
+                    layoutParams2.height = getMeasuredHeight();
+                    ImageView imageView2 = kmdVar.e;
+                    if (imageView2 != null) {
+                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
+                        layoutParams3.width = getMeasuredWidth();
+                        layoutParams3.height = getMeasuredHeight();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

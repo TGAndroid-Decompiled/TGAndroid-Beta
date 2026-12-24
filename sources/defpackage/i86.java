@@ -1,42 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class i86 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final long d;
-    public final Object e;
+import java.util.concurrent.CancellationException;
+public final class i86 extends CancellationException {
+    public final transient h86 a;
 
-    public i86(int i, long j, cqc cqcVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = cqcVar;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                bm.g3(new kq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
-                return;
-            default:
-                bm.g3(new kq3(tL_error, this.b, this.c, this.d, (cqc) obj));
-                return;
+    public i86(String str, Throwable th, h86 h86Var) {
+        super(str);
+        this.a = h86Var;
+        if (th != null) {
+            initCause(th);
         }
     }
 
-    public i86(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof i86) {
+                i86 i86Var = (i86) obj;
+                if (!q46.a(i86Var.getMessage(), getMessage()) || !q46.a(i86Var.a, this.a) || !q46.a(i86Var.getCause(), getCause())) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

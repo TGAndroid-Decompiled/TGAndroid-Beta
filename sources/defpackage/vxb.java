@@ -1,60 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class vxb extends wxb {
-    public Drawable E;
-    public int F;
-    public boolean G;
-    public final k0c x;
-    public ColorDrawable y;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class vxb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final kc0 h;
 
-    public vxb(Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.x = k0cVar;
+    public vxb(kc0 kc0Var, int i) {
+        this.h = kc0Var;
+        this.a = i;
     }
 
-    public void setBackground(boolean z) {
-        int i;
-        Context context = getContext();
-        if (z) {
-            i = 2131231238;
+    public final void a() {
+        Object l;
+        kc0 kc0Var = this.h;
+        h1c h1cVar = (h1c) kc0Var.f;
+        ae4 ae4Var = (ae4) kc0Var.a;
+        if (!ae4Var.g()) {
+            if (this.f) {
+                h1cVar.i(2);
+            }
+            this.f = false;
+            return;
+        }
+        wcc y0 = ae4Var.y0();
+        if (y0.p()) {
+            l = null;
         } else {
-            i = 2131231237;
+            l = y0.l(ae4Var.A());
         }
-        int i2 = p0c.V6;
-        k0c k0cVar = this.x;
-        Drawable W0 = p0c.W0(context, i, p0c.u0(i2, k0cVar));
-        ColorDrawable colorDrawable = new ColorDrawable(p0c.u0(p0c.U6, k0cVar));
-        this.y = colorDrawable;
-        this.E = W0;
-        jp2 jp2Var = new jp2(colorDrawable, W0, 0, 0);
-        jp2Var.x = true;
-        setBackground(jp2Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            ColorDrawable colorDrawable = this.y;
-            k0c k0cVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(p0c.u0(p0c.U6, k0cVar));
-            }
-            if (this.E != null) {
-                int u0 = p0c.u0(p0c.V6, k0cVar);
-                if (u0 != this.F || !this.G) {
-                    this.F = u0;
-                    this.G = true;
-                    this.E.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-                }
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
+        int k0 = ae4Var.k0();
+        int L = ae4Var.L();
+        long k = ae4Var.k();
+        if (l != null && k0 == -1) {
+            k -= ayc.n0(y0.g(l, (tcc) kc0Var.e).e);
         }
+        ((f1c) kc0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((ud4) kc0Var.c).a.w1(new jd4(2, new yxb(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        h1cVar.i(2);
+        h1cVar.k(2, i);
     }
 }

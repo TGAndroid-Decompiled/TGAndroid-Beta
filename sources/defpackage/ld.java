@@ -1,79 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class ld extends mzb {
-    public final byte d;
-
-    public ld(Context context, byte b) {
-        super(context);
-        this.d = b;
-    }
+import android.graphics.Canvas;
+public final class ld extends jd {
+    public int n;
+    public boolean r;
 
     @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        switch (this.d) {
-            case 0:
-                super.setEnabled(z);
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
-                }
-                setAlpha(f);
-                return;
-            case 1:
-                super.setEnabled(z);
-                if (z) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.5f;
-                }
-                setAlpha(f2);
-                return;
-            case 2:
-                super.setEnabled(z);
-                if (z) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.5f;
-                }
-                setAlpha(f3);
-                return;
-            default:
-                super.setEnabled(z);
-                if (z) {
-                    f4 = 1.0f;
-                } else {
-                    f4 = 0.5f;
-                }
-                setAlpha(f4);
-                return;
+    public final void u0(Canvas canvas, fjd fjdVar) {
+        d(fjdVar);
+        int b = fjdVar.b();
+        if (!this.r || this.n != b) {
+            this.r = true;
+            this.n = b;
+            this.b.setColorUniform("color", b);
         }
-    }
-
-    @Override
-    public final void setTextColor(int i) {
-        switch (this.d) {
-            case 0:
-                super.setTextColor(i);
-                setBackground(p0c.H0(bm.M(20.0f), i));
-                return;
-            case 1:
-                super.setTextColor(i);
-                setBackground(p0c.H0(bm.M(20.0f), i));
-                return;
-            case 2:
-                super.setTextColor(i);
-                setBackground(p0c.H0(bm.M(20.0f), i));
-                return;
-            default:
-                super.setTextColor(i);
-                setBackgroundDrawable(p0c.H0(bm.M(20.0f), i));
-                return;
-        }
+        a(canvas, fjdVar);
     }
 }

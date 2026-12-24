@@ -1,17 +1,32 @@
 package defpackage;
-public final class lyd implements m08 {
-    public static final lyd a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class lyd extends c4 {
+    public static final Parcelable.Creator<lyd> CREATOR = new sxd((byte) 11);
+    public final long a;
+
+    public lyd(long j) {
+        this.a = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lyd) || this.a != ((lyd) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        umf.s(parcel, r);
     }
 }

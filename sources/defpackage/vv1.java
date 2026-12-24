@@ -1,17 +1,17 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vv1 extends AnimatorListenerAdapter {
-    public final cp7 a;
+import android.app.Activity;
+public final class vv1 extends ws5 {
+    public final yx1 o1;
 
-    public vv1(cp7 cp7Var) {
-        this.a = cp7Var;
+    public vv1(yx1 yx1Var, Activity activity) {
+        super(activity, 3);
+        this.o1 = yx1Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.u(1.0f);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - cn.M(120.0f)) + this.o1.V1);
     }
 }

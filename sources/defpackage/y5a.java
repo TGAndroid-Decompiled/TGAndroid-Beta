@@ -1,6 +1,19 @@
 package defpackage;
+public final class y5a {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-import android.widget.AdapterView;
-import android.widget.HorizontalScrollView;
-public abstract class y5a extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
+    public y5a(long j) {
+        this.d = j;
+    }
+
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
+        }
+        return Math.max(1L, this.d) + j;
+    }
 }

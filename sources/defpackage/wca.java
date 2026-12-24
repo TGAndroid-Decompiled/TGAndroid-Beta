@@ -1,35 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
-public final class wca extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final yca d;
+public final class wca implements View.OnClickListener {
+    public final byte a;
+    public final bda b;
 
-    public wca(yca ycaVar, Context context) {
-        super(context);
-        this.d = ycaVar;
-        this.a = new Paint(1);
-        this.b = p0c.u0(p0c.b5, ycaVar.H0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{p0c.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public wca(bda bdaVar, byte b) {
+        this.a = b;
+        this.b = bdaVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int u0 = p0c.u0(p0c.b5, this.d.H0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{p0c.p1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public final void onClick(View view) {
+        byte b = this.a;
+        bda bdaVar = this.b;
+        switch (b) {
+            case 0:
+                bdaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
+                return;
+            default:
+                bdaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
+                return;
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

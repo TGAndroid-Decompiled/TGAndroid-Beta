@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.net.Uri;
-public final class gl8 implements cqc {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class gl8 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final pl8 b;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public gl8(pl8 pl8Var, byte b) {
+    public gl8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = pl8Var;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        pl8 pl8Var = this.b;
-        Uri uri = (Uri) obj;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                new j41(pl8Var.b.f0, null).m(i41.r, 1, -115203550, -1, null).j();
+                peerConnection.lambda$setAudioRecording$11(z);
                 return;
             default:
-                new j41(pl8Var.b.f0, null).m(i41.r, 1, -115203550, -1, null).j();
+                peerConnection.lambda$setAudioPlayout$10(z);
                 return;
         }
     }

@@ -1,16 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class t94 {
-    public final ArrayList a;
-    public final tva b;
-    public final int c;
-    public final long d;
-
-    public t94(ArrayList arrayList, tva tvaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = tvaVar;
-        this.c = i;
-        this.d = j;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class t94 extends e {
+    @Override
+    public final View createView(Context context) {
+        i6b i6bVar = new i6b(context, null);
+        this.fragmentView = i6bVar;
+        return i6bVar;
     }
 }

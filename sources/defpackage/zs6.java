@@ -1,686 +1,233 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public abstract class zs6 {
-    public static final Pattern a = Pattern.compile("^\\[\\^([^\\]]+)\\]:[ \\t]*(.*)$");
-    public static final Pattern b = Pattern.compile("\\[\\^([^\\]]+)\\]");
-    public static final Pattern c = Pattern.compile("^(\\d+)[.)]\\s");
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.tlgen.TLMethod_auth_signIn;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class zs6 implements RequestDelegate {
+    public final byte a;
+    public final ft6 b;
+    public final TLMethod_auth_signIn c;
 
-    public static java.lang.String a(java.lang.String r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs6.a(java.lang.String):java.lang.String");
+    public zs6(ft6 ft6Var, TLMethod_auth_signIn tLMethod_auth_signIn, byte b) {
+        this.a = b;
+        this.b = ft6Var;
+        this.c = tLMethod_auth_signIn;
     }
 
-    public static TL_iv.RichText b(TL_iv.RichText richText) {
-        if (richText == null) {
-            return null;
-        }
-        if (m(richText) <= 8192) {
-            return richText;
-        }
-        String o = o(richText);
-        return l(o.substring(0, Math.min(o.length(), 8192)));
-    }
-
-    public static void c(ArrayList arrayList, List list) {
-        List unmodifiableList;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ep5 ep5Var = (ep5) it.next();
-            arrayList.add(ep5Var);
-            ArrayList arrayList2 = ep5Var.f;
-            if (arrayList2 == null) {
-                unmodifiableList = Collections.EMPTY_LIST;
-            } else {
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
-            }
-            c(arrayList, unmodifiableList);
-        }
-    }
-
-    public static TLRPC.TL_webPage d(fc7 fc7Var) {
-        TLRPC.Document I0;
-        File f;
-        String str;
-        String str2;
-        TLRPC.Document I02;
-        File f2;
-        String str3;
-        String str4;
-        String str5;
-        boolean z;
-        boolean g = g(fc7Var);
-        TLRPC.Message message = fc7Var.k;
-        String str6 = "";
-        if (g) {
-            if (message != null && (I02 = fc7Var.I0()) != null && (f2 = f(fc7Var)) != null && f2.length() <= 2097152) {
-                TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = (TLRPC.TL_documentAttributeFilename) bm.W(TLRPC.TL_documentAttributeFilename.class, I02.attributes);
-                if (tL_documentAttributeFilename != null) {
-                    str3 = tL_documentAttributeFilename.file_name;
-                } else {
-                    str3 = null;
-                }
-                TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
-                if (str3 == null) {
-                    str4 = "";
-                } else {
-                    str4 = str3;
-                }
-                tL_webPage.url = str4;
-                if (str3 == null) {
-                    str5 = "";
-                } else {
-                    str5 = str3;
-                }
-                tL_webPage.display_url = str5;
-                if (!TextUtils.isEmpty(str3)) {
-                    tL_webPage.flags |= 4;
-                    tL_webPage.title = str3;
-                }
-                TL_iv.TL_page tL_page = new TL_iv.TL_page();
-                tL_page.local = f2;
-                tL_page.url = tL_webPage.url;
-                try {
-                    StringBuilder sb = new StringBuilder();
-                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(f2), StandardCharsets.UTF_8));
-                    int i = 0;
-                    int i2 = 0;
-                    TL_iv.pageBlockPreformatted pageblockpreformatted = null;
-                    while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine == null) {
-                            break;
-                        }
-                        if (readLine.length() > 400) {
-                            readLine = readLine.substring(0, 400) + "…";
-                        }
-                        if (!readLine.startsWith("diff ") && !readLine.startsWith("Index: ")) {
-                            z = false;
-                        } else {
-                            z = true;
-                        }
-                        boolean startsWith = readLine.startsWith("@@");
-                        if (i > 0 && (z || i >= 160 || (i >= 80 && startsWith))) {
-                            ArrayList<TL_iv.PageBlock> arrayList = tL_page.blocks;
-                            TL_iv.pageBlockPreformatted pageblockpreformatted2 = new TL_iv.pageBlockPreformatted();
-                            pageblockpreformatted2.text = l(sb.toString());
-                            pageblockpreformatted2.language = str6;
-                            pageblockpreformatted2.diff = true;
-                            if (pageblockpreformatted != null) {
-                                pageblockpreformatted.continuesNext = true;
-                                pageblockpreformatted2.continuesPrev = true;
-                            }
-                            arrayList.add(pageblockpreformatted2);
-                            sb.setLength(0);
-                            i = 0;
-                            pageblockpreformatted = pageblockpreformatted2;
-                        }
-                        if (z) {
-                            str6 = a(readLine);
-                        } else if (readLine.startsWith("+++ ") && !readLine.startsWith("+++ /dev/null")) {
-                            str6 = a(readLine);
-                        }
-                        if (i > 0) {
-                            sb.append('\n');
-                        }
-                        sb.append(readLine);
-                        i++;
-                        int length = readLine.length();
-                        for (int i3 = 0; i3 < readLine.length(); i3++) {
-                            if (readLine.charAt(i3) == '\t') {
-                                length += 3;
-                            }
-                        }
-                        i2 = Math.max(i2, length);
-                    }
-                    bufferedReader.close();
-                    if (i > 0) {
-                        ArrayList<TL_iv.PageBlock> arrayList2 = tL_page.blocks;
-                        TL_iv.pageBlockPreformatted pageblockpreformatted3 = new TL_iv.pageBlockPreformatted();
-                        pageblockpreformatted3.text = l(sb.toString());
-                        pageblockpreformatted3.language = str6;
-                        pageblockpreformatted3.diff = true;
-                        if (pageblockpreformatted != null) {
-                            pageblockpreformatted.continuesNext = true;
-                            pageblockpreformatted3.continuesPrev = true;
-                        }
-                        arrayList2.add(pageblockpreformatted3);
-                    }
-                    if (!tL_page.blocks.isEmpty()) {
-                        int i4 = 0;
-                        for (int i5 = 0; i5 < tL_page.blocks.size(); i5++) {
-                            i4 += o(tL_page.blocks.get(i5).text).length();
-                        }
-                        for (int i6 = 0; i6 < tL_page.blocks.size(); i6++) {
-                            ((TL_iv.pageBlockPreformatted) tL_page.blocks.get(i6)).codeLength = i4;
-                            ((TL_iv.pageBlockPreformatted) tL_page.blocks.get(i6)).diffColumns = i2;
-                        }
-                        tL_webPage.flags |= 1024;
-                        tL_webPage.cached_page = tL_page;
-                        return tL_webPage;
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return null;
-                }
-            }
-        } else if (message != null && (I0 = fc7Var.I0()) != null && (f = f(fc7Var)) != null && f.length() <= 65536) {
-            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename2 = (TLRPC.TL_documentAttributeFilename) bm.W(TLRPC.TL_documentAttributeFilename.class, I0.attributes);
-            if (tL_documentAttributeFilename2 != null) {
-                str = tL_documentAttributeFilename2.file_name;
-            } else {
-                str = null;
-            }
-            TLRPC.TL_webPage tL_webPage2 = new TLRPC.TL_webPage();
-            if (str == null) {
-                str2 = "";
-            } else {
-                str2 = str;
-            }
-            tL_webPage2.url = str2;
-            if (str != null) {
-                str6 = str;
-            }
-            tL_webPage2.display_url = str6;
-            if (!TextUtils.isEmpty(str)) {
-                tL_webPage2.flags |= 4;
-                tL_webPage2.title = str;
-            }
-            TL_iv.TL_page tL_page2 = new TL_iv.TL_page();
-            tL_page2.local = f;
-            tL_page2.url = tL_webPage2.url;
-            try {
-                FileInputStream fileInputStream = new FileInputStream(f);
-                byte[] bArr = new byte[(int) f.length()];
-                fileInputStream.read(bArr);
-                String str7 = new String(bArr, StandardCharsets.UTF_8);
-                fileInputStream.close();
-                if (str7.length() <= 65536) {
-                    String k = k(str7, tL_page2.blocks);
-                    if (!TextUtils.isEmpty(k)) {
-                        tL_webPage2.flags |= 4;
-                        tL_webPage2.title = k;
-                    }
-                    tL_webPage2.flags |= 1024;
-                    tL_webPage2.cached_page = tL_page2;
-                    return tL_webPage2;
-                }
-            } catch (Exception e2) {
-                zf4.g(e2, true);
-            }
-        }
-        return null;
-    }
-
-    public static int e(int i, CharSequence charSequence) {
-        char charAt;
-        if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == ' ') {
-            return 0;
-        }
-        if (charAt != '+' && charAt != '-') {
-            return 3;
-        }
-        int i2 = i + 3;
-        if (i2 < charSequence.length() && charSequence.charAt(i + 1) == charAt && charSequence.charAt(i + 2) == charAt && charSequence.charAt(i2) == ' ') {
-            return 3;
-        }
-        if (charAt != '+') {
-            return 2;
-        }
-        return 1;
-    }
-
-    public static File f(fc7 fc7Var) {
-        File file;
-        TLRPC.Message message = fc7Var.k;
-        int i = fc7Var.K1;
-        if (!TextUtils.isEmpty(message.attachPath)) {
-            file = new File(fc7Var.k.attachPath);
-        } else {
-            file = null;
-        }
-        if (file == null || !file.exists()) {
-            uf4.I(i);
-            file = uf4.P(fc7Var.k, false, true);
-        }
-        if (file == null || !file.exists()) {
-            uf4.I(i);
-            file = uf4.P(fc7Var.k, true, true);
-        }
-        if (file == null || !file.exists()) {
-            return null;
-        }
-        return file;
-    }
-
-    public static boolean g(fc7 fc7Var) {
-        String U0 = fc7Var.U0();
-        if (!"diff".equalsIgnoreCase(U0) && !"patch".equalsIgnoreCase(U0)) {
-            String x1 = fc7Var.x1();
-            if (x1 != null) {
-                String lowerCase = x1.toLowerCase();
-                if (!lowerCase.startsWith("text/x-diff") && !lowerCase.startsWith("text/x-patch")) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public static TL_iv.textMath h(String str) {
-        String trim;
-        TL_iv.textMath textmath = new TL_iv.textMath();
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        textmath.source = trim;
-        textmath.tried = true;
-        s66 a2 = s66.a(trim, bm.M(20.0f), true);
-        if (a2 != null) {
-            textmath.w = a2.b;
-            textmath.h = a2.c;
-            textmath.depth = a2.d;
-            textmath.bitmap = a2.a;
-        }
-        return textmath;
-    }
-
-    public static TL_iv.RichText i(TL_iv.RichText richText) {
-        if (richText == null) {
-            return null;
-        }
-        if (richText instanceof TL_iv.textConcat) {
-            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
-            for (int i = 0; i < textconcat.texts.size(); i++) {
-                ArrayList<TL_iv.RichText> arrayList = textconcat.texts;
-                arrayList.set(i, i(arrayList.get(i)));
-            }
-            return textconcat;
-        } else if (richText instanceof ys6) {
-            ys6 ys6Var = (ys6) richText;
-            TL_iv.textStrike i2 = i(ys6Var.text);
-            int i3 = ys6Var.a;
-            if ((i3 & 4) != 0) {
-                TL_iv.textFixed textfixed = new TL_iv.textFixed();
-                textfixed.text = i2;
-                i2 = textfixed;
-            }
-            if ((i3 & 32) != 0) {
-                TL_iv.textStrike textstrike = new TL_iv.textStrike();
-                textstrike.text = i2;
-                i2 = textstrike;
-            }
-            if ((i3 & 16) != 0) {
-                TL_iv.textUnderline textunderline = new TL_iv.textUnderline();
-                textunderline.text = i2;
-                i2 = textunderline;
-            }
-            if ((i3 & 64) != 0) {
-                TL_iv.textMarked textmarked = new TL_iv.textMarked();
-                textmarked.text = i2;
-                i2 = textmarked;
-            }
-            if ((i3 & 128) != 0) {
-                TL_iv.textSubscript textsubscript = new TL_iv.textSubscript();
-                textsubscript.text = i2;
-                i2 = textsubscript;
-            }
-            if ((i3 & 256) != 0) {
-                TL_iv.textSuperscript textsuperscript = new TL_iv.textSuperscript();
-                textsuperscript.text = i2;
-                i2 = textsuperscript;
-            }
-            if ((i3 & 2) != 0) {
-                TL_iv.textItalic textitalic = new TL_iv.textItalic();
-                textitalic.text = i2;
-                i2 = textitalic;
-            }
-            if ((i3 & 1) != 0) {
-                TL_iv.textBold textbold = new TL_iv.textBold();
-                textbold.text = i2;
-                return textbold;
-            }
-            return i2;
-        } else {
-            TL_iv.RichText richText2 = richText.text;
-            if (richText2 != null) {
-                richText.text = i(richText2);
-            }
-            return richText;
-        }
-    }
-
-    public static org.telegram.tgnet.tl.TL_iv.RichText j(org.telegram.tgnet.tl.TL_iv.RichText r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs6.j(org.telegram.tgnet.tl.TL_iv$RichText):org.telegram.tgnet.tl.TL_iv$RichText");
-    }
-
-    public static String k(String str, ArrayList arrayList) {
-        String[] split;
-        TL_iv.RichText richText;
-        String substring;
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        String[] split2 = str.split("\n", -1);
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (i < split2.length) {
-            Matcher matcher = a.matcher(split2[i]);
-            if (matcher.matches()) {
-                String group = matcher.group(1);
-                StringBuilder sb2 = new StringBuilder(matcher.group(2));
-                while (true) {
-                    i++;
-                    while (i < split2.length) {
-                        String str2 = split2[i];
-                        if (!str2.startsWith("    ") && !str2.startsWith("\t")) {
-                            if (!str2.trim().isEmpty()) {
-                                break;
-                            }
-                            int i2 = i + 1;
-                            int i3 = i2;
-                            while (i3 < split2.length && split2[i3].trim().isEmpty()) {
-                                i3++;
-                            }
-                            if (i3 >= split2.length || (!split2[i3].startsWith("    ") && !split2[i3].startsWith("\t"))) {
-                                break;
-                            }
-                            sb2.append('\n');
-                            i = i2;
-                        } else {
-                            sb2.append('\n');
-                            if (str2.startsWith("\t")) {
-                                substring = str2.substring(1);
-                            } else {
-                                substring = str2.substring(4);
-                            }
-                            sb2.append(substring);
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final ft6 ft6Var = this.b;
+                final TLMethod_auth_signIn tLMethod_auth_signIn = this.c;
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        TLMethod_auth_signIn tLMethod_auth_signIn2 = tLMethod_auth_signIn;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ft6 ft6Var2 = ft6Var;
+                        switch (b) {
+                            case 0:
+                                byte b2 = ft6Var2.a;
+                                n7 n7Var = ft6Var2.c;
+                                ev6 ev6Var = ft6Var2.e0;
+                                ev6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    ft6Var2.V = false;
+                                    ev6Var.b2(false, true);
+                                    ft6Var2.q();
+                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
+                                        ev6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
+                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
+                                        if (tL_help_termsOfService != null) {
+                                            ev6Var.y0 = tL_help_termsOfService;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", ft6Var2.K);
+                                        bundle.putString("phoneHash", ft6Var2.L);
+                                        bundle.putString("code", tLMethod_auth_signIn2.phone_code);
+                                        ev6Var.a2(5, true, bundle, false);
+                                    } else {
+                                        ev6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
+                                    }
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
+                                    i = ((e) ev6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new zs6(ft6Var2, tLMethod_auth_signIn2, (byte) 1), 10);
+                                    ft6Var2.q();
+                                } else {
+                                    ft6Var2.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131748818, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                ft6Var2.c(true);
+                                                ev6Var.a2(0, true, null, true);
+                                                ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = xo6.M0(2131745629, null);
+                                                ev6Var.P1(M0, xo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            ft6Var2.r(false);
+                                            n7Var.post(new ct6(ft6Var2, (byte) 0));
+                                            return;
+                                        }
+                                        n7Var.setText("");
+                                        n7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                if (b2 == 3) {
+                                    cn.U();
+                                    cn.B3(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ft6Var2.V = false;
+                                ev6 ev6Var2 = ft6Var2.e0;
+                                ev6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    TL_account.Password password = (TL_account.Password) tLObject2;
+                                    if (!TwoStepVerificationActivity.i0(password, true)) {
+                                        el.u0(ev6Var2.getParentActivity(), xo6.M0(2131743266, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
+                                    password.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", ft6Var2.K);
+                                    bundle2.putString("phoneHash", ft6Var2.L);
+                                    bundle2.putString("code", tLMethod_auth_signIn2.phone_code);
+                                    ev6Var2.a2(6, true, bundle2, false);
+                                    return;
+                                }
+                                ev6Var2.P1(xo6.M0(2131745629, null), tL_error2.text);
+                                return;
                         }
                     }
-                    break;
-                }
-                linkedHashMap.put(group, sb2.toString().trim());
-            } else {
-                sb.append(split2[i]);
-                if (i < split2.length - 1) {
-                    sb.append('\n');
-                }
-                i++;
-            }
-        }
-        Matcher matcher2 = b.matcher(sb.toString());
-        StringBuffer stringBuffer = new StringBuffer();
-        while (matcher2.find()) {
-            String group2 = matcher2.group(1);
-            matcher2.appendReplacement(stringBuffer, Matcher.quoteReplacement("<sup>[\\[" + group2 + "\\]](#fn-" + group2 + ")</sup>"));
-        }
-        matcher2.appendTail(stringBuffer);
-        String stringBuffer2 = stringBuffer.toString();
-        List<na4> asList = Arrays.asList(new dpb((byte) 0), new dpb((byte) 1));
-        Pattern pattern = dt6.j;
-        ArrayList arrayList2 = new ArrayList(3);
-        ArrayList arrayList3 = new ArrayList(3);
-        arrayList2.addAll(Arrays.asList(new Object(), new Object(), new Object(), new tf0((byte) 0), new Object(), new Object(), new Object(), new Object(), new tf0((byte) 1)));
-        arrayList3.addAll(Arrays.asList(new jy((byte) 0), new jy((byte) 1)));
-        bm.M(18.0f);
-        Executors.newCachedThreadPool();
-        new Handler(Looper.getMainLooper());
-        new HashMap(3);
-        arrayList2.add(new Object());
-        arrayList2.add(new Object());
-        ko2 ko2Var = new ko2((byte) 6);
-        if (asList != null) {
-            for (na4 na4Var : asList) {
-                if (na4Var instanceof dpb) {
-                    switch (((dpb) na4Var).a) {
-                        case 0:
-                            ((ArrayList) ko2Var.b).add(new Object());
-                            continue;
-                        default:
-                            ((ArrayList) ko2Var.d).add(new tl0((byte) 7));
-                            continue;
-                    }
-                }
-            }
-            ko2Var.f = new fn4(arrayList2, arrayList3, (byte) 8);
-            ((ArrayList) ko2Var.d).add(new tl0((byte) 5));
-            ?? obj = new Object();
-            LinkedHashSet linkedHashSet = ps3.p;
-            ArrayList arrayList4 = new ArrayList();
-            arrayList4.addAll((ArrayList) ko2Var.d);
-            for (Class cls : (LinkedHashSet) ko2Var.e) {
-                arrayList4.add(ps3.q.get(cls));
-            }
-            obj.a = arrayList4;
-            qw5 qw5Var = (fn4) ko2Var.f;
-            if (qw5Var == null) {
-                qw5Var = new bm2((byte) 23);
-            }
-            obj.c = qw5Var;
-            obj.d = (ArrayList) ko2Var.c;
-            ArrayList arrayList5 = (ArrayList) ko2Var.b;
-            obj.b = arrayList5;
-            qw5Var.f1(new xq4(arrayList5, Collections.EMPTY_MAP, (byte) 5));
-            ArrayDeque arrayDeque = new ArrayDeque();
-            String str3 = null;
-            boolean z = false;
-            for (String str4 : stringBuffer2.split("\n", -1)) {
-                int i4 = 0;
-                while (i4 < str4.length() && i4 < 3 && str4.charAt(i4) == ' ') {
-                    i4++;
-                }
-                String substring2 = str4.substring(i4);
-                if (z) {
-                    if (substring2.startsWith(str3)) {
-                        str3 = null;
-                        z = false;
-                    }
-                } else {
-                    String str5 = "```";
-                    if (!substring2.startsWith("```")) {
-                        str5 = "~~~";
-                        if (!substring2.startsWith("~~~")) {
-                            Matcher matcher3 = c.matcher(str4);
-                            if (matcher3.find()) {
-                                arrayDeque.add(matcher3.group(1));
-                            }
+                });
+                return;
+            default:
+                final ft6 ft6Var2 = this.b;
+                final TLMethod_auth_signIn tLMethod_auth_signIn2 = this.c;
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        TLMethod_auth_signIn tLMethod_auth_signIn22 = tLMethod_auth_signIn2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ft6 ft6Var22 = ft6Var2;
+                        switch (b) {
+                            case 0:
+                                byte b2 = ft6Var22.a;
+                                n7 n7Var = ft6Var22.c;
+                                ev6 ev6Var = ft6Var22.e0;
+                                ev6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    ft6Var22.V = false;
+                                    ev6Var.b2(false, true);
+                                    ft6Var22.q();
+                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
+                                        ev6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
+                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
+                                        if (tL_help_termsOfService != null) {
+                                            ev6Var.y0 = tL_help_termsOfService;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", ft6Var22.K);
+                                        bundle.putString("phoneHash", ft6Var22.L);
+                                        bundle.putString("code", tLMethod_auth_signIn22.phone_code);
+                                        ev6Var.a2(5, true, bundle, false);
+                                    } else {
+                                        ev6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
+                                    }
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
+                                    i = ((e) ev6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new zs6(ft6Var22, tLMethod_auth_signIn22, (byte) 1), 10);
+                                    ft6Var22.q();
+                                } else {
+                                    ft6Var22.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131748818, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                ft6Var22.c(true);
+                                                ev6Var.a2(0, true, null, true);
+                                                ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                ev6Var.P1(xo6.M0(2131745629, null), xo6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = xo6.M0(2131745629, null);
+                                                ev6Var.P1(M0, xo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            ft6Var22.r(false);
+                                            n7Var.post(new ct6(ft6Var22, (byte) 0));
+                                            return;
+                                        }
+                                        n7Var.setText("");
+                                        n7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                if (b2 == 3) {
+                                    cn.U();
+                                    cn.B3(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ft6Var22.V = false;
+                                ev6 ev6Var2 = ft6Var22.e0;
+                                ev6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    TL_account.Password password = (TL_account.Password) tLObject2;
+                                    if (!TwoStepVerificationActivity.i0(password, true)) {
+                                        el.u0(ev6Var2.getParentActivity(), xo6.M0(2131743266, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
+                                    password.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", ft6Var22.K);
+                                    bundle2.putString("phoneHash", ft6Var22.L);
+                                    bundle2.putString("code", tLMethod_auth_signIn22.phone_code);
+                                    ev6Var2.a2(6, true, bundle2, false);
+                                    return;
+                                }
+                                ev6Var2.P1(xo6.M0(2131745629, null), tL_error2.text);
+                                return;
                         }
                     }
-                    z = true;
-                    str3 = str5;
-                }
-            }
-            vs6 vs6Var = new vs6(arrayList, arrayDeque);
-            vs6Var.v(obj.q(stringBuffer2));
-            vs6Var.y();
-            if (!linkedHashMap.isEmpty()) {
-                TL_iv.pageBlockDetails pageblockdetails = new TL_iv.pageBlockDetails();
-                String M0 = wi6.M0(2131748863, null);
-                TL_iv.textBold textbold = new TL_iv.textBold();
-                textbold.text = l(M0);
-                pageblockdetails.title = textbold;
-                for (Map.Entry entry : linkedHashMap.entrySet()) {
-                    String str6 = (String) entry.getKey();
-                    ArrayList arrayList6 = new ArrayList();
-                    vs6 vs6Var2 = new vs6(arrayList6, new ArrayDeque());
-                    vs6Var2.v(obj.q((String) entry.getValue()));
-                    vs6Var2.y();
-                    TL_iv.RichText textconcat = new TL_iv.textConcat();
-                    int size = arrayList6.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        Object obj2 = arrayList6.get(i5);
-                        i5++;
-                        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) obj2;
-                        if (pageBlock instanceof TL_iv.pageBlockParagraph) {
-                            richText = ((TL_iv.pageBlockParagraph) pageBlock).text;
-                        } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
-                            richText = ((TL_iv.pageBlockHeader) pageBlock).text;
-                        } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
-                            richText = ((TL_iv.pageBlockSubheader) pageBlock).text;
-                        } else if (pageBlock instanceof TL_iv.pageBlockTitle) {
-                            richText = ((TL_iv.pageBlockTitle) pageBlock).text;
-                        } else {
-                            richText = null;
-                        }
-                        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
-                            if (!textconcat.texts.isEmpty()) {
-                                textconcat.texts.add(l("\n\n"));
-                            }
-                            textconcat.texts.add(richText);
-                        }
-                    }
-                    if (textconcat.texts.isEmpty()) {
-                        textconcat = new TL_iv.textEmpty();
-                    } else if (textconcat.texts.size() == 1) {
-                        textconcat = textconcat.texts.get(0);
-                    }
-                    TL_iv.RichText b2 = b(textconcat);
-                    TL_iv.textAnchor textanchor = new TL_iv.textAnchor();
-                    textanchor.name = o40.j("fn-", str6);
-                    textanchor.text = b2;
-                    TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                    String o = ho4.o(str6, ". ");
-                    TL_iv.textBold textbold2 = new TL_iv.textBold();
-                    textbold2.text = l(o);
-                    TL_iv.RichText[] richTextArr = {textbold2, textanchor};
-                    TL_iv.textConcat textconcat2 = new TL_iv.textConcat();
-                    for (int i6 = 0; i6 < 2; i6++) {
-                        textconcat2.texts.add(richTextArr[i6]);
-                    }
-                    pageblockparagraph.text = textconcat2;
-                    pageblockdetails.blocks.add(pageblockparagraph);
-                }
-                arrayList.add(pageblockdetails);
-            }
-            TL_iv.RichText richText2 = vs6Var.b;
-            if (richText2 == null) {
-                return null;
-            }
-            return o(richText2);
+                });
+                return;
         }
-        hed.e("extensions must not be null");
-        return null;
-    }
-
-    public static TL_iv.textPlain l(String str) {
-        TL_iv.textPlain textplain = new TL_iv.textPlain();
-        if (str == null) {
-            str = "";
-        }
-        textplain.text = str;
-        return textplain;
-    }
-
-    public static int m(TL_iv.RichText richText) {
-        int i = 0;
-        if (richText == null || (richText instanceof TL_iv.textEmpty)) {
-            return 0;
-        }
-        if (richText instanceof TL_iv.textPlain) {
-            String str = ((TL_iv.textPlain) richText).text;
-            if (str == null) {
-                return 0;
-            }
-            return str.length();
-        } else if (richText instanceof TL_iv.textConcat) {
-            ArrayList<TL_iv.RichText> arrayList = richText.texts;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                TL_iv.RichText richText2 = arrayList.get(i2);
-                i2++;
-                i += m(richText2);
-            }
-            return i;
-        } else {
-            return m(richText.text);
-        }
-    }
-
-    public static TL_iv.RichText n(jq6 jq6Var, TL_iv.PageBlock pageBlock) {
-        ws6 ws6Var = new ws6(pageBlock);
-        jq6Var.a(ws6Var);
-        return i(j(ws6.x(ws6Var.c)));
-    }
-
-    public static String o(TL_iv.RichText richText) {
-        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
-            if (richText instanceof TL_iv.textPlain) {
-                return ((TL_iv.textPlain) richText).text;
-            }
-            if (richText instanceof TL_iv.textConcat) {
-                StringBuilder sb = new StringBuilder();
-                ArrayList<TL_iv.RichText> arrayList = richText.texts;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i);
-                    i++;
-                    sb.append(o(richText2));
-                }
-                return sb.toString();
-            }
-            return o(richText.text);
-        }
-        return "";
-    }
-
-    public static List p(TL_iv.RichText richText) {
-        int i;
-        if (richText == null) {
-            return Collections.singletonList(l(""));
-        }
-        if (m(richText) <= 8192) {
-            return Collections.singletonList(richText);
-        }
-        String o = o(richText);
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (i2 < o.length()) {
-            if (o.length() - i2 <= 8192) {
-                arrayList.add(l(o.substring(i2)));
-                return arrayList;
-            }
-            int i3 = i2 + 8192;
-            int i4 = i2 + 8191;
-            int lastIndexOf = o.lastIndexOf(10, i4);
-            if (lastIndexOf <= i2) {
-                lastIndexOf = o.lastIndexOf(32, i4);
-            }
-            if (lastIndexOf <= i2) {
-                i = 0;
-            } else {
-                i = 1;
-                i3 = lastIndexOf;
-            }
-            arrayList.add(l(o.substring(i2, i3)));
-            i2 = i3 + i;
-        }
-        return arrayList;
     }
 }

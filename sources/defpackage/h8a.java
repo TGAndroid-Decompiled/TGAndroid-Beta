@@ -1,9 +1,32 @@
 package defpackage;
-public final class h8a {
+public final class h8a implements Runnable {
     public final byte a;
-    public byte b;
+    public final int[] b;
+    public final Runnable c;
 
-    public h8a(int i) {
-        this.a = i;
+    public h8a(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new h8a(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

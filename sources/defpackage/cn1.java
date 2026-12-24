@@ -1,30 +1,54 @@
 package defpackage;
-public final class cn1 implements Runnable {
-    public final byte a;
-    public final zv1 b;
-    public final long c;
-    public final long d;
 
-    public cn1(zv1 zv1Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = j;
-        this.d = j2;
+import java.util.Arrays;
+public final class cn1 {
+    public final byte a;
+    public char[] b;
+    public int c;
+
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
+    public final void b() {
+        bn1 bn1Var = bn1.c;
+        char[] cArr = this.b;
+        bn1Var.getClass();
+        cArr.getClass();
+        synchronized (bn1Var) {
+            int i = bn1Var.b;
+            if (cArr.length + i < su.a) {
+                bn1Var.b = i + cArr.length;
+                bn1Var.a.addLast(cArr);
+            }
+        }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
             case 0:
-                zv1Var.T9(j2, j);
-                return;
+                return new String(this.b, 0, this.c);
             default:
-                zv1Var.r9(j2, j);
-                return;
+                return new String(this.b, 0, this.c);
         }
     }
 }

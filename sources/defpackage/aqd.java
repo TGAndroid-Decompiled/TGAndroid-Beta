@@ -1,17 +1,44 @@
 package defpackage;
-public final class aqd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public aqd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+public final class aqd extends bqd {
+    public final WindowInsetsAnimation e;
+
+    public aqd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(j47.o(String.valueOf(obj), "=", String.valueOf(this.c), m0c.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public static b36 e(WindowInsetsAnimation.Bounds bounds) {
+        return b36.c(bounds.getUpperBound());
+    }
+
+    public static b36 f(WindowInsetsAnimation.Bounds bounds) {
+        return b36.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, ppd ppdVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new zpd(ppdVar));
+    }
+
+    @Override
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

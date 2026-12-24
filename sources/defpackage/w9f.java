@@ -1,30 +1,17 @@
 package defpackage;
+public final class w9f implements y68 {
+    public static final w9f a = new Object();
 
-import java.util.Arrays;
-public final class w9f {
-    public final m9f a;
-    public final Integer b;
-
-    public w9f(awb awbVar) {
-        this.a = (m9f) awbVar.b;
-        this.b = (Integer) awbVar.c;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (!(obj instanceof w9f)) {
-            return false;
-        }
-        w9f w9fVar = (w9f) obj;
-        if (p9f.a(this.a, w9fVar.a) && p9f.a(this.b, w9fVar.b) && p9f.a(null, null) && p9f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw new ClassCastException();
     }
 }

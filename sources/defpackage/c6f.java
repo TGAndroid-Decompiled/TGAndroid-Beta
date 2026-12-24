@@ -1,32 +1,17 @@
 package defpackage;
+public final class c6f implements y68 {
+    public static final c6f a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class c6f extends k65 {
+    static {
+        xyb.w(ide.h(bde.class, new tbe(1)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        if (queryLocalInterface instanceof mof) {
-            return (mof) queryLocalInterface;
-        }
-        return new mof(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        throw new ClassCastException();
     }
 }

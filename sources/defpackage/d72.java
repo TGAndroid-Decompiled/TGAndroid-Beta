@@ -1,100 +1,170 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 extends CameraView {
-    public final a00 a;
-    public boolean b;
-    public final ChatAttachAlertPhotoLayout c;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class d72 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final pt4 b;
+    public final int c;
+    public final Object d;
 
-    public d72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new a00((byte) 4);
+    public d72(Object obj, pt4 pt4Var, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = pt4Var;
+        this.c = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        u22 u22Var = chatAttachAlertPhotoLayout.d;
-        if (bm.n0) {
-            return;
-        }
-        if (!this.b && (chatAttachAlertPhotoLayout.p0 || !chatAttachAlertPhotoLayout.n0)) {
-            float translationY = (u22Var.d.getTranslationY() + u22Var.P1[1]) - getTranslationY();
-            wc1 wc1Var = u22Var.G4;
-            if (wc1Var != null) {
-                f = wc1Var.d() + bm.M(8.0f);
-            } else {
-                f = 0.0f;
-            }
-            int min = (int) Math.min(translationY - f, getMeasuredHeight());
-            boolean z = chatAttachAlertPhotoLayout.p0;
-            if (z) {
-                rectF = bm.P;
-                rectF.set(ho4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.M1), Math.max(chatAttachAlertPhotoLayout.J1, chatAttachAlertPhotoLayout.v0(this)), chatAttachAlertPhotoLayout.L1, Math.min(bm.V1(Math.min(min, chatAttachAlertPhotoLayout.K1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.u0(this)));
-            } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-                bm.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-                return;
-            } else {
-                rectF = bm.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            }
-            canvas.save();
-            canvas.clipRect(rectF);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        b41.a(chatAttachAlertPhotoLayout.e0, this.a);
-        chatAttachAlertPhotoLayout.Q.invalidate();
-    }
-
-    @Override
-    public final void onDescendantInvalidated(View view, View view2) {
-        super.onDescendantInvalidated(view, view2);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        if (!chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0) {
-            chatAttachAlertPhotoLayout.Q.invalidate();
-            e72 e72Var = chatAttachAlertPhotoLayout.f0;
-            if (e72Var != null) {
-                int i = e72Var.e;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = e72Var.f;
-                if (i == chatAttachAlertPhotoLayout2.d.M4 && e72Var.l()) {
-                    chatAttachAlertPhotoLayout2.o();
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.c;
+        pt4 pt4Var = this.b;
+        Object obj = this.d;
+        int i2 = 2;
+        switch (b) {
+            case 0:
+                f72 f72Var = (f72) obj;
+                g72 g72Var = f72Var.b0;
+                g72Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = g72Var.N.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i3 = 0; i3 < childCount; i3++) {
+                    View childAt = g72Var.N.getChildAt(i3);
+                    if (pt4Var != null) {
+                        g72Var.N.getClass();
+                        if (RecyclerView.U(childAt) < i) {
+                        }
+                    }
+                    childAt.setAlpha(0.0f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
+                    ofFloat.setStartDelay((int) ((Math.min(g72Var.N.getMeasuredHeight(), Math.max(0, childAt.getTop())) / g72Var.N.getMeasuredHeight()) * 100.0f));
+                    ofFloat.setDuration(200L);
+                    animatorSet.playTogether(ofFloat);
                 }
-            }
+                animatorSet.addListener(new c72(this));
+                f72Var.Y.d();
+                animatorSet.start();
+                if (pt4Var != null && pt4Var.getParent() == null) {
+                    g72Var.N.addView(pt4Var);
+                    gp9 layoutManager = g72Var.N.getLayoutManager();
+                    if (layoutManager != null) {
+                        layoutManager.L(pt4Var);
+                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(pt4Var, View.ALPHA, pt4Var.getAlpha(), 0.0f);
+                        ofFloat2.addListener(new c72(this, layoutManager));
+                        ofFloat2.start();
+                    }
+                }
+                return true;
+            case 1:
+                qk2 qk2Var = (qk2) obj;
+                qk2Var.c.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount2 = qk2Var.c.getChildCount();
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                for (int i4 = 0; i4 < childCount2; i4++) {
+                    View childAt2 = qk2Var.c.getChildAt(i4);
+                    if (childAt2 != pt4Var) {
+                        qk2Var.c.getClass();
+                        if (RecyclerView.U(childAt2) >= i) {
+                            childAt2.setAlpha(0.0f);
+                            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
+                            ofFloat3.setStartDelay((int) ((Math.min(qk2Var.c.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / qk2Var.c.getMeasuredHeight()) * 100.0f));
+                            ofFloat3.setDuration(200L);
+                            animatorSet2.playTogether(ofFloat3);
+                        }
+                    }
+                }
+                if (pt4Var != null && pt4Var.getParent() == null) {
+                    qk2Var.c.addView(pt4Var);
+                    gp9 layoutManager2 = qk2Var.c.getLayoutManager();
+                    if (layoutManager2 != null) {
+                        layoutManager2.L(pt4Var);
+                        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(pt4Var, View.ALPHA, pt4Var.getAlpha(), 0.0f);
+                        ofFloat4.addListener(new zi2(this, layoutManager2));
+                        ofFloat4.start();
+                    }
+                }
+                animatorSet2.start();
+                return true;
+            case 2:
+                float f = 0.0f;
+                xp4 xp4Var = (xp4) obj;
+                xp4Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ew ewVar = xp4Var.b;
+                int childCount3 = ewVar.getChildCount();
+                AnimatorSet animatorSet3 = new AnimatorSet();
+                int i5 = 0;
+                while (i5 < childCount3) {
+                    View childAt3 = ewVar.getChildAt(i5);
+                    if (pt4Var != null) {
+                        ewVar.getClass();
+                        if (RecyclerView.U(childAt3) < i) {
+                            i5++;
+                            f = 0.0f;
+                        }
+                    }
+                    childAt3.setAlpha(f);
+                    ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(childAt3, View.ALPHA, 0.0f, 1.0f);
+                    ofFloat5.setStartDelay((int) ((Math.min(ewVar.getMeasuredHeight(), Math.max(0, childAt3.getTop())) / ewVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat5.setDuration(200L);
+                    animatorSet3.playTogether(ofFloat5);
+                    i5++;
+                    f = 0.0f;
+                }
+                animatorSet3.addListener(new lp4(this));
+                xp4Var.p0.d();
+                animatorSet3.start();
+                if (pt4Var != null && pt4Var.getParent() == null) {
+                    ewVar.addView(pt4Var);
+                    gp9 layoutManager3 = ewVar.getLayoutManager();
+                    if (layoutManager3 != null) {
+                        layoutManager3.L(pt4Var);
+                        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(pt4Var, View.ALPHA, pt4Var.getAlpha(), 0.0f);
+                        ofFloat6.addListener(new lp4(this, layoutManager3));
+                        ofFloat6.start();
+                    }
+                }
+                return true;
+            default:
+                zn9 zn9Var = (zn9) obj;
+                SparseArray sparseArray = zn9Var.b;
+                uo9 uo9Var = zn9Var.a;
+                uo9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                zn9Var.h.remove(this);
+                int childCount4 = uo9Var.getChildCount();
+                AnimatorSet animatorSet4 = new AnimatorSet();
+                int i6 = 0;
+                while (i6 < childCount4) {
+                    View childAt4 = uo9Var.getChildAt(i6);
+                    uo9Var.getClass();
+                    int U = RecyclerView.U(childAt4);
+                    if (childAt4 != pt4Var && U >= i - 1 && sparseArray.get(U, null) == null) {
+                        sparseArray.put(U, Float.valueOf(0.0f));
+                        zn9Var.d = true;
+                        uo9Var.invalidate();
+                        float[] fArr = new float[i2];
+                        
+                        fArr[0] = 0.0f;
+                        fArr[1] = 1.0f;
+                        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(fArr);
+                        ofFloat7.addUpdateListener(new yz0(this, U, i2));
+                        ofFloat7.addListener(new fp(this, U, (byte) 8));
+                        ofFloat7.setStartDelay((int) ((Math.min(uo9Var.getMeasuredHeight(), Math.max(0, childAt4.getTop())) / uo9Var.getMeasuredHeight()) * 100.0f));
+                        ofFloat7.setDuration(200L);
+                        animatorSet4.playTogether(ofFloat7);
+                    }
+                    i6++;
+                    i2 = 2;
+                }
+                zn9Var.g.add(animatorSet4);
+                animatorSet4.start();
+                animatorSet4.addListener(new fh8(this, animatorSet4, (byte) 10));
+                return false;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        b41.h(this.c.e0);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.Q.invalidate();
-    }
-
-    @Override
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.Q.invalidate();
     }
 }

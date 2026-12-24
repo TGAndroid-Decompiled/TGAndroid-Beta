@@ -1,304 +1,37 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.ComponentName;
-import android.content.Intent;
 import android.net.Uri;
-import android.net.http.SslError;
-import android.text.TextUtils;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.SslErrorHandler;
-import android.webkit.WebResourceError;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.widget.ImageView;
-import java.io.ByteArrayInputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.j;
-public final class pv extends WebViewClient {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.o;
+public final class pv implements cyc {
+    public final o a;
+    public final String b;
+    public final boolean[] c;
+    public final uv d;
 
-    public pv(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pv(o oVar, String str, boolean[] zArr, uv uvVar) {
+        this.a = oVar;
+        this.b = str;
+        this.c = zArr;
+        this.d = uvVar;
     }
 
-    public final boolean a(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            Uri parse = Uri.parse(str);
-            if ("tg".equals(parse.getScheme())) {
-                ((vdd) this.b).finishFragment(false);
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", parse);
-                    intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
-                    intent.putExtra("com.android.browser.application_id", a.b.getPackageName());
-                    a.b.startActivity(intent);
-                    return true;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return true;
-                }
+    @Override
+    public final Object run() {
+        String str = this.b;
+        if (!m31.g(Uri.parse(str), false, this.c)) {
+            return Boolean.FALSE;
+        }
+        o oVar = this.a;
+        uv uvVar = this.d;
+        if (uvVar != null) {
+            uvVar.c = new jj2(oVar, uvVar, (byte) 27);
+        } else {
+            sy syVar = oVar.O;
+            if (syVar != null) {
+                syVar.a(true);
             }
         }
-        return false;
-    }
-
-    @Override
-    public final void onLoadResource(WebView webView, String str) {
-        switch (this.a) {
-            case 4:
-                if (!a(str)) {
-                    super.onLoadResource(webView, str);
-                    return;
-                }
-                return;
-            default:
-                super.onLoadResource(webView, str);
-                return;
-        }
-    }
-
-    @Override
-    public final void onPageFinished(WebView webView, String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                super.onPageFinished(webView, str);
-                ly3 ly3Var = (ly3) obj;
-                ImageView imageView = ly3Var.s1;
-                if (!ly3Var.t1) {
-                    ly3Var.n1.setVisibility(4);
-                    ly3Var.m1.setVisibility(4);
-                    imageView.setEnabled(true);
-                    imageView.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 2:
-                super.onPageFinished(webView, str);
-                ym8 ym8Var = (ym8) obj;
-                c8 c8Var = ym8Var.r;
-                if (!ym8Var.y) {
-                    ym8Var.n.setVisibility(4);
-                    ym8Var.h.setVisibility(4);
-                    c8Var.setEnabled(true);
-                    c8Var.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 3:
-            default:
-                super.onPageFinished(webView, str);
-                return;
-            case 4:
-                super.onPageFinished(webView, str);
-                vdd vddVar = (vdd) obj;
-                kz2 kz2Var = vddVar.c;
-                if (kz2Var != null && kz2Var.getVisibility() == 0) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    vddVar.b.getContentView().setVisibility(0);
-                    vddVar.b.setEnabled(true);
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(vddVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(vddVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(vddVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(vddVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(vddVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(vddVar.b.getContentView(), "alpha", 0.0f, 1.0f));
-                    animatorSet.addListener(new l0d(this, (byte) 11));
-                    animatorSet.setDuration(150L);
-                    animatorSet.start();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    bdd bddVar = (bdd) this.b;
-                    if (webView == bddVar.o) {
-                        bddVar.h();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedError(webView, webResourceRequest, webResourceError);
-                return;
-        }
-    }
-
-    @Override
-    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    bdd bddVar = (bdd) this.b;
-                    if (webView == bddVar.o) {
-                        bddVar.h();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
-                return;
-        }
-    }
-
-    @Override
-    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
-        switch (this.a) {
-            case 3:
-                sslErrorHandler.cancel();
-                bdd bddVar = (bdd) this.b;
-                if (webView == bddVar.o) {
-                    bddVar.h();
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedSslError(webView, sslErrorHandler, sslError);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    LaunchActivity launchActivity = LaunchActivity.L1;
-                    if (launchActivity == null || !launchActivity.isFinishing()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = wi6.M0(2131752060, null);
-                        deVar.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new c1(this, (byte) 23), null);
-                        alertDialog$Builder.j(wi6.M0(2131747424, null), null);
-                        alertDialog$Builder.o();
-                    }
-                    return true;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return false;
-                }
-            case 1:
-                ly3 ly3Var = (ly3) obj;
-                try {
-                    if (bm.O1(ly3Var.getContext())) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, ly3Var.H0, ly3Var.getContext());
-                        de deVar2 = alertDialog$Builder2.a;
-                        deVar2.S = wi6.M0(2131752060, null);
-                        deVar2.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new uf3(this, (byte) 25), null);
-                        alertDialog$Builder2.j(wi6.M0(2131747424, null), null);
-                        alertDialog$Builder2.o();
-                    }
-                    return true;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return false;
-                }
-            case 2:
-            default:
-                return super.onRenderProcessGone(webView, renderProcessGoneDetail);
-            case 3:
-                bdd bddVar = (bdd) obj;
-                if (webView == bddVar.o) {
-                    bddVar.h();
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
-        switch (this.a) {
-            case 2:
-                String uri = webResourceRequest.getUrl().toString();
-                if (((ym8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
-                    Utilities.j.b(new w38(this, uri, webResourceRequest, (byte) 17));
-                }
-                return null;
-            case 3:
-                Uri url = webResourceRequest.getUrl();
-                if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
-                    return null;
-                }
-                bdd bddVar = (bdd) this.b;
-                bddVar.getClass();
-                String path = url.getPath();
-                if ("https".equalsIgnoreCase(url.getScheme()) && bddVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(bddVar.d))) {
-                    return null;
-                }
-                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
-            default:
-                return super.shouldInterceptRequest(webView, webResourceRequest);
-        }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                j jVar = (j) obj;
-                if (!jVar.s) {
-                    return false;
-                }
-                s11.u(jVar.y.M, str);
-                return true;
-            case 1:
-                if (((ly3) obj).t1) {
-                    s11.u(webView.getContext(), str);
-                    return true;
-                }
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 2:
-                if (((ym8) obj).y) {
-                    s11.u(webView.getContext(), str);
-                    return true;
-                }
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 3:
-            default:
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 4:
-                if (!a(str) && !super.shouldOverrideUrlLoading(webView, str)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest webResourceRequest) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    bdd bddVar = (bdd) this.b;
-                    Uri url = webResourceRequest.getUrl();
-                    if (url != null) {
-                        if (bddVar.g.equals(url.toString())) {
-                            return false;
-                        }
-                    } else {
-                        bddVar.getClass();
-                    }
-                }
-                return true;
-            default:
-                return super.shouldOverrideUrlLoading(webView, webResourceRequest);
-        }
+        m31.t(oVar.P, Uri.parse(str), true, true, false, uvVar, null, true, true, false, false);
+        return Boolean.TRUE;
     }
 }

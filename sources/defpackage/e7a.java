@@ -1,71 +1,27 @@
 package defpackage;
+public final class e7a {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e7a extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final io P1;
-    public final k0c Q1;
-
-    public e7a(Context context, k0c k0cVar) {
-        super(context);
-        this.Q1 = k0cVar;
-        this.N1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, a73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+    public e7a(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = p0c.j7;
-        } else {
-            i = p0c.J5;
+    public final boolean a() {
+        if (this.a == 3 && !this.f) {
+            return true;
         }
-        int a = this.N1.a(p0c.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 12 - charSequence.length();
-            ioVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
-            }
-            ioVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        return false;
     }
 }

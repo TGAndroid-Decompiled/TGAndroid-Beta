@@ -1,32 +1,129 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class af0 {
-    public static ExecutorService a;
-    public static final int[] b = {16842755, 16843041, 16843093, 16843097, 16843551, 16843754, 16843771, 16843778, 16843779};
-    public static final int[] c = {16842755, 16843189, 16843190, 16843556, 16843557, 16843558, 16843866, 16843867};
-    public static final int[] d = {16842755, 16843780, 16843781, 16843782, 16843783, 16843784, 16843785, 16843786, 16843787, 16843788, 16843789, 16843979, 16843980, 16844062};
-    public static final int[] e = {16842755, 16843781, 16844062};
-    public static final int[] f = {16843161};
-    public static final int[] g = {16842755, 16843213};
-    public static final int[] h = {16843073, 16843160, 16843198, 16843199, 16843200, 16843486, 16843487, 16843488};
-    public static final int[] i = {16843490};
-    public static final int[] j = {16843486, 16843487, 16843488, 16843489};
-    public static final int[] k = {16842788, 16843073, 16843488, 16843992};
-    public static final int[] l = {16843489, 16843781, 16843892, 16843893};
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class af0 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final le0 c;
+    public float d;
+    public final int e;
+    public View f;
+    public boolean h;
+    public final ke n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (af0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = spc.a;
-                executorService = Executors.newSingleThreadExecutor(new zt2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
+    public af0(float f, int i, View view) {
+        this.h = true;
+        this.n = new ke(this, (byte) 2);
+        this.s = 255;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.N0 = true;
+        this.c = new le0((h8c) null);
+        imageReceiver.p0(cn.M(f));
+        this.d = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), 855638016);
+        d(view);
+    }
+
+    public static void a(CharSequence charSequence, g5c g5cVar) {
+        if (charSequence != null && (charSequence instanceof Spannable)) {
+            Spannable spannable = (Spannable) charSequence;
+            for (af0 af0Var : (af0[]) spannable.getSpans(0, spannable.length(), af0.class)) {
+                af0Var.d(g5cVar);
             }
         }
-        return executorService;
+    }
+
+    public final void b(TLRPC.Chat chat) {
+        le0 le0Var = this.c;
+        le0Var.p(chat);
+        this.b.T(chat, le0Var, null);
+    }
+
+    public final void c(long j) {
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.e;
+        if (i >= 0) {
+            e(pq7.v1(i2).a2(Long.valueOf(j)));
+        } else {
+            b(pq7.v1(i2).N0(Long.valueOf(-j)));
+        }
+    }
+
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            ke keVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(keVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.J();
+                }
+            }
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.H();
+            }
+            this.f = view;
+            imageReceiver.o0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(keVar);
+            }
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = 1.0f;
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), l8c.q1(this.s / 255.0f, 855638016));
+            }
+            canvas.drawCircle((cn.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, cn.M(this.d) / 2.0f, paint2);
+        }
+        float f3 = 0.0f + f;
+        float f4 = (i3 + i5) / 2.0f;
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(f3, (f4 + this.r) - (cn.M(this.d) / 2.0f), cn.M(this.d), cn.M(this.d));
+        if (this.w) {
+            f2 = paint.getAlpha() / 255.0f;
+        }
+        imageReceiver.setAlpha(f2);
+        imageReceiver.g(canvas);
+    }
+
+    public final void e(TLRPC.User user) {
+        le0 le0Var = this.c;
+        le0Var.q(user);
+        this.b.T(user, le0Var, null);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cn.M(this.d);
+    }
+
+    public af0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

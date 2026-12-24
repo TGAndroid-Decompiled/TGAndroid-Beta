@@ -1,41 +1,105 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tlgen.TLMethod_messages_deleteRevokedExportedChatInvites;
-public final class cr6 implements rh9, vd {
-    public final or6 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class cr6 extends ib4 {
+    public final Paint n;
+    private Path r;
 
-    public cr6(or6 or6Var) {
-        this.a = or6Var;
+    public cr6(dr6 dr6Var, Context context) {
+        super(dr6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final boolean e(int i, View view) {
-        or6 or6Var = this.a;
-        if ((i < or6Var.E || i >= or6Var.F) && (i < or6Var.I || i >= or6Var.J)) {
-            return false;
+    public final int a(float f, float f2) {
+        float M = cn.M(19.5f);
+        float M2 = cn.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = ds1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
         }
-        ((lr6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
         }
+        return 0;
     }
 
     @Override
-    public final void u(de deVar, int i) {
-        TLMethod_messages_deleteRevokedExportedChatInvites tLMethod_messages_deleteRevokedExportedChatInvites = new TLMethod_messages_deleteRevokedExportedChatInvites();
-        or6 or6Var = this.a;
-        tLMethod_messages_deleteRevokedExportedChatInvites.peer = or6Var.getMessagesController().l1(-or6Var.n);
-        long j = or6Var.f;
-        if (j == or6Var.getUserConfig().e()) {
-            tLMethod_messages_deleteRevokedExportedChatInvites.admin_id = or6Var.getMessagesController().s1(or6Var.getUserConfig().f());
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            tLMethod_messages_deleteRevokedExportedChatInvites.admin_id = or6Var.getMessagesController().q1(j);
+            canvas2 = canvas;
         }
-        or6Var.d0 = true;
-        or6Var.getConnectionsManager().sendRequest(tLMethod_messages_deleteRevokedExportedChatInvites, new zq6(or6Var, (byte) 0));
+        float O = cn.O(5.66f);
+        float M = cn.M(2.0f) + O + cn.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cn.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = cn.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

@@ -1,32 +1,16 @@
 package defpackage;
+public final class gu7 extends Exception {
+    public final byte a;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class gu7 extends ck4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+    public gu7(String str, Throwable th) {
+        super(str, th);
+        zkf.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        yj4 yj4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                yj4Var = (yj4) this.h.get(i5);
-            } else {
-                yj4Var = null;
-            }
-            i4 = nu9.w(24.0f, yj4Var.a(false), i4);
-        }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
+    public gu7(String str, int i) {
+        super(str);
+        zkf.g(str, "Provided message must not be empty.");
+        this.a = i;
     }
 }

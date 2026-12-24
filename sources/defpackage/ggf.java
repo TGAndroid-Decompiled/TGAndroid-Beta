@@ -1,16 +1,41 @@
 package defpackage;
+
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 public abstract class ggf {
-    public static long a(m88 m88Var, int i, int i2) {
-        m88Var.N(i);
-        if (m88Var.a() >= 5) {
-            int m = m88Var.m();
-            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && m88Var.A() >= 7 && m88Var.a() >= 7 && (m88Var.A() & 16) == 16) {
-                byte[] bArr = new byte[6];
-                m88Var.k(0, 6, bArr);
-                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
+    public static void a(String str, hc6 hc6Var, gc6 gc6Var) {
+        b(str, hc6Var, gc6Var, false);
+    }
+
+    public static void b(String str, hc6 hc6Var, gc6 gc6Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (fu7.b) {
+                    try {
+                        fu7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, hc6Var, gc6Var, true);
+                    return;
+                }
+                gc6Var.j(e);
+                tk4.g(e, false);
+                return;
+            } catch (Exception e2) {
+                gc6Var.j(e2);
+                tk4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                gc6Var.j(null);
+                tk4.g(th, false);
+                return;
             }
-            return -9223372036854775807L;
         }
-        return -9223372036854775807L;
+        hgf.a().d(str).addOnSuccessListener(new g75(hc6Var, (byte) 23)).addOnFailureListener(new g75(gc6Var, (byte) 24));
     }
 }

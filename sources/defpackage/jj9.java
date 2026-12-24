@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class jj9 implements Serializable {
-    public boolean a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class jj9 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

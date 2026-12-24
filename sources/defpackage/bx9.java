@@ -1,28 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class bx9 extends xkc {
-    public static final int b = 0;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class bx9 implements w6c {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final dx9 d;
 
-    static {
-        xkc.h(new xkc());
+    public bx9(dx9 dx9Var, Layout layout, int i, int i2) {
+        this.d = dx9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((dx9) view).d((vl0) ykcVar.H, (ax9) ykcVar.I, ykcVar.s);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        dx9 dx9Var = new dx9(context, k0cVar);
-        dx9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        return dx9Var;
+    public final Rect c() {
+        return null;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        nn0 nn0Var = this.d.f;
+        if (nn0Var != null) {
+            TL_iv.PageBlock pageBlock = nn0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return y3a.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
+            }
+            return "";
+        }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

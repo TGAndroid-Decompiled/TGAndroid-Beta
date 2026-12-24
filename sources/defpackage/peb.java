@@ -1,141 +1,168 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-public abstract class peb extends l61 {
-    public final en0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final gfb p0;
-    public final k0c q0;
-    public int r0;
-    public boolean s0;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
+public final class peb extends View {
+    public final oeb a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    public peb(gfb gfbVar, ContextThemeWrapper contextThemeWrapper, k0c k0cVar, an0 an0Var) {
-        super(k0cVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = k0cVar;
-        this.p0 = gfbVar;
-        this.m0 = new en0(an0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(bm.o());
-        removeView(this.r);
-        setForeground(p0c.W(p0c.p1(0.08f, -1), 8, 8));
-        setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+    public peb(int i, h8c h8cVar, Context context) {
+        super(context);
+        oeb oebVar = new oeb(i, h8cVar, this);
+        this.a = oebVar;
+        oebVar.y.setCallback(this);
+        j38.i(this);
+    }
+
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        float M;
+        float f;
+        oeb oebVar = this.a;
+        pn pnVar = oebVar.e;
+        z85 z85Var = oebVar.j;
+        ImageReceiver imageReceiver = oebVar.d;
+        oebVar.N = false;
+        oebVar.Q = null;
+        oebVar.R = null;
+        oebVar.p = false;
+        oebVar.k = (TL_stars.starGiftAttributeBackdrop) ygb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        oebVar.l = (TL_stars.starGiftAttributePattern) ygb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeModel stargiftattributemodel = oebVar.m;
+        oebVar.m = (TL_stars.starGiftAttributeModel) ygb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+        Paint paint = oebVar.f;
+        oebVar.h = null;
+        paint.setShader(null);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = oebVar.l;
+        if (stargiftattributepattern != null) {
+            pnVar.i(stargiftattributepattern.document, false);
+        } else {
+            pnVar.g(null, false);
+        }
+        TL_stars.starGiftAttributeModel stargiftattributemodel2 = oebVar.m;
+        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
+            imageReceiver.M(0);
+            imageReceiver.e();
+            imageReceiver.L(0);
+            djb.m1(imageReceiver, oebVar.m.document, 110);
+        }
+        boolean z2 = tL_starGiftUnique.burned;
+        oebVar.L = z2;
+        if (z2) {
+            z85Var.f(l8c.u0(l8c.k7, oebVar.c));
+            oebVar.M = n9c.b;
+            z85Var.h(11, xo6.M0(2131749760, null), true);
+        } else {
+            z85Var.e(oebVar.k, true, false);
+            z85Var.h(11, xo6.M0(2131749761, null), true);
+        }
+        if (oebVar.S) {
+            imageReceiver.H();
+            pnVar.a();
+            oebVar.y.d.H();
+        }
+        if (cn.S1()) {
+            M = cn.S0() * 0.6f;
+        } else {
+            M = (cn.q.x * 0.62f) - cn.M(34.0f);
+        }
+        oebVar.O = y50.z(64.0f, (cn.q.y - a.getCurrentActionBarHeight()) - cn.m, (int) M);
+        if (!cn.S1()) {
+            oebVar.O = (int) (oebVar.O * 1.2f);
+        }
+        oebVar.O -= cn.M(8.0f);
+        oebVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
+        ig4 ig4Var = oebVar.T;
+        if (z) {
+            if (ig4Var.h) {
+                f = ig4Var.g;
+            } else {
+                f = ig4Var.f;
+            }
+            int round = Math.round(f);
+            int i = oebVar.O;
+            if (round != i) {
+                ig4Var.a(i);
+            }
+        } else {
+            ig4Var.c(oebVar.O);
+        }
+        requestLayout();
+        invalidate();
+    }
+
+    public oeb getLayout() {
+        return this.a;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        super.onDraw(canvas);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        oeb oebVar = this.a;
+        this.b = (getWidth() - ((int) oebVar.T.f)) / 2.0f;
+        float M = oebVar.T.f + cn.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - cn.M(4.0f);
+        RectF rectF = cn.P;
+        rectF.set(width, M2, M + width, oebVar.P + M2 + cn.M(8.0f));
+        Rect rect = cn.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        oebVar.b(canvas);
+        oebVar.e(canvas);
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
-        }
-        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        oeb oebVar = this.a;
+        this.b = (size - ((int) oebVar.T.f)) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + oebVar.P);
     }
 
     @Override
-    public void setAlpha(float f) {
-        dfb[] dfbVarArr;
-        gfb gfbVar = this.p0;
-        super.setAlpha((!gfbVar.E || (dfbVarArr = gfbVar.I) == null || dfbVarArr.length <= 0) ? 0.0f : 0.0f);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
     }
 
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(wi6.M0(2131752564, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gp2 gp2Var = new gp2(2131231760, 0);
-        gp2Var.c(bm.M(22.0f));
-        gp2Var.r = bm.M(1.0f);
-        gp2Var.s = bm.M(2.0f);
-        gp2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131745264, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gp2 gp2Var = new gp2(2131231739, 0);
-        gp2Var.c(bm.M(20.0f));
-        gp2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131745262, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gp2 gp2Var = new gp2(2131231770, 0);
-        gp2Var.c(bm.M(20.0f));
-        gp2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131745261, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(p0c.W(p0c.u0(p0c.c6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gp2 gp2Var = new gp2(2131231740, 0);
-        gp2Var.c(bm.M(20.0f));
-        gp2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131745260, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gp2 gp2Var = new gp2(2131232561, 0);
-        gp2Var.c(bm.M(20.0f));
-        gp2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131745258, null));
-        i(spannableStringBuilder, z, true);
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
     }
 
     @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a.y) {
+            return false;
         }
+        return true;
     }
 }

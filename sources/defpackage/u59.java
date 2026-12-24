@@ -1,61 +1,82 @@
 package defpackage;
 
-import java.util.concurrent.locks.ReentrantLock;
-public final class u59 {
-    public static final u59 x = new u59();
-    public volatile int b;
-    public int c;
-    public int d;
-    public int e;
-    public t59 f;
-    public long g;
-    public int h;
-    public int k;
-    public int l;
-    public double m;
-    public double t;
-    public boolean w;
-    public final ReentrantLock a = new ReentrantLock();
-    public double i = Double.NaN;
-    public final float[] j = new float[1024];
-    public final float[] n = new float[1024];
-    public final float[] o = new float[1024];
-    public final float[] p = new float[1024];
-    public final float[] q = new float[512];
-    public final float[] r = new float[512];
-    public final float[] s = new float[512];
-    public final s59 u = new s59();
-    public final s59 v = new s59();
+import android.app.Activity;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+public final class u59 extends s94 {
+    final v59 this$0;
 
-    public u59() {
-        for (int i = 0; i < 1024; i++) {
-            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
+    public static final class a extends s94 {
+        final v59 this$0;
+
+        public a(v59 v59Var) {
+            this.this$0 = v59Var;
         }
-        for (int i2 = 0; i2 < 512; i2++) {
-            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
-            this.q[i2] = (float) Math.cos(d);
-            this.r[i2] = (float) Math.sin(d);
+
+        @Override
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
         }
-    }
 
-    public final void a(float r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u59.a(float):void");
-    }
-
-    public final double b(double d) {
-        int i = 0;
-        double d2 = 0.0d;
-        while (true) {
-            s59 s59Var = this.u;
-            if (i < s59Var.f) {
-                double d3 = s59Var.d[i] - d;
-                if (d3 > 0.0d && d3 < 3.0d) {
-                    d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * s59Var.e[i];
-                }
-                i++;
-            } else {
-                return d2 * this.t;
+        @Override
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            v59 v59Var = this.this$0;
+            int i = v59Var.a + 1;
+            v59Var.a = i;
+            if (i == 1 && v59Var.d) {
+                v59Var.f.e(dg6.ON_START);
+                v59Var.d = false;
             }
+        }
+    }
+
+    public u59(v59 v59Var) {
+        this.this$0 = v59Var;
+    }
+
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = jt9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((jt9) findFragmentByTag).a = this.this$0.n;
+        }
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        v59 v59Var = this.this$0;
+        int i = v59Var.b - 1;
+        v59Var.b = i;
+        if (i == 0) {
+            Handler handler = v59Var.e;
+            handler.getClass();
+            handler.postDelayed(v59Var.h, 700L);
+        }
+    }
+
+    @Override
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        t59.a(activity, new a(this.this$0));
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        v59 v59Var = this.this$0;
+        int i = v59Var.a - 1;
+        v59Var.a = i;
+        if (i == 0 && v59Var.c) {
+            v59Var.f.e(dg6.ON_STOP);
+            v59Var.d = true;
         }
     }
 }

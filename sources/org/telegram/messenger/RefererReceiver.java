@@ -7,11 +7,11 @@ public class RefererReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         try {
-            pk7 u1 = pk7.u1(znc.t0);
+            pq7 v1 = pq7.v1(hwc.w0);
             String string = intent.getExtras().getString("referrer");
             if (string != null) {
-                u1.w3 = string;
-                u1.a4.edit().putString("installReferer", string).commit();
+                v1.z3 = string;
+                v1.d4.edit().putString("installReferer", string).commit();
             }
         } catch (Exception unused) {
         }

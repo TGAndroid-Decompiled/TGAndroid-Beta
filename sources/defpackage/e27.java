@@ -1,39 +1,64 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-public final class e27 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final View d;
-
-    public e27(int i, int i2, View view, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
-    }
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class e27 extends t17 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                l27.o(i2 - ((int) ((i2 - i) * f)), view);
-                return;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = g37.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
-                return;
+    public final String a() {
+        if (this.L != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return wz5.w(this.C).getAbsolutePath();
+        }
+    }
+
+    public final e27 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            ok4.I(hwc.w0);
+            return ok4.M(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
         }
     }
 }

@@ -1,96 +1,190 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class pb2 extends n36 {
-    public final Context x;
-    public final tb2 y;
+public final class pb2 implements q84 {
+    public final qb2 a;
 
-    public pb2(tb2 tb2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = tb2Var;
-        this.x = context2;
+    public pb2(qb2 qb2Var) {
+        this.a = qb2Var;
     }
 
     @Override
-    public final boolean a(final boolean z, l36 l36Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        String str;
-        k0c k0cVar;
-        tb2 tb2Var = this.y;
-        if (!tb2Var.W || (chatFull = tb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
-            return true;
-        }
-        if (tb2Var.b0) {
-            if (z) {
-                str = "ApproveNewMembersEnableForLinksChannel";
-            } else {
-                str = "ApproveNewMembersDisableForLinksChannel";
-            }
-        } else if (z) {
-            str = "ApproveNewMembersEnableForLinks";
-        } else {
-            str = "ApproveNewMembersDisableForLinks";
-        }
-        Context context = this.x;
-        k0cVar = ((e) tb2Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
-        String M0 = wi6.M0(2131754189, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = bm.W2(wi6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(wi6.M0(2131754191, null), new vd(this) {
-            public final pb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void u(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                pb2 pb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = true;
-                        return;
-                    default:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        alertDialog$Builder.g(wi6.M0(2131754190, null), new vd(this) {
-            public final pb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void u(de deVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                pb2 pb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = true;
-                        return;
-                    default:
-                        pb2Var.setJoinRequest(z2);
-                        pb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        tb2Var.showDialog(deVar);
+    public final boolean A() {
         return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        px9 focusedEditTextOrNull;
+        boolean z = false;
+        qb2 qb2Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = qb2Var.N.getFocusedEditTextOrNull()) != null) {
+            qb2Var.U = focusedEditTextOrNull;
+            qb2Var.V = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+        }
+        if (i != 0) {
+            z = true;
+        }
+        qb2Var.S = z;
+        qb2Var.j0();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        px9 m0 = this.a.m0();
+        if (m0 == null || m0.length() == 0) {
+            return false;
+        }
+        m0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        qb2 qb2Var = this.a;
+        px9 m0 = qb2Var.m0();
+        if (m0 != null) {
+            int n0 = qb2Var.n0(m0);
+            try {
+                CharSequence m = u24.m(str, m0.getPaint().getFontMetricsInt(), false, null, 0);
+                m0.setText(m0.getText().insert(n0, m));
+                int length = n0 + m.length();
+                m0.setSelection(length, length);
+                if (m0 == qb2Var.U) {
+                    qb2Var.V = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        co coVar;
+        qb2 qb2Var = this.a;
+        px9 m0 = qb2Var.m0();
+        if (m0 != null) {
+            int n0 = qb2Var.n0(m0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    coVar = new co(document, m0.getPaint().getFontMetricsInt());
+                } else {
+                    coVar = new co(j, m0.getPaint().getFontMetricsInt());
+                }
+                coVar.cacheType = rn.f();
+                spannableString.setSpan(coVar, 0, spannableString.length(), 33);
+                m0.setText(m0.getText().insert(n0, spannableString));
+                int length = n0 + spannableString.length();
+                m0.setSelection(length, length);
+                if (m0 == qb2Var.U) {
+                    qb2Var.V = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.S;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void g(jrc jrcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, int i) {
     }
 }

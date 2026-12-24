@@ -1,17 +1,19 @@
 package defpackage;
-public final class x8e implements m08 {
-    public static final x8e a = new Object();
+public final class x8e extends a0e {
+    public final transient Object[] e;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public x8e(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8e.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

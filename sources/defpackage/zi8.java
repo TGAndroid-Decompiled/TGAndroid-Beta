@@ -1,221 +1,235 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PointF;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class zi8 extends FrameLayout {
-    public static final float O = bm.M(20.0f);
-    public static final float P = bm.M(30.0f);
-    public static final float Q = bm.M(30.0f);
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public Paint J;
-    public Paint K;
-    public boolean L;
-    public yi8 M;
-    public int N;
-    public PointF a;
-    public float b;
-    public float c;
-    public jya d;
-    public PointF e;
-    public float f;
-    public float h;
-    public float n;
-    public RectF r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.tlgen.TLMethod_account_setAccountTTL;
+import org.telegram.tlgen.TLMethod_messages_editMessage;
+import org.telegram.tlgen.TLMethod_messages_sendQuickReplyMessages;
+import org.telegram.tlgen.TLMethod_payments_canPurchaseStore;
+import org.telegram.tlgen.TLMethod_phone_getGroupCallStreamRtmpUrl;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class zi8 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public static float a(float f) {
-        return (f * 3.1415927f) / 180.0f;
+    public zi8(f38 f38Var, Object obj, String str, byte b) {
+        this.a = b;
+        this.b = f38Var;
+        this.d = obj;
+        this.c = str;
     }
 
-    public static float b(MotionEvent motionEvent) {
-        if (motionEvent.getPointerCount() != 2) {
-            return 0.0f;
-        }
-        float x = motionEvent.getX(0);
-        float y = motionEvent.getY(0);
-        float x2 = x - motionEvent.getX(1);
-        float y2 = y - motionEvent.getY(1);
-        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
-    }
-
-    private PointF getActualCenterPoint() {
-        int i;
-        jya jyaVar = this.d;
-        float f = jyaVar.a;
-        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
-        if (!this.L) {
-            i = bm.m;
-        } else {
-            i = 0;
-        }
-        float height = getHeight();
-        float f2 = jyaVar.b;
-        float y = xr1.y(height, f2, 2.0f, i);
-        float f3 = jyaVar.a;
-        return new PointF(width, (this.e.y * f3) + ho4.y(f3, f2, 2.0f, y));
-    }
-
-    private float getActualInnerRadius() {
-        jya jyaVar = this.d;
-        return Math.min(jyaVar.a, jyaVar.b) * this.f;
-    }
-
-    private float getActualOuterRadius() {
-        jya jyaVar = this.d;
-        return Math.min(jyaVar.a, jyaVar.b) * this.h;
-    }
-
-    public final void c(int r22, android.view.MotionEvent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi8.c(int, android.view.MotionEvent):void");
-    }
-
-    public final void d(int i, MotionEvent motionEvent) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3 || i == 4 || i == 5) {
-                    this.N = 1;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        fi7 fi7Var = null;
+        r1 = null;
+        r1 = null;
+        un1 un1Var = null;
+        fi7Var = null;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                p pVar = (p) this.b;
+                pVar.getClass();
+                cn.g3(new tz7((Object) pVar, tL_error, (Object) tLObject, (Object) ((String) this.c), (TLObject) ((TLMethod_account_getPassword) this.d), (byte) 4));
+                return;
+            case 1:
+                cn.g3(new yb7((en8) this.b, tLObject, (TL_stories.StoryItem) this.c, (kyc) this.d, (byte) 19));
+                return;
+            case 2:
+                cn.g3(new yb7((ds8) this.b, tLObject, (hwc) this.c, (TLRPC.Photo) this.d, (byte) 23));
+                return;
+            case 3:
+                cn.g3(new tz7((Object) ((r49) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) ((TL_account.TL_birthday) this.d), tL_error, (byte) 10));
+                return;
+            case 4:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                privacySettingsActivity.getClass();
+                cn.g3(new yb7(privacySettingsActivity, (ef) this.c, tLObject, (TLMethod_account_setAccountTTL) this.d, (byte) 27));
+                return;
+            case 5:
+                c89 c89Var = (c89) this.d;
+                RectF rectF = ProfileActivity.o7;
+                cn.g3(new tz7((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.TL_username) this.c), (Object) c89Var, tL_error, (byte) 13));
+                return;
+            case 6:
+                TLRPC.User user = (TLRPC.User) this.d;
+                RectF rectF2 = ProfileActivity.o7;
+                cn.g3(new tz7((Object) ((ProfileActivity) this.b), tLObject, (Object) ((String) this.c), (Object) user, tL_error, (byte) 12));
+                return;
+            case 7:
+                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
+                RectF rectF3 = ProfileActivity.o7;
+                cn.g3(new tz7((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) tL_birthday, tL_error, (byte) 14));
+                return;
+            case 8:
+                cn.g3(new q69((k89) this.b, tLObject, (hwc) this.c, (TLRPC.Photo) this.d, (byte) 3));
+                return;
+            case 9:
+                cn.g3(new tz7((Object) ((vi9) this.b), tLObject, (Object) ((ArrayList) this.c), (Object) ((TLMethod_messages_sendQuickReplyMessages) this.d), tL_error, (byte) 17));
+                return;
+            case 10:
+                cn.g3(new q69(tLObject, (HashMap) this.b, (f65) this.c, (j65) this.d, (byte) 11));
+                return;
+            case 11:
+                cn.g3(new tz7((Object) ((nka) this.b), tL_error, (Object) tLObject, (Object) ((TwoStepVerificationActivity) this.c), (TLObject) ((TLRPC.User) this.d), (byte) 21));
+                return;
+            case 12:
+                cn.g3(new tz7((nna) this.b, tLObject, (TLRPC.TL_inputStorePaymentGiftPremium) this.c, tL_error, (TLMethod_payments_canPurchaseStore) this.d, (byte) 23));
+                return;
+            case 13:
+                cn.g3(new q69((f38) ((eqa) this.b), tLObject, (Object) ((qpa) this.d), (String) this.c, (byte) 17));
+                return;
+            case 14:
+                eqa eqaVar = (eqa) this.b;
+                e eVar = (e) this.c;
+                TLMethod_messages_editMessage tLMethod_messages_editMessage = (TLMethod_messages_editMessage) this.d;
+                if (tL_error == null) {
+                    eqaVar.getMessagesController().d4((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    cn.g3(new lpa(eqaVar, tL_error, eVar, tLMethod_messages_editMessage, (byte) 1));
                     return;
                 }
+            case 15:
+                cn.g3(new joa((eqa) this.b, (String) this.c, (List) this.d, (byte) 1));
                 return;
-            }
-        } else {
-            this.x = b(motionEvent);
-            this.y = 1.0f;
-            this.N = 5;
-        }
-        float b = b(motionEvent);
-        float B = o40.B(b - this.x, bm.p, 0.01f, this.y);
-        this.y = B;
-        float max = Math.max(0.1f, this.f * B);
-        this.f = max;
-        this.h = Math.max(max + 0.02f, this.h * this.y);
-        this.y = 1.0f;
-        this.x = b;
-        invalidate();
-        yi8 yi8Var = this.M;
-        if (yi8Var != null) {
-            PointF pointF = this.e;
-            float f = this.f;
-            float f2 = this.h;
-            jj8 jj8Var = ((cj8) yi8Var).a;
-            jj8Var.b0 = f2;
-            jj8Var.c0 = pointF;
-            jj8Var.d0 = f;
-            jj8Var.e0 = a(this.n) + 1.5707964f;
-            oj4 oj4Var = jj8Var.m0;
-            if (oj4Var != null) {
-                oj4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2 = canvas;
-        Paint paint2 = this.K;
-        RectF rectF = this.r;
-        Paint paint3 = paint2;
-        Paint paint4 = this.J;
-        super.onDraw(canvas);
-        PointF actualCenterPoint = getActualCenterPoint();
-        float actualInnerRadius = getActualInnerRadius();
-        float actualOuterRadius = getActualOuterRadius();
-        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
-        int i = this.I;
-        int i2 = 0;
-        if (i == 0) {
-            canvas2.rotate(this.n);
-            float M = bm.M(6.0f);
-            float M2 = bm.M(12.0f);
-            float M3 = bm.M(1.5f);
-            int i3 = 0;
-            while (i3 < 30) {
-                float f = M2 + M;
-                float f2 = i3 * f;
-                float f3 = -actualInnerRadius;
-                float f4 = f2 + M2;
-                float f5 = M3 - actualInnerRadius;
-                canvas2.drawRect(f2, f3, f4, f5, paint4);
-                float f6 = ((-i3) * f) - M;
-                float f7 = f6 - M2;
-                canvas.drawRect(f7, f3, f6, f5, paint4);
-                float f8 = M3 + actualInnerRadius;
-                float f9 = actualInnerRadius;
-                canvas.drawRect(f2, f9, f4, f8, paint4);
-                canvas.drawRect(f7, f9, f6, f8, paint4);
-                i3++;
-                canvas2 = canvas;
-                actualInnerRadius = f9;
-            }
-            float M4 = bm.M(6.0f);
-            while (i2 < 64) {
-                float f10 = M4 + M;
-                float f11 = i2 * f10;
-                float f12 = -actualOuterRadius;
-                float f13 = M4 + f11;
-                float f14 = M3 - actualOuterRadius;
-                canvas.drawRect(f11, f12, f13, f14, paint4);
-                float f15 = ((-i2) * f10) - M;
-                float f16 = f15 - M4;
-                canvas.drawRect(f16, f12, f15, f14, paint4);
-                float f17 = M3 + actualOuterRadius;
-                float f18 = actualOuterRadius;
-                canvas.drawRect(f11, f18, f13, f17, paint4);
-                canvas.drawRect(f16, f18, f15, f17, paint4);
-                i2++;
-                actualOuterRadius = f18;
-            }
-            paint = paint4;
-        } else {
-            paint = paint4;
-            if (i == 1) {
-                float f19 = -actualInnerRadius;
-                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
-                int i4 = 0;
-                while (i4 < 22) {
-                    Paint paint5 = paint3;
-                    RectF rectF2 = rectF;
-                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
-                    i4++;
-                    rectF = rectF2;
-                    paint3 = paint5;
+            case 16:
+                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
+                sessionsActivity.getClass();
+                cn.g3(new q69(sessionsActivity, (ef) this.c, tL_error, (TLRPC.TL_authorization) this.d, (byte) 21));
+                return;
+            case 17:
+                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
+                sessionsActivity2.getClass();
+                cn.g3(new q69(sessionsActivity2, (ef) this.c, tL_error, (TLRPC.TL_webAuthorization) this.d, (byte) 20));
+                return;
+            case 18:
+                cn.g3(new q69(tLObject, (boolean[]) this.b, (uw0) this.c, (TLRPC.UserFull) this.d, (byte) 24));
+                return;
+            case 19:
+                Utilities.d.b(new tz7((byte) 27, (m4b) this.b, tLObject, (HashSet) this.c, (sta) this.d, tL_error));
+                return;
+            case 20:
+                meb mebVar = (meb) this.b;
+                l31 l31Var = (l31) this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
+                if (tLObject instanceof TLRPC.Updates) {
+                    pq7.v1(mebVar.a).d4((TLRPC.Updates) tLObject, false);
+                    cn.g3(new sta(mebVar, l31Var, tL_starGiftUnique, (byte) 13));
+                    return;
+                } else if (tL_error != null) {
+                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                        cn.g3(new wya(mebVar, l31Var, Long.parseLong(tL_error.text.substring(26)), (byte) 1));
+                        return;
+                    } else {
+                        cn.g3(new sta(mebVar, l31Var, tL_error, (byte) 14));
+                        return;
+                    }
+                } else {
+                    return;
                 }
-                RectF rectF3 = rectF;
-                Paint paint6 = paint3;
-                float f20 = -actualOuterRadius;
-                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
-                while (i2 < 64) {
-                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
-                    i2++;
+            case 21:
+                meb mebVar2 = (meb) this.b;
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
+                ef efVar = (ef) this.d;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    pq7.v1(mebVar2.a).o4(messages_messages.users, false);
+                    pq7.v1(mebVar2.a).h4(messages_messages.chats, false);
+                    int i = 0;
+                    while (true) {
+                        if (i < messages_messages.messages.size()) {
+                            TLRPC.Message message = messages_messages.messages.get(i);
+                            if (message != null && !(message instanceof TLRPC.TL_messageEmpty) && message.id == tL_messageActionStarGift.upgrade_msg_id) {
+                                fi7Var = new fi7(mebVar2.a, message, false, false);
+                                fi7Var.Z5();
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
                 }
-            }
+                if (fi7Var != null) {
+                    cn.g3(new sta(mebVar2, efVar, fi7Var, (byte) 18));
+                    return;
+                } else {
+                    cn.g3(new ge(efVar, (byte) 7));
+                    return;
+                }
+            case 22:
+                cn.g3(new q69((f38) ((meb) this.b), tLObject, (Object) ((TL_wallet.nftItem) this.d), (String) this.c, (byte) 29));
+                return;
+            case 23:
+                cn.g3(new vfb((ygb) this.b, tL_error, (dyc) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d));
+                return;
+            case 24:
+                cn.g3(new tz7((Object) ((ygb) this.b), tL_error, (Object) ((g55) this.c), (Object) tLObject, (TLObject) ((TLRPC.TL_inputInvoiceStars) this.d), (byte) 29));
+                return;
+            case 25:
+                cn.g3(new tz7((Object) ((ygb) this.b), tL_error, (Object) ((ej2) this.c), (Object) tLObject, (TLObject) ((TLRPC.TL_inputInvoiceStars) this.d), (byte) 28));
+                return;
+            case 26:
+                xkb xkbVar = (xkb) this.b;
+                String str = (String) this.c;
+                lz lzVar = (lz) this.d;
+                if (tLObject instanceof TL_stats.TL_statsGraph) {
+                    try {
+                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
+                        ykb ykbVar = xkbVar.r;
+                        byte b = ykbVar.i;
+                        if (ykbVar != xkbVar.x.x) {
+                            z = false;
+                        }
+                        un1Var = llb.m0(jSONObject, b, z);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                    Toast.makeText(xkbVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
+                }
+                cn.g3(new bbb(xkbVar, un1Var, str, lzVar, (byte) 5));
+                return;
+            case 27:
+                cn.g3(new vfb((iob) this.b, (String) this.c, tL_error, tLObject, (TextView) this.d));
+                return;
+            case 28:
+                cn.g3(new vfb((rtb) this.b, (ef) this.c, tLObject, (TLMethod_phone_getGroupCallStreamRtmpUrl) this.d, tL_error, (byte) 7));
+                return;
+            default:
+                cn.g3(new vfb((dzb) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error, (byte) 8));
+                return;
         }
-        canvas.drawCircle(0.0f, 0.0f, bm.M(8.0f), paint);
     }
 
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi8.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setDelegate(yi8 yi8Var) {
-        this.M = yi8Var;
-    }
-
-    public void setType(int i) {
-        this.I = i;
-        invalidate();
+    public zi8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

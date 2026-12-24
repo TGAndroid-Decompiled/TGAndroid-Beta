@@ -1,12 +1,16 @@
 package defpackage;
-public final class kv4 {
-    public final long a;
-    public final boolean b;
-    public final int c;
+public final class kv4 extends y13 {
+    public jv4 a;
+    public x59 b;
+    public z31 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
-    public kv4(int i, long j, boolean z) {
-        this.a = j;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return hbf.a(null, null, false, this);
     }
 }

@@ -1,92 +1,141 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class yg3 implements Runnable {
-    public final byte a;
-    public final eh3 b;
+import java.util.List;
+import java.util.Map;
+public final class yg3 implements wf4 {
+    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
+    public static final ab7 f = new ab7(new mf3((byte) 17));
+    public static final ab7 h = new ab7(new mf3((byte) 18));
+    public zq9 a;
+    public wuf b = new wuf((byte) 18);
+    public boolean c;
+    public boolean d;
 
-    public yg3(eh3 eh3Var, byte b) {
-        this.a = b;
-        this.b = eh3Var;
+    public final void a(int i, ArrayList arrayList) {
+        switch (i) {
+            case 0:
+                arrayList.add(new f4());
+                return;
+            case 1:
+                arrayList.add(new h4());
+                return;
+            case 2:
+                arrayList.add(new ob(1));
+                return;
+            case 3:
+                arrayList.add(new ll(1));
+                return;
+            case 4:
+                tf4 p = f.p(0);
+                if (p != null) {
+                    arrayList.add(p);
+                    return;
+                } else {
+                    arrayList.add(new at4());
+                    return;
+                }
+            case 5:
+                arrayList.add(new ew4());
+                return;
+            case 6:
+                arrayList.add(new wz6(this.b, 0));
+                return;
+            case 7:
+                arrayList.add(new jv7(1));
+                return;
+            case 8:
+                wuf wufVar = this.b;
+                int g = 512 | n05.g(3);
+                bw4 bw4Var = b16.b;
+                arrayList.add(new n05(wufVar, g, null, zq9.e, null));
+                arrayList.add(new rv7(this.b, 0 | 160));
+                return;
+            case 9:
+                arrayList.add(new Object());
+                return;
+            case 10:
+                arrayList.add(new jf9());
+                return;
+            case 11:
+                if (this.a == null) {
+                    bw4 bw4Var2 = b16.b;
+                    this.a = zq9.e;
+                }
+                arrayList.add(new prc(1, 0, this.b, new udc(0L), new re(0, this.a, (byte) 5)));
+                return;
+            case 12:
+                ?? obj = new Object();
+                obj.c = (byte) 0;
+                obj.d = -1L;
+                obj.f = -1;
+                obj.g = -1L;
+                arrayList.add(obj);
+                return;
+            case 13:
+            default:
+                return;
+            case 14:
+                arrayList.add(new is5(this.c ? 1 : 0, (byte) 1));
+                return;
+            case 15:
+                tf4 p2 = h.p(new Object[0]);
+                if (p2 != null) {
+                    arrayList.add(p2);
+                    return;
+                }
+                return;
+            case 16:
+                arrayList.add(new mf0(0, this.b));
+                return;
+            case 17:
+                arrayList.add(new zo0((byte) 1));
+                return;
+            case 18:
+                arrayList.add(new pf0((byte) 1));
+                return;
+            case 19:
+                arrayList.add(new zo0((byte) 0));
+                return;
+            case 20:
+                arrayList.add(new is5(this.d ? 1 : 0, (byte) 0));
+                return;
+            case 21:
+                arrayList.add(new pf0((byte) 0));
+                return;
+        }
+    }
+
+    public final synchronized void b() {
     }
 
     @Override
-    public final void run() {
-        Context context;
-        boolean z;
-        CharSequence charSequence;
-        byte b = this.a;
-        eh3 eh3Var = this.b;
-        boolean z2 = false;
-        switch (b) {
-            case 0:
-                eh3Var.Z0(false);
-                return;
-            default:
-                Context context2 = eh3Var.getContext();
-                k0c k0cVar = eh3Var.H0;
-                int i = eh3Var.a;
-                long j = eh3Var.h2;
-                ArrayList<Long> arrayList = eh3Var.i2.joined_chat_ids;
-                zg3 zg3Var = new zg3(eh3Var, (byte) 5);
-                Pattern pattern = dk.a;
-                LinearLayout i2 = nu9.i(context2, 1);
-                de[] deVarArr = new de[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context2);
-                String M0 = wi6.M0(2131751915, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = bm.W2(wi6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", qi3.r(i, j)));
-                alertDialog$Builder.j(wi6.M0(2131747424, null), null);
-                alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-                alertDialog$Builder.n(i2);
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Long l = arrayList.get(i3);
-                    i3++;
-                    Long l2 = l;
-                    de deVar2 = deVar;
-                    long longValue = l2.longValue();
-                    TLRPC.Chat M02 = pk7.u1(i).M0(l2);
-                    TLRPC.ChatFull N0 = pk7.u1(i).N0(longValue);
-                    if (M02 == null) {
-                        deVar = deVar2;
-                    } else {
-                        m91 m91Var = new m91(k0cVar, context2, z2);
-                        int i4 = size;
-                        ((TextView) m91Var.c).setText(qi3.l(M02));
-                        TextView textView = (TextView) m91Var.d;
-                        if (N0 != null) {
-                            context = context2;
-                            z = false;
-                            charSequence = wi6.G(N0.participants_count, "Members", new Object[0]);
-                        } else {
-                            context = context2;
-                            z = false;
-                            charSequence = null;
-                        }
-                        textView.setText(charSequence);
-                        ((mf0) m91Var.b).g(M02, new ad0(M02));
-                        m91Var.setBackground(p0c.L0(z));
-                        m91Var.setOnClickListener(new xg(deVarArr, zg3Var, longValue, (byte) 1));
-                        i2.addView(m91Var, o6f.o(-1, -2));
-                        deVar = deVar2;
-                        z2 = z;
-                        context2 = context;
-                        size = i4;
-                    }
-                }
-                de deVar3 = deVar;
-                deVarArr[z2 ? 1 : 0] = deVar3;
-                deVar3.show();
-                return;
+    public final synchronized tf4[] e(Uri uri, Map map) {
+        ArrayList arrayList;
+        String str;
+        int[] iArr = e;
+        arrayList = new ArrayList(21);
+        List list = (List) map.get("Content-Type");
+        if (list != null && !list.isEmpty()) {
+            str = (String) list.get(0);
+        } else {
+            str = null;
         }
+        int a = qaf.a(str);
+        if (a != -1) {
+            a(a, arrayList);
+        }
+        int b = qaf.b(uri);
+        if (b != -1 && b != a) {
+            a(b, arrayList);
+        }
+        for (int i = 0; i < 21; i++) {
+            int i2 = iArr[i];
+            if (i2 != a && i2 != b) {
+                a(i2, arrayList);
+            }
+        }
+        return (tf4[]) arrayList.toArray(new tf4[0]);
     }
 }

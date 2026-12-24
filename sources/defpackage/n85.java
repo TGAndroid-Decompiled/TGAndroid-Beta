@@ -1,40 +1,18 @@
 package defpackage;
-public final class n85 implements Runnable {
-    public final byte a;
-    public final vpc b;
-    public final Exception c;
 
-    public n85(vpc vpcVar, Exception exc, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = exc;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class n85 extends nna {
+    public final c95 t2;
+
+    public n85(c95 c95Var, Context context, int i, TL_stars.StarGift starGift, long j, i85 i85Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, i85Var, z, z2);
+        this.t2 = c95Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        Exception exc = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                if (exc.getMessage() != null) {
-                    str = exc.getMessage();
-                }
-                vpcVar.a(null, str);
-                return;
-            case 1:
-                if (exc.getMessage() != null) {
-                    str = exc.getMessage();
-                }
-                vpcVar.a(null, str);
-                return;
-            case 2:
-                vpcVar.a(null, exc.getMessage());
-                return;
-            default:
-                vpcVar.a(null, exc.getMessage());
-                return;
-        }
+    public final d61 V0() {
+        c95 c95Var = this.t2;
+        return new d61(c95Var.c, c95Var.K0);
     }
 }

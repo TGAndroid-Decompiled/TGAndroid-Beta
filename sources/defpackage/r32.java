@@ -1,121 +1,37 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class r32 extends jc5 {
-    public final byte Q;
-    public final KeyEvent.Callback R;
+public final class r32 extends wt8 {
+    public final a27 a;
+    public final a52 b;
 
-    public r32(hy4 hy4Var) {
-        super(3);
-        this.Q = (byte) 2;
-        this.R = hy4Var;
+    public r32(a52 a52Var, a27 a27Var) {
+        this.b = a52Var;
+        this.a = a27Var;
     }
 
     @Override
-    public final boolean X0() {
-        switch (this.Q) {
-            case 3:
-                if (((ngb) this.R).M1 != null && wi6.a0) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.X0();
+    public final void L(int i, n0d n0dVar, final boolean z, final int i2, int i3, final boolean z2) {
+        a52 a52Var = this.b;
+        a52Var.x4 = true;
+        if (a52Var.g3 == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void a0(yj2 yj2Var, zi9 zi9Var) {
-        switch (this.Q) {
-            case 2:
-                super.a0(yj2Var, zi9Var);
-                hy4 hy4Var = (hy4) this.R;
-                if (hy4Var.V) {
-                    hy4Var.V = false;
-                    hy4Var.a();
-                    return;
-                }
-                return;
-            default:
-                super.a0(yj2Var, zi9Var);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        switch (this.Q) {
-            case 1:
-                if (!((ChatAttachAlertPhotoLayout) this.R).h1 && super.e()) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                q32 q32Var = new q32(this, recyclerView.getContext());
-                q32Var.a = i;
-                v0(q32Var);
-                return;
-            case 1:
-                a72 a72Var = new a72(this, recyclerView.getContext());
-                a72Var.a = i;
-                v0(a72Var);
-                return;
-            default:
-                super.u0(recyclerView, zi9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.Q) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
-                boolean z = ChatAttachAlertPhotoLayout.Q1;
-                if (chatAttachAlertPhotoLayout.C0()) {
-                    int height = chatAttachAlertPhotoLayout.Q.getHeight() / 4;
-                    iArr[1] = height;
-                    iArr[0] = height;
-                    return;
-                }
-                super.y0(zi9Var, iArr);
-                return;
-            default:
-                super.y0(zi9Var, iArr);
-                return;
-        }
-    }
-
-    public r32(i22 i22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = i22Var;
-    }
-
-    public r32(ngb ngbVar) {
-        super(5);
-        this.Q = (byte) 3;
-        this.R = ngbVar;
+        final a27 a27Var = this.a;
+        a27Var.s = n0dVar;
+        el.X(a52Var.Q2, 0L, a52Var.e0() + 1, new kyc() {
+            @Override
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, a27Var);
+                r32.this.b.g3.J0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

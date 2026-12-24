@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class di4 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class di4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
 
-    public di4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public di4(float f) {
+        this.a = f;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                bm.x1(editTextBoldCursor);
-                return;
-            case 1:
-                bm.x1(editTextBoldCursor);
-                return;
-            case 2:
-                bm.x1(editTextBoldCursor);
-                return;
-            default:
-                bm.x1(editTextBoldCursor);
-                return;
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= cn.M(10.0f);
+                fontMetricsInt.top -= cn.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = cn.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = cn.M(10.0f) + fontMetricsInt.bottom;
+            }
         }
+    }
+
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return cn.M(2.0f);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
+    }
+
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

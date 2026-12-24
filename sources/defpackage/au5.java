@@ -1,76 +1,35 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.net.HttpURLConnection;
-import org.telegram.messenger.Utilities;
-public final class au5 extends AsyncTask {
-    public final tt5 a;
-    public RandomAccessFile b;
-    public long c;
-    public long d;
-    public boolean e;
-    public final String f;
-    public HttpURLConnection g;
-    public final fu5 h;
+import j$.util.Objects;
+public final class au5 {
+    public final ix4 a;
+    public final String b;
+    public final String c;
 
-    public au5(fu5 fu5Var, tt5 tt5Var, String str) {
-        this.h = fu5Var;
-        this.e = true;
-        this.a = tt5Var;
-        this.c = 0L;
-        this.f = str;
+    public au5(ix4 ix4Var, String str, String str2) {
+        hx4 a = ix4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new ix4(a);
+        this.b = str;
+        this.c = str2;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.d;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof au5) {
+                au5 au5Var = (au5) obj;
+                if (this.a.equals(au5Var.a) && Objects.equals(this.b, au5Var.b) && Objects.equals(this.c, au5Var.c)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        this.d = elapsedRealtime;
-        Utilities.d.b(new zt5(this, j, j2, (byte) 0));
+        return true;
     }
 
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.au5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        this.h.s.c(new xt5(this, (byte) 0), this.a.a ? 1L : 0L);
-        Utilities.d.b(new xt5(this, (byte) 1));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Boolean bool = (Boolean) obj;
-        if (!bool.booleanValue() && this.e) {
-            fu5 fu5Var = this.h;
-            String str = this.a.e;
-            ThreadLocal threadLocal = fu5.I;
-            fu5Var.s.b(new jt5(fu5Var, str, (byte) 0));
-        } else {
-            fu5 fu5Var2 = this.h;
-            tt5 tt5Var = this.a;
-            String str2 = tt5Var.e;
-            File file = tt5Var.p;
-            ThreadLocal threadLocal2 = fu5.I;
-            fu5Var2.s.b(new px2(fu5Var2, str2, 0, file, (byte) 1));
-        }
-        Utilities.d.b(new yt5(this, bool, (byte) 0));
-        this.h.s.c(new xt5(this, (byte) 2), this.a.a ? 1L : 0L);
-    }
-
-    public au5(fu5 fu5Var, tt5 tt5Var, long j) {
-        this.h = fu5Var;
-        this.e = true;
-        this.a = tt5Var;
-        this.c = j;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

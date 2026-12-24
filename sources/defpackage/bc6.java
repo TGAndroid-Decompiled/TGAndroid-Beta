@@ -2,21 +2,16 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class bc6 implements Parcelable {
-    public static final Parcelable.Creator<bc6> CREATOR = new m41((byte) 24);
-    public int a;
-    public int b;
-    public boolean c;
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
+public final class bc6 extends c4 {
+    public static final Parcelable.Creator<bc6> CREATOR = new z8e((byte) 22);
+    public String a;
+    public String b;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

@@ -1,13 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class zuc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class zuc extends ni0 {
+    public ByteBuffer d;
+
+    static {
+        Logger.getLogger(zuc.class.getName());
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

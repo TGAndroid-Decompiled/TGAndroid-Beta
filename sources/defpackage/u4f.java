@@ -1,19 +1,14 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class u4f {
-    public static final Object a(ir7 ir7Var, mu8 mu8Var, Serializable serializable) {
-        ir7Var.getClass();
-        mu8Var.getClass();
-        Object obj = ir7Var.a.get(mu8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
-        if (obj == null) {
-            return serializable;
-        }
-        return obj;
+import java.util.concurrent.Executor;
+public final class u4f {
+    public static final u4f d = new u4f(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public u4f c;
+
+    public u4f(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

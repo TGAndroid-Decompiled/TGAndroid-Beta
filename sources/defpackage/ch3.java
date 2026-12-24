@@ -1,13 +1,64 @@
 package defpackage;
-public final class ch3 extends qe3 {
-    public final eh3 F;
 
-    public ch3(eh3 eh3Var) {
-        this.F = eh3Var;
+import android.content.Context;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class ch3 implements cs5, ds5 {
+    public final nf6 a;
+    public final Context b;
+    public final ne9 c;
+    public final Set d;
+    public final Executor e;
+
+    public ch3(Context context, String str, Set set, ne9 ne9Var, Executor executor) {
+        this.a = new nf6(new pv2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = ne9Var;
+        this.b = context;
     }
 
-    @Override
-    public final void P(cj9 cj9Var) {
-        this.F.b.invalidate();
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        fs5 fs5Var = (fs5) this.a.get();
+        if (fs5Var.g(currentTimeMillis)) {
+            fs5Var.e();
+            return 3;
+        }
+        return 1;
+    }
+
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = gk0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return Tasks.forResult("");
+        }
+        return Tasks.call(this.e, new bh3(this, (byte) 0));
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = gk0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            Tasks.forResult(null);
+            return;
+        }
+        Tasks.call(this.e, new bh3(this, (byte) 1));
     }
 }

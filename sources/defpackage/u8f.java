@@ -1,14 +1,17 @@
 package defpackage;
+public final class u8f implements y68 {
+    public static final u8f a = new Object();
 
-import java.math.RoundingMode;
-public abstract class u8f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = spc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return -2147483647;
+        throw new ClassCastException();
     }
 }

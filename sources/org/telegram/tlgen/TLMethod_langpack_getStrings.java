@@ -13,7 +13,7 @@ public class TLMethod_langpack_getStrings extends TLMethod<Vector<TLRPC.LangPack
 
     @Override
     public Vector<TLRPC.LangPackString> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new ttb((byte) 27));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new t1c((byte) 2));
     }
 
     @Override

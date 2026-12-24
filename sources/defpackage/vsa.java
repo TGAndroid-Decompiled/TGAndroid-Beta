@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class vsa extends hua {
-    public final kua H;
+import java.util.Locale;
+import java.util.UUID;
+public final class vsa {
+    public final ncc a;
+    public final qyc b;
 
-    public vsa(kua kuaVar, Context context) {
-        super(kuaVar, context, 0, true);
-        this.H = kuaVar;
+    public vsa(ncc nccVar, qyc qycVar) {
+        nccVar.getClass();
+        qycVar.getClass();
+        this.a = nccVar;
+        this.b = qycVar;
     }
 
-    @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        kua kuaVar = this.H;
-        gta Q = kuaVar.Q(9);
-        if (Q != null) {
-            dsa dsaVar = Q.r;
-            rhb rhbVar = this.s;
-            if (rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            dsaVar.e(z, true);
+    public final osa a(osa osaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = lxb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (osaVar != null && (str2 = osaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
+        if (osaVar != null) {
+            i = osaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new osa(lowerCase, str, i2, ncc.a().b);
     }
 }

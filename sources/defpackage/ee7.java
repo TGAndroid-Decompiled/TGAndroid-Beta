@@ -1,54 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class ee7 extends yd2 {
-    public int Ae;
-    public int Be;
-    public final fe7 Ce;
-    public int ze;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class ee7 extends qe7 {
+    public final byte E = 0;
+    public final Object F;
 
-    public ee7(fe7 fe7Var, Context context, int i, k0c k0cVar) {
-        super(context, i, true, null, k0cVar);
-        this.Ce = fe7Var;
-        this.ze = Integer.MAX_VALUE;
-        this.Ae = Integer.MAX_VALUE;
-        this.Be = -1;
+    public ee7(mx0 mx0Var, mx0 mx0Var2, FrameLayout frameLayout, long j) {
+        super(mx0Var2, frameLayout, j, true);
+        this.F = mx0Var;
     }
 
     @Override
-    public final c1b i3() {
-        return c1b.d(1, this, this.Ce.F);
-    }
-
-    @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i1;
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.Ab.x0 && i2 != 0 && this.ze != Integer.MAX_VALUE && i4 != 0 && this.Ae != Integer.MAX_VALUE) {
-            int i5 = this.Be;
-            int i6 = 0;
-            if (getMessageObject() == null) {
-                i1 = 0;
-            } else {
-                i1 = getMessageObject().i1();
-            }
-            if (i5 == i1) {
-                if (!this.Ce.A0) {
-                    setTranslationY(-(i2 - this.ze));
-                    animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
+    public final void f(String str, boolean z, boolean z2) {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (z2) {
+                    mx0.g0((mx0) obj).setSearchFieldText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
                 }
-                this.ze = getTop();
-                this.Ae = getBottom();
-                if (getMessageObject() != null) {
-                    i6 = getMessageObject().i1();
+            default:
+                t22 t22Var = (t22) obj;
+                omb ombVar = t22Var.P1;
+                if (this.e.isEmpty()) {
+                    if (ombVar.getVisibility() != 4) {
+                        ombVar.setVisibility(4);
+                        return;
+                    }
+                    return;
+                } else if (z2) {
+                    t22Var.u1.O.setText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
                 }
-                this.Be = i6;
-            }
         }
+    }
+
+    public ee7(t22 t22Var, e eVar, zz0 zz0Var, long j) {
+        super(eVar, zz0Var, j, false);
+        this.F = t22Var;
     }
 }

@@ -1,25 +1,16 @@
 package defpackage;
-public final class t5d implements sv3 {
-    public final byte a;
-    public final y5d b;
 
-    public t5d(y5d y5dVar, byte b) {
-        this.a = b;
-        this.b = y5dVar;
+import android.content.Context;
+public final class t5d extends ei6 {
+    public final dk2 r;
+
+    public t5d(dk2 dk2Var, Context context) {
+        super(context);
+        this.r = dk2Var;
     }
 
     @Override
-    public final void a(l1b l1bVar, float f, float f2) {
-        byte b = this.a;
-        y5d y5dVar = this.b;
-        switch (b) {
-            case 0:
-                y5dVar.c.setScaleX(f);
-                y5dVar.c.setScaleY(f);
-                return;
-            default:
-                y5dVar.Q = f2;
-                return;
-        }
+    public final void g(android.view.View r6, defpackage.qp9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t5d.g(android.view.View, qp9):void");
     }
 }

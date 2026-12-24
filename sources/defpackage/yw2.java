@@ -1,44 +1,18 @@
 package defpackage;
+public final class yw2 extends uw2 {
+    public float d;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
-public final class yw2 extends si9 {
-    public boolean a;
-    public boolean b;
-    public final ContactsActivity c;
-
-    public yw2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ContactsActivity contactsActivity = this.c;
-            if (contactsActivity.E && contactsActivity.y) {
-                bm.x1(contactsActivity.getParentActivity().getCurrentFocus());
-            }
-            this.b = true;
-            return;
-        }
-        this.b = false;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final zw2 u(ix2 ix2Var) {
         boolean z;
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s != null && !contactsActivity.E) {
-            if (i2 > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i2 != 0 && this.a && (z || this.b)) {
-                contactsActivity.w = !z;
-                contactsActivity.e0();
-            }
-            this.a = true;
+        float f = this.d;
+        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
+            z = true;
+        } else {
+            z = false;
         }
+        r(z, Float.valueOf(f));
+        zw2 zw2Var = new zw2(s(), this.a, this.d);
+        q(ix2Var, zw2Var);
+        return zw2Var;
     }
 }

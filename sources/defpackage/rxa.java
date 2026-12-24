@@ -1,331 +1,235 @@
 package defpackage;
 
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-public abstract class rxa implements dc3 {
-    public final oh4 a;
-    public final ic3[] e;
-    public final kc3[] f;
-    public int g;
-    public int h;
-    public ic3 i;
-    public gc3 j;
-    public boolean k;
-    public boolean l;
-    public int m;
-    public Executor o;
-    public qxa p;
-    public qxa q;
-    public final Object b = new Object();
-    public long n = -9223372036854775807L;
-    public final ArrayDeque c = new ArrayDeque();
-    public final ArrayDeque d = new ArrayDeque();
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.widget.TableRow;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.g0;
+import org.telegram.ui.Components.i0;
+import org.telegram.ui.LaunchActivity;
+public final class rxa implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
 
-    public rxa(ic3[] ic3VarArr, kc3[] kc3VarArr) {
-        this.e = ic3VarArr;
-        this.g = ic3VarArr.length;
-        for (int i = 0; i < this.g; i++) {
-            this.e[i] = f();
-        }
-        this.f = kc3VarArr;
-        this.h = kc3VarArr.length;
-        for (int i2 = 0; i2 < this.h; i2++) {
-            this.f[i2] = g();
-        }
-        oh4 oh4Var = new oh4(this);
-        this.a = oh4Var;
-        oh4Var.start();
+    public rxa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(long j) {
-        boolean z;
-        synchronized (this.b) {
-            if (this.g != this.e.length && !this.k) {
-                z = false;
-            } else {
-                z = true;
-            }
-            vaf.p(z);
-            this.n = j;
-        }
-    }
-
-    @Override
-    public final Object d() {
-        boolean z;
-        ic3 ic3Var;
-        synchronized (this.b) {
-            gc3 gc3Var = this.j;
-            if (gc3Var == null) {
-                if (this.i == null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                vaf.p(z);
-                int i = this.g;
-                if (i == 0) {
-                    ic3Var = null;
-                } else {
-                    ic3[] ic3VarArr = this.e;
-                    int i2 = i - 1;
-                    this.g = i2;
-                    ic3Var = ic3VarArr[i2];
-                }
-                this.i = ic3Var;
-            } else {
-                throw gc3Var;
-            }
-        }
-        return ic3Var;
-    }
-
-    public ic3 f() {
-        return new ic3(1, 0);
-    }
-
-    @Override
-    public final void flush() {
-        synchronized (this.b) {
-            this.k = true;
-            this.m = 0;
-            ic3 ic3Var = this.i;
-            if (ic3Var != null) {
-                n(ic3Var, false);
-                this.i = null;
-            }
-            while (!this.c.isEmpty()) {
-                n((ic3) this.c.removeFirst(), false);
-            }
-            while (!this.d.isEmpty()) {
-                ((kc3) this.d.removeFirst()).release();
-            }
-        }
-    }
-
-    public kc3 g() {
-        return new SimpleDecoderOutputBuffer(new dx3(this, (byte) 18));
-    }
-
-    public gc3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    public abstract gc3 i(ic3 ic3Var, kc3 kc3Var, boolean z);
-
-    public final boolean j() {
-        gc3 h;
-        boolean z;
-        synchronized (this.b) {
-            while (!this.l) {
-                if (!this.c.isEmpty() && this.h > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    break;
-                }
-                this.b.wait();
-            }
-            if (this.l) {
-                return false;
-            }
-            ic3 ic3Var = (ic3) this.c.removeFirst();
-            kc3[] kc3VarArr = this.f;
-            int i = this.h - 1;
-            this.h = i;
-            kc3 kc3Var = kc3VarArr[i];
-            boolean z2 = this.k;
-            this.k = false;
-            if (ic3Var.isEndOfStream()) {
-                kc3Var.addFlag(4);
-            } else {
-                kc3Var.timeUs = ic3Var.e;
-                if (ic3Var.isFirstSample()) {
-                    kc3Var.addFlag(134217728);
-                }
-                if (!l(ic3Var.e)) {
-                    kc3Var.shouldBeSkipped = true;
-                }
-                try {
-                    h = i(ic3Var, kc3Var, z2);
-                } catch (OutOfMemoryError e) {
-                    h = h(e);
-                } catch (RuntimeException e2) {
-                    h = h(e2);
-                }
-                if (h != null) {
-                    synchronized (this.b) {
-                        this.j = h;
+    public final void onClick(View view) {
+        e R;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                txa txaVar = (txa) ((d34) obj).w;
+                ArrayList arrayList = txaVar.s;
+                if (!arrayList.isEmpty()) {
+                    txaVar.r = TextUtils.join(" ", arrayList).toString();
+                    txaVar.n = false;
+                    txaVar.d();
+                    txaVar.x = null;
+                    if (txaVar.b != 0) {
+                        txaVar.b = (byte) 0;
+                        sxa sxaVar = txaVar.L;
+                        if (sxaVar != null) {
+                            ((mn3) sxaVar).g(0);
+                            return;
+                        }
+                        return;
                     }
-                    return false;
+                    return;
                 }
-            }
-            synchronized (this.b) {
-                if (this.k) {
-                    kc3Var.release();
-                } else {
-                    boolean z3 = kc3Var.shouldBeSkipped;
-                    int i2 = this.m;
-                    if (z3) {
-                        this.m = i2 + 1;
-                        kc3Var.release();
+                return;
+            case 1:
+                e eVar = ((n0b) obj).f.k1;
+                if (eVar != null && eVar.getParentLayout() != null) {
+                    ((ActionBarLayout) eVar.getParentLayout()).p();
+                    return;
+                }
+                return;
+            case 2:
+                ((fka) obj).run();
+                return;
+            case 3:
+                e2b e2bVar = (e2b) obj;
+                if (e2bVar.d != null) {
+                    int intValue = ((Integer) view.getTag()).intValue();
+                    c2b c2bVar = e2bVar.d;
+                    int i = e2bVar.c[intValue];
+                    fi7 fi7Var = e2bVar.b[intValue];
+                    xp4 xp4Var = ((vp4) ((up4) c2bVar).b).d;
+                    SpannableStringBuilder[] spannableStringBuilderArr = xp4.w0;
+                    xp4Var.e(i, e2bVar, fi7Var, intValue);
+                    return;
+                }
+                return;
+            case 4:
+                ((e4b) obj).h0();
+                return;
+            case 5:
+                y4b y4bVar = (y4b) obj;
+                if (!y4bVar.y.f && y4bVar.H.f) {
+                    if (y4bVar.x.f) {
+                        v4b v4bVar = y4bVar.a;
+                        int i2 = y4bVar.b;
+                        d6 d6Var = v4bVar.n0;
+                        if (d6Var != null) {
+                            d6Var.b(i2);
+                            return;
+                        }
+                        return;
+                    } else if (y4bVar.c == x4b.b) {
+                        cn.E3(4.0f, y4bVar, null);
+                        return;
                     } else {
-                        kc3Var.skippedOutputBufferCount = i2;
-                        this.m = 0;
-                        this.d.addLast(kc3Var);
-                        qxa qxaVar = this.p;
-                        Executor executor = this.o;
-                        if (qxaVar != null && executor != null) {
-                            executor.execute(qxaVar);
+                        return;
+                    }
+                }
+                return;
+            case 6:
+                ((pab) obj).dismiss();
+                return;
+            case 7:
+                ((TableRow) obj).performClick();
+                return;
+            case 8:
+                ((zbb) obj).run();
+                return;
+            case 9:
+                ((zbb) obj).run();
+                return;
+            case 10:
+                rdb rdbVar = (rdb) obj;
+                new tib(rdbVar.b, rdbVar.g).show();
+                return;
+            case 11:
+                ((keb) obj).dismiss();
+                return;
+            case 12:
+                ((fhb) obj).run();
+                return;
+            case 13:
+                if (((rib) ((au0) obj).d).e > 0 && (R = LaunchActivity.R()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    R.showAsSheet(new djb(), obj2);
+                    return;
+                }
+                return;
+            case 14:
+                ((vlb) obj).dismiss();
+                e R2 = LaunchActivity.R();
+                if (R2 != null) {
+                    R2.showDialog(new z19(R2, 14, false));
+                    return;
+                }
+                return;
+            case 15:
+                ((omb) obj).b.getImageReceiver().v0(false);
+                return;
+            case 16:
+                cn.h3((fka) obj, 100L);
+                return;
+            case 17:
+                gnb gnbVar = (gnb) obj;
+                TextView textView = gnbVar.I;
+                TextView textView2 = gnbVar.H;
+                q19 q19Var = gnbVar.J;
+                if (q19Var.getVisibility() == 0 && q19Var.y.isEnabled()) {
+                    q19Var.performClick();
+                    return;
+                } else if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
+                    textView2.performClick();
+                    return;
+                } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
+                    textView.performClick();
+                    return;
+                } else {
+                    return;
+                }
+            case 18:
+                pob pobVar = (pob) obj;
+                LongSparseArray longSparseArray = pobVar.n;
+                wg4 wg4Var = (wg4) view.getParent();
+                TLRPC.StickerSetCovered stickerSet = wg4Var.getStickerSet();
+                if (stickerSet != null && pobVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
+                    if (wg4Var.r) {
+                        longSparseArray.put(stickerSet.set.id, stickerSet);
+                        pobVar.e.a.h(wg4Var.getStickerSet());
+                        return;
+                    }
+                    pobVar.F(stickerSet, wg4Var);
+                    return;
+                }
+                return;
+            case 19:
+                ((ksb) obj).onBackPressed();
+                return;
+            case 20:
+                tsb tsbVar = (tsb) obj;
+                tsbVar.onClick(tsbVar.b);
+                return;
+            case 21:
+                itb itbVar = (itb) ((vf8) obj).h;
+                if (itbVar != null) {
+                    itbVar.run();
+                    return;
+                }
+                return;
+            case 22:
+                uvb uvbVar = (uvb) obj;
+                uvbVar.b.x1.animate().alpha(0.0f).setDuration(150L).setListener(new ewb(uvbVar, (byte) 0)).start();
+                return;
+            case 23:
+                ((c2c) obj).dismiss();
+                return;
+            case 24:
+                g0 g0Var = ((i0) obj).b;
+                g0Var.setText("");
+                cn.I3(g0Var);
+                return;
+            case 25:
+                ((kec) obj).b(true);
+                return;
+            case 26:
+                ((kec) ((aq0) obj).c).b(true);
+                return;
+            case 27:
+                aic aicVar = (aic) obj;
+                ArrayList arrayList2 = aicVar.f;
+                HashSet hashSet = aicVar.x;
+                if (!hashSet.isEmpty()) {
+                    TLRPC.User a2 = aicVar.getMessagesController().a2(Long.valueOf(aicVar.getUserConfig().e()));
+                    ArrayList arrayList3 = new ArrayList();
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        if (hashSet.contains(Long.valueOf(((TLRPC.Chat) arrayList2.get(i3)).id))) {
+                            arrayList3.add((TLRPC.Chat) arrayList2.get(i3));
                         }
                     }
-                }
-                n(ic3Var, true);
-            }
-            return true;
-        }
-    }
-
-    @Override
-    public final kc3 c() {
-        synchronized (this.b) {
-            gc3 gc3Var = this.j;
-            if (gc3Var == null) {
-                if (this.d.isEmpty()) {
-                    return null;
-                }
-                return (kc3) this.d.removeFirst();
-            }
-            throw gc3Var;
-        }
-    }
-
-    public final boolean l(long j) {
-        boolean z;
-        synchronized (this.b) {
-            long j2 = this.n;
-            if (j2 != -9223372036854775807L && j < j2) {
-                z = false;
-            } else {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final void e(ic3 ic3Var) {
-        boolean z;
-        synchronized (this.b) {
-            gc3 gc3Var = this.j;
-            if (gc3Var == null) {
-                if (ic3Var == this.i) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                vaf.f(z);
-                this.c.addLast(ic3Var);
-                if (!this.c.isEmpty() && this.h > 0) {
-                    this.b.notify();
-                }
-                this.i = null;
-            } else {
-                throw gc3Var;
-            }
-        }
-    }
-
-    public final void n(ic3 ic3Var, boolean z) {
-        ic3Var.clear();
-        int i = this.g;
-        this.g = i + 1;
-        this.e[i] = ic3Var;
-        qxa qxaVar = this.q;
-        Executor executor = this.o;
-        if (z && qxaVar != null && executor != null) {
-            executor.execute(qxaVar);
-        }
-    }
-
-    public final void o(kc3 kc3Var) {
-        synchronized (this.b) {
-            kc3Var.clear();
-            kc3[] kc3VarArr = this.f;
-            int i = this.h;
-            this.h = i + 1;
-            kc3VarArr[i] = kc3Var;
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-        }
-    }
-
-    public final void p(final cc3 cc3Var, Executor executor) {
-        synchronized (this.b) {
-            this.o = executor;
-            this.p = new Runnable() {
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    cc3 cc3Var2 = cc3Var;
-                    switch (b) {
-                        case 0:
-                            cc3Var2.a();
-                            return;
-                        default:
-                            cc3Var2.c();
-                            return;
+                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                        TLRPC.Chat chat = (TLRPC.Chat) arrayList3.get(i4);
+                        aicVar.getMessagesController().f4(chat, false);
+                        aicVar.getMessagesController().d0(chat.id, a2);
                     }
+                    aicVar.finishFragment();
+                    return;
                 }
-            };
-            this.q = new Runnable() {
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    cc3 cc3Var2 = cc3Var;
-                    switch (b) {
-                        case 0:
-                            cc3Var2.a();
-                            return;
-                        default:
-                            cc3Var2.c();
-                            return;
-                    }
-                }
-            };
-        }
-    }
-
-    public final void q(int i) {
-        boolean z;
-        int i2 = this.g;
-        ic3[] ic3VarArr = this.e;
-        if (i2 == ic3VarArr.length) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.p(z);
-        for (ic3 ic3Var : ic3VarArr) {
-            ic3Var.c(i);
-        }
-    }
-
-    @Override
-    public void release() {
-        synchronized (this.b) {
-            this.l = true;
-            this.b.notify();
-        }
-        try {
-            this.a.join();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
+                return;
+            case 28:
+                ((pic) obj).b.getImageReceiver().v0(false);
+                return;
+            default:
+                ((voc) obj).dismiss();
+                return;
         }
     }
 }

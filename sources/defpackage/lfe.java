@@ -1,17 +1,23 @@
 package defpackage;
-public final class lfe implements m08 {
-    public static final lfe a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class lfe {
+    public static final nge a = new Object();
+    public static final oge b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) kse.l(j, obj);
+        if (list instanceof gfe) {
+            unmodifiableList = ((gfe) list).j();
+        } else if (nge.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        kse.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(mbe mbeVar, mbe mbeVar2, long j);
 }

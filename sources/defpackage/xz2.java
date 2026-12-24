@@ -1,185 +1,94 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
 import java.util.ArrayList;
-import java.util.List;
-public class xz2 extends Path {
-    public static ArrayList g;
-    public final ArrayList a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public int e;
-    public int f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xz2 implements RequestDelegate {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-    public xz2() {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(1);
-    }
-
-    public final void a() {
-        if (Build.VERSION.SDK_INT >= 34 && this.c && !this.b) {
-            b(this.a);
-            this.b = true;
-        }
+    public xz2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override
-    public final void addRect(RectF rectF, Path.Direction direction) {
-        RectF rectF2;
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = this.a;
-            if (arrayList.size() > 0 && ((RectF) o40.h(1, arrayList)).contains(rectF)) {
-                return;
-            }
-            if (arrayList.size() > 0 && Math.abs(rectF.top - ((RectF) o40.h(1, arrayList)).top) <= this.d && Math.abs(rectF.bottom - ((RectF) o40.h(1, arrayList)).bottom) <= this.d) {
-                ((RectF) o40.h(1, arrayList)).union(rectF);
-            } else {
-                ArrayList arrayList2 = g;
-                if (arrayList2 != null && arrayList2.size() > 0) {
-                    rectF2 = (RectF) g.remove(0);
-                } else {
-                    rectF2 = new RectF();
-                }
-                rectF2.set(rectF);
-                arrayList.add(rectF2);
-            }
-            this.b = false;
-            return;
-        }
-        float f = rectF.left;
-        int i = this.e;
-        float f2 = f - i;
-        float f3 = rectF.top;
-        int i2 = this.f;
-        super.addRect(f2, f3 - i2, rectF.right + i, rectF.bottom + i2, direction);
-    }
-
-    public final void b(List list) {
-        if (!list.isEmpty()) {
-            boolean z = false;
-            if (list.size() == 1) {
-                super.addRect(((RectF) list.get(0)).left - this.e, ((RectF) list.get(0)).top - this.f, ((RectF) list.get(0)).right + this.e, ((RectF) list.get(0)).bottom + this.f, Path.Direction.CW);
-                return;
-            }
-            RectF rectF = (RectF) list.get(0);
-            int size = list.size() - 1;
-            super.moveTo(rectF.left - this.e, rectF.top - this.f);
-            for (int i = 1; i < list.size(); i++) {
-                RectF rectF2 = (RectF) list.get(i);
-                if (rectF2.width() != 0.0f) {
-                    float f = rectF.bottom;
-                    int i2 = this.f;
-                    float f2 = f + i2;
-                    float f3 = rectF2.top;
-                    if (f2 >= f3 - i2) {
-                        float f4 = rectF.left;
-                        if (f4 <= rectF2.right) {
-                            float f5 = rectF.right;
-                            float f6 = rectF2.left;
-                            if (f5 >= f6) {
-                                if (f4 != f6) {
-                                    super.lineTo(f4 - this.e, f3);
-                                    super.lineTo(rectF2.left - this.e, rectF2.top);
-                                }
-                                rectF = rectF2;
-                            }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                j03 j03Var = (j03) obj;
+                ArrayList arrayList = j03Var.x;
+                if (tL_error == null) {
+                    TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
+                    if (j != 0 && (contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
+                        j03Var.h = true;
+                        if (!arrayList.isEmpty() && j03Var.r) {
+                            j03Var.c(arrayList, null, null, null);
+                            arrayList.clear();
                         }
+                        j03Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        j03Var.getUserConfig().u(false);
+                        cn.g3(new oz2(j03Var, (byte) 7));
+                        if (g41.a) {
+                            tk4.b("load contacts don't change");
+                            return;
+                        }
+                        return;
                     }
-                    z = true;
-                    size = i;
-                    break;
+                    j03Var.getUserConfig().h = contacts_contacts.saved_count;
+                    j03Var.getUserConfig().u(false);
+                    cn.g3(new zz2(j03Var, contacts_contacts.users, 0, contacts_contacts.contacts, (byte) 0));
+                    return;
                 }
-            }
-            super.lineTo(rectF.left - this.e, rectF.bottom + this.f);
-            super.lineTo(rectF.right + this.e, rectF.bottom + this.f);
-            for (int i3 = size - 1; i3 >= 0; i3--) {
-                RectF rectF3 = (RectF) list.get(i3);
-                if (rectF3.width() != 0.0f) {
-                    float f7 = rectF.right;
-                    if (f7 != rectF3.right) {
-                        super.lineTo(f7 + this.e, rectF.top);
-                        super.lineTo(rectF3.right + this.e, rectF.top);
-                    }
-                    rectF = rectF3;
-                }
-            }
-            super.lineTo(rectF.right + this.e, rectF.top - this.f);
-            super.close();
-            if (z) {
-                b(list.subList(size, list.size()));
-            }
-        }
-    }
-
-    @Override
-    public void reset() {
-        super.reset();
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = g;
-            ArrayList arrayList2 = this.a;
-            if (arrayList == null) {
-                arrayList = new ArrayList(arrayList2.size());
-                g = arrayList;
-            }
-            arrayList.addAll(arrayList2);
-            arrayList2.clear();
-            this.b = false;
-        }
-    }
-
-    @Override
-    public final void rewind() {
-        super.rewind();
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = g;
-            ArrayList arrayList2 = this.a;
-            if (arrayList == null) {
-                arrayList = new ArrayList(arrayList2.size());
-                g = arrayList;
-            }
-            arrayList.addAll(arrayList2);
-            arrayList2.clear();
-            this.b = false;
-        }
-    }
-
-    public xz2(int i) {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(i);
-    }
-
-    @Override
-    public void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = this.a;
-            if (arrayList.size() <= 0 || !((RectF) o40.h(1, arrayList)).contains(f, f2, f3, f4)) {
-                if (arrayList.size() > 0 && Math.abs(f2 - ((RectF) o40.h(1, arrayList)).top) <= this.d && Math.abs(f4 - ((RectF) o40.h(1, arrayList)).bottom) <= this.d) {
-                    ((RectF) o40.h(1, arrayList)).union(f, f2, f3, f4);
-                } else {
-                    ArrayList arrayList2 = g;
-                    if (arrayList2 != null && arrayList2.size() > 0) {
-                        rectF = (RectF) g.remove(0);
-                    } else {
-                        rectF = new RectF();
-                    }
-                    rectF.set(f, f2, f3, f4);
-                    arrayList.add(rectF);
-                }
-                this.b = false;
                 return;
-            }
-            return;
+            case 1:
+                eq6 eq6Var = (eq6) obj;
+                if (tLObject != null) {
+                    cn.g3(new gp6(eq6Var, tLObject, this.b, (byte) 0));
+                    return;
+                }
+                return;
+            case 2:
+                sq6 sq6Var = (sq6) obj;
+                if (tL_error == null) {
+                    cn.g3(new ij2(sq6Var, this.b, tLObject, (byte) 1));
+                    return;
+                }
+                return;
+            case 3:
+                cn.g3(new gp6((qba) obj, tLObject, this.b, (byte) 29));
+                return;
+            case 4:
+                bga bgaVar = (bga) obj;
+                if (j != 0) {
+                    bgaVar.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 5:
+                eqa eqaVar = (eqa) obj;
+                if (tL_error == null) {
+                    eqaVar.getMessagesController().d4((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    eqaVar.getMessagesStorage().u1(j);
+                    return;
+                }
+                return;
+            case 6:
+                cn.g3(new wya((upb) obj, this.b, tLObject, (byte) 5));
+                return;
+            default:
+                qjc qjcVar = (qjc) obj;
+                qjcVar.getClass();
+                cn.g3(new wya(qjcVar, this.b, tLObject, (byte) 12));
+                return;
         }
-        int i = this.e;
-        int i2 = this.f;
-        super.addRect(f - i, f2 - i2, f3 + i, f4 + i2, direction);
     }
 }

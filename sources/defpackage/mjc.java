@@ -1,8 +1,10 @@
 package defpackage;
-public interface mjc {
-    void a(int i, m88 m88Var);
 
-    void c(w5c w5cVar, bb4 bb4Var, ljc ljcVar);
-
-    void d();
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mjc implements RequestDelegate {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

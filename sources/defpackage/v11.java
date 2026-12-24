@@ -1,36 +1,18 @@
 package defpackage;
-public final class v11 extends b21 {
-    @Override
-    public final float a() {
-        return 1.0f;
-    }
+public final class v11 {
+    public final int a;
+    public final int b;
+    public final short c;
+    public final boolean d;
+    public final int e;
+    public final int f;
 
-    @Override
-    public final float c() {
-        return 1.0f;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624131;
-    }
-
-    @Override
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brush";
-            }
-            return "compositeWithMaskBlurer";
-        }
-        return "blitWithMaskBlurer";
+    public v11(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+        this.e = i4;
+        this.f = i5;
     }
 }

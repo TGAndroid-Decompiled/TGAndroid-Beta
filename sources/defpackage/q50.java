@@ -1,19 +1,52 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class q50 implements Executor {
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadFactory;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.utils.twidget.WidgetEngineService;
+public final class q50 implements ThreadFactory {
     public final byte a;
-    public final Handler b;
 
-    public q50(Handler handler, byte b) {
+    public q50(byte b) {
         this.a = b;
-        this.b = handler;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    public final Thread newThread(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                return new Thread(runnable, "AudioRecorderFiles");
+            case 1:
+                return new Thread(runnable, "AudioRecorderOutput");
+            case 2:
+                ExecutorService executorService = DictationLid.a;
+                return new Thread(runnable, "DictationLid");
+            case 3:
+                return new Thread(runnable, "GramWalletStorage");
+            case 4:
+                Thread thread = new Thread(runnable, "PrismaHighlight");
+                thread.setDaemon(true);
+                return thread;
+            case 5:
+                return new Thread(runnable, "Lottie-" + vj9.R0.getAndIncrement());
+            case 6:
+                return new Thread(runnable, "LottieLow-" + vj9.S0.getAndIncrement());
+            case 7:
+                return new Thread(runnable, "RoundVideoFiles");
+            case 8:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 9:
+                return WalletEngine2.y(runnable);
+            case 10:
+                String str = WidgetEngineService.b;
+                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
+                thread2.setDaemon(true);
+                return thread2;
+            default:
+                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
+                thread3.setDaemon(true);
+                return thread3;
+        }
     }
 }

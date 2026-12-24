@@ -1,18 +1,8 @@
 package defpackage;
-
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
 public abstract class e9e {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+    public static final int a = 0;
+
+    static {
+        e9e.class.getClassLoader();
     }
 }

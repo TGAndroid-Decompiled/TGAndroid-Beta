@@ -1,3 +1,6 @@
 package defpackage;
-public final class ar5 extends br5 {
+public interface ar5 {
+    u4d c();
+
+    nx7 d();
 }

@@ -12,7 +12,7 @@ public class TLMethod_messages_getDialogUnreadMarks extends TLMethod<Vector<TLRP
 
     @Override
     public Vector<TLRPC.DialogPeer> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new cub((byte) 10));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new y1c((byte) 20));
     }
 
     @Override

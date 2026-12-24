@@ -1,23 +1,45 @@
 package defpackage;
-public final class d09 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public d09(tpa tpaVar, kp6 kp6Var, int i, byte b) {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class d09 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final PopupNotificationActivity b;
+
+    public d09(PopupNotificationActivity popupNotificationActivity, byte b) {
         this.a = b;
-        this.b = tpaVar;
-        this.c = kp6Var;
+        this.b = popupNotificationActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d09.run():void");
-    }
-
-    public d09(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        PopupNotificationActivity popupNotificationActivity = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = popupNotificationActivity.f;
+                if (frameLayout != null) {
+                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                int E = j19.E(48.0f, a.getCurrentActionBarHeight(), 2);
+                FrameLayout frameLayout2 = popupNotificationActivity.f;
+                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
+                return true;
+            default:
+                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
+                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
+                    marginLayoutParams.bottomMargin = cn.M(48.0f);
+                    marginLayoutParams.width = -1;
+                    marginLayoutParams.height = -1;
+                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
+                    popupNotificationActivity.a(0);
+                }
+                return true;
+        }
     }
 }

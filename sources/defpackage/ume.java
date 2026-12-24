@@ -1,17 +1,32 @@
 package defpackage;
-public final class ume implements m08 {
-    public static final ume a = new Object();
+public final class ume extends pne {
+    public final int d;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+    public ume(int i, byte[] bArr) {
+        super(bArr);
+        pne.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(dg9.m(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int h() {
+        return this.d;
     }
 }

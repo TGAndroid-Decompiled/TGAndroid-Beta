@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jac extends x1 {
-    public static final Parcelable.Creator<jac> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class jac extends FrameLayout {
+    public final int a;
+    public final Rect b;
+    public final hbc c;
 
-    public jac(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+    public jac(hbc hbcVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = hbcVar;
+        this.a = i;
+        this.b = rect;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public final void onDraw(Canvas canvas) {
+        hbc hbcVar = this.c;
+        Drawable drawable = hbcVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(hbcVar.a0.getLeft() - rect.left, 0, hbcVar.a0.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        }
+        hbcVar.r.draw(canvas);
     }
 }

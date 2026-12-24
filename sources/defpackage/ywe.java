@@ -1,28 +1,17 @@
 package defpackage;
+public final class ywe implements y68 {
+    public static final ywe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ywe extends c4 {
-    public static final Parcelable.Creator<ywe> CREATOR = new uhe((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public ywe(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        xyb.w(xyb.n(b0e.class, new azd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        vcf.p(parcel, 4, this.c);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

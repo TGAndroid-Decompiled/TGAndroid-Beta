@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class j5f {
-    public static hvc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (hvc) newInstance;
-        } catch (IllegalAccessException e) {
-            d0a.h("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            d0a.h("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            d0a.h("Cannot create an instance of ", cls, e3);
-            return null;
+public final class j5f implements y68 {
+    public static final j5f a = new Object();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,59 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class fb6 extends View {
-    public final byte a = 1;
-    public final Paint b;
-    public final Drawable c;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class fb6 implements m8, gyc {
+    public final zb6 a;
 
-    public fb6(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(2131231609).mutate();
+    public fb6(zb6 zb6Var) {
+        this.a = zb6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
-        switch (b) {
-            case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                pv8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), pv8.d().e());
-                float M = bm.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                return;
-            default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
-                }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
-                drawable.draw(canvas);
-                return;
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        pb6 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
         }
     }
 
-    public fb6(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        zb6 zb6Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (zb6Var = this.a).w1) != null && o8Var.isShowing()) {
+            zb6Var.w1.d(true);
+        }
     }
 }

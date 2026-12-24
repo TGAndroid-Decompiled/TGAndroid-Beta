@@ -2,14 +2,14 @@ package defpackage;
 
 import android.content.Context;
 import android.view.ViewGroup;
-public final class cb extends yi2 {
+public final class cb extends fl2 {
     public final byte d;
     public final ViewGroup e;
 
-    public cb(dy4 dy4Var, Context context, n83 n83Var) {
-        super(24, n83Var, context);
+    public cb(e35 e35Var, Context context, cb3 cb3Var) {
+        super(24, cb3Var, context);
         this.d = (byte) 2;
-        this.e = dy4Var;
+        this.e = e35Var;
     }
 
     @Override
@@ -23,17 +23,17 @@ public final class cb extends yi2 {
                 return;
             case 1:
                 super.invalidate();
-                ((ii3) viewGroup).invalidate();
+                ((cm3) viewGroup).invalidate();
                 return;
             default:
                 super.invalidate();
-                ((dy4) viewGroup).invalidate();
+                ((e35) viewGroup).invalidate();
                 return;
         }
     }
 
-    public cb(ViewGroup viewGroup, Context context, k0c k0cVar, byte b) {
-        super(21, k0cVar, context);
+    public cb(ViewGroup viewGroup, Context context, h8c h8cVar, byte b) {
+        super(21, h8cVar, context);
         this.d = b;
         this.e = viewGroup;
     }

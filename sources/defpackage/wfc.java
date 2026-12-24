@@ -1,31 +1,33 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public abstract class wfc implements Iterator {
-    public final Iterator a;
-
-    public wfc(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+public enum wfc extends rhc {
+    public wfc() {
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char i = on1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        bfcVar.h(on1Var.g('-', '<', 0));
+                        return;
+                    }
+                    bfcVar.l(this);
+                    bfcVar.c = rhc.a;
+                    return;
+                }
+                bfcVar.f(i);
+                bfcVar.a(rhc.Y);
+                return;
+            }
+            bfcVar.f(i);
+            bfcVar.a(rhc.W);
+            return;
+        }
+        bfcVar.m(this);
+        on1Var.a();
+        bfcVar.f((char) 65533);
     }
 }

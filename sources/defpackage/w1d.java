@@ -1,235 +1,124 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.RadialProgress2;
-public final class w1d implements fb7 {
-    public final yd2 a;
-    public final bi9 b;
-    public final float c;
-    public float d;
-    public final Paint e = new Paint(1);
-    public final ValueAnimator f;
-    public final ChatActivityEnterView.RecordCircle g;
-    public final int h;
-    public final gb7 i;
-    public final k0c j;
+import android.os.SystemClock;
+public final class w1d extends Drawable {
+    public final boolean a;
+    private final Path b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    private final Path f;
+    private final Path g;
+    private final Path h;
+    public float i;
+    public float j;
     public float k;
     public float l;
+    public long m;
+    public float n;
+    public float o;
+    public float p;
+    public long q;
+    public long r;
+    public int s;
 
-    public w1d(yd2 yd2Var, ps1 ps1Var, bi9 bi9Var, gb7 gb7Var, k0c k0cVar) {
-        this.j = k0cVar;
-        this.a = yd2Var;
-        this.i = gb7Var;
-        this.b = bi9Var;
-        yd2Var.setEnterTransitionInProgress(true);
-        ChatActivityEnterView.RecordCircle recordCircle = ps1Var.getRecordCircle();
-        this.g = recordCircle;
-        if (recordCircle != null) {
-            this.c = recordCircle.M;
-            recordCircle.N = true;
-            recordCircle.O = true;
-        }
+    public w1d(int i) {
+        String str;
         Paint paint = new Paint(1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, bm.M(12.0f), 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
-        this.h = yd2Var.getMessageObject().m1;
-        gb7Var.a.add(this);
-        gb7Var.a();
-        gb7Var.c.invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new wgb(this, gb7Var, (byte) 5));
-        ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.setDuration(220L);
-        ofFloat.addListener(new v1d(this, yd2Var, gb7Var));
-        if (yd2Var.getSeekBarWaveform() != null) {
-            t9a seekBarWaveform = yd2Var.getSeekBarWaveform();
-            seekBarWaveform.v.f(true, 0.0f);
-            yd2 yd2Var2 = seekBarWaveform.n;
-            if (yd2Var2 != null) {
-                yd2Var2.invalidate();
-            }
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new Path();
+        this.g = new Path();
+        this.h = new Path();
+        this.i = -1.0f;
+        this.s = 255;
+        this.a = i;
+        if (i == 0) {
+            str = "M45.4737521,9.28176851 L40.2252899,30.8671911 C40.1658663,31.1115837 40.3509794,31.3471003 40.6024926,31.3471003 L51.90594,31.3471003 C53.3889558,31.3471003 54.2274528,33.0484141 53.3240959,34.2245443 L30.9003754,63.4192218 C29.7132715,64.9647779 27.2611789,63.7661365 27.7515644,61.8800078 L33.5374274,39.626325 C33.6013547,39.3804471 33.4157776,39.1404511 33.1617252,39.1404511 L20.9048376,39.1404511 C19.5943764,39.1404511 18.8602556,37.6301795 19.6698034,36.5996743 L42.3300068,7.75461142 C43.5175657,6.24292112 45.9279399,7.41382392 45.4737521,9.28176851 Z";
+        } else {
+            str = "M11.4374365,30.1557504 C11.5687474,30.2580007 11.6868787,30.376132 11.789129,30.5074429 L18.4340347,39.0409007 C18.7757434,39.4797266 18.6970143,40.1124748 18.2581885,40.4541835 C18.0813421,40.5918917 17.863609,40.6666667 17.6394702,40.6666667 L12.451313,40.6667476 C14.3847151,51.9977357 24.0659438,60.6 35.7,60.6 C43.5299106,60.6 50.7133835,56.6792151 55.1004913,50.2267733 C55.8457597,49.1306523 57.3385008,48.8462301 58.4346218,49.5914985 C59.5307428,50.3367669 59.815165,51.829508 59.0698966,52.925629 C53.8017196,60.673924 45.1428312,65.4 35.7,65.4 C21.3969157,65.4 9.57731528,54.6461588 7.59308245,40.6666721 L2.76052982,40.6666667 C2.20435273,40.6666667 1.75348212,40.2157961 1.75348212,39.659619 C1.75348212,39.4354802 1.82825705,39.2177471 1.9659653,39.0409007 L8.61087097,30.5074429 C9.2942883,29.6297912 10.5597848,29.4723331 11.4374365,30.1557504 Z M35.7,7.6 C49.6601094,7.6 61.2544102,17.84429 63.6473127,31.3333499 L68.4394702,31.3333333 C68.663609,31.3333333 68.8813421,31.4081083 69.0581885,31.5458165 C69.4970143,31.8875252 69.5757434,32.5202734 69.2340347,32.9590993 L62.589129,41.4925571 C62.4868787,41.623868 62.3687474,41.7419993 62.2374365,41.8442496 C61.3597848,42.5276669 60.0942883,42.3702088 59.410871,41.4925571 L52.7659653,32.9590993 C52.6282571,32.7822529 52.5534821,32.5645198 52.5534821,32.340381 C52.5534821,31.7842039 53.0043527,31.3333333 53.5605298,31.3333333 L58.7564773,31.3329408 C56.439605,20.4998271 46.9891863,12.4 35.7,12.4 C27.6678961,12.4 20.3220453,16.5276385 15.9789856,23.2570259 C15.2602279,24.3707106 13.7747398,24.6908621 12.6610551,23.9721044 C11.5473704,23.2533467 11.2272189,21.7678586 11.9459766,20.6541739 C17.1605215,12.5744571 26.0134333,7.6 35.7,7.6 Z";
         }
+        this.b = dkf.d(str);
+        paint.setColor(-1);
+        paint2.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(4.4f);
+        paint3.setStyle(style);
+        paint3.setStrokeCap(cap);
+        paint3.setStrokeWidth(10.4f);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (this.l == f && (z2 || this.j == f)) {
+            return;
+        }
+        if (z2) {
+            f2 = this.j;
+        } else {
+            f2 = f;
+        }
+        this.k = f2;
+        this.l = f;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.m = uptimeMillis;
+        if (!z2) {
+            this.j = f;
+        } else {
+            this.r = uptimeMillis;
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final void a(final Canvas canvas) {
-        float f;
-        float x;
-        final float y;
-        float y2;
-        float x2;
-        float f2;
-        float f3;
-        final float f4 = this.d;
-        if (f4 > 0.6f) {
-            f = 1.0f;
-        } else {
-            f = f4 / 0.6f;
-        }
-        ChatActivityEnterView.RecordCircle recordCircle = this.g;
-        gb7 gb7Var = this.i;
-        if (recordCircle == null) {
-            x = 0.0f;
-            y = 0.0f;
-        } else {
-            x = (recordCircle.getX() + recordCircle.K) - gb7Var.getX();
-            y = (recordCircle.getY() + recordCircle.L) - gb7Var.getY();
-        }
-        yd2 yd2Var = this.a;
-        int i = yd2Var.getMessageObject().m1;
-        int i2 = this.h;
-        bi9 bi9Var = this.b;
-        if (i != i2) {
-            x2 = this.k;
-            y2 = this.l;
-        } else {
-            y2 = (bi9Var.getY() + (yd2Var.getY() + yd2Var.getRadialProgress().a.centerY())) - gb7Var.getY();
-            x2 = (bi9Var.getX() + (yd2Var.getX() + yd2Var.getRadialProgress().a.centerX())) - gb7Var.getX();
-        }
-        this.k = x2;
-        this.l = y2;
-        float interpolation = a73.f.getInterpolation(f4);
-        float interpolation2 = a73.h.getInterpolation(f4);
-        final float f5 = (x2 * interpolation2) + ((1.0f - interpolation2) * x);
-        float f6 = 1.0f - interpolation;
-        final float f7 = (y2 * interpolation) + (y * f6);
-        float height = yd2Var.getRadialProgress().a.height() / 2.0f;
-        float f8 = (height * interpolation) + (this.c * f6);
-        bi9Var.getY();
-        gb7Var.getY();
-        bi9Var.getMeasuredHeight();
-        if (gb7Var.getMeasuredHeight() > 0) {
-            gb7Var.getMeasuredHeight();
-        }
-        int i3 = yd2Var.getRadialProgress().p;
-        int i4 = p0c.Je;
-        k0c k0cVar = this.j;
-        float f9 = f;
-        int u0 = p0c.u0(i4, k0cVar);
-        if (i3 < 0) {
-            i3 = i4;
-        }
-        int f10 = fp2.f(interpolation, u0, p0c.u0(i3, k0cVar));
-        Paint paint = this.e;
-        paint.setColor(f10);
-        if (recordCircle != null) {
-            float f11 = 1.0f - f9;
-            pl0 pl0Var = recordCircle.h;
-            pl0 pl0Var2 = recordCircle.n;
-            f2 = x;
-            float interpolation3 = a73.g.getInterpolation(recordCircle.I);
-            ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
-            float f12 = chatActivityEnterView.X4;
-            if (f12 > 0.7f) {
-                f3 = 1.0f;
-            } else {
-                f3 = f12 / 0.7f;
-            }
-            int save = canvas.save();
-            float f13 = f3;
-            float f14 = ((pl0Var2.t * 1.4f) + 0.878f) * chatActivityEnterView.V4 * f13 * interpolation3 * f11;
-            canvas.scale(f14, f14, f5, f7);
-            pl0Var2.a(f5, f7, canvas, pl0Var2.d);
-            canvas.restoreToCount(save);
-            float f15 = ((pl0Var.t * 1.4f) + 0.926f) * chatActivityEnterView.V4 * f13 * interpolation3 * f11;
-            int save2 = canvas.save();
-            canvas.scale(f15, f15, f5, f7);
-            pl0Var.a(f5, f7, canvas, pl0Var.d);
-            canvas.restoreToCount(save2);
-        } else {
-            f2 = x;
-        }
-        canvas.drawCircle(f5, f7, f8, paint);
-        canvas.save();
-        final float f16 = f8 / height;
-        canvas.scale(f16, f16, f5, f7);
-        final float centerX = f5 - yd2Var.getRadialProgress().a.centerX();
-        final float centerY = f7 - yd2Var.getRadialProgress().a.centerY();
-        canvas.translate(centerX, centerY);
-        yd2Var.getRadialProgress().E = interpolation;
-        yd2Var.getRadialProgress().B = false;
-        final float f17 = f2;
-        yd2Var.E1(canvas, interpolation, new Runnable() {
-            @Override
-            public final void run() {
-                float f18;
-                Canvas canvas2;
-                Drawable drawable;
-                Drawable drawable2;
-                Drawable drawable3;
-                w1d w1dVar = w1d.this;
-                RadialProgress2 radialProgress = w1dVar.a.getRadialProgress();
-                Canvas canvas3 = canvas;
-                radialProgress.draw(canvas3);
-                float f19 = centerX;
-                float f20 = centerY;
-                canvas3.translate(-f19, -f20);
-                float f21 = f16;
-                float f22 = 1.0f / f21;
-                float f23 = f5;
-                float f24 = f7;
-                canvas3.scale(f22, f22, f23, f24);
-                ChatActivityEnterView.RecordCircle recordCircle2 = w1dVar.g;
-                if (recordCircle2 != null) {
-                    int i5 = (int) f17;
-                    int i6 = (int) y;
-                    float f25 = 1.0f - f4;
-                    recordCircle2.b();
-                    ChatActivityEnterView chatActivityEnterView2 = ChatActivityEnterView.this;
-                    boolean z = chatActivityEnterView2.j5;
-                    Rect rect = chatActivityEnterView2.H4;
-                    Drawable drawable4 = null;
-                    if (z) {
-                        if (recordCircle2.f != 1.0f) {
-                            if (chatActivityEnterView2.d1) {
-                                drawable3 = chatActivityEnterView2.E4;
-                            } else {
-                                drawable3 = chatActivityEnterView2.D4;
-                            }
-                            drawable4 = drawable3;
-                        }
-                        drawable2 = chatActivityEnterView2.F4;
-                        f18 = f25;
-                        canvas2 = canvas3;
-                        rect.set(xr1.A(2, i5, drawable2), xr1.z(2, i6, drawable2), xr1.x(2, i5, drawable2), xr1.m(2, i6, drawable2));
-                        if (drawable4 != null) {
-                            drawable4.setBounds(xr1.A(2, i5, drawable4), xr1.z(2, i6, drawable4), xr1.x(2, i5, drawable4), xr1.m(2, i6, drawable4));
-                        }
-                    } else {
-                        f18 = f25;
-                        canvas2 = canvas3;
-                        if (chatActivityEnterView2.d1) {
-                            drawable = chatActivityEnterView2.E4;
-                        } else {
-                            drawable = chatActivityEnterView2.D4;
-                        }
-                        drawable2 = drawable;
-                        rect.set(i5 - bm.M(12.0f), i6 - bm.M(12.0f), bm.M(12.0f) + i5, bm.M(12.0f) + i6);
-                    }
-                    Drawable drawable5 = drawable2;
-                    Drawable drawable6 = drawable4;
-                    drawable5.setBounds(rect);
-                    recordCircle2.d0 = ChatActivityEnterView.RecordCircle.c((recordCircle2.M - bm.M(19.0f)) / Math.max(1.0f, recordCircle2.r - bm.M(19.0f)));
-                    canvas3 = canvas2;
-                    recordCircle2.d(canvas3, drawable5, drawable6, recordCircle2.f, (int) (255.0f * f18));
-                }
-                canvas3.scale(f21, f21, f23, f24);
-                canvas3.translate(f19, f20);
-            }
-        });
-        yd2Var.getRadialProgress().B = true;
-        yd2Var.getRadialProgress().E = 1.0f;
-        canvas.restore();
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w1d.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.s = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

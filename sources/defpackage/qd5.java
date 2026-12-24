@@ -1,20 +1,24 @@
 package defpackage;
+public final class qd5 implements Runnable {
+    public final byte a;
+    public final td5 b;
 
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.LaunchActivity;
-public final class qd5 extends lg5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final jg5 f;
-
-    public qd5(jg5 jg5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = jg5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public qd5(td5 td5Var, byte b) {
+        this.a = b;
+        this.b = td5Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd5.dispatchDraw(android.graphics.Canvas):void");
+    public final void run() {
+        byte b = this.a;
+        td5 td5Var = this.b;
+        switch (b) {
+            case 0:
+                ud5.d(td5Var);
+                return;
+            default:
+                ud5.d(td5Var);
+                return;
+        }
     }
 }

@@ -1,282 +1,253 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ke8 extends View implements h0c {
-    public final k0c a;
-    public final Paint b;
-    public final byte c;
-    public final int d;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.ui.PhotoViewer;
+public final class ke8 extends FrameLayout {
+    public Bitmap a;
+    public HashMap b;
+    public boolean c;
+    public BitmapDrawable d;
     public boolean e;
-    public je8[] f;
-    public final int[] h;
-    public final Paint n;
-    public boolean r;
-    public int s;
-    public cqc w;
-    public je8 x;
+    public boolean f;
+    public je8 h;
+    public boolean n;
+    public final kk7 r;
 
-    public ke8(int i, int i2, k0c k0cVar, Context context) {
+    public ke8(Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
-        this.n = new Paint(1);
-        this.r = true;
-        this.s = 0;
-        this.c = i;
-        this.d = i2;
-        this.a = k0cVar;
+        this.e = true;
+        this.r = new kk7(this, (byte) 5);
     }
 
-    public final void a(int i, boolean z) {
-        boolean z2;
-        this.s = i;
-        if (this.f != null) {
-            int i2 = 0;
-            while (true) {
-                je8[] je8VarArr = this.f;
-                if (i2 < je8VarArr.length) {
-                    je8 je8Var = je8VarArr[i2];
-                    if (je8Var.o == i) {
-                        z2 = true;
+    public final void a() {
+        this.a = null;
+        this.d = null;
+        setBackground(null);
+        HashMap hashMap = this.b;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+        removeAllViews();
+    }
+
+    public final void b(java.util.ArrayList r26, boolean r27, boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ke8.b(java.util.ArrayList, boolean, boolean, boolean):void");
+    }
+
+    public final void c() {
+        this.f = false;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setVisibility(0);
+        }
+        setBackground(this.d);
+    }
+
+    public final void d() {
+        je8 je8Var;
+        long j;
+        boolean z;
+        if (this.b != null && (je8Var = this.h) != null) {
+            PhotoViewer photoViewer = ((cr8) je8Var).a;
+            Drawable[] drawableArr = PhotoViewer.i9;
+            m2d m2dVar = photoViewer.J2;
+            if (m2dVar != null) {
+                j = m2dVar.S();
+            } else {
+                j = 0;
+            }
+            for (Map.Entry entry : this.b.entrySet()) {
+                l0d l0dVar = (l0d) entry.getValue();
+                if (l0dVar.a == 11) {
+                    boolean z2 = true;
+                    int i = 0;
+                    if (!this.f && j >= l0dVar.V && j < l0dVar.W) {
+                        z = true;
                     } else {
+                        z = false;
+                    }
+                    View view = (View) entry.getKey();
+                    if (view.getVisibility() != 0) {
                         z2 = false;
                     }
-                    je8Var.m = z2;
-                    if (!z) {
-                        je8Var.n.g(z2, true);
+                    if (z2 != z) {
+                        if (!z) {
+                            i = 4;
+                        }
+                        view.setVisibility(i);
                     }
-                    je8Var.r.invalidate();
-                    i2++;
-                } else {
-                    return;
+                    if (z && (view instanceof h14)) {
+                        ((h14) view).B(j);
+                    }
                 }
             }
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            int i = 0;
-            while (true) {
-                je8[] je8VarArr = this.f;
-                if (i >= je8VarArr.length) {
-                    break;
-                }
-                je8VarArr[i].a(canvas);
-                i++;
-            }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!this.e) {
+            return false;
         }
-        if (this.r) {
-            int u0 = p0c.u0(p0c.X6, this.a);
-            Paint paint = this.n;
-            paint.setColor(u0);
-            canvas.drawRect(bm.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(21.0f), getMeasuredHeight(), paint);
+        return super.drawChild(canvas, view, j);
+    }
+
+    public Bitmap getBitmap() {
+        return this.a;
+    }
+
+    public Bitmap getThumb() {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float max = Math.max(measuredWidth / cn.M(120.0f), measuredHeight / cn.M(120.0f));
+        Bitmap createBitmap = Bitmap.createBitmap((int) (measuredWidth / max), (int) (measuredHeight / max), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float f = 1.0f / max;
+        canvas.scale(f, f);
+        draw(canvas);
+        return createBitmap;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kk7 kk7Var = this.r;
+        removeCallbacks(kk7Var);
+        if (this.n) {
+            postOnAnimation(kk7Var);
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ke8.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.r);
+        super.onDetachedFromWindow();
     }
 
-    public int getColorId() {
-        return this.s;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int measuredHeight;
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight2 = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i8 = 0; i8 < childCount; i8++) {
+                View childAt = getChildAt(i8);
+                l0d l0dVar = (l0d) this.b.get(childAt);
+                if (l0dVar != null) {
+                    int measuredWidth2 = childAt.getMeasuredWidth();
+                    int measuredHeight3 = childAt.getMeasuredHeight();
+                    if (childAt instanceof h14) {
+                        if (l0dVar.A) {
+                            i5 = ((int) (((l0dVar.f / 2.0f) + l0dVar.c) * measuredWidth)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (((l0dVar.g / 2.0f) + l0dVar.d) * measuredHeight2);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        } else {
+                            i5 = ((int) (measuredWidth * l0dVar.y)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (measuredHeight2 * l0dVar.z);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        }
+                        i6 = i7 - measuredHeight;
+                    } else {
+                        i5 = (int) (measuredWidth * l0dVar.c);
+                        i6 = (int) (measuredHeight2 * l0dVar.d);
+                    }
+                    childAt.layout(i5, i6, measuredWidth2 + i5, measuredHeight3 + i6);
+                }
+            }
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        gk7 gk7Var;
-        int size;
-        int i3;
-        boolean z;
-        int i4;
-        boolean z2;
-        int size2 = View.MeasureSpec.getSize(i);
-        pk7 u1 = pk7.u1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            gk7Var = u1.H3;
-        } else {
-            gk7Var = u1.I3;
-        }
-        if (gk7Var == null) {
-            size = 0;
-        } else {
-            size = gk7Var.c.size();
-        }
-        int i5 = 8;
-        byte b2 = 2;
-        if (b == 2) {
-            size = 8;
-        }
-        if (b != 2 && b == 1) {
-            i5 = 7;
-        }
-        float f = size2;
-        float f2 = i5;
-        float f3 = i5 + 1;
-        float min = Math.min(bm.M(54.0f), f / ((f3 * 0.28947f) + f2));
-        float min2 = Math.min(0.28947f * min, bm.M(8.0f));
-        float min3 = Math.min(0.31578946f * min, bm.M(11.33f));
-        boolean z3 = true;
-        setMeasuredDimension(size2, (int) (((i3 + 1) * min3) + ((size / i5) * min)));
-        je8[] je8VarArr = this.f;
-        if (je8VarArr == null || je8VarArr.length != size) {
-            this.f = new je8[size];
-            int i6 = 0;
-            while (i6 < size) {
-                this.f[i6] = new je8(this);
-                if (b == b2) {
-                    je8 je8Var = this.f[i6];
-                    int i7 = this.h[i6];
-                    je8Var.o = i7;
-                    if (i7 < 0) {
-                        z = true;
+        float f;
+        this.c = true;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                l0d l0dVar = (l0d) this.b.get(childAt);
+                if (l0dVar != null) {
+                    if (childAt instanceof h14) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(l0dVar.q, 1073741824), 0);
+                        if (l0dVar.A) {
+                            f = (l0dVar.f * getMeasuredWidth()) / l0dVar.q;
+                        } else {
+                            f = l0dVar.v * ((l0dVar.w * measuredWidth) / l0dVar.q);
+                        }
+                        childAt.setScaleX(f);
+                        childAt.setScaleY(f);
                     } else {
-                        z = false;
-                    }
-                    je8Var.h = z;
-                    if (i7 < 0) {
-                        i4 = p0c.W7;
-                    } else {
-                        int[] iArr = p0c.l8;
-                        i4 = iArr[i7 % iArr.length];
-                    }
-                    int u0 = p0c.u0(i4, this.a);
-                    je8Var.g = false;
-                    je8Var.f = false;
-                    je8Var.a.setColor(u0);
-                } else if (gk7Var != null) {
-                    ArrayList arrayList = gk7Var.c;
-                    if (i6 >= 0 && i6 < arrayList.size()) {
-                        this.f[i6].o = ((fk7) arrayList.get(i6)).c;
-                        this.f[i6].b((fk7) arrayList.get(i6));
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (measuredWidth * l0dVar.f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (measuredHeight * l0dVar.g), 1073741824));
                     }
                 }
-                i6++;
-                b2 = 2;
             }
         }
-        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
-        if (this.f != null) {
-            int i8 = 0;
-            float f5 = f4;
-            float f6 = min3;
-            while (i8 < this.f.length) {
-                RectF rectF = bm.P;
-                rectF.set(f5, f6, f5 + min, f6 + min);
-                this.f[i8].p.set(rectF);
-                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
-                this.f[i8].q.set(rectF);
-                je8 je8Var2 = this.f[i8];
-                if (je8Var2.o == this.s) {
-                    z2 = z3;
-                } else {
-                    z2 = false;
-                }
-                je8Var2.m = z2;
-                boolean z4 = z3;
-                je8Var2.n.g(z2, z4);
-                je8Var2.r.invalidate();
-                if (i8 % i5 == i5 - 1) {
-                    f6 += min + min3;
-                    f5 = f4;
-                } else {
-                    f5 = min + min2 + f5;
-                }
-                i8++;
-                z3 = z4;
-            }
-        }
-    }
-
-    public void setCloseAsLock(boolean z) {
-        this.e = z;
-    }
-
-    public void setDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    public void setOnColorClick(cqc cqcVar) {
-        this.w = cqcVar;
+        this.c = false;
     }
 
     @Override
-    public final void updateColors() {
-        gk7 gk7Var;
-        boolean z;
-        int i;
-        if (this.f == null) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c) {
             return;
         }
-        pk7 u1 = pk7.u1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            gk7Var = u1.H3;
-        } else {
-            gk7Var = u1.I3;
+        super.requestLayout();
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        BitmapDrawable bitmapDrawable = this.d;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (255.0f * f));
         }
-        int i2 = 0;
-        while (true) {
-            je8[] je8VarArr = this.f;
-            if (i2 < je8VarArr.length) {
-                k0c k0cVar = this.a;
-                int[] iArr = this.h;
-                if (b == 2) {
-                    je8 je8Var = je8VarArr[i2];
-                    int i3 = iArr[i2];
-                    je8Var.o = i3;
-                    if (i3 < 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    je8Var.h = z;
-                    if (i3 < 0) {
-                        i = p0c.W7;
-                    } else {
-                        int[] iArr2 = p0c.l8;
-                        i = iArr2[i3 % iArr2.length];
-                    }
-                    int u0 = p0c.u0(i, k0cVar);
-                    je8Var.g = false;
-                    je8Var.f = false;
-                    je8Var.a.setColor(u0);
-                } else if (i2 < 7 && b == 1) {
-                    je8 je8Var2 = je8VarArr[i2];
-                    int i4 = iArr[i2];
-                    je8Var2.o = i4;
-                    int u02 = p0c.u0(p0c.l8[i4], k0cVar);
-                    je8Var2.g = false;
-                    je8Var2.f = false;
-                    je8Var2.a.setColor(u02);
-                } else if (gk7Var != null) {
-                    ArrayList arrayList = gk7Var.c;
-                    if (i2 >= 0 && i2 < arrayList.size()) {
-                        this.f[i2].o = ((fk7) arrayList.get(i2)).c;
-                        this.f[i2].b((fk7) arrayList.get(i2));
-                    }
-                }
-                i2++;
-            } else {
-                invalidate();
-                return;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt != null && childAt.getParent() == this) {
+                childAt.setAlpha(f);
             }
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setBitmap(Bitmap bitmap) {
+        this.a = bitmap;
+        BitmapDrawable bitmapDrawable = new BitmapDrawable(bitmap);
+        this.d = bitmapDrawable;
+        setBackground(bitmapDrawable);
+    }
+
+    public void setVideoPosition(je8 je8Var) {
+        this.h = je8Var;
     }
 }

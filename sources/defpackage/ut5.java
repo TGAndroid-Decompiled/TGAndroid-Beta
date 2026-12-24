@@ -1,154 +1,94 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ut5 implements Runnable {
-    public Thread a;
-    public final Object b = new Object();
-    public final tt5 c;
-    public boolean d;
-    public final fu5 e;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class ut5 extends vt5 {
+    public static final ut5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final ix4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final aj4 n;
 
-    public ut5(fu5 fu5Var, tt5 tt5Var) {
-        this.e = fu5Var;
-        this.c = tt5Var;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new ut5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
     }
 
-    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
-        int p;
-        int i;
-        if (wallPaper.pattern && wallPaper.settings != null) {
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            boolean z = true;
-            if (wallPaperSettings.second_background_color == 0) {
-                i = bm.X0(wallPaperSettings.background_color, false);
-                canvas.drawColor(fp2.p(wallPaper.settings.background_color, 255));
-            } else {
-                int i2 = wallPaperSettings.third_background_color;
-                int i3 = wallPaperSettings.background_color;
-                if (i2 == 0) {
-                    int p2 = fp2.p(i3, 255);
-                    int p3 = fp2.p(wallPaper.settings.second_background_color, 255);
-                    int y0 = bm.y0(p2, p3);
-                    GradientDrawable gradientDrawable = new GradientDrawable(hf0.c(wallPaper.settings.rotation), new int[]{p2, p3});
-                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    gradientDrawable.draw(canvas);
-                    i = y0;
-                } else {
-                    int p4 = fp2.p(i3, 255);
-                    int p5 = fp2.p(wallPaper.settings.second_background_color, 255);
-                    int p6 = fp2.p(wallPaper.settings.third_background_color, 255);
-                    int i4 = wallPaper.settings.fourth_background_color;
-                    if (i4 == 0) {
-                        p = 0;
-                    } else {
-                        p = fp2.p(i4, 255);
+    public ut5(String str, List list, List list2, List list3, List list4, List list5, List list6, ix4 ix4Var, List list7, boolean z, Map map, List list8, aj4 aj4Var) {
+        super(str, list, z);
+        List list9;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((tt5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
+        }
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = ix4Var;
+        if (list7 != null) {
+            list9 = DesugarCollections.unmodifiableList(list7);
+        } else {
+            list9 = null;
+        }
+        this.k = list9;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = aj4Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((st5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
+        }
+    }
+
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    swb swbVar = (swb) list2.get(i3);
+                    if (swbVar.b == i && swbVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
                     }
-                    if (cp7.j(p4, p5, p6, p)) {
-                        i = -1;
-                    } else {
-                        i = -16777216;
-                    }
-                    cp7 cp7Var = new cp7();
-                    cp7Var.q(true, p4, p5, p6, p);
-                    cp7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    cp7Var.v(wallPaper.settings.intensity, bitmap);
-                    cp7Var.draw(canvas);
-                    z = false;
+                    i3++;
                 }
             }
-            if (z) {
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-            }
-            return createBitmap;
         }
-        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
-        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
-            return Utilities.e(bitmap);
-        }
-        return bitmap;
-    }
-
-    public final void b(cd9 cd9Var, int i, int i2, boolean z, boolean z2) {
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        Canvas canvas;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        if (z && z2) {
-            float f = i * 1.2f;
-            float f2 = i2 * 1.2f;
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
-            canvas = new Canvas(createBitmap);
-            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
-        } else {
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap(i, i2, config);
-            canvas = new Canvas(createBitmap);
-        }
-        cd9Var.b();
-        Bitmap createBitmap2 = Bitmap.createBitmap(cd9Var.b, cd9Var.c, config);
-        if (z) {
-            i3 = cd9Var.e[0] - 1;
-        } else {
-            i3 = 0;
-        }
-        cd9Var.B0 = i3;
-        cd9Var.a(createBitmap2);
-        cd9Var.c();
-        canvas.save();
-        if (!z || !z2) {
-            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
-        }
-        Paint paint = new Paint(1);
-        paint.setFilterBitmap(true);
-        if (z && z2) {
-            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        } else {
-            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        }
-        cd9Var.y(false);
-        createBitmap2.recycle();
-        c(bitmapDrawable);
-    }
-
-    public final void c(BitmapDrawable bitmapDrawable) {
-        bm.g3(new ek5(this, bitmapDrawable, (byte) 12));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ut5.d():void");
+        return arrayList;
     }
 
     @Override
-    public final void run() {
-        try {
-            d();
-            synchronized (this.b) {
-                this.a = null;
-            }
-            Thread.interrupted();
-        } catch (Throwable th) {
-            synchronized (this.b) {
-                this.a = null;
-                Thread.interrupted();
-                throw th;
-            }
-        }
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new ut5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class bre implements m08 {
+public final class bre implements y68 {
     public static final bre a = new Object();
 
     static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
+        xyb.w(xyb.n(b0e.class, new azd(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
+            z68 z68Var = (z68) obj2;
             throw null;
         }
         throw new ClassCastException();

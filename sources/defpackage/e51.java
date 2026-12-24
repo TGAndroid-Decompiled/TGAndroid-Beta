@@ -1,84 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getConnectedBots;
-public final class e51 {
-    public static volatile e51[] g = new e51[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+public final class e51 extends bm9 {
+    public final byte q1 = 0;
+    public final Object r1;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public e51(p13 p13Var, Context context, int i, h8c h8cVar) {
+        super(4, i, h8cVar, context, null);
+        this.r1 = p13Var;
     }
 
-    public e51(int i) {
-        this.a = i;
-    }
-
-    public static e51 a(int i) {
-        e51 e51Var;
-        e51 e51Var2 = g[i];
-        if (e51Var2 == null) {
-            synchronized (h[i]) {
-                e51Var = g[i];
-                if (e51Var == null) {
-                    e51[] e51VarArr = g;
-                    e51 e51Var3 = new e51(i);
-                    e51VarArr[i] = e51Var3;
-                    e51Var = e51Var3;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w51 w51Var;
+        switch (this.q1) {
+            case 0:
+                h51 h51Var = (h51) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    w51 w51Var2 = h51Var.n;
+                    if (w51Var2 != null) {
+                        w51Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (w51Var = h51Var.n) != null) {
+                    w51Var.i(true);
                 }
-            }
-            return e51Var;
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return e51Var2;
     }
 
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(cqc cqcVar) {
+    @Override
+    public final void g() {
         boolean z;
-        if (cqcVar != null) {
-            this.d.add(cqcVar);
-        }
-        if (!this.e) {
-            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                p13 p13Var = (p13) this.r1;
+                if (getReactionsWindow() != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                WindowManager.LayoutParams layoutParams = p13Var.x;
                 if (z) {
-                    d();
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) p13Var.w.getSystemService("window")).updateViewLayout(p13Var.y, p13Var.x);
+                    return;
+                } catch (Exception e) {
+                    tk4.g(e, true);
                     return;
                 }
+            default:
+                super.g();
                 return;
-            }
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new tf(this, (byte) 8));
         }
     }
 
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) != null) {
-                    ((cqc) arrayList.get(i)).a(this.c);
+    @Override
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                w51 w51Var = w51.x;
+                if (w51Var != null) {
+                    w51Var.i(false);
                 }
-                i++;
-            } else {
-                arrayList.clear();
-                xw7.f(this.a).k(xw7.g4, new Object[0]);
+                ((h51) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
                 return;
-            }
+            default:
+                return;
         }
+    }
+
+    public e51(h51 h51Var, e eVar, Context context, int i, h8c h8cVar) {
+        super(3, i, h8cVar, context, eVar);
+        this.r1 = h51Var;
     }
 }

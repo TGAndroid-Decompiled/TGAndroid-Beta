@@ -1,117 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class j60 extends m60 {
-    public static final Parcelable.Creator<j60> CREATOR = new t0f((byte) 12);
-    public final ste a;
-    public final ste b;
-    public final ste c;
-    public final ste d;
-    public final ste e;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class j60 extends d4 {
+    public int f;
+    public byte h;
+    public long n;
 
-    public j60(byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
-        ste o;
-        saf.h(bArr);
-        ste o2 = ste.o(bArr.length, bArr);
-        saf.h(bArr2);
-        ste o3 = ste.o(bArr2.length, bArr2);
-        saf.h(bArr3);
-        ste o4 = ste.o(bArr3.length, bArr3);
-        saf.h(bArr4);
-        ste o5 = ste.o(bArr4.length, bArr4);
-        if (bArr5 == null) {
-            o = null;
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(28);
+        allocate.position(6);
+        uef.d(1, allocate);
+        uef.d(0, allocate);
+        uef.d(0, allocate);
+        allocate.putInt(0);
+        uef.d(this.f, allocate);
+        uef.d(this.h, allocate);
+        uef.d(0, allocate);
+        uef.d(0, allocate);
+        boolean equals = this.e.equals("mlpa");
+        long j = this.n;
+        if (equals) {
+            allocate.putInt((int) j);
         } else {
-            o = ste.o(bArr5.length, bArr5);
+            allocate.putInt((int) (j << 16));
         }
-        this.a = o2;
-        this.b = o3;
-        this.c = o4;
-        this.d = o5;
-        this.e = o;
-    }
-
-    public final JSONObject b() {
-        byte[] p;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", e7e.b(this.b.p()));
-            jSONObject.put("authenticatorData", e7e.b(this.c.p()));
-            jSONObject.put("signature", e7e.b(this.d.p()));
-            ste steVar = this.e;
-            if (steVar != null) {
-                if (steVar == null) {
-                    p = null;
-                } else {
-                    p = steVar.p();
-                }
-                jSONObject.put("userHandle", e7e.b(p));
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            xhc.h("Error encoding AuthenticatorAssertionResponse to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof j60) {
-            j60 j60Var = (j60) obj;
-            if (p9f.a(this.a, j60Var.a) && p9f.a(this.b, j60Var.b) && p9f.a(this.c, j60Var.c) && p9f.a(this.d, j60Var.d) && p9f.a(this.e, j60Var.e)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c})), Integer.valueOf(Arrays.hashCode(new Object[]{this.d})), Integer.valueOf(Arrays.hashCode(new Object[]{this.e}))});
-    }
-
-    public final String toString() {
-        byte[] p;
-        on9 on9Var = new on9(getClass().getSimpleName(), (byte) 29);
-        xpe xpeVar = oqe.d;
-        byte[] p2 = this.a.p();
-        on9Var.O(xpeVar.c(p2.length, p2), "keyHandle");
-        byte[] p3 = this.b.p();
-        on9Var.O(xpeVar.c(p3.length, p3), "clientDataJSON");
-        byte[] p4 = this.c.p();
-        on9Var.O(xpeVar.c(p4.length, p4), "authenticatorData");
-        byte[] p5 = this.d.p();
-        on9Var.O(xpeVar.c(p5.length, p5), "signature");
-        ste steVar = this.e;
-        if (steVar == null) {
-            p = null;
-        } else {
-            p = steVar.p();
-        }
-        if (p != null) {
-            on9Var.O(xpeVar.c(p.length, p), "userHandle");
-        }
-        return on9Var.toString();
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = vcf.r(parcel, 20293);
-        vcf.c(parcel, 2, this.a.p());
-        vcf.c(parcel, 3, this.b.p());
-        vcf.c(parcel, 4, this.c.p());
-        vcf.c(parcel, 5, this.d.p());
-        ste steVar = this.e;
-        if (steVar == null) {
-            p = null;
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 28 + b;
+        if (b + 36 >= 4294967296L) {
+            i = 16;
         } else {
-            p = steVar.p();
+            i = 8;
         }
-        vcf.c(parcel, 6, p);
-        vcf.s(parcel, r);
+        return j + i;
+    }
+
+    @Override
+    public final String toString() {
+        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
     }
 }

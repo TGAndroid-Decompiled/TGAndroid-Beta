@@ -1,112 +1,95 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class go7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_editAdmin;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class go7 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public go7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new of3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    public go7(pq7 pq7Var, TLRPC.TL_error tL_error, e eVar, TLMethod_channels_editAdmin tLMethod_channels_editAdmin, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = pq7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = tLMethod_channels_editAdmin;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.e(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque != null && deque.size() <= 1) {
-            deque.add(runnable);
-            if (deque.size() <= 1) {
-                do {
-                    runnable.run();
-                    deque.removeFirst();
-                    runnable = (Runnable) deque.peekFirst();
-                } while (runnable != null);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                el.c0(((pq7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLMethod_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
                 return;
-            }
-            return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
+                }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                return;
+            case 2:
+                ((h58) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                return;
+            default:
+                ((TwoStepVerificationActivity) obj4).s0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                return;
         }
-        this.a.execute(new i3a(runnable, (byte) 3));
     }
 
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
+    public go7(f38 f38Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = f38Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
     }
 
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+    public go7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

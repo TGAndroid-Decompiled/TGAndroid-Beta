@@ -1,76 +1,20 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-public final class wj9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final cd b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final ck9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class wj9 extends ImageReceiver {
+    public final yj9 Q1;
 
-    public wj9(ck9 ck9Var, Messenger messenger) {
-        this.r = ck9Var;
-        this.a = messenger;
-        cd cdVar = new cd(this);
-        this.b = cdVar;
-        this.c = new Messenger(cdVar);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i != 2) {
-                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-                return false;
-            }
-            return false;
-        }
+    public wj9(yj9 yj9Var) {
+        super(null);
+        this.Q1 = yj9Var;
     }
 
     @Override
-    public final void binderDied() {
-        this.r.s.post(new vj9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle j = j47.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle j = j47.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.Q1.c();
+        }
+        return super.g0(drawable, str, i, z, i2);
     }
 }

@@ -1,307 +1,289 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import j$.util.Objects;
-import java.util.HashSet;
-public class n83 implements k0c {
-    public final HashSet a = new HashSet();
-    public final SparseIntArray b;
-    public final Paint c;
-    public uja d;
-    public PorterDuffColorFilter e;
-    public eb7 f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public abstract class n83 extends FrameLayout {
+    public boolean H;
+    public final ivb a;
+    public final io b;
+    public final io c;
+    public final m83 d;
+    public final FrameLayout e;
+    public final k83 f;
+    public final v83 h;
+    public final FrameLayout n;
+    public float r;
+    public final int[] s;
+    public final int[] w;
+    public final w83 x;
+    public bsb y;
 
-    public n83() {
-        SparseIntArray sparseIntArray = new SparseIntArray();
-        this.b = sparseIntArray;
-        Paint paint = new Paint();
-        this.c = paint;
-        sparseIntArray.put(p0c.Hj, -1214008894);
-        sparseIntArray.put(p0c.Ij, -1946157057);
-        sparseIntArray.put(p0c.Jj, 452984831);
-        sparseIntArray.put(p0c.Kj, -665229191);
-        sparseIntArray.put(p0c.Lj, -667862461);
-        sparseIntArray.put(p0c.Mj, -665229191);
-        sparseIntArray.put(p0c.xj, -1);
-        sparseIntArray.put(p0c.D5, -1);
-        sparseIntArray.put(p0c.k7, -2406842);
-        sparseIntArray.put(p0c.B5, -10177041);
-        sparseIntArray.put(p0c.bg, fp2.f(0.2f, -16777216, -1));
-        int i = p0c.J5;
-        sparseIntArray.put(i, fp2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(p0c.K5, fp2.f(0.5f, -16777216, -1));
-        int i2 = p0c.I5;
-        sparseIntArray.put(i2, fp2.p(-1, 17));
-        sparseIntArray.put(p0c.y8, -1);
-        sparseIntArray.put(p0c.z8, -1);
-        sparseIntArray.put(p0c.j7, -1152913);
-        sparseIntArray.put(p0c.c6, 385875967);
-        int i3 = p0c.C5;
-        sparseIntArray.put(i3, 436207615);
-        sparseIntArray.put(p0c.Ef, -1);
-        sparseIntArray.put(p0c.Ji, -1711276033);
-        sparseIntArray.put(p0c.B6, fp2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(p0c.n5, fp2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(p0c.rj, fp2.f(0.2f, -16777216, -1));
-        sparseIntArray.put(p0c.d5, -592138);
-        sparseIntArray.put(p0c.l5, -8553091);
-        sparseIntArray.put(p0c.p6, -1);
-        sparseIntArray.put(p0c.Ff, 1946157055);
-        sparseIntArray.put(p0c.Hf, 1946157055);
-        sparseIntArray.put(p0c.gg, -1);
-        sparseIntArray.put(p0c.vi, -1);
-        sparseIntArray.put(p0c.m8, -1);
-        sparseIntArray.put(p0c.ag, -1);
-        sparseIntArray.put(p0c.uf, fp2.p(-1, 30));
-        sparseIntArray.put(p0c.tf, -14670806);
-        sparseIntArray.put(p0c.s8, -1);
-        sparseIntArray.put(i, fp2.f(0.5f, -16777216, -1));
-        sparseIntArray.put(i2, fp2.p(-1, 17));
-        sparseIntArray.put(p0c.s6, fp2.p(-1, 127));
-        sparseIntArray.put(p0c.Le, -14606046);
-        sparseIntArray.put(p0c.Ke, -1);
-        sparseIntArray.put(p0c.Uf, -1221292);
-        sparseIntArray.put(p0c.Pf, -1);
-        sparseIntArray.put(p0c.Vf, -15033089);
-        sparseIntArray.put(p0c.Qf, -1);
-        sparseIntArray.put(p0c.Yf, 2030043135);
-        sparseIntArray.put(p0c.Xf, -10638868);
-        sparseIntArray.put(p0c.He, -1);
-        sparseIntArray.put(p0c.Ge, p0c.p1(0.6f, -1));
-        sparseIntArray.put(p0c.fg, -1515107571);
-        sparseIntArray.put(p0c.Sc, -5316609);
-        sparseIntArray.put(p0c.Fe, -1);
-        sparseIntArray.put(p0c.Ie, p0c.p1(0.9f, -1));
-        sparseIntArray.put(p0c.Fl, p0c.p1(0.8f, -1));
-        sparseIntArray.put(p0c.De, -14670806);
-        sparseIntArray.put(p0c.b5, -14737633);
-        sparseIntArray.put(p0c.c5, -16777216);
-        sparseIntArray.put(p0c.G5, -15393241);
-        sparseIntArray.put(p0c.X5, -15198183);
-        sparseIntArray.put(p0c.Hl, -15198183);
-        sparseIntArray.put(p0c.Ll, -1);
-        sparseIntArray.put(p0c.A6, -1);
-        sparseIntArray.put(p0c.xf, -8553090);
-        sparseIntArray.put(p0c.b6, -10177027);
-        sparseIntArray.put(p0c.Bf, 181267199);
-        sparseIntArray.put(p0c.vf, fp2.p(-1, 125));
-        sparseIntArray.put(p0c.yf, -2130706433);
-        sparseIntArray.put(p0c.zf, fp2.p(-1, 125));
-        sparseIntArray.put(p0c.Af, -1);
-        sparseIntArray.put(p0c.Cf, -10177041);
-        sparseIntArray.put(p0c.wf, fp2.p(-16777216, 30));
-        sparseIntArray.put(p0c.Df, fp2.p(-1, 125));
-        int i4 = p0c.X6;
-        sparseIntArray.put(i4, -16777216);
-        sparseIntArray.put(p0c.ig, -15033089);
-        sparseIntArray.put(p0c.O5, -1);
-        sparseIntArray.put(p0c.Y6, -14079703);
-        sparseIntArray.put(p0c.Z6, -8158332);
-        sparseIntArray.put(p0c.U6, -16777216);
-        sparseIntArray.put(p0c.F6, -15033089);
-        sparseIntArray.put(p0c.f6, -10177041);
-        sparseIntArray.put(p0c.e6, -10177041);
-        sparseIntArray.put(p0c.u6, fp2.f(0.3f, -1, -16777216));
-        sparseIntArray.put(p0c.oj, -14605274);
-        sparseIntArray.put(p0c.pj, -7616267);
-        sparseIntArray.put(p0c.qj, -1);
-        sparseIntArray.put(p0c.B8, -233499371);
-        sparseIntArray.put(p0c.Gf, -1);
-        sparseIntArray.put(p0c.v6, -8355712);
-        sparseIntArray.put(p0c.Wg, -1);
-        sparseIntArray.put(p0c.Og, -14538189);
-        sparseIntArray.put(p0c.u5, -14538189);
-        sparseIntArray.put(p0c.T8, -9316522);
-        sparseIntArray.put(p0c.R8, -1446156);
-        sparseIntArray.put(p0c.Wc, -2110438831);
-        sparseIntArray.put(p0c.G6, -10263709);
-        sparseIntArray.put(p0c.H6, -15033089);
-        sparseIntArray.put(p0c.v5, -15033089);
-        sparseIntArray.put(p0c.y5, -15033089);
-        sparseIntArray.put(p0c.h5, -15033089);
-        sparseIntArray.put(p0c.fk, -832444);
-        sparseIntArray.put(p0c.c7, -12692893);
-        int i5 = p0c.d7;
-        sparseIntArray.put(i5, -10329502);
-        sparseIntArray.put(p0c.w5, -1);
-        sparseIntArray.put(i3, 436207615);
-        sparseIntArray.put(p0c.Li, -13816531);
-        sparseIntArray.put(p0c.Mi, -1);
-        sparseIntArray.put(p0c.Ki, -657931);
-        sparseIntArray.put(p0c.D7, -1);
-        sparseIntArray.put(p0c.Gi, -8553091);
-        sparseIntArray.put(p0c.Hi, -10177041);
-        sparseIntArray.put(p0c.A8, -232841441);
-        sparseIntArray.put(p0c.n8, 385875967);
-        sparseIntArray.put(p0c.g7, -12500671);
-        sparseIntArray.put(p0c.f7, -13133079);
-        sparseIntArray.put(p0c.h7, -1);
-        sparseIntArray.put(p0c.xi, -15033089);
-        sparseIntArray.put(p0c.e5, -10177041);
-        sparseIntArray.put(p0c.L5, -1);
-        sparseIntArray.put(p0c.Rc, -12147733);
-        sparseIntArray.put(p0c.k5, -8553091);
-        sparseIntArray.put(p0c.dj, -592138);
-        sparseIntArray.put(p0c.fj, -14737633);
-        sparseIntArray.put(p0c.gj, -12632257);
-        sparseIntArray.put(p0c.ej, -8796932);
-        sparseIntArray.put(p0c.sj, 1140850687);
-        sparseIntArray.put(p0c.lb, fp2.f(0.4f, -16777216, -1));
-        sparseIntArray.put(p0c.ob, 0);
-        sparseIntArray.put(p0c.pb, 0);
-        sparseIntArray.put(p0c.qb, 0);
-        sparseIntArray.put(p0c.xe, fp2.p(-1, 75));
-        sparseIntArray.put(p0c.b7, -10177041);
-        sparseIntArray.put(i5, -12237499);
-        sparseIntArray.put(p0c.e7, -1);
-        sparseIntArray.put(p0c.E7, -10703370);
-        sparseIntArray.put(p0c.F7, -12547121);
-        sparseIntArray.put(p0c.El, -1);
-        sparseIntArray.put(p0c.Cl, -1207959553);
-        sparseIntArray.put(p0c.Dl, 352321535);
-        sparseIntArray.put(p0c.Bj, -8553091);
-        sparseIntArray.put(p0c.Ej, -11292689);
-        sparseIntArray.put(p0c.Cj, -12829636);
-        sparseIntArray.put(p0c.Dj, -11184811);
-        sparseIntArray.put(p0c.Il, -15198183);
-        k();
-        paint.setColor(h(i4));
-    }
+    public n83(Context context, ivb ivbVar) {
+        super(context);
+        this.r = 0.0f;
+        this.s = new int[2];
+        this.w = new int[2];
+        this.x = new Object();
+        this.a = ivbVar;
+        m83 m83Var = new m83(this, context);
+        this.d = m83Var;
+        m93 m93Var = m93.h;
+        this.b = new io(m83Var, 0L, 320L, m93Var);
+        this.c = new io(this, 0L, 360L, m93Var);
+        k83 k83Var = new k83(this, context, (byte) 0);
+        this.f = k83Var;
+        k83Var.setListener(new fxd(this, (byte) 23));
+        addView(k83Var);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, mgf.e(-1, -1, 119));
+        v83 v83Var = new v83(context);
+        this.h = v83Var;
+        v83Var.setListener(new l83(this, (byte) 0));
+        frameLayout.addView(v83Var, mgf.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.n = frameLayout2;
+        frameLayout.addView(frameLayout2, mgf.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        ax2.t(textView, 1, 14.0f);
+        textView.setBackground(l8c.d0(-12763843, 0, -1));
+        textView.setTextColor(-1);
+        textView.setText(xo6.M0(2131752532, null));
+        textView.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
+        frameLayout2.addView(textView, mgf.e(-2, -1, 115));
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final n83 b;
 
-    @Override
-    public final boolean a() {
-        return p0c.I.o();
-    }
-
-    @Override
-    public final ColorFilter b() {
-        PorterDuffColorFilter porterDuffColorFilter = this.e;
-        if (porterDuffColorFilter == null) {
-            PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(h(p0c.A6), PorterDuff.Mode.SRC_IN);
-            this.e = porterDuffColorFilter2;
-            return porterDuffColorFilter2;
-        }
-        return porterDuffColorFilter;
-    }
-
-    @Override
-    public final Paint c(String str) {
-        if (str.equals("paintDivider")) {
-            return this.c;
-        }
-        int i = p0c.a;
-        int i2 = 2;
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -2115747302:
-                if (str.equals("paintChatMessageBackgroundSelected")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 561929466:
-                if (str.equals("paintChatActionBackground")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1897339317:
-                if (str.equals("paintChatActionBackgroundSelected")) {
-                    c = 2;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                i2 = 3;
-                break;
-            case 1:
-                i2 = 1;
-                break;
-            case 2:
-                break;
-            default:
-                i2 = 0;
-                break;
-        }
-        if (i2 != 0) {
-            return d().c(i2);
-        }
-        return p0c.V0(str);
-    }
-
-    @Override
-    public final uja d() {
-        if (this.d == null) {
-            uja ujaVar = new uja();
-            this.d = ujaVar;
-            ujaVar.i(1).c.a(fp2.f(0.1f, -16777216, -1));
-            uja ujaVar2 = this.d;
-            ujaVar2.i(2).c.a(fp2.f(0.2f, -16777216, -1));
-            this.d.i(3).c.a(1073741824);
-        }
-        return this.d;
-    }
-
-    @Override
-    public final boolean e() {
-        return hqa.B0;
-    }
-
-    @Override
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        if (Objects.equals(str, "drawableMsgOutMedia")) {
-            eb7 eb7Var = this.f;
-            if (eb7Var == null) {
-                eb7 eb7Var2 = new eb7(1, true, false, this);
-                this.f = eb7Var2;
-                return eb7Var2;
+            {
+                this.b = this;
             }
-            return eb7Var;
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n83 n83Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                    case 1:
+                        n83Var.f.l(true);
+                        v83 v83Var2 = n83Var.h;
+                        v83Var2.setRotated(false);
+                        v83Var2.setMirrored(false);
+                        v83Var2.b(0.0f);
+                        n83Var.d.invalidate();
+                        return;
+                    default:
+                        bsb bsbVar = n83Var.y;
+                        if (bsbVar != null) {
+                            bsbVar.m0 = new s17();
+                            n83Var.f.a(n83Var.y.m0);
+                            bsb bsbVar2 = n83Var.y;
+                            bsbVar2.m0.z = bsbVar2.Q;
+                        }
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                }
+            }
+        });
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(cn.o());
+        textView2.setBackground(l8c.d0(-12763843, 0, -1));
+        textView2.setTextColor(-1);
+        textView2.setText(xo6.M0(2131751619, null));
+        textView2.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
+        frameLayout2.addView(textView2, mgf.e(-2, -1, 113));
+        textView2.setOnClickListener(new View.OnClickListener(this) {
+            public final n83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n83 n83Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                    case 1:
+                        n83Var.f.l(true);
+                        v83 v83Var2 = n83Var.h;
+                        v83Var2.setRotated(false);
+                        v83Var2.setMirrored(false);
+                        v83Var2.b(0.0f);
+                        n83Var.d.invalidate();
+                        return;
+                    default:
+                        bsb bsbVar = n83Var.y;
+                        if (bsbVar != null) {
+                            bsbVar.m0 = new s17();
+                            n83Var.f.a(n83Var.y.m0);
+                            bsb bsbVar2 = n83Var.y;
+                            bsbVar2.m0.z = bsbVar2.Q;
+                        }
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                }
+            }
+        });
+        TextView textView3 = new TextView(context);
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(cn.o());
+        textView3.setBackground(l8c.d0(-12763843, 0, -1));
+        textView3.setTextColor(-15098625);
+        textView3.setText(xo6.M0(2131744135, null));
+        textView3.setPadding(cn.M(12.0f), 0, cn.M(12.0f), 0);
+        frameLayout2.addView(textView3, mgf.e(-2, -1, 117));
+        textView3.setOnClickListener(new View.OnClickListener(this) {
+            public final n83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n83 n83Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                    case 1:
+                        n83Var.f.l(true);
+                        v83 v83Var2 = n83Var.h;
+                        v83Var2.setRotated(false);
+                        v83Var2.setMirrored(false);
+                        v83Var2.b(0.0f);
+                        n83Var.d.invalidate();
+                        return;
+                    default:
+                        bsb bsbVar = n83Var.y;
+                        if (bsbVar != null) {
+                            bsbVar.m0 = new s17();
+                            n83Var.f.a(n83Var.y.m0);
+                            bsb bsbVar2 = n83Var.y;
+                            bsbVar2.m0.z = bsbVar2.Q;
+                        }
+                        ((evb) n83Var).I.l0(-1, false, true);
+                        return;
+                }
+            }
+        });
+    }
+
+    public int getCurrentHeight() {
+        bsb bsbVar = this.y;
+        if (bsbVar == null) {
+            return 1;
         }
-        return null;
+        int i = bsbVar.Q;
+        ivb ivbVar = this.a;
+        if (i != 90 && i != 270) {
+            return ivbVar.getContentHeight();
+        }
+        return ivbVar.getContentWidth();
+    }
+
+    public int getCurrentWidth() {
+        bsb bsbVar = this.y;
+        if (bsbVar == null) {
+            return 1;
+        }
+        int i = bsbVar.Q;
+        ivb ivbVar = this.a;
+        if (i != 90 && i != 270) {
+            return ivbVar.getContentWidth();
+        }
+        return ivbVar.getContentHeight();
     }
 
     @Override
-    public final int h(int i) {
-        SparseIntArray sparseIntArray = this.b;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        Integer valueOf = Integer.valueOf(i);
-        HashSet hashSet = this.a;
-        if (!hashSet.contains(valueOf)) {
-            hashSet.add(Integer.valueOf(i));
-        }
-        return p0c.t0(i);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    public float getAppearProgress() {
+        return this.r;
     }
 
     @Override
-    public final int j(int i) {
-        return h(i);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.f.setBottomPadding(cn.M(116.0f) + this.e.getPaddingBottom());
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public void k() {
+    public void setAppearProgress(float f) {
+        if (Math.abs(this.r - f) < 0.001f) {
+            return;
+        }
+        this.r = f;
+        m83 m83Var = this.d;
+        m83Var.setAlpha(f);
+        m83Var.invalidate();
+        k83 k83Var = this.f;
+        CropAreaView cropAreaView = k83Var.a;
+        CropAreaView cropAreaView2 = k83Var.a;
+        cropAreaView.setDimAlpha(0.5f * f);
+        cropAreaView2.setFrameAlpha(f);
+        cropAreaView2.invalidate();
+        this.a.invalidate();
     }
 
-    @Override
-    public final void i(int i, int i2) {
+    public void setEntry(bsb bsbVar) {
+        w83 w83Var;
+        boolean z;
+        if (bsbVar == null) {
+            return;
+        }
+        this.y = bsbVar;
+        this.H = false;
+        k83 k83Var = this.f;
+        k83Var.N = true;
+        getLocationOnScreen(this.s);
+        int[] iArr = this.w;
+        ivb ivbVar = this.a;
+        ivbVar.getLocationOnScreen(iArr);
+        s17 s17Var = bsbVar.m0;
+        if (s17Var == null) {
+            s17Var = null;
+        }
+        k83Var.p(bsbVar.Q, this.x, s17Var);
+        float rotation = k83Var.getRotation();
+        v83 v83Var = this.h;
+        v83Var.setRotation(rotation);
+        io ioVar = this.b;
+        if (s17Var != null) {
+            v83Var.b(s17Var.d);
+            if (s17Var.k != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v83Var.setRotated(z);
+            v83Var.setMirrored(s17Var.l);
+            ioVar.g(s17Var.l, false);
+        } else {
+            v83Var.b(0.0f);
+            v83Var.setRotated(false);
+            v83Var.setMirrored(false);
+            ioVar.getClass();
+            ioVar.f(false, 0.0f);
+        }
+        k83Var.r(false);
+        this.c.f(true, w83Var.i);
+        m83 m83Var = this.d;
+        m83Var.setVisibility(0);
+        m83Var.invalidate();
+        ivbVar.setCropEditorDrawing(this);
     }
 }

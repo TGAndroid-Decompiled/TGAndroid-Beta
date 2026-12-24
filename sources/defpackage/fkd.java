@@ -1,88 +1,105 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.SignInAccount;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.fido.common.Transport;
-import com.google.android.gms.maps.model.CameraPosition;
-public final class fkd implements Parcelable.Creator {
-    public final byte a;
+import java.math.RoundingMode;
+public final class fkd implements ekd {
+    public final vf4 a;
+    public final vmc b;
+    public final sq2 c;
+    public final ix4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
 
-    public fkd(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fkd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new wwb[i];
-            case 1:
-                return new qo7[i];
-            case 2:
-                return new ekd[i];
-            case 3:
-                return new GoogleSignInAccount[i];
-            case 4:
-                return new rkd[i];
-            case 5:
-                return new ro7[i];
-            case 6:
-                return new fp[i];
-            case 7:
-                return new DataHolder[i];
-            case 8:
-                return new GoogleSignInOptions[i];
-            case 9:
-                return new wbd[i];
-            case 10:
-                return new yld[i];
-            case 11:
-                return new amd[i];
-            case 12:
-                return new gmd[i];
-            case 13:
-                return new wn7[i];
-            case 14:
-                return new nmd[i];
-            case 15:
-                return new pmd[i];
-            case 16:
-                return new SignInAccount[i];
-            case 17:
-                return new ri0[i];
-            case 18:
-                return new si0[i];
-            case 19:
-                return new ni0[i];
-            case 20:
-                return new oi0[i];
-            case 21:
-                return new pi0[i];
-            case 22:
-                return new qi0[i];
-            case 23:
-                return new SignInConfiguration[i];
-            case 24:
-                return new dwa[i];
-            case 25:
-                return new Transport[i];
-            case 26:
-                return new lz[i];
-            case 27:
-                return new ca[i];
-            case 28:
-                return new te1[i];
-            default:
-                return new CameraPosition[i];
+    public fkd(vf4 vf4Var, vmc vmcVar, sq2 sq2Var, String str, int i) {
+        int i2;
+        this.a = vf4Var;
+        this.b = vmcVar;
+        this.c = sq2Var;
+        int i3 = sq2Var.a;
+        int i4 = sq2Var.b;
+        int i5 = (sq2Var.d * i3) / 8;
+        int i6 = sq2Var.c;
+        if (i6 == i5) {
+            int i7 = i4 * i5;
+            int i8 = i7 << 3;
+            int max = Math.max(i5, i7 / 10);
+            this.e = max;
+            hx4 hx4Var = new hx4();
+            hx4Var.r = zt7.n("audio/wav");
+            hx4Var.s = zt7.n(str);
+            hx4Var.i = i8;
+            hx4Var.j = i8;
+            hx4Var.t = max;
+            hx4Var.M = i3;
+            int i9 = sq2Var.f;
+            if (i9 == 0) {
+                i2 = -1;
+            } else {
+                i2 = i9 << 2;
+            }
+            hx4Var.N = i2;
+            hx4Var.O = i4;
+            hx4Var.P = i;
+            this.d = new ix4(hx4Var);
+            return;
         }
+        throw bf8.a("Expected block size: " + i5 + "; got: " + i6, null);
+    }
+
+    @Override
+    public final boolean a(xg3 xg3Var, long j) {
+        int i;
+        int i2;
+        int i3;
+        long j2 = j;
+        while (true) {
+            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
+                break;
+            }
+            int f = this.b.f(xg3Var, (int) Math.min(i3 - i2, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
+            }
+        }
+        sq2 sq2Var = this.c;
+        int i4 = sq2Var.c;
+        int i5 = this.g / i4;
+        if (i5 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = sq2Var.b;
+            String str = ayc.a;
+            int i6 = i5 * i4;
+            int i7 = this.g - i6;
+            this.b.a(j3 + ayc.g0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
+            this.h += i5;
+            this.g = i7;
+        }
+        if (i <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        ikd ikdVar = new ikd(this.c, 1, i, j);
+        this.a.A1(ikdVar);
+        ix4 ix4Var = this.d;
+        vmc vmcVar = this.b;
+        vmcVar.g(ix4Var);
+        vmcVar.d(ikdVar.e);
     }
 }

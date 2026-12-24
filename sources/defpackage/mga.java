@@ -1,113 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mga implements Runnable {
+import android.view.View;
+public final class mga implements x78, we {
     public final byte a;
-    public final zg0 b;
-    public final ArrayList c;
-    public final boolean d;
-    public final int e;
-    public final TLObject f;
-    public final boolean h;
-    public final TLObject n;
-    public final Object r;
-    public final int s;
+    public final pga b;
 
-    public mga(pk7 pk7Var, TLRPC.User user, int i, boolean z, TLRPC.UserFull userFull, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
-        this.a = (byte) 2;
-        this.b = pk7Var;
-        this.f = user;
-        this.e = i;
-        this.d = z;
-        this.n = userFull;
-        this.c = arrayList;
-        this.r = hashMap;
-        this.s = i2;
-        this.h = z2;
+    public mga(pga pgaVar, byte b) {
+        this.a = b;
+        this.b = pgaVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.f;
-        zg0 zg0Var = this.b;
-        switch (b) {
-            case 0:
-                pia piaVar = (pia) zg0Var;
-                wr3 wr3Var = piaVar.getMessagesStorage().a;
-                ArrayList arrayList = this.c;
-                boolean z = this.d;
-                int i2 = this.e;
-                boolean z2 = this.h;
-                wr3Var.b(new mga(piaVar, arrayList, z ? 1 : 0, i2, (TLRPC.Message) tLObject2, z2 ? 1 : 0, (TLRPC.Message) tLObject, (fc7) obj, this.s, (byte) 1));
-                return;
-            case 1:
-                pia piaVar2 = (pia) zg0Var;
-                en7 messagesStorage = piaVar2.getMessagesStorage();
-                ArrayList arrayList2 = this.c;
-                boolean z3 = this.d;
-                messagesStorage.n1(arrayList2, true, false, false, 0, false, z3 ? 1 : 0, 0L);
-                int i3 = this.e;
-                boolean z4 = this.h;
-                int i4 = this.s;
-                bm.g3(new yga(piaVar2, i3, (TLRPC.Message) tLObject2, z4 ? 1 : 0, z3 ? 1 : 0, (TLRPC.Message) tLObject, (fc7) obj, i4));
-                return;
-            default:
-                pk7 pk7Var = (pk7) zg0Var;
-                TLRPC.User user = (TLRPC.User) tLObject2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) tLObject;
-                HashMap hashMap = (HashMap) obj;
-                kp6 kp6Var = pk7Var.d1;
-                LongSparseIntArray longSparseIntArray = pk7Var.z0;
-                long currentTimeMillis = System.currentTimeMillis() - pk7Var.k1.get(user.id, 0L);
-                if (user.bot) {
-                    i = 5000;
-                } else {
-                    i = 60000;
-                }
-                if (currentTimeMillis > i) {
-                    pk7Var.h3(user, this.e, this.d, null);
-                }
-                if (userFull != null) {
-                    if (kp6Var.f(user.id) == null) {
-                        kp6Var.k(user.id, userFull);
-                        pk7Var.l4.N(user.id);
-                        a9b.v(pk7Var.currentAccount, false).N(userFull);
-                        int indexOfKey = longSparseIntArray.indexOfKey(user.id);
-                        if (userFull.blocked) {
-                            if (indexOfKey < 0) {
-                                longSparseIntArray.put(user.id, 1);
-                                pk7Var.getNotificationCenter().k(46, new Object[0]);
-                            }
-                        } else if (indexOfKey >= 0) {
-                            longSparseIntArray.removeAt(indexOfKey);
-                            pk7Var.getNotificationCenter().k(46, new Object[0]);
-                        }
-                    }
-                    pk7Var.getNotificationCenter().k(70, Long.valueOf(user.id), userFull);
-                }
-                pk7Var.getNotificationCenter().k(71, Long.valueOf(user.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
-                return;
-        }
+    public final rqd A1(View view, rqd rqdVar) {
+        b36 J0 = cn.J0(rqdVar, false);
+        pga pgaVar = this.b;
+        pgaVar.e = J0;
+        pgaVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
+        pgaVar.b.requestLayout();
+        return rqd.b;
     }
 
-    public mga(pia piaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, fc7 fc7Var, int i4, byte b) {
-        this.a = b;
-        this.b = piaVar;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-        this.f = message;
-        this.h = i3;
-        this.n = message2;
-        this.r = fc7Var;
-        this.s = i4;
+    @Override
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        pga pgaVar = this.b;
+        switch (b) {
+            case 1:
+                ef efVar2 = pgaVar.h0;
+                if (efVar2 != null) {
+                    efVar2.dismiss();
+                    return;
+                }
+                return;
+            default:
+                ef efVar3 = pgaVar.h0;
+                if (efVar3 != null) {
+                    efVar3.dismiss();
+                    pgaVar.h0 = null;
+                }
+                pgaVar.dismiss();
+                return;
+        }
     }
 }

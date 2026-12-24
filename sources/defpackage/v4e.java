@@ -1,17 +1,83 @@
 package defpackage;
-public final class v4e implements m08 {
-    public static final v4e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
+import java.util.ListIterator;
+public final class v4e extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final e5e d;
+
+    public v4e(e5e e5eVar, int i) {
+        super((byte) 8);
+        int size = e5eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = e5eVar;
+            return;
+        }
+        hv3.e(czf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

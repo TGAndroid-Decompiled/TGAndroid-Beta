@@ -1,71 +1,23 @@
 package defpackage;
+public final class vjb extends ux4 {
+    public final iha b;
+    public final pl2 c;
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-public final class vjb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile fh4 c;
-    public long d = -1;
-    public volatile boolean e;
-
-    public vjb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public vjb(pl2 pl2Var, iha ihaVar, iha ihaVar2) {
+        super(ihaVar);
+        this.c = pl2Var;
+        this.b = ihaVar2;
     }
 
     @Override
-    public final void close() {
-        this.e = true;
-        fh4 fh4Var = this.c;
-        if (fh4Var != null) {
-            try {
-                fh4Var.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (!this.e) {
-            int i3 = -1;
-            if (j >= this.b) {
-                return -1;
-            }
-            if (i2 == 0) {
-                return 0;
-            }
-            if (this.c == null || j != this.d) {
-                fh4 fh4Var = this.c;
-                this.c = null;
-                if (fh4Var != null) {
-                    fh4Var.close();
-                }
-                fh4 fh4Var2 = new fh4();
-                fh4Var2.open(new da3(j, this.a));
-                this.c = fh4Var2;
-                this.d = j;
-            }
-            int read = this.c.read(bArr, i, i2);
-            if (!this.e) {
-                if (read <= 0) {
-                    if (read == 0) {
-                        i3 = 0;
-                    }
-                    return i3;
-                }
-                this.d += read;
-                return read;
-            }
-            throw new IOException("closed");
-        }
-        throw new IOException("closed");
+    public final hha f(long j) {
+        hha f = this.b.f(j);
+        kha khaVar = f.a;
+        long j2 = khaVar.a;
+        long j3 = khaVar.b;
+        long j4 = this.c.b;
+        kha khaVar2 = new kha(j2, j3 + j4);
+        kha khaVar3 = f.b;
+        return new hha(khaVar2, new kha(khaVar3.a, khaVar3.b + j4));
     }
 }

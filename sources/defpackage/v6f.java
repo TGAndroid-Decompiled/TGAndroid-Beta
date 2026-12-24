@@ -1,22 +1,17 @@
 package defpackage;
-public abstract class v6f {
-    public static final void a(hvc hvcVar, op opVar, ea6 ea6Var) {
-        AutoCloseable autoCloseable;
-        opVar.getClass();
-        ea6Var.getClass();
-        ivc ivcVar = hvcVar.a;
-        synchronized (ivcVar.a) {
-            autoCloseable = (AutoCloseable) ivcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class v6f implements y68 {
+    public static final v6f a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        j4a j4aVar = (j4a) autoCloseable;
-        if (j4aVar != null && !j4aVar.c) {
-            j4aVar.a(opVar, ea6Var);
-            da6 da6Var = ((oa6) ea6Var).b;
-            if (da6Var != da6.b && da6Var.compareTo(da6.d) < 0) {
-                ea6Var.a(new se3(ea6Var, opVar, (byte) 1));
-            } else {
-                opVar.g();
-            }
-        }
+        throw new ClassCastException();
     }
 }

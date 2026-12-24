@@ -1,271 +1,4236 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
-public final class dfb {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final gfb t;
-    public final gn a = new gn(0.0f, (View) null, 0, 320, a73.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path l = new Path();
-    private final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
+public final class dfb implements Runnable {
+    public final byte a;
+    public final ygb b;
+    public final TLObject c;
 
-    public dfb(gfb gfbVar) {
-        this.t = gfbVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
+    public dfb(ygb ygbVar, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = ygbVar;
+        this.c = tLObject;
     }
 
-    public static Path a(dfb dfbVar) {
-        return dfbVar.l;
-    }
-
-    public final void b(Canvas canvas, float f, float f2, View view) {
-        int width;
-        int height;
-        float f3;
-        this.a.a = view;
-        if (this.t.J != null && f2 > 0.0f) {
-            float V1 = bm.V1(1.0f, 1.05f, this.a.e(this.b)) * bm.V1(1.0f, 1.065f, f2);
-            int i = (this.c / 90) % 2;
-            Bitmap bitmap = this.t.J;
-            if (i != 0) {
-                width = bitmap.getHeight();
-                height = this.t.J.getWidth();
-            } else {
-                width = bitmap.getWidth();
-                height = this.t.J.getHeight();
-            }
-            canvas.save();
-            float f4 = width;
-            float f5 = this.j;
-            float f6 = height;
-            float f7 = this.k;
-            canvas.scale(V1, V1, ((this.i.centerX() / f4) * f5) - (f5 / 2.0f), ((this.i.centerY() / f6) * f7) - (f7 / 2.0f));
-            float f8 = 0.6f;
-            if (this.o != null) {
-                float f9 = this.n;
-                int i2 = (int) (f * f9);
-                int min = Math.min(500, (int) (f9 * 0.6f)) + i2;
-                if (this.n > 0) {
-                    while (i2 <= min) {
-                        float f10 = 1.0f - ((min - i2) / this.n);
-                        if (f10 > 0.0f) {
-                            this.s.setAlpha((int) (f10 * 10.2f * f2));
-                            f3 = f8;
-                            canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
-                        } else {
-                            f3 = f8;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        TLObject tLObject = this.c;
+        final ygb ygbVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                final ArrayList arrayList2 = new ArrayList();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList3.get(i);
+                        i++;
+                        if (obj instanceof TL_stars.TL_starsGiveawayOption) {
+                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption = (TL_stars.TL_starsGiveawayOption) obj;
+                            arrayList.add(tL_starsGiveawayOption);
+                            if (tL_starsGiveawayOption.store_product != null && !g41.b()) {
+                                arrayList2.add(tL_starsGiveawayOption);
+                                tL_starsGiveawayOption.loadingStorePrice = true;
+                            }
                         }
-                        i2++;
-                        f8 = f3;
+                    }
+                    ygbVar.o = true;
+                }
+                ygbVar.p = arrayList;
+                ygbVar.n = false;
+                j38.f(ygbVar.a).k(227, new Object[0]);
+                if (!arrayList2.isEmpty()) {
+                    Runnable runnable = new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            final ArrayList arrayList4 = arrayList2;
+                            final ygb ygbVar2 = ygbVar;
+                            int i2 = 0;
+                            switch (b2) {
+                                case 0:
+                                    ArrayList arrayList5 = new ArrayList();
+                                    for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                                        z53 z53Var = new z53();
+                                        z53Var.c = "inapp";
+                                        z53Var.b = ((TL_stars.TL_starsGiveawayOption) arrayList4.get(i3)).store_product;
+                                        arrayList5.add(z53Var.a());
+                                    }
+                                    yk0.h().o(arrayList5, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList6 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList7 = arrayList6;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar4 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList7.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList7.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList7.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar4.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar4.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar4.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar4.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList7.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList7.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList7.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar4.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar4.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar4.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar4.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList7.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList7.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList7.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar4.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar4.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar4.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar4.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList7 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList7;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                case 1:
+                                    ArrayList arrayList6 = new ArrayList();
+                                    while (i2 < arrayList4.size()) {
+                                        z53 z53Var2 = new z53();
+                                        z53Var2.c = "inapp";
+                                        z53Var2.b = ((TL_stars.TL_starsTopupOption) arrayList4.get(i2)).store_product;
+                                        arrayList6.add(z53Var2.a());
+                                        i2++;
+                                    }
+                                    yk0.h().o(arrayList6, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList62 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList62;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList7 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList7;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                default:
+                                    ArrayList arrayList7 = new ArrayList();
+                                    while (i2 < arrayList4.size()) {
+                                        z53 z53Var3 = new z53();
+                                        z53Var3.c = "inapp";
+                                        z53Var3.b = ((TL_stars.TL_starsGiftOption) arrayList4.get(i2)).store_product;
+                                        arrayList7.add(z53Var3.a());
+                                        i2++;
+                                    }
+                                    yk0.h().o(arrayList7, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList62 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList72 = arrayList62;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList72.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList72.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList72.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList72.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList72.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList72.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList72.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList4;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption2 != null && tL_starsTopupOption2.loadingStorePrice) {
+                                                                                tL_starsTopupOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                            }
+                        }
+                    };
+                    if (!yk0.h().j()) {
+                        yk0.h().i.add(runnable);
+                        return;
+                    } else {
+                        runnable.run();
+                        return;
                     }
                 }
-            }
-            float f11 = f8;
-            if (e() != null) {
-                canvas.save();
-                canvas.rotate(this.c);
-                canvas.scale((1.0f / f4) * this.j, (1.0f / f6) * this.k);
-                canvas.drawBitmap(e(), (-this.t.J.getWidth()) / 2.0f, (-this.t.J.getHeight()) / 2.0f, (Paint) null);
-                canvas.restore();
-            }
-            if (this.o != null) {
-                float f12 = this.n;
-                int i3 = (int) (f * f12);
-                int min2 = Math.min(500, (int) (f12 * f11)) + i3;
-                if (this.n > 0) {
-                    for (int i4 = i3; i4 <= min2; i4++) {
-                        float f13 = (i4 - i3) / (min2 - i3);
-                        this.r.setAlpha((int) (Math.min(1.0f, Math.min(f13, 1.0f - f13) * 4.0f) * 255.0f * f2));
-                        canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
+                return;
+            case 1:
+                int i2 = ygbVar.a;
+                ygbVar.x = false;
+                if (tLObject instanceof TL_stars.StarsStatus) {
+                    TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
+                    pq7.v1(i2).o4(starsStatus.users, false);
+                    pq7.v1(i2).h4(starsStatus.chats, false);
+                    ygbVar.v.addAll(starsStatus.subscriptions);
+                    if ((starsStatus.flags & 4) != 0) {
+                        z = false;
                     }
-                }
-            } else {
-                this.t.n.setPath(this.l, false);
-                this.m.reset();
-                float length = this.t.n.getLength();
-                if (length != 0.0f) {
-                    this.t.h.setAlpha((int) (255.0f * f2));
-                    this.t.f.setAlpha((int) (f2 * 64.0f));
-                    canvas.drawPath(this.m, this.t.f);
-                    float f14 = f + 0.2f;
-                    this.t.n.getSegment(length * f, length * f14, this.m, true);
-                    canvas.drawPath(this.m, this.t.h);
-                    canvas.drawPath(this.m, this.t.h);
-                    if (f14 > 1.0f) {
-                        this.m.reset();
-                        this.t.n.setPath(this.l, false);
-                        this.t.n.getSegment(0.0f, (f14 - 1.0f) * length, this.m, true);
-                        canvas.drawPath(this.m, this.t.h);
-                        canvas.drawPath(this.m, this.t.h);
-                    }
-                } else {
+                    ygbVar.y = z;
+                    ygbVar.w = starsStatus.subscriptions_next_offset;
+                    ygbVar.j0(starsStatus.balance);
+                    j38.f(i2).k(230, new Object[0]);
                     return;
                 }
-            }
-            canvas.restore();
-        }
-    }
-
-    public final void c(float f, float f2, Canvas canvas, boolean z) {
-        Path path;
-        Path path2;
-        Paint paint;
-        Path path3;
-        Path path4;
-        path = this.t.l0;
-        if (path == null) {
-            return;
-        }
-        canvas.save();
-        path2 = this.t.l0;
-        canvas.clipPath(path2);
-        if (this.t.J != null) {
-            if (z) {
-                paint = this.q;
-            } else {
-                paint = this.p;
-            }
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(bm.M(f));
-            canvas.drawPath(this.l, paint);
-            path3 = this.t.l0;
-            if (path3 != null && z) {
-                canvas.clipPath(this.l);
-                paint.setStrokeWidth(bm.M(f * 2.0f));
-                path4 = this.t.l0;
-                canvas.drawPath(path4, paint);
-            }
-        }
-        canvas.restore();
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap = this.g;
-        if (bitmap != null) {
-            return bitmap;
-        }
-        return this.f;
-    }
-
-    public final Bitmap e() {
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            return bitmap;
-        }
-        return this.d;
-    }
-
-    public final void f() {
-        PathMeasure pathMeasure = new PathMeasure();
-        pathMeasure.setPath(this.l, true);
-        float length = pathMeasure.getLength();
-        int ceil = (int) Math.ceil(length / bm.M(2.0f));
-        this.n = ceil;
-        this.o = new float[ceil << 1];
-        float[] fArr = new float[2];
-        int i = 0;
-        while (true) {
-            int i2 = this.n;
-            if (i < i2) {
-                pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
-                float[] fArr2 = this.o;
-                int i3 = i << 1;
-                fArr2[i3] = fArr[0];
-                fArr2[i3 + 1] = fArr[1];
-                i++;
-            } else {
-                Paint.Style style = Paint.Style.FILL;
-                Paint paint = this.p;
-                paint.setStyle(style);
-                paint.setColor(-1);
-                Paint.Join join = Paint.Join.ROUND;
-                paint.setStrokeJoin(join);
-                Paint.Cap cap = Paint.Cap.ROUND;
-                paint.setStrokeCap(cap);
-                paint.setPathEffect(new CornerPathEffect(bm.M(10.0f)));
-                Paint.Style style2 = Paint.Style.STROKE;
-                Paint paint2 = this.q;
-                paint2.setStyle(style2);
-                paint2.setColor(-1);
-                paint2.setStrokeJoin(join);
-                paint2.setStrokeCap(cap);
-                paint2.setPathEffect(new CornerPathEffect(bm.M(10.0f)));
-                Paint paint3 = this.r;
-                paint3.setStyle(style2);
-                paint3.setStrokeWidth(bm.M(4.0f));
-                paint3.setColor(-1);
-                paint3.setStrokeCap(cap);
-                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-                paint3.setMaskFilter(new BlurMaskFilter(bm.M(0.33f), blur));
-                Paint paint4 = this.s;
-                paint4.setStyle(style2);
-                paint4.setColor(p0c.p1(0.04f, -1));
-                paint4.setStrokeCap(cap);
-                paint4.setStrokeWidth(bm.M(20.0f));
-                paint4.setColor(p0c.p1(0.04f, -1));
-                paint4.setMaskFilter(new BlurMaskFilter(bm.M(60.0f), blur));
                 return;
-            }
-        }
-    }
-
-    public final Bitmap g() {
-        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
-        return createBitmap;
-    }
-
-    public final void h() {
-        this.l.reset();
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.e = null;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 != null) {
-            bitmap2.recycle();
-            this.d = null;
-        }
-        Bitmap bitmap3 = this.g;
-        if (bitmap3 != null) {
-            bitmap3.recycle();
-            this.g = null;
-        }
-        Bitmap bitmap4 = this.f;
-        if (bitmap4 != null) {
-            bitmap4.recycle();
-            this.f = null;
+            case 2:
+                ArrayList arrayList4 = new ArrayList();
+                final ArrayList arrayList5 = new ArrayList();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList6 = ((Vector) tLObject).objects;
+                    int size2 = arrayList6.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList6.get(i3);
+                        i3++;
+                        if (obj2 instanceof TL_stars.TL_starsTopupOption) {
+                            TL_stars.TL_starsTopupOption tL_starsTopupOption = (TL_stars.TL_starsTopupOption) obj2;
+                            arrayList4.add(tL_starsTopupOption);
+                            if (tL_starsTopupOption.store_product != null && !g41.b()) {
+                                arrayList5.add(tL_starsTopupOption);
+                                tL_starsTopupOption.loadingStorePrice = true;
+                            }
+                        }
+                    }
+                    ygbVar.i = true;
+                }
+                ygbVar.j = arrayList4;
+                ygbVar.h = false;
+                j38.f(ygbVar.a).k(225, new Object[0]);
+                if (!arrayList5.isEmpty()) {
+                    Runnable runnable2 = new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            final ArrayList arrayList42 = arrayList5;
+                            final ygb ygbVar2 = ygbVar;
+                            int i22 = 0;
+                            switch (b2) {
+                                case 0:
+                                    ArrayList arrayList52 = new ArrayList();
+                                    for (int i32 = 0; i32 < arrayList42.size(); i32++) {
+                                        z53 z53Var = new z53();
+                                        z53Var.c = "inapp";
+                                        z53Var.b = ((TL_stars.TL_starsGiveawayOption) arrayList42.get(i32)).store_product;
+                                        arrayList52.add(z53Var.a());
+                                    }
+                                    yk0.h().o(arrayList52, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList62 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList62;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                case 1:
+                                    ArrayList arrayList62 = new ArrayList();
+                                    while (i22 < arrayList42.size()) {
+                                        z53 z53Var2 = new z53();
+                                        z53Var2.c = "inapp";
+                                        z53Var2.b = ((TL_stars.TL_starsTopupOption) arrayList42.get(i22)).store_product;
+                                        arrayList62.add(z53Var2.a());
+                                        i22++;
+                                    }
+                                    yk0.h().o(arrayList62, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList622 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList622;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                default:
+                                    ArrayList arrayList7 = new ArrayList();
+                                    while (i22 < arrayList42.size()) {
+                                        z53 z53Var3 = new z53();
+                                        z53Var3.c = "inapp";
+                                        z53Var3.b = ((TL_stars.TL_starsGiftOption) arrayList42.get(i22)).store_product;
+                                        arrayList7.add(z53Var3.a());
+                                        i22++;
+                                    }
+                                    yk0.h().o(arrayList7, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList622 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList622;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList8 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList8;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i4 = bl0Var2.a;
+                                                                    if (i4 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i4)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i5 = 0; i5 < list2.size(); i5++) {
+                                                                            b69 b69Var = (b69) list2.get(i5);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption.currency = a.c;
+                                                                                tL_starsGiftOption.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption2 != null && tL_starsGiftOption2.loadingStorePrice) {
+                                                                                tL_starsGiftOption2.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                            }
+                        }
+                    };
+                    if (!yk0.h().j()) {
+                        yk0.h().i.add(runnable2);
+                        return;
+                    } else {
+                        runnable2.run();
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                int i4 = ygbVar.a;
+                ygbVar.A = false;
+                if (tLObject instanceof TL_stars.StarsStatus) {
+                    TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject;
+                    pq7.v1(i4).o4(starsStatus2.users, false);
+                    pq7.v1(i4).h4(starsStatus2.chats, false);
+                    ygbVar.z.addAll(starsStatus2.subscriptions);
+                    ygbVar.j0(starsStatus2.balance);
+                    j38.f(i4).k(230, new Object[0]);
+                    return;
+                }
+                return;
+            case 4:
+                ArrayList arrayList7 = new ArrayList();
+                final ArrayList arrayList8 = new ArrayList();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList9 = ((Vector) tLObject).objects;
+                    int size3 = arrayList9.size();
+                    int i5 = 0;
+                    while (i5 < size3) {
+                        Object obj3 = arrayList9.get(i5);
+                        i5++;
+                        if (obj3 instanceof TL_stars.TL_starsGiftOption) {
+                            TL_stars.TL_starsGiftOption tL_starsGiftOption = (TL_stars.TL_starsGiftOption) obj3;
+                            arrayList7.add(tL_starsGiftOption);
+                            if (tL_starsGiftOption.store_product != null && !g41.b()) {
+                                arrayList8.add(tL_starsGiftOption);
+                                tL_starsGiftOption.loadingStorePrice = true;
+                            }
+                        }
+                    }
+                    ygbVar.l = true;
+                }
+                ygbVar.m = arrayList7;
+                ygbVar.k = false;
+                j38.f(ygbVar.a).k(226, new Object[0]);
+                if (!arrayList8.isEmpty()) {
+                    Runnable runnable3 = new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            final ArrayList arrayList42 = arrayList8;
+                            final ygb ygbVar2 = ygbVar;
+                            int i22 = 0;
+                            switch (b2) {
+                                case 0:
+                                    ArrayList arrayList52 = new ArrayList();
+                                    for (int i32 = 0; i32 < arrayList42.size(); i32++) {
+                                        z53 z53Var = new z53();
+                                        z53Var.c = "inapp";
+                                        z53Var.b = ((TL_stars.TL_starsGiveawayOption) arrayList42.get(i32)).store_product;
+                                        arrayList52.add(z53Var.a());
+                                    }
+                                    yk0.h().o(arrayList52, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList622 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList622;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList82 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList82;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                case 1:
+                                    ArrayList arrayList62 = new ArrayList();
+                                    while (i22 < arrayList42.size()) {
+                                        z53 z53Var2 = new z53();
+                                        z53Var2.c = "inapp";
+                                        z53Var2.b = ((TL_stars.TL_starsTopupOption) arrayList42.get(i22)).store_product;
+                                        arrayList62.add(z53Var2.a());
+                                        i22++;
+                                    }
+                                    yk0.h().o(arrayList62, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList622 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList622;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList72 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList72;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList82 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList82;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                default:
+                                    ArrayList arrayList72 = new ArrayList();
+                                    while (i22 < arrayList42.size()) {
+                                        z53 z53Var3 = new z53();
+                                        z53Var3.c = "inapp";
+                                        z53Var3.b = ((TL_stars.TL_starsGiftOption) arrayList42.get(i22)).store_product;
+                                        arrayList72.add(z53Var3.a());
+                                        i22++;
+                                    }
+                                    yk0.h().o(arrayList72, new xk0() {
+                                        @Override
+                                        public final void b(final bl0 bl0Var, final List list) {
+                                            switch (r3) {
+                                                case 0:
+                                                    final ygb ygbVar3 = ygbVar2;
+                                                    final ArrayList arrayList622 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList722 = arrayList622;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar3;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList722.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList722.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList722.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList722.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList722.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList722.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList722.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                case 1:
+                                                    final ygb ygbVar4 = ygbVar2;
+                                                    final ArrayList arrayList722 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList7222 = arrayList722;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar4;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList7222.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList7222.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList7222.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList7222.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList7222.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList7222.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                default:
+                                                    final ygb ygbVar5 = ygbVar2;
+                                                    final ArrayList arrayList82 = arrayList42;
+                                                    cn.g3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption2;
+                                                            y59 a;
+                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption2;
+                                                            y59 a2;
+                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption2;
+                                                            double d;
+                                                            y59 a3;
+                                                            byte b3 = r5;
+                                                            double d2 = 1000000.0d;
+                                                            ArrayList arrayList7222 = arrayList82;
+                                                            List list2 = list;
+                                                            bl0 bl0Var2 = bl0Var;
+                                                            ygb ygbVar42 = ygbVar5;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    int i42 = bl0Var2.a;
+                                                                    if (i42 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i42)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i52 = 0; i52 < list2.size(); i52++) {
+                                                                            b69 b69Var = (b69) list2.get(i52);
+                                                                            int i6 = 0;
+                                                                            while (true) {
+                                                                                if (i6 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsGiftOption) arrayList7222.get(i6)).store_product.equals(b69Var.c)) {
+                                                                                        tL_starsGiftOption2 = (TL_stars.TL_starsGiftOption) arrayList7222.get(i6);
+                                                                                    } else {
+                                                                                        i6++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiftOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiftOption2 != null && (a = b69Var.a()) != null) {
+                                                                                tL_starsGiftOption2.currency = a.c;
+                                                                                tL_starsGiftOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiftOption2.currency)) * (a.b / 1000000.0d));
+                                                                                tL_starsGiftOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.m != null) {
+                                                                        for (int i7 = 0; i7 < ygbVar42.m.size(); i7++) {
+                                                                            TL_stars.TL_starsGiftOption tL_starsGiftOption22 = (TL_stars.TL_starsGiftOption) ygbVar42.m.get(i7);
+                                                                            if (tL_starsGiftOption22 != null && tL_starsGiftOption22.loadingStorePrice) {
+                                                                                tL_starsGiftOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(226, new Object[0]);
+                                                                    return;
+                                                                case 1:
+                                                                    int i8 = bl0Var2.a;
+                                                                    if (i8 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i8)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        for (int i9 = 0; i9 < list2.size(); i9++) {
+                                                                            b69 b69Var2 = (b69) list2.get(i9);
+                                                                            int i10 = 0;
+                                                                            while (true) {
+                                                                                if (i10 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsGiveawayOption) arrayList7222.get(i10)).store_product.equals(b69Var2.c)) {
+                                                                                        tL_starsGiveawayOption2 = (TL_stars.TL_starsGiveawayOption) arrayList7222.get(i10);
+                                                                                    } else {
+                                                                                        i10++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsGiveawayOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsGiveawayOption2 != null && (a2 = b69Var2.a()) != null) {
+                                                                                tL_starsGiveawayOption2.currency = a2.c;
+                                                                                tL_starsGiveawayOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsGiveawayOption2.currency)) * (a2.b / 1000000.0d));
+                                                                                tL_starsGiveawayOption2.loadingStorePrice = false;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.p != null) {
+                                                                        for (int i11 = 0; i11 < ygbVar42.p.size(); i11++) {
+                                                                            TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption3 = (TL_stars.TL_starsGiveawayOption) ygbVar42.p.get(i11);
+                                                                            if (tL_starsGiveawayOption3 != null && tL_starsGiveawayOption3.loadingStorePrice) {
+                                                                                tL_starsGiveawayOption3.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(227, new Object[0]);
+                                                                    return;
+                                                                default:
+                                                                    int i12 = bl0Var2.a;
+                                                                    if (i12 != 0) {
+                                                                        ygb.c("BILLING_".concat(yk0.i(i12)));
+                                                                        return;
+                                                                    }
+                                                                    if (list2 != null) {
+                                                                        int i13 = 0;
+                                                                        while (i13 < list2.size()) {
+                                                                            b69 b69Var3 = (b69) list2.get(i13);
+                                                                            int i14 = 0;
+                                                                            while (true) {
+                                                                                if (i14 < arrayList7222.size()) {
+                                                                                    if (((TL_stars.TL_starsTopupOption) arrayList7222.get(i14)).store_product.equals(b69Var3.c)) {
+                                                                                        tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) arrayList7222.get(i14);
+                                                                                    } else {
+                                                                                        i14++;
+                                                                                    }
+                                                                                } else {
+                                                                                    tL_starsTopupOption2 = null;
+                                                                                }
+                                                                            }
+                                                                            if (tL_starsTopupOption2 != null && (a3 = b69Var3.a()) != null) {
+                                                                                tL_starsTopupOption2.currency = a3.c;
+                                                                                d = d2;
+                                                                                tL_starsTopupOption2.amount = (long) (Math.pow(10.0d, yk0.h().g(tL_starsTopupOption2.currency)) * (a3.b / d2));
+                                                                                tL_starsTopupOption2.loadingStorePrice = false;
+                                                                            } else {
+                                                                                d = d2;
+                                                                            }
+                                                                            i13++;
+                                                                            d2 = d;
+                                                                        }
+                                                                    }
+                                                                    if (ygbVar42.j != null) {
+                                                                        for (int i15 = 0; i15 < ygbVar42.j.size(); i15++) {
+                                                                            TL_stars.TL_starsTopupOption tL_starsTopupOption22 = (TL_stars.TL_starsTopupOption) ygbVar42.j.get(i15);
+                                                                            if (tL_starsTopupOption22 != null && tL_starsTopupOption22.loadingStorePrice) {
+                                                                                tL_starsTopupOption22.missingStorePrice = true;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    j38.f(ygbVar42.a).k(225, new Object[0]);
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                            }
+                        }
+                    };
+                    if (!yk0.h().j()) {
+                        yk0.h().i.add(runnable3);
+                        return;
+                    } else {
+                        runnable3.run();
+                        return;
+                    }
+                }
+                return;
+            default:
+                pq7.v1(ygbVar.a).d4((TLRPC.Updates) tLObject, false);
+                return;
         }
     }
 }

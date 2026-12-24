@@ -1,48 +1,35 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class lya extends View {
+public final class lya implements Runnable {
     public final byte a;
-    public final oya b;
+    public final a2b b;
+    public final int c;
 
-    public lya(oya oyaVar, Context context, byte b) {
-        super(context);
+    public lya(a2b a2bVar, int i, byte b) {
         this.a = b;
-        this.b = oyaVar;
+        this.b = a2bVar;
+        this.c = i;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        a2b a2bVar = this.b;
+        switch (b) {
             case 0:
-                super.invalidate();
-                this.b.M();
+                a2bVar.a1(i, a2bVar.c1, a2bVar.k1);
+                return;
+            case 1:
+                a2bVar.t1(i, false);
+                return;
+            case 2:
+                a2bVar.u1(i);
+                return;
+            case 3:
+                a2bVar.b1(i, a2bVar.c1, a2bVar.k1);
                 return;
             default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lya.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                mya myaVar = this.b.N;
-                if (myaVar != null) {
-                    myaVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
+                a2bVar.u1(i);
                 return;
         }
     }

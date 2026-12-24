@@ -1,45 +1,24 @@
 package defpackage;
-
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-public final class w65 implements OnCompleteListener {
+public final class w65 implements mz3 {
     public final byte a;
-    public final dw2 b;
+    public final z65 b;
 
-    public w65(dw2 dw2Var, byte b) {
+    public w65(z65 z65Var, byte b) {
         this.a = b;
-        this.b = dw2Var;
+        this.b = z65Var;
     }
 
     @Override
-    public final void onComplete(Task task) {
+    public final void a(g9b g9bVar, float f, float f2) {
         byte b = this.a;
-        dw2 dw2Var = this.b;
+        z65 z65Var = this.b;
         switch (b) {
             case 0:
-                if (task.getException() == null) {
-                    dw2Var.accept((Location) task.getResult());
-                    return;
-                }
+                z65Var.b(f / 1000.0f);
                 return;
             default:
-                try {
-                    task.getResult(bp.class);
-                    dw2Var.accept(0);
-                    return;
-                } catch (bp e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode != 6) {
-                        if (statusCode == 8502) {
-                            dw2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                    dw2Var.accept(1);
-                    return;
-                }
+                z65Var.b(Math.max(0.0f, f / 1000.0f));
+                return;
         }
     }
 }

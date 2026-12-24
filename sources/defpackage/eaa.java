@@ -1,117 +1,100 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public abstract class eaa extends jaa {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
-
-    public eaa(od9 od9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(od9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
-    }
-
-    public final long c(long j, long j2) {
-        long e = e(j);
-        if (e != -1) {
-            return e;
-        }
-        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
-        long j3 = this.d;
-        if (i == 0) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
+import java.math.BigInteger;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public abstract class eaa {
+    public static byte[] a(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length > 256) {
+            byte[] bArr = new byte[256];
+            System.arraycopy(byteArray, 1, bArr, 0, 256);
+            return bArr;
+        } else if (byteArray.length < 256) {
+            byte[] bArr2 = new byte[256];
+            System.arraycopy(byteArray, 0, bArr2, 256 - byteArray.length, byteArray.length);
+            for (int i = 0; i < 256 - byteArray.length; i++) {
+                bArr2[i] = 0;
             }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((haa) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        if (e != -1 && j == (j4 + e) - 1) {
-            return j2 - h(j);
-        }
-        return (this.e * 1000000) / j3;
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
-        long j3 = this.d;
-        if (i != 0) {
-            if (this.f == null) {
-                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
-                if (j4 >= j3) {
-                    if (e == -1) {
-                        return j4;
-                    }
-                    return Math.min(j4, (j3 + e) - 1);
-                }
-            } else {
-                long j5 = (e + j3) - 1;
-                long j6 = j3;
-                while (j6 <= j5) {
-                    long j7 = ((j5 - j6) / 2) + j6;
-                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
-                    if (i2 < 0) {
-                        j6 = j7 + 1;
-                    } else if (i2 > 0) {
-                        j5 = j7 - 1;
-                    } else {
-                        return j7;
-                    }
-                }
-                if (j6 == j3) {
-                    return j6;
-                }
-                return j5;
-            }
-        }
-        return j3;
-    }
-
-    public final long h(long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((haa) arrayList.get((int) j3)).a - this.c;
+            return bArr2;
         } else {
-            j2 = j3 * this.e;
+            return byteArray;
         }
-        long j4 = j2;
-        String str = spc.a;
-        return spc.b0(j4, 1000000L, this.b, RoundingMode.DOWN);
     }
 
-    public abstract od9 i(rm9 rm9Var, long j);
-
-    public boolean j() {
-        if (this.f != null) {
-            return true;
+    public static byte[] b(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
+        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
+        Pattern pattern = Utilities.a;
+        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
+            return null;
         }
-        return false;
+        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
+        a(valueOf);
+        return a(valueOf.modPow(new BigInteger(1, c(bArr, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)), new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p)));
+    }
+
+    public static byte[] c(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1;
+        byte[] q = Utilities.q(bArr2, bArr, bArr2);
+        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
+        byte[] m = Utilities.m(Utilities.q(bArr3, q, bArr3), tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1);
+        byte[] bArr4 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
+        return Utilities.q(bArr4, m, bArr4);
+    }
+
+    public static TLRPC.TL_inputCheckPasswordSRP d(byte[] bArr, long j, byte[] bArr2, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+        byte[] a;
+        byte[] bArr3;
+        byte[] bArr4;
+        byte[] bArr5;
+        if (bArr != null && bArr2 != null && bArr2.length != 0) {
+            byte[] bArr6 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
+            int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
+            Pattern pattern = Utilities.a;
+            if (ConnectionsManager.native_isGoodPrime(bArr6, i)) {
+                BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
+                byte[] a2 = a(valueOf);
+                BigInteger bigInteger = new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
+                BigInteger bigInteger2 = new BigInteger(1, Utilities.q(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p, a2));
+                BigInteger bigInteger3 = new BigInteger(1, bArr);
+                byte[] bArr7 = new byte[256];
+                Utilities.b.nextBytes(bArr7);
+                BigInteger bigInteger4 = new BigInteger(1, bArr7);
+                byte[] a3 = a(valueOf.modPow(bigInteger4, bigInteger));
+                BigInteger bigInteger5 = new BigInteger(1, bArr2);
+                BigInteger bigInteger6 = BigInteger.ZERO;
+                if (bigInteger5.compareTo(bigInteger6) > 0 && bigInteger5.compareTo(bigInteger) < 0) {
+                    byte[] a4 = a(bigInteger5);
+                    BigInteger bigInteger7 = new BigInteger(1, Utilities.q(a3, a4));
+                    if (bigInteger7.compareTo(bigInteger6) != 0) {
+                        BigInteger subtract = bigInteger5.subtract(bigInteger2.multiply(valueOf.modPow(bigInteger3, bigInteger)).mod(bigInteger));
+                        if (subtract.compareTo(bigInteger6) < 0) {
+                            subtract = subtract.add(bigInteger);
+                        }
+                        if (Utilities.w(subtract, bigInteger)) {
+                            byte[] o = Utilities.o(a.length, a(subtract.modPow(bigInteger4.add(bigInteger7.multiply(bigInteger3)), bigInteger)));
+                            byte[] o2 = Utilities.o(bArr3.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
+                            byte[] o3 = Utilities.o(a2.length, a2);
+                            for (int i2 = 0; i2 < o2.length; i2++) {
+                                o2[i2] = (byte) (o3[i2] ^ o2[i2]);
+                            }
+                            TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordSRP();
+                            tL_inputCheckPasswordSRP.M1 = Utilities.q(o2, Utilities.o(bArr4.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1), Utilities.o(bArr5.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2), a3, a4, o);
+                            tL_inputCheckPasswordSRP.A = a3;
+                            tL_inputCheckPasswordSRP.srp_id = j;
+                            return tL_inputCheckPasswordSRP;
+                        }
+                        return null;
+                    }
+                    return null;
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
     }
 }

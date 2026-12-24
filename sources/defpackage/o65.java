@@ -1,194 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.DialogFragment;
-import android.app.FragmentManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.util.Log;
-import android.util.TypedValue;
-import com.google.android.gms.common.api.GoogleApiActivity;
-public final class o65 extends p65 {
-    public static final Object d = new Object();
-    public static final o65 e = new Object();
-    public ne4 c;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
+public final class o65 implements View.OnFocusChangeListener {
+    public final byte a;
+    public final Object b;
+    public final EditTextBoldCursor c;
 
-    public static AlertDialog e(Activity activity, int i, xld xldVar, DialogInterface.OnCancelListener onCancelListener) {
-        AlertDialog.Builder builder = null;
-        if (i == 0) {
-            return null;
-        }
-        TypedValue typedValue = new TypedValue();
-        activity.getTheme().resolveAttribute(16843529, typedValue, true);
-        if ("Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId))) {
-            builder = new AlertDialog.Builder(activity, 5);
-        }
-        if (builder == null) {
-            builder = new AlertDialog.Builder(activity);
-        }
-        builder.setMessage(tld.b(activity, i));
-        builder.setOnCancelListener(onCancelListener);
-        String c = tld.c(activity, i);
-        if (c != null) {
-            builder.setPositiveButton(c, xldVar);
-        }
-        String a = tld.a(activity, i);
-        if (a != null) {
-            builder.setTitle(a);
-        }
-        Log.w("GoogleApiAvailability", nu9.k(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
-        return builder.create();
+    public o65(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = editTextBoldCursor;
     }
 
-    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
-        try {
-            if (activity instanceof ht4) {
-                iu4 u = ((ht4) activity).u();
-                dsb dsbVar = new dsb();
-                saf.i(alertDialog, "Cannot display null dialog");
-                alertDialog.setOnCancelListener(null);
-                alertDialog.setOnDismissListener(null);
-                dsbVar.B0 = alertDialog;
-                dsbVar.C0 = onCancelListener;
-                dsbVar.y0 = false;
-                dsbVar.z0 = true;
-                u.getClass();
-                te0 te0Var = new te0(u);
-                te0Var.o = true;
-                te0Var.f(0, dsbVar, str);
-                te0Var.e(false, true);
+    @Override
+    public final void onFocusChange(View view, boolean z) {
+        int i;
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                t65 t65Var = (t65) obj;
+                if (!z) {
+                    t65Var.i(editTextBoldCursor.getText().toString());
+                }
+                t65Var.m();
+                if (t65Var.B != z) {
+                    t65Var.B = z;
+                    EditTextBoldCursor editTextBoldCursor2 = t65Var.m;
+                    if (z) {
+                        i = cn.M(28.0f);
+                    } else {
+                        i = 0;
+                    }
+                    editTextBoldCursor2.setPadding(0, 0, i, 0);
+                    t65Var.o.animate().cancel();
+                    ImageView imageView = t65Var.o;
+                    if (z) {
+                        imageView.setVisibility(0);
+                        t65Var.o.setAlpha(0.0f);
+                        t65Var.o.setScaleX(0.6f);
+                        t65Var.o.setScaleY(0.6f);
+                        t65Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(m93.h).withEndAction(null).start();
+                    } else {
+                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(m93.h).withEndAction(new k65(t65Var, (byte) 1)).start();
+                    }
+                }
+                t65Var.l();
                 return;
-            }
-        } catch (NoClassDefFoundError unused) {
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        ?? dialogFragment = new DialogFragment();
-        saf.i(alertDialog, "Cannot display null dialog");
-        alertDialog.setOnCancelListener(null);
-        alertDialog.setOnDismissListener(null);
-        dialogFragment.a = alertDialog;
-        dialogFragment.b = onCancelListener;
-        dialogFragment.show(fragmentManager, str);
-    }
-
-    @Override
-    public final Intent a(int i, Context context, String str) {
-        return super.a(i, context, str);
-    }
-
-    @Override
-    public final int b(Context context) {
-        return super.c(context, p65.a);
-    }
-
-    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
-        AlertDialog e2 = e(googleApiActivity, i, new xld(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
-        if (e2 == null) {
-            return;
-        }
-        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
-    }
-
-    public final void f(Activity activity, ka6 ka6Var, int i, DialogInterface.OnCancelListener onCancelListener) {
-        AlertDialog e2 = e(activity, i, new xld(super.a(i, activity, "d"), ka6Var, (byte) 1), onCancelListener);
-        if (e2 == null) {
-            return;
-        }
-        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
-    }
-
-    public final void g(Context context, int i, PendingIntent pendingIntent) {
-        String a;
-        String e2;
-        int i2;
-        Log.w("GoogleApiAvailability", ho4.n(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
-        if (i == 18) {
-            new pld(this, context).sendEmptyMessageDelayed(1, 120000L);
-        } else if (pendingIntent == null) {
-            if (i == 6) {
-                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
-            }
-        } else {
-            if (i == 6) {
-                a = tld.f(context, "common_google_play_services_resolution_required_title");
-            } else {
-                a = tld.a(context, i);
-            }
-            if (a == null) {
-                a = context.getResources().getString(2131689566);
-            }
-            if (i != 6 && i != 19) {
-                e2 = tld.b(context, i);
-            } else {
-                e2 = tld.e(context, "common_google_play_services_resolution_required_text", tld.d(context));
-            }
-            Resources resources = context.getResources();
-            Object systemService = context.getSystemService("notification");
-            saf.h(systemService);
-            NotificationManager notificationManager = (NotificationManager) systemService;
-            kx7 kx7Var = new kx7(context, null);
-            kx7Var.t = true;
-            kx7Var.f(16, true);
-            kx7Var.e = kx7.c(a);
-            fx7 fx7Var = new fx7((byte) 0);
-            fx7Var.f = kx7.c(e2);
-            kx7Var.i(fx7Var);
-            PackageManager packageManager = context.getPackageManager();
-            Boolean bool = twe.a;
-            if (bool == null) {
-                bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                twe.a = bool;
-            }
-            int i3 = 17301642;
-            if (bool.booleanValue()) {
-                int i4 = context.getApplicationInfo().icon;
-                if (i4 != 0) {
-                    i3 = i4;
-                }
-                kx7Var.F.icon = i3;
-                kx7Var.j = 2;
-                if (twe.a(context)) {
-                    kx7Var.a(2131231014, pendingIntent, resources.getString(2131689574));
-                } else {
-                    kx7Var.g = pendingIntent;
-                }
-            } else {
-                kx7Var.F.icon = 17301642;
-                kx7Var.k(resources.getString(2131689566));
-                kx7Var.F.when = System.currentTimeMillis();
-                kx7Var.g = pendingIntent;
-                kx7Var.d(e2);
-            }
-            if (naf.a()) {
-                saf.k(naf.a());
-                synchronized (d) {
-                }
-                NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
-                String string = context.getResources().getString(2131689565);
-                if (notificationChannel == null) {
-                    notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
-                } else if (!string.contentEquals(notificationChannel.getName())) {
-                    notificationChannel.setName(string);
-                    notificationManager.createNotificationChannel(notificationChannel);
-                }
-                kx7Var.y = "com.google.android.gms.availability";
-            }
-            Notification b = kx7Var.b();
-            if (i != 1 && i != 2 && i != 3) {
-                i2 = 39789;
-            } else {
-                i75.a.set(false);
-                i2 = 10436;
-            }
-            notificationManager.notify(i2, b);
+            default:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((ep2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                return;
         }
     }
 }

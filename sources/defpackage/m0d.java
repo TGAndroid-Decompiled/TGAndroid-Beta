@@ -1,163 +1,128 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-public abstract class m0d extends FrameLayout {
-    public Activity a;
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class m0d extends TLObject {
+    public static final int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
     public boolean b;
-    public qo c;
-    public VelocityTracker d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public boolean r;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public qp2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public ho u;
+    public float v;
+    public SurfaceTexture z;
 
-    public static WindowManager.LayoutParams a() {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = -1;
-        layoutParams.format = -2;
-        layoutParams.width = -1;
-        layoutParams.gravity = 51;
-        layoutParams.type = 99;
-        layoutParams.screenOrientation = 1;
-        bm.m(layoutParams);
-        layoutParams.flags = -2144665216;
-        return layoutParams;
-    }
-
-    public final void b() {
-        c(330L);
-    }
-
-    public final void c(long j) {
-        if (!this.f) {
-            this.f = true;
-            if (hyc.m1 != null) {
-                if (VoIPService.getSharedInstance() != null) {
-                    int measuredHeight = hyc.m1.u0.getMeasuredHeight();
-                    if (hyc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
-                        hyc hycVar = hyc.m1;
-                        yyc.f(hycVar.b, hycVar.a, hycVar.u0.getMeasuredWidth(), measuredHeight, 0);
-                        WindowInsets windowInsets = hyc.m1.r0;
-                        if (windowInsets != null) {
-                            yyc.W = windowInsets.getSystemWindowInsetTop();
-                            hyc.m1.r0.getSystemWindowInsetBottom();
-                        }
-                    }
-                }
-                hyc.m1.d0.d.e();
-                hyc.m1.e0.d.e();
-                hyc.m1.c0.e();
-                hyc.m1.b();
+    public static ArrayList a(bsb bsbVar) {
+        if (bsbVar != null && bsbVar.T != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < bsbVar.T.size(); i++) {
+                bsb bsbVar2 = (bsb) bsbVar.T.get(i);
+                ?? tLObject = new TLObject();
+                tLObject.e = 1.0f;
+                tLObject.f = 0L;
+                tLObject.i = true;
+                tLObject.b = bsbVar2.K;
+                tLObject.c = bsbVar2.Y;
+                tLObject.d = bsbVar2.L.getAbsolutePath();
+                tLObject.e = bsbVar2.P;
+                tLObject.i = bsbVar2.U;
+                tLObject.f = bsbVar2.X;
+                tLObject.j = bsbVar2.V;
+                tLObject.k = bsbVar2.W;
+                tLObject.l = bsbVar2.k0;
+                tLObject.m = bsbVar2.l0;
+                tLObject.o = bsbVar2.h0;
+                tLObject.r = (qp2) bsbVar.S.e.get(i);
+                arrayList.add(tLObject);
             }
-            hyc.m1 = null;
-            zyc.b();
-            if (this.b) {
-                try {
-                    ((WindowManager) this.a.getSystemService("window")).removeView(this);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            }
-            this.c.d();
-            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new l0d(this, (byte) 0)).setDuration(j).setInterpolator(a73.f).start();
+            return arrayList;
         }
-    }
-
-    public final void d() {
-        if (getParent() != null) {
-            bm.O3(this.a);
-            setVisibility(8);
-            ((WindowManager) this.a.getSystemService("window")).removeView(this);
-            OrientationHelper.cameraRotationDisabled = false;
-        }
+        return null;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        boolean z3;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z4 = false;
+        if ((readInt32 & 1) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.b = z2;
+        if ((readInt32 & 2) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        if ((readInt32 & 4) != 0) {
+            z4 = true;
+        }
+        this.c = z4;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (!this.e) {
-            this.e = true;
-            if (!this.b) {
-                setTranslationY(getMeasuredHeight());
-                setAlpha(0.0f);
-                animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(a73.f).start();
-            }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        boolean z = this.b;
+        int i4 = this.a;
+        if (z) {
+            i = i4 | 1;
+        } else {
+            i = i4 & (-2);
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.b) {
-            if (motionEvent.getAction() == 0) {
-                this.h = motionEvent.getX();
-                this.n = motionEvent.getY();
-                VelocityTracker velocityTracker = this.d;
-                if (velocityTracker == null) {
-                    velocityTracker = VelocityTracker.obtain();
-                    this.d = velocityTracker;
-                }
-                velocityTracker.clear();
-                return false;
-            }
-            float f = 0.0f;
-            if (motionEvent.getAction() == 2) {
-                float x = motionEvent.getX() - this.h;
-                float y = motionEvent.getY() - this.n;
-                if (!this.r && Math.abs(y) > bm.d1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
-                    this.n = motionEvent.getY();
-                    this.r = true;
-                    y = 0.0f;
-                }
-                if (this.r) {
-                    if (y >= 0.0f) {
-                        f = y;
-                    }
-                    VelocityTracker velocityTracker2 = this.d;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.d = velocityTracker2;
-                    }
-                    velocityTracker2.addMovement(motionEvent);
-                    setTranslationY(f);
-                }
-                return this.r;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                float translationY = getTranslationY();
-                VelocityTracker velocityTracker3 = this.d;
-                if (velocityTracker3 == null) {
-                    velocityTracker3 = VelocityTracker.obtain();
-                    this.d = velocityTracker3;
-                }
-                velocityTracker3.computeCurrentVelocity(1000);
-                float xVelocity = this.d.getXVelocity();
-                float yVelocity = this.d.getYVelocity();
-                if (translationY < getMeasuredHeight() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
-                    animate().translationY(0.0f).start();
-                } else {
-                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
-                }
-                this.r = false;
-                return false;
-            }
+        this.a = i;
+        if (this.i) {
+            i2 = i | 2;
+        } else {
+            i2 = i & (-3);
         }
-        return false;
-    }
-
-    public void setLockOnScreen(boolean z) {
-        this.b = z;
+        this.a = i2;
+        if (this.c) {
+            i3 = i2 | 4;
+        } else {
+            i3 = i2 & (-5);
+        }
+        this.a = i3;
+        outputSerializedData.writeInt32(i3);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

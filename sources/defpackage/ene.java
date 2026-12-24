@@ -1,12 +1,17 @@
 package defpackage;
-public final class ene {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class ene implements y68 {
+    public static final ene a = new Object();
 
-    public ene(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,24 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mz1 extends n54 {
-    public final ChatActivityEnterView U2;
+public final class mz1 implements kyc {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public mz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, k0c k0cVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, k0cVar, z3, z4);
-        this.U2 = chatActivityEnterView;
+    public mz1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.U2;
-        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
-            chatActivityEnterView.O3.m(f);
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.y0((Canvas) obj, false);
+                return;
+            case 1:
+                chatActivityEnterView.I1((TL_iv.RichMessage) obj);
+                return;
+            default:
+                CharSequence charSequence = (CharSequence) obj;
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.I0.setText(charSequence);
+                chatActivityEnterView.I0.setSelection(charSequence.length(), charSequence.length());
+                return;
         }
     }
 }

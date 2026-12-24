@@ -1,222 +1,180 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.xml.sax.Attributes;
-import org.xml.sax.helpers.DefaultHandler;
-public final class rsb extends DefaultHandler {
-    public final HashMap E;
-    public boolean F;
-    public boolean G;
-    public StringBuilder H;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public class rsb extends View {
+    public final boolean H;
     public boolean I;
-    public int J;
-    public ArrayList K;
-    public Canvas a;
-    public Bitmap b;
-    public final tsb c;
-    public final int d;
-    public final int e;
-    public float f;
-    public final Paint h;
-    public final RectF n;
-    public final RectF r;
-    public final Integer s;
-    public final float w;
-    public final int x;
-    public boolean y;
+    public long J;
+    private final Path K;
+    public final adb L;
+    public final io a;
+    public final TL_stories.MediaArea b;
+    public final Paint c;
+    public final Paint d;
+    public LinearGradient e;
+    public LinearGradient f;
+    public final Matrix h;
+    public final l4a n;
+    public final v71 r;
+    public final boolean s;
+    public final boolean w;
+    public final boolean x;
+    public final boolean y;
 
-    public rsb(int i, int i2, Integer num, boolean z, float f, int i3) {
-        this.f = 1.0f;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new RectF();
-        this.w = 1.0f;
-        this.y = false;
-        this.E = new HashMap();
+    public rsb(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
+        super(context);
+        boolean z;
+        boolean z2;
+        boolean z3 = true;
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.h = new Matrix();
+        l4a d0 = l8c.d0(1174405119, 2, -1);
+        this.n = d0;
+        this.r = new v71(this);
+        this.s = false;
+        this.w = false;
         this.I = false;
-        this.J = 0;
-        this.w = f;
-        this.d = i;
-        this.e = i2;
-        this.s = num;
-        this.x = i3;
-        if (z) {
-            this.c = new tsb();
+        this.K = new Path();
+        this.L = new adb(this, (byte) 26);
+        this.b = mediaArea;
+        boolean z4 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && !(mediaArea instanceof TL_stories.TL_mediaAreaUrl)) {
+            z = false;
+        } else {
+            z = true;
         }
-    }
-
-    public final void a(defpackage.zob r2, java.lang.Integer r3, boolean r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rsb.a(zob, java.lang.Integer, boolean):void");
-    }
-
-    public final boolean b(zob zobVar) {
-        if (!"none".equals(zobVar.q("display"))) {
-            String q = zobVar.q("fill");
-            if (q != null && q.startsWith("url(#")) {
-                q.substring(5, q.length() - 1);
-                return false;
-            }
-            Integer s = zobVar.s("fill");
-            Paint paint = this.h;
-            if (s != null) {
-                a(zobVar, s, true);
-                paint.setStyle(Paint.Style.FILL);
-                return true;
-            } else if (zobVar.q("fill") == null && zobVar.q("stroke") == null) {
-                paint.setStyle(Paint.Style.FILL);
-                Integer num = this.s;
-                if (num != null) {
-                    paint.setColor(num.intValue());
-                    return true;
-                }
-                paint.setColor(-16777216);
-                return true;
-            }
+        this.s = z;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue)) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        return false;
+        this.w = z2;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
+            z3 = false;
+        }
+        this.x = z3;
+        this.H = z3;
+        this.y = z3;
+        this.a = new io(frameLayout, 0L, 120L, new LinearInterpolator());
+        paint.setStyle(Paint.Style.STROKE);
+        d0.setCallback(this);
     }
 
-    public final boolean c(defpackage.zob r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rsb.c(zob):boolean");
+    public final void b(Canvas canvas) {
+        if (!this.H) {
+            return;
+        }
+        float innerRadius = getInnerRadius();
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.K.rewind();
+        this.K.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.K);
+        int width = getWidth();
+        int height = getHeight();
+        l4a l4aVar = this.n;
+        l4aVar.setBounds(0, 0, width, height);
+        l4aVar.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        StringBuilder sb = this.H;
-        if (sb != null) {
-            sb.append(cArr, i, i2);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        l4a l4aVar = this.n;
+        v71 v71Var = this.r;
+        if (action == 0) {
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                Objects.requireNonNull(view);
+                v71Var.f = new he(view, (byte) 5);
+            }
+            v71Var.c(true);
+            l4aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
+            l4aVar.setState(new int[]{16842919, 16842910});
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            v71Var.c(false);
+            l4aVar.setState(new int[0]);
         }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 
-    public final Bitmap d() {
-        return this.b;
-    }
-
-    public final List e() {
-        return this.K;
+    public float getInnerRadius() {
+        TL_stories.MediaArea mediaArea;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
+        if ((getParent() instanceof View) && (mediaArea = this.b) != null && (mediaAreaCoordinates = mediaArea.coordinates) != null) {
+            if ((mediaAreaCoordinates.flags & 1) != 0) {
+                return (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX());
+            }
+            return getMeasuredHeight() * 0.2f;
+        }
+        return getMeasuredHeight() * 0.2f;
     }
 
     @Override
-    public final void endElement(String str, String str2, String str3) {
-        int indexOf;
-        if (this.I) {
-            int i = this.J - 1;
-            this.J = i;
-            if (i == 0) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float innerRadius = getInnerRadius();
+        b(canvas);
+        if (this.w && this.I && this.e != null) {
+            float measuredWidth = getMeasuredWidth() * 0.7f;
+            float currentTimeMillis = ((float) (System.currentTimeMillis() - this.J)) / 600.0f;
+            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
+            if (currentTimeMillis >= 1.0f) {
                 this.I = false;
                 return;
             }
-            return;
-        }
-        str2.getClass();
-        char c = 65535;
-        switch (str2.hashCode()) {
-            case 103:
-                if (str2.equals("g")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3079438:
-                if (str2.equals("defs")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 109780401:
-                if (str2.equals("style")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 917656469:
-                if (str2.equals("clipPath")) {
-                    c = 3;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 1:
-            case 3:
-                this.G = false;
-                return;
-            case 2:
-                StringBuilder sb = this.H;
-                if (sb != null) {
-                    String[] split = sb.toString().split("\\}");
-                    for (int i2 = 0; i2 < split.length; i2++) {
-                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
-                        split[i2] = replace;
-                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
-                            this.E.put(split[i2].substring(1, indexOf).trim(), new ssb(split[i2].substring(indexOf + 1)));
-                        }
-                    }
-                    this.H = null;
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void f() {
-        if (this.y) {
-            tsb tsbVar = this.c;
-            if (tsbVar != null) {
-                int[] iArr = tsb.t;
-                tsbVar.a.add(null);
-                return;
-            }
-            this.a.restore();
-        }
-    }
-
-    public final void g(Attributes attributes) {
-        boolean z;
-        String k = usb.k("transform", attributes);
-        if (k != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.y = z;
-        if (z) {
-            Matrix n = usb.n(k);
-            tsb tsbVar = this.c;
-            if (tsbVar != null) {
-                int[] iArr = tsb.t;
-                tsbVar.a.add(n);
-                return;
-            }
-            this.a.save();
-            this.a.concat(n);
+            Matrix matrix = this.h;
+            matrix.reset();
+            matrix.postScale(measuredWidth / 40.0f, 1.0f);
+            matrix.postTranslate(measuredWidth2, 0.0f);
+            this.e.setLocalMatrix(matrix);
+            LinearGradient linearGradient = this.e;
+            Paint paint = this.c;
+            paint.setShader(linearGradient);
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
+            this.f.setLocalMatrix(matrix);
+            LinearGradient linearGradient2 = this.f;
+            Paint paint2 = this.d;
+            paint2.setShader(linearGradient2);
+            float O = cn.O(1.5f);
+            paint2.setStrokeWidth(O);
+            float f = O / 2.0f;
+            rectF.inset(f, f);
+            float f2 = innerRadius - f;
+            canvas.drawRoundRect(rectF, f2, f2, paint2);
+            invalidate();
         }
     }
 
     @Override
-    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rsb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.n && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void endDocument() {
-    }
-
-    @Override
-    public final void startDocument() {
-    }
-
-    public rsb(int i, int i2, Integer num, boolean z) {
-        this(i, i2, num, z, 1.0f, 1);
+    public void a(Canvas canvas) {
     }
 }

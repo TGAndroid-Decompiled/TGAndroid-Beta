@@ -1,10 +1,13 @@
 package defpackage;
+public final class cld extends dld {
+    public final vv d;
 
-import android.os.Bundle;
-public interface cld {
-    void c(kv2 kv2Var);
+    public cld(vv vvVar) {
+        this.d = vvVar;
+    }
 
-    void n(int i);
-
-    void o(Bundle bundle);
+    public final void a() {
+        invalidateSelf();
+        this.d.S.setContentDescription(xo6.M0(2131750505, null));
+    }
 }

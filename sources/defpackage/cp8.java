@@ -1,58 +1,49 @@
 package defpackage;
+public final class cp8 extends tp {
+    public final byte b;
+    public final fp8 c;
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
-public final class cp8 {
-    public byte a;
-    public Object b;
-    public Object c;
-
-    public cp8() {
-        this.b = DesugarCollections.synchronizedMap(new nxa(0));
-        this.a = (byte) 0;
-    }
-
-    public final void a(String str, ga6 ga6Var) {
-        Map map = (Map) this.b;
-        if (!map.containsKey(str)) {
-            map.put(str, ga6Var);
-            if (this.a > 0) {
-                new yj9(Looper.getMainLooper(), (byte) 4).post(new uz1(this, ga6Var, str, (byte) 4));
+    public cp8(fp8 fp8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = fp8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
                 return;
-            }
-            return;
-        }
-        vi6.i(j47.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-    }
-
-    public final void b(Bundle bundle) {
-        Bundle bundle2;
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ga6 ga6Var = (ga6) entry.getValue();
-            if (bundle != null) {
-                bundle2 = bundle.getBundle((String) entry.getKey());
-            } else {
-                bundle2 = null;
-            }
-            ga6Var.onCreate(bundle2);
+            default:
+                this.c = fp8Var;
+                return;
         }
     }
 
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((ga6) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
+    @Override
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        fp8 fp8Var = this.c;
+        switch (b) {
+            case 0:
+                fp8Var.r = f;
+                ((fp8) obj).invalidate();
+                return;
+            default:
+                fp8Var.n = f;
+                ((fp8) obj).invalidate();
+                return;
         }
     }
 
-    public cp8(int i) {
-        this.a = i;
+    @Override
+    public final Object get(Object obj) {
+        byte b = this.b;
+        fp8 fp8Var = this.c;
+        switch (b) {
+            case 0:
+                fp8 fp8Var2 = (fp8) obj;
+                return Float.valueOf(fp8Var.r);
+            default:
+                fp8 fp8Var3 = (fp8) obj;
+                return Float.valueOf(fp8Var.n);
+        }
     }
 }

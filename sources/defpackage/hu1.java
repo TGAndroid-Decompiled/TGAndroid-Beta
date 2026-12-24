@@ -1,69 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class hu1 extends so {
-    public final byte b;
-    public final gu1 c;
+import android.content.Context;
+import android.os.Bundle;
+public final class hu1 extends hy1 {
+    public final byte f;
+    public boolean h;
 
-    public hu1(gu1 gu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = gu1Var;
-                super("progress", (byte) 0);
-                return;
-            case 2:
-                this.c = gu1Var;
-                super("alpha", (byte) 0);
-                return;
-            default:
-                this.c = gu1Var;
-                return;
-        }
+    public hu1(Context context, hx5 hx5Var, Bundle bundle, byte b) {
+        super(context, hx5Var, bundle);
+        this.f = b;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        gu1 gu1Var = this.c;
-        switch (b) {
+    public final void a() {
+        switch (this.f) {
             case 0:
-                ((bc7) obj).e = f;
-                View view = gu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((bc7) obj).g = f;
-                View view2 = gu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
                     return;
                 }
                 return;
             default:
-                ((bc7) obj).f = f;
-                View view3 = gu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((bc7) obj).e);
-            case 1:
-                return Float.valueOf(((bc7) obj).g);
-            default:
-                return Float.valueOf(((bc7) obj).f);
         }
     }
 }

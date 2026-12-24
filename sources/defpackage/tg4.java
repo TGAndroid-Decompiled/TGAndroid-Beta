@@ -1,9 +1,5 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class tg4 {
-    public TLRPC.InputFileLocation a;
-    public Object[] b;
-    public String c;
-    public boolean d;
+import android.widget.FrameLayout;
+public abstract class tg4 extends FrameLayout implements e8c {
 }

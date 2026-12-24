@@ -1,12 +1,15 @@
 package defpackage;
-public final class wtc {
-    public final double a;
-    public final int b;
-    public final int c;
+public final class wtc implements Runnable {
+    public final byte a;
+    public final auc b;
 
-    public wtc(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+    public wtc(auc aucVar, byte b) {
+        this.a = b;
+        this.b = aucVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wtc.run():void");
     }
 }

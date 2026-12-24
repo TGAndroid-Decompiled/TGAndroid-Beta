@@ -1,357 +1,310 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.SurfaceTexture;
-import android.hardware.Camera;
-import android.os.Build;
-import android.view.MotionEvent;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_saveAppLog;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class cv3 extends CameraView {
-    public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
-    public final Matrix E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public float J;
-    public float K;
-    public long L;
-    public final Matrix M;
-    public bv3 N;
-    public bv3 O;
-    public final float[] P;
-    public float Q;
-    public float R;
-    public float S;
-    public float T;
-    public float U;
-    public final float[] V;
-    public float[] W;
-    public boolean a;
-    public float[] a0;
-    public final PointF b;
-    public final PointF c;
-    public float d;
-    public double e;
-    public boolean f;
-    public boolean h;
-    public final Matrix n;
-    public final Matrix r;
-    public boolean s;
-    public float w;
-    public boolean x;
-    public final Matrix y;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.style.CharacterStyle;
+import android.view.inputmethod.BaseInputConnection;
+import android.widget.EditText;
+import android.widget.TextView;
+public final class cv3 {
+    public final TextView a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean g;
+    public nt3 h;
+    public yu3 i;
+    public bv3 j;
+    public LinearGradient k;
+    public float m;
+    public float f = 0.5f;
+    public final Matrix l = new Matrix();
+    public final o1 n = new o1(this, (byte) 25);
 
-    public cv3(Context context, boolean z) {
-        super(context, z, false);
-        this.b = new PointF();
-        this.c = new PointF();
-        this.n = new Matrix();
-        this.r = new Matrix();
-        this.y = new Matrix();
-        this.E = new Matrix();
-        this.F = true;
-        this.M = new Matrix();
-        this.P = new float[2];
-        this.V = new float[2];
-        this.a = g0(context);
+    public cv3(TextView textView) {
+        this.a = textView;
     }
 
-    public static boolean f0(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        int i = 0;
-        boolean z4 = true;
-        if (hqa.o() >= 1 && Camera.getNumberOfCameras() > 1 && hqa.b()) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public static float b(float f) {
+        if (f < 0.5f) {
+            return xyb.C(f, 4.0f, f, f);
         }
-        if (z2) {
-            if (context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent")) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z3 && z) {
-                int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
-                while (true) {
-                    if (i < 32) {
-                        if (b0[i] == hashCode) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        z4 = z3;
-                        break;
-                    }
-                }
-                if (!z4) {
-                    (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
-                }
-                return z4;
-            }
-            return z3;
-        }
-        return z2;
+        return 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
     }
 
-    public static boolean g0(Context context) {
-        return pk7.e1().getBoolean("dual_available", f0(context, true));
-    }
-
-    private Matrix getSavedDualMatrix() {
-        String string = pk7.e1().getString("dualmatrix", null);
-        if (string != null) {
-            String[] split = string.split(";");
-            if (split.length == 9) {
-                float[] fArr = new float[9];
-                for (int i = 0; i < split.length; i++) {
-                    try {
-                        fArr[i] = Float.parseFloat(split[i]);
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                        return null;
-                    }
-                }
-                Matrix matrix = new Matrix();
-                matrix.setValues(fArr);
-                return matrix;
-            }
-        }
-        return null;
-    }
-
-    public static void j0(boolean z) {
-        int i;
-        boolean f0 = f0(a.b, false);
-        if (pk7.u1(znc.t0).n4.z3.f) {
-            try {
-                TLMethod_help_saveAppLog tLMethod_help_saveAppLog = new TLMethod_help_saveAppLog();
-                TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(znc.t0).getCurrentTime();
-                tL_inputAppEvent.type = "android_dual_camera";
-                TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
-                TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
-                tL_jsonObjectValue.key = "device";
-                TLRPC.TL_jsonString tL_jsonString = new TLRPC.TL_jsonString();
-                tL_jsonString.value = "" + Build.MANUFACTURER + Build.MODEL;
-                tL_jsonObjectValue.value = tL_jsonString;
-                tL_jsonObject.value.add(tL_jsonObjectValue);
-                tL_inputAppEvent.data = tL_jsonObject;
-                if (f0) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                tL_inputAppEvent.peer = (z ? 1 : 0) | i;
-                tLMethod_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(znc.t0).sendRequest(tLMethod_help_saveAppLog, new eh2((byte) 0));
-            } catch (Exception unused) {
-            }
-        }
-        a.a.getClass();
-    }
-
-    @Override
-    public final void destroy(boolean z, Runnable runnable) {
-        l0();
-        super.destroy(z, runnable);
-    }
-
-    public final void h0(Matrix matrix) {
-        float[] fArr = this.P;
-        fArr[0] = 0.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.Q = fArr[0];
-        this.R = fArr[1];
-        fArr[0] = 1.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
-        fArr[0] = 0.0f;
-        fArr[1] = 1.0f;
-        matrix.mapPoints(fArr);
-        this.U = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
-    }
-
-    public final boolean i0(float f, float f2) {
-        float f3;
-        if (!isDual()) {
-            return false;
-        }
-        float[] fArr = this.V;
-        fArr[0] = f;
-        fArr[1] = f2;
-        this.E.mapPoints(fArr);
-        Matrix dualPosition = getDualPosition();
-        Matrix matrix = this.M;
-        dualPosition.invert(matrix);
-        matrix.mapPoints(fArr);
-        int dualShape = getDualShape() % 3;
-        if (dualShape != 0 && dualShape != 1 && dualShape != 3) {
-            f3 = 1.0f;
-        } else {
-            f3 = 0.5625f;
-        }
-        float f4 = fArr[0];
-        if (f4 >= -1.0f && f4 <= 1.0f) {
-            float f5 = fArr[1];
-            if (f5 >= (-f3) && f5 <= f3) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public abstract void k0(boolean z);
-
-    public final void l0() {
-        SharedPreferences.Editor edit = pk7.e1().edit();
-        edit.putBoolean("dualcam", isDual());
-        if (isDual()) {
-            float[] fArr = new float[9];
-            getDualPosition().getValues(fArr);
-            StringBuilder sb = new StringBuilder(108);
-            sb.append(fArr[0]);
-            for (int i = 1; i < 9; i++) {
-                sb.append(";");
-                sb.append(fArr[i]);
-            }
-            edit.putString("dualmatrix", sb.toString());
-        } else {
-            edit.remove("dualmatrix");
-        }
-        edit.apply();
-    }
-
-    public final void m0() {
-        Matrix dualPosition = getDualPosition();
-        dualPosition.reset();
-        Matrix savedDualMatrix = getSavedDualMatrix();
-        if (savedDualMatrix != null) {
-            dualPosition.set(savedDualMatrix);
-        } else {
-            dualPosition.postConcat(this.y);
-            float measuredWidth = getMeasuredWidth() * 0.43f;
-            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
-            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
-            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
-            dualPosition.postConcat(this.E);
-        }
-        updateDualPosition();
-    }
-
-    public final boolean n0(android.view.MotionEvent r52) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv3.n0(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDualCameraSuccess() {
-        int i;
-        l0();
-        if (this.I) {
-            cnb cnbVar = (cnb) this;
-            if (pk7.e1().getInt("storysvddualhint", 0) < 2) {
-                bm.h3(new mcb(cnbVar, (byte) 20), 340L);
-            }
-            xnb xnbVar = cnbVar.c0;
-            xnbVar.G0.setValue(cnbVar.isDual());
-            q6c q6cVar = xnbVar.G0;
-            if (cnbVar.isDual()) {
-                i = 2131754882;
-            } else {
-                i = 2131754883;
-            }
-            q6cVar.setContentDescription(wi6.M0(i, null));
-        }
-        j0(true);
-    }
-
-    @Override
-    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
-        if (isDual()) {
-            if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = pk7.e1().edit();
-                this.a = false;
-                edit.putBoolean("dual_available", false).apply();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = wi6.M0(2131751296, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = wi6.M0(2131751297, null);
-                o40.v(null, 2131747424, alertDialog$Builder, null);
-            }
-            j0(false);
-            toggleDual();
-        }
-        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
-            resetCamera();
-        }
-        pk7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) {
-            return n0(motionEvent);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(1.0f, -1.0f);
-        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
-        matrix.invert(this.E);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.F) {
-            if (g0(getContext()) && pk7.e1().getBoolean("dualcam", f0(a.b, false))) {
-                this.I = true;
-                m0();
-                this.dual = true;
-            }
-            this.F = false;
-        }
-        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean n0 = n0(motionEvent);
-        if (!super.onTouchEvent(motionEvent) && !n0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public void toggleDual() {
-        if (!isDual() && !this.a) {
+    public final void a() {
+        Editable editableText = this.a.getEditableText();
+        if (editableText == null) {
             return;
         }
-        if (!isDual()) {
-            m0();
-        } else {
-            pk7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+        for (zu3 zu3Var : (zu3[]) editableText.getSpans(0, editableText.length(), zu3.class)) {
+            editableText.removeSpan(zu3Var);
         }
-        super.toggleDual();
+        for (av3 av3Var : (av3[]) editableText.getSpans(0, editableText.length(), av3.class)) {
+            editableText.removeSpan(av3Var);
+        }
+        for (yu3 yu3Var : (yu3[]) editableText.getSpans(0, editableText.length(), yu3.class)) {
+            editableText.removeSpan(yu3Var);
+        }
+        this.i = null;
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        int i3;
+        int i4;
+        float f;
+        this.b = i;
+        this.c = i2;
+        if (z) {
+            i3 = -10777345;
+        } else {
+            i3 = -15374904;
+        }
+        this.d = yt3.e(i3);
+        if (z) {
+            i4 = -6128385;
+        } else {
+            i4 = -15823740;
+        }
+        this.e = yt3.e(i4);
+        if (z) {
+            f = 0.6f;
+        } else {
+            f = 0.75f;
+        }
+        this.f = f;
+        this.k = null;
+    }
+
+    public final void d(Editable editable, int i) {
+        yu3[] yu3VarArr;
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        long uptimeMillis = SystemClock.uptimeMillis();
+        yu3 yu3Var = this.i;
+        if (yu3Var != null) {
+            int spanStart = editable.getSpanStart(yu3Var);
+            if (spanStart >= 0 && spanStart < max) {
+                ?? characterStyle = new CharacterStyle();
+                characterStyle.a = uptimeMillis;
+                editable.setSpan(characterStyle, spanStart, max, 33);
+            }
+            editable.removeSpan(this.i);
+            this.i = null;
+        }
+        for (yu3 yu3Var2 : (yu3[]) editable.getSpans(0, length, yu3.class)) {
+            int spanStart2 = editable.getSpanStart(yu3Var2);
+            int spanEnd = editable.getSpanEnd(yu3Var2);
+            editable.removeSpan(yu3Var2);
+            if (spanEnd > spanStart2) {
+                editable.setSpan(yu3Var2, spanStart2, spanEnd, 33);
+            }
+        }
+        if (max < length) {
+            ?? characterStyle2 = new CharacterStyle();
+            this.i = characterStyle2;
+            editable.setSpan(characterStyle2, max, length, 33);
+        }
+        g();
+    }
+
+    public final void e(int i, int i2, String str) {
+        String[] split;
+        boolean z;
+        int i3;
+        boolean z2;
+        long j;
+        long j2;
+        int i4;
+        TextView textView = this.a;
+        Editable editableText = textView.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        boolean z3 = false;
+        int max = Math.max(0, Math.min(i, editableText.length()));
+        String charSequence = editableText.subSequence(max, editableText.length()).toString();
+        if (charSequence.equals(str)) {
+            if (i2 < 0) {
+                i4 = editableText.length();
+            } else {
+                i4 = max + i2;
+            }
+            d(editableText, i4);
+            return;
+        }
+        int min = Math.min(charSequence.length(), str.length());
+        int i5 = 0;
+        while (i5 < min && charSequence.charAt(i5) == str.charAt(i5)) {
+            i5++;
+        }
+        String substring = str.substring(i5);
+        int i6 = 0;
+        for (String str2 : charSequence.substring(i5).trim().split("\\s+")) {
+            int length = str2.length();
+            int i7 = 0;
+            while (true) {
+                if (i7 >= length) {
+                    break;
+                } else if (Character.isLetterOrDigit(str2.charAt(i7))) {
+                    i6++;
+                    break;
+                } else {
+                    i7++;
+                }
+            }
+        }
+        BaseInputConnection.removeComposingSpans(editableText);
+        int i8 = i5 + max;
+        if (i8 == editableText.length()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            editableText.append((CharSequence) substring);
+        } else {
+            editableText.replace(i8, editableText.length(), substring);
+        }
+        int length2 = substring.length() + i8;
+        if (z) {
+            i6 = 0;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i9 = 0;
+        int i10 = 0;
+        loop3: while (i8 < length2) {
+            while (i8 < length2) {
+                if (Character.isWhitespace(editableText.charAt(i8))) {
+                    i8++;
+                } else {
+                    int i11 = i8;
+                    while (i11 < length2 && !Character.isWhitespace(editableText.charAt(i11))) {
+                        i11++;
+                    }
+                    if (i9 < i6) {
+                        z2 = true;
+                    } else {
+                        z2 = z3;
+                    }
+                    int i12 = i8;
+                    while (true) {
+                        if (i12 >= i11) {
+                            break;
+                        } else if (Character.isLetterOrDigit(editableText.charAt(i12))) {
+                            i9++;
+                            break;
+                        } else {
+                            i12++;
+                        }
+                    }
+                    int i13 = i9;
+                    if (z2) {
+                        j = 0;
+                    } else {
+                        j = (i10 * 22) + uptimeMillis;
+                    }
+                    int i14 = i8;
+                    while (true) {
+                        if (i14 > 0) {
+                            j2 = 0;
+                            if (Character.isWhitespace(editableText.charAt(i14 - 1))) {
+                                break;
+                            }
+                            i14--;
+                        } else {
+                            j2 = 0;
+                            break;
+                        }
+                    }
+                    int i15 = length2;
+                    int i16 = i11;
+                    while (i16 < editableText.length() && !Character.isWhitespace(editableText.charAt(i16))) {
+                        i16++;
+                    }
+                    Object[] objArr = (zu3[]) editableText.getSpans(i14, i16, zu3.class);
+                    int i17 = max;
+                    int length3 = objArr.length;
+                    int i18 = 0;
+                    while (i18 < length3) {
+                        int i19 = i18;
+                        Object obj = objArr[i19];
+                        int i20 = length3;
+                        if (editableText.getSpanStart(obj) < i16 && editableText.getSpanEnd(obj) > i14) {
+                            editableText.removeSpan(obj);
+                        }
+                        i18 = i19 + 1;
+                        length3 = i20;
+                    }
+                    if (j > j2) {
+                        av3 av3Var = new av3(j, this.b);
+                        av3Var.c = i11 - i8;
+                        editableText.setSpan(av3Var, i8, i11, 33);
+                    }
+                    int i21 = i8;
+                    editableText.setSpan(new zu3(Math.max(uptimeMillis, j), this.b, this.c), i14, i16, 33);
+                    if (!z2) {
+                        i10 += i11 - i21;
+                    }
+                    i9 = i13;
+                    i8 = i11;
+                    length2 = i15;
+                    max = i17;
+                    z3 = false;
+                }
+            }
+            break loop3;
+        }
+        int i22 = max;
+        if (i2 < 0) {
+            i3 = editableText.length();
+        } else {
+            i3 = i22 + i2;
+        }
+        d(editableText, i3);
+        if (textView instanceof EditText) {
+            ((EditText) textView).setSelection(editableText.length());
+        }
+        g();
+    }
+
+    public final void f(boolean z) {
+        Editable editableText = this.a.getEditableText();
+        if (editableText != null) {
+            if (z) {
+                if (this.k == null) {
+                    float M = cn.M(150.0f);
+                    int f = or2.f(this.f, this.c, this.d);
+                    int f2 = or2.f(this.f, this.c, this.e);
+                    this.k = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{this.c, f, or2.f(0.5f, f, f2), f2, this.c}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.MIRROR);
+                }
+                bv3 bv3Var = this.j;
+                if (bv3Var == null) {
+                    bv3Var = new bv3(this, (byte) 0);
+                    this.j = bv3Var;
+                }
+                this.m = 1.0f;
+                editableText.setSpan(bv3Var, 0, editableText.length(), 18);
+                g();
+                return;
+            }
+            bv3 bv3Var2 = this.j;
+            if (bv3Var2 != null) {
+                this.m = 0.0f;
+                editableText.removeSpan(bv3Var2);
+            }
+        }
+    }
+
+    public final void g() {
+        if (this.g) {
+            return;
+        }
+        this.g = true;
+        this.a.postOnAnimation(this.n);
     }
 }

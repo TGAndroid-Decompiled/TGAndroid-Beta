@@ -1,58 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class q4b extends AnimatorListenerAdapter {
+import android.view.View;
+public final class q4b implements View.OnClickListener {
     public final byte a;
-    public final n68 b;
-    public final o6b c;
+    public final v4b b;
 
-    public q4b(o6b o6bVar, int i, n68 n68Var) {
-        this.c = o6bVar;
-        this.a = i;
-        this.b = n68Var;
+    public q4b(v4b v4bVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        int i3;
-        o6b o6bVar = this.c;
-        o6bVar.O1();
-        x4b x4bVar = o6bVar.X1;
-        int i4 = 8;
+    public final void onClick(View view) {
         byte b = this.a;
-        if (b == 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        x4bVar.setVisibility(i);
-        x4b x4bVar2 = o6bVar.m2;
-        if (b == 1) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        x4bVar2.setVisibility(i2);
-        x4b x4bVar3 = o6bVar.v2;
-        if (b == 2) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        x4bVar3.setVisibility(i3);
-        x4b x4bVar4 = o6bVar.x2;
-        if (b == 3) {
-            i4 = 0;
-        }
-        x4bVar4.setVisibility(i4);
-        o6bVar.F2();
-        o6bVar.a3 = null;
-        n68 n68Var = this.b;
-        if (n68Var != null) {
-            n68Var.run();
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!v4bVar.R && v4bVar.Q) {
+                    v4bVar.y(true);
+                    return;
+                }
+                d6 d6Var = v4bVar.n0;
+                if (d6Var != null) {
+                    d6Var.b(-1);
+                    return;
+                }
+                return;
+            case 1:
+                if (v4bVar.s.length() != 0) {
+                    v4bVar.s.setText("");
+                } else if (v4bVar.K()) {
+                    while (v4bVar.K()) {
+                        v4bVar.V();
+                    }
+                } else if (v4bVar.P()) {
+                    v4bVar.u();
+                }
+                v4bVar.s.requestFocus();
+                cn.I3(v4bVar.s);
+                return;
+            default:
+                if (v4bVar.s.length() != 0) {
+                    v4bVar.s.setText("");
+                    return;
+                } else if (v4bVar.P()) {
+                    v4bVar.u();
+                    return;
+                } else {
+                    v4bVar.y(true);
+                    return;
+                }
         }
     }
 }

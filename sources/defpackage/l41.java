@@ -1,84 +1,48 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class l41 extends Binder {
-    public final lv5 a;
+import android.widget.FrameLayout;
+public final class l41 implements Runnable {
+    public final byte a;
+    public final w51 b;
 
-    public l41(List list) {
-        this.a = lv5.q(list);
-    }
-
-    public static lv5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof l41) {
-            return ((l41) iBinder).a;
-        }
-        iv5 p = lv5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
+    public l41(w51 w51Var, byte b) {
+        this.a = b;
+        this.b = w51Var;
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        lv5 lv5Var = this.a;
-        int size = lv5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < x61.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) lv5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
+    public final void run() {
+        byte b = this.a;
+        w51 w51Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = w51Var.h;
+                a51 a51Var = w51Var.e;
+                s41 s41Var = w51Var.q;
+                if (s41Var != null && !a51Var.top) {
+                    s41Var.b(0.0f);
+                    w51Var.q.c(w51Var);
                 }
-            } else {
-                break;
-            }
+                a51Var.transitionRunningExit = false;
+                a51Var.onExitTransitionEnd();
+                a51Var.onHide();
+                frameLayout.removeView(w51Var.f);
+                frameLayout.removeOnLayoutChangeListener(w51Var.c);
+                a51Var.onDetach();
+                Runnable runnable = w51Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                FrameLayout frameLayout2 = w51Var.h;
+                frameLayout2.removeView(w51Var.f);
+                frameLayout2.removeOnLayoutChangeListener(w51Var.c);
+                return;
+            default:
+                w51Var.b();
+                return;
         }
-        parcel2.writeInt(i3);
-        return true;
     }
 }

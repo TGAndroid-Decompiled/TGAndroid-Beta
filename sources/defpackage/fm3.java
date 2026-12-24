@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class fm3 implements Runnable {
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class fm3 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final hm3 b;
+    public final Object b;
 
-    public fm3(hm3 hm3Var, byte b) {
+    public fm3(Object obj, byte b) {
         this.a = b;
-        this.b = hm3Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hm3 hm3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                om3 om3Var = hm3Var.f0;
-                Context context = hm3Var.getContext();
-                i = ((e) om3Var).currentAccount;
-                om3Var.showDialog(new qb6(3, i, null, context, om3Var));
+                hm3 hm3Var = (hm3) obj;
+                Dialog dialog = hm3Var.z0;
+                if (dialog != null) {
+                    hm3Var.onDismiss(dialog);
+                    return;
+                }
                 return;
             default:
-                om3 om3Var2 = hm3Var.f0;
-                hl3 hl3Var = om3Var2.N0;
-                if (hl3Var != null) {
-                    hl3Var.dismiss();
-                    om3Var2.N0 = null;
+                ImageView imageView = ((PhotoViewer) obj).H3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new aq8(this, (byte) 3)).setDuration(150L).start();
                     return;
                 }
                 return;

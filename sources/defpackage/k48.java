@@ -1,78 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import java.io.File;
-public final class k48 extends o10 {
-    public final MediaMetadataRetriever r;
-    public final boolean s;
+import android.app.Notification;
+import android.os.Parcel;
+public final class k48 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
 
-    public k48(File file) {
-        long j;
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        this.r = mediaMetadataRetriever;
+    public k48(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
+    }
+
+    public final void a(kx5 kx5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        ix5 ix5Var = (ix5) kx5Var;
+        ix5Var.getClass();
+        Parcel obtain = Parcel.obtain();
         try {
-            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
-            this.a = "OTHER";
-            try {
-                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            } catch (Exception unused) {
-                j = 0;
+            obtain.writeInterfaceToken(kx5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
             }
-            this.b = j;
-            this.c = c(7);
-            this.d = c(2);
-            this.e = c(13);
-            this.f = c(1);
-            this.g = b(8);
-            this.h = c(6);
-            this.j = b(0);
-            b(10);
-            this.k = b(14);
-            this.m = c(4);
-            byte[] embeddedPicture = this.r.getEmbeddedPicture();
-            if (embeddedPicture != null) {
-                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
-            }
-            Bitmap bitmap = this.o;
-            if (bitmap != null) {
-                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
-                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                Bitmap bitmap2 = this.o;
-                if (i > 0) {
-                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
-                } else {
-                    this.p = bitmap2;
-                }
-            }
-        } catch (Exception e) {
-            this.s = true;
-            zf4.g(e, true);
-        }
-        try {
-            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
-            if (mediaMetadataRetriever2 != null) {
-                j47.r(mediaMetadataRetriever2);
-            }
-        } catch (Exception e2) {
-            zf4.g(e2, true);
+            ix5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
     }
 
-    public final short b(int i) {
-        try {
-            return Short.parseShort(this.r.extractMetadata(i));
-        } catch (Exception unused) {
-            return (short) 0;
-        }
-    }
-
-    public final String c(int i) {
-        try {
-            return this.r.extractMetadata(i);
-        } catch (Exception unused) {
-            return null;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return y50.k(sb, this.c, "]");
     }
 }

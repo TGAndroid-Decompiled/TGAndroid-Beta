@@ -1,80 +1,70 @@
 package defpackage;
-public final class vp7 implements dy3 {
-    public String e;
-    public wec f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final m88 a = new m88(2, new byte[15]);
-    public final jf1 b = new jf1();
-    public final m88 c = new m88();
-    public final w01 p = new w01();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
 
-    @Override
-    public final void b(defpackage.m88 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp7.b(m88):void");
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class vp7 {
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
+    public int f;
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
+
+    public vp7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public final boolean a(k5 k5Var, long j) {
+        TLRPC.Dialog dialog = (TLRPC.Dialog) pq7.v1(k5Var.a).W.f(j);
+        if (dialog == null) {
+            return false;
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
+        return b(k5Var, j, dialog, false);
+    }
+
+    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
+    }
+
+    public final boolean c() {
+        int i = this.g;
+        int i2 = pq7.A5;
+        if ((i & 512) > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.a == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean e() {
+        if (c()) {
+            int i = this.g;
+            int i2 = pq7.A5;
+            if ((i & 1024) > 0) {
+                return true;
             }
+            return false;
         }
-    }
-
-    @Override
-    public final void h(bb4 bb4Var, ljc ljcVar) {
-        ljcVar.a();
-        ljcVar.b();
-        this.e = ljcVar.e;
-        ljcVar.b();
-        this.f = bb4Var.r0(ljcVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+        return false;
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class ede implements m08 {
-    public static final ede a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ede extends off {
+    public final TaskCompletionSource b;
+
+    public ede(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(mye myeVar) {
+        nof.a(myeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

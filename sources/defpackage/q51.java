@@ -1,71 +1,55 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Typeface;
 import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class q51 extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final io P1;
-    public final k0c Q1;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class q51 extends r41 {
+    public final yj9 a;
+    public final kp b;
+    public final kp c;
 
-    public q51(Activity activity, k0c k0cVar) {
-        super(activity);
-        this.Q1 = k0cVar;
-        this.N1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, a73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+    public q51(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        int i = l8c.qj;
+        getThemedColor(i);
+        setBackground(getThemedColor(l8c.oj));
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, mgf.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        getThemedColor(l8c.pj);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, mgf.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        kp kpVar = new kp(context, true, true, true);
+        this.b = kpVar;
+        kpVar.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
+        n9c.U(kpVar, i, h8cVar);
+        kpVar.setTextSize(cn.M(14.0f));
+        kpVar.setTypeface(cn.o());
+        kpVar.setEllipsizeByGradient(true);
+        linearLayout.addView(kpVar, mgf.o(-1, 20));
+        kp kpVar2 = new kp(context, true, true, true);
+        this.c = kpVar2;
+        kpVar2.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
+        n9c.U(kpVar2, i, h8cVar);
+        kpVar2.setTypeface(Typeface.SANS_SERIF);
+        kpVar2.setTextSize(cn.M(13.0f));
+        kpVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(kpVar2, mgf.o(-1, 18));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = p0c.j7;
-        } else {
-            i = p0c.J5;
-        }
-        int a = this.N1.a(p0c.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 32 - charSequence.length();
-            ioVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
-            }
-            ioVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

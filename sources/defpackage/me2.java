@@ -1,61 +1,52 @@
 package defpackage;
 
+import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
-public final class me2 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+public final class me2 extends LinearLayout implements f38 {
+    public yg0 a;
+    public ho6 b;
+    public int c;
 
-    public me2(int i, long j, long j2, c8 c8Var, c8 c8Var2) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = c8Var;
-        this.f = c8Var2;
+    public final void a() {
+        boolean z;
+        yg0 yg0Var = this.a;
+        int i = this.c;
+        TLRPC.TL_messages_stickerSet r0 = x57.e0(i).r0("tg_placeholders_android");
+        if (r0 == null) {
+            r0 = x57.e0(i).p0("tg_placeholders_android");
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
+        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
+            yg0Var.o(xz5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
+            return;
+        }
+        x57 e0 = x57.e0(i);
+        if (tL_messages_stickerSet == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        e0.f1("tg_placeholders_android", false, z);
+        yg0Var.setImageDrawable(this.b);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me2.run():void");
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == j38.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
+        }
     }
 
-    public me2(zg0 zg0Var, long j, long j2, Object obj, int i, byte b) {
-        this.a = b;
-        this.e = zg0Var;
-        this.b = j;
-        this.c = j2;
-        this.f = obj;
-        this.d = i;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        j38.f(this.c).b(this, j38.A0);
     }
 
-    public me2(pk7 pk7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
-        this.a = (byte) 2;
-        this.e = pk7Var;
-        this.b = j;
-        this.f = tL_messages_chatFull;
-        this.d = i;
-        this.c = j2;
-    }
-
-    public me2(en7 en7Var, long j, int i, long j2, ohc ohcVar) {
-        this.a = (byte) 3;
-        this.e = en7Var;
-        this.b = j;
-        this.d = i;
-        this.c = j2;
-        this.f = ohcVar;
-    }
-
-    public me2(en7 en7Var, long j, int i, qjb qjbVar, long j2) {
-        this.a = (byte) 5;
-        this.e = en7Var;
-        this.b = j;
-        this.d = i;
-        this.f = qjbVar;
-        this.c = j2;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        j38.f(this.c).n(this, j38.A0);
     }
 }

@@ -1,63 +1,39 @@
 package defpackage;
-public final class as1 extends bd2 {
-    public Runnable W;
-    public final zv1 X;
+public final class as1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final yx1 c;
+    public final boolean d;
 
-    public as1(zv1 zv1Var, zv1 zv1Var2, yr1 yr1Var, k0c k0cVar) {
-        super(zv1Var2, yr1Var, k0cVar);
-        this.X = zv1Var;
+    public as1(int i, yx1 yx1Var, boolean z) {
+        this.b = i;
+        this.c = yx1Var;
+        this.d = z;
     }
 
     @Override
-    public final void F() {
-        zv1 zv1Var = this.X;
-        if (zv1Var.la == -1) {
-            zv1Var.la = zv1Var.getNotificationCenter().p(zv1.Yd, zv1Var.la, false);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        yx1 yx1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                yx1Var.ud(b2, z);
+                return;
+            default:
+                if (b2 != 2) {
+                    yx1Var.qa();
+                    yx1Var.Pc();
+                }
+                zt2.f(d61.b0(yx1Var), b2, z);
+                return;
         }
     }
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
-        }
-        zr1 zr1Var = new zr1(this, (byte) 0);
-        this.W = zr1Var;
-        bm.g3(zr1Var);
-    }
-
-    @Override
-    public final void V() {
-        zv1 zv1Var = this.X;
-        zv1Var.la = zv1Var.getNotificationCenter().p(zv1.Yd, zv1Var.la, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
-        }
-        if (l21.a) {
-            zf4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = zv1Var.b0.getAdjustPanLayoutHelper().h;
-        bm.r(p1Var);
-        p1Var.run();
-        ey1 ey1Var = zv1Var.b0.M4;
-        bm.r(ey1Var);
-        ey1Var.run();
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        zr1 zr1Var = new zr1(this, (byte) 1);
-        this.W = zr1Var;
-        bm.g3(zr1Var);
+    public as1(yx1 yx1Var, boolean z, int i) {
+        this.c = yx1Var;
+        this.d = z;
+        this.b = i;
     }
 }

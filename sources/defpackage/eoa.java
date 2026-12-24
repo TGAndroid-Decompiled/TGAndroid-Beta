@@ -1,14 +1,41 @@
 package defpackage;
-public final class eoa {
-    public double a;
-    public double b;
 
-    public eoa(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import org.telegram.tgnet.TLRPC;
+public final class eoa implements Runnable {
+    public final byte a;
+    public final eqa b;
+    public final TLRPC.Message c;
+    public final int d;
+
+    public eoa(eqa eqaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = message;
+        this.d = i;
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        eqa eqaVar = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                eqaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                eqaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                eqaVar.h0(i2, z);
+                return;
+            default:
+                message.send_state = 0;
+                eqaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                return;
+        }
     }
 }

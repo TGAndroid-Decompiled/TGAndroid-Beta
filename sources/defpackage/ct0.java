@@ -1,143 +1,154 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ct0 implements RequestDelegate {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class ct0 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public ColorFilter f;
 
-    public ct0(int i, de deVar, Context context, long j, k0c k0cVar, gv0 gv0Var, p pVar) {
-        this.b = i;
-        this.d = deVar;
-        this.e = context;
-        this.c = j;
-        this.f = k0cVar;
-        this.g = gv0Var;
-        this.h = pVar;
+    public ct0(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new Paint();
+        this.e = 255;
+        Drawable e = y50.e(context, 2131232173);
+        this.a = e;
+        e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
+        paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.e;
-        Object obj4 = this.f;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                bm.g3(new ft0(tLObject, this.b, (de) obj5, (Context) obj3, this.c, (k0c) obj4, (gv0) obj2, (p) obj));
-                return;
-            case 1:
-                bm.g3(new ft0(this.b, tL_error, (vt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (h00) obj2, (e) obj, this.c));
-                return;
-            case 2:
-                jg5 jg5Var = (jg5) obj5;
-                HashSet hashSet = (HashSet) obj3;
-                AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                ze2 ze2Var = (ze2) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                long j = this.c;
-                if (z) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pk7.u1(jg5Var.a).b4(updates, false);
-                    bm.g3(new bh2(jg5Var, updates, j, (byte) 24));
-                } else {
-                    jg5Var.getClass();
-                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
-                        hashSet.add(Long.valueOf(j));
-                    }
-                }
-                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    bm.g3(new hd5(jg5Var, hashSet, ze2Var, str, (byte) 0));
-                    return;
-                }
-                return;
-            case 3:
-                String str2 = LaunchActivity.G1;
-                bm.g3(new ft0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
-                return;
-            default:
-                Activity activity = (Activity) obj5;
-                k0c k0cVar = (k0c) obj4;
-                byte[] bArr = (byte[]) obj3;
-                zv1 zv1Var = (zv1) obj2;
-                fc7 fc7Var = (fc7) obj;
-                if (tLObject != null) {
-                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        bm.g3(new ax6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, k0cVar, this.c, bArr, zv1Var, fc7Var, (byte) 4));
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        bm.h3(new cm9(zv1Var, activity, k0cVar, fc7Var, (byte) 0), 200L);
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        bm.h3(new ym1(zv1Var, i, fc7Var), 200L);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    bm.h3(new cm9(zv1Var, activity, k0cVar, fc7Var, (byte) 1), 200L);
-                    return;
-                } else {
-                    return;
-                }
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+            drawable.setAlpha(Math.round(this.e * f4));
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            canvas.save();
+            canvas.translate(f, f2);
+            canvas.scale(f3 / intrinsicWidth, f3 / intrinsicHeight);
+            canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public ct0(int i, vt0 vt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, h00 h00Var, e eVar, long j) {
-        this.b = i;
-        this.d = vt0Var;
-        this.e = tL_inputCheckPasswordSRP;
-        this.f = twoStepVerificationActivity;
-        this.g = h00Var;
-        this.h = eVar;
-        this.c = j;
+    public final void b(Canvas canvas, Rect rect, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = rect.left;
+        float f8 = rect.top;
+        canvas.drawLine((f3 * f) + f7, (f4 * f2) + f8, (f5 * f) + f7, (f6 * f2) + f8, this.c);
     }
 
-    public ct0(jg5 jg5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ze2 ze2Var, String str) {
-        this.d = jg5Var;
-        this.c = j;
-        this.e = hashSet;
-        this.f = atomicInteger;
-        this.b = i;
-        this.g = ze2Var;
-        this.h = str;
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.e != 0) {
+            ColorFilter colorFilter = this.f;
+            if (colorFilter != null) {
+                Paint paint = this.d;
+                paint.setColorFilter(colorFilter);
+                i = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                i = -1;
+            }
+            float width = bounds.width() / 800.0f;
+            float height = bounds.height() / 427.0f;
+            int i2 = this.e;
+            Canvas canvas3 = canvas2;
+            Paint paint2 = this.b;
+            paint2.setAlpha(i2);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            canvas3.drawRect(0.0f, 0.0f, 800.0f, 427.0f, paint2);
+            canvas3.restore();
+            int i3 = this.e;
+            Paint paint3 = this.c;
+            paint3.setAlpha(i3);
+            paint3.setStrokeWidth(Math.min(width, height) * 16.4f);
+            b(canvas3, bounds, width, height, 449.809f, 246.04f, 483.703f, 212.418f);
+            b(canvas3, bounds, width, height, 483.703f, 212.418f, 451.291f, 179.901f);
+            b(canvas3, bounds, width, height, 350.197f, 246.04f, 316.302f, 212.418f);
+            b(canvas3, bounds, width, height, 316.302f, 212.418f, 348.716f, 179.901f);
+            b(canvas3, bounds, width, height, 379.613f, 278.0f, 420.657f, 146.0f);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            a(299.339f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(500.651f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(579.018f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(220.979f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(548.102f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(400.0f, 382.172f, 52.0f, 0.123f, canvas3);
+            a(251.891f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(698.424f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(572.549f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(650.19f, 61.1149f, 42.0f, 0.0764f, canvas3);
+            a(399.994f, 18.0016f, 42.0f, 0.1231f, canvas3);
+            a(149.799f, 61.1149f, 42.0f, 0.0753f, canvas3);
+            a(227.44f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(101.565f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(167.057f, 316.916f, 42.0f, 0.15f, canvas3);
+            a(114.502f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(678.299f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(655.947f, 316.916f, 42.0f, 0.15f, canvas3);
+            canvas3.restore();
+            if (i >= 0) {
+                canvas3.restoreToCount(i);
+            }
+        }
     }
 
-    public ct0(Activity activity, k0c k0cVar, long j, byte[] bArr, zv1 zv1Var, fc7 fc7Var, int i) {
-        this.d = activity;
-        this.f = k0cVar;
-        this.c = j;
-        this.e = bArr;
-        this.g = zv1Var;
-        this.h = fc7Var;
-        this.b = i;
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(427.0f);
     }
 
-    public ct0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.d = launchActivity;
-        this.b = i;
-        this.e = str;
-        this.f = str2;
-        this.g = user;
-        this.h = str3;
-        this.c = j;
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(800.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        int max = Math.max(0, Math.min(255, i));
+        if (this.e != max) {
+            this.e = max;
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f != colorFilter) {
+            this.f = colorFilter;
+            invalidateSelf();
+        }
     }
 }

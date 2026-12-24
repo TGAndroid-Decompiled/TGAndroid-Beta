@@ -1,173 +1,138 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
+import android.graphics.Bitmap;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_channels_convertToGigagroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UserInfoActivity;
-public final class to0 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import javax.microedition.khronos.egl.EGLContext;
+public final class to0 {
+    public boolean a;
+    public final View b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
     public final Object f;
-    public final Object g;
+    public EGLContext g;
+    public final Object h;
+    public int i;
+    public gvb j;
+    public Object k;
+    public Object l;
+    public yo0 m;
+    public final al0 n;
+    public Bitmap o;
+    public int p;
 
-    public to0(jz8 jz8Var, pj0 pj0Var, vpc vpcVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
-        this.a = b;
-        this.e = jz8Var;
-        this.c = pj0Var;
-        this.f = vpcVar;
-        this.d = activity;
-        this.g = inputStorePaymentPurpose;
-        this.b = list;
+    public to0(View view) {
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.h = new Object();
+        this.n = new al0(0, new h00(this, (byte) 16));
+        this.p = 0;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            arrayList.clear();
+            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
+                arrayList.add(0, view2);
+                if (!(view2.getParent() instanceof View)) {
+                    break;
+                }
+            }
+        }
+        view.addOnAttachStateChangeListener(new ke(this, (byte) 3));
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
-        Object obj5 = this.b;
-        Object obj6 = this.e;
-        switch (b) {
-            case 0:
-                bm.g3(new uo0(tL_error, (ap0) obj6, tLObject, (List) obj5, (pj0) obj4, (ap0) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, (byte) 0));
-                return;
-            case 1:
-                bm.g3(new uo0(tL_error, (cqc) obj6, tLObject, (List) obj5, (pj0) obj4, (cqc) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, (byte) 1));
-                return;
-            case 2:
-                bm.g3(new uo0((Object) ((bp6) obj6), tL_error, tLObject, (Object) ((Bundle) obj5), (Object) ((String) obj4), (Object) ((ue3) obj3), (Object) ((TLRPC.TL_codeSettings) obj2), (Object) ((TLMethod) obj), (byte) 7));
-                return;
-            case 3:
-                pk7 pk7Var = (pk7) obj6;
-                Activity activity = (Activity) obj5;
-                de deVar = (de) obj4;
-                vm7 vm7Var = (vm7) obj3;
-                e eVar = (e) obj2;
-                TLMethod_channels_convertToGigagroup tLMethod_channels_convertToGigagroup = (TLMethod_channels_convertToGigagroup) obj;
-                pk7Var.getClass();
-                if (tL_error == null) {
-                    if (activity != null) {
-                        bm.g3(new bj7(activity, deVar, (byte) 0));
-                    }
-                    pk7Var.b4((TLRPC.Updates) tLObject, false);
-                    bm.g3(new pf(vm7Var, (byte) 2));
-                    return;
-                }
-                bm.g3(new li7(pk7Var, vm7Var, activity, deVar, tL_error, eVar, tLMethod_channels_convertToGigagroup, (byte) 1));
-                return;
-            case 4:
-                hv7 hv7Var = (hv7) obj6;
-                hv7Var.getClass();
-                bm.g3(new uo0((Object) hv7Var, tL_error, (TLObject) obj5, (Object) tLObject, (Object) ((tn1) obj4), (Object) ((String) obj3), (Object) ((ConnectionsManager) obj2), (Object) ((au1) obj), (byte) 9));
-                return;
-            case 5:
-                bm.g3(new uo0(tLObject, (jz8) obj6, (pj0) obj4, (vpc) ((f05) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGift) obj), (List) obj5, tL_error, (byte) 10));
-                return;
-            case 6:
-                bm.g3(new uo0(tLObject, (jz8) obj6, (pj0) obj4, (vpc) ((xg2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 11));
-                return;
-            case 7:
-                final bic bicVar = (bic) obj6;
-                final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
-                final String str = (String) obj4;
-                final zhc zhcVar = (zhc) obj3;
-                final hu huVar = (hu) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                bicVar.getClass();
-                if (tLObject instanceof TLRPC.TL_messages_translateResult) {
-                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
-                    if (arrayList.size() <= 0) {
-                        bm.g3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r6;
-                                hu huVar2 = huVar;
-                                zhc zhcVar2 = zhcVar;
-                                String str2 = str;
-                                TL_stories.StoryItem storyItem2 = storyItem;
-                                bic bicVar2 = bicVar;
-                                bicVar2.getClass();
-                                switch (b2) {
-                                    case 0:
-                                        storyItem2.translatedLng = str2;
-                                        storyItem2.translatedText = null;
-                                        bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                        bicVar2.L.remove(zhcVar2);
-                                        huVar2.run();
-                                        return;
-                                    default:
-                                        storyItem2.translatedLng = str2;
-                                        storyItem2.translatedText = null;
-                                        bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                        bicVar2.L.remove(zhcVar2);
-                                        huVar2.run();
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    } else {
-                        bm.g3(new li7(bicVar, storyItem, str, tL_textWithEntities, arrayList.get(0), zhcVar, huVar, (byte) 21));
-                        return;
-                    }
-                }
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r6;
-                        hu huVar2 = huVar;
-                        zhc zhcVar2 = zhcVar;
-                        String str2 = str;
-                        TL_stories.StoryItem storyItem2 = storyItem;
-                        bic bicVar2 = bicVar;
-                        bicVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                storyItem2.translatedLng = str2;
-                                storyItem2.translatedText = null;
-                                bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                bicVar2.L.remove(zhcVar2);
-                                huVar2.run();
-                                return;
-                            default:
-                                storyItem2.translatedLng = str2;
-                                storyItem2.translatedText = null;
-                                bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                bicVar2.L.remove(zhcVar2);
-                                huVar2.run();
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                bm.g3(new uo0((UserInfoActivity) obj6, tL_error, (TLMethod) obj5, (TL_account.TL_birthday) obj4, (TLRPC.UserFull) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
-                return;
+    public final void a(EGLContext eGLContext) {
+        synchronized (this.f) {
+            if (this.g == null) {
+                this.g = eGLContext;
+            }
         }
     }
 
-    public to0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.d = obj5;
-        this.g = obj6;
+    public final Bitmap b() {
+        Bitmap bitmap;
+        yo0 yo0Var = this.m;
+        if (yo0Var == null) {
+            return this.o;
+        }
+        synchronized (yo0Var.n) {
+            if (!yo0Var.q) {
+                bitmap = null;
+            } else {
+                bitmap = yo0Var.p;
+            }
+        }
+        if (bitmap == null) {
+            return this.o;
+        }
+        return bitmap;
+    }
+
+    public final boolean c() {
+        if (this.l != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((xo0) obj).b.invalidate();
+        }
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
+        }
+    }
+
+    public final void e() {
+        yo0 yo0Var = this.m;
+        if (yo0Var != null) {
+            synchronized (yo0Var.n) {
+                yo0Var.q = false;
+            }
+        }
+    }
+
+    public final void f(Bitmap bitmap, boolean z) {
+        int i = this.p;
+        this.p = i + 1;
+        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
+    }
+
+    public final void g(gvb gvbVar, Object obj) {
+        this.j = gvbVar;
+        this.k = obj;
+        this.i = -14737633;
+        if (obj != null && Build.VERSION.SDK_INT >= 31) {
+            RenderNode renderNode = (RenderNode) obj;
+            RenderNode renderNode2 = new RenderNode("blurRenderNode");
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(cn.M(35.0f), cn.M(35.0f), Shader.TileMode.CLAMP));
+            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
+            RecordingCanvas beginRecording = renderNode2.beginRecording();
+            beginRecording.drawColor(-14737633);
+            beginRecording.drawRenderNode(renderNode);
+            renderNode2.endRecording();
+            this.l = renderNode2;
+            return;
+        }
+        this.l = null;
     }
 }

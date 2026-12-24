@@ -1,231 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class jgb extends ai9 {
-    public final Context c;
-    public int d;
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public int h;
-    public int n;
-    public final ngb r;
+public final class jgb implements kyc {
+    public final ygb a;
+    public final long b;
+    public final boolean[] c;
+    public final kyc d;
+    public final Context e;
+    public final h8c f;
+    public final boolean g;
+    public final String h;
+    public final fi7 i;
+    public final TLRPC.InputInvoice j;
+    public final TLRPC.TL_payments_paymentFormStars k;
+    public final int l;
+    public final long m;
 
-    public jgb(ngb ngbVar, Context context) {
-        this.r = ngbVar;
-        this.c = context;
+    public jgb(ygb ygbVar, long j, boolean[] zArr, kyc kycVar, Context context, h8c h8cVar, boolean z, String str, fi7 fi7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
+        this.a = ygbVar;
+        this.b = j;
+        this.c = zArr;
+        this.d = kycVar;
+        this.e = context;
+        this.f = h8cVar;
+        this.g = z;
+        this.h = str;
+        this.i = fi7Var;
+        this.j = inputInvoice;
+        this.k = tL_payments_paymentFormStars;
+        this.l = i;
+        this.m = j2;
     }
 
     @Override
-    public final boolean D(cj9 cj9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.h;
-    }
-
-    @Override
-    public final int d(int i) {
-        ngb ngbVar = this.r;
-        if (ngbVar.M1 != null) {
-            Object obj = this.e.get(i);
-            if (obj != null) {
-                if (!(obj instanceof TLRPC.Document)) {
-                    return 2;
+    public final void a(Object obj) {
+        kyc kycVar = (kyc) obj;
+        ygb ygbVar = this.a;
+        long j = ygbVar.f.amount;
+        long j2 = this.b;
+        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        boolean[] zArr = this.c;
+        kyc kycVar2 = this.d;
+        fi7 fi7Var = this.i;
+        TLRPC.InputInvoice inputInvoice = this.j;
+        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
+        int i2 = this.l;
+        if (i < 0) {
+            boolean n5 = pq7.v1(ygbVar.a).n5();
+            Context context = this.e;
+            h8c h8cVar = this.f;
+            int i3 = 0;
+            if (!n5) {
+                if (kycVar != null) {
+                    kycVar.a(Boolean.FALSE);
                 }
-                return 0;
-            }
-            return 1;
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() == i) {
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        List list;
-        int i;
-        int i2;
-        int i3;
-        ngb ngbVar = this.r;
-        int i4 = 0;
-        if (ngbVar.M1 != null) {
-            int measuredWidth = ngbVar.i1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = bm.q.x;
-            }
-            int M = measuredWidth / bm.M(72.0f);
-            this.d = M;
-            ngbVar.C1.x1(M);
-            SparseArray sparseArray = this.e;
-            sparseArray.clear();
-            SparseArray sparseArray2 = this.f;
-            sparseArray2.clear();
-            this.h = 0;
-            this.n = 0;
-            for (int i5 = 0; i5 < ngbVar.M1.size(); i5++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) ngbVar.M1.get(i5);
-                if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    list = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-                } else {
-                    list = stickerSetCovered.covers;
+                if (!zArr[0] && kycVar2 != null) {
+                    kycVar2.a("cancelled");
+                    zArr[0] = true;
                 }
-                if (list != null) {
-                    list = list.subList(0, Math.min(list.size(), this.d));
-                }
-                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
-                    this.n++;
-                    sparseArray2.put(this.h, stickerSetCovered);
-                    int i6 = this.h;
-                    this.h = i6 + 1;
-                    sparseArray.put(i6, Integer.valueOf(i5));
-                    int i7 = this.h / this.d;
-                    if (!list.isEmpty()) {
-                        i = (int) Math.ceil(list.size() / this.d);
-                        for (int i8 = 0; i8 < list.size(); i8++) {
-                            sparseArray.put(this.h + i8, list.get(i8));
-                        }
-                    } else {
-                        sparseArray.put(this.h, stickerSetCovered.cover);
-                        i = 1;
-                    }
-                    int i9 = 0;
-                    while (true) {
-                        i2 = this.d * i;
-                        i3 = this.h;
-                        if (i9 >= i2) {
-                            break;
-                        }
-                        sparseArray2.put(i3 + i9, stickerSetCovered);
-                        i9++;
-                    }
-                    this.h = i2 + i3;
-                }
-            }
-        } else {
-            ArrayList arrayList = ngbVar.O1;
-            if (arrayList != null) {
-                this.h = arrayList.size();
-            } else {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
-                if (tL_messages_stickerSet != null) {
-                    i4 = tL_messages_stickerSet.documents.size();
-                }
-                this.h = i4;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = ngbVar.I1;
-                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
-                    TLRPC.StickerSet stickerSet = ngbVar.I1.set;
-                    if (!stickerSet.masks && !stickerSet.emojis) {
-                        this.h++;
-                    }
-                }
-            }
-        }
-        super.f();
-    }
-
-    @Override
-    public final void s(int i) {
-        ArrayList arrayList = this.r.O1;
-        if (arrayList != null) {
-            this.h = arrayList.size();
-        }
-        super.s(i);
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        View view = cj9Var.a;
-        ngb ngbVar = this.r;
-        ArrayList arrayList = ngbVar.M1;
-        if (arrayList != null) {
-            int i2 = cj9Var.f;
-            SparseArray sparseArray = this.e;
-            if (i2 != 0) {
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        ((cc4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
-                        return;
-                    }
-                    return;
-                }
-                ((s54) view).setHeight(bm.M(82.0f));
+                ygb.d0(context, h8cVar);
                 return;
             }
-            ((reb) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
-        } else if (ngbVar.N1 != null) {
-            ((reb) view).setSticker((iia) ngbVar.O1.get(i));
-        } else if (cj9Var.f != 3) {
-            reb rebVar = (reb) view;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
-            if (tL_messages_stickerSet != null) {
-                rebVar.d(tL_messages_stickerSet.documents.get(i), null, ngbVar.I1, null, ngbVar.X1, ngbVar.H1);
-                rebVar.K.setOnClickListener(new b09(this, rebVar, (byte) 27));
+            boolean[] zArr2 = {false};
+            if (this.g) {
+                i3 = 9;
             }
+            sib sibVar = new sib(context, h8cVar, j2, i3, this.h, new g12(ygbVar, zArr2, fi7Var, inputInvoice, tL_payments_paymentFormStars, zArr, i2, kycVar2, kycVar), this.m);
+            sibVar.setOnDismissListener(new ix0(ygbVar, kycVar, zArr2, zArr, kycVar2, (byte) 3));
+            sibVar.show();
+            return;
         }
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        ngb ngbVar = this.r;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        frameLayout = null;
-                    } else {
-                        k0c k0cVar = ngbVar.H0;
-                        ?? frameLayout2 = new FrameLayout(context);
-                        frameLayout2.a = k0cVar;
-                        View view = new View(context);
-                        frameLayout2.c = view;
-                        int M = bm.M(28.0f);
-                        int i2 = p0c.yf;
-                        ShapeDrawable Z = p0c.Z(M, p0c.p1(0.12f, p0c.u0(i2, k0cVar)));
-                        frameLayout2.b = Z;
-                        Drawable e = o40.e(context, 2131231085);
-                        r1c.x(frameLayout2, e, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-                        jp2 jp2Var = new jp2(Z, e);
-                        int M2 = bm.M(56.0f);
-                        int M3 = bm.M(56.0f);
-                        jp2Var.h = M2;
-                        jp2Var.n = M3;
-                        int M4 = bm.M(24.0f);
-                        int M5 = bm.M(24.0f);
-                        jp2Var.e = M4;
-                        jp2Var.f = M5;
-                        view.setBackground(jp2Var);
-                        cdf.a(view);
-                        frameLayout2.addView(view, o6f.e(56, 56, 17));
-                        frameLayout = frameLayout2;
-                    }
-                } else {
-                    frameLayout = new cc4(8, ngbVar.H0, this.c, true, false);
-                }
-            } else {
-                frameLayout = new s54(context);
-            }
-        } else {
-            igb igbVar = new igb(this, context, ngbVar.H0);
-            igbVar.getImageView().k0(7);
-            frameLayout = igbVar;
-        }
-        return new cj9(frameLayout);
+        ygbVar.Y(fi7Var, inputInvoice, tL_payments_paymentFormStars, new hfb(ygbVar, i2, kycVar, zArr, kycVar2));
     }
 }

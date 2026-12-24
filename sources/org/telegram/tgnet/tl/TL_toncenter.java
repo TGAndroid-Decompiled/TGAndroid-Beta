@@ -63,7 +63,7 @@ public class TL_toncenter {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.state = inputSerializedData.readString(z);
             }
-            this.methods = Vector.deserialize(inputSerializedData, new cub((byte) 7), z);
+            this.methods = Vector.deserialize(inputSerializedData, new y1c((byte) 17), z);
         }
 
         @Override

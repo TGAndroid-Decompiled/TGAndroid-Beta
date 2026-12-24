@@ -1,7 +1,4 @@
 package defpackage;
-
-import android.os.Handler;
-public final class i77 {
-    public Handler a;
-    public j77 b;
+public interface i77 extends yqa {
+    void r(j77 j77Var);
 }

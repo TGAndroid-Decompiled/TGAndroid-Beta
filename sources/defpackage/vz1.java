@@ -1,103 +1,65 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class vz1 extends kn8 {
-    public boolean a;
-    public final xv6 b;
-    public final File c;
-    public final wz1 d;
+public final class vz1 extends o22 {
+    public final ChatActivityEnterView J;
 
-    public vz1(wz1 wz1Var, xv6 xv6Var, File file) {
-        this.d = wz1Var;
-        this.b = xv6Var;
-        this.c = file;
+    public vz1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity);
+        this.J = chatActivityEnterView;
     }
 
     @Override
-    public final void F() {
-        if (!this.a) {
-            try {
-                this.c.delete();
-            } catch (Throwable unused) {
+    public final void onDraw(Canvas canvas) {
+        float f;
+        ChatActivityEnterView chatActivityEnterView = this.J;
+        Paint paint = chatActivityEnterView.I2;
+        float[] fArr = chatActivityEnterView.f7;
+        float[] fArr2 = chatActivityEnterView.e7;
+        float f2 = ChatActivityEnterView.s9;
+        if (chatActivityEnterView.s0()) {
+            if (chatActivityEnterView.d7 == null) {
+                vj9 vj9Var = new vj9(2131623977, cn.M(28.0f), cn.M(28.0f), false, null);
+                chatActivityEnterView.d7 = vj9Var;
+                vj9Var.F(true);
+                chatActivityEnterView.d7.q0 = false;
+                int M0 = chatActivityEnterView.M0(l8c.Pf);
+                vj9 vj9Var2 = chatActivityEnterView.d7;
+                vj9Var2.d0 = true;
+                vj9Var2.M(M0, "Cup Grey");
+                chatActivityEnterView.d7.M(M0, "Box_Grey 2");
+                chatActivityEnterView.d7.M(M0, "Box Grey");
+                chatActivityEnterView.d7.j();
+                chatActivityEnterView.d7.N(this);
+                chatActivityEnterView.d7.P(true, 0.0f);
             }
-        }
-    }
-
-    @Override
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        String str;
-        fc7 threadMessage;
-        zfa zfaVar;
-        String str2;
-        zv1 zv1Var;
-        ChatActivityEnterView chatActivityEnterView = this.d.g2;
-        ov1 ov1Var = chatActivityEnterView.K3;
-        if (ov1Var != null && (zv1Var = chatActivityEnterView.E3) != null && ov1Var.f) {
-            zv1Var.wc();
+            vj9 vj9Var3 = chatActivityEnterView.d7;
+            float width = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            float f3 = 1.0f;
+            if (getScaleX() != 0.0f) {
+                f = getScaleX();
+            } else {
+                f = 1.0f;
+            }
+            if (getScaleY() != 0.0f) {
+                f3 = getScaleY();
+            }
+            if (chatActivityEnterView.m0(chatActivityEnterView.d2, fArr2) && chatActivityEnterView.m0(this, fArr)) {
+                width = ds1.x(fArr2[0], fArr[0], f, width);
+            }
+            float M = cn.M(14.0f) / f;
+            float M2 = cn.M(14.0f) / f3;
+            vj9Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
+            vj9Var3.draw(canvas);
             return;
         }
-        ArrayList arrayList = new ArrayList();
-        ?? obj = new Object();
-        xv6 xv6Var = this.b;
-        if (!xv6Var.b && (str2 = xv6Var.h) != null) {
-            obj.c = str2;
-        } else {
-            String str3 = xv6Var.I;
-            if (str3 != null) {
-                obj.c = str3;
-            }
+        super.onDraw(canvas);
+        if (getTag() != null && chatActivityEnterView.h2 != null && !chatActivityEnterView.a1 && !this.x && !x57.e0(chatActivityEnterView.U).y0[0].isEmpty() && paint != null) {
+            canvas.drawCircle(cn.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - cn.M(8.0f), cn.M(5.0f), paint);
         }
-        obj.e = xv6Var.c;
-        obj.p = xv6Var.d();
-        obj.o = xv6Var.b;
-        obj.q = xv6Var.i();
-        obj.z = xv6Var.m;
-        obj.A = xv6Var.P;
-        CharSequence charSequence = xv6Var.a;
-        if (charSequence != null) {
-            str = charSequence.toString();
-        } else {
-            str = null;
-        }
-        obj.d = str;
-        obj.i = xv6Var.n;
-        obj.j = xv6Var.r;
-        obj.h = xv6Var.x;
-        obj.k = fscVar;
-        obj.r = true;
-        arrayList.add(obj);
-        xv6Var.e();
-        this.a = true;
-        boolean h = pia.h(obj.d);
-        k5 k5Var = chatActivityEnterView.S;
-        te7 te7Var = null;
-        long j = chatActivityEnterView.F3;
-        fc7 fc7Var = chatActivityEnterView.I3;
-        threadMessage = chatActivityEnterView.getThreadMessage();
-        ov1 ov1Var2 = chatActivityEnterView.K3;
-        fc7 fc7Var2 = chatActivityEnterView.O2;
-        zv1 zv1Var2 = chatActivityEnterView.E3;
-        if (zv1Var2 != null) {
-            zfaVar = zv1Var2.W6();
-        } else {
-            zfaVar = null;
-        }
-        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
-        zv1 zv1Var3 = chatActivityEnterView.E3;
-        if (zv1Var3 != null) {
-            te7Var = zv1Var3.z5;
-        }
-        pia.W(k5Var, arrayList, j, fc7Var, threadMessage, null, ov1Var2, false, false, fc7Var2, null, z, i2, i3, h, null, zfaVar, 0L, false, 0L, sendMonoForumPeerId, te7Var, null, false);
-        xz1 xz1Var = chatActivityEnterView.O3;
-        if (xz1Var != null) {
-            xz1Var.u(null, true, i2, i3, 0L);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
     }
 }

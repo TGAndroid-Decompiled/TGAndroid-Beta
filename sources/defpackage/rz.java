@@ -1,19 +1,41 @@
 package defpackage;
-public final class rz implements nb4, o03 {
-    public final f00 a;
 
-    @Override
-    public final void k(long j) {
-        f00 f00Var = this.a;
-        f00Var.b1(j, f00Var.n2);
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+public final class rz implements MediaCodec.OnFrameRenderedListener {
+    public final byte a;
+    public final b17 b;
+
+    public rz(k07 k07Var, b17 b17Var, byte b) {
+        this.a = b;
+        this.b = b17Var;
     }
 
     @Override
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        this.a.a1();
-    }
-
-    @Override
-    public final void o0(float f, int i) {
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        b17 b17Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = b17Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    b17Var.a(j);
+                    return;
+                }
+            default:
+                Handler handler2 = b17Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    b17Var.a(j);
+                    return;
+                }
+        }
     }
 }

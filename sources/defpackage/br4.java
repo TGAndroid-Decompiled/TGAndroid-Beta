@@ -1,14 +1,11 @@
 package defpackage;
-public final class br4 extends oz2 {
-    public mj9 a;
-    public zq4 b;
-    public Object c;
-    public int d;
+
+import android.content.Context;
+public final class br4 implements lsd {
+    public final Context a;
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= Integer.MIN_VALUE;
-        return k1f.b(null, this);
+    public final Object a() {
+        return this.a;
     }
 }

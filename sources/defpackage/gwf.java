@@ -1,60 +1,57 @@
 package defpackage;
-
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class gwf extends xuf implements RunnableFuture {
-    public volatile hjc n;
-
-    public gwf(Callable callable) {
-        this.n = new hjc(this, callable);
-    }
-
-    @Override
-    public final String a() {
-        hjc hjcVar = this.n;
-        if (hjcVar != null) {
-            return ho4.x("task=[", hjcVar.toString(), "]");
-        }
-        return super.a();
-    }
-
-    @Override
-    public final void d() {
-        hjc hjcVar;
-        Object obj = this.a;
-        if ((obj instanceof puf) && ((puf) obj).a && (hjcVar = this.n) != null) {
-            pw pwVar = hjc.h;
-            pw pwVar2 = hjc.f;
-            Runnable runnable = (Runnable) hjcVar.get();
-            if (runnable instanceof Thread) {
-                lvf lvfVar = new lvf(hjcVar);
-                lvf.a(lvfVar, Thread.currentThread());
-                if (hjcVar.compareAndSet(runnable, lvfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) hjcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark(thread);
+public abstract class gwf {
+    public static String a(e3f e3fVar) {
+        StringBuilder sb = new StringBuilder(e3fVar.k());
+        for (int i = 0; i < e3fVar.k(); i++) {
+            byte c = e3fVar.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                    } catch (Throwable th) {
-                        if (((Runnable) hjcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
+                    } else {
+                        sb.append("\\\\");
                     }
+                } else {
+                    sb.append("\\'");
                 }
+            } else {
+                sb.append("\\\"");
             }
         }
-        this.n = null;
-    }
-
-    @Override
-    public final void run() {
-        hjc hjcVar = this.n;
-        if (hjcVar != null) {
-            hjcVar.run();
-        }
-        this.n = null;
+        return sb.toString();
     }
 }

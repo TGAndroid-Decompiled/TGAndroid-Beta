@@ -24,7 +24,7 @@ class JniRawPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> implements
         if (j != 0) {
             return j;
         }
-        cub.b("Safe JNI Pointer violation: Attempted to use a JniRawPtr after it has already been released.");
+        w5c.h("Safe JNI Pointer violation: Attempted to use a JniRawPtr after it has already been released.");
         return 0L;
     }
 

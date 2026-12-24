@@ -1,17 +1,21 @@
 package defpackage;
+public abstract class um9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
 
-import android.os.Process;
-public final class um9 extends Thread {
-    public final byte a;
-
-    public um9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
     }
 
     @Override
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

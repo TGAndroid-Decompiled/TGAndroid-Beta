@@ -1,4 +1,7 @@
 package defpackage;
-public interface e5d {
-    void c(float f, float f2, int i);
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface e5d {
 }

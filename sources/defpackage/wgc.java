@@ -1,30 +1,42 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class wgc extends j1b {
-    public final ue3 V;
-    public final zgc W;
-
-    public wgc(zgc zgcVar, Context context) {
-        super(context);
-        this.W = zgcVar;
-        this.V = new ue3((byte) 9);
+public enum wgc extends rhc {
+    public wgc() {
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M = bm.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        n1b.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - M) - bm.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.q(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public final void c(bfc bfcVar, on1 on1Var) {
+        sec secVar = bfcVar.m;
+        boolean o = on1Var.o();
+        xgc xgcVar = rhc.t0;
+        if (o) {
+            secVar.s();
+            bfcVar.c = xgcVar;
+            return;
+        }
+        char d = on1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        secVar.s();
+                        secVar.e.append(d);
+                        bfcVar.c = xgcVar;
+                        return;
+                    }
+                    return;
+                }
+                bfcVar.l(this);
+                secVar.s();
+                bfcVar.j();
+                bfcVar.c = rhc.a;
+                return;
+            }
+            return;
+        }
+        bfcVar.m(this);
+        secVar.s();
+        secVar.e.append((char) 65533);
+        bfcVar.c = xgcVar;
     }
 }

@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class i84 extends c4 {
-    public static final Parcelable.Creator<i84> CREATOR = new psd((byte) 12);
-    public String a;
-    public String b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class i84 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public i84(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
-        if (obj instanceof i84) {
-            i84 i84Var = (i84) obj;
-            if (p9f.a(this.a, i84Var.a) && p9f.a(this.b, i84Var.b)) {
-                return true;
-            }
-        }
-        return false;
+        this.e = document;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.l(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    public i84(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

@@ -1,52 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class id4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final float a;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public interface id4 {
+    int B();
 
-    public id4(float f) {
-        this.a = f;
-    }
+    void C(byte[] bArr, jx8 jx8Var);
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= bm.M(10.0f);
-                fontMetricsInt.top -= bm.M(10.0f);
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = bm.M(10.0f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = bm.M(10.0f) + fontMetricsInt.bottom;
-            }
-        }
-    }
+    boolean J(String str, byte[] bArr);
 
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return bm.M(2.0f);
-    }
+    Map a(byte[] bArr);
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-    }
+    hd4 c();
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-        textPaint.setTextScaleX(1.0f);
-    }
+    void e(ew6 ew6Var);
 
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-    }
+    v05 g(byte[] bArr);
+
+    byte[] l();
+
+    void n(byte[] bArr, byte[] bArr2);
+
+    void p(byte[] bArr);
+
+    byte[] r(byte[] bArr, byte[] bArr2);
+
+    void release();
+
+    void t(byte[] bArr);
+
+    gd4 x(byte[] bArr, List list, int i, HashMap hashMap);
 }

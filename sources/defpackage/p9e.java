@@ -1,12 +1,18 @@
 package defpackage;
 
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class p9e {
-    public static String a(String str) {
-        if (str != null) {
-            return awb.e(new awb(str, (List) null));
+    public static final int a = 0;
+
+    static {
+        p9e.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        vi6.i("applicationId cannot be null");
-        return null;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

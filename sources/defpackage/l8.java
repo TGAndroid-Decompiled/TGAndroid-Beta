@@ -7,11 +7,11 @@ import android.widget.FrameLayout;
 public final class l8 extends FrameLayout {
     public final Drawable a;
 
-    public l8(int i, k0c k0cVar, Context context) {
+    public l8(int i, h8c h8cVar, Context context) {
         super(context);
-        int u0 = p0c.u0(i, k0cVar);
-        int u02 = p0c.u0(p0c.V6, k0cVar);
-        this.a = p0c.W0(getContext(), 2131231237, u02);
+        int u0 = l8c.u0(i, h8cVar);
+        int u02 = l8c.u0(l8c.V6, h8cVar);
+        this.a = l8c.X0(getContext(), 2131231238, u02);
         setBackgroundColor(u0);
     }
 
@@ -29,7 +29,7 @@ public final class l8 extends FrameLayout {
         setBackgroundColor(i);
     }
 
-    public l8(Context context, k0c k0cVar) {
-        this(p0c.B8, k0cVar, context);
+    public l8(Context context, h8c h8cVar) {
+        this(l8c.B8, h8cVar, context);
     }
 }

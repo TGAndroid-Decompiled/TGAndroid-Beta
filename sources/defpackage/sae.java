@@ -1,17 +1,48 @@
 package defpackage;
-public final class sae implements m08 {
-    public static final sae a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+import java.util.Iterator;
+import java.util.Map;
+public final class sae extends o8e {
+    public final transient a0e c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public sae(a0e a0eVar, Object[] objArr, int i) {
+        this.c = a0eVar;
+        this.d = objArr;
+        this.e = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final int c(Object[] objArr) {
+        return k().c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final v7e n() {
+        return new lae(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

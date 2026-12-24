@@ -1,17 +1,31 @@
 package defpackage;
-public final class pfe implements m08 {
-    public static final pfe a = new Object();
-
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class pfe {
+    public static final int a(tu tuVar, Object obj, int i) {
+        int i2 = tuVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = mx3.a(i2, i, tuVar.a);
+            if (a < 0 || q46.a(obj, tuVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && tuVar.a[i3] == i) {
+                if (q46.a(obj, tuVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && tuVar.a[i4] == i; i4--) {
+                if (q46.a(obj, tuVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            wh.b();
+            return 0;
+        }
     }
 }

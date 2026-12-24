@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zq6 implements RequestDelegate {
-    public final byte a;
-    public final or6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class zq6 extends c4 implements vv9 {
+    public static final Parcelable.Creator<zq6> CREATOR = new sxd((byte) 3);
+    public final Status a;
+    public final ar6 b;
 
-    public zq6(or6 or6Var, byte b) {
-        this.a = b;
-        this.b = or6Var;
+    public zq6(Status status, ar6 ar6Var) {
+        this.a = status;
+        this.b = ar6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        or6 or6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new xo6(or6Var, tL_error, (byte) 2));
-                return;
-            default:
-                bm.g3(new yq6(or6Var, tL_error, tLObject, (byte) 1));
-                return;
-        }
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 1, this.a, i);
+        umf.k(parcel, 2, this.b, i);
+        umf.s(parcel, r);
     }
 }

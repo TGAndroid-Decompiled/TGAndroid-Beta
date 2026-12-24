@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class g23 {
+public interface g23 extends i23 {
 }

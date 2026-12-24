@@ -1,30 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public final class aab implements awa {
-    public final byte a;
-    public final r75 b;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class aab implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final EditTextBoldCursor c;
+    public final ab8 d;
+    public final int[] e;
+    public final TextView f;
 
-    public aab(r75 r75Var, byte b) {
-        this.a = b;
-        this.b = r75Var;
+    public aab(int i, EditTextBoldCursor editTextBoldCursor, ab8 ab8Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = ab8Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
     @Override
-    public final void b(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        r75 r75Var = this.b;
-        switch (b) {
-            case 0:
-                bi9 bi9Var = (bi9) recyclerView;
-                dm0.a(bi9Var, canvas, rectF, bi9Var, r75Var);
-                return;
-            default:
-                bi9 bi9Var2 = (bi9) recyclerView;
-                dm0.a(bi9Var2, canvas, rectF, bi9Var2, r75Var);
-                return;
-        }
+    public final void afterTextChanged(android.text.Editable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aab.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

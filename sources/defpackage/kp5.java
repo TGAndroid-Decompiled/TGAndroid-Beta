@@ -1,13 +1,27 @@
 package defpackage;
 
-import java.util.Map;
-public final class kp5 extends ip5 {
-    public final int c;
-    public final Map d;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class kp5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    public kp5(int i, aa3 aa3Var, Map map) {
-        super(nu9.k(i, "Response code: "), aa3Var, 2004);
-        this.c = i;
-        this.d = map;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - cn.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), 1073741824));
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

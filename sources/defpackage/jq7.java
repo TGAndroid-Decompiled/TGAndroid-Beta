@@ -1,13 +1,21 @@
 package defpackage;
 
-import android.text.Layout;
-import android.view.View;
-public interface jq7 {
-    Layout a();
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_account_getSavedMusicIds;
+public final class jq7 {
+    public final int a;
+    public final HashSet b = new HashSet();
+    public boolean c;
+    public boolean d;
 
-    boolean e();
-
-    View f();
-
-    String g();
+    public jq7(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.c = true;
+            TLMethod_account_getSavedMusicIds tLMethod_account_getSavedMusicIds = new TLMethod_account_getSavedMusicIds();
+            tLMethod_account_getSavedMusicIds.hash = 0L;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getSavedMusicIds, new uk5(this, (byte) 12));
+        }
+    }
 }

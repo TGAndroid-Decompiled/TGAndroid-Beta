@@ -1,43 +1,27 @@
 package defpackage;
+public final class qg implements Runnable {
+    public final byte a;
+    public final vs7 b;
 
-import android.content.DialogInterface;
-public final class qg implements DialogInterface.OnDismissListener {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final Runnable c;
-
-    public qg(Runnable runnable, boolean[] zArr) {
-        this.c = runnable;
-        this.b = zArr;
+    public qg(vs7 vs7Var, byte b) {
+        this.a = b;
+        this.b = vs7Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        boolean[] zArr = this.b;
+        vs7 vs7Var = this.b;
         switch (b) {
             case 0:
-                if (runnable != null && zArr[0]) {
-                    runnable.run();
-                    return;
-                }
+                vs7Var.p(false);
+                return;
+            case 1:
+                vs7Var.p(false);
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+                vs7Var.p(true);
                 return;
         }
-    }
-
-    public qg(boolean[] zArr, Runnable runnable) {
-        this.b = zArr;
-        this.c = runnable;
     }
 }

@@ -1,57 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class z73 extends View implements h0c {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+public final class z73 implements OutcomeReceiver {
+    public final byte a = 1;
+    public final i73 b;
 
-    public z73(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(bm.M(24.0f));
-        textPaint2.setTextSize(bm.M(14.0f));
-        textPaint.setColor(p0c.v0(null, p0c.A6, false));
-        textPaint2.setColor(p0c.v0(null, p0c.B6, false));
+    public z73(i73 i73Var, a83 a83Var) {
+        this.b = i73Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        i73 i73Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((n4a) i73Var).b(o2f.a(createCredentialException.getMessage(), type));
+                return;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                i73Var.b(o2f.b(getCredentialException.getMessage(), type2));
+                return;
+        }
     }
 
-    @Override
-    public final void updateColors() {
-        this.a.setColor(p0c.v0(null, p0c.A6, false));
-        this.b.setColor(p0c.v0(null, p0c.B6, false));
-        invalidate();
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        i73 i73Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((n4a) i73Var).onResult(j4f.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                return;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                i73Var.onResult(new z45(b5f.a(type, data2)));
+                return;
+        }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public z73(n4a n4aVar, t63 t63Var, a83 a83Var) {
+        this.b = n4aVar;
     }
 }

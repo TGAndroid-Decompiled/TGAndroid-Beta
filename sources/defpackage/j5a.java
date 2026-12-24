@@ -1,6 +1,9 @@
 package defpackage;
-public interface j5a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
-
-    void onScrollProgress(int i, int i2, int i3, int i4);
+public final class j5a {
+    public volatile int a;
+    public volatile int b;
+    public volatile byte c;
+    public volatile boolean d;
+    public volatile float e;
+    public volatile float f;
 }

@@ -1,103 +1,144 @@
 package defpackage;
-public final class l1d implements Runnable {
-    public final byte a;
-    public final q1d b;
 
-    public l1d(q1d q1dVar, byte b) {
-        this.a = b;
-        this.b = q1dVar;
+import android.os.SystemClock;
+public final class l1d {
+    public final ab7 a;
+    public final f1d b;
+    public final g1d g;
+    public final vs4 h;
+    public long m;
+    public final o11 c = new o11();
+    public final js d = new js();
+    public final js e = new js();
+    public final s25 f = new s25(16);
+    public long i = -9223372036854775807L;
+    public l3d l = l3d.d;
+    public long j = -9223372036854775807L;
+    public long k = -9223372036854775807L;
+
+    public l1d(ab7 ab7Var, f1d f1dVar, g1d g1dVar, vs4 vs4Var) {
+        this.a = ab7Var;
+        this.b = f1dVar;
+        this.g = g1dVar;
+        this.h = vs4Var;
     }
 
-    @Override
-    public final void run() {
+    public final void a(long j, long j2) {
         boolean z;
-        String str;
-        byte b = this.a;
-        boolean z2 = true;
-        q1d q1dVar = this.b;
-        switch (b) {
-            case 0:
-                if (q1dVar.c == 3) {
-                    if (!q1dVar.b.c()) {
-                        q1dVar.l("draft gone", true);
-                        return;
-                    } else {
-                        bm.h3(this, 300L);
+        long j3;
+        ix4 ix4Var;
+        final ab7 ab7Var = this.a;
+        ek3 ek3Var = (ek3) ab7Var.c;
+        while (true) {
+            s25 s25Var = this.f;
+            if (s25Var.c == 0) {
+                return;
+            }
+            long f = s25Var.f();
+            Long l = (Long) this.e.n(f);
+            f1d f1dVar = this.b;
+            if (l != null && l.longValue() != this.m) {
+                this.m = l.longValue();
+                f1dVar.e(2);
+            }
+            vs4 vs4Var = this.h;
+            vs4Var.b(1000 * f);
+            long j4 = this.m;
+            long a = vs4Var.a();
+            long j5 = vs4Var.h;
+            f1d f1dVar2 = this.b;
+            o11 o11Var = this.c;
+            int a2 = f1dVar2.a(f, j, j2, j4, false, false, a, j5, o11Var);
+            if (a2 != 5 && a2 != 4) {
+                this.g.a(f, o11Var.a);
+            }
+            boolean z2 = true;
+            if (a2 != 0 && a2 != 1) {
+                if (a2 != 2 && a2 != 3) {
+                    if (a2 != 4) {
+                        if (a2 == 5) {
+                            return;
+                        }
+                        w5c.h(String.valueOf(a2));
                         return;
                     }
-                }
-                return;
-            case 1:
-                float[] fArr = q1dVar.Z;
-                if (q1dVar.c == 4) {
-                    if (q1dVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        if (fArr[2] > 0.5f) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (Math.abs(f - q1dVar.T) > 5.0E-4f || Math.abs(f2 - q1dVar.U) > 5.0E-4f || z != q1dVar.X) {
-                            if (z && !q1dVar.X) {
-                                q1dVar.V = q1dVar.T;
-                                q1dVar.W = q1dVar.U;
-                            }
-                            if (z != q1dVar.X) {
-                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
-                                if (z) {
-                                    str = "drag";
-                                } else {
-                                    str = "release";
-                                }
-                                sb.append(str);
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(q1dVar.S);
-                                sb.append(" frozen=");
-                                if (q1dVar.j0 == null) {
-                                    z2 = false;
-                                }
-                                sb.append(z2);
-                                zf4.b(sb.toString());
-                            }
-                            q1dVar.T = f;
-                            q1dVar.U = f2;
-                            q1dVar.X = z;
-                            q1dVar.r();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z3 : q1dVar.j(q1dVar.b(), q1dVar.T, q1dVar.U)) {
-                                    if (z3) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder m = nu9.m(i, "VoiceLive: field: trim applied, ", " of ");
-                                m.append(q1dVar.b().size());
-                                m.append(" words cut, text ");
-                                m.append(q1dVar.n.length());
-                                m.append(" chars");
-                                zf4.b(m.toString());
+                    this.j = f;
+                } else {
+                    this.j = f;
+                    s25Var.k();
+                    ek3Var.j.execute(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            ab7 ab7Var2 = ab7Var;
+                            switch (b) {
+                                case 0:
+                                    ((ek3) ab7Var2.c).i.onFirstFrameRendered();
+                                    return;
+                                default:
+                                    ((ek3) ab7Var2.c).i.g0();
+                                    return;
                             }
                         }
-                    }
-                    bm.h3(this, 50L);
-                    return;
+                    });
+                    ((i3d) ek3Var.d.remove()).b();
                 }
-                return;
-            default:
-                if (q1dVar.c != 0) {
-                    q1dVar.v();
-                    if (q1dVar.c != 0) {
-                        bm.h3(this, 250L);
-                        return;
-                    }
-                    return;
+            } else {
+                this.j = f;
+                if (a2 == 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                return;
+                long k = s25Var.k();
+                l3d l3dVar = (l3d) this.d.n(k);
+                if (l3dVar != null && !l3dVar.equals(l3d.d) && !l3dVar.equals(this.l)) {
+                    this.l = l3dVar;
+                    hx4 hx4Var = new hx4();
+                    hx4Var.z = l3dVar.a;
+                    hx4Var.A = l3dVar.b;
+                    hx4Var.s = zt7.n("video/raw");
+                    ab7Var.b = new ix4(hx4Var);
+                    ek3Var.j.execute(new dk3(ab7Var, l3dVar, (byte) 0));
+                }
+                if (z) {
+                    j3 = System.nanoTime();
+                } else {
+                    j3 = o11Var.b;
+                }
+                long j6 = j3;
+                if (f1dVar.e == 3) {
+                    z2 = false;
+                }
+                f1dVar.e = 3;
+                f1dVar.k.getClass();
+                f1dVar.g = ayc.X(SystemClock.elapsedRealtime());
+                if (z2 && ek3Var.f != null) {
+                    ek3Var.j.execute(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            ab7 ab7Var2 = ab7Var;
+                            switch (b) {
+                                case 0:
+                                    ((ek3) ab7Var2.c).i.onFirstFrameRendered();
+                                    return;
+                                default:
+                                    ((ek3) ab7Var2.c).i.g0();
+                                    return;
+                            }
+                        }
+                    });
+                }
+                ix4 ix4Var2 = (ix4) ab7Var.b;
+                if (ix4Var2 == null) {
+                    ix4Var = new ix4(new hx4());
+                } else {
+                    ix4Var = ix4Var2;
+                }
+                ek3Var.k.a(k, j6, ix4Var, null);
+                ((i3d) ek3Var.d.remove()).a(j6);
+            }
         }
     }
 }

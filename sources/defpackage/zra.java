@@ -1,40 +1,24 @@
 package defpackage;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class zra implements sh9 {
-    public final qra a;
-    public final kua b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class zra implements View.OnClickListener {
+    public final h22 a;
+    public final TLRPC.TL_authorization b;
+    public final bsa c;
 
-    public zra(kua kuaVar, qra qraVar) {
-        this.b = kuaVar;
-        this.a = qraVar;
+    public zra(bsa bsaVar, h22 h22Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = bsaVar;
+        this.a = h22Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final boolean mo14f(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zra.mo14f(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void g() {
-        e eVar = this.b.h1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
-        }
-    }
-
-    @Override
-    public final void m(float f) {
-        e eVar = this.b.h1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
-        }
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

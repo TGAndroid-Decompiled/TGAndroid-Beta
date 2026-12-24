@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.view.View;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 public final class t2d implements Runnable {
     public final byte a;
-    public final x2d b;
+    public final VideoPlayerRewinder b;
 
-    public t2d(x2d x2dVar, byte b) {
+    public t2d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
         this.a = b;
-        this.b = x2dVar;
+        this.b = videoPlayerRewinder;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        x2d x2dVar = this.b;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
         switch (b) {
             case 0:
-                li2 li2Var = x2dVar.a;
-                if (li2Var.getParent() instanceof View) {
-                    ((View) li2Var.getParent()).invalidate();
-                    return;
-                }
+                VideoPlayerRewinder.a(videoPlayerRewinder);
                 return;
             default:
-                x2dVar.v();
+                VideoPlayerRewinder.b(videoPlayerRewinder);
                 return;
         }
     }

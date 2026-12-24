@@ -1,71 +1,56 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-public final class ct6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public ep5 b = new ep5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+import org.telegram.messenger.Utilities;
+public final class ct6 implements Runnable {
+    public final byte a;
+    public final ft6 b;
 
-    public ct6(rof rofVar, bm2 bm2Var) {
+    public ct6(ft6 ft6Var, byte b) {
+        this.a = b;
+        this.b = ft6Var;
     }
 
-    public static Map a(x6c x6cVar) {
-        boolean z;
-        pz pzVar = x6cVar.m;
-        int i = pzVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < pzVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    String str = pzVar.c[i2];
-                    String str2 = pzVar.b[i2];
-                    if (str == null) {
-                        str = "";
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = 1;
+        ft6 ft6Var = this.b;
+        switch (b) {
+            case 0:
+                n7 n7Var = ft6Var.c;
+                n7Var.requestFocus();
+                String str = ft6Var.O;
+                if (str != null && str.length() > 1) {
+                    String obj = n7Var.getText().toString();
+                    int length = obj.length();
+                    int i2 = 0;
+                    while (i2 < length && obj.charAt(i2) <= ' ') {
+                        i2++;
                     }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = pzVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            vi6.i("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        vi6.i("Object must not be null");
-                        return null;
+                    int length2 = ft6Var.O.length() + i2;
+                    if (length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') {
+                        i = 0;
                     }
-                } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
+                    n7Var.setSelection(Utilities.j(length2 + i, obj.length(), 0), n7Var.getText().length());
+                    return;
                 }
-            }
-        } else {
-            return Collections.EMPTY_MAP;
+                n7Var.setSelection(0, n7Var.getText().length());
+                return;
+            case 1:
+                ft6Var.p(true);
+                return;
+            case 2:
+                ft6Var.n(false);
+                return;
+            default:
+                n7 n7Var2 = ft6Var.c;
+                if (n7Var2 != null) {
+                    n7Var2.requestFocus();
+                    n7Var2.setSelection(n7Var2.length());
+                    cn.I3(n7Var2);
+                    return;
+                }
+                return;
         }
-    }
-
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ct6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

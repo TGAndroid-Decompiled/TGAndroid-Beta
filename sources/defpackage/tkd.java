@@ -1,18 +1,27 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface tkd {
-    void a();
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class tkd extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    th0 b(th0 th0Var);
+    public final String a() {
+        boolean a = ukd.a();
+        float f = this.d;
+        if (a) {
+            return Math.round(f) + "°C";
+        }
+        return xyb.i(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    }
 
-    void d(Bundle bundle);
-
-    void i(int i);
-
-    boolean p();
-
-    void q(kv2 kv2Var, ap apVar, boolean z);
-
-    void r();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
+    }
 }

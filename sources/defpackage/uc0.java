@@ -1,39 +1,40 @@
 package defpackage;
+public final class uc0 {
+    public final String a;
+    public final String b;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class uc0 extends View {
-    public sc0 a;
-    public final gn b;
-    public boolean c;
-    public boolean d;
-    public final u75 e;
-    public Drawable f;
-    public Drawable h;
-    public boolean n;
-    public Paint r;
-    public Paint s;
-    public boolean w;
-    public final xc0 x;
-
-    public uc0(xc0 xc0Var, Context context) {
-        super(context);
-        this.x = xc0Var;
-        gn gnVar = new gn(400L, bm.H);
-        this.b = gnVar;
-        this.e = new u75();
-        gnVar.a = this;
+    public uc0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            uod.j("Null version");
+            throw null;
+        }
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc0.onDraw(android.graphics.Canvas):void");
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof uc0) {
+                uc0 uc0Var = (uc0) obj;
+                if (this.a.equals(uc0Var.a) && this.b.equals(uc0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.P, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return y50.k(sb, this.b, "}");
     }
 }

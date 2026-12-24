@@ -1,281 +1,192 @@
 package defpackage;
 
-import android.graphics.Color;
-public abstract class v7e {
-    public static vm0 a(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 26);
-        vm0Var.f(385875968, 402653183);
-        vm0Var.e(385875968, 402653183);
-        vm0Var.d(285212672, 83886079);
-        float O = bm.O(2.0f);
-        float O2 = bm.O(0.33333334f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.4f);
-        float O4 = bm.O(0.4f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
-    }
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class v7e extends e7e implements List, RandomAccess, j$.util.List {
+    public static final j7e b = new j7e(eae.e, 0);
 
-    public static vm0 b(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new wm0(k0cVar, (byte) 0);
-        vm0Var.f(-1, 687865855);
-        vm0Var.e(-1, 352321535);
-        vm0Var.d(536870912, 0);
-        float O = bm.O(0.5f);
-        float O2 = bm.O(0.5f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static vm0 c(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 23);
-        float O = bm.O(0.5f);
-        float O2 = bm.O(0.5f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static boolean d(int i, k0c k0cVar) {
-        boolean o;
-        if (k0cVar != null) {
-            o = k0cVar.a();
-        } else {
-            o = p0c.I.o();
+    public static eae o(int i, Object[] objArr) {
+        if (i == 0) {
+            return eae.e;
         }
-        boolean f = hqa.f();
-        if (f && !o && pk7.u1(i).n4.T.f) {
-            f = false;
+        return new eae(i, objArr);
+    }
+
+    public static v7e p(List list) {
+        if (list instanceof e7e) {
+            v7e k = ((e7e) list).k();
+            if (k.l()) {
+                Object[] array = k.toArray(e7e.a);
+                return o(array.length, array);
+            }
+            return k;
         }
-        if (f && o && pk7.u1(i).n4.U.f) {
+        Object[] array2 = list.toArray();
+        int length = array2.length;
+        cuf.a(length, array2);
+        return o(length, array2);
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
+                        return true;
+                    }
+                    j7e listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
             return false;
         }
-        return f;
+        return true;
     }
 
-    public static vm0 e(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 13);
-        vm0Var.f(-1, 687865855);
-        vm0Var.e(-1, 352321535);
-        vm0Var.d(1073741824, 0);
-        float O = bm.O(3.6666667f);
-        float O2 = bm.O(0.6666667f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.5f);
-        float O4 = bm.O(0.5f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
-    }
-
-    public static vm0 f(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 15);
-        vm0Var.f(687865855, 687865855);
-        vm0Var.e(352321535, 352321535);
-        vm0Var.d(536870912, 0);
-        float O = bm.O(3.3333333f);
-        float O2 = bm.O(0.6666667f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(1.0f);
-        float O4 = bm.O(0.6666667f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
-    }
-
-    public static vm0 g(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 25);
-        vm0Var.f(285212672, 117440511);
-        vm0Var.e(536870912, 301989887);
-        vm0Var.d(536870912, 83886079);
-        float O = bm.O(2.667f);
-        float O2 = bm.O(0.85f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.4f);
-        float O4 = bm.O(0.4f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
-    }
-
-    public static vm0 h(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 14);
-        vm0Var.f(1157627903, 0);
-        vm0Var.e(587202559, 0);
-        vm0Var.d(939524096, 0);
-        vm0Var.n = bm.O(3.5f);
-        vm0Var.r = 0.0f;
-        float O = bm.O(0.6666667f);
-        float O2 = bm.O(0.6666667f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static vm0 i(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 12);
-        vm0Var.f(687865855, 687865855);
-        vm0Var.e(352321535, 352321535);
-        float O = bm.O(0.6666667f);
-        float O2 = bm.O(0.6666667f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static vm0 j(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 27);
-        vm0Var.f(-1, 553648127);
-        vm0Var.e(0, 553648127);
-        vm0Var.d(1207959552, 83886079);
-        vm0Var.n = bm.O(0.6666667f);
-        vm0Var.r = 0.0f;
-        float O = bm.O(0.67f);
-        float O2 = bm.O(0.67f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static vm0 k(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 24);
-        vm0Var.f(1157627903, 0);
-        vm0Var.e(587202559, 0);
-        vm0Var.d(637534208, 0);
-        vm0Var.n = bm.O(4.0f);
-        vm0Var.r = 0.0f;
-        float O = bm.O(0.6666667f);
-        float O2 = bm.O(0.6666667f);
-        vm0Var.f = O;
-        vm0Var.h = O2;
-        return vm0Var;
-    }
-
-    public static vm0 l(int i, int i2, k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new te(i, (byte) 2);
-        vm0Var.f(-1, 553648127);
-        vm0Var.e(-1, 352321535);
-        vm0Var.d(i2, 0);
-        float O = bm.O(8.0f);
-        float O2 = bm.O(2.3333333f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.55f);
-        float O4 = bm.O(0.55f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
-    }
-
-    public static vm0 m(k0c k0cVar) {
-        return l(p0c.U6, 372454195, k0cVar);
-    }
-
-    public static int n(float f, int i, int i2) {
-        float a = u7f.a(f, 0.0f, 1.0f);
-        if (a <= 0.0f) {
-            return 0;
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        if (a >= 1.0f) {
-            return Color.argb(255, Color.red(i2), Color.green(i2), Color.blue(i2));
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        int red = Color.red(i);
-        int green = Color.green(i);
-        int blue = Color.blue(i);
-        int red2 = Color.red(i2);
-        int green2 = Color.green(i2);
-        int blue2 = Color.blue(i2);
-        float f2 = 1.0f - a;
-        return Color.argb(u7f.b(Math.round(a * 255.0f), 0, 255), u7f.b(Math.round((red2 - (red * f2)) / a), 0, 255), u7f.b(Math.round((green2 - (green * f2)) / a), 0, 255), u7f.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
-    public static vm0 o(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 16);
-        vm0Var.f(285212672, 117440511);
-        vm0Var.e(536870912, 301989887);
-        vm0Var.d(536870912, 83886079);
-        float O = bm.O(2.667f);
-        float O2 = bm.O(0.85f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.4f);
-        float O4 = bm.O(0.4f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
-    public static xm0 p(k0c k0cVar) {
-        xm0 xm0Var = new xm0(k0cVar, k0cVar);
-        xm0Var.e = new wm0(k0cVar, (byte) 2);
-        xm0Var.f(-1, 553648127);
-        xm0Var.e(-1, 352321535);
-        xm0Var.d(536870912, 0);
-        float O = bm.O(0.55f);
-        float O2 = bm.O(0.55f);
-        xm0Var.f = O;
-        xm0Var.h = O2;
-        return xm0Var;
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    public static vm0 q(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 28);
-        vm0Var.f(0, 0);
-        vm0Var.e(0, 0);
-        vm0Var.d(0, 0);
-        vm0Var.n = 0.0f;
-        vm0Var.r = 0.0f;
-        vm0Var.f = 0.0f;
-        vm0Var.h = 0.0f;
-        return vm0Var;
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
     }
 
-    public static vm0 r(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new wm0(k0cVar, (byte) 1);
-        vm0Var.f(0, 0);
-        vm0Var.e(0, 0);
-        vm0Var.d(0, 0);
-        vm0Var.n = 0.0f;
-        vm0Var.r = 0.0f;
-        vm0Var.f = 0.0f;
-        vm0Var.h = 0.0f;
-        return vm0Var;
+    @Override
+    public v7e subList(int i, int i2) {
+        otf.c(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return eae.e;
+        }
+        return new q7e(this, i, i3);
     }
 
-    public static vm0 s(k0c k0cVar) {
-        vm0 vm0Var = new vm0(k0cVar);
-        vm0Var.e = new sz((byte) 17);
-        vm0Var.f(285212672, 117440511);
-        vm0Var.e(536870912, 301989887);
-        vm0Var.d(536870912, 83886079);
-        float O = bm.O(1.75f);
-        float O2 = bm.O(0.6f);
-        vm0Var.n = O;
-        vm0Var.r = O2;
-        float O3 = bm.O(0.4f);
-        float O4 = bm.O(0.4f);
-        vm0Var.f = O3;
-        vm0Var.h = O4;
-        return vm0Var;
+    @Override
+    public final j7e listIterator(int i) {
+        otf.b(i, size());
+        if (isEmpty()) {
+            return b;
+        }
+        return new j7e(this, i);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public final v7e k() {
+        return this;
     }
 }

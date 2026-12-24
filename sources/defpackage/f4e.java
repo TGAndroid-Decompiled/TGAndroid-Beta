@@ -1,9 +1,12 @@
 package defpackage;
-public abstract class f4e {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return gl1.b[c];
-        }
-        return (byte) 0;
+
+import java.util.concurrent.Callable;
+public final class f4e implements Callable {
+    public static final f4e a = new Object();
+
+    @Override
+    public final Object call() {
+        j5 j5Var = ku7.e;
+        return null;
     }
 }

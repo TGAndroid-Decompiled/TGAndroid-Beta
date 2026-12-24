@@ -1,47 +1,46 @@
 package defpackage;
 
-import android.webkit.GeolocationPermissions;
-public final class hw0 implements dw2 {
+import j$.util.function.Predicate$CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
+public final class hw0 implements Predicate {
     public final byte a;
-    public final nw0 b;
-    public final GeolocationPermissions.Callback c;
-    public final String d;
+    public final HashSet b;
 
-    public hw0(nw0 nw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
+    public hw0(HashSet hashSet, byte b) {
         this.a = b;
-        this.b = nw0Var;
-        this.c = callback;
-        this.d = str;
+        this.b = hashSet;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final boolean test(Object obj) {
+        boolean contains;
         byte b = this.a;
-        String str = this.d;
-        GeolocationPermissions.Callback callback = this.c;
-        nw0 nw0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        HashSet hashSet = this.b;
+        jw0 jw0Var = (jw0) obj;
         switch (b) {
             case 0:
-                if (nw0Var.a != null) {
-                    nw0Var.a = null;
-                    if (bool.booleanValue()) {
-                        hw0 hw0Var = new hw0(nw0Var, callback, str, (byte) 1);
-                        boolean z = vw0.R0;
-                        nw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, hw0Var);
-                        return;
-                    }
-                    callback.invoke(str, false, false);
-                    return;
-                }
-                return;
+                contains = hashSet.contains(Long.valueOf(jw0Var.b));
+                break;
             default:
-                callback.invoke(str, bool.booleanValue(), false);
-                if (bool.booleanValue()) {
-                    nw0Var.e.R.U = true;
-                    return;
-                }
-                return;
+                contains = hashSet.contains(Long.valueOf(jw0Var.b));
+                break;
         }
+        return !contains;
     }
 }

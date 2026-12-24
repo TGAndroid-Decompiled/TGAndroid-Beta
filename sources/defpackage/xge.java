@@ -1,17 +1,10 @@
 package defpackage;
-public final class xge implements m08 {
-    public static final xge a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
-    }
-
+import java.util.concurrent.TimeoutException;
+public final class xge extends TimeoutException {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

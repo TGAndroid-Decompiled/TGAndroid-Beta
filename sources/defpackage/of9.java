@@ -1,62 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class of9 extends FrameLayout {
-    public final e a;
-    public final View b;
-    public final boolean c;
-    public final fc7 d;
-    public final zv1 e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final float r;
-    public final float s;
-    public final float w;
-    public final vf9 x;
-    public final rf9 y;
+import java.util.Arrays;
+public final class of9 extends c4 {
+    public static final Parcelable.Creator<of9> CREATOR;
+    public final sf9 a;
+    public final e3f b;
+    public final ArrayList c;
 
-    public of9(rf9 rf9Var, Context context, e eVar, View view, boolean z, fc7 fc7Var, zv1 zv1Var, int i, int i2, boolean z2, float f, float f2, float f3, vf9 vf9Var) {
-        super(context);
-        this.y = rf9Var;
-        this.a = eVar;
-        this.b = view;
-        this.c = z;
-        this.d = fc7Var;
-        this.e = zv1Var;
-        this.f = i;
-        this.h = i2;
-        this.n = z2;
-        this.r = f;
-        this.s = f2;
-        this.w = f3;
-        this.x = vf9Var;
+    static {
+        dbe.y(2, wce.a, wce.b);
+        CREATOR = new sxd((byte) 27);
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.of9.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onAttachedToWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((qf9) arrayList.get(i)).a.H();
+    public of9(String str, byte[] bArr, ArrayList arrayList) {
+        e3f e3fVar = e3f.c;
+        e3f o = e3f.o(bArr.length, bArr);
+        zkf.h(str);
+        try {
+            this.a = sf9.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (rf9 e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onDetachedFromWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((qf9) arrayList.get(i)).a.J();
+    public final boolean equals(Object obj) {
+        if (obj instanceof of9) {
+            of9 of9Var = (of9) obj;
+            ArrayList arrayList = of9Var.c;
+            if (this.a.equals(of9Var.a) && tjf.a(this.b, of9Var.b)) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 == null) {
+                    if (arrayList == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String b = ehe.b(this.b.p());
+        return y50.k(xyb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        this.a.getClass();
+        umf.l(parcel, 2, "public-key");
+        umf.c(parcel, 3, this.b.p());
+        umf.p(parcel, 4, this.c);
+        umf.s(parcel, r);
     }
 }

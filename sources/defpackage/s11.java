@@ -1,594 +1,229 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public abstract class s11 {
-    public static vj2 a;
-    public static a57 b;
-    public static vja c;
-    public static String d;
-    public static WeakReference e;
-    public static Pattern f;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLES20;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import org.telegram.ui.PhotoViewer;
+public final class s11 implements q3d {
+    public int a;
+    public boolean b;
+    public Object c;
+    public Object d;
 
-    public static boolean A(String str) {
-        if (!j(str, false, true) && !str.matches("^(https://)?t\\.me/iv\\??(/.*|$)") && !str.matches("^(https://)?telegram\\.org/(blog|tour)(/.*|$)") && !str.matches("^(https://)?fragment\\.com(/.*|$)")) {
-            return false;
+    public s11(byte b) {
+        switch (b) {
+            case 3:
+                this.c = new Object();
+                this.d = new f5b(0);
+                return;
+            default:
+                this.c = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+                this.d = new float[4];
+                return;
         }
-        return true;
     }
 
-    public static String B(String str) {
-        String[] split;
-        String substring;
-        if (str == null) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder();
-        boolean z = true;
-        boolean z2 = false;
-        for (String str2 : str.split("&", -1)) {
-            int indexOf = str2.indexOf(61);
-            if (indexOf < 0) {
-                substring = str2;
+    public final ara a(cta ctaVar) {
+        ara araVar;
+        synchronized (this.c) {
+            int d = d();
+            araVar = new ara(d, ctaVar);
+            if (this.b) {
+                araVar.o();
             } else {
-                substring = str2.substring(0, indexOf);
+                ((ru) this.d).put(Integer.valueOf(d), araVar);
             }
-            int i = 0;
-            while (i < 4) {
-                String decode = Uri.decode(substring);
-                if (TextUtils.equals(decode, substring)) {
+        }
+        return araVar;
+    }
+
+    public final void b(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        Object obj = r3d.v0;
+        if (i == 2) {
+            Drawable[] drawableArr = PhotoViewer.i9;
+            photoViewer.o();
+            boolean z = true;
+            if (photoViewer.g2 == 1) {
+                photoViewer.m();
+                photoViewer.f8 = -1L;
+            }
+            lt8 lt8Var = photoViewer.j0;
+            if (lt8Var != null && lt8Var.y) {
+                z = lt8Var.K;
+            } else {
+                m2d m2dVar = photoViewer.J2;
+                if (m2dVar == null || !m2dVar.c0()) {
+                    z = false;
+                }
+            }
+            this.b = z;
+            if (z) {
+                photoViewer.K2 = false;
+                photoViewer.q1();
+                photoViewer.i0.invalidate();
+            }
+        }
+    }
+
+    public final void c(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        aq8 aq8Var = (aq8) this.c;
+        if (aq8Var != null) {
+            cn.r(aq8Var);
+            ((aq8) this.c).run();
+        }
+        Drawable[] drawableArr = PhotoViewer.i9;
+        photoViewer.o();
+        int i2 = photoViewer.g2;
+        if (i2 == 1 && photoViewer.D2 != null) {
+            Object obj = r3d.v0;
+            if (i == 2) {
+                photoViewer.m();
+                photoViewer.f8 = photoViewer.F8;
+                if (photoViewer.g8 == this.a) {
+                    photoViewer.p();
+                    return;
+                }
+                return;
+            }
+        }
+        if (i2 != 1 && !this.b) {
+            return;
+        }
+        photoViewer.K2 = false;
+        photoViewer.s1();
+    }
+
+    public final int d() {
+        int i;
+        synchronized (this.c) {
+            i = this.a;
+            this.a = i + 1;
+        }
+        return i;
+    }
+
+    public final void e(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.J2 == null) {
+            return;
+        }
+        if (photoViewer.g2 == 1) {
+            i(0);
+        }
+        g(f);
+    }
+
+    public final void f(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        m2d m2dVar = photoViewer.J2;
+        if (m2dVar == null) {
+            return;
+        }
+        if (m2dVar.c0()) {
+            photoViewer.K2 = false;
+            photoViewer.J2.f0();
+            photoViewer.i0.invalidate();
+        }
+        i(2);
+        g(f);
+        photoViewer.t3.h(false, 1.0f);
+        photoViewer.c8.setProgress(f);
+        photoViewer.Q2();
+    }
+
+    public final void g(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        this.a = (int) (photoViewer.s8 * f);
+        if (yxa.o() == 2) {
+            photoViewer.D1(this.a);
+            if (photoViewer.g2 == 1) {
+                long j = this.a;
+                photoViewer.h8 = j;
+                if (photoViewer.g8 != j) {
+                    photoViewer.g8 = -1L;
+                }
+            }
+            this.c = null;
+        } else if (((aq8) this.c) == null) {
+            aq8 aq8Var = new aq8(this, (byte) 2);
+            this.c = aq8Var;
+            cn.h3(aq8Var, 100L);
+        }
+    }
+
+    public final int h(float[] fArr) {
+        float[] fArr2 = (float[]) this.d;
+        ByteBuffer byteBuffer = (ByteBuffer) this.c;
+        if (this.a == 0) {
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i = iArr[0];
+            this.a = i;
+            GLES20.glBindTexture(3553, i);
+            GLES20.glTexParameteri(3553, 10241, 9728);
+            GLES20.glTexParameteri(3553, 10240, 9728);
+            GLES20.glTexParameteri(3553, 10242, 10497);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+        }
+        boolean z = this.b;
+        int i2 = 0;
+        while (true) {
+            if (z) {
+                if (i2 >= 4) {
                     break;
                 }
-                i++;
-                substring = decode;
-            }
-            while (substring.startsWith("?")) {
-                substring = substring.substring(1);
-            }
-            String lowerCase = substring.toLowerCase();
-            if (!lowerCase.startsWith("tgwebauth") && !lowerCase.equals("autologin_token")) {
-                if (!z) {
-                    sb.append('&');
-                }
-                sb.append(str2);
-                z = false;
-            } else {
-                z2 = true;
-            }
-        }
-        if (!z2) {
-            return null;
-        }
-        return sb.toString();
-    }
-
-    public static android.net.Uri C(android.net.Uri r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s11.C(android.net.Uri):android.net.Uri");
-    }
-
-    public static java.lang.String a(java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s11.a(java.lang.String):java.lang.String");
-    }
-
-    public static String b(String str) {
-        if (str.indexOf(37) >= 0) {
-            String decode = Uri.decode(str);
-            if (decode.indexOf(65533) < 0) {
-                StringBuilder sb = new StringBuilder(decode.length());
-                int i = 0;
-                while (i < decode.length()) {
-                    int codePointAt = decode.codePointAt(i);
-                    int charCount = Character.charCount(codePointAt);
-                    if (!Character.isISOControl(codePointAt) && Character.getType(codePointAt) != 16) {
-                        sb.append((CharSequence) decode, i, i + charCount);
-                    } else {
-                        sb.append(Uri.encode(decode.substring(i, i + charCount)));
-                    }
-                    i += charCount;
-                }
-                return sb.toString();
-            }
-        }
-        return str;
-    }
-
-    public static String c(String str) {
-        if (str != null && !TextUtils.isEmpty(str)) {
-            if (str.startsWith("@")) {
-                return str.substring(1);
-            }
-            if (str.startsWith("t.me/")) {
-                return str.substring(5);
-            }
-            if (str.startsWith("http://t.me/")) {
-                return str.substring(12);
-            }
-            if (str.startsWith("https://t.me/")) {
-                return str.substring(13);
-            }
-            Matcher matcher = LaunchActivity.H1.matcher(str);
-            if (matcher.find()) {
-                return matcher.group(1);
-            }
-        }
-        return null;
-    }
-
-    public static String d(String str, boolean z) {
-        String host;
-        if (str == null) {
-            return null;
-        }
-        try {
-            Uri parse = Uri.parse(str);
-            if (parse.getHost() == null) {
-                return str;
-            }
-            StringBuilder sb = new StringBuilder();
-            if (parse.getScheme() != null) {
-                sb.append(parse.getScheme());
-                sb.append("://");
-            }
-            if (parse.getEncodedUserInfo() != null) {
-                sb.append(parse.getEncodedUserInfo());
-                sb.append("@");
-            }
-            if (z) {
-                host = a(parse.getHost());
-            } else {
-                host = parse.getHost();
-            }
-            sb.append(host);
-            if (parse.getPort() != -1) {
-                sb.append(":");
-                sb.append(parse.getPort());
-            }
-            if (parse.getEncodedPath() != null) {
-                sb.append(b(parse.getEncodedPath()));
-            }
-            if (parse.getEncodedQuery() != null) {
-                sb.append("?");
-                sb.append(b(parse.getEncodedQuery()));
-            }
-            if (parse.getEncodedFragment() != null) {
-                sb.append("#");
-                sb.append(b(parse.getEncodedFragment()));
-            }
-            return sb.toString();
-        } catch (Exception e2) {
-            zf4.g(e2, false);
-            return str;
-        }
-    }
-
-    public static vj2 e() {
-        a57 a57Var = b;
-        vj2 vj2Var = null;
-        if (a57Var == null) {
-            a = null;
-        } else if (a == null) {
-            lif lifVar = new lif((byte) 14);
-            yp5 yp5Var = (yp5) a57Var.b;
-            f83 f83Var = new f83(lifVar);
-            try {
-                if (((wp5) yp5Var).a(f83Var)) {
-                    vj2Var = new vj2(f83Var, (ComponentName) a57Var.c, (byte) 20);
-                }
-            } catch (RemoteException unused) {
-            }
-            a = vj2Var;
-            new WeakReference(vj2Var);
-        }
-        return a;
-    }
-
-    public static boolean f(android.content.Context r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s11.f(android.content.Context, java.lang.String):boolean");
-    }
-
-    public static boolean g(Uri uri, boolean z, boolean[] zArr) {
-        String L0;
-        String str;
-        String str2;
-        String str3;
-        Typeface typeface = bm.a;
-        if (uri == null) {
-            L0 = null;
-        } else {
-            L0 = bm.L0(uri.toString(), false);
-        }
-        String str4 = "";
-        if (L0 == null) {
-            str = "";
-        } else {
-            str = L0.toLowerCase();
-        }
-        if (pk7.u1(znc.t0).n4.Q3.f.contains(str)) {
-            if (zArr != null) {
-                zArr[0] = true;
-                return false;
-            }
-        } else {
-            Matcher matcher = LaunchActivity.H1.matcher(str);
-            if (matcher.find()) {
-                StringBuilder sb = new StringBuilder("https://t.me/");
-                sb.append(matcher.group(1));
-                if (TextUtils.isEmpty(uri.getPath())) {
-                    str2 = "";
+                if (fArr2[i2] == fArr[i2]) {
+                    z = true;
                 } else {
-                    str2 = "/" + uri.getPath();
+                    z = false;
                 }
-                sb.append(str2);
-                if (TextUtils.isEmpty(uri.getQuery())) {
-                    str3 = "";
-                } else {
-                    str3 = "?" + uri.getQuery();
-                }
-                sb.append(str3);
-                uri = Uri.parse(sb.toString());
-                String host = uri.getHost();
-                if (host != null) {
-                    str4 = host.toLowerCase();
-                }
-                str = str4;
-            }
-            if ("ton".equals(uri.getScheme())) {
-                try {
-                    List<ResolveInfo> queryIntentActivities = a.b.getPackageManager().queryIntentActivities(new Intent("android.intent.action.VIEW", uri), 0);
-                    if (queryIntentActivities != null) {
-                        if (queryIntentActivities.size() >= 1) {
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                return true;
-            }
-            if (!"tg".equals(uri.getScheme())) {
-                if ("telegram.dog".equals(str)) {
-                    String path = uri.getPath();
-                    if (path != null && path.length() > 1) {
-                        if (!z) {
-                            String lowerCase = path.substring(1).toLowerCase();
-                            if (lowerCase.startsWith("blog") || lowerCase.equals("iv") || lowerCase.startsWith("faq") || lowerCase.equals("apps") || lowerCase.startsWith("s/")) {
-                                if (zArr != null) {
-                                    zArr[0] = true;
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                } else if (!"telegram.me".equals(str) && !"t.me".equals(str)) {
-                    if ((!"telegram.org".equals(str) || uri.getPath() == null || !uri.getPath().startsWith("/blog/")) && (!z || (!str.endsWith("telegram.org") && !str.endsWith("telegra.ph") && !str.endsWith("telesco.pe")))) {
-                    }
-                } else {
-                    String path2 = uri.getPath();
-                    if (path2 != null && path2.length() > 1) {
-                        if (!z) {
-                            String lowerCase2 = path2.substring(1).toLowerCase();
-                            if (lowerCase2.equals("iv") || lowerCase2.startsWith("s/")) {
-                                if (zArr != null) {
-                                    zArr[0] = true;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean h(String str) {
-        return g(Uri.parse(str), false, null);
-    }
-
-    public static boolean i(String str) {
-        try {
-            return TextUtils.equals(bm.L0(str, false), pk7.u1(znc.t0).P2);
-        } catch (Exception e2) {
-            zf4.g(e2, true);
-            return false;
-        }
-    }
-
-    public static boolean j(String str, boolean z, boolean z2) {
-        String str2;
-        if (z) {
-            if (!str.equals("telegra.ph") && !str.equals("te.legra.ph") && !str.equals("graph.org")) {
-                return false;
-            }
-            return true;
-        }
-        StringBuilder sb = new StringBuilder("^(https");
-        if (z2) {
-            str2 = "";
-        } else {
-            str2 = "?";
-        }
-        sb.append(str2);
-        sb.append("://)?(te\\.?legra\\.ph|graph\\.org)(/.*|$)");
-        return str.matches(sb.toString());
-    }
-
-    public static boolean k(String str) {
-        String L0 = bm.L0(str, true);
-        if (L0 != null && (L0.endsWith(".ton") || L0.endsWith(".adnl"))) {
-            return true;
-        }
-        Uri parse = Uri.parse(str);
-        if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("tonsite")) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(String str) {
-        boolean matches;
-        if (f == null) {
-            f = Pattern.compile("^[a-zA-Z0-9\\-\\_\\.]+\\.[a-zA-Z0-9\\-\\_]+$");
-        }
-        String L0 = bm.L0(str, true);
-        if (L0 != null && (L0.endsWith(".ton") || L0.endsWith(".adnl"))) {
-            matches = f.matcher(L0).matches();
-        } else {
-            Uri parse = Uri.parse(str);
-            if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("tonsite")) {
-                matches = f.matcher(parse.getScheme()).matches();
+                i2++;
             } else {
-                return false;
+                System.arraycopy(fArr, 0, fArr2, 0, 4);
+                byteBuffer.position(0);
+                for (int i3 = 0; i3 < 512; i3++) {
+                    int max = Math.max(0, Math.min(65535, Math.round(i7a.b(i3, fArr) * 2.0f * 65535.0f)));
+                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & 255)).put((byte) 0).put((byte) -1);
+                }
+                byteBuffer.position(0);
+                GLES20.glBindTexture(3553, this.a);
+                GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.c);
+                this.b = true;
             }
         }
-        return !matches;
+        return this.a;
     }
 
-    public static boolean m(Context context, String str, boolean z, boolean z2, r11 r11Var) {
-        LaunchActivity launchActivity;
-        if (str != null) {
-            if (bm.X(context) instanceof LaunchActivity) {
-                launchActivity = (LaunchActivity) bm.X(context);
-            } else {
-                launchActivity = LaunchActivity.L1;
-                if (launchActivity == null) {
-                    return false;
-                }
-            }
-            if (launchActivity != null) {
-                Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str));
-                intent.setComponent(new ComponentName(context.getPackageName(), LaunchActivity.class.getName()));
-                intent.putExtra("create_new_tab", true);
-                intent.putExtra("com.android.browser.application_id", context.getPackageName());
-                intent.putExtra("force_not_internal_apps", z);
-                intent.putExtra("force_request", z2);
-                launchActivity.g0(intent, r11Var);
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean n(android.content.Context r6, java.lang.String r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s11.n(android.content.Context, java.lang.String, boolean):boolean");
-    }
-
-    public static boolean o(Context context, String str, boolean z, String str2) {
-        Intent intent;
-        if (str != null) {
-            be4.h.V(str);
-            try {
-                Uri parse = Uri.parse(str);
-                if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent")) {
-                    if (z) {
-                        intent = Intent.parseUri(parse.toString(), 1);
-                        intent.addCategory("android.intent.category.BROWSABLE");
-                        intent.setComponent(null);
-                        Intent selector = intent.getSelector();
-                        if (selector != null) {
-                            selector.addCategory("android.intent.category.BROWSABLE");
-                            selector.setComponent(null);
-                        }
-                    }
-                } else {
-                    intent = new Intent("android.intent.action.VIEW", parse);
-                }
-                if (!TextUtils.isEmpty(str2)) {
-                    intent.setPackage(str2);
-                }
-                intent.putExtra("create_new_tab", true);
-                intent.putExtra("com.android.browser.application_id", context.getPackageName());
-                context.startActivity(intent);
-                return true;
-            } catch (Exception e2) {
-                zf4.g(e2, true);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public static void p(String str) {
-        dz0 P;
-        cz0 cz0Var;
-        String openURL;
-        m[] mVarArr;
-        m mVar;
-        be4.h.V(str);
-        LaunchActivity launchActivity = LaunchActivity.L1;
-        if (launchActivity != null && (P = launchActivity.P()) != null) {
-            if (!TextUtils.isEmpty(str)) {
-                ArrayList<cz0> tabs = P.getTabs();
-                for (int i = 0; i < tabs.size(); i++) {
-                    cz0Var = tabs.get(i);
-                    o oVar = cz0Var.J;
-                    if (oVar != null && !oVar.e0.isEmpty()) {
-                        Object h = o40.h(1, cz0Var.J.e0);
-                        if (h instanceof ww) {
-                            qw0 qw0Var = ((ww) h).b;
-                            if (qw0Var == null && (mVarArr = cz0Var.J.v0) != null && (mVar = mVarArr[0]) != null) {
-                                qw0Var = mVar.getWebView();
-                            }
-                            if (qw0Var != null) {
-                                if (qw0Var.canGoBack()) {
-                                    openURL = qw0Var.getUrl();
-                                } else {
-                                    openURL = qw0Var.getOpenURL();
-                                }
-                                if (TextUtils.equals(dz0.p(openURL), dz0.p(str))) {
-                                    P.e(cz0Var);
-                                    break;
-                                }
-                            } else {
-                                continue;
-                            }
+    public final void i(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.g2 == 1) {
+            if (i != 0) {
+                if (photoViewer.G1 != null) {
+                    if (photoViewer.c8.getLeftProgress() > photoViewer.G8 || photoViewer.c8.getRightProgress() < photoViewer.G8) {
+                        photoViewer.G1.setVideoThumbVisible(false);
+                        float f = photoViewer.s8 * 1000.0f;
+                        if (i == 1) {
+                            photoViewer.F8 = photoViewer.c8.getLeftProgress() * f;
                         } else {
-                            continue;
+                            photoViewer.F8 = photoViewer.c8.getRightProgress() * f;
                         }
+                        photoViewer.f8 = -1L;
+                        return;
                     }
+                    return;
                 }
-            }
-            cz0Var = null;
-            if (cz0Var != null) {
                 return;
             }
-        }
-        e T = LaunchActivity.T();
-        if (T != null) {
-            if (T.getArticleViewer() != null) {
-                T.getArticleViewer().L(null, null, null, str);
-                return;
-            } else if (T.getParentLayout() instanceof ActionBarLayout) {
-                T = ((ActionBarLayout) T.getParentLayout()).getSheetFragment();
-            }
-        }
-        if (T == null) {
-            return;
-        }
-        T.createArticleViewer(false).L(null, null, null, str);
-    }
-
-    public static void q(Activity activity, String str, boolean z) {
-        if (activity != null && str != null) {
-            r(activity, Uri.parse(str), z, true);
+            float progress = photoViewer.c8.getProgress();
+            photoViewer.G8 = progress;
+            photoViewer.F8 = photoViewer.s8 * 1000.0f * progress;
         }
     }
 
-    public static void r(Context context, Uri uri, boolean z, boolean z2) {
-        t(context, uri, z, z2, false, null, null, false, true, false, false);
-    }
-
-    public static void s(Context context, Uri uri, boolean z, boolean z2, r11 r11Var) {
-        t(context, uri, z, z2, false, r11Var, null, false, true, false, false);
-    }
-
-    public static void t(android.content.Context r18, android.net.Uri r19, boolean r20, boolean r21, boolean r22, defpackage.r11 r23, java.lang.String r24, boolean r25, boolean r26, boolean r27, boolean r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s11.t(android.content.Context, android.net.Uri, boolean, boolean, boolean, r11, java.lang.String, boolean, boolean, boolean, boolean):void");
-    }
-
-    public static void u(Context context, String str) {
-        if (str == null) {
-            return;
-        }
-        r(context, Uri.parse(str), true, true);
-    }
-
-    public static void v(LaunchActivity launchActivity, Uri uri) {
-        r(launchActivity, uri, true, true);
-    }
-
-    public static void w(Context context, String str, boolean z) {
-        if (str == null) {
-            return;
-        }
-        t(context, Uri.parse(str), false, true, false, null, null, false, false, false, z);
-    }
-
-    public static String x(Uri uri, String str, String str2, String str3, String str4) {
-        StringBuilder sb = new StringBuilder();
-        if (str == null) {
-            str = uri.getScheme();
-        }
-        if (str != null) {
-            sb.append(str);
-            sb.append("://");
-        }
-        if (str2 == null) {
-            if (uri.getEncodedUserInfo() != null) {
-                sb.append(uri.getEncodedUserInfo());
-                sb.append("@");
-            }
-        } else if (!TextUtils.isEmpty(str2)) {
-            sb.append(str2);
-            sb.append("@");
-        }
-        if (str3 == null) {
-            if (uri.getHost() != null) {
-                sb.append(uri.getHost());
-            }
-        } else {
-            sb.append(str3);
-        }
-        if (uri.getPort() != -1) {
-            sb.append(":");
-            sb.append(uri.getPort());
-        }
-        if (str4 != null) {
-            sb.append(str4);
-        } else if (uri.getEncodedPath() != null) {
-            sb.append(uri.getEncodedPath());
-        }
-        if (uri.getEncodedQuery() != null) {
-            sb.append("?");
-            sb.append(uri.getEncodedQuery());
-        }
-        if (uri.getEncodedFragment() != null) {
-            sb.append("#");
-            sb.append(uri.getEncodedFragment());
-        }
-        return sb.toString();
-    }
-
-    public static String y(Uri uri, String str) {
-        return x(uri, null, null, str, null);
-    }
-
-    public static void z(Activity activity) {
-        Activity activity2;
-        if (c == null) {
-            return;
-        }
-        WeakReference weakReference = e;
-        if (weakReference == null) {
-            activity2 = null;
-        } else {
-            activity2 = (Activity) weakReference.get();
-        }
-        if (activity2 == activity) {
-            e.clear();
-        }
-        try {
-            activity.unbindService(c);
-        } catch (Exception unused) {
-        }
-        b = null;
-        a = null;
+    public s11(PhotoViewer photoViewer) {
+        this.d = photoViewer;
     }
 }

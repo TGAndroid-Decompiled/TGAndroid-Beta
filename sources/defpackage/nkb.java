@@ -1,17 +1,7 @@
 package defpackage;
-
-import android.content.Context;
-public final class nkb extends md6 {
-    public final pkb u0;
-
-    public nkb(pkb pkbVar, Context context, float f) {
-        super(context, f);
-        this.u0 = pkbVar;
-    }
-
+public final class nkb extends th3 {
     @Override
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

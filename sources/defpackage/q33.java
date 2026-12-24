@@ -1,17 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class q33 {
-    public final Bundle a;
-    public final Bundle b;
-    public final j5 c;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+public final class q33 implements FilenameFilter {
+    public final byte a;
 
-    public q33(Bundle bundle, Bundle bundle2, j5 j5Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = j5Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public q33(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                if (!str.startsWith("event") || str.endsWith("_")) {
+                    return false;
+                }
+                return true;
+        }
     }
 }

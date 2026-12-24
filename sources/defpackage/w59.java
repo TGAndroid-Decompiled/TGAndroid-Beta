@@ -1,15 +1,13 @@
 package defpackage;
-public final class w59 implements vd {
-    public final b69 a;
-    public final String b;
-
-    public w59(b69 b69Var, String str) {
-        this.a = b69Var;
-        this.b = str;
-    }
+public final class w59 extends y13 {
+    public ul4 a;
+    public Object b;
+    public int c;
 
     @Override
-    public final void u(de deVar, int i) {
-        this.a.m0(this.b);
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return flf.a(null, null, this);
     }
 }

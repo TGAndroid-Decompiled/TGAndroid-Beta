@@ -1,58 +1,127 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class tn4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class tn4 extends oa {
+    public final un4 d;
 
-    public final boolean a() {
-        if (this.d > 15 && this.h == 0) {
-            return true;
-        }
-        return false;
+    public tn4(un4 un4Var) {
+        this.d = un4Var;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
+    @Override
+    public final boolean D(vp9 vp9Var) {
+        int i = vp9Var.f;
+        if (i != 8 && i != 7) {
+            return false;
+        }
+        return true;
+    }
+
+    public final zo9 F() {
+        return this.d.m1.getAdapter();
+    }
+
+    @Override
+    public final int b() {
+        return this.d.Y1.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((yn4) this.d.Y1.get(i)).a;
+    }
+
+    @Override
+    public final void f() {
+        F().f();
+    }
+
+    @Override
+    public final void g(int i) {
+        F().g(i + 1);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        F().j(i + 1, i2);
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        F().m(i + 1, i2);
+    }
+
+    @Override
+    public final void n(int i, int i2, Object obj) {
+        F().n(i + 1, i2, obj);
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        F().p(i + 1, i2);
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        F().q(i + 1, i2);
+    }
+
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        boolean z;
+        int i2;
+        int i3 = vp9Var.f;
+        View view = vp9Var.a;
+        ArrayList arrayList = this.d.Y1;
+        yn4 yn4Var = (yn4) arrayList.get(i);
+        int i4 = i + 1;
+        if (i4 < arrayList.size() && (i2 = ((yn4) arrayList.get(i4)).a) != 3 && i2 != 6) {
+            z = true;
         } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
-            boolean[] zArr = this.g;
-            if (i2 <= 0) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
-            }
+            z = false;
         }
-        this.d++;
-        this.c = j;
+        if (i3 == 7) {
+            ((ao4) view).e(yn4Var.m, z);
+        } else if (i3 != 6 && i3 != 3) {
+            if (i3 != 0 && i3 == 8) {
+                pn4 pn4Var = (pn4) view;
+                pn4Var.a.setText(xo6.M0(2131751637, null));
+                if (pn4Var.c != z) {
+                    pn4Var.c = z;
+                    pn4Var.setWillNotDraw(!z);
+                }
+            }
+        } else {
+            s5c s5cVar = (s5c) view;
+            if (i3 == 6) {
+                s5cVar.setFixedSize(0);
+                s5cVar.setText(yn4Var.d);
+                return;
+            }
+            s5cVar.setFixedSize(12);
+            s5cVar.setText("");
+        }
     }
 
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View s5cVar;
+        un4 un4Var = this.d;
+        if (i == 8) {
+            s5cVar = new pn4(un4Var.getContext());
+            n9c.h(l8c.b5, null, s5cVar);
+        } else if (i == 7) {
+            sn4 sn4Var = new sn4(this, un4Var.getContext(), un4Var.a, un4Var.S1.a);
+            n9c.h(l8c.b5, null, sn4Var);
+            s5cVar = sn4Var;
+        } else if (i != 6 && i != 3) {
+            s5cVar = new me(un4Var, un4Var.getContext());
+        } else {
+            s5cVar = new s5c(un4Var.getContext());
+            n9c.h(l8c.U6, null, s5cVar);
+        }
+        return new vp9(s5cVar);
     }
 }

@@ -1,27 +1,28 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class ev8 extends si9 {
+import android.animation.ValueAnimator;
+public final class ev8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final lv8 b;
+    public final gv8 b;
 
-    public ev8(lv8 lv8Var, byte b) {
+    public ev8(gv8 gv8Var, byte b) {
         this.a = b;
-        this.b = lv8Var;
+        this.b = gv8Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        lv8 lv8Var = this.b;
+        gv8 gv8Var = this.b;
         switch (b) {
             case 0:
-                lv8Var.b.invalidate();
-                lv8Var.z0();
+                gv8Var.getClass();
+                gv8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gv8Var.invalidate();
                 return;
             default:
-                lv8Var.b.invalidate();
-                lv8Var.z0();
+                gv8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gv8Var.invalidate();
                 return;
         }
     }

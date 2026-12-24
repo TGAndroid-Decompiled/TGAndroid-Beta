@@ -1,24 +1,8 @@
 package defpackage;
+public final class tz9 implements qw9 {
+    public final b0a a;
 
-import android.content.Context;
-import java.io.File;
-public final class tz9 {
-    public final Context a;
-    public final rx5 b;
-    public File c;
-    public vz9 d;
-    public a0a e;
-    public wz9 f;
-    public xz9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public pr4 k;
-    public vwb l;
-    public c45 m;
-
-    public tz9(Context context, rx5 rx5Var) {
-        this.a = context;
-        this.b = rx5Var;
+    public tz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 }

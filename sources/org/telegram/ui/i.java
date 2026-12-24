@@ -22,7 +22,7 @@ public final class i extends WebView {
             if (pageblockembed.allow_scrolling) {
                 requestDisallowInterceptTouchEvent(true);
             } else {
-                jVar.y.g0.requestDisallowInterceptTouchEvent(true);
+                jVar.y.j0.requestDisallowInterceptTouchEvent(true);
             }
         }
         return super.onTouchEvent(motionEvent);

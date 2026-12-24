@@ -1,20 +1,49 @@
 package defpackage;
-public final class ua9 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
 
-    public ua9(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_reorderStarGiftCollections;
+public final class ua9 implements Runnable {
+    public final byte a;
+    public final dza b;
+
+    public ua9(dza dzaVar, byte b) {
+        this.a = b;
+        this.b = dzaVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dza dzaVar = this.b;
+        switch (b) {
+            case 0:
+                ogb ogbVar = dzaVar.e;
+                ogbVar.getClass();
+                TLMethod_payments_reorderStarGiftCollections tLMethod_payments_reorderStarGiftCollections = new TLMethod_payments_reorderStarGiftCollections();
+                int i = ogbVar.a;
+                tLMethod_payments_reorderStarGiftCollections.peer = pq7.v1(i).m1(ogbVar.b);
+                ArrayList arrayList = ogbVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    tLMethod_payments_reorderStarGiftCollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
+                }
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_reorderStarGiftCollections, null);
+                ogbVar.j();
+                return;
+            case 1:
+                dzaVar.setReorderingCollections(true);
+                return;
+            case 2:
+                dzaVar.a();
+                return;
+            default:
+                dzaVar.s();
+                return;
+        }
     }
 }

@@ -1,36 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-public final class av4 implements Runnable {
-    public final byte a;
-    public final Activity b;
-    public final int c;
-    public final cv4 d;
-    public final String e;
-    public final k0c f;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class av4 extends ImageButton {
+    public final fv4 a;
 
-    public av4(Activity activity, int i, cv4 cv4Var, String str, k0c k0cVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = i;
-        this.d = cv4Var;
-        this.e = str;
-        this.f = k0cVar;
+    public av4(fv4 fv4Var, Context context) {
+        super(context);
+        this.a = fv4Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k0c k0cVar = this.f;
-                cv4 cv4Var = this.d;
-                epc.g(this.b, this.c, cv4Var, this.e, cv4Var.h1, k0cVar);
-                return;
-            default:
-                k0c k0cVar2 = this.f;
-                cv4 cv4Var2 = this.d;
-                epc.g(this.b, this.c, cv4Var2, this.e, cv4Var2.h1, k0cVar2);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,23 +1,30 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class zc4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
-
-    public zc4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+import java.io.InputStream;
+public final class zc4 extends vc4 {
+    public zc4(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            wo6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+        a((int) j);
+    }
+
+    public zc4(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

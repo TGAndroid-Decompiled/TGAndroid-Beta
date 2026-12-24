@@ -1,15 +1,48 @@
 package defpackage;
-public final class dx implements dw2 {
-    public final byte a;
-    public final Object b;
 
-    public dx(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
+import org.telegram.tgnet.tl.TL_iv;
+public final class dx extends HorizontalScrollView {
+    public final iv5 a;
+    public final fx b;
+
+    public dx(fx fxVar, Activity activity, iv5 iv5Var) {
+        super(activity);
+        this.b = fxVar;
+        this.a = iv5Var;
     }
 
     @Override
-    public final void accept(java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dx.accept(java.lang.Object):void");
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        fx fxVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        iv5 iv5Var = this.a;
+        if (iv5Var.d != null) {
+            iv5Var.d = null;
+            iv5Var.f = null;
+        }
+        fx fxVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = fxVar2.f;
+        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !fxVar2.n) {
+            dz dzVar = fxVar2.b;
+            if (dzVar != null) {
+                dzVar.L = i;
+            }
+            if (fxVar2.getParent() instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) fxVar2.getParent();
+                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                    View childAt = viewGroup.getChildAt(i5);
+                    if (childAt != fxVar2 && (childAt instanceof fx) && (pageblockpreformatted = (fxVar = (fx) childAt).f) != null && pageblockpreformatted.diff) {
+                        fxVar.n = true;
+                        fxVar.d.scrollTo(i, 0);
+                        fxVar.n = false;
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,3 +1,12 @@
 package defpackage;
-public interface lq2 {
+
+import java.util.Collection;
+public abstract class lq2 extends kq2 {
+    public static int c(Iterable iterable, int i) {
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            return ((Collection) iterable).size();
+        }
+        return i;
+    }
 }

@@ -1,73 +1,29 @@
 package defpackage;
+public final class gl0 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public long d = 0;
+    public long e;
+    public long f;
+    public long g;
+    public long h;
 
-import android.content.Context;
-import android.graphics.Point;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-public final class gl0 extends rxa {
-    public final Context r;
-    public final int s;
-
-    public gl0(Context context) {
-        super(new ic3[1], new el0[1]);
-        this.r = context;
-        this.s = -1;
+    public gl0(long j, long j2, long j3, long j4, long j5, long j6) {
+        this.a = j;
+        this.b = j2;
+        this.e = j3;
+        this.f = j4;
+        this.g = j5;
+        this.c = j6;
+        this.h = a(j2, 0L, j3, j4, j5, j6);
     }
 
-    @Override
-    public final kc3 g() {
-        return new el0(this);
-    }
-
-    @Override
-    public final String getName() {
-        return "BitmapFactoryImageDecoder";
-    }
-
-    @Override
-    public final gc3 i(ic3 ic3Var, kc3 kc3Var, boolean z) {
-        boolean z2;
-        el0 el0Var = (el0) kc3Var;
-        ByteBuffer byteBuffer = ic3Var.c;
-        byteBuffer.getClass();
-        vaf.p(byteBuffer.hasArray());
-        if (byteBuffer.arrayOffset() == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
+        if (j4 + 1 < j5 && j2 + 1 < j3) {
+            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
+            return ayc.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
         }
-        vaf.f(z2);
-        try {
-            int i = this.s;
-            if (i == -1) {
-                Context context = this.r;
-                if (context != null) {
-                    Point y = spc.y(context);
-                    int i2 = y.x;
-                    int i3 = y.y;
-                    is4 is4Var = ic3Var.a;
-                    if (is4Var != null) {
-                        int i4 = is4Var.V;
-                        if (i4 != -1) {
-                            i2 *= i4;
-                        }
-                        int i5 = is4Var.W;
-                        if (i5 != -1) {
-                            i3 *= i5;
-                        }
-                    }
-                    i = (Math.max(i2, i3) << 1) - 1;
-                } else {
-                    i = 4096;
-                }
-            }
-            el0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
-            el0Var.timeUs = ic3Var.e;
-            return null;
-        } catch (p88 e) {
-            return new Exception("Could not decode image data with BitmapFactory.", e);
-        } catch (IOException e2) {
-            return new Exception(e2);
-        }
+        return j4;
     }
 }

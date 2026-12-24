@@ -1,51 +1,42 @@
 package defpackage;
+public abstract class ot5 implements Comparable {
+    public final String a;
+    public final nt5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final dy3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-import java.util.ArrayList;
-public final class ot5 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
-    public final boolean d;
-
-    public ot5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public ot5(String str, nt5 nt5Var, long j, int i, long j2, dy3 dy3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = nt5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = dy3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                xw7.f(i).k(142, str, Boolean.valueOf(z));
-                return;
-            default:
-                wed wedVar = (wed) zed.a.get(str);
-                if (wedVar != null && wedVar.v != null) {
-                    if (zed.g.contains(wedVar)) {
-                        wedVar.M = i;
-                        wedVar.v.m(i);
-                        return;
-                    }
-                    wedVar.M = i;
-                    wedVar.N = z;
-                    ArrayList arrayList = zed.f;
-                    arrayList.remove(wedVar);
-                    arrayList.add(wedVar);
-                    zed.o();
-                    return;
-                }
-                return;
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-    }
-
-    public ot5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+        if (j < l.longValue()) {
+            return -1;
+        }
+        return 0;
     }
 }

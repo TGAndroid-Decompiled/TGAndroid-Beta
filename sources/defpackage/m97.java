@@ -1,114 +1,167 @@
 package defpackage;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class m97 extends BaseAdapter {
-    public final p97 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+import java.util.List;
+public final class m97 implements q93 {
+    public ArrayList a;
 
-    public m97(p97 p97Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = p97Var;
-        this.f = i;
-        a();
+    public m97(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new ArrayList();
+                return;
+            default:
+                this.a = new ArrayList();
+                return;
+        }
     }
 
-    public final void a() {
-        p97 p97Var = this.a;
-        t97 t97Var = p97Var.v;
-        if (t97Var != null) {
-            p97Var.i();
-            ArrayList arrayList = p97Var.j;
+    @Override
+    public final long a(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j < ((r93) arrayList.get(0)).b) {
+                return ((r93) arrayList.get(0)).b;
+            }
+            for (int i = 1; i < arrayList.size(); i++) {
+                long j2 = ((r93) arrayList.get(i)).b;
+                if (j < j2) {
+                    long j3 = ((r93) arrayList.get(i - 1)).d;
+                    if (j3 != -9223372036854775807L && j3 > j && j3 < j2) {
+                        return j3;
+                    }
+                    return j2;
+                }
+            }
+            long j4 = ((r93) xef.c(arrayList)).d;
+            if (j4 != -9223372036854775807L && j < j4) {
+                return j4;
+            }
+            return Long.MIN_VALUE;
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final boolean b(defpackage.r93 r10, long r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m97.b(r93, long):boolean");
+    }
+
+    @Override
+    public final b16 c(long j) {
+        int h = h(j);
+        if (h == 0) {
+            bw4 bw4Var = b16.b;
+            return zq9.e;
+        }
+        r93 r93Var = (r93) this.a.get(h - 1);
+        long j2 = r93Var.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            bw4 bw4Var2 = b16.b;
+            return zq9.e;
+        }
+        return r93Var.a;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty() || j < ((r93) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((r93) arrayList.get(i)).b;
+            int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+            if (i2 == 0) {
+                return j2;
+            }
+            if (i2 < 0) {
+                r93 r93Var = (r93) arrayList.get(i - 1);
+                long j3 = r93Var.d;
+                if (j3 != -9223372036854775807L && j3 <= j) {
+                    return j3;
+                }
+                return r93Var.b;
+            }
+        }
+        r93 r93Var2 = (r93) xef.c(arrayList);
+        long j4 = r93Var2.d;
+        if (j4 != -9223372036854775807L && j >= j4) {
+            return j4;
+        }
+        return r93Var2.b;
+    }
+
+    @Override
+    public final void e(long j) {
+        ArrayList arrayList = this.a;
+        int h = h(j);
+        if (h == 0) {
+            return;
+        }
+        long j2 = ((r93) arrayList.get(h - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            h--;
+        }
+        arrayList.subList(0, h).clear();
+    }
+
+    public final void f(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
             int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((t97) arrayList.get(i)) == t97Var) {
-                    this.b = i;
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                if (str != null) {
+                    ArrayList arrayList2 = this.a;
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                        this.a = arrayList2;
+                    }
+                    if (!arrayList2.contains(str)) {
+                        this.a.add(str);
+                    }
+                } else {
+                    wo6.j("category must not be null");
                     return;
                 }
             }
         }
-        this.b = -1;
     }
 
-    @Override
-    public final t97 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
+    public final n97 g() {
+        if (this.a == null) {
+            return n97.c;
         }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (t97) l.get(i);
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new n97(bundle, this.a);
     }
 
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
+    public final int h(long j) {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (j < ((r93) arrayList.get(i)).b) {
+                return i;
+            }
         }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
+        return arrayList.size();
     }
 
-    @Override
-    public final long getItemId(int i) {
-        return i;
+    public final synchronized List i() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
     }
 
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        la7 la7Var = (la7) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        la7Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    public m97(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

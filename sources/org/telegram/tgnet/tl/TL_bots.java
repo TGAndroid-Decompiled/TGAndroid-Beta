@@ -153,7 +153,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -221,7 +221,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt32(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
         }
 
         @Override
@@ -240,7 +240,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
         }
 
         @Override
@@ -259,7 +259,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
             this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -294,7 +294,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -349,7 +349,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -410,7 +410,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -465,7 +465,7 @@ public class TL_bots {
             this.version = inputSerializedData.readInt32(z);
             inputSerializedData.readString(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new w1c((byte) 19), z);
         }
 
         @Override
@@ -709,7 +709,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 byte[] readByteArray = inputSerializedData.readByteArray(z);
                 this.placeholder_path = readByteArray;
-                this.placeholder_svg_path = usb.b(usb.a(readByteArray));
+                this.placeholder_svg_path = r0c.b(r0c.a(readByteArray));
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.background_color = inputSerializedData.readInt32(z);
@@ -853,7 +853,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -884,7 +884,7 @@ public class TL_bots {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.media = Vector.deserialize(inputSerializedData, new aub((byte) 12), z);
+            this.media = Vector.deserialize(inputSerializedData, new w1c((byte) 20), z);
             this.lang_codes = Vector.deserializeString(inputSerializedData, z);
         }
 

@@ -1,37 +1,42 @@
 package defpackage;
+public abstract class x1 {
+    public boolean b(in0 in0Var) {
+        return this instanceof mn0;
+    }
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class x1 implements Parcelable {
-    public final Parcelable a;
-    public static final v1 b = new x1();
-    public static final Parcelable.Creator<x1> CREATOR = new w1((byte) 0);
+    public boolean c() {
+        return this instanceof l2c;
+    }
 
-    public x1(Parcelable parcelable) {
-        if (parcelable != null) {
-            this.a = parcelable == b ? null : parcelable;
-        } else {
-            vi6.i("superState must not be null");
-            throw null;
+    public abstract in0 e();
+
+    public boolean f() {
+        return this instanceof mn0;
+    }
+
+    public hp2 h(iw3 iw3Var) {
+        char charAt;
+        int i = iw3Var.e;
+        String str = iw3Var.a;
+        if (iw3Var.g < 4 && i < str.length() && str.charAt(i) == '>') {
+            int i2 = iw3Var.c + iw3Var.g;
+            int i3 = i2 + 1;
+            String str2 = iw3Var.a;
+            int i4 = i + 1;
+            if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
+                i3 = i2 + 2;
+            }
+            return new hp2(-1, i3, false);
         }
+        return null;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public void d() {
     }
 
-    @Override
-    public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.a, i);
+    public void a(CharSequence charSequence) {
     }
 
-    public x1() {
-        this.a = null;
-    }
-
-    public x1(Parcel parcel, ClassLoader classLoader) {
-        Parcelable readParcelable = parcel.readParcelable(classLoader);
-        this.a = readParcelable == null ? b : readParcelable;
+    public void g(h26 h26Var) {
     }
 }

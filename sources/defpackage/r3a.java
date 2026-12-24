@@ -1,968 +1,344 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.io.EOFException;
-public class r3a implements wec {
-    public boolean C;
-    public is4 D;
-    public is4 E;
-    public long F;
-    public boolean H;
-    public long I;
-    public boolean J;
-    public final n3a a;
-    public final qu3 d;
-    public final nu3 e;
-    public q3a f;
-    public is4 g;
-    public ku3 h;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean z;
-    public final cf1 b = new Object();
-    public int i = 1000;
-    public long[] j = new long[1000];
-    public long[] k = new long[1000];
-    public long[] n = new long[1000];
-    public int[] m = new int[1000];
-    public int[] l = new int[1000];
-    public vec[] o = new vec[1000];
-    public final kq c = new kq(new d0a((byte) 19));
-    public long t = Long.MIN_VALUE;
-    public long v = Long.MIN_VALUE;
-    public long w = Long.MIN_VALUE;
-    public boolean B = true;
-    public boolean A = true;
-    public boolean G = true;
-    public long u = Long.MIN_VALUE;
-    public int x = -1;
-    public int y = -1;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_iv;
+public final class r3a implements ox9 {
+    public final w3a a;
 
-    public r3a(ue3 ue3Var, qu3 qu3Var, nu3 nu3Var) {
-        this.d = qu3Var;
-        this.e = nu3Var;
-        this.a = new n3a(ue3Var);
+    public r3a(w3a w3aVar) {
+        this.a = w3aVar;
     }
 
-    public final synchronized boolean A(boolean z) {
-        boolean z2;
-        is4 is4Var;
-        boolean z3;
-        int v = v();
-        int i = this.x;
-        boolean z4 = true;
-        if (i != -1 && v >= i) {
-            return true;
-        }
-        if (this.s != this.p) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            if (i == -1 && this.y != -1 && v() >= this.y) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z3) {
-                if (((p3a) this.c.l(v)).a != this.g) {
-                    return true;
-                }
-                return B(w(this.s));
-            }
-        }
-        if (!z && !this.z && ((is4Var = this.E) == null || is4Var == this.g)) {
-            z4 = false;
-        }
-        return z4;
-    }
-
-    public final boolean B(int i) {
-        ku3 ku3Var = this.h;
-        if (ku3Var != null && ku3Var.e() != 4) {
-            if ((this.m[i] & 1073741824) != 0 || !this.h.b()) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void C() {
-        ku3 ku3Var = this.h;
-        if (ku3Var != null && ku3Var.e() == 1) {
-            ju3 g = this.h.g();
-            g.getClass();
-            throw g;
-        }
-    }
-
-    public final void D(is4 is4Var, fn4 fn4Var) {
-        iu3 iu3Var;
+    @Override
+    public final void F1(px9 px9Var) {
+        int length;
+        SpannableStringBuilder spannableStringBuilder;
         boolean z;
-        is4 is4Var2;
-        is4 is4Var3 = this.g;
-        if (is4Var3 == null) {
-            z = true;
-            iu3Var = null;
-        } else {
-            iu3Var = is4Var3.x;
-            z = false;
-        }
-        this.g = is4Var;
-        iu3 iu3Var2 = is4Var.x;
-        qu3 qu3Var = this.d;
-        if (qu3Var != null) {
-            int v = qu3Var.v(is4Var);
-            hs4 a = is4Var.a();
-            a.W = v;
-            is4Var2 = new is4(a);
-        } else {
-            is4Var2 = is4Var;
-        }
-        fn4Var.c = is4Var2;
-        fn4Var.b = this.h;
-        if (qu3Var != null) {
-            if (z || !Objects.equals(iu3Var, iu3Var2)) {
-                ku3 ku3Var = this.h;
-                nu3 nu3Var = this.e;
-                ku3 c = qu3Var.c(nu3Var, is4Var);
-                this.h = c;
-                fn4Var.b = c;
-                if (ku3Var != null) {
-                    ku3Var.c(nu3Var);
-                }
-            }
-        }
-    }
-
-    public final synchronized long E() {
-        boolean z;
-        long j;
-        int w = w(this.s);
-        if (this.s != this.p) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            j = this.j[w];
-        } else {
-            j = this.F;
-        }
-        return j;
-    }
-
-    public final int F(fn4 fn4Var, ic3 ic3Var, int i, boolean z) {
         boolean z2;
-        boolean z3;
-        boolean z4;
-        int i2;
-        boolean z5;
-        boolean z6 = false;
-        if ((i & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        cf1 cf1Var = this.b;
-        synchronized (this) {
-            ic3Var.d = false;
-            int v = v();
-            int i3 = this.x;
-            if (i3 != -1 && v >= i3) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (this.s != this.p) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            i2 = -5;
-            if (z4) {
-                if (i3 == -1 && this.y != -1 && v() >= this.y) {
-                    z5 = true;
-                } else {
-                    z5 = false;
+        byte b;
+        int i;
+        px9 editText;
+        Editable text;
+        w3a w3aVar = this.a;
+        if (w3aVar.H != null && w3aVar.y != null) {
+            String obj = px9Var.getText().toString();
+            ((lz9) w3aVar.H).a.s3.i(w3aVar, null);
+            String E = w3a.E(obj);
+            if (E != null) {
+                ArrayList a = xw9.a(E);
+                if (!a.isEmpty()) {
+                    w3aVar.C((xw9) a.get(0));
+                    return;
                 }
-                if (!z5 && !z3) {
-                    is4 is4Var = ((p3a) this.c.l(v)).a;
-                    if (!z2 && is4Var == this.g) {
-                        int w = w(this.s);
-                        if (!B(w)) {
-                            ic3Var.d = true;
-                            i2 = -3;
+            }
+            int p = w3a.p(px9Var.getText().toString());
+            if (p != 0) {
+                ((lz9) w3aVar.H).c(w3aVar.y, p);
+                return;
+            }
+            v3a q = w3a.q(w3aVar.y, px9Var.getText().toString());
+            if (q != null) {
+                ((lz9) w3aVar.H).d(w3aVar.y, q.a, q.b, q.c, q.d, q.e);
+            } else if ((w3aVar.y.b instanceof TL_iv.pageBlockPullquote) && w3aVar.f.length() > 0) {
+                w3aVar.f();
+            } else {
+                t3a t3aVar = w3aVar.H;
+                nn0 nn0Var = w3aVar.y;
+                b0a b0aVar = ((lz9) t3aVar).a;
+                ArrayList arrayList = b0aVar.A4;
+                suc sucVar = b0aVar.j3;
+                ArrayList arrayList2 = b0aVar.w3;
+                int indexOf = arrayList2.indexOf(nn0Var);
+                if (indexOf >= 0) {
+                    py9 py9Var = b0aVar.U3;
+                    if (py9Var != null) {
+                        py9Var.d();
+                    }
+                    View K1 = b0aVar.K1(nn0Var);
+                    boolean z3 = K1 instanceof w3a;
+                    if (z3) {
+                        px9 editText2 = ((w3a) K1).getEditText();
+                        Editable text2 = editText2.getText();
+                        length = editText2.getSelectionEnd();
+                        spannableStringBuilder = text2;
+                    } else {
+                        SpannableStringBuilder z4 = w3a.z(nn0Var.b);
+                        length = z4.length();
+                        spannableStringBuilder = z4;
+                    }
+                    if (length < 0 || length > spannableStringBuilder.length()) {
+                        length = spannableStringBuilder.length();
+                    }
+                    if (spannableStringBuilder.length() == 0) {
+                        if (!nn0Var.k.isEmpty()) {
+                            ArrayList arrayList3 = nn0Var.k;
+                            arrayList3.remove(arrayList3.size() - 1);
+                            b0aVar.B4();
+                            sucVar.O(false);
+                            py9 py9Var2 = b0aVar.U3;
+                            if (py9Var2 != null) {
+                                py9Var2.h();
+                            }
+                            b0aVar.post(new wy9(b0aVar, nn0Var, (byte) 27));
+                            return;
+                        } else if (nn0Var.c > 0) {
+                            b0aVar.x2(indexOf);
+                            b0aVar.B4();
+                            sucVar.O(false);
+                            py9 py9Var3 = b0aVar.U3;
+                            if (py9Var3 != null) {
+                                py9Var3.h();
+                            }
+                            b0aVar.post(new wy9(b0aVar, nn0Var, (byte) 28));
+                            return;
+                        }
+                    }
+                    CharSequence subSequence = spannableStringBuilder.subSequence(0, length);
+                    CharSequence subSequence2 = spannableStringBuilder.subSequence(length, spannableStringBuilder.length());
+                    TL_iv.PageBlock pageBlock = nn0Var.b;
+                    ArrayList arrayList4 = nn0Var.k;
+                    if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                        long a2 = zw9.a();
+                        TL_iv.RichText richText = ((TL_iv.pageBlockBlockquote) nn0Var.b).caption;
+                        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
+                            z = true;
+                            b0aVar.x3.put(Long.valueOf(a2), richText);
                         } else {
-                            ic3Var.setFlags(this.m[w]);
-                            if (this.s == this.p - 1 && (z || this.z)) {
-                                ic3Var.addFlag(536870912);
-                            }
-                            ic3Var.e = this.n[w];
-                            cf1Var.a = this.l[w];
-                            cf1Var.b = this.k[w];
-                            cf1Var.c = this.o[w];
-                            i2 = -4;
+                            z = true;
                         }
+                        arrayList4.add(Long.valueOf(a2));
+                        pageBlock = new TL_iv.pageBlockParagraph();
+                        nn0Var.b = pageBlock;
+                        z2 = z;
                     } else {
-                        D(is4Var, fn4Var);
+                        z = true;
+                        z2 = false;
                     }
-                }
-            }
-            if (!z && !this.z && !z3) {
-                is4 is4Var2 = this.E;
-                if (is4Var2 == null || (!z2 && is4Var2 == this.g)) {
-                    i2 = -3;
-                } else {
-                    D(is4Var2, fn4Var);
-                }
-            } else {
-                ic3Var.setFlags(4);
-                ic3Var.e = Long.MIN_VALUE;
-                i2 = -4;
-            }
-        }
-        if (i2 == -4 && !ic3Var.isEndOfStream()) {
-            if ((i & 1) != 0) {
-                z6 = true;
-            }
-            if ((i & 4) == 0) {
-                n3a n3aVar = this.a;
-                cf1 cf1Var2 = this.b;
-                if (z6) {
-                    n3a.f(n3aVar.e, ic3Var, cf1Var2, n3aVar.c);
-                } else {
-                    n3aVar.e = n3a.f(n3aVar.e, ic3Var, cf1Var2, n3aVar.c);
-                }
-            }
-            if (!z6) {
-                this.s++;
-            }
-        }
-        return i2;
-    }
-
-    public final void G(boolean z) {
-        boolean z2;
-        n3a n3aVar = this.a;
-        yz0 yz0Var = n3aVar.d;
-        if (((hk) yz0Var.c) != null) {
-            ue3 ue3Var = n3aVar.a;
-            synchronized (ue3Var) {
-                ((we3) ue3Var.d).c.z(yz0Var);
-                yz0 yz0Var2 = yz0Var;
-                while (yz0Var2 != null) {
-                    hk hkVar = (hk) yz0Var2.c;
-                    hkVar.getClass();
-                    ue3Var.C(hkVar);
-                    yz0Var2 = (yz0) yz0Var2.d;
-                    if (yz0Var2 == null || ((hk) yz0Var2.c) == null) {
-                        yz0Var2 = null;
+                    w3a.b(pageBlock, subSequence);
+                    TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                    w3a.b(pageblockparagraph, subSequence2);
+                    int i2 = nn0Var.d;
+                    if (i2 > 0) {
+                        i2++;
                     }
-                }
-            }
-            yz0Var.c = null;
-            yz0Var.d = null;
-        }
-        yz0 yz0Var3 = n3aVar.d;
-        int i = n3aVar.b;
-        if (((hk) yz0Var3.c) == null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        vaf.p(z2);
-        yz0Var3.a = 0L;
-        yz0Var3.b = i;
-        yz0 yz0Var4 = n3aVar.d;
-        n3aVar.e = yz0Var4;
-        n3aVar.f = yz0Var4;
-        n3aVar.g = 0L;
-        n3aVar.a.E();
-        this.p = 0;
-        this.q = 0;
-        this.r = 0;
-        this.s = 0;
-        this.x = -1;
-        this.y = -1;
-        this.A = true;
-        this.t = Long.MIN_VALUE;
-        this.v = Long.MIN_VALUE;
-        this.w = Long.MIN_VALUE;
-        this.z = false;
-        kq kqVar = this.c;
-        SparseArray sparseArray = (SparseArray) kqVar.c;
-        for (int i2 = 0; i2 < sparseArray.size(); i2++) {
-            ((d0a) kqVar.d).accept(sparseArray.valueAt(i2));
-        }
-        kqVar.b = -1;
-        sparseArray.clear();
-        if (z) {
-            this.D = null;
-            this.E = null;
-            this.B = true;
-            this.G = true;
-        }
-    }
-
-    public final synchronized void H() {
-        this.s = 0;
-        n3a n3aVar = this.a;
-        n3aVar.e = n3aVar.d;
-    }
-
-    public final synchronized boolean I(int i) {
-        H();
-        int i2 = this.q;
-        if (i < i2 || i > this.p + i2) {
-            return false;
-        }
-        int i3 = this.x;
-        if (i3 != -1 && i >= i3) {
-            return false;
-        }
-        int i4 = this.y;
-        if (i4 != -1 && i >= i4) {
-            return false;
-        }
-        this.t = Long.MIN_VALUE;
-        this.s = i - i2;
-        return true;
-    }
-
-    public final synchronized boolean J(long j, boolean z) {
-        r3a r3aVar;
-        Throwable th;
-        int w;
-        long j2;
-        boolean z2;
-        r3a r3aVar2;
-        long j3;
-        int p;
-        try {
-            try {
-                H();
-                w = w(this.s);
-                long j4 = this.u;
-                int i = (j4 > Long.MIN_VALUE ? 1 : (j4 == Long.MIN_VALUE ? 0 : -1));
-                j2 = this.w;
-                if (i != 0) {
-                    try {
-                        j2 = Math.min(j2, j4);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        r3aVar = this;
-                        throw th;
-                    }
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                th = th;
-                throw th;
-            }
-            try {
-                int i2 = this.s;
-                int i3 = this.p;
-                if (i2 != i3) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2 && j >= this.n[w] && (j <= j2 || z)) {
-                    if (this.G) {
-                        int i4 = i3 - i2;
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 < i4) {
-                                if (this.n[w] >= j) {
-                                    i4 = i5;
-                                    break;
-                                }
-                                w++;
-                                if (w == this.i) {
-                                    w = 0;
-                                }
-                                i5++;
-                            } else if (!z) {
-                                i4 = -1;
-                            }
+                    nn0 nn0Var2 = new nn0(pageblockparagraph, nn0Var.c, i2);
+                    nn0Var2.e = nn0Var.e;
+                    nn0Var2.k.addAll(arrayList4);
+                    int i3 = indexOf + 1;
+                    arrayList2.add(i3, nn0Var2);
+                    b0aVar.B4();
+                    if (z2) {
+                        sucVar.O(false);
+                        py9 py9Var4 = b0aVar.U3;
+                        if (py9Var4 != null) {
+                            py9Var4.h();
                         }
-                        int i6 = i4;
-                        r3aVar2 = this;
-                        p = i6;
-                        j3 = j;
+                        b0aVar.post(new wy9(b0aVar, nn0Var2, (byte) 29));
+                        return;
+                    }
+                    if (z3 && (text = (editText = ((w3a) K1).getEditText()).getText()) != null && length >= 0 && length < text.length()) {
+                        editText.m2 = z;
+                        text.delete(length, text.length());
+                        editText.m2 = false;
+                    }
+                    sucVar.T();
+                    b0aVar.y4(i3);
+                    int indexOf2 = arrayList.indexOf(nn0Var2);
+                    if (indexOf2 < 0) {
+                        sucVar.f();
                     } else {
-                        int i7 = i3 - i2;
-                        r3aVar2 = this;
-                        j3 = j;
-                        p = r3aVar2.p(w, i7, j3, true);
+                        ep9 itemAnimator = b0aVar.getItemAnimator();
+                        b0aVar.setItemAnimator(null);
+                        sucVar.i(indexOf2);
+                        if (nn0Var.d > 0 && (i = indexOf2 + 1) < arrayList.size()) {
+                            b = 1;
+                            sucVar.m(i, (arrayList.size() - indexOf2) - 1);
+                        } else {
+                            b = 1;
+                        }
+                        b0aVar.post(new xy9(b0aVar, itemAnimator, b));
                     }
-                    if (p == -1) {
-                        return false;
+                    py9 py9Var5 = b0aVar.U3;
+                    if (py9Var5 != null) {
+                        py9Var5.h();
                     }
-                    r3aVar2.t = j3;
-                    r3aVar2.s += p;
-                    return true;
+                    b0aVar.post(new gz9(b0aVar, nn0Var2, (byte) 0));
                 }
-            } catch (Throwable th4) {
-                r3aVar = this;
-                th = th4;
-                throw th;
             }
-        } catch (Throwable th5) {
-            th = th5;
-            r3aVar = this;
-            th = th;
-            throw th;
+        }
+    }
+
+    @Override
+    public final boolean L(px9 px9Var) {
+        nn0 nn0Var;
+        ClipData primaryClip;
+        int indexOf;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && (nn0Var = w3aVar.y) != null) {
+            b0a b0aVar = ((lz9) t3aVar).a;
+            ClipboardManager clipboardManager = (ClipboardManager) b0aVar.getContext().getSystemService("clipboard");
+            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && (primaryClip = clipboardManager.getPrimaryClip()) != null && primaryClip.getItemCount() != 0 && primaryClip.getDescription() != null && primaryClip.getDescription().hasMimeType("text/html")) {
+                try {
+                    String htmlText = primaryClip.getItemAt(0).getHtmlText();
+                    if (!TextUtils.isEmpty(htmlText)) {
+                        HashMap hashMap = new HashMap();
+                        try {
+                            ArrayList F4 = b0aVar.F4(i0a.z(htmlText, hashMap));
+                            if (!F4.isEmpty() && ((F4.size() != 1 || !b0a.J3((nn0) F4.get(0))) && (indexOf = b0aVar.w3.indexOf(nn0Var)) >= 0)) {
+                                int max = Math.max(0, Math.min(px9Var.getSelectionStart(), px9Var.getSelectionEnd()));
+                                boolean T4 = b0aVar.T4(indexOf, indexOf, max, Math.max(max, Math.max(px9Var.getSelectionStart(), px9Var.getSelectionEnd())), F4);
+                                if (T4 && !hashMap.isEmpty()) {
+                                    b0aVar.x3.putAll(hashMap);
+                                }
+                                return T4;
+                            }
+                        } catch (Exception e) {
+                            tk4.g(e, true);
+                        }
+                    }
+                } catch (Exception unused) {
+                }
+            }
         }
         return false;
     }
 
-    public final synchronized void K(long j) {
-        if (j == this.u) {
-            return;
+    @Override
+    public final boolean N1(boolean z) {
+        nn0 nn0Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && (nn0Var = w3aVar.y) != null) {
+            return ((lz9) t3aVar).a.d4(nn0Var, z);
         }
-        this.u = j;
-        this.x = -1;
-        this.y = -1;
-        if (j != Long.MIN_VALUE && j <= this.w) {
-            for (int i = 0; i < this.p; i++) {
-                int w = w(i);
-                M(this.q + i, this.m[w], this.n[w]);
-                if (this.x != -1) {
-                    break;
+        return false;
+    }
+
+    @Override
+    public final void Y0(CharSequence charSequence) {
+        t3a t3aVar = this.a.H;
+        if (t3aVar != null) {
+            lz9 lz9Var = (lz9) t3aVar;
+            if (charSequence != null && charSequence.length() > 0) {
+                lz9Var.a.C4(charSequence.toString());
+            }
+        }
+    }
+
+    @Override
+    public final void a(px9 px9Var) {
+        t3a t3aVar = this.a.H;
+        if (t3aVar != null) {
+            b0a b0aVar = ((lz9) t3aVar).a;
+            b0aVar.q4(px9Var);
+            b0aVar.s3.B(px9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && w3aVar.y != null) {
+            return ((lz9) t3aVar).a.d5();
+        }
+        return false;
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        py9 py9Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && w3aVar.y != null && (py9Var = ((lz9) t3aVar).a.U3) != null) {
+            py9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final boolean v0(px9 px9Var) {
+        nn0 nn0Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar == null || (nn0Var = w3aVar.y) == null) {
+            return false;
+        }
+        return ((lz9) t3aVar).a.c4(nn0Var, false);
+    }
+
+    @Override
+    public final void v1(Editable editable) {
+        nn0 nn0Var;
+        w3a w3aVar = this.a;
+        if (w3aVar.y != null) {
+            w3aVar.D(editable);
+            w3aVar.K();
+            w3a.b(w3aVar.y.b, editable);
+            w3aVar.B();
+            w3aVar.G();
+            int i = 0;
+            if (w3aVar.m() && !w3aVar.j()) {
+                ((TL_iv.pageBlockBlockquote) w3aVar.y.b).collapsed = false;
+            }
+            w3aVar.H();
+            t3a t3aVar = w3aVar.H;
+            if (t3aVar != null) {
+                b0a b0aVar = ((lz9) t3aVar).a;
+                py9 py9Var = b0aVar.U3;
+                if (py9Var != null) {
+                    py9Var.g();
                 }
+                b0aVar.s3.onContentChanged();
             }
-        }
-    }
-
-    public final synchronized void L(int i) {
-        boolean z;
-        if (i >= 0) {
-            if (this.s + i <= this.p) {
-                z = true;
-                vaf.f(z);
-                this.s += i;
+            t3a t3aVar2 = w3aVar.H;
+            if (t3aVar2 != null) {
+                ((lz9) t3aVar2).a.s3.i(w3aVar, w3a.E(editable.toString()));
             }
-        }
-        z = false;
-        vaf.f(z);
-        this.s += i;
-    }
-
-    public final void M(int i, int i2, long j) {
-        boolean z;
-        long j2 = this.u;
-        if (j2 != Long.MIN_VALUE && this.x == -1) {
-            if (j < j2) {
-                this.y = -1;
-                return;
+            String obj = editable.toString();
+            nn0 nn0Var2 = w3aVar.y;
+            if (nn0Var2 != null && obj != null && nn0Var2.c == 0 && (nn0Var2.b instanceof TL_iv.pageBlockParagraph) && obj.equals("> ")) {
+                i = 6;
             }
-            int i3 = this.y;
-            if (i3 == -1) {
-                this.y = i;
-                i3 = i;
-            }
-            int i4 = (i - i3) + 1;
-            boolean z2 = false;
-            if ((i2 & 1) != 0) {
-                z = true;
+            if (i != 0 && w3aVar.H != null) {
+                w3aVar.post(new jk4(this, w3aVar.y, i, (byte) 14));
             } else {
-                z = false;
+                v3a r = w3a.r(w3aVar.y, editable.toString());
+                if (r != null && w3aVar.H != null) {
+                    w3aVar.post(new dd9(this, w3aVar.y, r, (byte) 11));
+                }
             }
-            if ((i2 & 536870912) != 0) {
-                z2 = true;
-            }
-            is4 is4Var = this.E;
-            if (i4 < ((is4Var == null || (r6 = is4Var.v) == -1) ? 16 : 16) + 1 && !z && !z2) {
+            if (!w3aVar.c0 && ((nn0Var = w3aVar.y) == null || !(nn0Var.b instanceof TL_iv.pageBlockPullquote))) {
                 return;
             }
-            this.x = i3;
-            this.y = -1;
+            w3aVar.invalidate();
         }
     }
 
     @Override
-    public final void a(long r13, int r15, int r16, int r17, defpackage.vec r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r3a.a(long, int, int, int, vec):void");
-    }
-
-    @Override
-    public final void b(m88 m88Var, int i, int i2) {
-        while (i > 0) {
-            n3a n3aVar = this.a;
-            int c = n3aVar.c(i);
-            yz0 yz0Var = n3aVar.f;
-            hk hkVar = (hk) yz0Var.c;
-            m88Var.k(((int) (n3aVar.g - yz0Var.a)) + hkVar.b, c, hkVar.a);
-            i -= c;
-            long j = n3aVar.g + c;
-            n3aVar.g = j;
-            yz0 yz0Var2 = n3aVar.f;
-            if (j == yz0Var2.b) {
-                n3aVar.f = (yz0) yz0Var2.d;
-            }
+    public final void w0() {
+        nn0 nn0Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && (nn0Var = w3aVar.y) != null) {
+            ((lz9) t3aVar).a.c4(nn0Var, true);
         }
     }
 
     @Override
-    public final int c(p93 p93Var, int i, boolean z) {
-        n3a n3aVar = this.a;
-        int c = n3aVar.c(i);
-        yz0 yz0Var = n3aVar.f;
-        hk hkVar = (hk) yz0Var.c;
-        int read = p93Var.read(hkVar.a, ((int) (n3aVar.g - yz0Var.a)) + hkVar.b, c);
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
+    public final void x(px9 px9Var, int i, int i2) {
+        t3a t3aVar;
+        m6c textSelectionHelper;
+        w3a w3aVar = this.a;
+        if (!w3aVar.J && i != i2 && (t3aVar = w3aVar.H) != null && (textSelectionHelper = ((lz9) t3aVar).a.getTextSelectionHelper()) != null) {
+            w3aVar.post(new g21(this, px9Var, i2, textSelectionHelper, i, (byte) 6));
         }
-        long j = n3aVar.g + read;
-        n3aVar.g = j;
-        yz0 yz0Var2 = n3aVar.f;
-        if (j == yz0Var2.b) {
-            n3aVar.f = (yz0) yz0Var2.d;
-        }
-        return read;
-    }
-
-    @Override
-    public final void e(int i, m88 m88Var) {
-        m0c.b(this, m88Var, i);
-    }
-
-    @Override
-    public final int f(p93 p93Var, int i, boolean z) {
-        return c(p93Var, i, z);
-    }
-
-    @Override
-    public final void g(is4 is4Var) {
-        boolean z;
-        String str;
-        boolean z2;
-        is4 q = q(is4Var);
-        boolean z3 = false;
-        this.C = false;
-        this.D = is4Var;
-        synchronized (this) {
-            this.B = false;
-            if (!Objects.equals(q, this.E)) {
-                if (((SparseArray) this.c.c).size() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!z) {
-                    SparseArray sparseArray = (SparseArray) this.c.c;
-                    if (((p3a) sparseArray.valueAt(sparseArray.size() - 1)).a.equals(q)) {
-                        SparseArray sparseArray2 = (SparseArray) this.c.c;
-                        q = ((p3a) sparseArray2.valueAt(sparseArray2.size() - 1)).a;
-                        this.E = q;
-                        boolean z4 = this.G;
-                        str = q.t;
-                        String str2 = q.l;
-                        if (yn7.h(str) != 1 && yn7.a(str, str2)) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        this.G = z4 & z2;
-                        this.H = false;
-                        z3 = true;
-                    }
-                }
-                this.E = q;
-                boolean z42 = this.G;
-                str = q.t;
-                String str22 = q.l;
-                if (yn7.h(str) != 1) {
-                }
-                z2 = false;
-                this.G = z42 & z2;
-                this.H = false;
-                z3 = true;
-            }
-        }
-        q3a q3aVar = this.f;
-        if (q3aVar != null && z3) {
-            q3aVar.a();
-        }
-    }
-
-    public final synchronized void h(long r9, int r11, long r12, int r14, defpackage.vec r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r3a.h(long, int, long, int, vec):void");
-    }
-
-    public final int i(long j) {
-        int i = this.p;
-        int w = w(i - 1);
-        while (i > this.s && this.n[w] >= j) {
-            i--;
-            w--;
-            if (w == -1) {
-                w = this.i - 1;
-            }
-        }
-        return i;
-    }
-
-    public final long j(int i) {
-        int i2;
-        this.v = Math.max(this.v, u(i));
-        this.p -= i;
-        int i3 = this.q + i;
-        this.q = i3;
-        int i4 = this.r + i;
-        this.r = i4;
-        int i5 = this.i;
-        if (i4 >= i5) {
-            this.r = i4 - i5;
-        }
-        int i6 = this.s - i;
-        this.s = i6;
-        int i7 = 0;
-        if (i6 < 0) {
-            this.s = 0;
-        }
-        kq kqVar = this.c;
-        SparseArray sparseArray = (SparseArray) kqVar.c;
-        while (i7 < sparseArray.size() - 1) {
-            int i8 = i7 + 1;
-            if (i3 < sparseArray.keyAt(i8)) {
-                break;
-            }
-            ((d0a) kqVar.d).accept(sparseArray.valueAt(i7));
-            sparseArray.removeAt(i7);
-            int i9 = kqVar.b;
-            if (i9 > 0) {
-                kqVar.b = i9 - 1;
-            }
-            i7 = i8;
-        }
-        if (this.p == 0) {
-            int i10 = this.r;
-            if (i10 == 0) {
-                i10 = this.i;
-            }
-            return this.k[i10 - 1] + this.l[i2];
-        }
-        return this.k[this.r];
-    }
-
-    public final void k(long j, boolean z) {
-        Throwable th;
-        r3a r3aVar;
-        long j2;
-        n3a n3aVar = this.a;
-        synchronized (this) {
-            try {
-                try {
-                    int i = this.p;
-                    j2 = -1;
-                    if (i != 0) {
-                        long[] jArr = this.n;
-                        int i2 = this.r;
-                        if (j >= jArr[i2]) {
-                            if (z) {
-                                try {
-                                    int i3 = this.s;
-                                    if (i3 != i) {
-                                        i = i3 + 1;
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    r3aVar = this;
-                                    throw th;
-                                }
-                            }
-                            int p = p(i2, i, j, false);
-                            if (p != -1) {
-                                j2 = j(p);
-                            }
-                        }
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    r3aVar = this;
-                    th = th;
-                    throw th;
-                }
-            } catch (Throwable th4) {
-                th = th4;
-            }
-        }
-        n3aVar.b(j2);
-    }
-
-    public final void l() {
-        long j;
-        n3a n3aVar = this.a;
-        synchronized (this) {
-            int i = this.p;
-            if (i == 0) {
-                j = -1;
-            } else {
-                j = j(i);
-            }
-        }
-        n3aVar.b(j);
-    }
-
-    public final void m(long j) {
-        boolean z;
-        if (this.p == 0) {
-            return;
-        }
-        if (j > t()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        o(this.q + i(j));
-    }
-
-    public final long n(int i) {
-        boolean z;
-        int w;
-        int z2 = z() - i;
-        boolean z3 = false;
-        if (z2 >= 0 && z2 <= this.p - this.s) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        int i2 = this.p - z2;
-        this.p = i2;
-        this.w = Math.max(this.v, u(i2));
-        if (z2 == 0 && this.z) {
-            z3 = true;
-        }
-        this.z = z3;
-        int i3 = this.x;
-        int i4 = -1;
-        if (i3 != -1 && i < i3) {
-            this.x = -1;
-        }
-        int i5 = this.y;
-        if (i5 != -1 && i < i5) {
-            this.y = -1;
-        }
-        kq kqVar = this.c;
-        SparseArray sparseArray = (SparseArray) kqVar.c;
-        for (int size = sparseArray.size() - 1; size >= 0 && i < sparseArray.keyAt(size); size--) {
-            ((d0a) kqVar.d).accept(sparseArray.valueAt(size));
-            sparseArray.removeAt(size);
-        }
-        if (sparseArray.size() > 0) {
-            i4 = Math.min(kqVar.b, sparseArray.size() - 1);
-        }
-        kqVar.b = i4;
-        int i6 = this.p;
-        if (i6 != 0) {
-            return this.k[w(i6 - 1)] + this.l[w];
-        }
-        return 0L;
-    }
-
-    public final void o(int i) {
-        boolean z;
-        yz0 yz0Var;
-        n3a n3aVar = this.a;
-        long n = n(i);
-        int i2 = n3aVar.b;
-        if (n <= n3aVar.g) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        n3aVar.g = n;
-        if (n != 0) {
-            yz0 yz0Var2 = n3aVar.d;
-            if (n != yz0Var2.a) {
-                while (true) {
-                    int i3 = (n3aVar.g > yz0Var2.b ? 1 : (n3aVar.g == yz0Var2.b ? 0 : -1));
-                    yz0Var = (yz0) yz0Var2.d;
-                    if (i3 <= 0) {
-                        break;
-                    }
-                    yz0Var2 = yz0Var;
-                }
-                yz0Var.getClass();
-                if (((hk) yz0Var.c) != null) {
-                    ue3 ue3Var = n3aVar.a;
-                    synchronized (ue3Var) {
-                        ((we3) ue3Var.d).c.z(yz0Var);
-                        yz0 yz0Var3 = yz0Var;
-                        while (yz0Var3 != null) {
-                            hk hkVar = (hk) yz0Var3.c;
-                            hkVar.getClass();
-                            ue3Var.C(hkVar);
-                            yz0Var3 = (yz0) yz0Var3.d;
-                            if (yz0Var3 == null || ((hk) yz0Var3.c) == null) {
-                                yz0Var3 = null;
-                            }
-                        }
-                    }
-                    yz0Var.c = null;
-                    yz0Var.d = null;
-                }
-                yz0 yz0Var4 = new yz0(yz0Var2.b, i2);
-                yz0Var2.d = yz0Var4;
-                if (n3aVar.g == yz0Var2.b) {
-                    yz0Var2 = yz0Var4;
-                }
-                n3aVar.f = yz0Var2;
-                if (n3aVar.e == yz0Var) {
-                    n3aVar.e = yz0Var4;
-                    return;
-                }
-                return;
-            }
-        }
-        n3aVar.a(n3aVar.d);
-        yz0 yz0Var5 = new yz0(n3aVar.g, i2);
-        n3aVar.d = yz0Var5;
-        n3aVar.e = yz0Var5;
-        n3aVar.f = yz0Var5;
-    }
-
-    public final int p(int i, int i2, long j, boolean z) {
-        int i3 = -1;
-        for (int i4 = 0; i4 < i2; i4++) {
-            int i5 = (this.n[i] > j ? 1 : (this.n[i] == j ? 0 : -1));
-            if (i5 > 0) {
-                break;
-            }
-            if (!z || (this.m[i] & 1) != 0) {
-                if (i5 == 0) {
-                    return i4;
-                }
-                i3 = i4;
-            }
-            i++;
-            if (i == this.i) {
-                i = 0;
-            }
-        }
-        return i3;
-    }
-
-    public is4 q(is4 is4Var) {
-        if (this.I != 0 && is4Var.y != Long.MAX_VALUE) {
-            hs4 a = is4Var.a();
-            a.x = is4Var.y + this.I;
-            return new is4(a);
-        }
-        return is4Var;
-    }
-
-    public final synchronized long r() {
-        long j;
-        if (this.p == 0) {
-            j = Long.MIN_VALUE;
-        } else {
-            j = this.n[this.r];
-        }
-        return j;
-    }
-
-    public final synchronized long s() {
-        return this.w;
-    }
-
-    public final synchronized long t() {
-        return Math.max(this.v, u(this.s));
-    }
-
-    public final long u(int i) {
-        long j = Long.MIN_VALUE;
-        if (i == 0) {
-            return Long.MIN_VALUE;
-        }
-        int w = w(i - 1);
-        for (int i2 = 0; i2 < i; i2++) {
-            j = Math.max(j, this.n[w]);
-            if ((this.m[w] & 1) != 0) {
-                return j;
-            }
-            w--;
-            if (w == -1) {
-                w = this.i - 1;
-            }
-        }
-        return j;
-    }
-
-    public final int v() {
-        return this.q + this.s;
-    }
-
-    public final int w(int i) {
-        int i2 = this.r + i;
-        int i3 = this.i;
-        if (i2 < i3) {
-            return i2;
-        }
-        return i2 - i3;
-    }
-
-    public final synchronized int x(long j, boolean z) {
-        boolean z2;
-        try {
-            try {
-                int w = w(this.s);
-                int i = this.s;
-                int i2 = this.p;
-                if (i != i2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!z2 || j < this.n[w]) {
-                    return 0;
-                }
-                if (j > this.w && z) {
-                    return i2 - i;
-                }
-                int p = p(w, i2 - i, j, true);
-                if (p == -1) {
-                    return 0;
-                }
-                return p;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
-    }
-
-    public final synchronized is4 y() {
-        is4 is4Var;
-        if (this.B) {
-            is4Var = null;
-        } else {
-            is4Var = this.E;
-        }
-        return is4Var;
-    }
-
-    public final int z() {
-        return this.q + this.p;
-    }
-
-    @Override
-    public final void d(long j) {
     }
 }

@@ -2,109 +2,59 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public abstract class x64 extends FrameLayout {
-    public boolean a;
-    public final pr4 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class x64 extends FrameLayout {
+    public final boolean a;
+    public final p94 b;
 
-    public x64(Context context, pr4 pr4Var) {
+    public x64(p94 p94Var, Context context, boolean z) {
         super(context);
-        this.b = pr4Var;
+        this.b = p94Var;
+        this.a = z;
     }
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof te9)) {
-            return true;
+        p94 p94Var = this.b;
+        d74 d74Var = p94Var.F0;
+        z64 z64Var = p94Var.H0;
+        c74 c74Var = p94Var.K0;
+        if (!this.a && (view == z64Var || view == c74Var)) {
+            canvas.save();
+            float y = d74Var.getY() + d74Var.getMeasuredHeight() + 1.0f;
+            if (view == z64Var) {
+                y = Math.max(y, c74Var.getY() + c74Var.getMeasuredHeight() + 1.0f);
+            }
+            canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
         return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view instanceof hyb) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-            return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        p94 p94Var = this.b;
+        p94Var.O0 = true;
+        p94Var.Y();
+        j74 j74Var = p94Var.X0;
+        if (j74Var != null) {
+            j74Var.a();
         }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        e74 e74Var;
-        pr4 pr4Var = this.b;
-        switch (pr4Var.a) {
-            case 11:
-                e74Var = ((sm8) pr4Var.b).t0;
-                break;
-            default:
-                e74Var = ((bnb) pr4Var.b).k0;
-                break;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        p94 p94Var = this.b;
+        p94Var.O0 = false;
+        p94Var.Y();
+        j74 j74Var = p94Var.X0;
+        if (j74Var != null) {
+            j74Var.a();
         }
-        if (e74Var == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() == 1) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                this.c = false;
-                e74Var.n = false;
-                e74Var.r = false;
-                this.d = motionEvent.getX();
-                this.e = motionEvent.getY();
-                this.f = false;
-                return true;
-            }
-            if (!this.f && actionMasked == 2) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                if (this.c || t7f.a(x, y, this.d, this.e) > bm.e) {
-                    this.c = true;
-                    e74Var.n = true;
-                    e74Var.e(x - this.d, y - this.e);
-                    this.d = x;
-                    this.e = y;
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                e74Var.n = false;
-                e74Var.r = true;
-                if (!this.c) {
-                    switch (pr4Var.a) {
-                        case 11:
-                            ((sm8) pr4Var.b).o0(null, true);
-                            break;
-                        default:
-                            bnb bnbVar = (bnb) pr4Var.b;
-                            bnbVar.x0(null, true);
-                            if (bnbVar.n0) {
-                                xnb xnbVar = bnbVar.h2;
-                                xnbVar.d1.f.l();
-                                xnbVar.l0(-1, false, true);
-                                bnbVar.n0 = false;
-                            }
-                            bnbVar.I0(false);
-                            break;
-                    }
-                }
-                invalidate();
-                return false;
-            }
-            return true;
-        }
-        e74Var.n = false;
-        e74Var.r = true;
-        this.c = false;
-        this.f = true;
-        invalidate();
-        return true;
     }
 }

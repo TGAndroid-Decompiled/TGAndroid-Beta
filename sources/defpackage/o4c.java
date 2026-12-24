@@ -1,39 +1,18 @@
 package defpackage;
-public final class o4c implements t3a {
-    public final t3a a;
-    public final long b;
 
-    public o4c(t3a t3aVar, long j) {
-        this.a = t3aVar;
-        this.b = j;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class o4c {
+    public final long a;
+    public final TLRPC.InputFile b;
+    public final TLRPC.InputEncryptedFile c;
+    public final byte[] d;
+    public final byte[] e;
 
-    @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override
-    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
-        int r = this.a.r(fn4Var, ic3Var, i);
-        if (r == -4) {
-            ic3Var.e += this.b;
-        }
-        return r;
+    public o4c(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
+        this.a = j;
+        this.b = inputFile;
+        this.c = inputEncryptedFile;
+        this.d = bArr;
+        this.e = bArr2;
     }
 }

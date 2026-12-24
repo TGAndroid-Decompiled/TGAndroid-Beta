@@ -2,66 +2,57 @@ package defpackage;
 
 import android.os.SystemClock;
 import android.view.View;
-import android.view.animation.Interpolator;
 public final class gn {
-    public View a;
+    public final View a;
     public final Runnable b;
-    public float c;
-    public float d;
+    public int c;
+    public int d;
     public boolean e;
-    public short f;
-    public long g;
-    public final Interpolator h;
-    public boolean i;
-    public long j;
-    public float k;
+    public final short f;
+    public final m93 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    public gn(float f, View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
+    public gn(View view, long j, m93 m93Var) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.a = view;
-        this.d = f;
-        this.c = f;
         this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
-        this.e = false;
+        this.g = m93Var;
+        this.e = true;
     }
 
-    public final void a(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z && j > 0 && !this.e) {
+            if (this.d != i) {
+                this.h = true;
+                this.d = i;
+                this.j = this.c;
+                this.i = elapsedRealtime;
+            }
         } else {
-            f = 0.0f;
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
         }
-        f(true, f);
-    }
-
-    public final float b() {
-        if (!this.i) {
-            return 0.0f;
-        }
-        return u7f.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
-    }
-
-    public final float c() {
-        if (this.i) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = u7f.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
-            if (elapsedRealtime - this.j >= this.f) {
-                float f = this.k;
-                float f2 = this.d;
-                Interpolator interpolator = this.h;
-                if (interpolator == null) {
-                    this.c = bm.V1(f, f2, a);
+        if (this.h) {
+            float a = qhf.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                m93 m93Var = this.g;
+                if (m93Var == null) {
+                    this.c = or2.f(a, i2, i3);
                 } else {
-                    this.c = bm.V1(f, f2, interpolator.getInterpolation(a));
+                    this.c = or2.f(m93Var.getInterpolation(a), i2, i3);
                 }
             }
             if (a >= 1.0f) {
-                this.i = false;
+                this.h = false;
             } else {
                 View view = this.a;
                 if (view != null) {
@@ -76,136 +67,28 @@ public final class gn {
         return this.c;
     }
 
-    public final float d(float f) {
-        return f(false, f);
-    }
-
-    public final float e(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        return f(false, f);
-    }
-
-    public final float f(boolean z, float f) {
-        if (!z && this.g > 0 && !this.e) {
-            if (Math.abs(this.d - f) > 1.0E-4f) {
-                this.i = true;
-                this.d = f;
-                this.k = this.c;
-                this.j = SystemClock.elapsedRealtime();
-            }
-        } else {
-            this.d = f;
-            this.c = f;
-            this.i = false;
-            this.e = false;
-        }
-        return c();
-    }
-
-    public final float g(boolean z, boolean z2) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        return f(z2, f);
-    }
-
-    public gn(long j, long j2, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.a = null;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = a73Var;
-        this.e = true;
-    }
-
     public gn(View view) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = a73.f;
+        this.f = (short) 200;
+        this.g = m93.f;
         this.a = view;
         this.e = true;
     }
 
-    public gn(long j, View view, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
-        this.a = view;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    public gn(View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
+    public gn(View view, long j, m93 m93Var, int i) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.a = view;
         this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
+        this.g = m93Var;
         this.e = true;
     }
 
-    public gn(Runnable runnable) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = a73.f;
+    public gn(Runnable runnable, long j, m93 m93Var) {
+        this.f = (short) 200;
+        m93 m93Var2 = m93.f;
         this.b = runnable;
-        this.e = true;
-    }
-
-    public gn(Runnable runnable, long j, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.g = j;
-        this.h = a73Var;
-        this.e = true;
-    }
-
-    public gn(Runnable runnable, long j, a73 a73Var, int i) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.f = (short) 0;
-        this.g = j;
-        this.h = a73Var;
-        this.e = true;
-    }
-
-    public gn(long j, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var = a73.f;
-        this.a = null;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    public gn(float f, Runnable runnable, long j, long j2, a73 a73Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.d = f;
-        this.c = f;
         this.f = (int) j;
-        this.g = j2;
-        this.h = a73Var;
-        this.e = false;
+        this.g = m93Var;
+        this.e = true;
     }
 }

@@ -1,14 +1,31 @@
 package defpackage;
-public final class kv3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
 
-    public kv3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+import java.util.concurrent.Executor;
+public final class kv3 implements Executor {
+    public static final kv3 a;
+    public static final kv3[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new kv3[]{r0};
+    }
+
+    public static kv3 valueOf(String str) {
+        return (kv3) Enum.valueOf(kv3.class, str);
+    }
+
+    public static kv3[] values() {
+        return (kv3[]) b.clone();
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

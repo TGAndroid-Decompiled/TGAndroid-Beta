@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements dy3 {
+public final class g4 implements e24 {
     public final byte a;
-    public final jf1 b;
-    public final m88 c;
+    public final dh1 b;
+    public final ye8 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public wec h;
+    public vmc h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public is4 m;
+    public ix4 m;
     public int n;
     public long o;
 
@@ -20,9 +20,9 @@ public final class g4 implements dy3 {
         this.a = b;
         switch (b) {
             case 1:
-                jf1 jf1Var = new jf1(16, new byte[16]);
-                this.b = jf1Var;
-                this.c = new m88(jf1Var.b);
+                dh1 dh1Var = new dh1(16, new byte[16]);
+                this.b = dh1Var;
+                this.c = new ye8(dh1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -32,9 +32,9 @@ public final class g4 implements dy3 {
                 this.f = str2;
                 return;
             default:
-                jf1 jf1Var2 = new jf1(128, new byte[128]);
-                this.b = jf1Var2;
-                this.c = new m88(jf1Var2.b);
+                dh1 dh1Var2 = new dh1(128, new byte[128]);
+                this.b = dh1Var2;
+                this.c = new ye8(dh1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,12 +45,12 @@ public final class g4 implements dy3 {
     }
 
     @Override
-    public final void b(defpackage.m88 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(m88):void");
+    public final void a(defpackage.ye8 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.a(ye8):void");
     }
 
     @Override
-    public final void d() {
+    public final void c() {
         switch (this.a) {
             case 0:
                 this.i = (byte) 0;
@@ -65,6 +65,11 @@ public final class g4 implements dy3 {
                 this.o = -9223372036854775807L;
                 return;
         }
+    }
+
+    @Override
+    public final void d() {
+        byte b = this.a;
     }
 
     @Override
@@ -73,12 +78,7 @@ public final class g4 implements dy3 {
     }
 
     @Override
-    public final void f() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void g(int i, long j) {
+    public final void f(int i, long j) {
         switch (this.a) {
             case 0:
                 this.o = j;
@@ -90,29 +90,29 @@ public final class g4 implements dy3 {
     }
 
     @Override
-    public final void h(bb4 bb4Var, ljc ljcVar) {
+    public final void g(vf4 vf4Var, rrc rrcVar) {
         switch (this.a) {
             case 0:
-                ljcVar.a();
-                ljcVar.b();
-                this.g = ljcVar.e;
-                ljcVar.b();
-                this.h = bb4Var.r0(ljcVar.d, 1);
+                rrcVar.a();
+                rrcVar.b();
+                this.g = rrcVar.e;
+                rrcVar.b();
+                this.h = vf4Var.n1(rrcVar.d, 1);
                 return;
             default:
-                ljcVar.a();
-                ljcVar.b();
-                this.g = ljcVar.e;
-                ljcVar.b();
-                this.h = bb4Var.r0(ljcVar.d, 1);
+                rrcVar.a();
+                rrcVar.b();
+                this.g = rrcVar.e;
+                rrcVar.b();
+                this.h = vf4Var.n1(rrcVar.d, 1);
                 return;
         }
     }
 
-    private final void a() {
+    private final void b() {
     }
 
-    private final void c() {
+    private final void h() {
     }
 
     private final void i() {

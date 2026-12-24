@@ -1,13 +1,8 @@
 package defpackage;
-public final class le4 extends ql0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+public final class le4 extends RuntimeException {
+    public final byte a;
 
-    @Override
-    public final void a(t4e t4eVar) {
-        t4eVar.f(this);
+    public le4(int r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.le4.<init>(int):void");
     }
 }

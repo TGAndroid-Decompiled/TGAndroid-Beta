@@ -1,27 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class vj5 extends FrameLayout {
-    public Drawable a;
-    public TextView b;
+import org.telegram.ui.LaunchActivity;
+public final class vj5 extends pa9 {
+    public final yl5 w1;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.a;
-        drawable.setBounds(0, getMeasuredHeight() - bm.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
+    public vj5(yl5 yl5Var, LaunchActivity launchActivity, rk5 rk5Var, hl5 hl5Var, uj5 uj5Var) {
+        super(launchActivity, rk5Var, hl5Var, uj5Var);
+        this.w1 = yl5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    public final void invalidate() {
+        super.invalidate();
+        this.w1.b.invalidate();
     }
 }

@@ -1,56 +1,122 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class zu5 implements cf6 {
-    public static final zu5 b = new zu5(null);
-    public static final n96 c = new n96(zu5.class, (byte) 0);
-    public final Object a;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.AsyncTask;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+public final class zu5 extends AsyncTask {
+    public final byte a = 1;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final kyc d;
 
-    public zu5(Object obj) {
-        this.a = obj;
+    public zu5(kyc kycVar) {
+        this.d = kycVar;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final Object doInBackground(Object[] objArr) {
+        BufferedReader bufferedReader;
+        byte b = this.a;
+        HashMap hashMap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+                        }
+                    }
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode >= 200 && responseCode < 300) {
+                        if (httpURLConnection.getContentType() != null && httpURLConnection.getContentType().contains("svg")) {
+                            return r0c.f(new BufferedInputStream(httpURLConnection.getInputStream()), 64, 64);
+                        }
+                        return BitmapFactory.decodeStream(new BufferedInputStream(httpURLConnection.getInputStream()));
+                    }
+                    httpURLConnection.disconnect();
+                    return null;
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
+                }
+            default:
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    if (responseCode2 >= 200 && responseCode2 < 300) {
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
+                    } else {
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream()));
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine != null) {
+                            sb.append(readLine);
+                        } else {
+                            bufferedReader.close();
+                            return sb.toString();
+                        }
+                    }
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
+                }
+                break;
         }
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        kyc kycVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                scd scdVar = (scd) kycVar;
+                if (scdVar != null) {
+                    if (this.c == null) {
+                        scdVar.a(bitmap);
+                        return;
+                    } else {
+                        scdVar.a(null);
+                        return;
+                    }
+                }
+                return;
+            default:
+                String str = (String) obj;
+                if (kycVar != null) {
+                    if (this.c == null) {
+                        kycVar.a(str);
+                        return;
+                    } else {
+                        kycVar.a(null);
+                        return;
+                    }
+                }
+                return;
+        }
     }
 
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public zu5(scd scdVar) {
+        this.d = scdVar;
     }
 }

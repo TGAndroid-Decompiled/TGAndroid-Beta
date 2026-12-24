@@ -1,35 +1,6 @@
 package defpackage;
-
-import org.telegram.messenger.PushListenerController;
-public final class m28 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
-
-    public m28(int i, String str) {
-        this.c = i;
-        this.b = str;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                b41 t = t28.h().t(wi6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
-                return;
-            default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
-                return;
-        }
-    }
-
-    public m28(String str, int i) {
-        this.b = str;
-        this.c = i;
+public final class m28 extends w45 {
+    public m28(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

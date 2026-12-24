@@ -1,140 +1,81 @@
 package defpackage;
 
-import j$.lang.Iterable$CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
-public abstract class sxd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+import android.os.Parcelable;
+public final class sxd implements Parcelable.Creator {
+    public final byte a;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public sxd(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sxd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
     @Override
-    public final void forEach(Consumer consumer) {
-        Iterable$CC.$default$forEach(this, consumer);
-    }
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract jyd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override
-    public final Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeIf(Predicate predicate) {
-        return Collection.CC.$default$removeIf(this, predicate);
-    }
-
-    @Override
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override
-    public final java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m == null) {
-                if (length != 0) {
-                    objArr = Arrays.copyOf(objArr, 0);
-                }
-                objArr = Arrays.copyOf(objArr, size);
-            } else {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new ih0[i];
+            case 1:
+                return new mo2[i];
+            case 2:
+                return new vx2[i];
+            case 3:
+                return new zq6[i];
+            case 4:
+                return new qi8[i];
+            case 5:
+                return new p48[i];
+            case 6:
+                return new nag[i];
+            case 7:
+                return new iag[i];
+            case 8:
+                return new ar6[i];
+            case 9:
+                return new ri8[i];
+            case 10:
+                return new kyd[i];
+            case 11:
+                return new lyd[i];
+            case 12:
+                return new tyd[i];
+            case 13:
+                return new zj8[i];
+            case 14:
+                return new wyd[i];
+            case 15:
+                return new ak8[i];
+            case 16:
+                return new cd5[i];
+            case 17:
+                return new o4a[i];
+            case 18:
+                return new nzd[i];
+            case 19:
+                return new yzd[i];
+            case 20:
+                return new g0e[i];
+            case 21:
+                return new r0e[i];
+            case 22:
+                return new y2b[i];
+            case 23:
+                return new nf9[i];
+            case 24:
+                return new lf9[i];
+            case 25:
+                return new jnc[i];
+            case 26:
+                return new k1e[i];
+            case 27:
+                return new of9[i];
+            case 28:
+                return new pf9[i];
+            default:
+                return new qf9[i];
         }
-        c(objArr);
-        return objArr;
-    }
-
-    @Override
-    public final j$.util.stream.Stream parallelStream() {
-        return Collection.CC.$default$parallelStream(this);
-    }
-
-    @Override
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override
-    public final j$.util.stream.Stream stream() {
-        return Collection.CC.$default$stream(this);
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override
-    public final Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
     }
 }

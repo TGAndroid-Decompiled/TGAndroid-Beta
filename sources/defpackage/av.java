@@ -1,280 +1,161 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
+import android.content.SharedPreferences;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class av extends View implements pyb, ax {
-    public final up5 a;
-    public final ay b;
-    public yw c;
-    public yw d;
-    public int e;
-    public int f;
-    public int h;
-    public TL_iv.pageBlockBlockquote n;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class av implements View.OnLongClickListener {
+    public final byte a;
+    public final Object b;
 
-    public av(Activity activity, up5 up5Var, ay ayVar) {
-        super(activity);
-        this.a = up5Var;
-        this.b = ayVar;
+    public av(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override
-    public int getBoundLeft() {
-        int i;
-        up5 up5Var = this.a;
-        up5Var.getClass();
-        int M = bm.M(18.0f);
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            i = Math.min(Integer.MAX_VALUE, (ywVar.m() + ywVar.s) - M);
-        } else {
-            i = Integer.MAX_VALUE;
+    private final boolean a(View view) {
+        int measuredHeight;
+        yx1 yx1Var;
+        final jxa jxaVar = (jxa) this.b;
+        qo3 qo3Var = jxaVar.n1;
+        boolean z = jxaVar.b2;
+        Activity activity = jxaVar.a2;
+        if (activity == null) {
+            return false;
         }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            i = Math.min(i, (ywVar2.m() + ywVar2.s) - M);
-        }
-        if (i == Integer.MAX_VALUE) {
-            return -1;
-        }
-        return vu8.i(up5Var, 18.0f, i);
-    }
-
-    @Override
-    public int getBoundRight() {
-        int i;
-        up5 up5Var = this.a;
-        up5Var.getClass();
-        int M = bm.M(18.0f);
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            i = Math.max(Integer.MIN_VALUE, ywVar.n() + ywVar.s + M);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            i = Math.max(i, ywVar2.n() + ywVar2.s + M);
-        }
-        if (i == Integer.MIN_VALUE) {
-            return -1;
-        }
-        return vu8.D(up5Var, 18.0f, i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        yw ywVar = this.d;
-        up5 up5Var = this.a;
-        if (ywVar != null) {
-            int o = ywVar.o() + ywVar.s;
-            up5Var.getClass();
-            return bm.M(18.0f) + o;
-        }
-        yw ywVar2 = this.c;
-        if (ywVar2 != null) {
-            int o2 = ywVar2.o() + ywVar2.s;
-            up5Var.getClass();
-            return bm.M(18.0f) + o2;
-        }
-        return -1;
-    }
-
-    public int getMinWidth() {
-        return vu8.a(this);
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            arrayList.add(ywVar2);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null) {
-            ywVar2.h(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.n == null) {
-            return;
-        }
-        yw ywVar = this.c;
-        up5 up5Var = this.a;
-        int i = 0;
-        if (ywVar != null) {
-            canvas.save();
-            canvas.translate(this.f, this.h);
-            o.s(up5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-            i = 1;
-        }
-        if (this.d != null) {
-            canvas.save();
-            canvas.translate(this.f, this.e);
-            o.s(up5Var, canvas, this, i);
-            this.d.d(canvas, this);
-            canvas.restore();
-        }
-        ay ayVar = this.b;
-        if (ayVar != null && ayVar.H) {
-            int measuredWidth = getMeasuredWidth() - bm.M(20.0f);
-            canvas.drawRect(measuredWidth, bm.M(6.0f), bm.M(2.0f) + measuredWidth, getMeasuredHeight() - bm.M(6.0f), o.s1);
-        } else {
-            up5Var.getClass();
-            up5Var.getClass();
-            canvas.drawRect(bm.M((this.n.level * 14) + 18), bm.M(6.0f), bm.M((this.n.level * 14) + 20), getMeasuredHeight() - bm.M(6.0f), o.s1);
-        }
-        o.r(canvas, up5Var, this.n, getMeasuredHeight());
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence g;
-        CharSequence g2;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        yw ywVar = this.c;
-        ay ayVar = this.b;
-        up5 up5Var = this.a;
-        if (ywVar != null && (g2 = o.g(up5Var, ayVar, ywVar)) != null) {
-            spannableStringBuilder.append(g2);
-        }
-        yw ywVar2 = this.d;
-        if (ywVar2 != null && (g = o.g(up5Var, ayVar, ywVar2)) != null) {
-            if (spannableStringBuilder.length() > 0) {
-                spannableStringBuilder.append((CharSequence) ", ");
+        LinearLayout linearLayout = new LinearLayout(jxaVar.getContext());
+        linearLayout.setOrientation(1);
+        if (jxaVar.H1 != null) {
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, jxaVar.K0);
+            if (z) {
+                n9c.h(l8c.Og, jxaVar.K0, actionBarPopupWindow$ActionBarPopupWindowLayout);
             }
-            spannableStringBuilder.append(g);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            return;
-        }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) wi6.M0(2131754868, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        av avVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        up5 up5Var = this.a;
-        up5Var.getClass();
-        this.h = bm.M(8.0f);
-        if (this.n != null) {
-            int i4 = vu8.i(up5Var, 50.0f, size);
-            int i5 = this.n.level;
-            if (i5 > 0) {
-                i4 -= bm.M(i5 * 14);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new swa(jxaVar, (byte) 0));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ewa(jxaVar, (byte) 2));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
+            final c8 c8Var = new c8(1, jxaVar.K0, jxaVar.getContext(), true, false);
+            if (z) {
+                c8Var.setTextColor(l8c.u0(l8c.Wg, jxaVar.K0));
             }
-            int i6 = i4;
-            TL_iv.pageBlockBlockquote pageblockblockquote = this.n;
-            avVar = this;
-            yw m = o.m(this.a, avVar, null, pageblockblockquote.text, i6, this.h, pageblockblockquote, this.b);
-            avVar.c = m;
-            if (m != null) {
-                up5Var.getClass();
-                i3 = avVar.c.d.getHeight() + bm.M(8.0f);
-            } else {
-                i3 = 0;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var, mgf.o(-1, 48));
+            c8Var.k(xo6.M0(2131744884, null), 0, null);
+            jxaVar.C2 = true;
+            c8Var.setChecked(true);
+            final c8 c8Var2 = new c8(1, jxaVar.K0, jxaVar.getContext(), false, true);
+            if (z) {
+                c8Var2.setTextColor(l8c.u0(l8c.Wg, jxaVar.K0));
             }
-            int i7 = avVar.n.level;
-            ay ayVar = avVar.b;
-            if (i7 > 0) {
-                if (ayVar != null && ayVar.H) {
-                    avVar.f = bm.M((i7 * 14) + 14);
-                } else {
-                    avVar.f = vu8.D(up5Var, 32.0f, bm.M(i7 * 14));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, mgf.o(-1, 48));
+            c8Var2.k(xo6.M0(2131748947, null), 0, null);
+            c8Var2.setChecked(!jxaVar.C2);
+            c8Var.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view2) {
+                    byte b = r4;
+                    c8 c8Var3 = c8Var2;
+                    c8 c8Var4 = c8Var;
+                    jxa jxaVar2 = jxaVar;
+                    switch (b) {
+                        case 0:
+                            jxaVar2.C2 = true;
+                            c8Var4.setChecked(true);
+                            c8Var3.setChecked(!jxaVar2.C2);
+                            return;
+                        default:
+                            jxaVar2.C2 = false;
+                            c8Var4.setChecked(false);
+                            c8Var3.setChecked(!jxaVar2.C2);
+                            return;
+                    }
                 }
-            } else if (ayVar != null && ayVar.H) {
-                avVar.f = bm.M(14.0f);
-            } else {
-                up5Var.getClass();
-                avVar.f = bm.M(32.0f);
-            }
-            int D = vu8.D(up5Var, 8.0f, i3);
-            avVar.e = D;
-            TL_iv.pageBlockBlockquote pageblockblockquote2 = avVar.n;
-            yw m2 = o.m(avVar.a, avVar, null, pageblockblockquote2.caption, i6, D, pageblockblockquote2, avVar.b);
-            avVar.d = m2;
-            if (m2 != null) {
-                up5Var.getClass();
-                i3 += avVar.d.d.getHeight() + bm.M(8.0f);
-            }
-            if (i3 != 0) {
-                i3 = vu8.D(up5Var, 8.0f, i3);
-            }
-            yw ywVar = avVar.c;
-            if (ywVar != null) {
-                ywVar.s = avVar.f;
-                ywVar.w = avVar.h;
-            }
-            yw ywVar2 = avVar.d;
-            if (ywVar2 != null) {
-                ywVar2.s = avVar.f;
-                ywVar2.w = avVar.e;
-            }
-        } else {
-            avVar = this;
-            i3 = 1;
+            });
+            c8Var2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view2) {
+                    byte b = r4;
+                    c8 c8Var3 = c8Var2;
+                    c8 c8Var4 = c8Var;
+                    jxa jxaVar2 = jxaVar;
+                    switch (b) {
+                        case 0:
+                            jxaVar2.C2 = true;
+                            c8Var4.setChecked(true);
+                            c8Var3.setChecked(!jxaVar2.C2);
+                            return;
+                        default:
+                            jxaVar2.C2 = false;
+                            c8Var4.setChecked(false);
+                            c8Var3.setChecked(!jxaVar2.C2);
+                            return;
+                    }
+                }
+            });
+            jxa.M0(actionBarPopupWindow$ActionBarPopupWindowLayout, l8c.C5, jxaVar.K0);
+            linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, mgf.k(0.0f, 0.0f, 0.0f, -8.0f, -1, -2));
         }
-        avVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.f, this.h)) {
-            if (!o.i(this.a, this.b, motionEvent, this, this.d, this.f, this.e) && !super.onTouchEvent(motionEvent)) {
-                return false;
-            }
-            return true;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, jxaVar.K0);
+        if (z) {
+            n9c.h(l8c.Og, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setOnTouchListener(new swa(jxaVar, (byte) 1));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setDispatchKeyEventListener(new ewa(jxaVar, (byte) 3));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.setShownFromBottom(false);
+        c8 c8Var3 = new c8(0, jxaVar.K0, jxaVar.getContext(), true, true);
+        if (z) {
+            c8Var3.setTextColor(l8c.u0(l8c.Wg, jxaVar.K0));
+            c8Var3.setIconColor(l8c.u0(l8c.B6, jxaVar.K0));
+        }
+        c8Var3.k(xo6.M0(2131745136, null), 2131231518, null);
+        c8Var3.setMinimumWidth(cn.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(c8Var3, mgf.o(-1, 48));
+        c8Var3.setOnClickListener(new dwa(jxaVar, (byte) 2));
+        c8 c8Var4 = new c8(0, jxaVar.K0, jxaVar.getContext(), true, true);
+        if (z) {
+            c8Var4.setTextColor(l8c.u0(l8c.Wg, jxaVar.K0));
+            c8Var4.setIconColor(l8c.u0(l8c.B6, jxaVar.K0));
+        }
+        c8Var4.k(xo6.M0(2131745154, null), 2131232373, null);
+        c8Var4.setMinimumWidth(cn.M(196.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(c8Var4, mgf.o(-1, 48));
+        c8Var4.setOnClickListener(new dwa(jxaVar, (byte) 3));
+        jxa.M0(actionBarPopupWindow$ActionBarPopupWindowLayout2, l8c.C5, jxaVar.K0);
+        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, mgf.o(-1, -2));
+        o8 o8Var = new o8(linearLayout, -2, -2);
+        jxaVar.D2 = o8Var;
+        o8Var.b = false;
+        o8Var.setAnimationStyle(2131755193);
+        jxaVar.D2.setOutsideTouchable(true);
+        jxaVar.D2.setClippingEnabled(true);
+        jxaVar.D2.setInputMethodMode(2);
+        jxaVar.D2.setSoftInputMode(0);
+        jxaVar.D2.getContentView().setFocusableInTouchMode(true);
+        boolean z2 = yxa.a;
+        SharedPreferences.Editor edit = pq7.f1().edit();
+        edit.putInt("scheduledOrNoSoundHintShows", 3);
+        edit.apply();
+        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), Integer.MIN_VALUE));
+        jxaVar.D2.setFocusable(true);
+        int[] iArr = new int[2];
+        qo3Var.getLocationInWindow(iArr);
+        if (jxaVar.d && (yx1Var = jxaVar.Z1) != null && yx1Var.q1.getMeasuredHeight() > cn.M(58.0f)) {
+            measuredHeight = qo3Var.getMeasuredHeight() + iArr[1];
+        } else {
+            measuredHeight = (iArr[1] - linearLayout.getMeasuredHeight()) - cn.M(2.0f);
+        }
+        jxaVar.D2.showAtLocation(qo3Var, 51, cn.M(8.0f) + ((qo3Var.getMeasuredWidth() + iArr[0]) - linearLayout.getMeasuredWidth()), measuredHeight);
+        jxaVar.D2.b();
+        try {
+            qo3Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockBlockquote pageblockblockquote) {
-        this.n = pageblockblockquote;
-        requestLayout();
+    @Override
+    public final boolean onLongClick(android.view.View r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.av.onLongClick(android.view.View):boolean");
     }
 }

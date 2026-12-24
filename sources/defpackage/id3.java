@@ -1,15 +1,20 @@
 package defpackage;
-public final class id3 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final Object d;
+public final class id3 extends y13 {
+    public td3 a;
+    public wx7 b;
+    public Object c;
+    public final td3 d;
     public int e;
 
-    public id3(long j, boolean z, long j2, Object obj) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = obj;
+    public id3(td3 td3Var, y13 y13Var) {
+        super(y13Var);
+        this.d = td3Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(this);
     }
 }

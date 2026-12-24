@@ -1,184 +1,54 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class r35 extends Drawable {
-    public static y35 G = new y35();
-    public int A;
-    public Integer B;
-    public long C;
-    public Bitmap D;
-    public Paint E;
-    public int F;
-    public final View a;
-    public final k0c b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    private final Path f;
-    public final boolean g;
-    public TL_stars.starGiftAttributeBackdrop h;
-    public int i;
-    public RadialGradient j;
-    public final Matrix k;
-    public final q35 l;
-    public int[] m;
-    public LinearGradient n;
-    private final Path o;
-    public final Matrix p;
-    public boolean q;
-    public final Paint r;
-    public final gn s;
-    public float t;
-    public boolean u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public float z;
+import java.util.Arrays;
+public final class r35 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final u25 d;
+    public u25[] e;
+    public int f;
+    public int g = -1;
 
-    public r35(k0c k0cVar, View view, boolean z) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.f = new Path();
-        this.k = new Matrix();
-        this.o = new Path();
-        this.p = new Matrix();
-        Paint paint3 = new Paint(1);
-        this.r = paint3;
-        this.s = new gn(new mn4(this, (byte) 21), 320L, a73.h);
-        this.t = bm.M(11.0f);
-        this.w = true;
-        this.x = false;
-        int i = p0c.X5;
-        this.A = i;
-        this.a = view;
-        this.b = k0cVar;
-        q35 q35Var = new q35(this, view, bm.M(28.0f));
-        this.l = q35Var;
-        view.addOnAttachStateChangeListener(new id(this, (byte) 10));
-        if (view.isAttachedToWindow()) {
-            q35Var.a();
-        }
-        this.g = z;
-        int u0 = p0c.u0(i, k0cVar);
-        this.y = u0;
-        paint.setColor(u0);
-        a(z);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint2.setStyle(style);
+    public r35(int i, int i2, String str, u25 u25Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = u25Var;
+        this.e = new u25[Math.max(1, i3)];
     }
 
-    public final void a(boolean z) {
+    public final void a(u25 u25Var) {
+        if (u25Var.c && this.g < 0) {
+            this.g = this.f;
+        }
+        int i = this.f;
+        u25[] u25VarArr = this.e;
+        if (i == u25VarArr.length) {
+            u25VarArr = (u25[]) Arrays.copyOf(u25VarArr, i << 1);
+            this.e = u25VarArr;
+        }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        u25VarArr[i2] = u25Var;
+    }
+
+    public final r25 b(boolean z) {
+        u25[] u25VarArr;
         int i;
-        if (z) {
-            i = p0c.u0(p0c.U5, this.b);
+        int i2;
+        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
+            u25[] u25VarArr2 = this.e;
+            u25VarArr = t35.e(u25VarArr2, i, u25VarArr2, i, i2);
         } else {
-            i = 0;
+            int i3 = this.f;
+            u25[] u25VarArr3 = this.e;
+            if (i3 == u25VarArr3.length) {
+                u25VarArr = u25VarArr3;
+            } else {
+                u25VarArr = (u25[]) Arrays.copyOf(u25VarArr3, i3);
+            }
         }
-        if (this.u == z && (!z || this.v == i)) {
-            return;
-        }
-        this.u = z;
-        Paint paint = this.c;
-        if (z) {
-            this.v = i;
-            paint.setShadowLayer(bm.M(1.66f), 0.0f, bm.M(0.33f), i);
-            return;
-        }
-        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-    }
-
-    public final void b(android.graphics.Canvas r34, float r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r35.b(android.graphics.Canvas, float):void");
-    }
-
-    public final void c() {
-        this.a.invalidate();
-        if (getCallback() != null) {
-            getCallback().invalidateDrawable(this);
-        }
-    }
-
-    public final void d(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        if (this.h != stargiftattributebackdrop) {
-            this.j = null;
-        }
-        this.h = stargiftattributebackdrop;
-        c();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        b(canvas, 0.0f);
-    }
-
-    public final void e(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.C = 0L;
-        q35 q35Var = this.l;
-        if (stargiftattributepattern == null) {
-            q35Var.g(null, false);
-            return;
-        }
-        q35Var.i(stargiftattributepattern.document, false);
-        TLRPC.Document document = stargiftattributepattern.document;
-        if (document != null) {
-            this.C = document.id;
-        }
-    }
-
-    public final void f(boolean z, boolean z2) {
-        if (this.q == z) {
-            return;
-        }
-        this.q = z;
-        if (!z2) {
-            this.s.a(z);
-        }
-        c();
-    }
-
-    public final void g(int[] iArr) {
-        if (this.m == iArr) {
-            return;
-        }
-        this.m = iArr;
-        this.n = null;
-        c();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        rect.set(bm.M(3.33f), bm.M(4.0f), bm.M(3.33f), bm.M(4.0f));
-        return true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return new r25(this.a, this.b, this.c, this.d, u25VarArr);
     }
 }

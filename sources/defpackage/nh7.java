@@ -1,273 +1,177 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_channels_updateUsername;
-import org.telegram.ui.ActionBar.e;
-public final class nh7 implements RequestDelegate {
-    public final byte a = 3;
-    public final Object b;
-    public final String c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class nh7 implements h8c {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final mra d = new mra();
+    public final pd8 e;
 
-    public nh7(pk7 pk7Var, long j, String str, Runnable runnable, e eVar, TLMethod_channels_updateUsername tLMethod_channels_updateUsername, Runnable runnable2) {
-        this.b = pk7Var;
-        this.d = j;
-        this.c = str;
-        this.e = runnable;
-        this.g = eVar;
-        this.h = tLMethod_channels_updateUsername;
-        this.f = runnable2;
+    public nh7(pd8 pd8Var) {
+        this.e = pd8Var;
+        for (int i : j19.G(3)) {
+            this.d.i(i).c.a(-16777216);
+        }
+        this.a.setTextSize(cn.M(Math.max(16, yxa.S0) - 2));
+        this.b.setTextSize(cn.M(Math.max(16, yxa.S0) - 2));
+        this.c.setTextSize(cn.M(15.0f));
+        this.c.setTypeface(cn.o());
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        TLRPC.Photo photo;
-        TLRPC.VideoSize videoSize;
-        TLRPC.Photo photo2;
-        String str;
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.b;
-        switch (b) {
+    public final boolean a() {
+        return this.e.G0;
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return l8c.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 2;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
             case 0:
-                pk7 pk7Var = (pk7) obj5;
-                Runnable runnable = (Runnable) obj4;
-                e eVar = (e) obj2;
-                TLMethod_channels_updateUsername tLMethod_channels_updateUsername = (TLMethod_channels_updateUsername) obj;
-                Runnable runnable2 = (Runnable) obj3;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) && (tL_error == null || !"USERNAME_NOT_MODIFIED".equals(tL_error.text))) {
-                    bm.g3(new di7((byte) 1, pk7Var, eVar, tLMethod_channels_updateUsername, runnable2, tL_error));
-                    return;
-                } else {
-                    bm.g3(new ph7(pk7Var, this.d, this.c, runnable, (byte) 16));
-                    return;
-                }
+                return this.b;
             case 1:
-                pk7 pk7Var2 = (pk7) obj5;
-                TLRPC.TL_inputChatPhoto tL_inputChatPhoto = (TLRPC.TL_inputChatPhoto) obj4;
-                TLRPC.FileLocation fileLocation = (TLRPC.FileLocation) obj3;
-                TLRPC.FileLocation fileLocation2 = (TLRPC.FileLocation) obj2;
-                ya5 ya5Var = (ya5) obj;
-                if (tL_error == null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (tL_inputChatPhoto == null) {
-                        int size = updates.updates.size();
-                        int i = 0;
-                        while (true) {
-                            if (i < size) {
-                                TLRPC.Update update = updates.updates.get(i);
-                                if (update instanceof TL_update.TL_updateNewChannelMessage) {
-                                    TLRPC.MessageAction messageAction = ((TL_update.TL_updateNewChannelMessage) update).message.action;
-                                    if (messageAction instanceof TLRPC.TL_messageActionChatEditPhoto) {
-                                        photo = messageAction.photo;
-                                        if (photo instanceof TLRPC.TL_photo) {
-                                        }
-                                    } else {
-                                        continue;
-                                    }
-                                    i++;
-                                } else {
-                                    if (update instanceof TL_update.TL_updateNewMessage) {
-                                        TLRPC.MessageAction messageAction2 = ((TL_update.TL_updateNewMessage) update).message.action;
-                                        if (messageAction2 instanceof TLRPC.TL_messageActionChatEditPhoto) {
-                                            photo = messageAction2.photo;
-                                            if (!(photo instanceof TLRPC.TL_photo)) {
-                                            }
-                                        } else {
-                                            continue;
-                                        }
-                                    } else {
-                                        continue;
-                                    }
-                                    i++;
-                                }
-                            } else {
-                                photo = null;
-                            }
-                        }
-                        if (photo != null) {
-                            TLRPC.PhotoSize y = uf4.y(photo.sizes, 150, false, null, false);
-                            if (photo.video_sizes.isEmpty()) {
-                                videoSize = null;
-                            } else {
-                                videoSize = photo.video_sizes.get(0);
-                            }
-                            if (y != null && fileLocation != null) {
-                                pk7Var2.getFileLoader().getClass();
-                                File M = uf4.M(y, null, true, true);
-                                pk7Var2.getFileLoader().getClass();
-                                uf4.M(fileLocation, null, true, true).renameTo(M);
-                                StringBuilder sb = new StringBuilder();
-                                sb.append(fileLocation.volume_id);
-                                sb.append("_");
-                                String l = nu9.l(sb, fileLocation.local_id, "@50_50");
-                                StringBuilder sb2 = new StringBuilder();
-                                sb2.append(y.location.volume_id);
-                                sb2.append("_");
-                                String l2 = nu9.l(sb2, y.location.local_id, "@50_50");
-                                photo2 = photo;
-                                fu5.z().O(l, l2, gu5.i(y, photo2), true);
-                            } else {
-                                photo2 = photo;
-                            }
-                            TLRPC.PhotoSize y2 = uf4.y(photo2.sizes, 800, false, null, false);
-                            if (y2 != null && fileLocation2 != null) {
-                                pk7Var2.getFileLoader().getClass();
-                                File M2 = uf4.M(y2, null, true, true);
-                                pk7Var2.getFileLoader().getClass();
-                                uf4.M(fileLocation2, null, true, true).renameTo(M2);
-                            }
-                            if (videoSize != null && (str = this.c) != null) {
-                                pk7Var2.getFileLoader().getClass();
-                                new File(str).renameTo(uf4.M(videoSize, "mp4", true, true));
-                            }
-                            pk7Var2.U0(-this.d);
-                        }
-                    }
-                    pk7Var2.b4(updates, false);
-                    bm.g3(new uf7(pk7Var2, ya5Var, (byte) 2));
-                    return;
-                }
-                return;
+                return this.c;
             case 2:
-                final o6b o6bVar = (o6b) obj5;
-                final de deVar = (de) obj4;
-                final TLRPC.Document document = (TLRPC.Document) obj3;
-                final String str2 = (String) obj2;
-                final String str3 = (String) obj;
-                final String str4 = this.c;
-                final long j = this.d;
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.w3b.run():void");
-                    }
-                });
-                return;
+                return this.a;
             default:
-                final bic bicVar = (bic) obj5;
-                final fc7 fc7Var = (fc7) obj4;
-                final b31 b31Var = (b31) obj3;
-                final xk8 xk8Var = (xk8) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                bicVar.getClass();
-                boolean z = tLObject instanceof TLRPC.TL_messages_translateResult;
-                final String str5 = this.c;
-                final long j2 = this.d;
-                if (z) {
-                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
-                    if (arrayList.size() <= 0) {
-                        bm.g3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r8;
-                                long j3 = j2;
-                                xk8 xk8Var2 = xk8Var;
-                                b31 b31Var2 = b31Var;
-                                String str6 = str5;
-                                fc7 fc7Var2 = fc7Var;
-                                bic bicVar2 = bicVar;
-                                bicVar2.getClass();
-                                switch (b2) {
-                                    case 0:
-                                        TLRPC.Message message = fc7Var2.k;
-                                        message.translatedToLanguage = str6;
-                                        message.translatedText = null;
-                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        bicVar2.N.remove(b31Var2);
-                                        bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
-                                        return;
-                                    default:
-                                        TLRPC.Message message2 = fc7Var2.k;
-                                        message2.translatedToLanguage = str6;
-                                        message2.translatedText = null;
-                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        bicVar2.N.remove(b31Var2);
-                                        bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    } else {
-                        bm.g3(new wj3(bicVar, fc7Var, str5, tL_textWithEntities, arrayList.get(0), b31Var, xk8Var, j2));
-                        return;
-                    }
-                }
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r8;
-                        long j3 = j2;
-                        xk8 xk8Var2 = xk8Var;
-                        b31 b31Var2 = b31Var;
-                        String str6 = str5;
-                        fc7 fc7Var2 = fc7Var;
-                        bic bicVar2 = bicVar;
-                        bicVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                TLRPC.Message message = fc7Var2.k;
-                                message.translatedToLanguage = str6;
-                                message.translatedText = null;
-                                bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                bicVar2.N.remove(b31Var2);
-                                bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
-                                return;
-                            default:
-                                TLRPC.Message message2 = fc7Var2.k;
-                                message2.translatedToLanguage = str6;
-                                message2.translatedText = null;
-                                bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                bicVar2.N.remove(b31Var2);
-                                bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
-                                return;
-                        }
-                    }
-                });
-                return;
+                return l8c.W0(str);
         }
     }
 
-    public nh7(pk7 pk7Var, TLRPC.TL_inputChatPhoto tL_inputChatPhoto, TLRPC.FileLocation fileLocation, TLRPC.FileLocation fileLocation2, String str, long j, ya5 ya5Var) {
-        this.b = pk7Var;
-        this.e = tL_inputChatPhoto;
-        this.f = fileLocation;
-        this.g = fileLocation2;
-        this.c = str;
-        this.d = j;
-        this.h = ya5Var;
+    @Override
+    public final mra d() {
+        return this.d;
     }
 
-    public nh7(o6b o6bVar, de deVar, TLRPC.Document document, String str, String str2, String str3, long j) {
-        this.b = o6bVar;
-        this.e = deVar;
-        this.f = document;
-        this.c = str;
-        this.g = str2;
-        this.h = str3;
-        this.d = j;
+    @Override
+    public final boolean e() {
+        return yxa.B0;
     }
 
-    public nh7(bic bicVar, fc7 fc7Var, String str, b31 b31Var, xk8 xk8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.b = bicVar;
-        this.e = fc7Var;
-        this.c = str;
-        this.f = b31Var;
-        this.g = xk8Var;
-        this.d = j;
-        this.h = tL_textWithEntities;
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        pd8 pd8Var = this.e;
+        nh7 nh7Var = pd8Var.I0;
+        if (str.equals("drawableMsgIn")) {
+            fh7 fh7Var = pd8Var.J0;
+            if (fh7Var == null) {
+                fh7 fh7Var2 = new fh7(0, false, false, nh7Var);
+                pd8Var.J0 = fh7Var2;
+                return fh7Var2;
+            }
+            return fh7Var;
+        } else if (str.equals("drawableMsgInSelected")) {
+            fh7 fh7Var3 = pd8Var.K0;
+            if (fh7Var3 == null) {
+                fh7 fh7Var4 = new fh7(0, false, true, nh7Var);
+                pd8Var.K0 = fh7Var4;
+                return fh7Var4;
+            }
+            return fh7Var3;
+        } else if (str.equals("drawableMsgOut")) {
+            fh7 fh7Var5 = pd8Var.L0;
+            if (fh7Var5 == null) {
+                fh7 fh7Var6 = new fh7(0, true, false, nh7Var);
+                pd8Var.L0 = fh7Var6;
+                return fh7Var6;
+            }
+            return fh7Var5;
+        } else if (str.equals("drawableMsgOutSelected")) {
+            fh7 fh7Var7 = pd8Var.M0;
+            if (fh7Var7 == null) {
+                fh7 fh7Var8 = new fh7(0, true, true, nh7Var);
+                pd8Var.M0 = fh7Var8;
+                return fh7Var8;
+            }
+            return fh7Var7;
+        } else if (str.equals("drawableMsgInMedia")) {
+            fh7 fh7Var9 = pd8Var.N0;
+            if (fh7Var9 == null) {
+                fh7Var9 = new fh7(1, false, false, nh7Var);
+                pd8Var.N0 = fh7Var9;
+            }
+            fh7Var9.invalidateSelf();
+            return pd8Var.N0;
+        } else if (str.equals("drawableMsgInMediaSelected")) {
+            fh7 fh7Var10 = pd8Var.O0;
+            if (fh7Var10 == null) {
+                fh7 fh7Var11 = new fh7(1, false, true, nh7Var);
+                pd8Var.O0 = fh7Var11;
+                return fh7Var11;
+            }
+            return fh7Var10;
+        } else if (str.equals("drawableMsgOutMedia")) {
+            fh7 fh7Var12 = pd8Var.P0;
+            if (fh7Var12 == null) {
+                fh7 fh7Var13 = new fh7(1, true, false, nh7Var);
+                pd8Var.P0 = fh7Var13;
+                return fh7Var13;
+            }
+            return fh7Var12;
+        } else if (str.equals("drawableMsgOutMediaSelected")) {
+            fh7 fh7Var14 = pd8Var.Q0;
+            if (fh7Var14 == null) {
+                fh7 fh7Var15 = new fh7(1, true, true, nh7Var);
+                pd8Var.Q0 = fh7Var15;
+                return fh7Var15;
+            }
+            return fh7Var14;
+        } else {
+            return l8c.R0(str);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        return this.e.H0.get(i, l8c.v0(null, i, false));
+    }
+
+    @Override
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

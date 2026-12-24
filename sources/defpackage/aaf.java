@@ -1,79 +1,17 @@
 package defpackage;
-public abstract class aaf {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
-                    }
-            }
-        }
-        return false;
+public final class aaf implements y68 {
+    public static final aaf a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+        throw new ClassCastException();
     }
 }

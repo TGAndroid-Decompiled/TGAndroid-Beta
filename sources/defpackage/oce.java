@@ -1,16 +1,17 @@
 package defpackage;
-public final class oce extends t43 {
-    public final eo7 b;
+public final class oce implements y68 {
+    public static final oce a = new Object();
 
-    public oce(eo7 eo7Var) {
-        super((byte) 4);
-        this.b = eo7Var;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        uxf b = cyf.b();
-        eo7 eo7Var = this.b;
-        return new y5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

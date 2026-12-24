@@ -1,56 +1,108 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class zk1 extends daa {
-    public final f21 g;
-    public final AtomicReferenceArray h;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public final class zk1 implements h8c {
+    public final al1 a;
 
-    public zk1(long j, zk1 zk1Var, f21 f21Var, int i) {
-        super(j, zk1Var, i);
-        this.g = f21Var;
-        this.h = new AtomicReferenceArray(h21.b << 1);
+    public zk1(al1 al1Var) {
+        this.a = al1Var;
     }
 
     @Override
-    public final int g() {
-        return h21.b;
+    public final boolean a() {
+        return this.a.N;
     }
 
     @Override
-    public final void h(int r5, defpackage.a03 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zk1.h(int, a03):void");
+    public final ColorFilter b() {
+        return l8c.p3;
     }
 
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
+    @Override
+    public final Paint c(String str) {
+        if (str.equals("paintDivider")) {
+            return this.a.C0;
+        }
+        return l8c.W0(str);
+    }
+
+    @Override
+    public final mra d() {
+        return l8c.X;
+    }
+
+    @Override
+    public final boolean e() {
+        return yxa.B0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
         return false;
     }
 
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            f21 f21Var = this.g;
-            f21Var.getClass();
-            f21Var.F((this.d * h21.b) + i);
+    @Override
+    public final Drawable getDrawable(String str) {
+        al1 al1Var = this.a;
+        Drawable drawable = al1Var.B0;
+        Drawable drawable2 = al1Var.A0;
+        if (str.equals("drawableMsgIn")) {
+            return al1Var.w0;
         }
-        i();
+        if (str.equals("drawableMsgInSelected")) {
+            return al1Var.x0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return al1Var.y0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return al1Var.z0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(h(l8c.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        } else if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(h(l8c.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        } else {
+            h8c h8cVar = al1Var.u0;
+            if (h8cVar != null) {
+                return h8cVar.getDrawable(str);
+            }
+            return l8c.R0(str);
+        }
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
+    @Override
+    public final int h(int i) {
+        al1 al1Var = this.a;
+        SparseIntArray sparseIntArray = al1Var.v0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        h8c h8cVar = al1Var.u0;
+        if (h8cVar != null) {
+            return h8cVar.h(i);
+        }
+        return l8c.v0(null, i, false);
     }
 
-    public final void o(int i, kf3 kf3Var) {
-        this.h.set((i << 1) + 1, kf3Var);
+    @Override
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

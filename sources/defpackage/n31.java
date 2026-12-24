@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.TextView;
-public class n31 extends w21 {
-    public final mf0 a;
-    public final TextView b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class n31 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public zld d;
 
-    public n31(Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        mf0 mf0Var = new mf0(getContext());
-        this.a = mf0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(mf0Var, o6f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        r1c.X(textView, p0c.qj, k0cVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, o6f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        zld zldVar = new zld();
+        this.d = zldVar;
+        zldVar.readParams(inputSerializedData, z);
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
+        }
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

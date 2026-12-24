@@ -1,29 +1,29 @@
 package defpackage;
+public final class ryd extends cu2 {
+    public final byte f;
+    public final eu2 h;
 
-import java.util.AbstractMap;
-public final class ryd extends tvd {
-    public final wyd h;
-
-    public ryd(wyd wydVar) {
-        super((byte) 1);
-        this.h = wydVar;
+    public ryd(eu2 eu2Var, byte b) {
+        super(eu2Var, (byte) 0);
+        this.f = b;
+        this.h = eu2Var;
     }
 
     @Override
-    public final Object get(int i) {
-        wyd wydVar = this.h;
-        oof.b(i, wydVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = wydVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final Object b(int i) {
+        byte b = this.f;
+        eu2 eu2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = eu2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new f0e(eu2Var, i);
+            default:
+                Object[] objArr2 = eu2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

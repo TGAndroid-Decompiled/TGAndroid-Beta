@@ -1,104 +1,105 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.os.Message;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewStub;
-import android.view.Window;
-import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.ListAdapter;
 import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.ref.WeakReference;
-public final class ed {
-    public final Context a;
-    public final ee b;
-    public final Window c;
-    public CharSequence d;
-    public AlertController$RecycleListView e;
-    public View f;
-    public Button h;
-    public Button i;
-    public CharSequence j;
-    public Message k;
-    public Button l;
-    public NestedScrollView m;
-    public Drawable n;
-    public ImageView o;
-    public TextView p;
-    public TextView q;
-    public View r;
-    public ListAdapter s;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final boolean y;
-    public final cd z;
-    public boolean g = false;
-    public int t = -1;
-    public final h6 A = new h6(this, (byte) 1);
+import org.telegram.tgnet.tl.TL_agent;
+public final class ed extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
 
-    public ed(Context context, ee eeVar, Window window) {
-        this.a = context;
-        this.b = eeVar;
-        this.c = window;
-        cd cdVar = new cd();
-        cdVar.b = new WeakReference(eeVar);
-        this.z = cdVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, wc9.e, 2130968614, 0);
-        this.u = obtainStyledAttributes.getResourceId(0, 0);
-        obtainStyledAttributes.getResourceId(2, 0);
-        this.v = obtainStyledAttributes.getResourceId(4, 0);
-        obtainStyledAttributes.getResourceId(5, 0);
-        this.w = obtainStyledAttributes.getResourceId(7, 0);
-        this.x = obtainStyledAttributes.getResourceId(3, 0);
-        this.y = obtainStyledAttributes.getBoolean(6, true);
-        obtainStyledAttributes.getDimensionPixelSize(1, 0);
-        obtainStyledAttributes.recycle();
-        eeVar.c().c(1);
+    public ed(fd fdVar, Context context) {
+        super(context);
+        int i;
+        setMinimumHeight(cn.M(55.0f));
+        if (xo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int u0 = l8c.u0(l8c.y8, fdVar.d);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(u0);
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity(i);
+        int i2 = i | 48;
+        addView(textView, mgf.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(l8c.q1(0.5f, u0));
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity(i);
+        addView(textView2, mgf.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(2131232413);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        addView(imageView, mgf.d(24, 24.0f, (xo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    public static boolean a(View view) {
-        if (view.onCheckIsTextEditor()) {
-            return true;
+    public static void b(TextView textView, int i) {
+        int i2;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
+        boolean z = xo6.a0;
+        if (z) {
+            i2 = marginLayoutParams.leftMargin;
+        } else {
+            i2 = marginLayoutParams.rightMargin;
         }
-        if (!(view instanceof ViewGroup)) {
-            return false;
+        if (i2 == i) {
+            return;
         }
-        ViewGroup viewGroup = (ViewGroup) view;
-        int childCount = viewGroup.getChildCount();
-        while (childCount > 0) {
-            childCount--;
-            if (a(viewGroup.getChildAt(childCount))) {
-                return true;
-            }
+        if (z) {
+            marginLayoutParams.leftMargin = i;
+        } else {
+            marginLayoutParams.rightMargin = i;
         }
-        return false;
+        textView.requestLayout();
     }
 
-    public static ViewGroup b(View view, View view2) {
-        if (view == null) {
-            if (view2 instanceof ViewStub) {
-                view2 = ((ViewStub) view2).inflate();
-            }
-            return (ViewGroup) view2;
+    public final void a(TL_agent.agentModel agentmodel, boolean z) {
+        String str;
+        int i;
+        float f;
+        String str2 = agentmodel.name;
+        TextView textView = this.a;
+        textView.setText(str2);
+        if (!TextUtils.isEmpty(agentmodel.description)) {
+            str = agentmodel.description;
+        } else {
+            str = agentmodel.id;
         }
-        if (view2 != null) {
-            ViewParent parent = view2.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(view2);
-            }
+        TextView textView2 = this.b;
+        textView2.setText(str);
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        if (view instanceof ViewStub) {
-            view = ((ViewStub) view).inflate();
+        this.c.setVisibility(i);
+        float f2 = 16.0f;
+        if (z) {
+            f = 44.0f;
+        } else {
+            f = 16.0f;
         }
-        return (ViewGroup) view;
+        b(textView, cn.M(f));
+        if (z) {
+            f2 = 44.0f;
+        }
+        b(textView2, cn.M(f2));
     }
 }

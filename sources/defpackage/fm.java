@@ -1,94 +1,57 @@
 package defpackage;
 
-import android.os.SystemClock;
 import android.view.View;
-public final class fm {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final a73 g;
-    public boolean h;
-    public long i;
-    public int j;
+public final class fm implements lz3 {
+    public final byte a = 0;
+    public final float b;
+    public final Object c;
+    public final Object d;
 
-    public fm(View view, long j, a73 a73Var) {
-        this.f = (short) 200;
-        a73 a73Var2 = a73.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = a73Var;
-        this.e = true;
+    public fm(float f, View view, Runnable runnable) {
+        this.c = runnable;
+        this.d = view;
+        this.b = f;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
-        } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
-        }
-        if (this.h) {
-            float a = u7f.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                a73 a73Var = this.g;
-                if (a73Var == null) {
-                    this.c = fp2.f(a, i2, i3);
-                } else {
-                    this.c = fp2.f(a73Var.getInterpolation(a), i2, i3);
-                }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
+    @Override
+    public final void a(g9b g9bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.d;
+        float f3 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) obj2;
+                View view = (View) obj;
                 if (runnable != null) {
                     runnable.run();
                 }
-            }
+                view.setTranslationX(f3);
+                view.setTag(2131296665, null);
+                view.setTag(2131296666, null);
+                return;
+            default:
+                q35 q35Var = (q35) obj2;
+                n35 n35Var = (n35) obj;
+                p35 p35Var = q35Var.k1;
+                if (!z) {
+                    p35Var.setTranslationY(f3);
+                    p35Var.O = false;
+                    q35Var.m1 = null;
+                    q35Var.n1 = null;
+                    if (n35Var != null) {
+                        n35Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return this.c;
     }
 
-    public fm(View view) {
-        this.f = (short) 200;
-        this.g = a73.f;
-        this.a = view;
-        this.e = true;
-    }
-
-    public fm(View view, long j, a73 a73Var, int i) {
-        this.f = (short) 200;
-        a73 a73Var2 = a73.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = a73Var;
-        this.e = true;
-    }
-
-    public fm(Runnable runnable, long j, a73 a73Var) {
-        this.f = (short) 200;
-        a73 a73Var2 = a73.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = a73Var;
-        this.e = true;
+    public fm(q35 q35Var, float f, n35 n35Var) {
+        this.c = q35Var;
+        this.b = f;
+        this.d = n35Var;
     }
 }

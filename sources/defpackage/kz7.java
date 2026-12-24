@@ -1,85 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
 import android.util.SparseArray;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class kz7 extends d6 {
-    public final Context a;
-    public final nz7 b;
+public final class kz7 {
+    public static final SparseArray a;
+    public static final kz7[] b;
+    kz7 EF0;
 
-    public kz7(nz7 nz7Var, Context context) {
-        this.b = nz7Var;
-        this.a = context;
+    static {
+        Enum r0 = new Enum("MOBILE", 0);
+        Enum r1 = new Enum("WIFI", 1);
+        Enum r3 = new Enum("MOBILE_MMS", 2);
+        Enum r5 = new Enum("MOBILE_SUPL", 3);
+        Enum r7 = new Enum("MOBILE_DUN", 4);
+        Enum r9 = new Enum("MOBILE_HIPRI", 5);
+        Enum r11 = new Enum("WIMAX", 6);
+        Enum r13 = new Enum("BLUETOOTH", 7);
+        Enum r15 = new Enum("DUMMY", 8);
+        Enum r14 = new Enum("ETHERNET", 9);
+        Enum r12 = new Enum("MOBILE_FOTA", 10);
+        Enum r10 = new Enum("MOBILE_IMS", 11);
+        Enum r8 = new Enum("MOBILE_CBS", 12);
+        Enum r6 = new Enum("WIFI_P2P", 13);
+        Enum r4 = new Enum("MOBILE_IA", 14);
+        Enum r2 = new Enum("MOBILE_EMERGENCY", 15);
+        Enum r62 = new Enum("PROXY", 16);
+        Enum r42 = new Enum("VPN", 17);
+        Enum r22 = new Enum("NONE", 18);
+        b = new kz7[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r14, r12, r10, r8, r6, r4, r2, r62, r42, r22};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r62);
+        sparseArray.put(17, r42);
+        sparseArray.put(-1, r22);
     }
 
-    @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        dxa dxaVar;
-        nz7 nz7Var = this.b;
-        k0c k0cVar = nz7Var.f;
-        SparseArray sparseArray = nz7Var.J;
-        if (i == -1) {
-            dxaVar = ((e) nz7Var).simpleActionBar;
-            if (dxaVar.L()) {
-                nz7Var.d0();
-                return;
-            } else {
-                nz7Var.finishFragment();
-                return;
-            }
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, nz7Var.getParentActivity());
-            String G = wi6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = G;
-            deVar.U = bm.W2(wi6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(wi6.M0(2131752564, null), new ut7((byte) 7));
-            alertDialog$Builder.j(wi6.M0(2131751554, null), new rq6(this, (byte) 24));
-            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
-            if (textView != null) {
-                r1c.X(textView, p0c.k7, k0cVar);
-            }
-        } else if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                i3 = ((e) nz7Var).currentAccount;
-                Uri a = ((lz7) sparseArray.valueAt(0)).a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
-            } else {
-                Intent intent2 = new Intent(context, LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    i2 = ((e) nz7Var).currentAccount;
-                    Uri a2 = ((lz7) sparseArray.valueAt(i4)).a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
-                }
-            }
-            nz7Var.d0();
-            nz7Var.i0();
-            nz7Var.e.f();
-        }
+    public static kz7 valueOf(String str) {
+        return (kz7) Enum.valueOf(kz7.class, str);
+    }
+
+    public static kz7[] values() {
+        return (kz7[]) b.clone();
     }
 }

@@ -1,39 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 public final class bza implements Runnable {
     public final byte a;
-    public final TLRPC.Document b;
+    public final ef[] b;
     public final int c;
-    public final fc7 d;
-    public final yd2 e;
-    public final TLRPC.TL_messages_stickerSet f;
+    public final int d;
 
-    public bza(TLRPC.Document document, int i, fc7 fc7Var, yd2 yd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+    public bza(ef[] efVarArr, int i, int i2, byte b) {
         this.a = b;
-        this.b = document;
+        this.b = efVarArr;
         this.c = i;
-        this.d = fc7Var;
-        this.e = yd2Var;
-        this.f = tL_messages_stickerSet;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        yd2 yd2Var = this.e;
-        fc7 fc7Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
+        final int i = this.d;
+        final int i2 = this.c;
+        ef[] efVarArr = this.b;
         switch (b) {
             case 0:
-                ot3.q(i).a(uf4.t(null, document), fc7Var, yd2Var);
-                uf4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                ef efVar = efVarArr[0];
+                if (efVar != null) {
+                    efVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    efVarArr[0].show();
+                    return;
+                }
                 return;
             default:
-                ot3.q(i).a(uf4.t(null, document), fc7Var, yd2Var);
-                uf4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                ef efVar2 = efVarArr[0];
+                if (efVar2 != null) {
+                    efVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    efVarArr[0].show();
+                    return;
+                }
                 return;
         }
     }

@@ -1,74 +1,42 @@
 package defpackage;
 
-import java.security.MessageDigest;
-import java.util.Arrays;
-public final class wr6 implements Runnable {
-    public final byte a;
-    public final zr6 b;
-    public final xr6 c;
-    public final byte[] d;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class wr6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final ev6 b;
+    public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
 
-    public wr6(zr6 zr6Var, xr6 xr6Var, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = zr6Var;
-        this.c = xr6Var;
-        this.d = bArr;
-    }
-
-    private final void a() {
-        byte[] bArr;
-        zr6 zr6Var = this.b;
-        xr6 xr6Var = this.c;
-        byte[] bArr2 = this.d;
-        synchronized (zr6Var) {
-            if (!xr6Var.e) {
-                return;
-            }
-            byte[] bArr3 = (byte[]) zr6Var.p.get(Long.valueOf(xr6Var.c));
-            try {
-                bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
-            } catch (Exception unused) {
-                bArr = new byte[0];
-            }
-            if (!Arrays.equals(bArr3, bArr)) {
-                zr6Var.k = false;
-                zr6Var.d(xr6Var, "RETRY_CDN_HASH");
-                return;
-            }
-            zr6Var.m(xr6Var, bArr2);
-        }
-    }
-
-    private final void b() {
-        zr6 zr6Var = this.b;
-        xr6 xr6Var = this.c;
-        byte[] bArr = this.d;
-        synchronized (zr6Var) {
-            if (xr6Var.e) {
-                zr6Var.i(xr6Var, bArr, false);
-            }
-        }
+    public wr6(ev6 ev6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = ev6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
+    public final void onSuccess(Object obj) {
         switch (this.a) {
             case 0:
-                a();
-                return;
-            case 1:
-                b();
+                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                zr6 zr6Var = this.b;
-                xr6 xr6Var = this.c;
-                byte[] bArr = this.d;
-                synchronized (zr6Var) {
-                    if (xr6Var.e) {
-                        zr6Var.i(xr6Var, bArr, true);
-                    }
-                }
+                this.b.K1(this.c, this.d, this.e, this.f, (taa) obj);
                 return;
         }
+    }
+
+    public wr6(ev6 ev6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = ev6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

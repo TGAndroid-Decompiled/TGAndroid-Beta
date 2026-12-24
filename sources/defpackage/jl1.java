@@ -1,58 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public class jl1 extends ol1 {
-    public final byte a = 0;
-    public final Object b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class jl1 extends g14 {
+    public final byte g0;
 
-    public jl1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public jl1(Context context, i6b i6bVar, e eVar, int i, boolean z, h8c h8cVar, byte b) {
+        super(context, i6bVar, eVar, i, z, h8cVar);
+        this.g0 = b;
     }
 
     @Override
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void g() {
+        switch (this.g0) {
             case 0:
-                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
-                    return true;
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(cn.n);
+                    return;
                 }
-                return false;
+                return;
             default:
-                return !((ol1) obj).b(c);
-        }
-    }
-
-    @Override
-    public final ol1 c() {
-        switch (this.a) {
-            case 1:
-                return (ol1) this.b;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(ol1.d(c));
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(cn.n);
+                    return;
                 }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((ol1) obj) + ".negate()";
+                return;
         }
-    }
-
-    public jl1(ol1 ol1Var) {
-        this.b = ol1Var;
     }
 }

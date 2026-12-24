@@ -1,10 +1,42 @@
 package defpackage;
+public final class k65 implements Runnable {
+    public final byte a;
+    public final t65 b;
 
-import java.util.Set;
-public abstract class k65 extends rh0 {
-    public final Set E;
+    public k65(t65 t65Var, byte b) {
+        this.a = b;
+        this.b = t65Var;
+    }
 
-    public k65(int r11, defpackage.eh4 r12, defpackage.q65 r13, defpackage.r65 r14, android.content.Context r15, android.os.Looper r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k65.<init>(int, eh4, q65, r65, android.content.Context, android.os.Looper):void");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        t65 t65Var = this.b;
+        switch (b) {
+            case 0:
+                t65Var.n.setVisibility(8);
+                return;
+            case 1:
+                if (!t65Var.B) {
+                    t65Var.o.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                t65Var.b.presentFragment(new djb());
+                return;
+            case 3:
+                t65Var.b.presentFragment(new d2c());
+                return;
+            case 4:
+                if (!t65Var.A) {
+                    t65Var.i.setVisibility(8);
+                }
+                t65Var.f.a.J0();
+                return;
+            default:
+                t65Var.f();
+                return;
+        }
     }
 }

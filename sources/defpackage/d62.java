@@ -1,68 +1,41 @@
 package defpackage;
 
-import android.view.View;
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d62 implements dw2 {
-    public final byte a;
+public final class d62 {
+    public final int a;
+    public final long b;
 
-    public d62(byte b) {
-        this.a = b;
+    public d62(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        boolean z;
-        boolean z2;
-        long j;
-        boolean z3 = true;
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.Q1;
-                if (view instanceof li8) {
-                    li8 li8Var = (li8) view;
-                    if (li8Var.getPhotoEntry() != null && li8Var.getPhotoEntry().M) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    li8Var.g(z, Float.valueOf(250.0f));
-                    if (li8Var.getPhotoEntry() != null && li8Var.getPhotoEntry().c()) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    li8Var.setHighQuality(z2);
-                    if (li8Var.getPhotoEntry() != null) {
-                        j = li8Var.getPhotoEntry().N;
-                    } else {
-                        j = 0;
-                    }
-                    if (ChatAttachAlertPhotoLayout.S1.size() <= 1) {
-                        z3 = false;
-                    }
-                    li8Var.j(j, z3);
-                    return;
-                }
-                return;
-            case 1:
-                TLRPC.User user = (TLRPC.User) obj;
-                return;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof j7a) {
-                    ((j7a) view2).a(false, true);
-                    return;
-                }
-                return;
-            default:
-                View view3 = (View) obj;
-                if (view3 instanceof j7a) {
-                    ((j7a) view3).a(false, true);
-                    return;
-                }
-                return;
+    public static d62 a(Object obj) {
+        if (obj instanceof g03) {
+            return new d62(2, ((g03) obj).a);
         }
+        if (obj instanceof TLRPC.User) {
+            return new d62(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && d62.class == obj.getClass()) {
+                d62 d62Var = (d62) obj;
+                if (this.b == d62Var.b && this.a == d62Var.a) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(j19.b(this.a), Long.valueOf(this.b));
     }
 }

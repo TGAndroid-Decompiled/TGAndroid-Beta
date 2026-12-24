@@ -1,25 +1,39 @@
 package defpackage;
+public final class qq7 implements yl3 {
+    public final tq7 a;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class qq7 extends oz2 {
-    public or7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final rq7 f;
-    public int h;
-
-    public qq7(rq7 rq7Var, nz2 nz2Var) {
-        super(nz2Var);
-        this.f = rq7Var;
+    public qq7(tq7 tq7Var) {
+        this.a = tq7Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public final void k(cm3 cm3Var) {
+        tq7 tq7Var = this.a;
+        yx1 yx1Var = tq7Var.f;
+        if (pq7.v1(tq7Var.r).R1().J(cm3Var.getDialogId())) {
+            yx1Var.getOrCreateStoryViewer().getClass();
+            yx1Var.getOrCreateStoryViewer().H(tq7Var.c, cm3Var.getDialogId(), cqb.a((uo9) cm3Var.getParent()));
+        }
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void o(cm3 cm3Var) {
+    }
+
+    @Override
+    public final void u(cm3 cm3Var) {
+    }
+
+    @Override
+    public final void v(cm3 cm3Var) {
     }
 }

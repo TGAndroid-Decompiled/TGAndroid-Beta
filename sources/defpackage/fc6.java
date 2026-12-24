@@ -1,68 +1,141 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class fc6 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class fc6 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public uo6 e;
+    public final byte f;
 
-    public fc6(CharSequence charSequence) {
-        this.a = charSequence;
-    }
-
-    @Override
-    public final boolean hasNext() {
+    public fc6(Context context) {
+        super(context);
         int i;
-        byte b = this.b;
-        if (b != 0) {
-            if (b != 1) {
-                return false;
-            }
-            return true;
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        this.f = (byte) 62;
+        if (l8c.h0 == null) {
+            l8c.O(context);
         }
-        int i2 = 2;
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(cn.M(20.0f));
+        n9c.O(radioButton, l8c.x5, l8c.y5, null);
+        boolean z = xo6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i2;
-                this.d = length;
-                return true;
-            }
+        int i6 = i | 16;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 20;
         }
-        i2 = -1;
-        this.b = (byte) 1;
-        this.e = i2;
-        this.d = length;
-        return true;
+        addView(radioButton, mgf.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        n9c.X(textView, l8c.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (xo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = xo6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i7 = i4 | 48;
+        if (z2) {
+            f = 23.0f;
+        } else {
+            f = 62.0f;
+        }
+        if (z2) {
+            f2 = 62.0f;
+        } else {
+            f2 = 23.0f;
+        }
+        addView(textView, mgf.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        n9c.X(textView2, l8c.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (xo6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5 | 16);
+        boolean z3 = xo6.a0;
+        int i8 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 23.0f;
+        } else {
+            f3 = 62.0f;
+        }
+        if (z3) {
+            f4 = 62.0f;
+        } else {
+            f4 = 23.0f;
+        }
+        addView(textView2, mgf.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
+    }
+
+    public uo6 getCurrentLocale() {
+        return this.e;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = (byte) 0;
-            int i = this.d;
-            int i2 = this.c;
-            this.c = this.e + i;
-            return this.a.subSequence(i2, i).toString();
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            boolean z = xo6.a0;
+            byte b = this.f;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = cn.M(b - 3);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (xo6.a0) {
+                i = cn.M(b - 3);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
         }
-        ad5.n();
-        return null;
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(60.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

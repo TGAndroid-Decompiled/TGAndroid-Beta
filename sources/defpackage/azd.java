@@ -1,17 +1,48 @@
 package defpackage;
-public final class azd implements m08 {
-    public static final azd a = new Object();
+public final class azd implements b0e {
+    public final byte a;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+    public azd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final Class annotationType() {
+        return b0e.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof b0e) {
+                b0e b0eVar = (b0e) obj;
+                if (this.a == b0eVar.zza() && tzd.a.equals(b0eVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (tzd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + tzd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final tzd zzb() {
+        return tzd.a;
     }
 }

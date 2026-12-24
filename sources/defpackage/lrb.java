@@ -1,25 +1,10 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
 public interface lrb {
-    boolean a();
+    void B();
 
-    void d(TextWatcher textWatcher);
+    void h(ArrayList arrayList);
 
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    void w(long j, long j2, boolean z);
 }

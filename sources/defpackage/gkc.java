@@ -1,32 +1,31 @@
 package defpackage;
-public final class gkc implements Runnable {
-    public final byte a;
-    public final lkc b;
-    public final byte[] c;
 
-    public gkc(lkc lkcVar, byte[] bArr, byte b) {
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gkc extends lp9 {
+    public final byte a;
+    public final qkc b;
+
+    public gkc(qkc qkcVar, byte b) {
         this.a = b;
-        this.b = lkcVar;
-        this.c = bArr;
+        this.b = qkcVar;
     }
 
     @Override
-    public final void run() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qx3 qx3Var;
         byte b = this.a;
-        byte[] bArr = this.c;
-        lkc lkcVar = this.b;
+        qkc qkcVar = this.b;
         switch (b) {
             case 0:
-                lkcVar.m0(bArr);
+                qkcVar.H0();
                 return;
             default:
-                lkcVar.x0();
-                lkcVar.V = bArr;
-                lkcVar.getMessagesController().y4(0L, "VALIDATE_PASSWORD");
-                lkc lkcVar2 = new lkc(9, lkcVar.U);
-                lkcVar2.K = lkcVar.K;
-                lkcVar2.J = lkcVar.J;
-                lkcVar.presentFragment(lkcVar2, true);
+                if (Build.VERSION.SDK_INT >= 31 && (qx3Var = qkcVar.l1) != null) {
+                    qx3Var.f(i, i2);
+                    qkcVar.G0();
+                    return;
+                }
                 return;
         }
     }

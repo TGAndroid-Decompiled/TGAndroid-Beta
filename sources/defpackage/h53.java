@@ -1,47 +1,45 @@
 package defpackage;
 
-import org.json.JSONException;
-public final class h53 implements Runnable {
+import android.os.Looper;
+public final class h53 extends c25 implements a15 {
     public final byte a;
-    public final l53 b;
-    public final JSONException c;
 
-    public h53(l53 l53Var, JSONException jSONException, byte b) {
+    public h53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = l53Var;
-        this.c = jSONException;
     }
 
     @Override
-    public final void run() {
-        h43 h43Var;
+    public final Object invoke() {
         byte b = this.a;
-        JSONException jSONException = this.c;
-        l53 l53Var = this.b;
+        boolean z = false;
+        nuc nucVar = nuc.a;
         switch (b) {
             case 0:
-                w43 w43Var = l53Var.f;
-                if (w43Var != null) {
-                    w43Var.b(new h43(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    ry5.e("callback");
-                    throw null;
+                ((i53) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (dxb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
                 }
+                return Boolean.valueOf(z);
+            case 1:
+                ((i53) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (dxb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                ((i53) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((f88) this.receiver).c();
+                return nucVar;
             default:
-                w43 w43Var2 = l53Var.f;
-                if (w43Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        h43Var = new h43(new i1((byte) 4), message);
-                    } else {
-                        h43Var = new h43(new i1((byte) 4), "Unknown error");
-                    }
-                    w43Var2.b(h43Var);
-                    return;
-                }
-                ry5.e("callback");
-                throw null;
+                ((f88) this.receiver).c();
+                return nucVar;
         }
     }
 }

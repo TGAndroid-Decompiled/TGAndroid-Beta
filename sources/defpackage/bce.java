@@ -1,17 +1,15 @@
 package defpackage;
-public final class bce implements m08 {
-    public static final bce a = new Object();
+public final class bce extends Throwable {
+    public final byte a;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
+    public bce(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

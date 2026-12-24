@@ -1,37 +1,39 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class lxd extends bud {
-    public final transient rxd h;
-    public final transient oxd n;
+import android.os.Bundle;
+public abstract class lxd {
+    public Boolean a;
+    public boolean b;
+    public final dj0 c;
+    public final int d;
+    public final Bundle e;
+    public final dj0 f;
 
-    public lxd(rxd rxdVar, oxd oxdVar) {
-        super((byte) 0);
-        this.h = rxdVar;
-        this.n = oxdVar;
+    public lxd(dj0 dj0Var, int i, Bundle bundle) {
+        this.f = dj0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = dj0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
+    public abstract boolean a();
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public abstract void b(vx2 vx2Var);
+
+    public final void c() {
+        d();
+        dj0 dj0Var = this.c;
+        synchronized (dj0Var.q) {
+            dj0Var.q.remove(this);
         }
-        return false;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

@@ -1,182 +1,105 @@
 package defpackage;
 
-import j$.util.List;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.zip.CRC32;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public abstract class c6c {
-    public static void a(TLRPC.GroupCall groupCall, TLRPC.GroupCall groupCall2) {
-        if ((groupCall2 instanceof TLRPC.TL_groupCall) && (groupCall instanceof TLRPC.TL_groupCall)) {
-            TLRPC.TL_groupCall tL_groupCall = (TLRPC.TL_groupCall) groupCall2;
-            TLRPC.TL_groupCall tL_groupCall2 = (TLRPC.TL_groupCall) groupCall;
-            int i = tL_groupCall.flags;
-            if ((i & 16) == 0 && (tL_groupCall2.flags & 16) != 0 && tL_groupCall.id == tL_groupCall2.id) {
-                tL_groupCall.stream_dc_id = tL_groupCall2.stream_dc_id;
-                tL_groupCall.flags = i | 16;
-            }
-            if (tL_groupCall.min) {
-                tL_groupCall.can_change_join_muted = tL_groupCall2.can_change_join_muted;
-                tL_groupCall.can_start_video = tL_groupCall2.can_start_video;
-                tL_groupCall.creator = tL_groupCall2.creator;
-                tL_groupCall.can_change_messages_enabled = tL_groupCall2.can_change_messages_enabled;
-            }
-        }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class c6c extends ib4 {
+    public final Paint n;
+    private Path r;
+
+    public c6c(d6c d6cVar, Context context) {
+        super(d6cVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public static void b(TLRPC.Poll poll, long j) {
-        if (poll != null) {
-            int size = poll.answers.size();
-            for (int i = 0; i < size; i++) {
-                poll.answers.get(i).unshuffled_index = i;
-            }
-            if (!poll.creator && poll.shuffle_answers) {
-                CRC32 crc32 = new CRC32();
-                int size2 = poll.answers.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    TLRPC.PollAnswer pollAnswer = poll.answers.get(i2);
-                    if (pollAnswer.option != null) {
-                        crc32.reset();
-                        String l = Long.toString(j);
-                        Charset charset = StandardCharsets.UTF_8;
-                        crc32.update(l.getBytes(charset));
-                        crc32.update(pollAnswer.option);
-                        crc32.update(Long.toString(poll.id).getBytes(charset));
-                        pollAnswer.shuffle_hash = crc32.getValue();
-                    }
-                }
-                ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(poll.answers);
-                poll.shuffled_answers = arrayList;
-                List.EL.sort(arrayList, new jla((byte) 18));
-            }
+    @Override
+    public final int a(float f, float f2) {
+        float M = cn.M(19.5f);
+        float M2 = cn.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = ds1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
         }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
+        }
+        return 0;
     }
 
-    public static ArrayList c(Class cls, java.util.List list) {
-        ArrayList arrayList = new ArrayList();
-        if (list != null) {
-            for (Object obj : list) {
-                if (cls.isInstance(obj)) {
-                    arrayList.add(cls.cast(obj));
-                }
-            }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        return arrayList;
-    }
-
-    public static Object d(ArrayList arrayList, Class cls) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (cls.isInstance(obj)) {
-                    return cls.cast(obj);
-                }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static TLRPC.Document e(TL_stars.StarGift starGift) {
-        TLRPC.Document document = starGift.sticker;
-        ArrayList<TL_stars.StarGiftAttribute> arrayList = starGift.attributes;
-        if (arrayList != null && document == null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i);
-                i++;
-                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
-                if (starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) {
-                    return ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document;
-                }
-            }
-        }
-        return document;
-    }
-
-    public static String f(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return ((TLRPC.TL_chatTheme) chatTheme).emoticon;
-        }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.title;
-        }
-        return null;
-    }
-
-    public static boolean g(Object obj, Class... clsArr) {
-        if (obj != null) {
-            for (Class cls : clsArr) {
-                if (cls.isInstance(obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static TLRPC.InputMedia h(TLRPC.MessageMedia messageMedia) {
-        TLRPC.InputMedia tL_inputMediaGeoPoint;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaVenue();
-            tL_inputMediaGeoPoint.address = messageMedia.address;
-            tL_inputMediaGeoPoint.title = messageMedia.title;
-            tL_inputMediaGeoPoint.provider = messageMedia.provider;
-            tL_inputMediaGeoPoint.venue_id = messageMedia.venue_id;
-            tL_inputMediaGeoPoint.venue_type = "";
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaGeoLive) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoLive();
-            tL_inputMediaGeoPoint.period = messageMedia.period;
-            int i = tL_inputMediaGeoPoint.flags;
-            int i2 = i | 2;
-            tL_inputMediaGeoPoint.flags = i2;
-            int i3 = messageMedia.heading;
-            if (i3 != 0) {
-                tL_inputMediaGeoPoint.heading = i3;
-                i2 = i | 6;
-                tL_inputMediaGeoPoint.flags = i2;
-            }
-            int i4 = messageMedia.proximity_notification_radius;
-            if (i4 != 0) {
-                tL_inputMediaGeoPoint.proximity_notification_radius = i4;
-                tL_inputMediaGeoPoint.flags = i2 | 8;
-            }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoPoint();
+            canvas2 = canvas;
         }
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputMediaGeoPoint.geo_point = tL_inputGeoPoint;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        tL_inputGeoPoint.lat = geoPoint.lat;
-        tL_inputGeoPoint._long = geoPoint._long;
-        return tL_inputMediaGeoPoint;
-    }
-
-    public static void i(String str, ArrayList arrayList) {
-        int i;
-        int i2;
-        int i3;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            a.l();
-            if (str != null) {
-                i = str.length();
-            } else {
-                i = 0;
-            }
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.MessageEntity messageEntity = (TLRPC.MessageEntity) arrayList.get(i4);
-                if (messageEntity == null || (i2 = messageEntity.offset) < 0 || i2 > i || (i3 = messageEntity.length) <= 0 || i3 > i - i2) {
-                    arrayList.clear();
-                    return;
-                }
-            }
-        }
+        float O = cn.O(5.66f);
+        float M = cn.M(2.0f) + O + cn.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cn.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = cn.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

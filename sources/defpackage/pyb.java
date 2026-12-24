@@ -1,6 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface pyb extends xyb {
-    void j(ArrayList arrayList);
+import java.util.List;
+public interface pyb {
+    int d(long j);
+
+    long j(int i);
+
+    List p(long j);
+
+    int q();
 }

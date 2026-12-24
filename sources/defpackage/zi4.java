@@ -1,36 +1,171 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class zi4 extends jo {
-    public final Paint s;
-    public final aj4 w;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+public final class zi4 {
+    public final si4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public xi4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final j24 d = new j24(this, (byte) 22);
+    public int j = 100;
 
-    public zi4(aj4 aj4Var, Context context) {
-        super(context, false, true, true);
-        this.w = aj4Var;
-        this.s = new Paint(1);
+    public zi4(si4 si4Var) {
+        this.a = si4Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        aj4 aj4Var = this.w;
-        int a = aj4Var.x.a(aj4Var.w, false);
-        setTextColor(a);
-        if (p0c.I.o()) {
-            f = 0.2f;
-        } else {
-            f = 0.1f;
+    public final void a(int i, int i2, ArrayList arrayList) {
+        int intValue;
+        if (i == this.k && this.f) {
+            boolean z = false;
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 != -1 && i2 != -2) {
+                long j = 2000;
+                if (i2 >= 0) {
+                    e(Math.max(i2 * 1000, 2000L));
+                    return;
+                }
+                if (i2 == -3) {
+                    if (size > 1) {
+                        this.j = size / 2;
+                        e(0L);
+                        return;
+                    }
+                    xi4 xi4Var = (xi4) arrayList2.remove(0);
+                    Integer num = (Integer) hashMap.remove(Long.valueOf(xi4Var.c));
+                    if (num == null) {
+                        intValue = 1;
+                    } else {
+                        intValue = num.intValue() + 1;
+                    }
+                    if (intValue < 3) {
+                        arrayList2.add(xi4Var);
+                        hashMap.put(Long.valueOf(xi4Var.c), Integer.valueOf(intValue));
+                    }
+                    d();
+                    this.j = 100;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        if (!hashMap.containsKey(Long.valueOf(((xi4) obj).c))) {
+                            e(0L);
+                            return;
+                        }
+                    }
+                }
+                if (i2 != -5) {
+                    this.i = Math.min(this.i + 1, 8);
+                }
+                if (i2 == -3) {
+                    z = true;
+                }
+                this.h = z;
+                if (i2 != -5) {
+                    j = 2000 << (this.i - 1);
+                }
+                e(j);
+                return;
+            }
+            arrayList2.subList(0, size).clear();
+            int size3 = arrayList.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj2 = arrayList.get(i4);
+                i4++;
+                hashMap.remove(Long.valueOf(((xi4) obj2).c));
+            }
+            d();
+            this.j = 100;
+            this.i = 0;
+            if (!arrayList2.isEmpty()) {
+                e(0L);
+            }
         }
-        int p1 = p0c.p1(f, a);
-        Paint paint = this.s;
-        paint.setColor(p1);
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    }
+
+    public final void b(xi4 xi4Var) {
+        c();
+        xi4 xi4Var2 = this.l;
+        if (xi4Var2 != null && xi4Var2.c == xi4Var.c) {
+            this.l = null;
+        }
+        this.b.add(xi4Var);
+        d();
+        if (this.h) {
+            ui4.e.cancelRunnable(this.d);
+            this.g = false;
+            this.h = false;
+        }
+        e(1000L);
+    }
+
+    public final void c() {
+        si4 si4Var = this.a;
+        if (!this.e) {
+            this.e = true;
+            ArrayList arrayList = new ArrayList();
+            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + si4Var.a, "").split("\n");
+            int length = split.length;
+            boolean z = false;
+            for (int i = 0; i < length; i++) {
+                String trim = split[i].trim();
+                if (!trim.isEmpty()) {
+                    try {
+                        boolean startsWith = trim.startsWith("~");
+                        if (startsWith) {
+                            trim = trim.substring(1);
+                        }
+                        arrayList.add(xi4.a(trim));
+                        z |= startsWith;
+                    } catch (RuntimeException unused) {
+                        z = true;
+                    }
+                }
+            }
+            this.b.addAll(0, arrayList);
+            if (z) {
+                d();
+            }
+        }
+    }
+
+    public final void d() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((xi4) obj).b());
+            sb.append('\n');
+        }
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        si4 si4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + si4Var.a, sb2).apply();
+    }
+
+    public final void e(long j) {
+        if (!this.g && !this.f) {
+            this.g = true;
+            ui4.e.postRunnable(this.d, j);
+        }
     }
 }

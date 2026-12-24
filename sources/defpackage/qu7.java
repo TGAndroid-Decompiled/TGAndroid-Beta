@@ -1,27 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
-public final class qu7 extends y19 implements d16 {
-    private final Path b;
-    public final Matrix c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qu7 extends c4 {
+    public static final Parcelable.Creator<qu7> CREATOR = new wa7((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public qu7(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
+    public qu7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
     @Override
-    public final void d(b16 b16Var) {
-        if (getAlpha() > 0.0f && (getBackground() instanceof qm0)) {
-            float scaleX = getScaleX();
-            float scaleY = getScaleY();
-            Matrix matrix = this.c;
-            matrix.setScale(scaleX, scaleY);
-            ((qm0) getBackground()).m().transform(matrix, this.b);
-            b16Var.a(this.b);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        umf.s(parcel, r);
     }
 }

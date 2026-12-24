@@ -1,17 +1,4 @@
 package defpackage;
-public final class y0e implements m08 {
-    public static final y0e a = new Object();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class y0e extends xrd implements z0e {
+    public static final int b = 0;
 }

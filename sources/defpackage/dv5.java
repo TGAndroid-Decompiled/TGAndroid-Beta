@@ -1,48 +1,54 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class dv5 extends ev5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+public abstract class dv5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public dv5(int i) {
-        uae.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public dv5(Context context) {
+        super(context);
+        boolean z;
+        if (yxa.o() == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z;
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
+        }
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof fv5) {
-                this.b = ((fv5) collection).i(this.b, this.a);
-                return;
-            }
-        }
-        for (Object obj : iterable) {
-            a(obj);
+    @Override
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = ev5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
     }
 }

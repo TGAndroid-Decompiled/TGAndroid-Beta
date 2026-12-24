@@ -1,58 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gi2 implements wq6, l6a {
-    public final ii2 a;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public abstract class gi2 extends FrameLayout {
+    public y5d a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public gi2(ii2 ii2Var) {
-        this.a = ii2Var;
-    }
+    public abstract void a(boolean z);
 
-    @Override
-    public final boolean M1(int i) {
-        return true;
-    }
-
-    @Override
-    public final kp6 N0() {
-        return null;
-    }
-
-    @Override
-    public final boolean c(xq6 xq6Var, boolean z) {
-        int intValue = ((Integer) xq6Var.getTag()).intValue();
-        ii2 ii2Var = this.a;
-        TLObject E = ii2Var.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            return ii2Var.E.i0((TLRPC.ChannelParticipant) E, !z, xq6Var);
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
         }
-        return false;
-    }
-
-    @Override
-    public final kp6 m1() {
-        return null;
-    }
-
-    @Override
-    public final void q(int i) {
-        ii2 ii2Var = this.a;
-        ji2 ji2Var = ii2Var.E;
-        if (!ii2Var.h.e()) {
-            int i2 = ii2Var.r;
-            ii2Var.f();
-            if (ii2Var.r > i2) {
-                ji2Var.D0(i2);
-            }
-            if (!ii2Var.s && ii2Var.r == 0 && i != 0) {
-                ji2Var.b.e(false, true);
-            }
+        if (z) {
+            setVisibility(0);
         }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new cv1(this, (byte) 12));
+        this.e.setInterpolator(m93.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 18, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void k2(ArrayList arrayList) {
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        y5d y5dVar = this.a;
+        if (y5dVar != null) {
+            y5dVar.setPivotX(y5dVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(cn.V1(0.8f, 1.0f, f));
+            this.a.setScaleY(cn.V1(0.8f, 1.0f, f));
+        }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(y5d y5dVar) {
+        this.a = y5dVar;
+        addView(y5dVar, mgf.c(-1.0f, -1));
     }
 }

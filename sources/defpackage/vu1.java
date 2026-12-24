@@ -1,35 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vu1 implements Runnable {
-    public final byte a;
-    public final jv1 b;
-    public final TLRPC.Chat c;
+import android.widget.FrameLayout;
+public final class vu1 extends y24 {
+    public final yx1 R;
 
-    public vu1(jv1 jv1Var, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = jv1Var;
-        this.c = chat;
+    public vu1(yx1 yx1Var, yx1 yx1Var2, FrameLayout frameLayout, vt1 vt1Var, int i, long j, long j2) {
+        super(yx1Var2, frameLayout, vt1Var, i, j, j2);
+        this.R = yx1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        jv1 jv1Var = this.b;
-        switch (b) {
-            case 0:
-                j41.b0(jv1Var.a).Q(2131623990, 36, wi6.a0(null, null, 2131742210, chat.title)).k(true);
-                return;
-            case 1:
-                jv1Var.j(chat);
-                return;
-            case 2:
-                jv1Var.a(chat);
-                return;
-            default:
-                jv1Var.a.za(chat);
-                return;
-        }
+    public final void h() {
+        this.R.qd();
     }
 }

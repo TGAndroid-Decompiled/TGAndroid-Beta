@@ -1,8 +1,15 @@
 package defpackage;
-public abstract class tzd {
-    public static final int a = 0;
+public final class tzd {
+    public static final tzd a;
+    public static final tzd[] b;
 
     static {
-        tzd.class.getClassLoader();
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new tzd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    }
+
+    public static tzd[] values() {
+        return (tzd[]) b.clone();
     }
 }

@@ -1,135 +1,187 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class wld extends gld {
-    public final TaskCompletionSource b;
-    public final byte c;
-    public final Object d;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class wld implements Runnable {
+    public final byte a;
+    public final yf4 b;
 
-    public wld(df6 df6Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = df6Var;
+    public wld(yf4 yf4Var, byte b) {
+        this.a = b;
+        this.b = yf4Var;
     }
 
     @Override
-    public final void a(Status status) {
-        this.b.trySetException(new bp(status));
-    }
-
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(zob zobVar, boolean z) {
-        byte b = this.c;
-    }
-
-    @Override
-    public final void d(ykd ykdVar) {
-        try {
-            k(ykdVar);
-        } catch (DeadObjectException e) {
-            a(bmd.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(bmd.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
-        }
-    }
-
-    @Override
-    public final vb4[] f(ykd ykdVar) {
-        byte b = this.c;
-        Object obj = this.d;
+    public final void run() {
+        byte b = this.a;
+        final yf4 yf4Var = this.b;
         switch (b) {
             case 0:
-                return ((kld) obj).a.b;
-            default:
-                kld kldVar = (kld) ykdVar.f.get((df6) obj);
-                if (kldVar == null) {
-                    return null;
-                }
-                return kldVar.a.b;
-        }
-    }
-
-    @Override
-    public final boolean g(ykd ykdVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((kld) obj).a.c;
-            default:
-                kld kldVar = (kld) ykdVar.f.get((df6) obj);
-                if (kldVar != null && kldVar.a.c) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int h(ykd ykdVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((kld) obj).a.d;
-            default:
-                kld kldVar = (kld) ykdVar.f.get((df6) obj);
-                if (kldVar != null) {
-                    return kldVar.a.d;
-                }
-                return -1;
-        }
-    }
-
-    public final void k(ykd ykdVar) {
-        switch (this.c) {
-            case 0:
-                kld kldVar = (kld) this.d;
-                lld lldVar = kldVar.a;
-                lldVar.e.a.accept(ykdVar.b, this.b);
-                df6 df6Var = lldVar.a.b;
-                if (df6Var != null) {
-                    ykdVar.f.put(df6Var, kldVar);
+                if (!yf4Var.c) {
+                    yf4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (zld zldVar : ((HashMap) yf4Var.d).values()) {
+                        if (!TextUtils.isEmpty(zldVar.b) && currentTimeMillis - zldVar.a <= 604800000) {
+                            arrayList.add(0, zldVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        ArrayList arrayList2 = arrayList;
+                                        yf4 yf4Var2 = yf4Var;
+                                        switch (b2) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    zld zldVar2 = (zld) arrayList2.get(i);
+                                                    ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
+                                                }
+                                                yf4Var2.a = true;
+                                                yf4Var2.b = false;
+                                                return;
+                                            default:
+                                                File file = new File(ok4.B(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        tk4.g(e, true);
+                                                        yf4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                yld yldVar = new yld();
+                                                yldVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(yldVar.getObjectSize());
+                                                yldVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    tk4.g(e2, true);
+                                                }
+                                                cn.g3(new wld(yf4Var2, (byte) 2));
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        }
+                    }
+                    Utilities.e.b(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            ArrayList arrayList2 = arrayList;
+                            yf4 yf4Var2 = yf4Var;
+                            switch (b2) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        zld zldVar2 = (zld) arrayList2.get(i);
+                                        ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
+                                    }
+                                    yf4Var2.a = true;
+                                    yf4Var2.b = false;
+                                    return;
+                                default:
+                                    File file = new File(ok4.B(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            tk4.g(e, true);
+                                            yf4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    yld yldVar = new yld();
+                                    yldVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(yldVar.getObjectSize());
+                                    yldVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        tk4.g(e2, true);
+                                    }
+                                    cn.g3(new wld(yf4Var2, (byte) 2));
+                                    return;
+                            }
+                        }
+                    });
                     return;
                 }
                 return;
-            default:
-                kld kldVar2 = (kld) ykdVar.f.remove((df6) this.d);
-                if (kldVar2 != null) {
-                    ((dk9) kldVar2.b.c).b.accept(ykdVar.b, this.b);
-                    kldVar2.a.a.b = null;
+            case 1:
+                File file = new File(ok4.B(4), "webmetacache.dat");
+                if (!file.exists()) {
+                    yf4Var.a = true;
                     return;
                 }
-                this.b.trySetResult(Boolean.FALSE);
+                final ArrayList arrayList2 = new ArrayList();
+                try {
+                    SerializedData serializedData = new SerializedData(file);
+                    yld yldVar = new yld();
+                    yldVar.readParams(serializedData, true);
+                    arrayList2.addAll(yldVar.a);
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                }
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ArrayList arrayList22 = arrayList2;
+                        yf4 yf4Var2 = yf4Var;
+                        switch (b2) {
+                            case 0:
+                                for (int i = 0; i < arrayList22.size(); i++) {
+                                    zld zldVar2 = (zld) arrayList22.get(i);
+                                    ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
+                                }
+                                yf4Var2.a = true;
+                                yf4Var2.b = false;
+                                return;
+                            default:
+                                File file2 = new File(ok4.B(4), "webmetacache.dat");
+                                if (!file2.exists()) {
+                                    try {
+                                        file2.createNewFile();
+                                    } catch (Exception e2) {
+                                        tk4.g(e2, true);
+                                        yf4Var2.c = false;
+                                        return;
+                                    }
+                                }
+                                yld yldVar2 = new yld();
+                                yldVar2.a.addAll(arrayList22);
+                                SerializedData serializedData2 = new SerializedData(yldVar2.getObjectSize());
+                                yldVar2.serializeToStream(serializedData2);
+                                try {
+                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                    fileOutputStream.write(serializedData2.toByteArray());
+                                    fileOutputStream.close();
+                                } catch (Exception e22) {
+                                    tk4.g(e22, true);
+                                }
+                                cn.g3(new wld(yf4Var2, (byte) 2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                yf4Var.c = false;
                 return;
         }
-    }
-
-    public wld(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    public wld(kld kldVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = kldVar;
-    }
-
-    private final void i(zob zobVar, boolean z) {
-    }
-
-    private final void j(zob zobVar, boolean z) {
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.List;
 public final class xz4 {
-    public final List a;
-    public final boolean b;
+    public int a;
+    public ey4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public eg6 h;
+    public eg6 i;
 
-    public xz4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (!list.isEmpty()) {
-            if (list.size() > 1) {
-                List<z43> list2 = list;
-                int i = 0;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    for (z43 z43Var : list2) {
-                        if ((z43Var instanceof zz4) && (i = i + 1) < 0) {
-                            throw new ArithmeticException("Count overflow has happened.");
-                        }
-                    }
-                }
-                if (i > 0 && i != this.a.size()) {
-                    vi6.i("Digital Credential Option cannot be used with other credential option.");
-                    throw null;
-                }
-                for (z43 z43Var2 : this.a) {
-                }
-                return;
-            }
-            return;
-        }
-        vi6.i("credentialOptions should not be empty");
-        throw null;
+    public xz4(int i, ey4 ey4Var) {
+        this.a = i;
+        this.b = ey4Var;
+        eg6 eg6Var = eg6.e;
+        this.h = eg6Var;
+        this.i = eg6Var;
+    }
+
+    public xz4(int i, ey4 ey4Var, int i2) {
+        this.a = i;
+        this.b = ey4Var;
+        eg6 eg6Var = eg6.e;
+        this.h = eg6Var;
+        this.i = eg6Var;
     }
 }

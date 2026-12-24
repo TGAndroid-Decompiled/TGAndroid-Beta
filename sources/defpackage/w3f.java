@@ -1,14 +1,17 @@
 package defpackage;
+public final class w3f implements y68 {
+    public static final w3f a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class w3f {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        xyb.w(xyb.n(b0e.class, new azd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

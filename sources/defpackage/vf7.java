@@ -1,19 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class vf7 implements RequestDelegate {
-    public final byte a;
-    public final pk7 b;
-    public final int c;
+import android.view.ActionProvider;
+public final class vf7 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public lo4 b;
 
-    public vf7(pk7 pk7Var, int i, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = i;
+    public vf7(yf7 yf7Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r22, org.telegram.tgnet.TLRPC.TL_error r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        lo4 lo4Var = this.b;
+        if (lo4Var != null) {
+            qf7 qf7Var = ((uf7) lo4Var.b).n;
+            qf7Var.h = true;
+            qf7Var.p(true);
+        }
     }
 }

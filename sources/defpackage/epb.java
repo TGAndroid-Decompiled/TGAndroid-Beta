@@ -1,42 +1,24 @@
 package defpackage;
-public final class epb {
-    public static final epb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+public final class epb extends TL_stories.StoryItem {
+    public final gpb a;
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
+    public epb(gpb gpbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
+        this.a = gpbVar;
+        this.dialogId = j;
+        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
+        this.media = messageMedia;
+        TLRPC.Document document = messageMedia.document;
+        if (document != null) {
+            document.date = botpreviewmedia.date;
+            return;
         }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo != null) {
+            photo.date = botpreviewmedia.date;
         }
     }
 }

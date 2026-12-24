@@ -1,10 +1,24 @@
 package defpackage;
-public interface aaa extends v9a {
-    long a(long j);
 
-    long b();
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class aaa {
+    public static final int a = 0;
 
-    long c();
-
-    int g();
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = du7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

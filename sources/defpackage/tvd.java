@@ -1,156 +1,38 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class tvd extends dsd implements List, RandomAccess {
-    public static final ivd f = new ivd(myd.r, 0);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class tvd extends ttd {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public tvd(hj4 hj4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    public final void T(Status status, qu7 qu7Var) {
+        switch (this.c) {
+            case 0:
+                nof.b(status, qu7Var, this.d);
+                return;
+            default:
+                super.T(status, qu7Var);
+                return;
         }
-        return size;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public final void V(Status status, su7 su7Var) {
+        switch (this.c) {
+            case 1:
+                nof.b(status, su7Var, this.d);
+                return;
+            default:
+                super.V(status, su7Var);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (nnf.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    ivd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!nnf.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public tvd subList(int i, int i2) {
-        oof.d(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return myd.r;
-        }
-        return new qvd(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final ivd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new ivd(this, i);
-        }
-        xu3.e(oof.e(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

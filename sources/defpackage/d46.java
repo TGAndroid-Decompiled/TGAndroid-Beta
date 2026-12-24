@@ -1,23 +1,49 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public interface d46 extends c46 {
-    Object call(Object... objArr);
+import java.util.Iterator;
+public final class d46 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    Object callBy(Map map);
+    public d46(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
+    }
 
-    List getParameters();
+    @Override
+    public final boolean hasNext() {
+        return this.c;
+    }
 
-    i46 getReturnType();
+    @Override
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
 
-    List getTypeParameters();
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            ff5.o();
+            return 0;
+        }
+        this.d = this.a + i;
+        return i;
+    }
 
-    j46 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
 }

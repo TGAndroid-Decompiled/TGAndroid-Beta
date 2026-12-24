@@ -1,55 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class vs8 extends yd2 {
-    public final int Ae;
-    public final int Be;
-    public final byte ze;
+import org.telegram.ui.PhotoViewer;
+public final class vs8 extends st4 {
+    public final zp8 e;
+    public final PhotoViewer f;
 
-    public vs8(Context context, int i, k0c k0cVar, int i2, int i3, byte b) {
-        super(context, i, false, null, k0cVar);
-        this.ze = b;
-        this.Ae = i2;
-        this.Be = i3;
+    public vs8(PhotoViewer photoViewer, zp8 zp8Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = zp8Var;
     }
 
     @Override
-    public final void j1(Canvas canvas) {
-        switch (this.ze) {
-            case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.j1(canvas);
-                return;
-            default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.j1(canvas);
-                return;
-        }
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.p3;
+        String str = xo6.G(iArr[0], "Minutes", new Object[0]) + ' ' + xo6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.q3;
+        return xo6.a0("AccDescrPlayerDuration", null, 2131754801, str, xo6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + xo6.G(iArr2[1], "Seconds", new Object[0]));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.ze) {
-            case 0:
-                setMeasuredDimension(this.Ae, this.Be);
-                return;
-            default:
-                setMeasuredDimension(this.Ae, this.Be);
-                return;
-        }
+    public final float k() {
+        return this.f.t3.c();
     }
 
     @Override
-    public final void setPressed(boolean z) {
-        byte b = this.ze;
-    }
-
-    private final void w4(boolean z) {
-    }
-
-    private final void x4(boolean z) {
+    public final void l(float f) {
+        this.e.Q(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.t3.h(false, f);
+        photoViewer.u3.invalidate();
     }
 }

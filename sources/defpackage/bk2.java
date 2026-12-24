@@ -1,23 +1,30 @@
 package defpackage;
-public abstract class bk2 implements vh6 {
-    public final long a = qh6.h.getAndIncrement();
-    public final da3 b;
-    public final byte c;
-    public final is4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final udb r;
 
-    public bk2(x93 x93Var, da3 da3Var, int i, is4 is4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new udb(x93Var);
-        this.b = da3Var;
-        this.c = i;
-        this.d = is4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bk2 implements ai2 {
+    public final TLObject a;
+    public final qk2 b;
+
+    public bk2(qk2 qk2Var, TLObject tLObject) {
+        this.b = qk2Var;
+        this.a = tLObject;
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
+        this.b.E0(user);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+        }
     }
 }

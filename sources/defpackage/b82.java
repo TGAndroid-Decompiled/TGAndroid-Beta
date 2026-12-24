@@ -1,48 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class b82 implements cqc {
+import android.location.Location;
+public final class b82 implements oy2 {
     public final byte a;
-    public final cqc b;
+    public final h82 b;
 
-    public b82(cqc cqcVar, byte b) {
+    public b82(h82 h82Var, byte b) {
         this.a = b;
-        this.b = cqcVar;
+        this.b = h82Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        cqc cqcVar = this.b;
+        h82 h82Var = this.b;
         switch (b) {
             case 0:
-                cqcVar.a(new rr8((String) obj));
-                return;
-            case 1:
-                i9d i9dVar = (i9d) obj;
-                if (i9dVar != null) {
-                    cqcVar.a(i9dVar);
-                    return;
-                }
-                return;
-            case 2:
-                String str = (String) obj;
-                pb5.m("disconnect session", str);
-                cqcVar.a(str);
-                return;
-            case 3:
-                int[] iArr = (int[]) obj;
-                boolean z = false;
-                if (iArr.length >= 1 && iArr[0] == 0) {
-                    z = true;
-                }
-                cqcVar.a(Boolean.valueOf(z));
-                return;
-            case 4:
-                cqcVar.a((TL_stars.StarGift) obj);
+                h82Var.h0((sc5) obj);
                 return;
             default:
-                cqcVar.a((Boolean) obj);
+                h82Var.o0((Location) obj);
                 return;
         }
     }

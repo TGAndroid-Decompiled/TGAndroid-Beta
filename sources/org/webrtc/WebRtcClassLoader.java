@@ -5,7 +5,7 @@ class WebRtcClassLoader {
         if (classLoader != null) {
             return classLoader;
         }
-        nm4.j("Failed to get WebRTC class loader.");
+        jr4.h("Failed to get WebRTC class loader.");
         return null;
     }
 }

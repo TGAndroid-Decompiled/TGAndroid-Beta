@@ -1,255 +1,290 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-public final class z77 {
-    public static final mv5 f;
-    public static final hl1 g;
-    public static final HashMap h;
-    public static final z77 i;
-    public static final zd3 j;
-    public final String a;
-    public final String b;
-    public final mv5 c;
-    public String d;
-    public int e;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class z77 extends er {
+    public TextView H;
+    public LinearLayout I;
+    public Button J;
+    public ProgressBar K;
+    public ListView L;
+    public x77 M;
+    public final vl N;
+    public boolean O;
+    public long P;
+    public final c1 Q;
+    public final v97 f;
+    public final w77 h;
+    public n97 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
-    static {
-        mv5 mv5Var;
-        String c = b6e.c(StandardCharsets.UTF_8.name());
-        uae.a("charset", c);
-        ur2 b = ur2.b();
-        ev5 ev5Var = (ev5) b.get("charset");
-        if (ev5Var == null) {
-            jv5 jv5Var = lv5.b;
-            uae.b(4, "expectedSize");
-            ev5Var = new dv5(4);
-            b.put("charset", ev5Var);
+    public z77(android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z77.<init>(android.content.Context):void");
+    }
+
+    @Override
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.N);
+        } catch (IllegalArgumentException unused) {
         }
-        ev5Var.a(c);
-        Set entrySet = b.entrySet();
-        if (((AbstractCollection) entrySet).isEmpty()) {
-            mv5Var = u54.h;
-        } else {
-            rr2 rr2Var = (rr2) entrySet;
-            kq kqVar = new kq(rr2Var.b.size());
-            Iterator it = rr2Var.iterator();
-            int i2 = 0;
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object key = entry.getKey();
-                gk9 f2 = ((iv5) entry.getValue()).f();
-                kqVar.x(key, f2);
-                i2 += f2.d;
-            }
-            mv5Var = new mv5(kqVar.d(true), i2);
+        super.dismiss();
+    }
+
+    public final void e(List list) {
+        this.P = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.M.notifyDataSetChanged();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(2);
+        if (list.isEmpty()) {
+            i(0);
+            c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+            return;
         }
-        f = mv5Var;
-        il1 il1Var = il1.d;
-        il1 il1Var2 = il1.e;
-        il1Var2.getClass();
-        jl1 jl1Var = new jl1(il1Var2);
-        il1Var.getClass();
-        g = new hl1(new hl1(new hl1(il1Var, jl1Var), new ll1(' ', (byte) 1)), ol1.a("()<>@,;:\\\"/[]?=").c());
-        ol1.a("\"\\\r").c().getClass();
-        ol1.a(" \t\r\n");
-        h = new HashMap();
-        a("*", "*");
-        a("text", "*");
-        a("image", "*");
-        a("audio", "*");
-        a("video", "*");
-        a("application", "*");
-        a("font", "*");
-        b("text", "cache-manifest");
-        b("text", "css");
-        b("text", "csv");
-        b("text", "html");
-        b("text", "calendar");
-        b("text", "markdown");
-        b("text", "plain");
-        b("text", "javascript");
-        b("text", "tab-separated-values");
-        b("text", "vcard");
-        b("text", "vnd.wap.wml");
-        b("text", "xml");
-        b("text", "vtt");
-        a("image", "bmp");
-        a("image", "x-canon-crw");
-        a("image", "gif");
-        a("image", "vnd.microsoft.icon");
-        a("image", "jpeg");
-        a("image", "png");
-        a("image", "vnd.adobe.photoshop");
-        b("image", "svg+xml");
-        a("image", "tiff");
-        a("image", "webp");
-        a("image", "heif");
-        a("image", "jp2");
-        a("audio", "mp4");
-        a("audio", "mpeg");
-        a("audio", "ogg");
-        a("audio", "webm");
-        a("audio", "l16");
-        a("audio", "l24");
-        a("audio", "basic");
-        a("audio", "aac");
-        a("audio", "vorbis");
-        a("audio", "x-ms-wma");
-        a("audio", "x-ms-wax");
-        a("audio", "vnd.rn-realaudio");
-        a("audio", "vnd.wave");
-        a("video", "mp4");
-        a("video", "mpeg");
-        a("video", "ogg");
-        a("video", "quicktime");
-        a("video", "webm");
-        a("video", "x-ms-wmv");
-        a("video", "x-flv");
-        a("video", "3gpp");
-        a("video", "3gpp2");
-        b("application", "xml");
-        b("application", "atom+xml");
-        a("application", "x-bzip2");
-        b("application", "dart");
-        a("application", "vnd.apple.pkpass");
-        a("application", "vnd.ms-fontobject");
-        a("application", "epub+zip");
-        a("application", "x-www-form-urlencoded");
-        a("application", "pkcs12");
-        a("application", "binary");
-        a("application", "geo+json");
-        a("application", "x-gzip");
-        a("application", "hal+json");
-        b("application", "javascript");
-        a("application", "jose");
-        a("application", "jose+json");
-        i = b("application", "json");
-        a("application", "jwt");
-        b("application", "manifest+json");
-        a("application", "vnd.google-earth.kml+xml");
-        a("application", "vnd.google-earth.kmz");
-        a("application", "mbox");
-        a("application", "x-apple-aspen-config");
-        a("application", "vnd.ms-excel");
-        a("application", "vnd.ms-outlook");
-        a("application", "vnd.ms-powerpoint");
-        a("application", "msword");
-        a("application", "dash+xml");
-        a("application", "wasm");
-        a("application", "x-nacl");
-        a("application", "x-pnacl");
-        a("application", "octet-stream");
-        a("application", "ogg");
-        a("application", "vnd.openxmlformats-officedocument.wordprocessingml.document");
-        a("application", "vnd.openxmlformats-officedocument.presentationml.presentation");
-        a("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        a("application", "vnd.oasis.opendocument.graphics");
-        a("application", "vnd.oasis.opendocument.presentation");
-        a("application", "vnd.oasis.opendocument.spreadsheet");
-        a("application", "vnd.oasis.opendocument.text");
-        b("application", "opensearchdescription+xml");
-        a("application", "pdf");
-        a("application", "postscript");
-        a("application", "protobuf");
-        b("application", "rdf+xml");
-        b("application", "rtf");
-        a("application", "font-sfnt");
-        a("application", "x-shockwave-flash");
-        a("application", "vnd.sketchup.skp");
-        b("application", "soap+xml");
-        a("application", "x-tar");
-        a("application", "font-woff");
-        a("application", "font-woff2");
-        b("application", "xhtml+xml");
-        b("application", "xrd+xml");
-        a("application", "zip");
-        a("font", "collection");
-        a("font", "otf");
-        a("font", "sfnt");
-        a("font", "ttf");
-        a("font", "woff");
-        a("font", "woff2");
-        j = new zd3(new o36("; "));
+        i(1);
     }
 
-    public z77(String str, String str2, mv5 mv5Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = mv5Var;
-    }
-
-    public static void a(String str, String str2) {
-        z77 z77Var = new z77(str, str2, u54.h);
-        h.put(z77Var, z77Var);
-    }
-
-    public static z77 b(String str, String str2) {
-        z77 z77Var = new z77(str, str2, f);
-        h.put(z77Var, z77Var);
-        StandardCharsets.UTF_8.getClass();
-        return z77Var;
-    }
-
-    public final qs6 c() {
-        return new qs6(this.c.a(), new pr4(new v41((byte) 13), (byte) 14));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof z77) {
-                z77 z77Var = (z77) obj;
-                if (this.a.equals(z77Var.a) && this.b.equals(z77Var.b) && c().equals(z77Var.c())) {
-                    return true;
+    public final void f() {
+        if (this.O) {
+            this.f.getClass();
+            v97.b();
+            ArrayList arrayList = new ArrayList(v97.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
                 }
-                return false;
+                t97 t97Var = (t97) arrayList.get(i);
+                if (t97Var.d() || !t97Var.g || !t97Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
             }
-            return false;
+            Collections.sort(arrayList, y77.b);
+            if (SystemClock.uptimeMillis() - this.P >= 300) {
+                e(arrayList);
+                return;
+            }
+            c1 c1Var = this.Q;
+            c1Var.removeMessages(1);
+            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.P + 300);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i2 = this.e;
-        if (i2 == 0) {
-            int hashCode = Arrays.hashCode(new Object[]{this.a, this.b, c()});
-            this.e = hashCode;
-            return hashCode;
+    public final void h(n97 n97Var) {
+        if (n97Var != null) {
+            if (!this.n.equals(n97Var)) {
+                this.n = n97Var;
+                if (this.O) {
+                    v97 v97Var = this.f;
+                    w77 w77Var = this.h;
+                    v97Var.h(w77Var);
+                    v97Var.a(n97Var, w77Var, 1);
+                }
+                f();
+                return;
+            }
+            return;
         }
-        return i2;
+        wo6.j("selector must not be null");
     }
 
-    public final String toString() {
-        String str = this.d;
-        if (str == null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.a);
-            sb.append('/');
-            sb.append(this.b);
-            mv5 mv5Var = this.c;
-            if (mv5Var.f != 0) {
-                sb.append("; ");
-                Collection g2 = new xq7(mv5Var, new pr4(new v41((byte) 12), (byte) 14)).g();
-                zd3 zd3Var = j;
-                zd3Var.getClass();
-                try {
-                    zd3Var.A0(sb, g2.iterator());
-                } catch (IOException e) {
-                    o67.b(e);
-                    return null;
+    public final void i(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return;
+                    }
+                    setTitle(2131689649);
+                    this.L.setVisibility(8);
+                    this.w.setVisibility(8);
+                    this.K.setVisibility(8);
+                    this.I.setVisibility(0);
+                    this.J.setVisibility(0);
+                    this.H.setVisibility(0);
+                    this.x.setVisibility(0);
+                    return;
+                }
+                setTitle(2131689641);
+                this.L.setVisibility(8);
+                this.w.setVisibility(8);
+                this.K.setVisibility(0);
+                this.I.setVisibility(8);
+                this.J.setVisibility(8);
+                this.H.setVisibility(4);
+                this.x.setVisibility(0);
+                return;
+            }
+            setTitle(2131689641);
+            this.L.setVisibility(0);
+            this.w.setVisibility(8);
+            this.K.setVisibility(8);
+            this.I.setVisibility(8);
+            this.J.setVisibility(8);
+            this.H.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        setTitle(2131689641);
+        this.L.setVisibility(8);
+        this.w.setVisibility(0);
+        this.K.setVisibility(0);
+        this.I.setVisibility(8);
+        this.J.setVisibility(8);
+        this.H.setVisibility(8);
+        this.x.setVisibility(8);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(1);
+        c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(2131492928);
+        this.r = new ArrayList();
+        this.M = new x77(getContext(), this.r);
+        this.s = (TextView) findViewById(2131296548);
+        this.w = (TextView) findViewById(2131296547);
+        this.x = (RelativeLayout) findViewById(2131296551);
+        this.y = (TextView) findViewById(2131296552);
+        this.H = (TextView) findViewById(2131296549);
+        this.I = (LinearLayout) findViewById(2131296541);
+        this.J = (Button) findViewById(2131296540);
+        this.K = (ProgressBar) findViewById(2131296546);
+        Context context = getContext();
+        Boolean bool = e7f.a;
+        boolean z2 = false;
+        if (bool == null) {
+            if (!e7f.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = e7f.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    e7f.e = bool2;
+                }
+                if (!bool2.booleanValue() && !e7f.a(context) && !e7f.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    e7f.a = bool;
                 }
             }
-            String sb2 = sb.toString();
-            this.d = sb2;
-            return sb2;
+            z = false;
+            bool = Boolean.valueOf(z);
+            e7f.a = bool;
         }
-        return str;
+        if (!bool.booleanValue()) {
+            Boolean bool3 = e7f.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                e7f.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (!e7f.c(context) && !e7f.b(context.getResources())) {
+                    if (e7f.d(context)) {
+                        string = context.getString(2131689646);
+                    } else {
+                        PackageManager packageManager2 = context.getPackageManager();
+                        Boolean bool4 = e7f.e;
+                        if (bool4 == null) {
+                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                            e7f.e = bool4;
+                        }
+                        if (bool4.booleanValue()) {
+                            string = context.getString(2131689648);
+                        } else if (e7f.a(context)) {
+                            string = context.getString(2131689643);
+                        } else {
+                            string = context.getString(2131689647);
+                        }
+                    }
+                } else {
+                    string = context.getString(2131689645);
+                }
+                this.y.setText(string);
+                this.H.setMovementMethod(LinkMovementMethod.getInstance());
+                this.J.setOnClickListener(new jx6(this, (byte) 1));
+                ListView listView = (ListView) findViewById(2131296539);
+                this.L = listView;
+                listView.setAdapter((ListAdapter) this.M);
+                this.L.setOnItemClickListener(this.M);
+                this.L.setEmptyView(findViewById(16908292));
+                getWindow().setLayout(zhf.a(getContext()), -2);
+                getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+        }
+        string = context.getString(2131689644);
+        this.y.setText(string);
+        this.H.setMovementMethod(LinkMovementMethod.getInstance());
+        this.J.setOnClickListener(new jx6(this, (byte) 1));
+        ListView listView2 = (ListView) findViewById(2131296539);
+        this.L = listView2;
+        listView2.setAdapter((ListAdapter) this.M);
+        this.L.setOnItemClickListener(this.M);
+        this.L.setEmptyView(findViewById(16908292));
+        getWindow().setLayout(zhf.a(getContext()), -2);
+        getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.O = false;
+        this.f.h(this.h);
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(1);
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

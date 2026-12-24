@@ -1,11 +1,25 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class ir5 implements kr5 {
-    public IBinder a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
+public final class ir5 extends TextView {
+    public boolean a;
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, l8c.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(48.0f) + 1);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

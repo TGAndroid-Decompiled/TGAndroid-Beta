@@ -1,62 +1,15 @@
 package defpackage;
+public final class gy implements oy2 {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.widget.FrameLayout;
-public class gy extends FrameLayout {
-    public final fy a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
-
-    public gy(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new fy(this, (byte) 0);
-    }
-
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
+    public gy(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public void onMeasure(int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy.onMeasure(int, int):void");
-    }
-
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
-        }
-        this.d = z;
-    }
-
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
-        }
-    }
-
-    public void setAspectRatioListener(ey eyVar) {
+    public final void accept(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy.accept(java.lang.Object):void");
     }
 }

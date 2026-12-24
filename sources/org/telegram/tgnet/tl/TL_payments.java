@@ -43,9 +43,9 @@ public class TL_payments {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.gifts = Vector.deserialize(inputSerializedData, new aub((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 8), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override
@@ -82,8 +82,8 @@ public class TL_payments {
             this.state = TL_stars.StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.timeout = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override
@@ -106,9 +106,9 @@ public class TL_payments {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.auctions = Vector.deserialize(inputSerializedData, new aub((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.auctions = Vector.deserialize(inputSerializedData, new x1c((byte) 9), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
         }
 
         @Override
@@ -195,8 +195,8 @@ public class TL_payments {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.connected_bots = Vector.deserialize(inputSerializedData, new bub((byte) 0), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.connected_bots = Vector.deserialize(inputSerializedData, new x1c((byte) 10), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -283,8 +283,8 @@ public class TL_payments {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.suggested_bots = Vector.deserialize(inputSerializedData, new bub((byte) 1), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.suggested_bots = Vector.deserialize(inputSerializedData, new x1c((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }

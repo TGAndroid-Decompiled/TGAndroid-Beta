@@ -1,57 +1,42 @@
 package defpackage;
-public final class dfc {
-    public static final dfc b;
-    public static final String c;
-    public final lv5 a;
 
-    static {
-        jv5 jv5Var = lv5.b;
-        b = new dfc(gk9.e);
-        String str = spc.a;
-        c = "0";
+import java.util.Locale;
+public enum dfc extends rhc {
+    public dfc() {
+        super("RcdataLessthanSign", 10);
     }
 
-    public dfc(gk9 gk9Var) {
-        this.a = lv5.q(gk9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            lv5 lv5Var = this.a;
-            if (i2 >= lv5Var.size()) {
-                return false;
-            }
-            cfc cfcVar = (cfc) lv5Var.get(i2);
-            boolean[] zArr = cfcVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                } else if (zArr[i3]) {
-                    if (cfcVar.b.c == i) {
-                        return true;
-                    }
+    @Override
+    public final void c(bfc bfcVar, on1 on1Var) {
+        String str;
+        if (on1Var.m('/')) {
+            bfcVar.e();
+            bfcVar.a(rhc.w);
+            return;
+        }
+        if (on1Var.o() && bfcVar.o != null) {
+            String str2 = "</" + bfcVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (on1Var.p(lowerCase) <= -1 && on1Var.p(upperCase) <= -1) {
+                wec d = bfcVar.d(false);
+                String str3 = bfcVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
                 } else {
-                    i3++;
+                    str = "";
                 }
+                d.f = str;
+                bfcVar.i = d;
+                bfcVar.k();
+                on1Var.q();
+                bfcVar.c = rhc.a;
+                return;
             }
-            i2++;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dfc.class == obj.getClass()) {
-            return this.a.equals(((dfc) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        bfcVar.h("<");
+        bfcVar.c = rhc.c;
     }
 }

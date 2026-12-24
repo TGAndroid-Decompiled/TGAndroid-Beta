@@ -1,231 +1,115 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_saveSecureValue;
-import org.telegram.tlgen.TLMethod_account_sendVerifyEmailCode;
-import org.telegram.ui.ActionBar.e;
-public final class pa8 implements RequestDelegate {
-    public final xq4 a;
-    public final String b;
-    public final TLMethod_account_saveSecureValue c;
-    public final TLRPC.TL_secureRequiredType d;
-    public final TLRPC.TL_secureRequiredType e;
-    public final ArrayList f;
-    public final i9a g;
-    public final i9a h;
-    public final i9a i;
-    public final ArrayList j;
-    public final String k;
-    public final String l;
-    public final Runnable m;
-    public final qa8 n;
-    public final TLRPC.TL_inputSecureValue o;
-    public final qa8 p;
+public abstract class pa8 {
+    public static final pg4[] a = new pg4[0];
+    public static final pg4 b;
+    public static final pg4 c;
+    public static final p1e d;
 
-    public pa8(qa8 qa8Var, xq4 xq4Var, String str, TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, i9a i9aVar, i9a i9aVar2, i9a i9aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, qa8 qa8Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
-        this.p = qa8Var;
-        this.a = xq4Var;
-        this.b = str;
-        this.c = tLMethod_account_saveSecureValue;
-        this.d = tL_secureRequiredType;
-        this.e = tL_secureRequiredType2;
-        this.f = arrayList;
-        this.g = i9aVar;
-        this.h = i9aVar2;
-        this.i = i9aVar3;
-        this.j = arrayList2;
-        this.k = str2;
-        this.l = str3;
-        this.m = runnable;
-        this.n = qa8Var2;
-        this.o = tL_inputSecureValue;
-    }
-
-    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
-        qa8 qa8Var = this.p;
-        final boolean z = qa8Var.b;
-        final int i = qa8Var.c;
-        final xq4 xq4Var = this.a;
-        final String str = this.b;
-        final TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue = this.c;
-        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
-        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
-        final ArrayList arrayList = this.f;
-        final i9a i9aVar = this.g;
-        final i9a i9aVar2 = this.h;
-        final i9a i9aVar3 = this.i;
-        final ArrayList arrayList2 = this.j;
-        final String str2 = this.k;
-        final String str3 = this.l;
-        final Runnable runnable = this.m;
-        bm.g3(new Runnable() {
-            @Override
-            public final void run() {
-                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
-                int i2;
-                jb8 jb8Var = pa8.this.p.d;
-                TLRPC.TL_error tL_error2 = tL_error;
-                String str4 = str;
-                if (tL_error2 != null) {
-                    xq4 xq4Var2 = xq4Var;
-                    if (xq4Var2 != null) {
-                        xq4Var2.j0(tL_error2.text, str4);
+    static {
+        pg4 pg4Var = new pg4("vision.barcode", 1L);
+        pg4 pg4Var2 = new pg4("vision.custom.ica", 1L);
+        pg4 pg4Var3 = new pg4("vision.face", 1L);
+        pg4 pg4Var4 = new pg4("vision.ica", 1L);
+        pg4 pg4Var5 = new pg4("vision.ocr", 1L);
+        pg4 pg4Var6 = new pg4("mlkit.langid", 1L);
+        b = pg4Var6;
+        pg4 pg4Var7 = new pg4("mlkit.nlclassifier", 1L);
+        pg4 pg4Var8 = new pg4("tflite_dynamite", 1L);
+        pg4 pg4Var9 = new pg4("mlkit.barcode.ui", 1L);
+        pg4 pg4Var10 = new pg4("mlkit.smartreply", 1L);
+        c = new pg4("mlkit.segmentation.subject", 1L);
+        lr lrVar = new lr((byte) 19);
+        lrVar.C("barcode", pg4Var);
+        lrVar.C("custom_ica", pg4Var2);
+        lrVar.C("face", pg4Var3);
+        lrVar.C("ica", pg4Var4);
+        lrVar.C("ocr", pg4Var5);
+        lrVar.C("langid", pg4Var6);
+        lrVar.C("nlclassifier", pg4Var7);
+        lrVar.C("tflite_dynamite", pg4Var8);
+        lrVar.C("barcode_ui", pg4Var9);
+        lrVar.C("smart_reply", pg4Var10);
+        qzd qzdVar = (qzd) lrVar.d;
+        if (qzdVar == null) {
+            p1e c2 = p1e.c(lrVar.b, (Object[]) lrVar.c, lrVar);
+            qzd qzdVar2 = (qzd) lrVar.d;
+            if (qzdVar2 == null) {
+                d = c2;
+                lr lrVar2 = new lr((byte) 19);
+                lrVar2.C("com.google.android.gms.vision.barcode", pg4Var);
+                lrVar2.C("com.google.android.gms.vision.custom.ica", pg4Var2);
+                lrVar2.C("com.google.android.gms.vision.face", pg4Var3);
+                lrVar2.C("com.google.android.gms.vision.ica", pg4Var4);
+                lrVar2.C("com.google.android.gms.vision.ocr", pg4Var5);
+                lrVar2.C("com.google.android.gms.mlkit.langid", pg4Var6);
+                lrVar2.C("com.google.android.gms.mlkit.nlclassifier", pg4Var7);
+                lrVar2.C("com.google.android.gms.tflite_dynamite", pg4Var8);
+                lrVar2.C("com.google.android.gms.mlkit_smartreply", pg4Var10);
+                qzd qzdVar3 = (qzd) lrVar2.d;
+                if (qzdVar3 == null) {
+                    p1e.c(lrVar2.b, (Object[]) lrVar2.c, lrVar2);
+                    qzd qzdVar4 = (qzd) lrVar2.d;
+                    if (qzdVar4 == null) {
+                        return;
                     }
-                    i2 = ((e) jb8Var).currentAccount;
-                    dk.c0(i2, tL_error2, jb8Var, tLMethod_account_saveSecureValue, str4);
-                    return;
+                    throw qzdVar4.a();
                 }
-                boolean z2 = z;
-                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
-                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
-                if (z2) {
-                    if (tL_secureRequiredType4 != null) {
-                        jb8Var.L1(tL_secureRequiredType4);
-                    } else {
-                        jb8Var.L1(tL_secureRequiredType5);
-                    }
-                } else {
-                    jb8Var.L1(tL_secureRequiredType5);
-                    jb8Var.L1(tL_secureRequiredType4);
-                }
-                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
-                if (tL_secureValue3 != null) {
-                    jb8Var.E.values.add(tL_secureValue3);
-                }
-                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
-                if (tL_secureValue4 != null) {
-                    jb8Var.E.values.add(tL_secureValue4);
-                }
-                ArrayList arrayList3 = arrayList;
-                if (arrayList3 != null && !arrayList3.isEmpty()) {
-                    int size = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        i9a i9aVar4 = (i9a) arrayList3.get(i3);
-                        if (i9aVar4.d != null) {
-                            int size2 = tL_secureValue3.files.size();
-                            int i4 = 0;
-                            while (i4 < size2) {
-                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
-                                if (secureFile instanceof TLRPC.TL_secureFile) {
-                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
-                                    tL_secureRequiredType3 = tL_secureRequiredType5;
-                                    if (Utilities.d(i9aVar4.e, tL_secureFile.secret, 0)) {
-                                        qa8.b(i9aVar4, tL_secureFile);
-                                        break;
-                                    }
-                                } else {
-                                    tL_secureRequiredType3 = tL_secureRequiredType5;
-                                }
-                                i4++;
-                                tL_secureRequiredType5 = tL_secureRequiredType3;
-                            }
-                        }
-                        tL_secureRequiredType3 = tL_secureRequiredType5;
-                        i3++;
-                        tL_secureRequiredType5 = tL_secureRequiredType3;
-                    }
-                }
-                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
-                i9a i9aVar5 = i9aVar;
-                if (i9aVar5 != null && i9aVar5.d != null) {
-                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
-                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
-                        if (Utilities.d(i9aVar5.e, tL_secureFile2.secret, 0)) {
-                            qa8.b(i9aVar5, tL_secureFile2);
-                        }
-                    }
-                }
-                i9a i9aVar6 = i9aVar2;
-                if (i9aVar6 != null && i9aVar6.d != null) {
-                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
-                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
-                        if (Utilities.d(i9aVar6.e, tL_secureFile3.secret, 0)) {
-                            qa8.b(i9aVar6, tL_secureFile3);
-                        }
-                    }
-                }
-                i9a i9aVar7 = i9aVar3;
-                if (i9aVar7 != null && i9aVar7.d != null) {
-                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
-                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
-                        if (Utilities.d(i9aVar7.e, tL_secureFile4.secret, 0)) {
-                            qa8.b(i9aVar7, tL_secureFile4);
-                        }
-                    }
-                }
-                ArrayList arrayList4 = arrayList2;
-                if (arrayList4 != null && !arrayList4.isEmpty()) {
-                    int size3 = arrayList4.size();
-                    for (int i5 = 0; i5 < size3; i5++) {
-                        i9a i9aVar8 = (i9a) arrayList4.get(i5);
-                        if (i9aVar8.d != null) {
-                            int size4 = tL_secureValue3.translation.size();
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < size4) {
-                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
-                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
-                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
-                                        if (Utilities.d(i9aVar8.e, tL_secureFile5.secret, 0)) {
-                                            qa8.b(i9aVar8, tL_secureFile5);
-                                            break;
-                                        }
-                                    }
-                                    i6++;
-                                }
-                            }
-                        }
-                    }
-                }
-                jb8Var.P1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
-                runnable.run();
+                throw qzdVar3.a();
             }
-        });
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pa8 pa8Var;
-        int i;
-        int i2;
-        jb8 jb8Var = this.p.d;
-        if (tL_error != null) {
-            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
-            String str = this.b;
-            if (equals) {
-                TLMethod_account_sendVerifyEmailCode tLMethod_account_sendVerifyEmailCode = new TLMethod_account_sendVerifyEmailCode();
-                tLMethod_account_sendVerifyEmailCode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
-                tLMethod_account_sendVerifyEmailCode.email = str;
-                i2 = ((e) jb8Var).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_sendVerifyEmailCode, new po0(this, this.b, this.e, this.n, this.a, (byte) 12));
-                return;
-            }
-            pa8Var = this;
-            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
-                bm.g3(new w38(pa8Var.a, tL_error, str, (byte) 2));
-                return;
-            }
-        } else {
-            pa8Var = this;
-            TLRPC.TL_inputSecureValue tL_inputSecureValue = pa8Var.o;
-            if (tL_inputSecureValue != null) {
-                TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue = new TLMethod_account_saveSecureValue();
-                tLMethod_account_saveSecureValue.value = tL_inputSecureValue;
-                tLMethod_account_saveSecureValue.secure_secret_id = jb8Var.c1;
-                i = ((e) jb8Var).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_saveSecureValue, new ze7(pa8Var, (TLRPC.TL_secureValue) tLObject, (byte) 5));
-                return;
-            }
+            throw qzdVar2.a();
         }
-        pa8Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
+        throw qzdVar.a();
+    }
+
+    public static void a(Context context) {
+        yyd yydVar = mzd.n;
+        Object[] objArr = {"ica"};
+        ftf.a(1, objArr);
+        w0e w0eVar = new w0e(1, objArr);
+        dc5.b.getClass();
+        if (xc5.a(context) >= 221500000) {
+            int i = w0eVar.s;
+            pg4[] pg4VarArr = new pg4[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                pg4 pg4Var = (pg4) d.get(w0eVar.get(i2));
+                zkf.h(pg4Var);
+                pg4VarArr[i2] = pg4Var;
+            }
+            b(context, pg4VarArr);
+            return;
+        }
+        Intent intent = new Intent();
+        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", w0eVar));
+        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+        context.sendBroadcast(intent);
+    }
+
+    public static void b(Context context, pg4[] pg4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new rxf(pg4VarArr, (byte) 0));
+        zkf.a("APIs must not be empty.", !arrayList.isEmpty());
+        bc5 bc5Var = new bc5(context, hj4.p, yp.g, ac5.c);
+        gq b2 = gq.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new su7(0, false));
+        } else {
+            f4c b3 = g4c.b();
+            b3.c = new pg4[]{v6e.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new e6b(bc5Var, b2, (byte) 12);
+            e = bc5Var.e(0, b3.a());
+        }
+        e.addOnFailureListener(new v4d((byte) 5));
     }
 }

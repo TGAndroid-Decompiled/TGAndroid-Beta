@@ -3,25 +3,25 @@ package defpackage;
 import android.app.Activity;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class za extends pmc {
-    public final byte n3;
-    public final Object o3;
+public final class za extends yuc {
+    public final byte q3;
+    public final Object r3;
 
-    public za(Context context, int i, ys8 ys8Var, q49 q49Var, q49 q49Var2, k0c k0cVar, mra mraVar) {
-        super(context, i, 0, false, ys8Var, q49Var, q49Var2, k0cVar, 3, 1);
-        this.n3 = (byte) 3;
-        this.o3 = mraVar;
+    public za(Context context, int i, mz8 mz8Var, hb9 hb9Var, hb9 hb9Var2, h8c h8cVar, dza dzaVar) {
+        super(context, i, 0, false, mz8Var, hb9Var, hb9Var2, h8cVar, 3, 1);
+        this.q3 = (byte) 3;
+        this.r3 = dzaVar;
     }
 
     @Override
     public final boolean L0(float f) {
         int i;
-        switch (this.n3) {
+        switch (this.q3) {
             case 1:
-                u22 u22Var = ((e32) this.o3).d;
-                int M = bm.M(30.0f) + u22Var.f3.b[0];
-                if (!u22Var.l1) {
-                    i = u22Var.T.c;
+                a52 a52Var = ((k52) this.r3).d;
+                int M = cn.M(30.0f) + a52Var.i3.b[0];
+                if (!a52Var.o1) {
+                    i = a52Var.W.c;
                 } else {
                     i = 0;
                 }
@@ -36,10 +36,10 @@ public final class za extends pmc {
 
     @Override
     public final void N1() {
-        switch (this.n3) {
+        switch (this.q3) {
             case 1:
-                e32 e32Var = (e32) this.o3;
-                e32Var.d.q1(e32Var, 0);
+                k52 k52Var = (k52) this.r3;
+                k52Var.d.q1(k52Var, 0);
                 return;
             default:
                 return;
@@ -48,9 +48,9 @@ public final class za extends pmc {
 
     @Override
     public final void S1() {
-        switch (this.n3) {
+        switch (this.q3) {
             case 2:
-                bm.e0(((tmb) this.o3).b, new qc7(this, (byte) 4));
+                cn.e0(((oub) this.r3).b, new sj7(this, (byte) 3));
                 return;
             default:
                 return;
@@ -59,7 +59,7 @@ public final class za extends pmc {
 
     @Override
     public final Integer d1(int i) {
-        switch (this.n3) {
+        switch (this.q3) {
             case 2:
                 return 0;
             case 3:
@@ -72,13 +72,13 @@ public final class za extends pmc {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.n3;
-        Object obj = this.o3;
+        byte b = this.q3;
+        Object obj = this.r3;
         switch (b) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                e32 e32Var = (e32) obj;
-                e32Var.d.q1(e32Var, 0);
+                k52 k52Var = (k52) obj;
+                k52Var.d.q1(k52Var, 0);
                 return;
             case 2:
             default:
@@ -86,15 +86,15 @@ public final class za extends pmc {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((mra) obj).s();
+                ((dza) obj).s();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((ho9) obj).C0();
+                ((zu9) obj).J0();
                 return;
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
-                ((lmc) obj).c = -1;
+                ((uuc) obj).c = -1;
                 return;
         }
     }
@@ -102,9 +102,9 @@ public final class za extends pmc {
     @Override
     public final void q0(int i) {
         gb gbVar;
-        switch (this.n3) {
+        switch (this.q3) {
             case 0:
-                if (!canScrollVertically(1) && (gbVar = ((ib) this.o3).E) != null && gbVar.h) {
+                if (!canScrollVertically(1) && (gbVar = ((ib) this.r3).H) != null && gbVar.h) {
                     gbVar.d();
                     return;
                 }
@@ -114,27 +114,27 @@ public final class za extends pmc {
         }
     }
 
-    public za(tmb tmbVar, Activity activity, int i, yq7 yq7Var, rq6 rq6Var, n83 n83Var) {
-        super(activity, i, 0, false, yq7Var, rq6Var, null, n83Var, -1, 0);
-        this.n3 = (byte) 2;
-        this.o3 = tmbVar;
+    public za(oub oubVar, Activity activity, int i, gx7 gx7Var, xs6 xs6Var, cb3 cb3Var) {
+        super(activity, i, 0, false, gx7Var, xs6Var, null, cb3Var, -1, 0);
+        this.q3 = (byte) 2;
+        this.r3 = oubVar;
     }
 
-    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, rr5 rr5Var) {
-        super(activity, i, 0, false, cVar, xaVar, null, rr5Var);
-        this.n3 = (byte) 0;
-        this.o3 = ibVar;
+    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, fx5 fx5Var) {
+        super(activity, i, 0, false, cVar, xaVar, null, fx5Var);
+        this.q3 = (byte) 0;
+        this.r3 = ibVar;
     }
 
-    public za(e32 e32Var, Context context, int i, c cVar, y22 y22Var, y22 y22Var2, k0c k0cVar) {
-        super(context, i, 0, false, cVar, y22Var, y22Var2, k0cVar);
-        this.n3 = (byte) 1;
-        this.o3 = e32Var;
+    public za(k52 k52Var, Context context, int i, c cVar, e52 e52Var, e52 e52Var2, h8c h8cVar) {
+        super(context, i, 0, false, cVar, e52Var, e52Var2, h8cVar);
+        this.q3 = (byte) 1;
+        this.r3 = k52Var;
     }
 
-    public za(e eVar, e eVar2, vpc vpcVar, aqc aqcVar, bqc bqcVar, byte b) {
-        super(eVar2, vpcVar, aqcVar, bqcVar);
-        this.n3 = b;
-        this.o3 = eVar;
+    public za(e eVar, e eVar2, dyc dycVar, iyc iycVar, jyc jycVar, byte b) {
+        super(eVar2, dycVar, iycVar, jycVar);
+        this.q3 = b;
+        this.r3 = eVar;
     }
 }

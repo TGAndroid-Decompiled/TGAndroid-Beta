@@ -1,34 +1,20 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
-public final class yg7 implements Runnable {
-    public final byte a;
-    public final pk7 b;
-    public final TLRPC.TL_error c;
-    public final long d;
+public final class yg7 extends co {
+    public final bh7 a;
 
-    public yg7(pk7 pk7Var, TLRPC.TL_error tL_error, long j, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = tL_error;
-        this.d = j;
+    public yg7(bh7 bh7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = bh7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                pk7Var.D(j, tL_error.text);
-                xw7.f(pk7Var.currentAccount).k(342, Long.valueOf(j));
-                return;
-            default:
-                pk7Var.D(j, tL_error.text);
-                pk7Var.n1.remove(Long.valueOf(j));
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = i5 + i3;
+        int i7 = this.measuredSize;
+        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
     }
 }

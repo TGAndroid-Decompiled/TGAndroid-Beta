@@ -1,33 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
-public final class fl8 implements p55, rm0 {
-    public final en0 a;
-    public final PhotoViewer b;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class fl8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public fl8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new en0(photoViewer.c0, photoViewer.f0, 0, false);
+    public fl8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
     @Override
-    public final qm0 b() {
-        qm0 qm0Var = new qm0(this, this, this);
-        this.b.a0.add(qm0Var);
-        return qm0Var;
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override
-    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
+        }
     }
 
     @Override
-    public final void c(qm0 qm0Var) {
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

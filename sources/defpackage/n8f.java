@@ -1,11 +1,6 @@
 package defpackage;
+public abstract class n8f {
+    public abstract void a(Throwable th);
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface n8f extends List, RandomAccess {
-    n8f zza(int i);
-
-    boolean zza();
-
-    void zzb();
+    public abstract void b(qra qraVar);
 }

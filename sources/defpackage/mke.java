@@ -1,17 +1,17 @@
 package defpackage;
-public enum mke implements e7f {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
-    
-    public final byte a;
-
-    mke(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + mke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+public abstract class mke {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
+        }
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
     }
 }

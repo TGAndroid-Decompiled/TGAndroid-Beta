@@ -1,61 +1,14 @@
 package defpackage;
+public final class w20 {
+    public final q14 a;
+    public final long b;
+    public final ix4 c;
+    public final boolean d;
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-public final class w20 extends ue1 {
-    public final byte b;
-    public final tw7 c;
-
-    public w20(tw7 tw7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
-        super(contextThemeWrapper);
-        this.b = b;
-        this.c = tw7Var;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        boolean z2;
-        int i;
-        byte b = this.b;
-        tw7 tw7Var = this.c;
-        switch (b) {
-            case 0:
-                p30 p30Var = (p30) tw7Var;
-                p30Var.updateColors();
-                oj2 oj2Var = p30Var.D1;
-                if (oj2Var != null) {
-                    oj2Var.a(gp.w());
-                    return;
-                }
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
-                c8 c8Var = photoViewer.G0;
-                if (c8Var != null) {
-                    c8Var.g(z);
-                    c8 c8Var2 = photoViewer.G0;
-                    if (z) {
-                        i = 259241196;
-                    } else {
-                        i = 268435455;
-                    }
-                    c8Var2.setSelectorColor(i);
-                }
-                ctc ctcVar = photoViewer.G2;
-                if (ctcVar != null) {
-                    if (!gp.w() && !photoViewer.r) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    ctcVar.s0(z2);
-                }
-                oj2 oj2Var2 = photoViewer.x0;
-                if (oj2Var2 != null) {
-                    oj2Var2.a(gp.w());
-                    return;
-                }
-                return;
-        }
+    public w20(q14 q14Var, long j, ix4 ix4Var, boolean z) {
+        this.a = q14Var;
+        this.b = j;
+        this.c = ix4Var;
+        this.d = z;
     }
 }

@@ -1,28 +1,57 @@
 package defpackage;
-
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
 public abstract class yff {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            nac.a(view, charSequence);
-            return;
-        }
-        pac pacVar = pac.w;
-        if (pacVar != null && pacVar.a == view) {
-            pac.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            pac pacVar2 = pac.x;
-            if (pacVar2 != null && pacVar2.a == view) {
-                pacVar2.a();
+    public static final Class a(an2 an2Var) {
+        Class a = an2Var.a();
+        if (a.isPrimitive()) {
+            String name = a.getName();
+            switch (name.hashCode()) {
+                case -1325958191:
+                    if (name.equals("double")) {
+                        return Double.class;
+                    }
+                    break;
+                case 104431:
+                    if (name.equals("int")) {
+                        return Integer.class;
+                    }
+                    break;
+                case 3039496:
+                    if (name.equals("byte")) {
+                        return Byte.class;
+                    }
+                    break;
+                case 3052374:
+                    if (name.equals("char")) {
+                        return Character.class;
+                    }
+                    break;
+                case 3327612:
+                    if (name.equals("long")) {
+                        return Long.class;
+                    }
+                    break;
+                case 3625364:
+                    if (name.equals("void")) {
+                        return Void.class;
+                    }
+                    break;
+                case 64711720:
+                    if (name.equals("boolean")) {
+                        return Boolean.class;
+                    }
+                    break;
+                case 97526364:
+                    if (name.equals("float")) {
+                        return Float.class;
+                    }
+                    break;
+                case 109413500:
+                    if (name.equals("short")) {
+                        return Short.class;
+                    }
+                    break;
             }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
         }
-        new pac(view, charSequence);
+        return a;
     }
 }

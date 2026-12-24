@@ -1,57 +1,29 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.RandomAccessFile;
-public abstract class o10 {
-    public String a;
-    public long b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public short g;
-    public String h;
-    public String i;
-    public short j;
-    public short k;
-    public String l;
-    public String m;
-    public String n;
-    public Bitmap o;
-    public Bitmap p;
-    public File q;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class o10 implements Runnable {
+    public final byte a;
+    public final Context b;
+    public final h8c c;
+    public final TL_stars.StarGift d;
 
-    public static o10 a(File file) {
-        byte b;
-        try {
-            byte[] bArr = new byte[12];
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            randomAccessFile.readFully(bArr, 0, 8);
-            randomAccessFile.close();
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
-            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new wp6(bufferedInputStream);
-            }
-            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                k48 k48Var = new k48(file);
-                if (!k48Var.s) {
-                    return k48Var;
-                }
-                return null;
-            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
-                k48 k48Var2 = new k48(file);
-                if (!k48Var2.s) {
-                    return k48Var2;
-                }
-                return null;
-            } else {
-                return new gq6(bufferedInputStream, file.length());
-            }
-        } catch (Exception unused) {
-            return null;
+    public o10(Context context, h8c h8cVar, TL_stars.StarGift starGift, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = h8cVar;
+        this.d = starGift;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                v10.X0(this.c, this.b, this.d);
+                return;
+            default:
+                v10.X0(this.c, this.b, this.d);
+                return;
         }
     }
 }

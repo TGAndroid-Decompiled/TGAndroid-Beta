@@ -1,195 +1,387 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
+import android.content.ContentUris;
 import android.content.Context;
-import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-public final class kx7 {
-    public hl6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public ix7 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public tx7 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.util.Size;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.File;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class kx7 extends View implements e8c {
+    public float H;
+    public final io I;
+    public final io J;
+    public final h8c a;
+    public final ImageReceiver b;
+    public final Paint c;
+    public final Paint d;
+    public final jp e;
+    public boolean f;
+    public boolean h;
+    public View.OnClickListener n;
+    public final v71 r;
+    public int s;
+    public String w;
+    public float x;
+    public float y;
 
-    public kx7(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    public kx7(Context context, h8c h8cVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        jp jpVar = new jp(false, false, false);
+        this.e = jpVar;
+        this.r = new v71(this);
+        this.s = -1;
+        m93 m93Var = m93.h;
+        this.I = new io(this, 0L, 320L, m93Var);
+        this.J = new io(this, 0L, 320L, m93Var);
+        jpVar.setCallback(this);
+        jpVar.u(-1);
+        jpVar.b = 17;
+        jpVar.w(cn.M(16.0f));
+        jpVar.x(cn.r1("fonts/num.otf"));
+        jpVar.N = cn.q.x;
+        jpVar.n(0.65f, 480L, m93Var);
+        jpVar.B = 0.35f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+        this.a = h8cVar;
+        paint2.setColor(l8c.u0(l8c.xi, h8cVar));
+        imageReceiver.p0(cn.M(6.0f));
+        anf.a(this);
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        if (charSequence == null) {
-            return charSequence;
+    public final void a(int i, int i2, final bsb bsbVar) {
+        String str;
+        Uri withAppendedId;
+        if (this.s != i) {
+            this.w = null;
+            this.b.f();
+            this.s = i;
         }
-        if (charSequence.length() > 5120) {
-            return charSequence.subSequence(0, 5120);
-        }
-        return charSequence;
-    }
+        this.e.t(Integer.toString(i2 + 1), false, true);
+        File file = bsbVar.O0;
+        if (file != null) {
+            if (!TextUtils.equals(this.w, file.getPath())) {
+                this.w = bsbVar.O0.getPath();
+                Utilities.g.b(new Runnable(this) {
+                    public final kx7 b;
 
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        IconCompat iconCompat = null;
-        if (i != 0) {
-            iconCompat = IconCompat.e(null, "", i);
-        }
-        this.b.add(new zw7(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public final Notification b() {
-        Notification build;
-        w41 w41Var = new w41(this);
-        kx7 kx7Var = (kx7) w41Var.d;
-        tx7 tx7Var = kx7Var.l;
-        if (tx7Var != null) {
-            tx7Var.b(w41Var);
-        }
-        Notification.Builder builder = (Notification.Builder) w41Var.c;
-        boolean z = w41Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
-            if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    w41.m(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    w41.m(build);
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        bsb bsbVar2 = bsbVar;
+                        final kx7 kx7Var = this.b;
+                        switch (b) {
+                            case 0:
+                                BitmapFactory.Options options = new BitmapFactory.Options();
+                                options.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(bsbVar2.O0.getPath(), options);
+                                bsb.B(options, cn.M(94.0f));
+                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options.inDither = true;
+                                options.inJustDecodeBounds = false;
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(bsbVar2.O0.getPath(), options);
+                                cn.g3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap = decodeFile;
+                                        kx7 kx7Var2 = kx7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                kx7Var2.b.e0(bitmap);
+                                                return;
+                                            default:
+                                                kx7Var2.b.e0(bitmap);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            default:
+                                BitmapFactory.Options options2 = new BitmapFactory.Options();
+                                options2.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(bsbVar2.L.getPath(), options2);
+                                bsb.B(options2, cn.M(94.0f));
+                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options2.inDither = true;
+                                options2.inJustDecodeBounds = false;
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(bsbVar2.L.getPath(), options2);
+                                cn.g3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap = decodeFile2;
+                                        kx7 kx7Var2 = kx7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                kx7Var2.b.e0(bitmap);
+                                                return;
+                                            default:
+                                                kx7Var2.b.e0(bitmap);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                        }
+                    }
+                });
+            }
+        } else if (bsbVar.K) {
+            Bitmap bitmap = bsbVar.M0;
+            if (bitmap == null) {
+                bitmap = null;
+            }
+            if (bitmap == null && (str = bsbVar.N) != null && str.startsWith("vthumb://")) {
+                if (!TextUtils.equals(this.w, bsbVar.N)) {
+                    String str2 = bsbVar.N;
+                    this.w = str2;
+                    long parseLong = Long.parseLong(str2.substring(9));
+                    if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
+                        try {
+                            if (bsbVar.K) {
+                                withAppendedId = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong);
+                            } else {
+                                withAppendedId = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong);
+                            }
+                            bitmap = getContext().getContentResolver().loadThumbnail(withAppendedId, new Size(cn.M(94.0f), cn.M(112.0f)), null);
+                        } catch (Exception unused) {
+                        }
+                    }
+                } else {
+                    return;
                 }
             }
+            this.b.e0(bitmap);
         } else {
-            builder.setExtras((Bundle) w41Var.e);
-            build = builder.build();
-            if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    w41.m(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    w41.m(build);
-                }
+            File file2 = bsbVar.L;
+            if (file2 != null && !TextUtils.equals(this.w, file2.getPath())) {
+                this.w = bsbVar.L.getPath();
+                Utilities.g.b(new Runnable(this) {
+                    public final kx7 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        bsb bsbVar2 = bsbVar;
+                        final kx7 kx7Var = this.b;
+                        switch (b) {
+                            case 0:
+                                BitmapFactory.Options options = new BitmapFactory.Options();
+                                options.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(bsbVar2.O0.getPath(), options);
+                                bsb.B(options, cn.M(94.0f));
+                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options.inDither = true;
+                                options.inJustDecodeBounds = false;
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(bsbVar2.O0.getPath(), options);
+                                cn.g3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap2 = decodeFile;
+                                        kx7 kx7Var2 = kx7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                kx7Var2.b.e0(bitmap2);
+                                                return;
+                                            default:
+                                                kx7Var2.b.e0(bitmap2);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            default:
+                                BitmapFactory.Options options2 = new BitmapFactory.Options();
+                                options2.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(bsbVar2.L.getPath(), options2);
+                                bsb.B(options2, cn.M(94.0f));
+                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options2.inDither = true;
+                                options2.inJustDecodeBounds = false;
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(bsbVar2.L.getPath(), options2);
+                                cn.g3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap2 = decodeFile2;
+                                        kx7 kx7Var2 = kx7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                kx7Var2.b.e0(bitmap2);
+                                                return;
+                                            default:
+                                                kx7Var2.b.e0(bitmap2);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                        }
+                    }
+                });
             }
         }
-        if (tx7Var != null) {
-            kx7Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                tx7Var.a(bundle);
-            }
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.f == z) {
+            return;
         }
-        return build;
+        this.f = z;
+        if (!z2) {
+            this.I.a(z);
+        }
+        invalidate();
     }
 
-    public final void d(String str) {
-        this.f = c(str);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(cn.M(2.0f), cn.M(4.0f), cn.M(94.0f), cn.M(112.0f));
+        imageReceiver.g(canvas);
+        Paint paint = this.c;
+        paint.setStrokeWidth(cn.M(1.5f));
+        float e = this.I.e(this.f);
+        if (e > 0.0f) {
+            RectF rectF = cn.P;
+            rectF.set(cn.M(2.0f), cn.M(4.0f), cn.M(96.0f), cn.M(116.0f));
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paint);
+        }
+        this.x = (getWidth() - cn.M(17.163f)) - cn.M(3.0f);
+        this.y = cn.M(3.0f) + cn.M(17.833f);
+        this.H = cn.M(12.833f);
+        float e2 = this.J.e(this.h);
+        float a = this.r.a(0.075f);
+        canvas.save();
+        canvas.scale(a, a, this.x, this.y);
+        int i = (e2 > 0.0f ? 1 : (e2 == 0.0f ? 0 : -1));
+        if (i > 0) {
+            Paint paint2 = this.d;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawCircle(this.x, this.y, this.H, paint2);
+        }
+        paint.setAlpha(255);
+        canvas.drawCircle(this.x, this.y, this.H - cn.M(1.0f), paint);
+        if (i > 0) {
+            float f = this.x;
+            float f2 = this.H;
+            float f3 = this.y;
+            jp jpVar = this.e;
+            jpVar.o(f - f2, f3, f + f2, f3);
+            jpVar.C = (int) (e2 * 255.0f);
+            jpVar.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
     }
 
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
-        if (z) {
-            notification.flags |= i;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(98.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(120.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        View.OnClickListener onClickListener;
+        if (motionEvent.getX() >= this.x - cn.M(14.0f) && motionEvent.getX() <= this.x + cn.M(14.0f) && motionEvent.getY() >= this.y - cn.M(14.0f) && motionEvent.getY() <= this.y + cn.M(14.0f)) {
+            z = true;
         } else {
-            notification.flags &= ~i;
+            z = false;
         }
+        int action = motionEvent.getAction();
+        v71 v71Var = this.r;
+        if (action == 0) {
+            v71Var.c(z);
+        } else if (motionEvent.getAction() == 1) {
+            if (v71Var.i && z && (onClickListener = this.n) != null) {
+                onClickListener.onClick(this);
+            }
+            v71Var.c(false);
+        } else if (motionEvent.getAction() == 3) {
+            v71Var.c(false);
+        }
+        if (v71Var.i || super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
+    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
+        this.n = onClickListener;
+    }
+
+    public void setPosition(int i) {
+        String num;
+        if (i < 0) {
+            num = "";
         } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
-                }
-            }
-            c = IconCompat.c(bitmap);
+            num = Integer.toString(i + 1);
         }
-        this.h = c;
+        this.e.t(num, true, true);
     }
 
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = jx7.a(jx7.d(jx7.c(jx7.b(), 4), 5));
-    }
-
-    public final void i(tx7 tx7Var) {
-        if (this.l != tx7Var) {
-            this.l = tx7Var;
-            if (tx7Var.a != this) {
-                tx7Var.a = this;
-                i(tx7Var);
-            }
+    @Override
+    public final void updateColors() {
+        try {
+            this.d.setColor(l8c.u0(l8c.xi, this.a));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 
-    public final void j(String str) {
-        this.m = c(str);
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 
-    public final void k(String str) {
-        this.F.tickerText = c(str);
-    }
-
-    public kx7(Context context) {
-        this(context, null);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,33 +1,59 @@
 package defpackage;
-public final class egc implements Runnable {
-    public final byte a;
-    public final vpc b;
-    public final String c;
-
-    public egc(vpc vpcVar, String str, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = str;
+public enum egc extends rhc {
+    public egc() {
+        super("AfterAttributeName", 35);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                vpcVar.a(str, Boolean.FALSE);
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        dgc dgcVar = rhc.b0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        mfc mfcVar = rhc.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        bfcVar.c = rhc.d0;
+                                        return;
+                                    case '>':
+                                        bfcVar.k();
+                                        bfcVar.c = mfcVar;
+                                        return;
+                                    default:
+                                        bfcVar.i.A();
+                                        on1Var.q();
+                                        bfcVar.c = dgcVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            bfcVar.l(this);
+                            bfcVar.c = mfcVar;
+                            return;
+                        }
+                    } else {
+                        bfcVar.c = rhc.i0;
+                        return;
+                    }
+                }
+                bfcVar.m(this);
+                bfcVar.i.A();
+                bfcVar.i.u(d);
+                bfcVar.c = dgcVar;
                 return;
-            case 1:
-                vpcVar.a(null, str);
-                return;
-            case 2:
-                vpcVar.a(null, str);
-                return;
-            default:
-                vpcVar.a(null, str);
-                return;
+            }
+            return;
         }
+        bfcVar.m(this);
+        bfcVar.i.u((char) 65533);
+        bfcVar.c = dgcVar;
     }
 }

@@ -1,24 +1,29 @@
 package defpackage;
-public final class bcb extends oz2 {
-    public ccb a;
-    public kq4 b;
-    public dcb c;
-    public f26 d;
-    public Object e;
-    public Object f;
-    public final ccb h;
-    public int n;
 
-    public bcb(ccb ccbVar, nz2 nz2Var) {
-        super(nz2Var);
-        this.h = ccbVar;
+import org.telegram.tgnet.TLRPC;
+public final class bcb implements Runnable {
+    public final byte a;
+    public final meb b;
+    public final TLRPC.TL_payments_paymentResult c;
+
+    public bcb(meb mebVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+        this.a = b;
+        this.b = mebVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        this.h.e(null, this);
-        return j03.a;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        meb mebVar = this.b;
+        switch (b) {
+            case 0:
+                pq7.v1(mebVar.a).d4(tL_payments_paymentResult.updates, false);
+                return;
+            default:
+                pq7.v1(mebVar.a).d4(tL_payments_paymentResult.updates, false);
+                return;
+        }
     }
 }

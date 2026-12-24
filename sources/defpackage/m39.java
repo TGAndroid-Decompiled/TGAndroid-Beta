@@ -1,147 +1,166 @@
 package defpackage;
 
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_getMessages;
-public final class m39 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int e;
-    public long f;
-    public int g;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+public final class m39 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final io r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final n39 y;
 
-    public m39(int i) {
-        this.a = i;
-    }
-
-    public final void a() {
-        int i = 0;
-        this.b = false;
-        this.c = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        arrayList.clear();
-    }
-
-    public final void b(TLRPC.UserFull userFull) {
-        ArrayList arrayList = this.d;
-        if (userFull != null && (userFull.flags2 & 64) != 0) {
-            long j = userFull.personal_channel_id;
-            int i = userFull.personal_channel_message;
-            if (this.c || this.b) {
-                if (this.f == j && this.g == i) {
-                    return;
-                }
-                this.c = false;
-                arrayList.clear();
-            }
-            int i2 = this.e + 1;
-            this.e = i2;
-            this.b = true;
-            this.f = j;
-            this.g = i;
-            int i3 = this.a;
-            long e = znc.h(i3).e();
-            en7 a0 = en7.a0(i3);
-            a0.a.b(new nl7(this, i, a0, j, e, i2));
-            return;
-        }
-        this.e++;
-        this.c = true;
-        arrayList.clear();
-        a();
-    }
-
-    public final void c(TLObject tLObject, en7 en7Var, long j, int i, ArrayList arrayList) {
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-            int i2 = this.a;
-            pk7.u1(i2).m4(messages_messages.users, false);
-            pk7.u1(i2).f4(messages_messages.chats, false);
-            en7Var.q1(messages_messages.users, messages_messages.chats, true, true);
-            en7Var.l1(3, 0, 0, -j, 0L, messages_messages, false);
-            if (i == this.e && !messages_messages.messages.isEmpty()) {
-                ArrayList arrayList2 = this.d;
-                arrayList2.clear();
-                Collections.sort(arrayList, Comparator$CC.comparingInt(new hn((byte) 10)));
-                TLRPC.Message message = (TLRPC.Message) o40.h(1, messages_messages.messages);
-                long j2 = message.grouped_id;
-                if (j2 != 0) {
-                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-                    int size = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.Message message2 = arrayList3.get(i3);
-                        i3++;
-                        TLRPC.Message message3 = message2;
-                        if (message3.grouped_id == j2) {
-                            arrayList2.add(new fc7(i2, message3, false, true));
-                        }
-                    }
-                } else {
-                    arrayList2.add(new fc7(i2, message, false, true));
-                }
-                if (!arrayList2.isEmpty()) {
-                    a();
-                }
-            }
-        } else if (i != this.e) {
-        } else {
-            a();
-        }
-    }
-
-    public final void d(int i, int i2, long j, en7 en7Var, ArrayList arrayList) {
-        if (i != this.e) {
-            return;
-        }
-        boolean isEmpty = arrayList.isEmpty();
-        int i3 = this.a;
-        if (!isEmpty) {
-            ArrayList arrayList2 = this.d;
-            arrayList2.clear();
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new hn((byte) 9)));
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
-            long j2 = message.grouped_id;
-            if (j2 != 0) {
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj = arrayList.get(i4);
-                    i4++;
-                    TLRPC.Message message2 = (TLRPC.Message) obj;
-                    if (message2.grouped_id == j2) {
-                        arrayList2.add(new fc7(i3, message2, false, true));
-                    }
-                }
+    public m39(n39 n39Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        float f;
+        this.y = n39Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new io(this, 0L, 220L, m93.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(cn.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(cn.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(2131230879).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, cn.M(12.0f), cn.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            if (xo6.a0) {
+                upperCase = new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase());
             } else {
-                arrayList2.add(new fc7(i3, message, false, true));
+                upperCase = new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
             }
-            if (!arrayList2.isEmpty()) {
-                a();
-                return;
+        } else {
+            upperCase = str.toUpperCase();
+        }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, cn.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = cn.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(cn.M(80.0f), M);
+        }
+        this.h = cn.M(40.0f);
+        setOnClickListener(new h29(this, (byte) 4));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 0.0f;
+        if (isPressed()) {
+            float f3 = this.w;
+            if (f3 != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / cn.r) / 80.0f) + f3;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
             }
         }
-        TLMethod_channels_getMessages tLMethod_channels_getMessages = new TLMethod_channels_getMessages();
-        tLMethod_channels_getMessages.channel = pk7.u1(i3).h1(j);
-        for (int i5 = 10; i5 >= 0; i5--) {
-            int i6 = i2 - i5;
-            if (i6 >= 0) {
-                tLMethod_channels_getMessages.id.add(pk7.j1(i6));
+        if (this.s) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        float f4 = this.r.f(false, f);
+        int saveCount = canvas.getSaveCount();
+        if (f4 < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f4 * 255.0f), 31);
+        }
+        float f5 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f5, f5, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(cn.M(25.0f), cn.M(4.0f), getWidth() - cn.M(25.0f), getHeight() - cn.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        RectF rectF = cn.P;
+        rectF.set(cn.M(10.0f), cn.M(4.0f), getWidth() - cn.M(10.0f), getHeight() - cn.M(4.0f));
+        canvas.drawRoundRect(rectF, cn.M(20.0f), cn.M(20.0f), this.a);
+        canvas.save();
+        float f6 = (this.f - this.e) / 2.0f;
+        if (this.n) {
+            f2 = 3.0f;
+        }
+        float M = (f6 + cn.M(f2)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, 1073741824), View.MeasureSpec.makeMeasureSpec(this.h, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new bm6(this, (byte) 26));
+                    this.x.addListener(new o58(this, (byte) 28));
+                    y50.p(1.5f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
             }
         }
-        ConnectionsManager.getInstance(i3).sendRequest(tLMethod_channels_getMessages, new ej7(this, en7Var, j, i, arrayList));
     }
 }

@@ -1,68 +1,20 @@
 package defpackage;
+
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 public abstract class eef {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
-    }
-
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, u26 u26Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new s26(inputConnection, u26Var);
             }
+            if (v14.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new t26(inputConnection, u26Var);
         }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+        uod.j("editorInfo must be non-null");
+        return null;
     }
 }

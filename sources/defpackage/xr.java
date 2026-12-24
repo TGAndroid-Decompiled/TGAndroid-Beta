@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import android.widget.TextView;
-public final class xr extends wr {
-    @Override
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection(textView.getTextDirectionHeuristic());
+import android.view.View;
+public abstract class xr {
+    public static int a(View view) {
+        return view.getTextAlignment();
     }
 
-    @Override
-    public boolean b(TextView textView) {
-        return textView.isHorizontallyScrollable();
+    public static int b(View view) {
+        return view.getTextDirection();
+    }
+
+    public static void c(View view, int i) {
+        view.setTextAlignment(i);
+    }
+
+    public static void d(View view, int i) {
+        view.setTextDirection(i);
     }
 }

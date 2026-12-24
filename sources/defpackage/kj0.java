@@ -1,44 +1,43 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class kj0 implements Runnable {
-    public final byte a;
-    public final AtomicInteger b;
-    public final AtomicInteger c;
-    public final lz6 d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class kj0 extends oa {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public jj0 n;
+    public ij0 r;
+    public int s;
+    public boolean w;
 
-    public kj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, lz6 lz6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = lz6Var;
+    public kj0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        lz6 lz6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    return;
-                }
-                return;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && lz6Var != null) {
-                    lz6Var.run();
-                    return;
-                }
-                return;
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
         }
+        this.s++;
+    }
+
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
+            return;
+        }
+        this.w = true;
+        pv3 pv3Var = Utilities.g;
+        ij0 ij0Var = new ij0((gq6) this, str, (byte) 0);
+        this.r = ij0Var;
+        pv3Var.c(ij0Var, 400L);
     }
 }

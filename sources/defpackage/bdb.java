@@ -1,35 +1,95 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
-public final class bdb {
-    public boolean a;
-    public String b;
-    public long c;
-    public xl1 d;
-    public xl1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
+public final class bdb extends FrameLayout {
+    public final yg0 a;
+    public final gdb b;
+    public final kp c;
+    public TL_stars.starGiftAttributeBackdrop d;
+    public TL_stars.starGiftAttributePattern e;
+    public float f;
 
-    public bdb(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public bdb(Context context) {
+        super(context);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        yg0Var.setRoundRadius(cn.M(13.0f));
+        addView(yg0Var, mgf.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
+        gdb gdbVar = new gdb(context);
+        this.b = gdbVar;
+        gdbVar.e = cn.M(18.0f);
+        gdbVar.a.setStrokeWidth(cn.M(3.0f));
+        addView(gdbVar, mgf.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
+        kp kpVar = new kp(context, false, false, false);
+        this.c = kpVar;
+        kpVar.setTypeface(cn.o());
+        kpVar.setGravity(17);
+        kpVar.setTextSize(cn.M(12.0f));
+        kpVar.setTextColor(-1);
+        addView(kpVar, mgf.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
+        c(false, 0.0f);
+        anf.a(this);
     }
 
-    public final void a(int i, int i2, int i3, upc upcVar) {
-        if (!this.k) {
-            this.k = true;
-            TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
-            tLMethod_stats_loadAsyncGraph.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new nwa(this, upcVar, (byte) 8), null, null, 0, i3, 1, true), i2);
+    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.d = stargiftattributebackdrop;
+        this.e = null;
+        yg0 yg0Var = this.a;
+        yg0Var.setScaleX(1.0f);
+        yg0Var.setScaleY(1.0f);
+        if (stargiftattributebackdrop != null) {
+            yg0Var.setAlpha(1.0f);
+            OvalShape ovalShape = new OvalShape();
+            ovalShape.resize(cn.M(26.0f), cn.M(26.0f));
+            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
+            shapeDrawable.setIntrinsicWidth(cn.M(26.0f));
+            shapeDrawable.setIntrinsicHeight(cn.M(26.0f));
+            shapeDrawable.getPaint().setShader(new RadialGradient(cn.M(13.0f), cn.M(13.0f), cn.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            yg0Var.setImageDrawable(shapeDrawable);
+            return;
         }
+        yg0Var.setAlpha(1.0f);
+        yg0Var.setImageDrawable(l8c.I(cn.M(26.0f), l8c.q1(0.25f, -1)));
+    }
+
+    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.d = null;
+        this.e = stargiftattributepattern;
+        yg0 yg0Var = this.a;
+        if (stargiftattributepattern == null) {
+            yg0Var.setAlpha(0.25f);
+            yg0Var.setScaleX(0.75f);
+            yg0Var.setScaleY(0.75f);
+            yg0Var.setTranslationY(0.0f);
+            yg0Var.setAnimatedEmojiDrawable(null);
+            yg0Var.setImageResource(2131231986);
+            return;
+        }
+        yg0Var.setAlpha(1.0f);
+        yg0Var.setScaleX(0.95f);
+        yg0Var.setScaleY(0.95f);
+        yg0Var.setTranslationY(cn.M(2.0f));
+        rn l = rn.l(hwc.w0, 9, stargiftattributepattern.document);
+        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        yg0Var.setAnimatedEmojiDrawable(l);
+    }
+
+    public final void c(boolean z, float f) {
+        this.f = f;
+        gdb gdbVar = this.b;
+        gdbVar.d = f;
+        if (!z) {
+            gdbVar.b.f(true, f);
+        }
+        gdbVar.invalidate();
+        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

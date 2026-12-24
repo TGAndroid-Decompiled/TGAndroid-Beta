@@ -1,87 +1,89 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class vf implements TextView.OnEditorActionListener {
+import j$.time.LocalDate;
+import j$.time.ZoneOffset;
+public final class vf implements d68, mo0, fo9, hl6, ny2 {
     public final byte a;
     public final int b;
-    public final de[] c;
-    public final View d;
-    public final EditTextBoldCursor e;
-    public final Object f;
 
-    public vf(EditTextBoldCursor editTextBoldCursor, int i, Object obj, de[] deVarArr, View view, byte b) {
+    public vf(int i, byte b) {
         this.a = b;
-        this.e = editTextBoldCursor;
         this.b = i;
-        this.f = obj;
-        this.c = deVarArr;
-        this.d = view;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        View view = this.d;
-        de[] deVarArr = this.c;
-        Object obj = this.f;
+        int i = this.b;
+        px8 px8Var = (px8) obj;
+        switch (b) {
+            case 7:
+                px8Var.e0(i);
+                return;
+            case 8:
+                px8Var.K(i);
+                return;
+            case 9:
+                px8Var.n0(i);
+                return;
+            default:
+                px8Var.I0(i);
+                return;
+        }
+    }
+
+    @Override
+    public final String c(int i) {
+        byte b = this.a;
         int i2 = this.b;
-        EditTextBoldCursor editTextBoldCursor = this.e;
         switch (b) {
             case 0:
-                ck ckVar = (ck) editTextBoldCursor;
-                cn7 cn7Var = (cn7) obj;
-                if (i != 6) {
-                    return false;
+                if (i == i2) {
+                    return "—";
                 }
-                String obj2 = ckVar.getText().toString();
-                if (obj2.length() > i2) {
-                    bm.D3(ckVar);
-                } else {
-                    cn7Var.a(obj2);
-                    de deVar = deVarArr[0];
-                    if (deVar != null) {
-                        deVar.dismiss();
-                    }
-                    if (view != null) {
-                        view.requestFocus();
-                    }
-                }
-                return true;
+                return String.format("%02d", Integer.valueOf(i));
             default:
-                q51 q51Var = (q51) editTextBoldCursor;
-                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
-                if (i != 6) {
-                    return false;
+                if (i == 0) {
+                    return xo6.M0(2131748167, null);
                 }
-                String obj3 = q51Var.getText().toString();
-                if (obj3.length() > 32) {
-                    bm.D3(q51Var);
-                } else {
-                    x51 d = x51.d(i2);
-                    TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
-                    if (c != null) {
-                        TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-                        tL_inputBusinessChatLink.message = c.message;
-                        tL_inputBusinessChatLink.entities = c.entities;
-                        tL_inputBusinessChatLink.title = obj3;
-                        d.b(c, tL_inputBusinessChatLink, null);
-                    }
-                    de deVar2 = deVarArr[0];
-                    if (deVar2 != null) {
-                        deVar2.dismiss();
-                    }
-                    if (deVarArr[0] == t51.e) {
-                        t51.e = null;
-                    }
-                    if (view != null) {
-                        view.requestFocus();
-                    }
+                LocalDate plusDays = LocalDate.now().plusDays(i);
+                int year = plusDays.getYear();
+                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+                if (year == i2) {
+                    return xo6.D0().z0().format(epochMilli) + ", " + xo6.D0().v0().format(epochMilli);
                 }
-                return true;
+                return xo6.D0().x0().format(epochMilli);
         }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        cx8 cx8Var = (cx8) obj;
+        switch (b) {
+            case 4:
+                cx8Var.g(i);
+                return;
+            default:
+                cx8Var.h(i);
+                return;
+        }
+    }
+
+    @Override
+    public final int n(h8c h8cVar, boolean z) {
+        float f;
+        if (ol6.e(262144)) {
+            f = 0.85f;
+        } else {
+            f = 0.8f;
+        }
+        return fie.n(f, l8c.u0(this.b, h8cVar), l8c.u0(l8c.X5, h8cVar));
+    }
+
+    @Override
+    public final int run() {
+        return this.b;
     }
 }

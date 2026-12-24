@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class l19 extends tpa {
-    public final ProfileActivity Q2;
-
-    public l19(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = profileActivity;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class l19 extends ot {
+    public seb e;
+    public Paint f;
+    public float h;
 
     @Override
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        bm.h3(new d09(this, kp6Var, i, (byte) 5), 250L);
+    public final void draw(Canvas canvas) {
+        int M = cn.M(10.0f);
+        seb sebVar = this.e;
+        sebVar.c.set(cn.M(5.0f), cn.M(5.0f), getMeasuredWidth() - cn.M(5.0f), getMeasuredHeight() - cn.M(5.0f));
+        float f = -M;
+        sebVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        sebVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

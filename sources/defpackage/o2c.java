@@ -1,197 +1,389 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_payments_getPaymentReceipt;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.p;
-public final class o2c implements ro2 {
-    public final k3c a;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class o2c implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public o2c(k3c k3cVar) {
-        this.a = k3cVar;
+    public o2c(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        k3c k3cVar = this.a;
-        n0c n0cVar = k3cVar.w;
-        if (z) {
-            if (n0cVar.r == null) {
-                k3cVar.finishFragment();
-                i2 = ((e) k3cVar).currentAccount;
-                pk7.u1(i2).M4(n0cVar.b, n0cVar);
-                xw7.e().k(xw7.A4, n0cVar.b, n0cVar);
+    public final void onClick(View view) {
+        long j;
+        rq2 rq2Var;
+        long j2 = 0;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                ((lq3) this.b).a((TLRPC.TL_payments_checkedGiftCode) this.c);
                 return;
-            }
-            StringBuilder sb = new StringBuilder("https://");
-            i = ((e) k3cVar).currentAccount;
-            sb.append(pk7.u1(i).P2);
-            sb.append("/addtheme/");
-            sb.append(n0cVar.r.slug);
-            String sb2 = sb.toString();
-            k3cVar.showDialog(new tpa(k3cVar.getParentActivity(), null, sb2, false, sb2, false, null));
-            return;
-        }
-        dk.T(k3cVar, 1, null, null);
-    }
-
-    @Override
-    public final void b() {
-        k3c k3cVar = this.a;
-        if (k3cVar.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(k3cVar.getParentActivity());
-            String M0 = wi6.M0(2131751440, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = wi6.M0(2131751441, null);
-            alertDialog$Builder.j(wi6.M0(2131751554, null), new ztb(this, (byte) 3));
-            alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-            k3cVar.showDialog(deVar);
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                r1c.X(textView, p0c.k7, k3cVar.a);
-            }
-        }
-    }
-
-    @Override
-    public final void c(int i, int i2, boolean z) {
-        k3c k3cVar = this.a;
-        if (k3cVar.b == 2) {
-            k3cVar.g1(i, i2, true);
-            return;
-        }
-        Runnable runnable = k3cVar.a0;
-        n0c n0cVar = k3cVar.w;
-        if (i2 == -1) {
-            int i3 = k3cVar.n;
-            if (i3 == 1 || i3 == 2) {
-                long j = k3cVar.K;
-                if (j != 0) {
-                    n0cVar.j = j;
-                } else {
-                    n0cVar.j = 0L;
+            case 1:
+                ((lq3) this.b).a((TLRPC.Chat) this.c);
+                return;
+            case 2:
+                cn.g((CharSequence) this.b);
+                ((abb) this.c).run();
+                return;
+            case 3:
+                boolean[] zArr = (boolean[]) this.c;
+                ((i01) this.b).dismiss();
+                if (!zArr[0]) {
+                    pq7.f1().edit().putInt("showchattagsinfo", 0).apply();
+                    zArr[0] = true;
+                    return;
                 }
-                long j2 = k3cVar.L;
-                if (j2 != 0) {
-                    n0cVar.k = j2;
-                } else {
-                    n0cVar.k = 0L;
-                }
-                long j3 = k3cVar.M;
-                if (j3 != 0) {
-                    n0cVar.l = j3;
-                } else {
-                    n0cVar.l = 0L;
-                }
-                long j4 = k3cVar.N;
-                if (j4 != 0) {
-                    n0cVar.m = j4;
-                } else {
-                    n0cVar.m = 0L;
-                }
-                n0cVar.n = k3cVar.Q;
-                if (i3 == 2) {
-                    int C0 = p0c.C0(p0c.ye);
-                    int C02 = p0c.C0(p0c.ze);
-                    int C03 = p0c.C0(p0c.Ae);
-                    int C04 = p0c.C0(p0c.Be);
-                    int i4 = (int) n0cVar.k;
-                    int i5 = (int) n0cVar.l;
-                    int i6 = (int) n0cVar.m;
-                    int i7 = (int) n0cVar.j;
-                    p pVar = k3cVar.X;
-                    if (i6 != 0) {
-                        C04 = i6;
+                return;
+            case 4:
+                qbc qbcVar = (qbc) this.b;
+                Context context = (Context) this.c;
+                if (qbcVar.getParentActivity() != null) {
+                    fxd fxdVar = new fxd(qbcVar.getParentActivity(), (h8c) null);
+                    ((i01) fxdVar.b).x0 = false;
+                    LinearLayout j3 = dg9.j(context, 1);
+                    TextView textView = new TextView(context);
+                    textView.setText(xo6.M0(2131752035, null));
+                    rl4.w(textView, l8c.d5, null, 1, 20.0f);
+                    j3.addView(textView, mgf.t(-1, -2, 51, 22, 12, 22, 4));
+                    textView.setOnTouchListener(new x72((byte) 26));
+                    ((i01) fxdVar.b).Q = j3;
+                    ArrayList arrayList = new ArrayList();
+                    int size = l8c.F.size();
+                    while (i < size) {
+                        k8c k8cVar = (k8c) l8c.F.get(i);
+                        TLRPC.TL_theme tL_theme = k8cVar.J;
+                        if (tL_theme == null || tL_theme.document != null) {
+                            arrayList.add(k8cVar);
+                        }
+                        i++;
                     }
-                    pVar.e(C04, 3);
-                    p pVar2 = k3cVar.X;
-                    if (i5 != 0) {
-                        C03 = i5;
+                    a9c a9cVar = new a9c(context, qbcVar, arrayList, new ArrayList(), fxdVar);
+                    j3.addView(a9cVar, mgf.k(0.0f, 7.0f, 0.0f, 1.0f, -1, 148));
+                    a9cVar.I1(qbcVar.fragmentView.getMeasuredWidth());
+                    qbcVar.showDialog((i01) fxdVar.b);
+                    return;
+                }
+                return;
+            case 5:
+                ((jlc) this.b).d();
+                yx1 yx1Var = ((av1) this.c).a;
+                wic m0 = wic.m0(-yx1Var.p6, 0L);
+                m0.H = yx1Var;
+                yx1Var.presentFragment(m0);
+                return;
+            case 6:
+                gpc gpcVar = (gpc) this.b;
+                gpcVar.e2 = false;
+                gpcVar.O0();
+                ((suc) this.c).O(true);
+                gpcVar.z0();
+                return;
+            case 7:
+                View.OnClickListener onClickListener = (View.OnClickListener) this.c;
+                ImageView imageView = ((apc) this.b).s;
+                imageView.animate().rotation(imageView.getRotation() + 180.0f).setDuration(380L).setInterpolator(m93.h).start();
+                if (onClickListener != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
+                return;
+            case 8:
+                xu1 xu1Var = (xu1) this.b;
+                ((o8) this.c).d(true);
+                lpc.a(xu1Var.getContext(), xu1Var.d);
+                return;
+            case 9:
+                f81 f81Var = (f81) this.b;
+                i01 i01Var = (i01) this.c;
+                if (f81Var.M > 0) {
+                    cn.E3(3.0f, f81Var, null);
+                    tz0.APP_ERROR.a();
+                    return;
+                }
+                i01Var.dismiss();
+                return;
+            case 10:
+                UndoView undoView = (UndoView) this.b;
+                TLRPC.Message message = (TLRPC.Message) this.c;
+                int i2 = UndoView.m0;
+                undoView.d(1, true);
+                TLMethod_payments_getPaymentReceipt tLMethod_payments_getPaymentReceipt = new TLMethod_payments_getPaymentReceipt();
+                tLMethod_payments_getPaymentReceipt.msg_id = message.id;
+                e eVar = undoView.s;
+                tLMethod_payments_getPaymentReceipt.peer = eVar.getMessagesController().p1(message.peer_id);
+                eVar.getConnectionsManager().sendRequest(tLMethod_payments_getPaymentReceipt, new aka(undoView, (byte) 18), 2);
+                return;
+            case 11:
+                tvc tvcVar = (tvc) this.b;
+                File file = (File) this.c;
+                Activity X = cn.X(tvcVar.getContext());
+                if (X != null) {
+                    cn.w2(file, "Telegram.apk", "application/vnd.android.package-archive", X, null, false);
+                    tvcVar.dismiss();
+                    return;
+                }
+                return;
+            case 12:
+                bxc bxcVar = (bxc) this.b;
+                ArrayList arrayList2 = (ArrayList) this.c;
+                HashSet hashSet = bxcVar.a2;
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    Long l = (Long) obj;
+                    l.getClass();
+                    hashSet.remove(l);
+                    bxcVar.g2.remove(l);
+                }
+                bxcVar.U0();
+                bxcVar.T1.b(true, hashSet, new vwc(bxcVar, (byte) 5), null);
+                bxcVar.c1(true, true);
+                bxcVar.V0();
+                return;
+            case 13:
+                final bxc bxcVar2 = (bxc) this.b;
+                final TLRPC.User user = (TLRPC.User) this.c;
+                g76 I = g76.I(bxcVar2.c, bxcVar2.K0, (View) view.getParent());
+                I.b(2131232613, xo6.M0(2131745154, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        TLRPC.User user2 = user;
+                        bxc bxcVar3 = bxcVar2;
+                        switch (b) {
+                            case 0:
+                                if (user2 != null) {
+                                    e eVar2 = bxcVar3.q1;
+                                    if (eVar2 == null) {
+                                        e T = LaunchActivity.T();
+                                        ?? obj2 = new Object();
+                                        obj2.a = true;
+                                        if (T != 0) {
+                                            Bundle bundle = new Bundle();
+                                            bundle.putLong("user_id", user2.id);
+                                            T.showAsSheet(new yx1(bundle), obj2);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    bundle2.putLong("user_id", user2.id);
+                                    eVar2.presentFragment(new yx1(bundle2));
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (user2 != null) {
+                                    e eVar3 = bxcVar3.q1;
+                                    if (eVar3 == null) {
+                                        e T2 = LaunchActivity.T();
+                                        if (T2 != 0) {
+                                            ?? obj3 = new Object();
+                                            obj3.a = true;
+                                            Bundle bundle3 = new Bundle();
+                                            bundle3.putLong("user_id", user2.id);
+                                            T2.showAsSheet(new ProfileActivity(bundle3, null), obj3);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle4 = new Bundle();
+                                    bundle4.putLong("user_id", user2.id);
+                                    eVar3.presentFragment(new ProfileActivity(bundle4, null));
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    pVar2.e(C03, 2);
-                    p pVar3 = k3cVar.X;
-                    if (i4 != 0) {
-                        C02 = i4;
+                }, false);
+                I.b(2131232281, xo6.M0(2131747348, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        TLRPC.User user2 = user;
+                        bxc bxcVar3 = bxcVar2;
+                        switch (b) {
+                            case 0:
+                                if (user2 != null) {
+                                    e eVar2 = bxcVar3.q1;
+                                    if (eVar2 == null) {
+                                        e T = LaunchActivity.T();
+                                        ?? obj2 = new Object();
+                                        obj2.a = true;
+                                        if (T != 0) {
+                                            Bundle bundle = new Bundle();
+                                            bundle.putLong("user_id", user2.id);
+                                            T.showAsSheet(new yx1(bundle), obj2);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    bundle2.putLong("user_id", user2.id);
+                                    eVar2.presentFragment(new yx1(bundle2));
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (user2 != null) {
+                                    e eVar3 = bxcVar3.q1;
+                                    if (eVar3 == null) {
+                                        e T2 = LaunchActivity.T();
+                                        if (T2 != 0) {
+                                            ?? obj3 = new Object();
+                                            obj3.a = true;
+                                            Bundle bundle3 = new Bundle();
+                                            bundle3.putLong("user_id", user2.id);
+                                            T2.showAsSheet(new ProfileActivity(bundle3, null), obj3);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    Bundle bundle4 = new Bundle();
+                                    bundle4.putLong("user_id", user2.id);
+                                    eVar3.presentFragment(new ProfileActivity(bundle4, null));
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    pVar3.e(C02, 1);
-                    p pVar4 = k3cVar.X;
-                    if (i7 != 0) {
-                        C0 = i7;
+                }, false);
+                I.c0();
+                return;
+            case 14:
+                ((VideoAds) this.b).lambda$show$2((VideoAds.CloseDrawable) this.c, view);
+                return;
+            case 15:
+                ((VideoAds) this.b).lambda$show$18((TLRPC.TL_sponsoredMessage) this.c, view);
+                return;
+            case 16:
+                r7d r7dVar = (r7d) this.b;
+                Activity activity = (Activity) this.c;
+                bxc bxcVar3 = r7dVar.Q;
+                if (bxcVar3 != null) {
+                    bxcVar3.dismiss();
+                    r7dVar.Q = null;
+                }
+                bxc bxcVar4 = new bxc(activity, r7dVar.a, new bb3());
+                TLRPC.User user2 = r7dVar.c;
+                if (user2 != null) {
+                    j = user2.id;
+                } else {
+                    j = 0;
+                }
+                TLRPC.User user3 = r7dVar.d;
+                if (user3 != null) {
+                    j2 = user3.id;
+                }
+                long[] jArr = {j, j2};
+                for (int i3 = 0; i3 < 2; i3++) {
+                    bxcVar4.r2.add(Long.valueOf(jArr[i3]));
+                }
+                bxcVar4.b1(false, true);
+                bxcVar4.s2 = new os0((byte) 4);
+                r7dVar.Q = bxcVar4;
+                bxcVar4.show();
+                return;
+            case 17:
+                boolean[] zArr2 = (boolean[]) this.b;
+                boolean z = !zArr2[0];
+                zArr2[0] = z;
+                ((jl2) this.c).c(z, true);
+                return;
+            case 18:
+                k8d k8dVar = (k8d) this.b;
+                Context context2 = (Context) this.c;
+                if (context2 instanceof LaunchActivity) {
+                    if (!a.x) {
+                        r7d.n((Activity) context2, k8dVar.Q);
+                        return;
                     }
-                    pVar4.e(C0, 0);
+                    Intent intent = new Intent(context2, LaunchActivity.class);
+                    intent.setAction("voip");
+                    context2.startActivity(intent);
+                    return;
                 }
-            }
-            int i8 = k3cVar.n;
-            if (i8 == 1 || i8 == 3) {
-                int i9 = k3cVar.F;
-                if (i9 != 0) {
-                    n0cVar.e = i9;
-                } else {
-                    n0cVar.e = 0;
+                return;
+            case 19:
+                gdd gddVar = (gdd) this.b;
+                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.c;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    gddVar.dismiss();
+                    cid cidVar = new cid();
+                    cidVar.u0(nftitem);
+                    T.presentFragment(cidVar);
+                    return;
                 }
-                int i10 = k3cVar.G;
-                if (i10 != 0) {
-                    n0cVar.f = i10;
-                } else {
-                    n0cVar.f = 0;
+                return;
+            case 20:
+                ((rk2) this.b).run();
+                ((oz7[]) this.c)[0].dismiss();
+                return;
+            case 21:
+                jl2 jl2Var = (jl2) this.b;
+                TextView textView2 = (TextView) this.c;
+                jl2Var.c(!jl2Var.b(), true);
+                if (!jl2Var.b()) {
+                    i = 8;
                 }
-                int i11 = k3cVar.H;
-                if (i11 != 0) {
-                    n0cVar.g = i11;
-                } else {
-                    n0cVar.g = 0;
-                }
-                int i12 = k3cVar.I;
-                if (i12 != 0) {
-                    n0cVar.h = i12;
-                } else {
-                    n0cVar.h = 0;
-                    i12 = 0;
-                }
-                if (i8 == 3) {
-                    k3cVar.X.e(i12, 3);
-                    k3cVar.X.e(n0cVar.g, 2);
-                    k3cVar.X.e(n0cVar.f, 1);
-                    p pVar5 = k3cVar.X;
-                    int i13 = n0cVar.e;
-                    if (i13 == 0) {
-                        i13 = n0cVar.c;
+                textView2.setVisibility(i);
+                return;
+            case 22:
+                ((jid) this.b).q0((Context) this.c);
+                return;
+            case 23:
+                ((i01) this.b).dismiss();
+                ((pcd) this.c).run();
+                return;
+            case 24:
+                ((i01) this.b).dismiss();
+                ((pcd) this.c).run();
+                return;
+            default:
+                f81 f81Var2 = (f81) this.b;
+                int[] iArr = (int[]) this.c;
+                if (!f81Var2.U && (rq2Var = lkd.d) != null) {
+                    f81Var2.setLoading(true);
+                    Context applicationContext = view.getContext().getApplicationContext();
+                    try {
+                        byte[] h = rq2Var.h();
+                        rud rudVar = new hj4(applicationContext, ac5.c).i;
+                        gte gteVar = new gte(rudVar, (String) rq2Var.e, "/tg-wear-auth/answer", h);
+                        rudVar.b.d(0, gteVar);
+                        u4e.a(gteVar, sye.e).addOnSuccessListener(new kl8(rq2Var, f81Var2, iArr, (byte) 25)).addOnFailureListener(new jkd(f81Var2, (byte) 0));
+                        return;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        f81Var2.setLoading(false);
+                        return;
                     }
-                    pVar5.e(i13, 0);
                 }
-            }
-            p0c.r1(false, false);
-            k3cVar.w0.n1();
-            return;
+                return;
         }
-        int i14 = k3cVar.Z;
-        if (i14 != -1 && i14 != i2) {
-            runnable.run();
-        }
-        k3cVar.Y = i;
-        k3cVar.Z = i2;
-        if (z) {
-            runnable.run();
-        } else if (!k3cVar.b0) {
-            k3cVar.b0 = true;
-            k3cVar.fragmentView.postDelayed(runnable, 16L);
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        n0c n0cVar;
-        k3c k3cVar = this.a;
-        if (k3cVar.n == 3) {
-            o0c o0cVar = k3cVar.g0;
-            if (o0cVar.T && i == 0 && (n0cVar = (n0c) o0cVar.b0.get(p0c.n)) != null) {
-                return n0cVar.e;
-            }
-            return 0;
-        }
-        return 0;
     }
 }

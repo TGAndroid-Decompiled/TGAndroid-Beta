@@ -1,14 +1,14 @@
 package defpackage;
-public final class o80 implements m08 {
+public final class o80 implements y68 {
     public static final o80 a = new Object();
-    public static final pe4 b = new pe4("eventsDroppedCount", o40.o(o40.n(p79.class, new ty(1))));
-    public static final pe4 c = new pe4("reason", o40.o(o40.n(p79.class, new ty(3))));
+    public static final jj4 b = jj4.c("files");
+    public static final jj4 c = jj4.c("orgId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ll6 ll6Var = (ll6) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.g(b, ll6Var.a);
-        n08Var.a(c, ll6Var.b);
+        d43 d43Var = (d43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((cb0) d43Var).a);
+        z68Var.a(c, ((cb0) d43Var).b);
     }
 }

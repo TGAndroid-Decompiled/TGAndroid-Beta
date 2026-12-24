@@ -1,37 +1,37 @@
 package defpackage;
-public abstract class zhf {
-    public static final nja a(nja njaVar, eyf eyfVar) {
-        njaVar.getClass();
-        eyfVar.getClass();
-        if (ry5.a(njaVar.e(), pja.b)) {
-            nde.a(njaVar);
-            return njaVar;
-        } else if (njaVar.isInline()) {
-            return a(njaVar.i(0), eyfVar);
-        } else {
-            return njaVar;
-        }
-    }
 
-    public static final yhd b(q36 q36Var, nja njaVar) {
-        njaVar.getClass();
-        hdf e = njaVar.e();
-        if (e instanceof jt8) {
-            return yhd.f;
+import android.content.Context;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+public abstract class zhf {
+    public static int a(Context context) {
+        boolean z;
+        int i;
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (ry5.a(e, zpb.c)) {
-            return yhd.d;
+        TypedValue typedValue = new TypedValue();
+        Resources resources = context.getResources();
+        if (z) {
+            i = 2131165335;
+        } else {
+            i = 2131165334;
         }
-        if (ry5.a(e, zpb.d)) {
-            nja a = a(njaVar.i(0), q36Var.b);
-            hdf e2 = a.e();
-            if (!(e2 instanceof dx8) && !ry5.a(e2, pja.c)) {
-                String a2 = a.a();
-                hdf e3 = a.e();
-                throw new IllegalArgumentException("Value of type '" + a2 + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + e3 + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
-            }
-            return yhd.e;
+        resources.getValue(i, typedValue, true);
+        int i2 = typedValue.type;
+        if (i2 == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else if (i2 == 6) {
+            int i3 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i3, i3);
+        } else {
+            return -2;
         }
-        return yhd.c;
+        return (int) fraction;
     }
 }

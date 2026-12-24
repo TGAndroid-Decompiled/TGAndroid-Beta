@@ -1,17 +1,4 @@
 package defpackage;
-public final class rde implements m08 {
-    public static final rde a = new Object();
-
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class rde {
+    public static final pg4[] a = {new pg4("name_ulr_private", 1), new pg4("name_sleep_segment_request", 1), new pg4("get_last_activity_feature_id", 1), new pg4("support_context_feature_id", 1), new pg4("get_current_location", 2), new pg4("get_last_location_with_request", 1), new pg4("set_mock_mode_with_callback", 1), new pg4("set_mock_location_with_callback", 1), new pg4("inject_location_with_callback", 1), new pg4("location_updates_with_callback", 1), new pg4("use_safe_parcelable_in_intents", 1)};
 }

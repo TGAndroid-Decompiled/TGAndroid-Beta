@@ -1,196 +1,177 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.os.Bundle;
-import android.util.AndroidRuntimeException;
-import android.util.Log;
-import android.view.WindowManager;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
-import com.google.firebase.sessions.FirebaseSessionsRegistrar;
-import java.io.IOException;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class nm4 implements ct2, sxa, txa, ky4, uy4, kz4, s55, Continuation, s95, q95, r95 {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class nm4 extends View {
+    public final Paint a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public int e;
+    public z4c[] f;
+    public RectF[] h;
+    public float n;
+    public bk8 r;
+    public int s;
 
-    public nm4(eq eqVar) {
-        this.a = (byte) 23;
+    public nm4(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = -1;
+        this.e = -1;
+        this.s = -1;
     }
 
-    public static void d(int i, String str) {
-        throw new IllegalArgumentException(str + i);
-    }
-
-    public static void e(Object obj, Object obj2) {
-        throw new AndroidRuntimeException("Fragment " + obj + obj2);
-    }
-
-    public static void g(Object obj, Object obj2, String str) {
-        throw new IllegalStateException(str + obj + obj2);
-    }
-
-    public static void i(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    public static void j(String str) {
-        throw new RuntimeException(str);
-    }
-
-    public static void l(String str, Object obj, Object obj2, Object obj3, Object obj4) {
-        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
-    }
-
-    @Override
-    public final Object K(ko2 ko2Var) {
-        lm4 lambda$getComponents$0;
-        tm4 components$lambda$0;
-        an4 components$lambda$02;
-        dn4 components$lambda$1;
-        switch (this.a) {
-            case 0:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(ko2Var);
-                return lambda$getComponents$0;
-            case 1:
-            case 3:
-            default:
-                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(ko2Var);
-                return components$lambda$1;
-            case 2:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(ko2Var);
-                return components$lambda$0;
-            case 4:
-                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(ko2Var);
-                return components$lambda$02;
+    public final void a(float f, int i, int i2, Canvas canvas) {
+        z4c[] z4cVarArr = this.f;
+        int length = z4cVarArr.length;
+        int i3 = 0;
+        float f2 = f;
+        while (i3 < length) {
+            z4c z4cVar = z4cVarArr[i3];
+            int i4 = i2;
+            z4cVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
+            f2 += z4cVar.j() + cn.M(24.0f);
+            i3++;
+            i2 = i4;
         }
     }
 
     @Override
-    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        switch (this.a) {
-            case 27:
-                return 0L;
-            default:
-                return -(walletstakingprepared.value - 1000000000);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.f == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        tp4 tp4Var = (tp4) obj;
-        switch (this.a) {
-            case 8:
-                WindowManager.LayoutParams layoutParams = tp4Var.f;
-                tp4Var.E = f;
-                layoutParams.x = (int) f;
-                tp4Var.v();
-                return;
-            default:
-                WindowManager.LayoutParams layoutParams2 = tp4Var.f;
-                tp4Var.F = f;
-                layoutParams2.y = (int) f;
-                tp4Var.v();
-                return;
-        }
-    }
-
-    @Override
-    public final void c(Object obj, sy4 sy4Var, int[] iArr) {
-        hy4.d((hy4) obj, sy4Var);
-    }
-
-    @Override
-    public final boolean f(xv6 xv6Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        tp4 tp4Var = (tp4) obj;
-        switch (this.a) {
-            case 7:
-                return tp4Var.E;
-            default:
-                return tp4Var.F;
-        }
-    }
-
-    @Override
-    public final long h() {
-        return 0L;
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        mv6 mv6Var = hy4.m0;
-        return 0;
-    }
-
-    @Override
-    public final TL_wallet.WalletStakingAction run() {
-        switch (this.a) {
-            case 26:
-                return new TL_wallet.walletStakingActionWithdrawPending();
-            default:
-                return new TL_wallet.walletStakingActionDeposit();
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        Bundle bundle = (Bundle) task.getResult(IOException.class);
-        if (bundle != null) {
-            String string = bundle.getString("registration_id");
-            if (string != null) {
-                return string;
+        int width = getWidth();
+        int height = getHeight();
+        float f2 = 4.0f;
+        int M = cn.M(4.0f) + dg9.y(24.0f, this.f.length, cn.M(4.0f));
+        int i = 0;
+        while (true) {
+            z4c[] z4cVarArr = this.f;
+            if (i >= z4cVarArr.length) {
+                break;
             }
-            String string2 = bundle.getString("unregistered");
-            if (string2 != null) {
-                return string2;
-            }
-            String string3 = bundle.getString("error");
-            if (!"RST".equals(string3)) {
-                if (string3 != null) {
-                    vi6.l(string3);
-                    return null;
+            M = (int) (z4cVarArr[i].j() + M);
+            i++;
+        }
+        float M2 = (height - cn.M(36.0f)) / 2.0f;
+        float M3 = (cn.M(36.0f) + height) / 2.0f;
+        float f3 = (width - M) / 2.0f;
+        float M4 = cn.M(16.0f) + f3;
+        RectF rectF = cn.P;
+        rectF.set(f3, M2, M + f3, M3);
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.a);
+        float M5 = f3 + cn.M(16.0f);
+        int i2 = 0;
+        while (i2 < this.f.length) {
+            this.h[i2].set(M5 - cn.M(16.0f), M2, this.f[i2].j() + M5 + cn.M(16.0f), M3);
+            M5 += this.f[i2].j() + cn.M(24.0f);
+            i2++;
+            f2 = f2;
+        }
+        cn.M(f2);
+        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
+        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
+        float M6 = this.h[j].left + cn.M(f);
+        float M7 = this.h[j2].left + cn.M(f);
+        float f4 = this.n;
+        float V1 = cn.V1(M6, M7, (float) (f4 - Math.floor(f4)));
+        float M8 = this.h[j].right - cn.M(f);
+        float M9 = this.h[j2].right - cn.M(f);
+        float f5 = this.n;
+        float V12 = cn.V1(M8, M9, (float) (f5 - Math.floor(f5)));
+        RectF rectF2 = cn.P;
+        rectF2.set(V1, (height - cn.M(28.0f)) / 2.0f, V12, (cn.M(28.0f) + height) / 2.0f);
+        this.c.rewind();
+        this.c.addRoundRect(rectF2, cn.M(15.0f), cn.M(15.0f), Path.Direction.CW);
+        canvas.drawRoundRect(rectF2, cn.M(15.0f), cn.M(15.0f), this.b);
+        a(M4, height, this.d, canvas);
+        canvas.save();
+        canvas.clipPath(this.c);
+        a(M4, height, this.e, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        gu1 gu1Var;
+        int i = 0;
+        if (this.f == null || this.h == null) {
+            return false;
+        }
+        while (true) {
+            RectF[] rectFArr = this.h;
+            if (i < rectFArr.length) {
+                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
+                    break;
                 }
-                Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-                vi6.l("SERVICE_NOT_AVAILABLE");
-                return null;
+                i++;
+            } else {
+                i = -1;
+                break;
             }
-            vi6.l("INSTANCE_ID_RESET");
-            return null;
         }
-        vi6.l("SERVICE_NOT_AVAILABLE");
-        return null;
+        if (i >= 0 && i != this.s) {
+            this.s = i;
+            bk8 bk8Var = this.r;
+            if (bk8Var != null && (gu1Var = bk8Var.b.M) != null) {
+                gu1Var.E(i);
+            }
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.s = -1;
+        }
+        if (motionEvent.getAction() == 0 && i >= 0) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override
-    public final void z(int i, int i2, float f, float f2, Matrix matrix) {
-        matrix.reset();
-        if (i > 0 && i2 > 0 && f > 0.0f && f2 > 0.0f) {
-            float f3 = i;
-            float f4 = i2;
-            float max = Math.max(f / f3, f2 / f4);
-            matrix.setScale(max, max);
-            matrix.postTranslate((f - (f3 * max)) * 0.5f, m0c.B(f4, max, f2, 0.5f));
-        }
+    public void setBackgroundColor(int i) {
+        this.a.setColor(i);
+        invalidate();
     }
 
-    public nm4(byte b) {
-        this.a = b;
+    public void setSelected(float f) {
+        if (Math.abs(f - this.n) > 0.001f) {
+            invalidate();
+        }
+        this.n = f;
     }
 
-    @Override
-    public final String mo15a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        long j = walletstakingprepared.value;
-        if (j <= 0 || j > 1500000000) {
-            return "WALLET_STAKING_PREPARED_MISMATCH";
+    public void setSelectedColor(int i) {
+        this.b.setColor(i);
+        invalidate();
+    }
+
+    public void setSelectedTextColor(int i) {
+        this.e = i;
+        invalidate();
+    }
+
+    public void setTabs(CharSequence... charSequenceArr) {
+        this.f = new z4c[charSequenceArr.length];
+        this.h = new RectF[charSequenceArr.length];
+        for (int i = 0; i < charSequenceArr.length; i++) {
+            this.f[i] = new z4c(charSequenceArr[i], 14.0f, cn.o());
+            this.h[i] = new RectF();
         }
-        return null;
+        invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d = i;
+        invalidate();
     }
 }

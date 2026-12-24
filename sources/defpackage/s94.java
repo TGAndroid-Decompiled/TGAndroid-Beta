@@ -1,20 +1,42 @@
 package defpackage;
-public final class s94 {
-    public final y94 a;
 
-    public s94(y94 y94Var) {
-        this.a = y94Var;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class s94 implements Application.ActivityLifecycleCallbacks {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public final void a() {
-        y94 y94Var = this.a;
-        if (!y94Var.M) {
-            if (y94Var.U) {
-                y94Var.T.getClass();
-            } else if (!y94Var.k0) {
-                return;
-            }
-        }
-        y94Var.h.h(2);
+    @Override
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

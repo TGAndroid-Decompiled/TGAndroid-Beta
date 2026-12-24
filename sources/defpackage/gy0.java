@@ -1,36 +1,15 @@
 package defpackage;
-public final class gy0 implements Runnable {
-    public final byte a;
-    public final mxa b;
 
-    public gy0(mxa mxaVar, byte b) {
-        this.a = b;
-        this.b = mxaVar;
+import android.webkit.DownloadListener;
+public final class gy0 implements DownloadListener {
+    public final hy0 a;
+
+    public gy0(hy0 hy0Var) {
+        this.a = hy0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mxa mxaVar = this.b;
-        switch (b) {
-            case 0:
-                mxaVar.a(true);
-                return;
-            case 1:
-                mxaVar.a(true);
-                return;
-            case 2:
-                mxaVar.a(true);
-                return;
-            case 3:
-                if (!mxaVar.I && mxaVar.W) {
-                    mxaVar.c();
-                    return;
-                }
-                return;
-            default:
-                mxaVar.a(true);
-                return;
-        }
+    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
     }
 }

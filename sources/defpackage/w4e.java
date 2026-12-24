@@ -1,17 +1,77 @@
 package defpackage;
-public final class w4e implements m08 {
-    public static final w4e a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+import java.util.Map;
+public final class w4e implements Iterator {
+    public final byte a;
+    public Iterator b;
+
+    public w4e(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                return;
+            default:
+                it.getClass();
+                this.b = it;
+                return;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            case 2:
+                return this.b.hasNext();
+            case 3:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 1:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 2:
+                return (String) this.b.next();
+            case 3:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public w4e(q9g q9gVar) {
+        this.a = (byte) 4;
+        this.b = q9gVar.a.iterator();
     }
 }

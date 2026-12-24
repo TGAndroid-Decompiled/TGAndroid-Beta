@@ -1,26 +1,48 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLObject;
-public final class qma implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.view.View;
+public final class qma extends mb8 {
+    public final lwb c;
+    public final Context d;
+    public final tma e;
 
-    public qma(tpa tpaVar, TLObject tLObject, Context context) {
-        this.a = (byte) 1;
-        this.b = tpaVar;
-        this.c = tLObject;
+    public qma(tma tmaVar, lwb lwbVar, Context context) {
+        this.e = tmaVar;
+        this.c = lwbVar;
+        this.d = context;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qma.run():void");
+    public final void a(j5d j5dVar, Object obj) {
+        j5dVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
-    public qma(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override
+    public final Object e(j5d j5dVar, int i) {
+        tma tmaVar = this.e;
+        pma pmaVar = new pma(this, this.c, this.d, tmaVar.L, new fz9(this, (byte) 5));
+        pmaVar.setTag(Integer.valueOf(i));
+        pmaVar.setShadowDrawable(tmaVar.s);
+        pmaVar.setPadding(0, cn.M(16.0f), 0, 0);
+        pmaVar.f(tmaVar.H, (sma) tmaVar.J.get(i));
+        pmaVar.setListBottomPadding(tmaVar.d);
+        j5dVar.addView(pmaVar);
+        tmaVar.K.add(pmaVar);
+        return pmaVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

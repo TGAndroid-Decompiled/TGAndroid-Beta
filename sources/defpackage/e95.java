@@ -1,316 +1,271 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_wallet_getNfts;
-import org.telegram.ui.Wallet.c;
-public final class e95 {
-    public String e;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public String m;
-    public final c o;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public String f = "";
-    public int n = -1;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
+public final class e95 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
 
-    public e95(c cVar) {
-        this.o = cVar;
-        this.e = cVar.A();
+    public e95(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(this.o.a).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        if (this.j) {
-            this.g = false;
-            this.h = false;
-        }
-        this.j = false;
-        this.i = false;
-        this.k = false;
-    }
-
-    public final void b() {
-        a();
-        this.a.clear();
-        this.b.clear();
-        this.c.clear();
-        this.f = "";
-        this.g = false;
-        this.h = false;
-        this.m = null;
-        h();
-    }
-
-    public final boolean c(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (c.b(((TL_wallet.nftItem) obj).address, str)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void d() {
-        if (this.j) {
-            this.k = true;
-            return;
-        }
-        a();
-        g(true);
-    }
-
-    public final boolean e(String str) {
-        TL_wallet.nftItem nftitem;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-            if (!wallettransaction.failed && (nftitem = wallettransaction.nft) != null && c.b(nftitem.address, str)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void f() {
-        if (!this.i && !this.g) {
-            g(!this.h);
-        }
-    }
-
-    public final void g(final boolean z) {
-        String str;
-        int i;
-        if (TextUtils.isEmpty(this.e)) {
-            return;
-        }
-        TLMethod_wallet_getNfts tLMethod_wallet_getNfts = new TLMethod_wallet_getNfts();
-        if (z) {
-            str = "";
-        } else {
-            str = this.f;
-        }
-        tLMethod_wallet_getNfts.offset = str;
-        if (TextUtils.isEmpty(str)) {
-            i = 5;
-        } else {
-            i = 20;
-        }
-        tLMethod_wallet_getNfts.limit = i;
-        this.i = true;
-        this.j = z;
-        this.m = null;
-        h();
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.n = ConnectionsManager.getInstance(this.o.a).sendRequestTyped(tLMethod_wallet_getNfts, new tc((byte) 0), new vpc() {
-            @Override
-            public final void a(Object obj, Object obj2) {
-                String str2;
-                TL_wallet.nftItems nftitems = (TL_wallet.nftItems) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                e95 e95Var = e95.this;
-                ArrayList arrayList = e95Var.b;
-                ArrayList arrayList2 = e95Var.c;
-                e95Var.n = -1;
-                e95Var.j = false;
-                e95Var.i = false;
-                boolean z2 = z;
-                if (nftitems != null) {
-                    if (z2) {
-                        arrayList.clear();
-                        e95Var.l = elapsedRealtime;
-                    }
-                    ArrayList<TL_wallet.nftItem> arrayList3 = nftitems.items;
-                    int size = arrayList3.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TL_wallet.nftItem nftitem = arrayList3.get(i2);
-                        i2++;
-                        TL_wallet.nftItem nftitem2 = nftitem;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < arrayList.size()) {
-                                if (c.b(((TL_wallet.nftItem) arrayList.get(i3)).address, nftitem2.address)) {
-                                    arrayList.set(i3, nftitem2);
-                                    break;
-                                }
-                                i3++;
-                            } else {
-                                arrayList.add(nftitem2);
-                                break;
-                            }
-                        }
-                    }
-                    String str3 = nftitems.next_offset;
-                    e95Var.f = str3;
-                    boolean isEmpty = TextUtils.isEmpty(str3);
-                    e95Var.g = isEmpty;
-                    e95Var.h = true;
-                    if (isEmpty) {
-                        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-                            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) arrayList2.get(size2);
-                            if (!wallettransaction.pending && !wallettransaction.failed) {
-                                String str4 = wallettransaction.nft.address;
-                                int size3 = arrayList.size();
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 < size3) {
-                                        Object obj3 = arrayList.get(i4);
-                                        i4++;
-                                        if (c.b(((TL_wallet.nftItem) obj3).address, str4)) {
-                                            break;
-                                        }
-                                    } else {
-                                        arrayList2.remove(size2);
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    e95Var.k();
-                } else {
-                    if (z2) {
-                        e95Var.g = false;
-                        e95Var.h = false;
-                    }
-                    if (tL_error == null) {
-                        str2 = "Could not load collectibles";
-                    } else {
-                        str2 = tL_error.text;
-                    }
-                    e95Var.m = str2;
-                }
-                if (e95Var.k) {
-                    e95Var.k = false;
-                    e95Var.d();
-                    if (e95Var.i) {
-                        return;
-                    }
-                }
-                e95Var.h();
-            }
-        });
-    }
-
-    public final void h() {
-        ArrayList arrayList = new ArrayList(this.d);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void i(TL_wallet.walletTransaction wallettransaction) {
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((TL_wallet.walletTransaction) obj) == wallettransaction) {
-                if (wallettransaction.failed) {
-                    String str = wallettransaction.nft.address;
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < size2) {
-                            Object obj2 = arrayList2.get(i2);
-                            i2++;
-                            if (c.b(((TL_wallet.nftItem) obj2).address, str)) {
-                                break;
-                            }
-                        } else {
-                            arrayList2.add(0, wallettransaction.nft);
-                            break;
-                        }
-                    }
-                }
-                k();
-                h();
+    @Override
+    public final void onClick(View view) {
+        yl8 yl8Var;
+        byte b = this.a;
+        float f = 0.0f;
+        boolean z = true;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                g95 g95Var = (g95) obj;
+                g95Var.z0();
+                g95Var.dismiss();
                 return;
-            }
-        }
-    }
-
-    public final void j(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            boolean z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-                TL_stars.StarGift starGift = nftitem.gift;
-                if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
-                    c.T(nftitem.gift, tL_starGiftUnique);
-                    nftitem.gift = tL_starGiftUnique;
-                    z = true;
+            case 1:
+                ((ll5) obj).dismiss();
+                return;
+            case 2:
+                ym5 ym5Var = (ym5) obj;
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().stopScreenCapture();
                 }
-            }
-            if (z) {
-                h();
-            }
-        }
-    }
-
-    public final void k() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        ArrayList arrayList2 = this.b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-            ArrayList arrayList3 = this.c;
-            int size2 = arrayList3.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size2) {
-                    Object obj2 = arrayList3.get(i2);
-                    i2++;
-                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                    if (wallettransaction.failed || !c.b(wallettransaction.nft.address, nftitem.address)) {
+                ym5Var.R.animate().alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setDuration(180L).start();
+                return;
+            case 3:
+                ((fn5) obj).f(false);
+                return;
+            case 4:
+                in5 in5Var = (in5) obj;
+                if (VoIPService.getSharedInstance() != null) {
+                    Intent action = new Intent(in5Var.getContext(), LaunchActivity.class).setAction("voip_chat");
+                    action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());
+                    in5Var.getContext().startActivity(action);
+                    return;
+                }
+                return;
+            case 5:
+                vk5 vk5Var = (vk5) obj;
+                vk5Var.A0(vk5Var.p1);
+                vk5Var.dismiss();
+                return;
+            case 6:
+                fl2 fl2Var = (fl2) obj;
+                CheckBoxBase checkBoxBase = fl2Var.a;
+                fl2Var.a(!checkBoxBase.q, true);
+                pq7.f1().edit().putBoolean("callmiconstart", checkBoxBase.q).apply();
+                return;
+            case 7:
+                mo5 mo5Var = (mo5) obj;
+                mo5Var.d(mo5Var);
+                return;
+            case 8:
+                ((oo5) obj).b.i1(19);
+                return;
+            case 9:
+                ep5 ep5Var = ((cp5) obj).M;
+                ep5Var.b0 = null;
+                ep5Var.d0.b();
+                ep5Var.h.b();
+                ep5Var.t0();
+                ep5Var.E0();
+                return;
+            case 10:
+                jp5 jp5Var = (jp5) obj;
+                m06 m06Var = jp5Var.P;
+                if (jp5Var.x == null) {
+                    z = false;
+                }
+                m06Var.n(z, new rb5(jp5Var, (byte) 17), new n1(jp5Var, (byte) 24), 0);
+                jp5Var.T.I(0);
+                jp5Var.T.L(43);
+                jp5Var.f.d();
+                return;
+            case 11:
+                ((wp5) obj).d.p0(null);
+                return;
+            case 12:
+                ((iq5) obj).dismiss();
+                return;
+            case 13:
+                fr5 fr5Var = (fr5) obj;
+                fr5Var.h0(!fr5Var.H, true);
+                sq7 sq7Var = fr5Var.r;
+                boolean z2 = fr5Var.H;
+                ValueAnimator valueAnimator = sq7Var.f;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                float f2 = sq7Var.e;
+                if (z2) {
+                    f = 1.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                sq7Var.f = ofFloat;
+                ofFloat.addUpdateListener(new xg0(sq7Var, (byte) 8));
+                sq7Var.f.addListener(new yp4((byte) 14, sq7Var, z2));
+                sq7Var.f.setDuration(320L);
+                sq7Var.f.setInterpolator(m93.h);
+                sq7Var.f.start();
+                return;
+            case 14:
+                ((q16) obj).dismiss();
+                return;
+            case 15:
+                ((g56) obj).m0();
+                return;
+            case 16:
+                ((l66) obj).performClick();
+                return;
+            case 17:
+                d96 d96Var = (d96) obj;
+                d96Var.x1 = pq7.v1(d96Var.a).m1(fi7.F1(d96Var.v1));
+                d96Var.y1 = true;
+                d96Var.dismiss();
+                return;
+            case 18:
+                f96 f96Var = (f96) obj;
+                f96Var.k1 = true;
+                f96Var.dismiss();
+                return;
+            case 19:
+                ((l96) obj).dismiss();
+                return;
+            case 20:
+                ((xf5) obj).run();
+                return;
+            case 21:
+                LaunchActivity launchActivity = (LaunchActivity) obj;
+                String str = LaunchActivity.J1;
+                ArrayList arrayList = launchActivity.G0;
+                launchActivity.J0 = null;
+                launchActivity.u0(new LanguageSelectActivity());
+                for (int i = 0; i < arrayList.size(); i++) {
+                    if (((Dialog) arrayList.get(i)).isShowing()) {
+                        ((Dialog) arrayList.get(i)).dismiss();
                     }
-                } else {
-                    arrayList.add(nftitem);
-                    break;
                 }
-            }
+                arrayList.clear();
+                return;
+            case 22:
+                ((vj6) obj).performClick();
+                return;
+            case 23:
+                cj6 cj6Var = (cj6) obj;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cj6Var.getParentActivity());
+                String M0 = xo6.M0(2131745584, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.X = M0;
+                efVar.V = xo6.M0(2131745581, null);
+                alertDialog$Builder.j(xo6.M0(2131745582, null), new si6(cj6Var, (byte) 1));
+                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                cj6Var.showDialog(efVar);
+                return;
+            case 24:
+                ((yl8) obj).p(!yl8Var.j0, true);
+                return;
+            case 25:
+                ((fq6) obj).J();
+                return;
+            case 26:
+                final it6 it6Var = (it6) obj;
+                ev6 ev6Var = it6Var.H;
+                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(ev6Var.getParentActivity());
+                String M02 = xo6.M0(2131745629, "RestorePasswordNoEmailTitle");
+                ef efVar2 = alertDialog$Builder2.a;
+                efVar2.V = M02;
+                efVar2.X = xo6.M0(2131745633, "RestoreEmailTroubleText");
+                alertDialog$Builder2.j(xo6.M0(2131747393, null), new we() {
+                    @Override
+                    public final void y(ef efVar3, int i2) {
+                        byte b2 = r2;
+                        it6 it6Var2 = it6Var;
+                        switch (b2) {
+                            case 0:
+                                it6Var2.H.a2(6, true, new Bundle(), true);
+                                return;
+                            default:
+                                it6Var2.H.f2(it6Var2.r, it6Var2.s, it6Var2.w);
+                                return;
+                        }
+                    }
+                });
+                alertDialog$Builder2.g(xo6.M0(2131745675, null), new we() {
+                    @Override
+                    public final void y(ef efVar3, int i2) {
+                        byte b2 = r2;
+                        it6 it6Var2 = it6Var;
+                        switch (b2) {
+                            case 0:
+                                it6Var2.H.a2(6, true, new Bundle(), true);
+                                return;
+                            default:
+                                it6Var2.H.f2(it6Var2.r, it6Var2.s, it6Var2.w);
+                                return;
+                        }
+                    }
+                });
+                Dialog showDialog = ev6Var.showDialog(efVar2);
+                if (showDialog != null) {
+                    showDialog.setCanceledOnTouchOutside(false);
+                    showDialog.setCancelable(false);
+                    return;
+                }
+                return;
+            case 27:
+                rt6 rt6Var = (rt6) obj;
+                ev6 ev6Var2 = rt6Var.K;
+                if (ev6Var2.Z.getTag() == null) {
+                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(ev6Var2.getParentActivity());
+                    String M03 = xo6.M0(2131745657, "ResetMyAccountWarning");
+                    ef efVar3 = alertDialog$Builder3.a;
+                    efVar3.V = M03;
+                    efVar3.X = xo6.M0(2131745655, "ResetMyAccountWarningText");
+                    alertDialog$Builder3.j(xo6.M0(2131745656, "ResetMyAccountWarningReset"), new xs6(rt6Var, (byte) 1));
+                    alertDialog$Builder3.g(xo6.M0(2131752532, "Cancel"), null);
+                    ev6Var2.showDialog(efVar3);
+                    return;
+                }
+                return;
+            case 28:
+                tt6 tt6Var = (tt6) obj;
+                j38.e().a(new te0(tt6Var, (byte) 2), 315);
+                Context context = tt6Var.getContext();
+                HashSet hashSet = new HashSet();
+                HashMap hashMap = new HashMap();
+                String str2 = g41.h;
+                zkf.f(str2);
+                hashSet.add(GoogleSignInOptions.x);
+                if (hashSet.contains(GoogleSignInOptions.I)) {
+                    Scope scope = GoogleSignInOptions.H;
+                    if (hashSet.contains(scope)) {
+                        hashSet.remove(scope);
+                    }
+                }
+                hashSet.add(GoogleSignInOptions.y);
+                hj4 a = ocf.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str2, null, hashMap, null));
+                a.k().addOnCompleteListener(new x44(tt6Var, a, (byte) 28));
+                return;
+            default:
+                yw6 yw6Var = (yw6) obj;
+                yw6Var.P.c(yw6Var, true);
+                return;
         }
     }
 }

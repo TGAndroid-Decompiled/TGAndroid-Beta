@@ -1,23 +1,32 @@
 package defpackage;
-public final class t70 implements m08 {
-    public static final t70 a = new Object();
-    public static final pe4 b = pe4.c("batteryLevel");
-    public static final pe4 c = pe4.c("batteryVelocity");
-    public static final pe4 d = pe4.c("proximityOn");
-    public static final pe4 e = pe4.c("orientation");
-    public static final pe4 f = pe4.c("ramUsed");
-    public static final pe4 g = pe4.c("diskUsed");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class t70 extends c4 {
+    public static final Parcelable.Creator<t70> CREATOR = new hie((byte) 13);
+    public final boolean a;
+
+    public t70(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof t70) || this.a != ((t70) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        h23 h23Var = (h23) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((oa0) h23Var).a);
-        oa0 oa0Var = (oa0) h23Var;
-        n08Var.e(c, oa0Var.b);
-        n08Var.d(d, oa0Var.c);
-        n08Var.e(e, oa0Var.d);
-        n08Var.g(f, oa0Var.e);
-        n08Var.g(g, oa0Var.f);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

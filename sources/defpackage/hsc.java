@@ -1,15 +1,17 @@
 package defpackage;
-public final class hsc implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public hsc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class hsc extends usc {
+    public final TwoStepVerificationActivity k0;
+
+    public hsc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.k0 = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsc.run():void");
+    public final void J0() {
+        this.k0.M = true;
     }
 }

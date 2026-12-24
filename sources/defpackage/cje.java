@@ -1,17 +1,10 @@
 package defpackage;
-public final class cje implements m08 {
-    public static final cje a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class cje {
+    public static final ia6 a(ia6 ia6Var) {
+        ia6Var.getClass();
+        if (ia6Var.d().c()) {
+            return ia6Var;
         }
-        throw new ClassCastException();
+        return new b68(ia6Var);
     }
 }

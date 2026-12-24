@@ -1,125 +1,60 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class l84 extends k84 implements og3 {
-    public final Executor c;
+import android.os.Handler;
+import android.view.MotionEvent;
+import android.view.View;
+public final class l84 implements View.OnTouchListener {
+    public final byte a;
+    public final Object b;
 
-    public l84(Executor executor) {
-        this.c = executor;
-        if (executor instanceof ScheduledThreadPoolExecutor) {
-            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
-        }
+    public l84(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final hs3 a(long j, p5c p5cVar, a03 a03Var) {
-        ScheduledExecutorService scheduledExecutorService;
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        if (executor instanceof ScheduledExecutorService) {
-            scheduledExecutorService = (ScheduledExecutorService) executor;
-        } else {
-            scheduledExecutorService = null;
-        }
-        if (scheduledExecutorService != null) {
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(p5cVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                f26 f26Var = (f26) a03Var.get(nm5.c);
-                if (f26Var != null) {
-                    f26Var.cancel(cancellationException);
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                p94 p94Var = ((p84) obj).J;
+                if (motionEvent.getAction() == 0) {
+                    p94Var.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    p94Var.f = false;
                 }
-            }
-        }
-        if (scheduledFuture != null) {
-            return new gs3(scheduledFuture);
-        }
-        return qd3.w.a(j, p5cVar, a03Var);
-    }
-
-    @Override
-    public final void b(long j, gc1 gc1Var) {
-        ScheduledExecutorService scheduledExecutorService;
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        if (executor instanceof ScheduledExecutorService) {
-            scheduledExecutorService = (ScheduledExecutorService) executor;
-        } else {
-            scheduledExecutorService = null;
-        }
-        if (scheduledExecutorService != null) {
-            y4e y4eVar = new y4e(this, gc1Var, (byte) 8);
-            a03 a03Var = gc1Var.e;
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(y4eVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                f26 f26Var = (f26) a03Var.get(nm5.c);
-                if (f26Var != null) {
-                    f26Var.cancel(cancellationException);
+                return false;
+            case 1:
+                p94 p94Var2 = ((d94) obj).K;
+                if (motionEvent.getAction() == 0) {
+                    p94Var2.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    p94Var2.f = false;
                 }
-            }
+                return false;
+            case 2:
+                p94 p94Var3 = ((k94) obj).U;
+                if (motionEvent.getAction() == 0) {
+                    p94Var3.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    p94Var3.f = false;
+                }
+                return false;
+            default:
+                yk6 yk6Var = (yk6) obj;
+                wk6 wk6Var = yk6Var.K;
+                Handler handler = yk6Var.O;
+                or orVar = yk6Var.S;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && orVar != null && orVar.isShowing() && x >= 0 && x < orVar.getWidth() && y >= 0 && y < orVar.getHeight()) {
+                    handler.postDelayed(wk6Var, 250L);
+                } else if (action == 1) {
+                    handler.removeCallbacks(wk6Var);
+                }
+                return false;
         }
-        if (scheduledFuture != null) {
-            gc1Var.v(new bc1(scheduledFuture, (byte) 0));
-        } else {
-            qd3.w.b(j, gc1Var);
-        }
-    }
-
-    @Override
-    public final void close() {
-        ExecutorService executorService;
-        Executor executor = this.c;
-        if (executor instanceof ExecutorService) {
-            executorService = (ExecutorService) executor;
-        } else {
-            executorService = null;
-        }
-        if (executorService != null) {
-            executorService.shutdown();
-        }
-    }
-
-    @Override
-    public final void d(a03 a03Var, Runnable runnable) {
-        try {
-            this.c.execute(runnable);
-        } catch (RejectedExecutionException e) {
-            CancellationException cancellationException = new CancellationException("The task was rejected");
-            cancellationException.initCause(e);
-            f26 f26Var = (f26) a03Var.get(nm5.c);
-            if (f26Var != null) {
-                f26Var.cancel(cancellationException);
-            }
-            if3 if3Var = es3.a;
-            he3.c.d(a03Var, runnable);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof l84) && ((l84) obj).c == this.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return System.identityHashCode(this.c);
-    }
-
-    @Override
-    public final String toString() {
-        return this.c.toString();
     }
 }

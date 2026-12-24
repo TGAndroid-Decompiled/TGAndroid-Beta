@@ -1,37 +1,46 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class lf8 extends jp2 {
-    public final byte E;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+public final class lf8 implements ActionMode.Callback {
+    public final byte a;
 
-    public lf8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    public lf8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
-    private final void a(ColorFilter colorFilter) {
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    private final void b(ColorFilter colorFilter) {
+    private final void a(ActionMode actionMode) {
     }
 
-    private final void c(ColorFilter colorFilter) {
+    private final void b(ActionMode actionMode) {
     }
 
-    private final void d(ColorFilter colorFilter) {
+    private final void c(ActionMode actionMode) {
     }
 
-    private final void e(ColorFilter colorFilter) {
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

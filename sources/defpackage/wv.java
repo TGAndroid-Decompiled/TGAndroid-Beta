@@ -1,103 +1,95 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class wv extends HorizontalScrollView implements h0c, ax {
-    public final up5 a;
-    public final FrameLayout b;
-    public final ImageView c;
-    public int d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class wv extends Drawable {
+    public final byte a;
+    public final Bitmap b;
+    public final Paint c;
 
-    public wv(Activity activity, up5 up5Var) {
-        super(activity);
-        this.a = up5Var;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        addView(frameLayout, o6f.c(-2.0f, -2));
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, o6f.c(-2.0f, -2));
-        updateColors();
+    public wv(Bitmap bitmap, Paint paint, byte b) {
+        this.a = b;
+        this.b = bitmap;
+        this.c = paint;
     }
 
     @Override
-    public int getBoundLeft() {
-        if (this.d > getMeasuredWidth()) {
-            return 0;
-        }
-        return (getMeasuredWidth() - this.d) / 2;
-    }
-
-    @Override
-    public int getBoundRight() {
-        if (this.d > getMeasuredWidth()) {
-            return getMeasuredWidth();
-        }
-        return (getMeasuredWidth() + this.d) / 2;
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        return getBoundRight();
-    }
-
-    public int getMinWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = this.d;
-        if (i6 > i5) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        FrameLayout frameLayout = this.b;
-        frameLayout.layout((i5 - i6) / 2, 0, (i5 + i6) / 2, frameLayout.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setBlock(TL_iv.pageBlockMath pageblockmath) {
-        s66 a;
-        ImageView imageView = this.c;
-        imageView.setImageBitmap(null);
-        up5 up5Var = this.a;
-        up5Var.getClass();
-        int M = bm.M(18.0f);
-        up5Var.getClass();
-        imageView.setPadding(M, 0, bm.M(18.0f), 0);
-        imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
-        up5Var.getClass();
-        this.d = bm.M(36.0f);
-        if (pageblockmath != null && (a = s66.a(pageblockmath.source, bm.M(20.0f), false)) != null) {
-            imageView.setImageBitmap(a.a);
-            int D = vu8.D(up5Var, 36.0f, a.b);
-            this.d = D;
-            imageView.setLayoutParams(new FrameLayout.LayoutParams(D, a.c));
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.c;
+        Bitmap bitmap = this.b;
+        switch (b) {
+            case 0:
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void updateColors() {
-        ((o) this.a).getClass();
-        this.c.setColorFilter(new PorterDuffColorFilter(p0c.t0(p0c.A6), PorterDuff.Mode.SRC_IN));
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return cn.M(24.0f);
+            default:
+                return cn.M(24.0f);
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return cn.M(24.0f);
+            default:
+                return cn.M(24.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

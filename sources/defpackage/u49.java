@@ -1,120 +1,124 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class u49 extends j16 {
-    public final mra e;
-    public final x49 f;
+import android.app.Dialog;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_deleteContacts;
+import org.telegram.tlgen.TLMethod_payments_clearSavedInfo;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class u49 implements we {
+    public final byte a;
+    public final PrivacySettingsActivity b;
 
-    public u49(x49 x49Var, mra mraVar) {
-        this.f = x49Var;
-        this.e = mraVar;
+    public u49(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    public static TL_stars.SavedStarGift v(cj9 cj9Var) {
-        View view = cj9Var.a;
-        if (view instanceof u35) {
-            return ((u35) view).getSavedGift();
+    public final void a() {
+        int i;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 2:
+                w49 w49Var = privacySettingsActivity.a;
+                if (w49Var != null && (i = privacySettingsActivity.s) >= 0) {
+                    w49Var.g(i);
+                    return;
+                }
+                return;
+            default:
+                privacySettingsActivity.L0();
+                return;
         }
-        return null;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, cj9 cj9Var) {
-        super.a(recyclerView, cj9Var);
-        cj9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, cj9 cj9Var) {
-        if (u(v(cj9Var))) {
-            return j16.m(15, 0);
-        }
-        return j16.m(0, 0);
-    }
-
-    @Override
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, cj9 cj9Var, cj9 cj9Var2) {
-        e59 e59Var;
-        x49 x49Var = this.f;
-        za zaVar = x49Var.f;
-        if (x49Var.e != null && x49Var.h && u(v(cj9Var)) && u(v(cj9Var2))) {
-            int b = cj9Var.b();
-            int b2 = cj9Var2.b();
-            int indexOf = x49Var.e.l.indexOf(v(cj9Var));
-            int indexOf2 = x49Var.e.l.indexOf(v(cj9Var2));
-            if (indexOf >= 0 && indexOf2 >= 0) {
-                boolean z = x49Var.d;
-                r8b r8bVar = x49Var.e;
-                mra mraVar = this.e;
-                if (z) {
-                    r8bVar.o(indexOf, indexOf2);
-                    mraVar.e.o(x49Var.e.d);
-                } else {
-                    if (r8bVar.q == null) {
-                        r8bVar.q = r8bVar.i();
+    public final void y(ef efVar, int i) {
+        String M0;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.getClass();
+                try {
+                    Dialog dialog = privacySettingsActivity.visibleDialog;
+                    if (dialog != null) {
+                        dialog.dismiss();
                     }
-                    r8bVar.o(indexOf, indexOf2);
+                } catch (Exception e) {
+                    tk4.g(e, true);
                 }
-                zaVar.g3.j(b, b2);
-                zaVar.g3.T();
-                if (x49Var.d) {
-                    HashMap hashMap = b59.a0;
-                    mraVar.f(true);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
+                String M02 = xo6.M0(2131746357, "PrivacyPaymentsClearAlertTitle");
+                ef efVar2 = alertDialog$Builder.a;
+                efVar2.V = M02;
+                efVar2.X = xo6.M0(2131746359, "PrivacyPaymentsClearAlert");
+                alertDialog$Builder.j(xo6.M0(2131752022, "ClearButton"), new u49(privacySettingsActivity, (byte) 1));
+                alertDialog$Builder.g(xo6.M0(2131752532, "Cancel"), null);
+                privacySettingsActivity.showDialog(efVar2);
+                privacySettingsActivity.showDialog(efVar2);
+                TextView textView = (TextView) efVar2.d(-1);
+                if (textView != null) {
+                    n9c.X(textView, l8c.k7, null);
+                    return;
                 }
-                e eVar = mraVar.a;
-                if ((eVar instanceof ProfileActivity) && (e59Var = ((ProfileActivity) eVar).w0) != null) {
-                    e59Var.c();
+                return;
+            case 1:
+                privacySettingsActivity.getClass();
+                TLMethod_payments_clearSavedInfo tLMethod_payments_clearSavedInfo = new TLMethod_payments_clearSavedInfo();
+                boolean[] zArr = privacySettingsActivity.d0;
+                tLMethod_payments_clearSavedInfo.credentials = zArr[1];
+                tLMethod_payments_clearSavedInfo.info = zArr[0];
+                privacySettingsActivity.getUserConfig().y = null;
+                privacySettingsActivity.getUserConfig().u(false);
+                privacySettingsActivity.getConnectionsManager().sendRequest(tLMethod_payments_clearSavedInfo, new lj2((byte) 0));
+                if (zArr[0]) {
+                    if (zArr[1]) {
+                        M0 = xo6.M0(2131746355, "PrivacyPaymentsPaymentShippingCleared");
+                    } else {
+                        M0 = xo6.M0(2131746354, "PrivacyPaymentsShippingInfoCleared");
+                    }
+                } else if (zArr[1]) {
+                    M0 = xo6.M0(2131746356, "PrivacyPaymentsPaymentInfoCleared");
+                } else {
+                    return;
                 }
-                return true;
-            }
-            return false;
+                d61.b0(privacySettingsActivity).Q(2131623982, 36, M0).j();
+                return;
+            case 2:
+            case 3:
+            default:
+                ef o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
+                privacySettingsActivity.c = o;
+                o.m0 = false;
+                if (privacySettingsActivity.W != privacySettingsActivity.X) {
+                    hwc userConfig = privacySettingsActivity.getUserConfig();
+                    boolean z = privacySettingsActivity.X;
+                    userConfig.Y = z;
+                    privacySettingsActivity.W = z;
+                    privacySettingsActivity.getUserConfig().u(false);
+                }
+                j03 contactsController = privacySettingsActivity.getContactsController();
+                t49 t49Var = new t49(privacySettingsActivity, (byte) 1);
+                contactsController.K();
+                TLMethod_contacts_deleteContacts tLMethod_contacts_deleteContacts = new TLMethod_contacts_deleteContacts();
+                int size = contactsController.i0.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tLMethod_contacts_deleteContacts.id.add(contactsController.getMessagesController().r1(((TLRPC.TL_contact) contactsController.i0.get(i2)).user_id));
+                }
+                contactsController.getConnectionsManager().sendRequest(tLMethod_contacts_deleteContacts, new ln(contactsController, t49Var, (byte) 26));
+                return;
+            case 4:
+                privacySettingsActivity.getClass();
+                ev6 ev6Var = new ev6();
+                t49 t49Var2 = new t49(privacySettingsActivity, (byte) 2);
+                ev6Var.J = (byte) 3;
+                ev6Var.a = 12;
+                ev6Var.j0 = t49Var2;
+                privacySettingsActivity.presentFragment(ev6Var);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void q(cj9 cj9Var, int i) {
-        if (i != 0) {
-            za zaVar = this.f.f;
-            if (zaVar != null) {
-                zaVar.P0(false);
-            }
-            if (cj9Var != null) {
-                cj9Var.a.setPressed(true);
-            }
-        }
-    }
-
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        x49 x49Var = this.f;
-        if (x49Var.h) {
-            if (x49Var.e == this.e.d) {
-                if (savedStarGift == null || !savedStarGift.pinned_to_top) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(cj9 cj9Var) {
     }
 }

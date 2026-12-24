@@ -1,60 +1,51 @@
 package defpackage;
 public final class dn6 implements Runnable {
     public final byte a;
-    public final gn6 b;
+    public final fn6 b;
 
-    public dn6(gn6 gn6Var, byte b) {
+    public dn6(fn6 fn6Var, byte b) {
         this.a = b;
-        this.b = gn6Var;
+        this.b = fn6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = 0;
-        gn6 gn6Var = this.b;
+        fn6 fn6Var = this.b;
         switch (b) {
             case 0:
-                fd9 fd9Var = gn6Var.e;
-                fd9Var.getAnimatedDrawable().J(0, false, false);
-                fd9Var.d();
-                lm6 lm6Var = gn6Var.a;
-                if (lm6Var != null) {
-                    lm6Var.f[0].requestFocus();
+                fn6Var.u();
+                j38.f(fn6Var.e).k(178, Long.valueOf(fn6Var.s.id));
+                fn6Var.E(true);
+                return;
+            case 1:
+                fn6Var.A();
+                return;
+            case 2:
+                fn6Var.B();
+                return;
+            case 3:
+                j38.f(fn6Var.e).k(178, Long.valueOf(fn6Var.j()));
+                return;
+            case 4:
+            case 7:
+                fn6Var.G();
+                return;
+            case 5:
+                fn6Var.B();
+                return;
+            case 6:
+                if (!fn6Var.w) {
+                    fn6Var.x();
                     return;
                 }
                 return;
-            case 1:
-                gn6Var.x = false;
-                while (true) {
-                    ym2[] ym2VarArr = gn6Var.a.f;
-                    if (i < ym2VarArr.length) {
-                        ym2VarArr[i].B(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            case 2:
-                gn6Var.postDelayed(new dn6(gn6Var, (byte) 3), 150L);
-                dn6 dn6Var = gn6Var.y;
-                gn6Var.removeCallbacks(dn6Var);
-                gn6Var.postDelayed(dn6Var, 3000L);
-                gn6Var.x = true;
+            case 8:
+                fn6Var.A();
                 return;
             default:
-                lm6 lm6Var2 = gn6Var.a;
-                lm6Var2.e = false;
-                lm6Var2.f[0].requestFocus();
-                while (true) {
-                    ym2[] ym2VarArr2 = lm6Var2.f;
-                    if (i < ym2VarArr2.length) {
-                        ym2VarArr2[i].B(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
+                fn6Var.f();
+                return;
         }
     }
 }

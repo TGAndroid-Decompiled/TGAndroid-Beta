@@ -1,139 +1,17 @@
 package defpackage;
+public final class ijf implements y68 {
+    public static final ijf a = new Object();
 
-import sun.misc.Unsafe;
-public final class ijf extends enc {
-    public final byte b;
-
-    public ijf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
     @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (mjf.g) {
-                    return mjf.n(j, obj);
-                }
-                return mjf.o(j, obj);
-            default:
-                if (mjf.g) {
-                    return mjf.n(j, obj);
-                }
-                return mjf.o(j, obj);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (mjf.g) {
-                    mjf.h(j, obj, b);
-                    return;
-                } else {
-                    mjf.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (mjf.g) {
-                    mjf.h(j, obj, b);
-                    return;
-                } else {
-                    mjf.j(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (mjf.g) {
-                    mjf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    mjf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (mjf.g) {
-                    mjf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    mjf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (mjf.g) {
-                    if (mjf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (mjf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (mjf.g) {
-                    if (mjf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (mjf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
+        throw new ClassCastException();
     }
 }

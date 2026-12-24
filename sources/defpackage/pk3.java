@@ -1,56 +1,109 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-import java.util.ArrayList;
-public final class pk3 implements tj5, sh9 {
-    public final om3 a;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class pk3 implements ScheduledExecutorService, AutoCloseable {
+    public final ExecutorService a;
+    public final ScheduledExecutorService b;
 
-    public pk3(om3 om3Var) {
-        this.a = om3Var;
+    public pk3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+        this.a = executorService;
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void a(uj5 uj5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(dn7.a(-j, 0L));
-        om3 om3Var = this.a;
-        im3 im3Var = om3Var.E2;
-        if (om3Var.D2) {
-            om3Var.removeSelfFromStack();
-        }
-        im3Var.r(om3Var, arrayList, null, true, om3Var.L2, om3Var.M2, om3Var.N2, null);
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final boolean mo14f(float f, float f2, int i, View view) {
-        boolean z = view instanceof d69;
-        om3 om3Var = this.a;
-        if (z) {
-            d69 d69Var = (d69) view;
-            if (d69Var.o0) {
-                om3Var.j5(d69Var.getDialogId(), view);
-                return true;
-            }
-        }
-        ul3 ul3Var = om3Var.D0;
-        r6a r6aVar = ul3Var.b0;
-        return om3Var.E4(view, i, f, ul3Var.e0);
+    public final void close() {
+        a3.c(this);
     }
 
     @Override
-    public final void g() {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
-        }
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
     @Override
-    public final void m(float f) {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
-        }
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return new rk3(new vq1(this, runnable, j, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new rk3(new mk3(this, runnable, j, j2, timeUnit, (byte) 0));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new rk3(new mk3(this, runnable, j, j2, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final void shutdown() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final List shutdownNow() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
+
+    @Override
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        return new rk3(new vq1(this, callable, j, timeUnit, (byte) 2));
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class co9 implements cqc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public co9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+public abstract class co9 extends to9 {
+    public boolean E(uo9 uo9Var) {
+        return true;
     }
 
-    @Override
-    public final void a(java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.co9.a(java.lang.Object):void");
+    public String F(int i) {
+        return null;
+    }
+
+    public void G(uo9 uo9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(uo9 uo9Var) {
+        return uo9Var.computeVerticalScrollOffset() / ((e() * uo9Var.getChildAt(0).getMeasuredHeight()) - uo9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(uo9 uo9Var) {
     }
 }

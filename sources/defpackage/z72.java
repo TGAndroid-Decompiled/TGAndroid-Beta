@@ -1,33 +1,31 @@
 package defpackage;
-public final class z72 extends kn8 {
-    public boolean a;
-    public final int b;
-    public final q82 c;
+public final class z72 implements Runnable {
+    public final byte a;
+    public final h82 b;
+    public final iw5 c;
 
-    public z72(q82 q82Var, int i) {
-        this.c = q82Var;
-        this.b = i;
+    public z72(h82 h82Var, iw5 iw5Var, byte b) {
+        this.a = b;
+        this.b = h82Var;
+        this.c = iw5Var;
     }
 
     @Override
-    public final void C() {
-        if (this.a) {
-            this.c.s0(this.b);
+    public final void run() {
+        byte b = this.a;
+        iw5 iw5Var = this.c;
+        h82 h82Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    ((rq2) iw5Var).x();
+                } catch (Exception unused) {
+                }
+                cn.g3(new z72(h82Var, iw5Var, (byte) 1));
+                return;
+            default:
+                h82Var.i0(iw5Var);
+                return;
         }
-    }
-
-    @Override
-    public final void I() {
-        this.c.w0(this.b, null);
-    }
-
-    @Override
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

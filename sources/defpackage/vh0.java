@@ -1,53 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class vh0 extends FrameLayout implements z48 {
-    public final k0c a;
-    public final bi9 b;
-    public final cc6 c;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+public final class vh0 extends f73 {
+    public final d4e b;
 
-    public vh0(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        bi9 bi9Var = new bi9(context, k0cVar);
-        this.b = bi9Var;
-        bi9Var.setNestedScrollingEnabled(true);
-        bi9Var.setAdapter(a());
-        cc6 cc6Var = new cc6(1, false);
-        this.c = cc6Var;
-        bi9Var.setLayoutManager(cc6Var);
-        bi9Var.setClipToPadding(false);
-        addView(bi9Var, o6f.c(-1.0f, -1));
-    }
-
-    public gi9 a() {
-        return new sy0(this, (byte) 2);
+    public vh0(d4e d4eVar) {
+        super((byte) 2);
+        this.b = d4eVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Paint U0 = p0c.U0(this.a);
-        if (U0 == null) {
-            U0 = p0c.h0;
-        }
-        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
+    public final void d() {
+        super.d();
+        this.b.l();
     }
 
-    @Override
-    public void setOffset(float f) {
-        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            bi9 bi9Var = this.b;
-            if (bi9Var.N(0) == null || bi9Var.N(0).a.getTop() != bi9Var.getPaddingTop()) {
-                bi9Var.B0(0);
+    public final SparseArray h(b73 b73Var) {
+        uh0[] uh0VarArr;
+        if (b73Var != null) {
+            h5g b = h5g.b(b73Var);
+            Bitmap bitmap = (Bitmap) b73Var.d;
+            d4e d4eVar = this.b;
+            if (bitmap != null) {
+                if (!d4eVar.k()) {
+                    uh0VarArr = new uh0[0];
+                } else {
+                    try {
+                        a78 a78Var = new a78(bitmap);
+                        nxf nxfVar = (nxf) d4eVar.m();
+                        zkf.h(nxfVar);
+                        Parcel a = nxfVar.a();
+                        int i = vfe.a;
+                        a.writeStrongBinder(a78Var);
+                        vfe.a(a, b);
+                        Parcel S = nxfVar.S(a, 2);
+                        uh0[] uh0VarArr2 = (uh0[]) S.createTypedArray(uh0.CREATOR);
+                        S.recycle();
+                        uh0VarArr = uh0VarArr2;
+                    } catch (RemoteException e) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                        uh0VarArr = new uh0[0];
+                    }
+                }
+                if (uh0VarArr == null) {
+                    wo6.j("Internal barcode detector error; check logcat output.");
+                    return null;
+                }
+            } else {
+                ByteBuffer r = b73Var.r();
+                zkf.h(r);
+                if (!d4eVar.k()) {
+                    uh0VarArr = new uh0[0];
+                } else {
+                    try {
+                        a78 a78Var2 = new a78(r);
+                        nxf nxfVar2 = (nxf) d4eVar.m();
+                        zkf.h(nxfVar2);
+                        Parcel a2 = nxfVar2.a();
+                        int i2 = vfe.a;
+                        a2.writeStrongBinder(a78Var2);
+                        vfe.a(a2, b);
+                        Parcel S2 = nxfVar2.S(a2, 1);
+                        uh0[] uh0VarArr3 = (uh0[]) S2.createTypedArray(uh0.CREATOR);
+                        S2.recycle();
+                        uh0VarArr = uh0VarArr3;
+                    } catch (RemoteException e2) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                        uh0VarArr = new uh0[0];
+                    }
+                }
             }
+            SparseArray sparseArray = new SparseArray(uh0VarArr.length);
+            for (uh0 uh0Var : uh0VarArr) {
+                sparseArray.append(uh0Var.b.hashCode(), uh0Var);
+            }
+            return sparseArray;
         }
-    }
-
-    public void setTopOffset(int i) {
-        this.b.setPadding(0, i, 0, 0);
+        wo6.j("No frame supplied.");
+        return null;
     }
 }

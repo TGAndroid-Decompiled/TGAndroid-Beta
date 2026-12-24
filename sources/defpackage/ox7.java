@@ -1,13 +1,67 @@
 package defpackage;
+public final class ox7 {
+    public int[] a;
+    public int b;
 
-import android.app.Notification;
-import android.app.Person;
-public abstract class ox7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ox7) {
+            ox7 ox7Var = (ox7) obj;
+            int i = ox7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = ox7Var.a;
+                e46 a = amf.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 <= i4) {
+                    while (iArr[i3] == iArr2[i3]) {
+                        if (i3 != i4) {
+                            i3++;
+                        } else {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 < i) {
+                int i3 = iArr[i2];
+                if (i2 == -1) {
+                    sb.append((CharSequence) "...");
+                    break;
+                }
+                if (i2 != 0) {
+                    sb.append((CharSequence) ", ");
+                }
+                sb.append(i3);
+                i2++;
+            } else {
+                sb.append((CharSequence) "]");
+                break;
+            }
+        }
+        return sb.toString();
     }
 }

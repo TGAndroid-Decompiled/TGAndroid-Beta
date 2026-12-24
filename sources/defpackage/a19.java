@@ -1,20 +1,24 @@
 package defpackage;
+public final class a19 {
+    public final String a;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class a19 extends y39 {
-    public final ProfileActivity t1;
-
-    public a19(ProfileActivity profileActivity, Context context, long j, a aVar, q09 q09Var, z09 z09Var, u39 u39Var, p39 p39Var) {
-        super(context, j, aVar, q09Var, z09Var, u39Var, p39Var);
-        this.t1 = profileActivity;
+    public a19(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.u5 = f;
-        profileActivity.N1();
+    public final boolean equals(Object obj) {
+        if (obj instanceof a19) {
+            return q46.a(this.a, ((a19) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

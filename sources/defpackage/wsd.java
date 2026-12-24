@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class wsd {
-    public static final bm2 a = new bm2((byte) 20);
+public final class wsd extends yrd implements ysd {
 }

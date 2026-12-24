@@ -1,99 +1,103 @@
 package defpackage;
 
-import java.util.List;
-public final class eya implements za4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public bb4 f;
-    public wec g;
-
-    public eya(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-    }
-
-    @Override
-    public final int b(ab4 ab4Var, b31 b31Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
-            }
-            cub.a();
-            return 0;
-        }
-        wec wecVar = this.g;
-        wecVar.getClass();
-        int f = wecVar.f(ab4Var, 1024, true);
-        if (f == -1) {
-            this.e = (byte) 2;
-            this.g.a(0L, 1, this.d, 0, null);
-            this.d = 0;
-            return 0;
-        }
-        this.d += f;
-        return 0;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import java.util.Random;
+public final class eya extends View implements e8c {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
     @Override
-    public final boolean c(ab4 ab4Var) {
-        boolean z;
-        int i = this.b;
-        int i2 = this.a;
-        if (i2 != -1 && i != -1) {
-            z = true;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float f3 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - cn.M(3.0f);
+        int M = cn.M(1.0f) + ((cn.M(1.0f) + measuredWidth) * 7);
+        m93 m93Var = m93.g;
+        float f4 = this.f;
+        if (f4 > 0.4f) {
+            f = (f4 - 0.4f) / 0.6f;
         } else {
-            z = false;
+            f = 0.0f;
         }
-        vaf.p(z);
-        m88 m88Var = new m88(i);
-        ((sd3) ab4Var).d(m88Var.a, 0, i, false);
-        if (m88Var.H() == i2) {
-            return true;
+        float interpolation = m93Var.getInterpolation(f);
+        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-dg9.f(4.0f, getMeasuredHeight(), M)) * f5);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((cn.M(1.0f) + measuredWidth) * i) + cn.M(f3);
+            RectF rectF = cn.P;
+            float f6 = M2;
+            float f7 = M2 + measuredWidth;
+            rectF.set(0.0f, f6, measuredWidth, f7);
+            canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), paint2);
+            rectF.set(cn.M(1.0f) + measuredWidth, f6, dg9.w(1.0f, measuredWidth, measuredWidth), f7);
+            canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), paint2);
+            i++;
+            f3 = f3;
         }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        if (j != 0 && this.e != 1) {
-            return;
+        float f8 = f3;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), cn.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - cn.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), cn.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - cn.M(21.0f)) * f5) + cn.M(f8);
+        RectF rectF2 = cn.P;
+        rectF2.set(getMeasuredWidth() - cn.M(f8), measuredHeight, getMeasuredWidth(), cn.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, cn.M(1.5f), cn.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = cn.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - cn.M(8.0f), centerY - cn.M(f8), M3 + cn.M(8.0f), centerY + cn.M(f8));
+        canvas.drawRoundRect(rectF2, cn.M(f8), cn.M(f8), paint);
+        float f9 = this.f + 0.016f;
+        this.f = f9;
+        if (f9 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f2 = abs + 0.3f;
+                this.n = f2;
+            } else {
+                f2 = abs - 0.3f;
+                this.n = f2;
+            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f2));
+            this.f = 0.0f;
         }
-        this.e = (byte) 1;
-        this.d = 0;
+        invalidate();
     }
 
     @Override
-    public final List e() {
-        jv5 jv5Var = lv5.b;
-        return gk9.e;
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = l8c.ag;
+            paint.setColor(or2.p(l8c.v0(null, i, false), 76));
+            this.c.setColor(l8c.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 
     @Override
-    public final void f(bb4 bb4Var) {
-        this.f = bb4Var;
-        wec r0 = bb4Var.r0(1024, 4);
-        this.g = r0;
-        hs4 hs4Var = new hs4();
-        String str = this.c;
-        hs4Var.r = yn7.n(str);
-        hs4Var.s = yn7.n(str);
-        m0c.v(hs4Var, r0);
-        this.f.j0();
-        this.f.u0(new Object());
-        this.e = (byte) 1;
-    }
-
-    @Override
-    public final za4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,23 +1,31 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-public abstract class qkf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = i4e.b;
-            }
-        } else if (collection instanceof b3e) {
-            obj = ((b3e) collection).s;
-        } else {
-            return false;
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qkf extends gzd {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public qkf(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
+    }
+
+    @Override
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                return;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
         }
-        return comparator.equals(obj);
     }
 }

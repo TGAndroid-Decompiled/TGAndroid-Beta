@@ -1,96 +1,127 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class lm9 extends FrameLayout implements h0c {
-    public int a;
-    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
-    public TLRPC.TL_reportResultChooseOption c;
-    public TLRPC.TL_reportResultAddComment d;
+import java.util.ArrayList;
+public final class lm9 {
+    public static lm9 B;
+    public static lm9 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final jm9 b;
+    public final jm9 c;
+    public final jm9 d;
     public final FrameLayout e;
-    public final pmc f;
-    public final qp0 h;
-    public km9 n;
-    public FrameLayout r;
-    public l61 s;
-    public final mm9 w;
+    public final lm9 f;
+    public float g;
+    public float h;
+    public final im9 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final pm9 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final zl9 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public lm9(mm9 mm9Var, Context context) {
-        super(context);
-        this.w = mm9Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        frameLayout.setPadding(0, bm.m, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, o6f.e(-1, -1, 119));
-        int i = mm9.r1;
-        qp0 qp0Var = new qp0(context, mm9Var.H0);
-        TextView textView = (TextView) qp0Var.b;
-        this.h = qp0Var;
-        qp0Var.e = new jm9(this, (byte) 0);
-        if (mm9Var.k1) {
-            textView.setText(wi6.M0(2131745824, null));
-        } else if (mm9Var.l1) {
-            textView.setText(wi6.M0(2131745785, null));
-        } else {
-            textView.setText(wi6.M0(2131745833, null));
-        }
-        ((pe0) qp0Var.d).a(p0c.u0(p0c.A6, mm9Var.H0));
-        r1c.h(p0c.b5, mm9Var.H0, qp0Var);
-        addView(qp0Var, o6f.e(-1, -2, 55));
-        pmc pmcVar = new pmc(context, mm9Var.a, 0, true, new ys8(this, (byte) 9), new gh9(this, (byte) 2), null, mm9Var.H0);
-        this.f = pmcVar;
-        pmcVar.setClipToPadding(false);
-        pmcVar.f3.j1(true);
-        pmcVar.setOnScrollListener(new eq7(this, (byte) 13));
-        frameLayout.addView(pmcVar, o6f.c(-1.0f, -1));
+    public lm9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.bm9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.pm9 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, bm9, android.view.View, android.view.View, float, float, pm9, int, int, boolean):void");
     }
 
-    public final void a(int i) {
-        boolean z;
-        this.a = i;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h.a(z);
-        pmc pmcVar = this.f;
-        if (pmcVar != null) {
-            pmcVar.g3.O(true);
-        }
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
     }
 
-    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
-        this.b = null;
-        this.c = null;
-        this.d = tL_reportResultAddComment;
-        this.f.g3.O(false);
-        if (this.n != null) {
-            bm.h3(new jm9(this, (byte) 1), 120L);
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        pe0 pe0Var;
-        try {
-            qp0 qp0Var = this.h;
-            if (qp0Var != null && (pe0Var = (pe0) qp0Var.d) != null) {
-                int i = p0c.A6;
-                mm9 mm9Var = this.w;
-                int i2 = mm9.r1;
-                pe0Var.a(p0c.u0(i, mm9Var.H0));
+    public static void b(boolean z) {
+        lm9 lm9Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                lm9Var = B;
+            } else {
+                lm9Var = C;
             }
-        } catch (Exception e) {
-            zf4.g(e, true);
+            if (lm9Var != null) {
+                if (z) {
+                    lm9Var.c();
+                } else {
+                    lm9Var.l = true;
+                }
+            }
+        }
+        C = null;
+        B = null;
+    }
+
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.bm9 r15, defpackage.di0 r16, android.view.View r17, float r18, float r19, defpackage.pm9 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm9.d(org.telegram.ui.ActionBar.e, bm9, di0, android.view.View, float, float, pm9, int, int):void");
+    }
+
+    public static int e() {
+        return (int) ((cn.M(40.0f) * 2.0f) / cn.p);
+    }
+
+    public static void f() {
+        lm9 lm9Var = B;
+        if (lm9Var != null) {
+            lm9Var.s = true;
+            lm9Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
+            }
+            return;
+        }
+        g();
+        lm9 lm9Var2 = C;
+        if (lm9Var2 != null) {
+            View view = lm9Var2.v;
+            if (view instanceof eg2) {
+                ((eg2) view).R.b(lm9Var2.p);
+            } else if (view instanceof fo1) {
+                ((fo1) view).d0.b(lm9Var2.p);
+            }
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static void g() {
+        lm9 lm9Var = C;
+        if (lm9Var != null && !lm9Var.s) {
+            lm9Var.s = true;
+            lm9Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
+                }
+            }
+        }
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            im9 im9Var = this.i;
+            if (z) {
+                this.k.removeView(im9Var);
+            } else {
+                cn.F2(im9Var);
+            }
+        } catch (Exception unused) {
+        }
     }
 }

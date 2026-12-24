@@ -1,122 +1,95 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class xff extends qxe implements RandomAccess {
-    public static final xff d;
-    public Object[] b;
-    public int c;
+import java.io.IOException;
+public abstract class xff implements Cloneable {
+    public final bgf a;
+    public bgf b;
+    public boolean c = false;
 
-    static {
-        xff xffVar = new xff(0, new Object[0]);
-        d = xffVar;
-        xffVar.a = false;
+    public xff(bgf bgfVar) {
+        this.a = bgfVar;
+        this.b = (bgf) bgfVar.d(4);
     }
 
-    public xff(int i, Object[] objArr) {
-        this.b = objArr;
-        this.c = i;
+    public static void b(bgf bgfVar, bgf bgfVar2) {
+        sof sofVar = sof.c;
+        sofVar.getClass();
+        sofVar.a(bgfVar.getClass()).e(bgfVar, bgfVar2);
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+    public final void a(bgf bgfVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        b(this.b, bgfVar);
+    }
+
+    public final void c(byte[] bArr, int i, fdf fdfVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            sof sofVar = sof.c;
+            bgf bgfVar = this.b;
+            sofVar.getClass();
+            kpf a = sofVar.a(bgfVar.getClass());
+            bgf bgfVar2 = this.b;
+            ?? obj = new Object();
+            fdfVar.getClass();
+            a.c(bgfVar2, bArr, 0, i, obj);
+        } catch (IndexOutOfBoundsException unused) {
+            throw thf.a();
+        } catch (thf e) {
+            throw e;
+        } catch (IOException e2) {
+            w5c.i("Reading from byte array should not throw IOException.", e2);
+        }
+    }
+
+    public final Object clone() {
+        xff xffVar = (xff) this.a.d(5);
+        xffVar.a(e());
+        return xffVar;
+    }
+
+    public final void d() {
+        bgf bgfVar = (bgf) this.b.d(4);
+        b(bgfVar, this.b);
+        this.b = bgfVar;
+    }
+
+    public final bgf e() {
+        boolean z = this.c;
+        bgf bgfVar = this.b;
+        if (z) {
+            return bgfVar;
+        }
+        sof sofVar = sof.c;
+        sofVar.getClass();
+        sofVar.a(bgfVar.getClass()).b(bgfVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final bgf f() {
+        bgf e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
             } else {
-                Object[] objArr2 = new Object[j47.y(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
+                sof sofVar = sof.c;
+                sofVar.getClass();
+                z = sofVar.a(e.getClass()).a(e);
+                e.d(2);
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
         }
-        xu3.e(j(i));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
+        if (z) {
+            return e;
         }
-        xu3.e(j(i));
-    }
-
-    public final String j(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final n8f zza(int i) {
-        if (i >= this.c) {
-            return new xff(this.c, Arrays.copyOf(this.b, i));
-        }
-        ze8.h();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        throw new RuntimeException("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

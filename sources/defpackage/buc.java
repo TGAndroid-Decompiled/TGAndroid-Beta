@@ -1,44 +1,23 @@
 package defpackage;
-public final class buc {
-    public static final buc d = new buc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
 
-    static {
-        String str = spc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
+import android.view.View;
+import java.util.ArrayList;
+public final class buc implements kyc {
+    public final byte a;
 
-    public buc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                return;
+            default:
+                View view = (View) obj;
+                if (view instanceof hlc) {
+                    ((hlc) view).a(true);
+                    return;
+                }
+                return;
         }
-        if (obj instanceof buc) {
-            buc bucVar = (buc) obj;
-            if (this.a == bucVar.a && this.b == bucVar.b && this.c == bucVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
-    }
-
-    public buc(int i, int i2) {
-        this(1.0f, i, i2);
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class e1f {
-    public static final java.io.Serializable a(defpackage.jq4 r4, defpackage.kq4 r5, defpackage.nz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e1f.a(jq4, kq4, nz2):java.io.Serializable");
+public final class e1f implements y68 {
+    public static final e1f a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

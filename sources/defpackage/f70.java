@@ -1,10 +1,13 @@
 package defpackage;
-public final class f70 implements m08 {
-    public static final f70 a = new Object();
-    public static final pe4 b = pe4.c("profilingTrigger");
+public final class f70 implements vzb {
+    public final byte a;
+
+    public f70(byte b) {
+        this.a = b;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((n08) obj2).a(b, ((t90) ((v13) obj)).a);
+    public final java.lang.Object get() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f70.get():java.lang.Object");
     }
 }

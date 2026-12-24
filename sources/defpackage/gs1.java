@@ -1,87 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class gs1 extends im1 {
-    public final zv1 y0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+import org.telegram.ui.Components.RadialProgressView;
+public final class gs1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final yx1 d;
 
-    public gs1(zv1 zv1Var, k0c k0cVar, Context context) {
-        super(k0cVar, context, false);
-        this.y0 = zv1Var;
+    public gs1(yx1 yx1Var, boolean z, boolean z2, boolean z3) {
+        this.d = yx1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        zv1 zv1Var = this.y0;
-        if (zv1Var.V8 == null) {
-            float y = ((zv1Var.B0.getY() + zv1Var.T9) - getY()) - bm.M(4.0f);
-            aVar = ((e) zv1Var).actionBar;
-            if (aVar.getVisibility() == 0 || zv1Var.Ha != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
-            }
-            if (y > 0.0f) {
-                if (y < getMeasuredHeight()) {
-                    canvas.save();
-                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                    super.onDraw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            }
-            super.onDraw(canvas);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            zv1 zv1Var = this.y0;
-            aVar = ((e) zv1Var).actionBar;
-            if (!aVar.C() && !zv1Var.a8()) {
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            zv1 zv1Var = this.y0;
-            aVar = ((e) zv1Var).actionBar;
-            if (!aVar.C() && !zv1Var.a8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void setAlpha(float f) {
+    public final void onAnimationEnd(Animator animator) {
         int i;
-        super.setAlpha(f);
-        if (f > 0.0f) {
+        int i2;
+        yx1 yx1Var = this.d;
+        yx1Var.f3 = null;
+        ImageView imageView = yx1Var.c3;
+        int i3 = 4;
+        if (this.a) {
             i = 0;
         } else {
             i = 4;
         }
-        setVisibility(i);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
+        imageView.setVisibility(i);
+        ImageView imageView2 = yx1Var.e3;
+        if (this.b) {
+            i2 = 0;
+        } else {
+            i2 = 4;
         }
-        super.setTranslationY(f);
+        imageView2.setVisibility(i2);
+        RadialProgressView radialProgressView = yx1Var.d3;
+        if (this.c) {
+            i3 = 0;
+        }
+        radialProgressView.setVisibility(i3);
     }
 }

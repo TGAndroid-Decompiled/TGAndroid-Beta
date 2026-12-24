@@ -1,36 +1,17 @@
 package defpackage;
+public final class hhf implements y68 {
+    public static final hhf a = new Object();
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class hhf {
-    public static nvc a(View view, pvc pvcVar) {
-        nvc nvcVar = pvcVar.b;
-        if (nvcVar != null) {
-            return nvcVar;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        View rootView = view.getRootView();
-        if (view != rootView) {
-            if (!(rootView instanceof ViewGroup)) {
-                return null;
-            }
-            ViewGroup viewGroup = (ViewGroup) rootView;
-            nvc nvcVar2 = (nvc) viewGroup.getTag(2131296698);
-            if (nvcVar2 == null) {
-                es1 es1Var = new es1(viewGroup.getContext());
-                nvc nvcVar3 = new nvc(es1Var);
-                viewGroup.setTag(2131296698, nvcVar3);
-                if (viewGroup instanceof FrameLayout) {
-                    viewGroup.addView(es1Var, new FrameLayout.LayoutParams(1, 1, 17));
-                } else {
-                    viewGroup.addView(es1Var, new ViewGroup.LayoutParams(1, 1));
-                }
-                nvcVar2 = nvcVar3;
-            }
-            pvcVar.b = nvcVar2;
-            return nvcVar2;
-        }
-        vi6.i("Cannot add OnPostDrawListener to root view");
-        return null;
+        throw new ClassCastException();
     }
 }

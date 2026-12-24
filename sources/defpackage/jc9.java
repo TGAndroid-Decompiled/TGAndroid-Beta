@@ -1,91 +1,115 @@
 package defpackage;
+public final class jc9 {
+    public final double a;
+    public int b;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public boolean q;
+    public double r;
+    public double s;
+    public int t;
+    public int u;
+    public double v;
+    public int w;
+    public float[] x;
+    public double y;
+    public double[] c = new double[1024];
+    public float[] d = new float[1024];
+    public float[] e = new float[1024];
+    public float[] f = new float[1024];
+    public float[] g = new float[1024];
+    public float[] h = new float[1024];
+    public double z = Double.NEGATIVE_INFINITY;
+    public final double[] A = new double[3];
+    public final float[] B = new float[3];
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-public final class jc9 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
-
-    public jc9(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = znc.t0;
+    public jc9(double d) {
+        this.a = d;
     }
 
-    public static String b(yd2 yd2Var) {
-        fc7 messageObject = yd2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
+    public static float a(float[] fArr, double d) {
+        int i;
+        int floor = (int) Math.floor(d);
+        if (floor >= 0 && (i = floor + 1) < fArr.length) {
+            float f = (float) (d - floor);
+            return (fArr[i] * f) + ((1.0f - f) * fArr[floor]);
         }
-        return messageObject.y0() + "_" + messageObject.i1();
+        return 0.0f;
     }
 
-    public final boolean a() {
-        for (Map.Entry entry : this.a.entrySet()) {
-            if (!((ic9) entry.getValue()).P) {
-                return true;
-            }
-        }
-        return false;
+    public static double e(double d) {
+        double min = Math.min(d / 0.08d, 1.0d);
+        double d2 = min * min;
+        return Math.exp((-Math.max(d - 0.08d, 0.0d)) / 0.28d) * (3.0d - (min * 2.0d)) * d2;
     }
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof ic9) {
-            invalidate();
+    public static float g(float f, float f2, double d, double d2, double d3) {
+        float exp = (float) (1.0d - Math.exp((-1.0d) / (d * d3)));
+        float exp2 = (float) (1.0d - Math.exp((-1.0d) / (d2 * d3)));
+        float f3 = f2 - f;
+        if (f2 <= f) {
+            exp = exp2;
         }
+        return (f3 * exp) + f;
     }
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((ic9) entry.getValue()).e();
-        }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((ic9) entry.getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ic9 ic9Var = (ic9) hashMap.remove((String) obj);
-                if (ic9Var != null) {
-                    ic9Var.e();
+    public final int b(double d) {
+        int i = this.b;
+        if (i != 0) {
+            int i2 = 0;
+            if (d >= this.c[0]) {
+                int i3 = i - 1;
+                while (i2 < i3) {
+                    int i4 = ((i2 + i3) + 1) / 2;
+                    if (this.c[i4] <= d) {
+                        i2 = i4;
+                    } else {
+                        i3 = i4 - 1;
+                    }
                 }
+                return i2;
             }
-            arrayList.clear();
+            return -1;
         }
+        return -1;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (Map.Entry entry : this.a.entrySet()) {
-            ((ic9) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+    public final int c(double d) {
+        return this.t + ((int) Math.floor(((d - this.s) / this.r) + 1.0E-9d));
+    }
+
+    public final boolean d(double r23, defpackage.ic9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc9.d(double, ic9):boolean");
+    }
+
+    public final void f() {
+        if (!this.j) {
+            return;
+        }
+        while (true) {
+            int i = this.i;
+            if (i < this.b) {
+                float f = this.o;
+                float f2 = this.d[i];
+                float f3 = this.k;
+                this.o = g(f, Math.min(Math.max((f2 - f3) / Math.max(this.l - f3, 0.001f), 0.0f), 1.0f), 0.02d, 0.18d, this.a);
+                float f4 = this.p;
+                float f5 = this.e[i];
+                float f6 = this.m;
+                float g = g(f4, Math.min(Math.max((f5 - f6) / Math.max(this.n - f6, 0.001f), 0.0f), 1.0f), 0.05d, 0.4d, this.a);
+                this.p = g;
+                this.g[i] = this.o;
+                this.h[i] = g;
+                this.i++;
+            } else {
+                return;
+            }
         }
     }
 }

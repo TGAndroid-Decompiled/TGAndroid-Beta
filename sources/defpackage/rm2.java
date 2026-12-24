@@ -1,51 +1,48 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class rm2 extends qm2 {
-    public SpannableStringBuilder c;
+import android.animation.Animator;
+public final class rm2 implements Animator.AnimatorListener {
+    public final sm2 a;
+    public final um2 b;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
-        }
-        return super.getSpanEnd(obj);
+    public rm2(um2 um2Var, sm2 sm2Var) {
+        this.b = um2Var;
+        this.a = sm2Var;
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
+    public final void onAnimationRepeat(Animator animator) {
+        um2 um2Var = this.b;
+        sm2 sm2Var = this.a;
+        um2Var.a(1.0f, sm2Var, true);
+        sm2Var.k = sm2Var.e;
+        sm2Var.l = sm2Var.f;
+        sm2Var.m = sm2Var.g;
+        sm2Var.a((sm2Var.j + 1) % sm2Var.i.length);
+        if (um2Var.f) {
+            um2Var.f = false;
+            animator.cancel();
+            animator.setDuration(1332L);
+            animator.start();
+            if (sm2Var.n) {
+                sm2Var.n = false;
+                return;
+            }
+            return;
         }
-        return super.getSpanFlags(obj);
+        um2Var.e += 1.0f;
     }
 
     @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
     }
 
     @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
+    public final void onAnimationCancel(Animator animator) {
     }
 
     @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public final void onAnimationEnd(Animator animator) {
     }
 }

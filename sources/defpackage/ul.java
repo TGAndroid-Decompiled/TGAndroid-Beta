@@ -1,29 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class ul extends ClickableSpan {
-    public final int a;
-    public final Runnable b;
+import android.net.Uri;
+public final class ul implements Runnable {
+    public final byte a;
+    public final wl b;
 
-    public ul(int i, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
+    public ul(wl wlVar, byte b) {
+        this.a = b;
+        this.b = wlVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
+    public final void run() {
+        byte b = this.a;
+        wl wlVar = this.b;
+        switch (b) {
+            case 0:
+                wlVar.a.unregisterReceiver(wlVar.d);
+                return;
+            case 1:
+                wlVar.a();
+                return;
+            default:
+                Uri uri = wl.g;
+                wlVar.b();
+                return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
     }
 }

@@ -1,20 +1,36 @@
 package defpackage;
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
-public final class r06 {
-    public final ArrayList a;
-    public final int b;
-    public final f28 c;
-    public final b28 d;
-    public final CarText e;
+import java.util.Set;
+public final class r06 extends lr {
+    public final yq9 D() {
+        if (this.b == 0) {
+            return yq9.r;
+        }
+        return new yq9(this.b, (Object[]) this.c);
+    }
 
-    public r06(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    public final void E(Object obj, Object obj2) {
+        super.x(obj, obj2);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
+    }
+
+    @Override
+    public final f16 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override
+    public final lr x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override
+    public final lr y(Set set) {
+        super.y(set);
+        return this;
     }
 }

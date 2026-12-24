@@ -1,34 +1,33 @@
 package defpackage;
-public final class ekc implements vd {
+public final class ekc implements Runnable {
     public final byte a;
-    public final lkc b;
+    public final fkc b;
 
-    public ekc(lkc lkcVar, byte b) {
+    public ekc(fkc fkcVar, byte b) {
         this.a = b;
-        this.b = lkcVar;
+        this.b = fkcVar;
     }
 
     @Override
-    public final void u(de deVar, int i) {
+    public final void run() {
         byte b = this.a;
-        lkc lkcVar = this.b;
+        fkc fkcVar = this.b;
         switch (b) {
             case 0:
-                lkcVar.finishFragment();
-                return;
-            case 1:
-                lkcVar.C0();
-                lkcVar.finishFragment();
-                return;
-            case 2:
-                lkcVar.R = "";
-                lkcVar.F0(false);
-                return;
-            case 3:
-                lkcVar.i0();
+                fkcVar.F = null;
+                if (fkcVar.G != -1) {
+                    fkcVar.H.getNotificationCenter().j(fkcVar.G);
+                    fkcVar.G = -1;
+                    return;
+                }
                 return;
             default:
-                lkcVar.p0();
+                fkcVar.F = null;
+                if (fkcVar.G != -1) {
+                    fkcVar.H.getNotificationCenter().j(fkcVar.G);
+                    fkcVar.G = -1;
+                    return;
+                }
                 return;
         }
     }

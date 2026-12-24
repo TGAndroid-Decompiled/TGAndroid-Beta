@@ -1,96 +1,100 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-public final class r78 implements Runnable {
-    public final byte a;
-    public final v78 b;
-    public final coa c;
+import java.util.List;
+public final class r78 implements tf4 {
+    public vf4 a;
+    public uwb b;
+    public boolean c;
 
-    public r78(v78 v78Var, coa coaVar, byte b) {
-        this.a = b;
-        this.b = v78Var;
-        this.c = coaVar;
+    @Override
+    public final int b(defpackage.uf4 r25, defpackage.w41 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r78.b(uf4, w41):int");
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        float f;
-        byte b = this.a;
-        coa coaVar = this.c;
-        v78 v78Var = this.b;
-        switch (b) {
-            case 0:
-                v78Var.c = coaVar;
-                RectF rectF = v78Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    v78Var.h = rectF;
-                }
-                v78Var.c.a(rectF);
-                hm8 hm8Var = v78Var.a;
-                if (hm8Var != null) {
-                    hm8Var.A2();
-                    return;
-                }
-                return;
-            default:
-                if (coaVar != null && v78Var.q == 0) {
-                    v78Var.q = nzb.b(v78Var.g);
-                }
-                boolean z3 = v78Var.H;
-                if (coaVar != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z3 != z) {
-                    if (coaVar != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    v78Var.H = z2;
-                    ValueAnimator valueAnimator = v78Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        v78Var.K = null;
-                    }
-                    float f2 = v78Var.I;
-                    if (v78Var.H) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                    v78Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new q78(v78Var, (byte) 0));
-                    v78Var.K.addListener(new u78(v78Var, (byte) 0));
-                    v78Var.K.setInterpolator(a73.h);
-                    v78Var.K.start();
-                    v78Var.d = coaVar;
-                    hm8 hm8Var2 = v78Var.a;
-                    if (hm8Var2 != null) {
-                        hm8Var2.A2();
-                    }
-                    if (v78Var.H) {
-                        cy0.SELECTION_CHANGE.a();
-                        return;
-                    }
-                    return;
-                } else if (coaVar != v78Var.d) {
-                    v78Var.d = coaVar;
-                    hm8 hm8Var3 = v78Var.a;
-                    if (hm8Var3 != null) {
-                        hm8Var3.A2();
-                        return;
-                    }
-                    return;
-                } else {
-                    return;
-                }
+    public final boolean c(uf4 uf4Var) {
+        try {
+            return g((xg3) uf4Var);
+        } catch (bf8 unused) {
+            return false;
         }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        uwb uwbVar = this.b;
+        if (uwbVar != null) {
+            t78 t78Var = uwbVar.a;
+            u78 u78Var = t78Var.a;
+            u78Var.a = (short) 0;
+            u78Var.b = 0L;
+            u78Var.c = (short) 0;
+            u78Var.d = 0;
+            u78Var.e = 0;
+            t78Var.b.K(0);
+            t78Var.c = -1;
+            t78Var.e = false;
+            if (j == 0) {
+                uwbVar.d(!uwbVar.l);
+            } else if (uwbVar.h != 0) {
+                long j3 = (uwbVar.i * j2) / 1000000;
+                uwbVar.e = j3;
+                v78 v78Var = uwbVar.d;
+                String str = ayc.a;
+                v78Var.a1(j3);
+                uwbVar.h = (byte) 2;
+            }
+        }
+    }
+
+    @Override
+    public final List e() {
+        bw4 bw4Var = b16.b;
+        return zq9.e;
+    }
+
+    @Override
+    public final void f(vf4 vf4Var) {
+        this.a = vf4Var;
+    }
+
+    public final boolean g(xg3 xg3Var) {
+        boolean z;
+        u78 u78Var = new u78();
+        if (u78Var.a(xg3Var, true) && (u78Var.a & 2) == 2) {
+            int min = Math.min(u78Var.e, 8);
+            ye8 ye8Var = new ye8(min);
+            xg3Var.h(ye8Var.a, 0, min, false);
+            ye8Var.N(0);
+            if (ye8Var.a() >= 5 && ye8Var.A() == 127 && ye8Var.C() == 1179402563) {
+                this.b = new uwb();
+                return true;
+            }
+            ye8Var.N(0);
+            try {
+                z = prf.c(1, ye8Var, true);
+            } catch (bf8 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new uwb();
+            } else {
+                ye8Var.N(0);
+                if (sa8.e(ye8Var, sa8.o)) {
+                    this.b = new uwb();
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final tf4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

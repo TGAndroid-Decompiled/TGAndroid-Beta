@@ -1,92 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class ukb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final jo d;
-    public final jo e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class ukb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wkb b;
 
-    public ukb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131231133);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
-        addView(imageView2, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        joVar.setTextColor(-15033089);
-        joVar.setTextSize(bm.M(14.21f));
-        joVar.setTypeface(bm.o());
-        joVar.setEllipsizeByGradient(true);
-        io drawable = joVar.getDrawable();
-        Point point = bm.q;
-        drawable.N = point.x;
-        addView(joVar, o6f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        jo joVar2 = new jo(context, false, false, false);
-        this.e = joVar2;
-        joVar2.setTextColor(-8355712);
-        joVar2.setTextSize(bm.M(14.21f));
-        joVar2.setEllipsizeByGradient(true);
-        joVar2.getDrawable().N = point.x;
-        addView(joVar2, o6f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = joVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        fi6 fi6Var = new fi6(bm.M(200.0f), joVar);
-        fi6Var.e = 0.8f;
-        fi6Var.a(p0c.p1(0.4f, textColor), p0c.p1(0.08f, textColor));
-        spannableString.setSpan(fi6Var, 0, spannableString.length(), 33);
-        int textColor2 = joVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        fi6 fi6Var2 = new fi6(bm.M(140.0f), joVar2);
-        fi6Var2.e = 0.8f;
-        fi6Var2.a(p0c.p1(0.4f, textColor2), p0c.p1(0.08f, textColor2));
-        spannableString2.setSpan(fi6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(2131231508);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(p0c.d0(436207615, 1, bm.M(18.0f)));
-        addView(imageView3, o6f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    public ukb(wkb wkbVar, byte b) {
+        this.a = b;
+        this.b = wkbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.i1(), paint);
-        canvas.drawRect(0.0f, getHeight() - bm.i1(), getWidth(), getHeight(), paint);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wkb wkbVar = this.b;
+        switch (b) {
+            case 0:
+                ji0 ji0Var = wkbVar.b;
+                ji0Var.setVisibility(4);
+                ji0Var.N = false;
+                ji0 ji0Var2 = wkbVar.c;
+                ji0Var2.N = true;
+                ji0Var.C0 = (byte) 0;
+                ji0Var2.C0 = (byte) 0;
+                Window window = wkbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
+                }
+                return;
+            case 1:
+                ji0 ji0Var3 = wkbVar.c;
+                ji0Var3.setVisibility(4);
+                ji0 ji0Var4 = wkbVar.b;
+                ji0Var4.C0 = (byte) 0;
+                ji0Var3.C0 = (byte) 0;
+                ji0Var4.N = true;
+                ji0Var3.N = false;
+                if (!(ji0Var4 instanceof u9b)) {
+                    ji0Var4.y0 = true;
+                    ji0Var4.x((ji0Var4.K0 * ji0Var4.k0.k) - ji0.o1);
+                    ji0Var4.c(true);
+                    ji0Var4.invalidate();
+                } else {
+                    ji0Var4.y0 = false;
+                    ji0Var4.d();
+                }
+                Window window2 = wkbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                wkbVar.b.C0 = (byte) 0;
+                wkbVar.e.setVisibility(8);
+                return;
+        }
     }
 }

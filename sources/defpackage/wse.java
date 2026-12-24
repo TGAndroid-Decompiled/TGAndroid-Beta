@@ -1,15 +1,15 @@
 package defpackage;
-public final class wse implements m08 {
+public final class wse implements y68 {
     public static final wse a = new Object();
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
+            z68 z68Var = (z68) obj2;
             throw null;
         }
         throw new ClassCastException();

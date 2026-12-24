@@ -1,10 +1,10 @@
 package defpackage;
 public final class tod {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
-    public long c;
+    public final fod a;
+    public final int b;
 
-    public tod(l10 l10Var) {
-        this.a = l10Var.a;
+    public tod(fod fodVar, int i) {
+        this.a = fodVar;
+        this.b = i;
     }
 }

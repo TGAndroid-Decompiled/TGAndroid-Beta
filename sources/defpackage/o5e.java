@@ -1,17 +1,18 @@
 package defpackage;
-public final class o5e implements m08 {
-    public static final o5e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class o5e implements vv9 {
+    public final byte a;
+    public final Status b;
+
+    public o5e(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

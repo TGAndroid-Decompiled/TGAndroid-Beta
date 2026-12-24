@@ -1,3 +1,6 @@
 package defpackage;
-public @interface qa6 {
+
+import android.view.KeyEvent;
+public interface qa6 {
+    boolean i(KeyEvent keyEvent);
 }

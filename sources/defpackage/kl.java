@@ -1,30 +1,22 @@
 package defpackage;
+public final class kl {
+    public static final kl a;
+    public static final kl b;
+    public static final kl[] c;
 
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class kl implements PixelCopy.OnPixelCopyFinishedListener {
-    public final byte a;
-    public final Object b;
-
-    public kl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        ?? r0 = new Enum("STARS", 0);
+        a = r0;
+        ?? r1 = new Enum("TON", 1);
+        b = r1;
+        c = new kl[]{r0, r1};
     }
 
-    @Override
-    public final void onPixelCopyFinished(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
-            case 1:
-                ((CountDownLatch) obj).countDown();
-                return;
-            default:
-                ((Runnable) obj).run();
-                return;
-        }
+    public static kl valueOf(String str) {
+        return (kl) Enum.valueOf(kl.class, str);
+    }
+
+    public static kl[] values() {
+        return (kl[]) c.clone();
     }
 }

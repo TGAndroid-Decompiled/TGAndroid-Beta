@@ -1,84 +1,110 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class xa2 implements vd, ym7, vm7, yj6 {
-    public final byte a;
-    public final eb2 b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class xa2 extends po9 {
+    public final ArrayList r;
+    public final int s;
+    public final Context w;
+    public final ab2 x;
 
-    public xa2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    public xa2(ab2 ab2Var, Context context) {
+        this.x = ab2Var;
+        ArrayList arrayList = new ArrayList();
+        this.r = arrayList;
+        int i = hwc.w0;
+        this.s = i;
+        this.w = context;
+        arrayList.addAll(vi9.f(i).e());
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-        tL_channelLocation.address = messageMedia.address;
-        tL_channelLocation.geo_point = messageMedia.geo;
-        eb2 eb2Var = this.b;
-        TLRPC.ChatFull chatFull = eb2Var.z0;
-        chatFull.location = tL_channelLocation;
-        chatFull.flags |= 32768;
-        eb2Var.v0(false, true);
-        eb2Var.getMessagesController().g3(0, eb2Var.x0, true);
+    public final String F(int i) {
+        return null;
     }
 
     @Override
-    public final void p(boolean z) {
-        boolean S1 = bm.S1();
-        int i = xw7.s;
-        eb2 eb2Var = this.b;
-        if (S1) {
-            eb2Var.getNotificationCenter().k(i, Long.valueOf(-eb2Var.x0));
+    public final void G(uo9 uo9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        if (i != 0 && i != 2) {
+            return this.r.size();
+        }
+        return 1;
+    }
+
+    @Override
+    public final Object O(int i, int i2) {
+        if (i != 0 && i2 >= 0) {
+            ArrayList arrayList = this.r;
+            if (i2 < arrayList.size()) {
+                return arrayList.get(i2);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        return null;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, vp9 vp9Var) {
+        if (i != 0 && i != 2 && i2 < this.r.size()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, vp9 vp9Var) {
+        if (vp9Var.f == 0) {
+            qi9 qi9Var = (qi9) vp9Var.a;
+            Object O = O(i, i2);
+            boolean z = true;
+            if (i == 1 && i2 == M(i) - 1) {
+                z = false;
+            }
+            if (O instanceof ui9) {
+                ui9 ui9Var = (ui9) O;
+                qi9Var.a(ui9Var, null, z);
+                qi9Var.d.a(this.x.Q.contains(Integer.valueOf(ui9Var.a)), false);
+            }
+        }
+    }
+
+    @Override
+    public final void f() {
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        arrayList.addAll(vi9.f(this.s).e());
+        X(false);
+        this.x.d0();
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View qi9Var;
+        Context context = this.w;
+        if (i != 0) {
+            if (i != 1) {
+                qi9Var = new View(context);
+                qi9Var.setTag(-33024);
+            } else {
+                qi9Var = new View(context);
+                qi9Var.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+                qi9Var.setTag(-33024);
+            }
         } else {
-            eb2Var.getNotificationCenter().k(i, new Object[0]);
+            qi9Var = new qi9(this.x.c, context, false);
         }
-        eb2Var.finishFragment();
-        eb2Var.getNotificationCenter().k(xw7.L2, Long.valueOf(-eb2Var.y0.id), null, eb2Var.y0, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 4:
-                eb2Var.z0(Long.valueOf(j));
-                return;
-            default:
-                if (j == 0) {
-                    eb2Var.P0 = false;
-                    return;
-                }
-                eb2Var.x0 = j;
-                eb2Var.y0 = eb2Var.getMessagesController().M0(Long.valueOf(j));
-                eb2Var.P0 = false;
-                TLRPC.ChatFull chatFull = eb2Var.z0;
-                if (chatFull != null) {
-                    chatFull.hidden_prehistory = true;
-                }
-                eb2Var.p0();
-                return;
-        }
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                eb2Var.p0();
-                return;
-            case 1:
-                eb2Var.finishFragment();
-                return;
-            case 2:
-                eb2Var.p0();
-                return;
-            default:
-                eb2Var.finishFragment();
-                return;
-        }
+        return new vp9(qi9Var);
     }
 }

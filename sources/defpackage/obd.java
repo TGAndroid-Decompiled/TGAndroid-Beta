@@ -1,70 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public abstract class obd extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final gn c;
-
-    public obd() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new gn(new j6d(this, (byte) 8), 350L, a73.h, 0);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float e = this.c.e(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - bm.V1(f2, (-f) / 2.0f, e), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        Paint paint = this.b;
-        paint.setStrokeWidth(bm.M(2.0f));
-        canvas.translate(0.0f, (-width) * 0.1f * e);
-        canvas.rotate(e * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+import java.util.Random;
+public final class obd extends hn0 {
+    public final void g(float f, float f2) {
+        if (ol6.e(this.r)) {
+            int i = 0;
+            while (true) {
+                float f3 = i;
+                float f4 = this.n;
+                if (f3 < f4) {
+                    float[] fArr = this.i;
+                    float f5 = fArr[i];
+                    float[] fArr2 = this.j;
+                    float f6 = fArr2[i];
+                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+                    fArr[i] = f7;
+                    if (f7 >= 1.0f) {
+                        fArr[i] = 0.0f;
+                        float[] fArr3 = this.g;
+                        this.e[i] = fArr3[i];
+                        float[] fArr4 = this.h;
+                        this.f[i] = fArr4[i];
+                        if (f2 < 1.0f) {
+                            float f8 = 360.0f / f4;
+                            float f9 = this.b;
+                            float f10 = this.a;
+                            Random random = this.m;
+                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                        } else {
+                            c(fArr3, fArr4, i);
+                        }
+                    }
+                    i++;
+                } else {
+                    return;
+                }
+            }
+        }
     }
 }

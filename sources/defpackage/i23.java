@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class i23 {
+public interface i23 extends k23 {
+    j23 getKey();
 }

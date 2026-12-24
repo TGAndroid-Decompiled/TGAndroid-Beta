@@ -1,51 +1,60 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class iec extends xkc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class iec extends eg2 {
+    private final Path Ke;
+    public final Paint Le;
+    public final int Me;
+    public final int Ne;
+    public final int Oe;
+    public final kec Pe;
 
-    static {
-        xkc.h(new xkc());
+    public iec(kec kecVar, Context context, int i, h8c h8cVar, int i2, int i3, int i4) {
+        super(context, i, false, null, h8cVar);
+        this.Pe = kecVar;
+        this.Me = i2;
+        this.Ne = i3;
+        this.Oe = i4;
+        this.Ke = new Path();
+        this.Le = new Paint(1);
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        boolean z2;
-        jec jecVar = (jec) view;
-        boolean z3 = false;
-        if (ykcVar.s) {
-            jecVar.e();
-        } else {
-            Object obj = ykcVar.H;
-            if (obj == null) {
-                if (ykcVar.C == -2) {
-                    jecVar.b(ykcVar.r, ykcVar.e);
-                } else {
-                    if ((ykcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    jecVar.c(z2, ykcVar.r, ykcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!ykcVar.J) {
-                    jecVar.f((TLRPC.TL_forumTopic) obj, ykcVar.e);
-                } else {
-                    jecVar.a(ykcVar.y, (TLRPC.TL_forumTopic) obj, ykcVar.e);
-                }
-            }
-        }
-        if (pmcVar != null && pmcVar.k3 && jecVar.F) {
-            z3 = true;
-        }
-        jecVar.setReorder(z3);
+    public final void k1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.k1(canvas);
     }
 
     @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new jec(i, k0cVar, context);
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int i2 = i2(this.Me);
+        float a2 = a2(i2);
+        float Z1 = Z1(i2);
+        RectF rectF = cn.P;
+        rectF.set(getPollButtonsLeft(), a2, getPollButtonsRight(), Z1);
+        this.Ke.rewind();
+        this.Ke.addRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Le;
+        paint.setColor(0);
+        paint.setShadowLayer(cn.M(2.0f), 0.0f, cn.M(0.66f), l8c.q1(this.Pe.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
+        canvas.clipPath(this.Ke);
+        e1(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Ne, this.Oe);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

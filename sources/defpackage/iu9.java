@@ -1,15 +1,12 @@
 package defpackage;
-public final class iu9 implements Runnable {
-    public final byte a;
-    public final ku9 b;
-
-    public iu9(ku9 ku9Var, byte b) {
-        this.a = b;
-        this.b = ku9Var;
+public final class iu9 extends rn {
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu9.run():void");
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
     }
 }

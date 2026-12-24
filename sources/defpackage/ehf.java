@@ -1,13 +1,17 @@
 package defpackage;
+public final class ehf implements y68 {
+    public static final ehf a = new Object();
 
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
-public abstract class ehf {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

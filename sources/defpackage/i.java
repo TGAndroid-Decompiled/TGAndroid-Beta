@@ -1,37 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class i implements Runnable {
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class i implements TextView.OnEditorActionListener {
     public final byte a;
-    public final j41 b;
+    public final EditTextBoldCursor b;
 
-    public i(j41 j41Var, byte b) {
+    public i(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = j41Var;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        j41 j41Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                new lv8(42, j41Var.c, j41Var.X()).show();
-                return;
-            default:
-                if (LaunchActivity.T() != null) {
-                    if (j41Var == null) {
-                        j41Var = j41.b0(LaunchActivity.T());
-                    }
-                    if (j41Var != null) {
-                        b41 I = j41Var.I(2131624094, wi6.M0(2131745812, null), wi6.M0(2131745775, null));
-                        I.j = 5000;
-                        I.j();
-                        return;
-                    }
-                    return;
+                if (i != 3) {
+                    return false;
                 }
-                return;
+                cn.x1(editTextBoldCursor);
+                return true;
+            default:
+                if (i != 3) {
+                    return false;
+                }
+                cn.x1(editTextBoldCursor);
+                return true;
         }
     }
 }

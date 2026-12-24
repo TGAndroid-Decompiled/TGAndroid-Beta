@@ -1,12 +1,8 @@
 package defpackage;
-public final class is9 implements nw9, uq9 {
-    public final ht9 a;
 
-    public is9(ht9 ht9Var) {
-        this.a = ht9Var;
-    }
+import android.os.Handler;
+public interface is9 {
+    void a(qj0 qj0Var);
 
-    public final void a(defpackage.wq9 r11, defpackage.vt9 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.is9.a(wq9, vt9, boolean):void");
-    }
+    qj0[] b(Handler handler, ud4 ud4Var, ud4 ud4Var2, ud4 ud4Var3, ud4 ud4Var4);
 }

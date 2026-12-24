@@ -1,372 +1,45 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class xxb extends us5 {
-    public final String b;
-    public final lv5 c;
+import android.os.SystemClock;
+public final class xxb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final kc0 e;
 
-    public xxb(String str, String str2, gk9 gk9Var) {
-        super(str);
-        vaf.f(!gk9Var.isEmpty());
-        this.b = str2;
-        lv5 q = lv5.q(gk9Var);
-        this.c = q;
-        String str3 = (String) q.get(0);
+    public xxb(kc0 kc0Var, int i) {
+        this.e = kc0Var;
+        this.a = i;
     }
 
-    public static ArrayList d(String str) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
-            } else if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            } else {
-                if (str.length() >= 4) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+    public final void a() {
+        kc0 kc0Var = this.e;
+        h1c h1cVar = (h1c) kc0Var.f;
+        ae4 ae4Var = (ae4) kc0Var.a;
+        int v0 = ae4Var.v0();
+        if (ae4Var.s() && ae4Var.h() != 1 && ae4Var.h() != 4 && v0 != 0 && v0 != 1) {
+            ((f1c) kc0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.c;
+            int i = this.a;
+            if (z && this.b == v0) {
+                if (elapsedRealtime - this.d >= i) {
+                    ((ud4) kc0Var.c).a.w1(new jd4(2, new yxb(4, i), 1003));
+                    return;
                 }
-                return arrayList;
+                return;
             }
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
+            this.c = true;
+            this.d = elapsedRealtime;
+            this.b = v0;
+            h1cVar.i(4);
+            h1cVar.k(4, i);
+            return;
         }
-    }
-
-    @Override
-    public final void b(v07 v07Var) {
-        char c;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
+        if (this.c) {
+            h1cVar.i(4);
         }
-        Integer num = null;
-        lv5 lv5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    v07Var.c = (CharSequence) lv5Var.get(0);
-                    return;
-                case 1:
-                case 11:
-                    v07Var.A = (CharSequence) lv5Var.get(0);
-                    return;
-                case 2:
-                case '\r':
-                    String str2 = (String) lv5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    v07Var.u = Integer.valueOf(parseInt);
-                    v07Var.v = Integer.valueOf(parseInt2);
-                    return;
-                case 3:
-                case 18:
-                    v07Var.b = (CharSequence) lv5Var.get(0);
-                    return;
-                case 4:
-                case 19:
-                    v07Var.d = (CharSequence) lv5Var.get(0);
-                    return;
-                case 5:
-                case 20:
-                    v07Var.B = (CharSequence) lv5Var.get(0);
-                    return;
-                case 6:
-                case 22:
-                    String str3 = spc.a;
-                    String[] split = ((String) lv5Var.get(0)).split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    if (split.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split[1]));
-                    }
-                    v07Var.o = Integer.valueOf(parseInt3);
-                    v07Var.p = num;
-                    return;
-                case 7:
-                case 17:
-                    v07Var.a = (CharSequence) lv5Var.get(0);
-                    return;
-                case '\b':
-                case 16:
-                    v07Var.z = (CharSequence) lv5Var.get(0);
-                    return;
-                case '\t':
-                case 24:
-                    v07Var.t = Integer.valueOf(Integer.parseInt((String) lv5Var.get(0)));
-                    return;
-                case '\f':
-                    Integer f = p4f.f((String) lv5Var.get(0));
-                    if (f == null) {
-                        v07Var.F = (CharSequence) lv5Var.get(0);
-                        return;
-                    }
-                    String a = vs5.a(f.intValue());
-                    if (a != null) {
-                        v07Var.F = a;
-                        return;
-                    }
-                    return;
-                case 14:
-                    ArrayList d = d((String) lv5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                v07Var.v = (Integer) d.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        v07Var.u = (Integer) d.get(1);
-                    }
-                    v07Var.t = (Integer) d.get(0);
-                    return;
-                case 15:
-                    ArrayList d2 = d((String) lv5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                v07Var.y = (Integer) d2.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        v07Var.x = (Integer) d2.get(1);
-                    }
-                    v07Var.w = (Integer) d2.get(0);
-                    return;
-                case 21:
-                    String str4 = spc.a;
-                    String[] split2 = ((String) lv5Var.get(0)).split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    if (split2.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split2[1]));
-                    }
-                    v07Var.D = Integer.valueOf(parseInt4);
-                    v07Var.E = num;
-                    return;
-                case 23:
-                    v07Var.C = (CharSequence) lv5Var.get(0);
-                    return;
-                default:
-                    return;
-            }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xxb.class == obj.getClass()) {
-                xxb xxbVar = (xxb) obj;
-                if (this.a.equals(xxbVar.a) && Objects.equals(this.b, xxbVar.b) && this.c.equals(xxbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int h = xu2.h(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((h + i) * 31);
-    }
-
-    @Override
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+        this.c = false;
     }
 }

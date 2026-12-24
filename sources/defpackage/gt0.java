@@ -1,31 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class gt0 implements cqc {
-    public final de a;
-    public final Context b;
-    public final int c;
-    public final long d;
-    public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final k0c f;
-    public final gv0 g;
-    public final p h;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class gt0 extends ft0 {
+    public final TL_keyboard.KeyboardInlineButton a;
 
-    public gt0(de deVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, k0c k0cVar, gv0 gv0Var, p pVar) {
-        this.a = deVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = k0cVar;
-        this.g = gv0Var;
-        this.h = pVar;
+    public gt0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new qt0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_success) {
+                return 3;
+            }
+            if (keyboardButtonStyle.bg_danger) {
+                return 4;
+            }
+            if (keyboardButtonStyle.bg_primary) {
+                return 2;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    @Override
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
+        return 0L;
+    }
+
+    @Override
+    public final String d() {
+        return this.a.text;
     }
 }

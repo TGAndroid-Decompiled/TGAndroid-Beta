@@ -1,26 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class cgf implements sgf {
-    public final ArrayList a;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class cgf {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    public cgf(Context context, kff kffVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        kffVar.getClass();
-        arrayList.add(new whf(context, kffVar));
-    }
-
-    @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((sgf) obj).a(oyVar);
-        }
+    public static boolean a(defpackage.qa6 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cgf.a(qa6, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

@@ -1,146 +1,119 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-public final class w2a implements Closeable {
-    public static final m64 f = new m64("proto");
-    public final b5a a;
-    public final zl2 b;
-    public final zl2 c;
-    public final bb0 d;
-    public final w79 e;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
+public final class w2a {
+    public final TL_iv.RichText a;
+    public final IdentityHashMap b;
+    public final int c;
+    public final int d;
 
-    public w2a(zl2 zl2Var, zl2 zl2Var2, bb0 bb0Var, b5a b5aVar, w79 w79Var) {
-        this.a = b5aVar;
-        this.b = zl2Var;
-        this.c = zl2Var2;
-        this.d = bb0Var;
-        this.e = w79Var;
+    public w2a(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
+        this.a = richText;
+        this.b = identityHashMap;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, cc0 cc0Var) {
-        Long valueOf;
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(cc0Var.a, String.valueOf(gx8.a(cc0Var.c))));
-        byte[] bArr = cc0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
+    public static w2a a(t2a t2aVar, js jsVar) {
+        IdentityHashMap identityHashMap = new IdentityHashMap();
+        n1a n1aVar = (n1a) jsVar.c;
+        SpannableStringBuilder o = t2aVar.o(n1aVar.a, n1aVar.b, identityHashMap);
+        Spanned spanned = (Spanned) jsVar.d;
+        int spanEnd = spanned.getSpanEnd(n1aVar);
+        int i = jsVar.b;
+        int i2 = spanEnd - i;
+        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
+            return new w2a(n1aVar.a, identityHashMap, o.length(), n1aVar.b);
         }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            if (!query.moveToNext()) {
-                valueOf = null;
-            } else {
-                valueOf = Long.valueOf(query.getLong(0));
-            }
-            return valueOf;
-        } finally {
-            query.close();
-        }
+        tk4.d("RichQuote: laid out text doesn't match the formatted one");
+        return null;
     }
 
-    public static String h(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((pb0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
+    public final TL_iv.RichText b(int i, int i2) {
+        int max = Math.max(0, i);
+        int i3 = this.c;
+        int min = Math.min(i3, i2);
+        if (max >= min) {
+            return null;
         }
-        sb.append(')');
-        return sb.toString();
+        TL_iv.RichText richText = this.a;
+        if (max == 0 && min == i3) {
+            return richText;
+        }
+        return c(richText, max, min);
     }
 
-    public static Object i(Cursor cursor, u2a u2aVar) {
-        try {
-            return u2aVar.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        b5a b5aVar = this.a;
-        Objects.requireNonNull(b5aVar);
-        zl2 zl2Var = this.c;
-        long d = zl2Var.d();
-        while (true) {
-            try {
-                return b5aVar.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e) {
-                if (zl2Var.d() < this.d.c + d) {
-                    SystemClock.sleep(50L);
+    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
+        int[] iArr;
+        int i3;
+        int i4;
+        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
+            if (i > i3 || i4 > i2) {
+                if (richText instanceof TL_iv.textPlain) {
+                    String str = ((TL_iv.textPlain) richText).text;
+                    if (str != null && str.length() == i4 - i3) {
+                        int max = Math.max(i, i3) - i3;
+                        int min = Math.min(i2, i4) - i3;
+                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
+                            max--;
+                        }
+                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
+                            min++;
+                        }
+                        TL_iv.textPlain textplain = new TL_iv.textPlain();
+                        textplain.text = str.substring(max, min);
+                        return textplain;
+                    }
+                } else if (richText instanceof TL_iv.textConcat) {
+                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        TL_iv.RichText richText2 = arrayList2.get(i5);
+                        i5++;
+                        TL_iv.RichText c = c(richText2, i, i2);
+                        if (c != null) {
+                            arrayList.add(c);
+                        }
+                    }
+                    if (!arrayList.isEmpty()) {
+                        if (arrayList.size() == 1) {
+                            return arrayList.get(0);
+                        }
+                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+                        textconcat.texts = arrayList;
+                        return textconcat;
+                    }
                 } else {
-                    throw new RuntimeException("Timed out while trying to open db.", e);
+                    if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
+                        TL_iv.RichText richText3 = richText.text;
+                        if (richText3 != null) {
+                            TL_iv.RichText c2 = c(richText3, i, i2);
+                            if (c2 != null) {
+                                try {
+                                    richText = (TL_iv.RichText) TLObject.deepCopy(richText, new ov9((byte) 1));
+                                } catch (Exception e) {
+                                    tk4.g(e, true);
+                                    richText = null;
+                                }
+                                if (richText != null) {
+                                    richText.text = c2;
+                                }
+                            }
+                        }
+                    }
+                    return richText;
                 }
             }
+            return richText;
         }
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    public final Object d(u2a u2aVar) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = u2aVar.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
-    }
-
-    public final ArrayList e(SQLiteDatabase sQLiteDatabase, cc0 cc0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, cc0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        i(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new ve8(this, arrayList, cc0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void f(long j, kl6 kl6Var, String str) {
-        d(new ut0(str, kl6Var, j, (byte) 8));
-    }
-
-    public final Object g(ftb ftbVar) {
-        SQLiteDatabase a = a();
-        zl2 zl2Var = this.c;
-        long d = zl2Var.d();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object n = ftbVar.n();
-                    a.setTransactionSuccessful();
-                    return n;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e) {
-                if (zl2Var.d() < this.d.c + d) {
-                    SystemClock.sleep(50L);
-                } else {
-                    throw new RuntimeException("Timed out while trying to acquire the lock.", e);
-                }
-            }
-        }
+        return null;
     }
 }

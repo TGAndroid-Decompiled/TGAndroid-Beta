@@ -11,7 +11,7 @@ public class TLMethod_messages_getCustomEmojiDocuments extends TLMethod<Vector<T
 
     @Override
     public Vector<TLRPC.Document> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new ttb((byte) 16));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new q1c((byte) 21));
     }
 
     @Override

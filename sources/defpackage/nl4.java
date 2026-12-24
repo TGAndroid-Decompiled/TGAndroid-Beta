@@ -1,4 +1,7 @@
 package defpackage;
-public final class nl4 extends cj9 {
-    public ll4 v;
+
+import org.telegram.tgnet.TLObject;
+public final class nl4 {
+    public TLObject a;
+    public long b;
 }

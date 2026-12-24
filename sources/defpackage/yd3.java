@@ -1,71 +1,66 @@
 package defpackage;
 
-import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-public final class yd3 implements vwc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+import org.telegram.ui.ActionBar.e;
+public final class yd3 implements fo9, we {
+    public final ce3 a;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
+    public yd3(ce3 ce3Var) {
+        this.a = ce3Var;
+    }
+
+    @Override
+    public final int run() {
+        ce3 ce3Var = this.a;
+        ArrayList arrayList = ce3Var.n3;
+        int i = 0;
         while (true) {
-            if (i2 < 7) {
-                if (d[i2] == i) {
+            if (i < arrayList.size()) {
+                if (((xd3) arrayList.get(i)).a == 5) {
                     break;
                 }
-                i2++;
+                i++;
             } else {
-                i2 = -1;
+                i = -1;
                 break;
             }
         }
-        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
-            arrayList.add(Integer.valueOf(i));
+        if (i < 0) {
+            return -1;
         }
+        ce3Var.k3.g1(i, cn.M(60.0f));
+        return i;
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
-    }
-
-    public final is4 e(is4 is4Var) {
-        String str;
-        if (this.a && ((gxf) this.c).g(is4Var)) {
-            hs4 a = is4Var.a();
-            String str2 = is4Var.l;
-            a.s = yn7.n("application/x-media3-cues");
-            a.T = ((gxf) this.c).y(is4Var);
-            StringBuilder sb = new StringBuilder();
-            sb.append(is4Var.t);
-            if (str2 != null) {
-                str = " ".concat(str2);
-            } else {
-                str = "";
+    public final void y(ef efVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        ce3 ce3Var = this.a;
+        fe3 fe3Var = ce3Var.z3;
+        ArrayList arrayList = ce3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            be3[] be3VarArr = ce3Var.r3;
+            if (i5 >= be3VarArr.length) {
+                i2 = ((e) fe3Var).currentAccount;
+                plb.c(i2).l(0);
+                i3 = ((e) fe3Var).currentAccount;
+                plb.c(i3).l(1);
+                i4 = ((e) fe3Var).currentAccount;
+                plb.c(i4).l(2);
+                ce3Var.i3 = true;
+                ce3Var.K1();
+                ce3Var.L1(true);
+                return;
             }
-            sb.append(str);
-            a.k = sb.toString();
-            a.x = Long.MAX_VALUE;
-            return new is4(a);
+            be3 be3Var = be3VarArr[i5];
+            if (be3Var.c > 0) {
+                arrayList.add(Integer.valueOf(be3Var.d));
+            }
+            i5++;
         }
-        return is4Var;
     }
 }

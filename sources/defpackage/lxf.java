@@ -1,30 +1,46 @@
 package defpackage;
+public final class lxf extends szf {
+    public final transient int h;
+    public final transient int n;
+    public final szf r;
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-public final class lxf {
-    public static WeakReference b;
-    public final ne4 a;
-
-    public lxf(Context context) {
-        this.a = new n65(context, gce.a, xo.g, new gxf((byte) 19));
+    public lxf(szf szfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = szfVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static synchronized lxf a(LaunchActivity launchActivity) {
-        lxf lxfVar;
-        synchronized (lxf.class) {
-            WeakReference weakReference = b;
-            if (weakReference == null) {
-                lxfVar = null;
-            } else {
-                lxfVar = (lxf) weakReference.get();
-            }
-            if (lxfVar == null) {
-                lxfVar = new lxf(launchActivity.getApplicationContext());
-                b = new WeakReference(lxfVar);
-            }
-        }
-        return lxfVar;
+    @Override
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        yuf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final szf subList(int i, int i2) {
+        yuf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

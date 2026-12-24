@@ -1,34 +1,28 @@
 package defpackage;
-public abstract class lxe {
-    public static final Class a;
-    public static final boolean b;
+public final class lxe extends fvc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+    public lxe(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
+    @Override
+    public final boolean hasNext() {
+        if (!this.b) {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        ff5.o();
+        return null;
     }
 }

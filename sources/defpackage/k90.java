@@ -1,43 +1,19 @@
 package defpackage;
-public final class k90 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public w90 j;
-    public r90 k;
-    public o90 l;
-    public byte m;
+public final class k90 implements y68 {
+    public static final k90 a = new Object();
+    public static final jj4 b = jj4.c("platform");
+    public static final jj4 c = jj4.c("version");
+    public static final jj4 d = jj4.c("buildVersion");
+    public static final jj4 e = jj4.c("jailbroken");
 
-    public final l90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new l90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
-        }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        x43 x43Var = (x43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.e(b, ((gc0) x43Var).a);
+        gc0 gc0Var = (gc0) x43Var;
+        z68Var.a(c, gc0Var.b);
+        z68Var.a(d, gc0Var.c);
+        z68Var.d(e, gc0Var.d);
     }
 }

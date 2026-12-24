@@ -1,95 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
+import android.graphics.Rect;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class i3c extends ai9 {
-    public final Context c;
-    public final k3c d;
+import org.telegram.tgnet.tl.TL_iv;
+public final class i3c extends ve4 {
+    public final Rect o;
+    public final k3c p;
 
-    public i3c(k3c k3cVar, Context context) {
-        this.d = k3cVar;
-        this.c = context;
+    public i3c(k3c k3cVar, k3c k3cVar2) {
+        super(k3cVar2);
+        this.p = k3cVar;
+        this.o = new Rect();
     }
 
     @Override
-    public final boolean D(cj9 cj9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d.W0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return 0;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        BlendMode blendMode;
-        zb8 zb8Var = (zb8) cj9Var.a;
-        k3c k3cVar = this.d;
-        zb8Var.setPattern((TLRPC.TL_wallPaper) k3cVar.W0.get(i));
-        zb8Var.getImageReceiver().o1 = new PorterDuffColorFilter(k3cVar.l1, k3cVar.u1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (k3cVar.b == 1) {
-                int C0 = p0c.C0(p0c.Ae);
-                long j = k3cVar.w.l;
-                int i3 = (int) j;
-                if (i3 == 0) {
-                    if (j == 0) {
-                        i2 = C0;
+    public final int g(float f, float f2) {
+        int i;
+        k3c k3cVar = this.p;
+        int childCount = k3cVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            d3c e = k3cVar.e(i2);
+            int i3 = e.k;
+            if (i3 > 0 && (i = e.l) > 0) {
+                int i4 = e.p;
+                if (f >= i4 && f < i4 + i3) {
+                    int i5 = e.q;
+                    if (f2 >= i5 && f2 < i5 + i) {
+                        return i2;
                     }
-                } else {
-                    i2 = i3;
                 }
-            } else if (k3cVar.D1 instanceof kad) {
-                i2 = k3cVar.e1;
             }
-            if (i2 != 0 && k3cVar.n1 >= 0.0f) {
-                ImageReceiver imageReceiver = k3cVar.z0.getImageReceiver();
-                blendMode = BlendMode.SOFT_LIGHT;
-                imageReceiver.O(blendMode);
+        }
+        return Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final void h(ArrayList arrayList) {
+        k3c k3cVar = this.p;
+        int childCount = k3cVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            d3c e = k3cVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override
+    public final void l(int i, v4 v4Var) {
+        String str;
+        Rect rect = this.o;
+        if (i >= 0) {
+            k3c k3cVar = this.p;
+            if (i < k3cVar.getChildCount()) {
+                d3c e = k3cVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                c3c c3cVar = e.b;
+                if (c3cVar != null) {
+                    str = c3cVar.getText();
+                } else {
+                    str = null;
+                }
+                v4Var.o((str == null || str.length() == 0) ? " " : " ");
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell != null && pagetablecell.header) {
+                    v4Var.k(true);
+                    return;
+                }
                 return;
             }
-            zb8Var.getImageReceiver().O(null);
         }
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.J1;
-        h3c h3cVar = new h3c(this);
-        ?? mf0Var = new mf0(this.c);
-        mf0Var.H = new RectF();
-        int i3 = znc.t0;
-        mf0Var.K = i3;
-        mf0Var.setRoundRadius(bm.M(6.0f));
-        mf0Var.V = i2;
-        mf0Var.U = h3cVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(mf0Var, null);
-        mf0Var.I = radialProgress2;
-        radialProgress2.o(bm.M(30.0f), bm.M(30.0f), bm.M(70.0f), bm.M(70.0f));
-        mf0Var.R = new Paint(3);
-        mf0Var.T = ot3.q(i3).k();
-        mf0Var.setOutlineProvider(new sj((byte) 7));
-        mf0Var.setClipToOutline(true);
-        return new cj9(mf0Var);
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

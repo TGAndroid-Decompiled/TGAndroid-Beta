@@ -1,17 +1,8 @@
 package defpackage;
-public final class i3e implements m08 {
-    public static final i3e a = new Object();
+public final class i3e {
+    public final l3e a;
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public i3e(l3e l3eVar) {
+        this.a = l3eVar;
     }
 }

@@ -1,92 +1,19 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class jtd extends AbstractList implements s3e {
-    public boolean a = true;
-
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class jtd extends nsd {
     @Override
-    public final boolean add(Object obj) {
-        c();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        hed.b();
-    }
-
-    @Override
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ssd.b(parcel);
+            b((Bundle) ssd.a(parcel));
             return true;
         }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        return false;
     }
 
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        return super.remove(obj);
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
-    }
+    public abstract void b(Bundle bundle);
 }

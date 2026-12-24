@@ -1,40 +1,62 @@
 package defpackage;
 
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
-public final class p41 {
-    public final SharedMemory a;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class p41 extends Dialog {
+    public final o41 a;
+    public final WindowManager.LayoutParams b;
 
-    public p41(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
-    }
-
-    public static p41 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
+    public p41(Context context, f10 f10Var) {
+        super(context);
+        cn.T(getWindow());
+        o41 o41Var = new o41(this, context);
+        this.a = o41Var;
+        setContentView(o41Var, new ViewGroup.LayoutParams(-1, -1));
+        wg0 wg0Var = new wg0(this, (byte) 20);
+        WeakHashMap weakHashMap = m4d.a;
+        e4d.i(o41Var, wg0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            o41Var.setSystemUiVisibility(1792);
+        } else {
+            o41Var.setSystemUiVisibility(1280);
         }
+        o41Var.setTag(2131296353, new k00(f10Var, (byte) 4));
         try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new p41(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            rtd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
+            Window window = getWindow();
+            window.setWindowAnimations(2131755178);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
             }
-            return null;
+            window.setAttributes(attributes);
+            cn.m3(this, cn.B(l8c.v0(null, l8c.U6, false)) > 0.721f);
+        } catch (Exception unused) {
         }
     }
 
-    public static byte[] b(android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p41.b(android.os.Bundle):byte[]");
+    public static o41 a(Context context) {
+        return new p41(context, null).a;
+    }
+
+    @Override
+    public final void show() {
+        if (!cn.O1(getContext())) {
+            return;
+        }
+        super.show();
     }
 }

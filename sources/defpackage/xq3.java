@@ -1,64 +1,43 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.ui.PrivacyControlActivity;
-public final class xq3 implements mq3, kj5 {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_bots_getPopularAppBots;
+public final class xq3 {
     public final int a;
-    public final boolean b;
-    public final Object c;
+    public final uq3 b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public long f;
+    public String g;
+    public final ArrayList h = new ArrayList();
+    public boolean i = false;
 
-    public xq3(int i, Object obj, boolean z) {
-        this.c = obj;
+    public xq3(int i, uq3 uq3Var) {
         this.a = i;
-        this.b = z;
+        this.b = uq3Var;
     }
 
-    @Override
-    public final void a(float[] r11, long r12, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq3.a(float[], long, int):void");
-    }
-
-    @Override
-    public final void b(ArrayList arrayList, boolean z, boolean z2) {
-        char c;
-        PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
-        boolean[] zArr = privacyControlActivity.G;
-        int i = privacyControlActivity.V;
-        int i2 = this.a;
-        boolean z3 = this.b;
-        int i3 = 0;
-        boolean z4 = true;
-        if (i2 == i) {
-            privacyControlActivity.J = arrayList;
-            byte b = privacyControlActivity.K;
-            if (!z3 || !z2) {
-                z4 = false;
+    public final void a() {
+        if (!this.c && !this.e) {
+            this.c = true;
+            boolean z = this.d;
+            int i = this.a;
+            if (!z) {
+                wq3 wq3Var = new wq3(this, (byte) 0);
+                et7 a0 = et7.a0(i);
+                a0.a.b(new x33(this, a0, wq3Var, (byte) 5));
+                return;
             }
-            zArr[b] = z4;
-            while (i3 < privacyControlActivity.J.size()) {
-                privacyControlActivity.I.remove(privacyControlActivity.J.get(i3));
-                i3++;
+            TLMethod_bots_getPopularAppBots tLMethod_bots_getPopularAppBots = new TLMethod_bots_getPopularAppBots();
+            tLMethod_bots_getPopularAppBots.limit = 20;
+            String str = this.g;
+            if (str == null) {
+                str = "";
             }
-        } else {
-            boolean[] zArr2 = privacyControlActivity.F;
-            byte b2 = privacyControlActivity.K;
-            if (b2 == 2) {
-                c = 0;
-            } else {
-                c = 1;
-            }
-            zArr2[c] = z;
-            if (!z3 || !z2) {
-                z4 = false;
-            }
-            zArr[b2] = z4;
-            privacyControlActivity.I = arrayList;
-            while (i3 < privacyControlActivity.I.size()) {
-                privacyControlActivity.J.remove(privacyControlActivity.I.get(i3));
-                i3++;
-            }
+            tLMethod_bots_getPopularAppBots.offset = str;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_bots_getPopularAppBots, new ug(this, (byte) 18));
         }
-        privacyControlActivity.P0();
-        privacyControlActivity.a.f();
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
+public final class zb3 extends g2 {
+    public static final up4 e;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class zb3 extends tpa {
-    public final ac3 Q2;
-
-    public zb3(ac3 ac3Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = ac3Var;
+    static {
+        jg4 jg4Var = new jg4(zb3.class, "DataEntryUrlBox.java");
+        e = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        bm.h3(new qy2(this, kp6Var, i), 250L);
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        ds1.q(jg4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

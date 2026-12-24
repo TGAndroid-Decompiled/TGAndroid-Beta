@@ -1,259 +1,193 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public final class cza extends bd9 {
-    public int a1;
-    public int b1;
-    public int c1;
-    public Bitmap d1;
-    public final RLottieNative[] e1;
-    public final int[] f1;
-    public final int[] g1;
-    public final RLottieNative[] h1;
-    public final int[] i1;
-    public final int[] j1;
-    public boolean k1;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class cza extends hu0 {
+    public final a2b L;
 
-    public cza(String str, int i, int i2) {
-        super(str, i, i2);
-        this.e1 = new RLottieNative[5];
-        this.f1 = new int[5];
-        this.g1 = new int[5];
-        this.h1 = new RLottieNative[3];
-        this.i1 = new int[3];
-        this.j1 = new int[3];
-    }
-
-    public static int T(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 1) {
-            return 2;
-        }
-        if (i != 2) {
-            return 4;
-        }
-        return 3;
-    }
-
-    public final void S(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            RLottieNative[] rLottieNativeArr = this.e1;
-            if (i2 >= rLottieNativeArr.length) {
-                break;
-            }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.l0) {
-                    this.l0 = null;
-                }
-                this.e1[i2].d();
-                this.e1[i2] = null;
-            }
-            i2++;
-        }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.h1;
-            if (i < rLottieNativeArr2.length) {
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-                if (rLottieNative2 != null) {
-                    if (z && rLottieNative2 == this.T0) {
-                        this.T0 = null;
-                    }
-                    this.h1[i].d();
-                    this.h1[i] = null;
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+    public cza(a2b a2bVar, Context context, e eVar, long j) {
+        super(context, eVar, j);
+        this.L = a2bVar;
     }
 
     @Override
-    public final int e() {
-        if (this.k0) {
-            return 3;
-        }
-        if (this.l0 == null || (this.K == 2 && this.T0 == null)) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null) {
-                S(false);
-            }
-        }
-        if (this.l0 == null && this.T0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        E();
-    }
-
-    @Override
-    public final int x(Bitmap bitmap, boolean z) {
-        Runnable runnable;
-        boolean z2;
-        if (this.d1 == null) {
-            try {
-                this.d1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                zf4.g(th, true);
-                return 2;
-            }
-        }
-        int i = -1;
-        if (this.K == 1) {
-            int i2 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr = this.e1;
-                if (i2 >= rLottieNativeArr.length) {
-                    break;
-                }
-                RLottieNative rLottieNative = rLottieNativeArr[i2];
-                int i3 = this.g1[i2];
-                Bitmap bitmap2 = this.d1;
-                if (i2 == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                i = rLottieNative.c(i3, bitmap2, z2);
-                if (i2 != 0) {
-                    int[] iArr = this.g1;
-                    int i4 = iArr[i2] + 1;
-                    if (i4 < this.f1[i2]) {
-                        iArr[i2] = i4;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.O = false;
-                        if (this.T0 != null) {
-                            this.K = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
-            }
+    public final boolean c(fi7 fi7Var) {
+        char c;
+        a2b a2bVar = this.L;
+        SparseArray[] sparseArrayArr = a2bVar.S0;
+        if (fi7.E0(fi7Var.k) == a2bVar.c1) {
+            c = 0;
         } else {
-            if (this.W0) {
-                int i5 = 0;
-                while (true) {
-                    int[] iArr2 = this.j1;
-                    if (i5 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i5] = this.i1[i5] - 1;
-                    i5++;
-                }
-            }
-            if (this.k1) {
-                int[] iArr3 = this.g1;
-                int i6 = iArr3[0] + 1;
-                if (i6 < this.f1[0]) {
-                    iArr3[0] = i6;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.e1[0].c(Math.max(this.g1[0], 0), this.d1, true);
-            int i7 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.h1;
-                if (i7 >= rLottieNativeArr2.length) {
-                    break;
-                }
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
-                int i8 = this.j1[i7];
-                if (i8 < 0) {
-                    i8 = this.i1[i7] - 1;
-                }
-                rLottieNative2.c(i8, this.d1, false);
-                if (!this.O) {
-                    int[] iArr4 = this.j1;
-                    int i9 = iArr4[i7] + 1;
-                    if (i9 < this.i1[i7]) {
-                        iArr4[i7] = i9;
-                    } else {
-                        iArr4[i7] = -1;
-                    }
-                }
-                i7++;
-            }
-            int c = this.e1[4].c(this.g1[4], this.d1, false);
-            int[] iArr5 = this.g1;
-            int i10 = iArr5[4] + 1;
-            if (i10 < this.f1[4]) {
-                iArr5[4] = i10;
-            }
-            int[] iArr6 = this.j1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.O = true;
-                this.N++;
-            }
-            int i11 = this.a1;
-            int i12 = this.c1;
-            if (i11 == i12 && i12 == this.b1) {
-                if (this.j1[0] == this.i1[0] - 100) {
-                    this.k1 = true;
-                    if (i11 == 5) {
-                        WeakReference weakReference = this.I;
-                        if (weakReference == null) {
-                            runnable = null;
-                        } else {
-                            runnable = (Runnable) weakReference.get();
-                        }
-                        if (runnable != null) {
-                            bm.g3(runnable);
-                        }
-                    }
-                }
+            c = 1;
+        }
+        if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e(fi7 fi7Var) {
+        char c;
+        int i;
+        int i2;
+        a2b a2bVar = this.L;
+        ArrayList arrayList = a2bVar.E0;
+        SparseArray[] sparseArrayArr = a2bVar.S0;
+        if (fi7Var != null) {
+            if (fi7.E0(fi7Var.k) == a2bVar.c1) {
+                c = 0;
             } else {
-                this.g1[0] = -1;
+                c = 1;
             }
-            i = c;
+            if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) < 0) {
+                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
+                    sparseArrayArr[c].put(fi7Var.i1(), fi7Var);
+                    if (!fi7Var.s(null, false)) {
+                        a2bVar.T0++;
+                    }
+                    if (!a2bVar.r1) {
+                        cn.x1(a2bVar.k1.getParentActivity().getCurrentFocus());
+                        t7 t7Var = a2bVar.c0;
+                        int i3 = 8;
+                        if (a2bVar.T0 == 0) {
+                            i = 0;
+                        } else {
+                            i = 8;
+                        }
+                        t7Var.setVisibility(i);
+                        t7 t7Var2 = a2bVar.l0;
+                        if (t7Var2 != null) {
+                            if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
+                                i2 = 0;
+                            } else {
+                                i2 = 8;
+                            }
+                            t7Var2.setVisibility(i2);
+                        }
+                        t7 t7Var3 = a2bVar.m0;
+                        if (t7Var3 != null) {
+                            t7Var3.setVisibility(8);
+                        }
+                        t7 t7Var4 = a2bVar.n0;
+                        if (t7Var4 != null) {
+                            t7Var4.setVisibility(8);
+                        }
+                        t7 t7Var5 = a2bVar.k0;
+                        if (t7Var5 != null) {
+                            if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
+                                i3 = 0;
+                            }
+                            t7Var5.setVisibility(i3);
+                        }
+                        a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
+                        AnimatorSet animatorSet = new AnimatorSet();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            View view = (View) arrayList.get(i4);
+                            cn.y(view);
+                            arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.1f, 1.0f));
+                        }
+                        animatorSet.playTogether(arrayList2);
+                        animatorSet.setDuration(250L);
+                        animatorSet.start();
+                        a2bVar.U0 = false;
+                        a2bVar.r1(true);
+                    } else {
+                        a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                    }
+                    j();
+                    return true;
+                }
+            }
         }
-        if (i < 0) {
-            return 2;
-        }
-        Utilities.copyBitmaps(this.d1, bitmap);
-        return 1;
+        return false;
     }
 
     @Override
-    public final void y(boolean z) {
-        this.j0 = false;
-        this.k0 = true;
-        i();
-        g();
-        if (!this.X0 && !this.U0) {
-            if (this.Q == null) {
-                S(true);
-                A();
-                return;
+    public final boolean g(fi7 fi7Var) {
+        char c;
+        int i;
+        int i2;
+        a2b a2bVar = this.L;
+        ArrayList arrayList = a2bVar.E0;
+        SparseArray[] sparseArrayArr = a2bVar.S0;
+        if (fi7Var != null) {
+            if (fi7.E0(fi7Var.k) == a2bVar.c1) {
+                c = 0;
+            } else {
+                c = 1;
             }
-            this.W = true;
-            return;
+            if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) >= 0) {
+                sparseArrayArr[c].remove(fi7Var.i1());
+                if (!fi7Var.s(null, false)) {
+                    a2bVar.T0--;
+                }
+                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
+                    cn.x1(a2bVar.k1.getParentActivity().getCurrentFocus());
+                    sparseArrayArr[0].clear();
+                    sparseArrayArr[1].clear();
+                    t7 t7Var = a2bVar.c0;
+                    int i3 = 8;
+                    if (a2bVar.T0 == 0) {
+                        i = 0;
+                    } else {
+                        i = 8;
+                    }
+                    t7Var.setVisibility(i);
+                    t7 t7Var2 = a2bVar.l0;
+                    if (t7Var2 != null) {
+                        if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
+                            i2 = 0;
+                        } else {
+                            i2 = 8;
+                        }
+                        t7Var2.setVisibility(i2);
+                    }
+                    t7 t7Var3 = a2bVar.m0;
+                    if (t7Var3 != null) {
+                        t7Var3.setVisibility(8);
+                    }
+                    t7 t7Var4 = a2bVar.n0;
+                    if (t7Var4 != null) {
+                        t7Var4.setVisibility(8);
+                    }
+                    t7 t7Var5 = a2bVar.k0;
+                    if (t7Var5 != null) {
+                        if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
+                            i3 = 0;
+                        }
+                        t7Var5.setVisibility(i3);
+                    }
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        View view = (View) arrayList.get(i4);
+                        cn.y(view);
+                        arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.1f));
+                    }
+                    animatorSet.playTogether(arrayList2);
+                    animatorSet.setDuration(250L);
+                    animatorSet.start();
+                    a2bVar.U0 = false;
+                    cn.h3(new fka(this, (byte) 16), 20L);
+                } else {
+                    a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                }
+                j();
+                return true;
+            }
         }
-        this.V0 = true;
+        return false;
     }
 
     @Override
-    public final void d() {
+    public final int getStartedTrackingX() {
+        return this.L.o1;
     }
 }

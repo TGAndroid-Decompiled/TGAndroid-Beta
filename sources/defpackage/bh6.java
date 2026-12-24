@@ -1,48 +1,65 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class bh6 implements RequestDelegate {
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class bh6 implements Runnable {
     public final byte a;
-    public final eh6 b;
+    public final rh6 b;
 
-    public bh6(eh6 eh6Var, byte b) {
+    public bh6(rh6 rh6Var, byte b) {
         this.a = b;
-        this.b = eh6Var;
+        this.b = rh6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        String G;
         byte b = this.a;
-        eh6 eh6Var = this.b;
+        rh6 rh6Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    pk7.u1(eh6Var.e).b4((TLRPC.Updates) tLObject, false);
+                if (LaunchActivity.R() != null) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    rh6Var.E2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
                     return;
                 }
                 return;
             case 1:
-                bm.g3(new sz5(this.b, tLObject, tL_error, false, (byte) 18));
+                rh6Var.r2.h(rh6Var.V1, false);
+                rh6Var.g1();
                 return;
             case 2:
-                int i = eh6Var.e;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pk7.u1(i).m4(updates.users, false);
-                    pk7.u1(i).f4(updates.chats, false);
-                    pk7.u1(i).b4(updates, false);
-                    return;
-                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                    bm.g3(new ch6(eh6Var, (byte) 7));
-                    return;
-                } else {
+                HashSet hashSet = rh6Var.s2;
+                d61 Y = d61.Y();
+                if (Y != null) {
+                    if (hashSet.size() == 1) {
+                        G = xo6.a0(null, null, 2131748782, j03.p((TLRPC.User) hashSet.iterator().next()));
+                    } else {
+                        G = xo6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size()));
+                    }
+                    y50.w(G, Y, 2131624361, 36);
                     return;
                 }
+                return;
+            case 3:
+                f81 f81Var = rh6Var.M2;
+                TLRPC.ChatFull O0 = pq7.v1(rh6Var.a).O0(-rh6Var.U1);
+                f81Var.c(Math.max(O0.boosts_unrestrict - O0.boosts_applied, 0), false);
+                return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    pk7.u1(eh6Var.e).b4((TLRPC.Updates) tLObject, false);
+                if (hh2.N(rh6Var.a1())) {
+                    if (rh6Var.y2.getParent() != null) {
+                        ((ViewGroup) rh6Var.y2.getParent()).removeView(rh6Var.y2);
+                    }
+                    wb wbVar = rh6Var.F2;
+                    if (wbVar != null && wbVar.getParent() != null) {
+                        ((ViewGroup) rh6Var.F2.getParent()).removeView(rh6Var.F2);
+                    }
+                    rh6Var.m1.setPadding(0, 0, 0, 0);
                     return;
                 }
                 return;

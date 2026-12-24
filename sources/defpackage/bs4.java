@@ -1,18 +1,51 @@
 package defpackage;
-public final class bs4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
 
-    public bs4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class bs4 {
+    public static xr4 a;
+
+    public static defpackage.hk0 a(android.content.Context r8, defpackage.tzc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bs4.a(android.content.Context, tzc):hk0");
+    }
+
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+                    }
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return -1;
+        }
     }
 }

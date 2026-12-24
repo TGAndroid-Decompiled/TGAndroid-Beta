@@ -1,47 +1,43 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-import android.view.View;
-import org.telegram.messenger.Utilities;
 public final class wv9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+    public static final wv9 a;
+    public static final wv9 b;
+    public static final wv9 c;
+    public static final wv9 d;
+    public static final wv9 e;
+    public static final wv9 f;
+    public static final wv9[] h;
+    wv9 EF0;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    static {
+        Enum r0 = new Enum("OTHER", 0);
+        Enum r1 = new Enum("ORIENTATION", 1);
+        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
+        a = r3;
+        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
+        b = r5;
+        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
+        c = r7;
+        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
+        Enum r11 = new Enum("ISSUE_NUMBER", 6);
+        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
+        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
+        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
+        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
+        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = r6;
+        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
+        e = r8;
+        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
+        f = r10;
+        h = new wv9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
-            return true;
-        }
-        return false;
+    public static wv9 valueOf(String str) {
+        return (wv9) Enum.valueOf(wv9.class, str);
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(a73.j);
-            this.f.addUpdateListener(new fl(this, view, (byte) 29));
-            this.f.addListener(new sa8((Object) this, (Object) view, (byte) 12));
-            this.f.start();
-        }
+    public static wv9[] values() {
+        return (wv9[]) h.clone();
     }
 }

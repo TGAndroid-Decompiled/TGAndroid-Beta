@@ -1,41 +1,17 @@
 package defpackage;
-public final class tof extends xxf {
-    private static final tof zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private fyf zzh = tzf.d;
-    private String zzk = "";
+public final class tof implements y68 {
+    public static final tof a = new Object();
 
     static {
-        tof tofVar = new tof();
-        zzb = tofVar;
-        xxf.e(tof.class, tofVar);
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
     @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new tof();
-            }
-            return new uzf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", qof.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

@@ -1,35 +1,13 @@
 package defpackage;
+public final class p61 implements m15 {
+    public final byte a;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
-public final class p61 implements ByteChannel {
-    public ByteBuffer a;
-
-    @Override
-    public final boolean isOpen() {
-        return true;
+    public p61(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
-        }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
-    }
-
-    @Override
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
-    }
-
-    @Override
-    public final void close() {
+    public final java.lang.Object apply(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p61.apply(java.lang.Object):java.lang.Object");
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class jle implements m08 {
-    public static final jle a = new Object();
+public final class jle {
+    public final zke a;
+    public final Integer b;
+    public final qvf c;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public jle(g5e g5eVar) {
+        this.a = (zke) g5eVar.b;
+        this.b = (Integer) g5eVar.c;
+        this.c = (qvf) g5eVar.d;
     }
 }

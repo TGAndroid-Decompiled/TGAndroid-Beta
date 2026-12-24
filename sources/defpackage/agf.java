@@ -1,20 +1,17 @@
 package defpackage;
-public interface agf {
-    boolean a(Object obj);
+public final class agf implements y68 {
+    public static final agf a = new Object();
 
-    void b(Object obj);
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
-
-    void d(q6f q6fVar, q6f q6fVar2);
-
-    boolean e(q6f q6fVar, q6f q6fVar2);
-
-    int f(q6f q6fVar);
-
-    void g(Object obj, dgd dgdVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

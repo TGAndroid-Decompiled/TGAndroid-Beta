@@ -1,32 +1,40 @@
 package defpackage;
-public final class ybf implements gdf {
-    public gdf[] a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (gdf gdfVar : this.a) {
-            if (gdfVar.zza(cls)) {
-                return true;
+import java.util.concurrent.Future;
+public abstract class ybf {
+    public static Object a(Future future) {
+        Object obj;
+        alf.s(future.isDone(), "Future was expected to be done: %s", future);
+        boolean z = false;
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
             }
         }
-        return false;
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
     }
 
-    @Override
-    public final vff zzb(Class cls) {
-        gdf[] gdfVarArr;
-        String str;
-        for (gdf gdfVar : this.a) {
-            if (gdfVar.zza(cls)) {
-                return gdfVar.zzb(cls);
-            }
+    public static p06 b(Exception exc) {
+        ?? obj = new Object();
+        obj.m(exc);
+        return obj;
+    }
+
+    public static q06 c(Object obj) {
+        if (obj == null) {
+            return q06.b;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        return new q06(obj);
     }
 }

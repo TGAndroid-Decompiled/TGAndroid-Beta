@@ -1,96 +1,89 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class t55 implements x55 {
-    public static final nm4 s = new nm4((byte) 22);
-    public final Paint a;
-    public final r55 b;
-    public final jj2 c;
-    public s55 d;
-    public BitmapShader e;
-    public Bitmap f;
-    public int h;
-    public int n;
-    public Bitmap r;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public abstract class t55 extends to9 {
+    public final h8c c;
+    public boolean d;
+    public e e;
+    public TLRPC.TL_payments_checkedGiftCode f;
+    public String h;
+    public zz0 n;
 
-    public t55() {
-        Paint paint = new Paint(3);
-        this.a = paint;
-        this.b = new r55();
-        this.c = new jj2((byte) 3);
-        this.d = s;
-        paint.setFilterBitmap(true);
-    }
-
-    public final Matrix a() {
-        Bitmap bitmap = this.f;
-        r55 r55Var = this.b;
-        Matrix matrix = r55Var.a;
-        if (bitmap == null) {
-            matrix.reset();
-            return matrix;
-        }
-        return r55Var.a(this.d, bitmap, this.h, this.n);
-    }
-
-    public final void b(Bitmap bitmap) {
-        if (this.f != bitmap) {
-            this.f = bitmap;
-            Paint paint = this.a;
-            paint.setShader(null);
-            this.e = null;
-            if (bitmap != null) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            }
-        }
-    }
-
-    public final void c(Matrix matrix) {
-        jj2 jj2Var = this.c;
-        ((Matrix) jj2Var.c).set(matrix);
-        jj2Var.b++;
-        this.d = jj2Var;
+    public t55(h8c h8cVar) {
+        this.c = h8cVar;
     }
 
     @Override
-    public final void d(Paint paint, float f, float f2, float f3, float f4, float f5) {
-        q55 q55Var;
-        Bitmap bitmap = this.f;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            if ((paint.getShader() instanceof q55) && ((q55) paint.getShader()).a == this.f) {
-                q55Var = (q55) paint.getShader();
+    public final boolean D(vp9 vp9Var) {
+        return false;
+    }
+
+    public abstract void E();
+
+    public abstract void F(TLObject tLObject);
+
+    @Override
+    public final int b() {
+        return 5;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            if (i == 3) {
+                return 3;
+            }
+            if (i == 4) {
+                return 4;
+            }
+            return 5;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.vp9 r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t55.t(vp9, int):void");
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View ri6Var;
+        Context context = viewGroup.getContext();
+        h8c h8cVar = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            ri6Var = new wr5(context, h8cVar);
+                        } else {
+                            ri6Var = new View(context);
+                        }
+                    } else {
+                        ri6Var = new p8(context, h8cVar);
+                        ri6Var.setPadding(0, 0, 0, cn.M(14.0f));
+                    }
+                } else {
+                    ri6Var = new r5c(context, h8cVar);
+                }
             } else {
-                q55Var = new q55(this.f);
+                ri6Var = new s2c(context, h8cVar);
             }
-            Matrix matrix = q55Var.c;
-            matrix.set(q55Var.b.a(this.d, this.f, f, f2));
-            matrix.postTranslate(-f3, -f4);
-            q55Var.setLocalMatrix(matrix);
-            paint.setShader(q55Var);
-            paint.setFilterBitmap(true);
-            paint.setColor(-16777216);
-            paint.setAlpha(ho4.d(f5, 255));
-            return;
+        } else {
+            ri6Var = new ri6(context, h8cVar);
         }
-        paint.setShader(null);
-        paint.setColor(0);
-    }
-
-    @Override
-    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.f;
-        if (bitmap != null && !bitmap.isRecycled() && (bitmapShader = this.e) != null) {
-            bitmapShader.setLocalMatrix(a());
-            canvas.drawRect(f, f2, f3, f4, this.a);
-        }
+        return yz6.g(ri6Var, ri6Var, -1, -2);
     }
 }

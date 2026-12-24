@@ -1,65 +1,65 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class hza implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final fza d;
+import android.content.Context;
+import android.widget.ImageView;
+public final class hza extends w0b {
+    public final a2b U;
 
-    public hza(fza fzaVar) {
-        this.d = fzaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
+    public hza(a2b a2bVar, Context context) {
+        super(context);
+        this.U = a2bVar;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        fza fzaVar = this.d;
-        if (i < fzaVar.a.size() || (!fzaVar.b.isEmpty() && a().hasNext())) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        fza fzaVar = this.d;
-        if (i < fzaVar.a.size()) {
-            return (Map.Entry) fzaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
-    }
-
-    @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = fza.f;
-            fza fzaVar = this.d;
-            fzaVar.c();
-            if (this.a < fzaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                fzaVar.i(i2);
-                return;
+    public final void setTranslationX(float f) {
+        w0b w0bVar;
+        int i;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        a2b a2bVar = this.U;
+        w0b[] w0bVarArr = a2bVar.b0;
+        if (w0bVarArr[0] == this) {
+            float f2 = translationX - f;
+            ka5 ka5Var = a2bVar.W1;
+            if (ka5Var != null) {
+                float f3 = a2bVar.X1 + f2;
+                a2bVar.X1 = f3;
+                int i2 = (int) f3;
+                if (i2 != 0) {
+                    a2bVar.X1 = f3 - i2;
+                    ka5Var.h(i2, 0);
+                }
             }
-            a().remove();
-            return;
         }
-        cub.b("remove() was called before next()");
+        if (a2bVar.Z0 && (w0bVar = w0bVarArr[0]) == this) {
+            float abs = Math.abs(w0bVar.getTranslationX()) / w0bVarArr[0].getMeasuredWidth();
+            a2bVar.m1(abs, w0bVarArr[1].y);
+            if (a2bVar.q()) {
+                byte b = a2bVar.o0;
+                if (b == 2) {
+                    a2bVar.f0 = 1.0f - abs;
+                } else if (b == 1) {
+                    a2bVar.f0 = abs;
+                }
+                a2bVar.P1(abs);
+                float V = a2bVar.V(abs);
+                a2bVar.g0 = V;
+                ImageView imageView = a2bVar.i0;
+                if (V != 0.0f && a2bVar.q() && !a2bVar.n0()) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                imageView.setVisibility(i);
+            } else {
+                a2bVar.f0 = 0.0f;
+            }
+            a2bVar.L1(false);
+        }
+        a2bVar.C();
+        jq3 jq3Var = a2bVar.G0;
+        if (jq3Var != null) {
+            jq3Var.setTranslationY(a2bVar.B1);
+        }
     }
 }

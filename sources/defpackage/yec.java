@@ -1,45 +1,41 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
-public final class yec {
-    public static final String c;
-    public static final String d;
-    public final sec a;
-    public final lv5 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum yec implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<yec> CREATOR = new d2e((byte) 8);
+    public final String a;
 
-    static {
-        String str = spc.a;
-        c = "0";
-        d = "1";
+    yec(String str) {
+        this.a = str;
     }
 
-    public yec(sec secVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= secVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = secVar;
-        this.b = lv5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yec.class == obj.getClass()) {
-            yec yecVar = (yec) obj;
-            if (this.a.equals(yecVar.a) && this.b.equals(yecVar.b)) {
-                return true;
+    public static yec a(String str) {
+        yec[] values;
+        for (yec yecVar : values()) {
+            if (str.equals(yecVar.a)) {
+                return yecVar;
             }
         }
-        return false;
+        throw new Exception(yz6.m("TokenBindingStatus ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public yec(sec secVar, int i) {
-        this(secVar, lv5.u(Integer.valueOf(i)));
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

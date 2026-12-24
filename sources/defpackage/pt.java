@@ -1,116 +1,79 @@
 package defpackage;
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class pt extends nxa implements Map, j$.util.Map {
-    public lt d;
-    public nt e;
-    public jt f;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class pt extends LinearLayout implements e8c {
+    public static final int h = 0;
+    public Paint a;
+    public Paint b;
+    public ot c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = l8c.v0(null, l8c.A6, false);
+        int i = l8c.C6;
+        textView.setTextColor(or2.f(f, v0, l8c.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(or2.f(f, or2.p(l8c.v0(null, l8c.G6, false), 63), l8c.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, cn.M(cn.V1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override
-    public final Set entrySet() {
-        lt ltVar = this.d;
-        if (ltVar == null) {
-            lt ltVar2 = new lt(this, (byte) 0);
-            this.d = ltVar2;
-            return ltVar2;
+    public final void b(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return ltVar;
-    }
-
-    @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        for (Object obj : collection) {
-            if (!super.containsKey(obj)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        for (Object obj : collection) {
-            super.remove(obj);
-        }
-        if (i != this.c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        nt ntVar = this.e;
-        if (ntVar == null) {
-            nt ntVar2 = new nt(this);
-            this.e = ntVar2;
-            return ntVar2;
-        }
-        return ntVar;
-    }
-
-    @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c == i) {
-            for (Map.Entry entry : map.entrySet()) {
-                put(entry.getKey(), entry.getValue());
-            }
+        float f2 = this.e;
+        if (f == f2 && z2) {
             return;
         }
-        vg.b();
-    }
-
-    @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override
-    public final Collection values() {
-        jt jtVar = this.f;
-        if (jtVar == null) {
-            jt jtVar2 = new jt(this);
-            this.f = jtVar2;
-            return jtVar2;
+        if (z2) {
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+            duration.setInterpolator(zz3.e);
+            duration.addUpdateListener(new f0(this, (byte) 8));
+            duration.start();
+            return;
         }
-        return jtVar;
+        a(f);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cn.P;
+        ot otVar = this.c;
+        rectF.set(otVar.getLeft() + strokeWidth, otVar.getTop() + strokeWidth, otVar.getRight() - strokeWidth, otVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), paint);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f && this.d != null) {
+                a(this.e);
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

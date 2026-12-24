@@ -1,34 +1,76 @@
 package defpackage;
 
-import android.util.Log;
-public final class uqd extends lpd {
-    public final byte i;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class uqd extends bsf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public uqd(on9 on9Var, String str, Object obj, byte b) {
-        super(on9Var, str, obj);
-        this.i = b;
+    public uqd(Window window, eg9 eg9Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (s0g.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (s0g.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override
+    public final void e(boolean z) {
+        if (z) {
+            h(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        i(8192);
+        this.a.setSystemBarsAppearance(0, 8);
+    }
+
+    @Override
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
+    }
+
+    @Override
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

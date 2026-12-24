@@ -1,246 +1,302 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public abstract class nkc {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
-    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class nkc extends cm3 {
+    public boolean d5;
+    public int e5;
+    public TLRPC.TL_forumTopic f5;
+    public rn g5;
+    public Drawable h5;
+    public boolean i5;
+    public boolean j5;
+    public boolean k5;
+    public Boolean l5;
+    public float m5;
+    public ValueAnimator n5;
+    public final qkc o5;
 
-    public static void a(int i2, Object obj) {
-        if (obj != null && !g(i2, obj)) {
-            ClassCastException classCastException = new ClassCastException(ho4.x(obj.getClass().getName(), " cannot be cast to ", nu9.k(i2, "kotlin.jvm.functions.Function")));
-            ry5.d(classCastException, nkc.class.getName());
-            throw classCastException;
-        }
-    }
-
-    public static int b(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nkc.b(byte[]):int");
-    }
-
-    public static int c(int i2) {
-        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
-            if (i2 != 1683496997 && i2 != 622876772) {
-                if (i2 != 1078008818 && i2 != -233094848) {
-                    if (i2 != 1908687592 && i2 != -398277519) {
-                        return 0;
-                    }
-                    return 4;
-                }
-                return 3;
-            }
-            return 2;
-        }
-        return 1;
-    }
-
-    public static jf1 d(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
-            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-            byte b3 = copyOf[0];
-            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                    byte b4 = copyOf[i2];
-                    int i3 = i2 + 1;
-                    copyOf[i2] = copyOf[i3];
-                    copyOf[i3] = b4;
-                }
-            }
-            jf1 jf1Var = new jf1(copyOf.length, copyOf);
-            if (copyOf[0] == 31) {
-                jf1 jf1Var2 = new jf1(copyOf.length, copyOf);
-                while (jf1Var2.b() >= 16) {
-                    jf1Var2.n(2);
-                    int f2 = jf1Var2.f(14) & 16383;
-                    int min = Math.min(8 - jf1Var.d, 14);
-                    int i4 = jf1Var.d;
-                    int i5 = (8 - i4) - min;
-                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = jf1Var.b;
-                    int i7 = jf1Var.c;
-                    byte b5 = (byte) (bArr3[i7] & i6);
-                    bArr3[i7] = b5;
-                    int i8 = 14 - min;
-                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                    int i9 = i7 + 1;
-                    while (true) {
-                        bArr2 = jf1Var.b;
-                        if (i8 > 8) {
-                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                            i8 -= 8;
-                            i9++;
-                        }
-                    }
-                    int i10 = 8 - i8;
-                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                    bArr2[i9] = b6;
-                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    jf1Var.n(14);
-                    jf1Var.a();
-                }
-            }
-            jf1Var.j(copyOf.length, copyOf);
-            return jf1Var;
-        }
-        return new jf1(bArr.length, bArr);
-    }
-
-    public static int e(int i2) {
-        int i3;
-        if ((i2 & 1) != 0) {
-            i3 = 1;
+    public nkc(qkc qkcVar, Context context, boolean z) {
+        super(context, z);
+        byte b;
+        this.o5 = qkcVar;
+        this.e5 = -1;
+        this.x = false;
+        if (qkcVar.isInPreviewMode()) {
+            b = 11;
         } else {
-            i3 = 0;
+            b = 50;
         }
-        if ((i2 & 2) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4096) != 0) {
-            i3++;
-        }
-        if ((i2 & 8192) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 16384) != 0) {
-            i3++;
-        }
-        if ((i2 & 32768) != 0) {
-            return i3 + 2;
-        }
-        return i3;
+        this.L = b;
+        this.a0 = 24.0f;
+        this.M = (byte) 64;
+        this.N = (byte) 76;
+        this.q1 = true;
     }
 
-    public static boolean f(String str) {
-        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
-            return false;
-        }
-        return true;
+    @Override
+    public final boolean I() {
+        return this.k5;
     }
 
-    public static boolean g(int i2, Object obj) {
-        int i3;
-        if (obj instanceof pw4) {
-            if (obj instanceof yw4) {
-                i3 = ((yw4) obj).getArity();
-            } else if (obj instanceof yv4) {
-                i3 = 0;
-            } else if (obj instanceof aw4) {
-                i3 = 1;
-            } else if (obj instanceof ow4) {
-                i3 = 2;
-            } else if (obj instanceof qw4) {
-                i3 = 3;
+    public final void l0() {
+        Drawable drawable = this.h5;
+        boolean z = drawable instanceof ox4;
+        qkc qkcVar = this.o5;
+        if (z) {
+            ((ox4) drawable).a(or2.f(this.m5, qkcVar.getThemedColor(l8c.L9), qkcVar.getThemedColor(l8c.F7)));
+        }
+        Drawable[] drawableArr = this.k0;
+        if (drawableArr != null) {
+            Drawable drawable2 = drawableArr[0];
+            if (drawable2 instanceof ox4) {
+                ((ox4) drawable2).a(or2.f(this.m5, qkcVar.getThemedColor(l8c.L9), qkcVar.getThemedColor(l8c.F7)));
+            }
+        }
+        invalidate();
+    }
+
+    public final void m0(boolean z) {
+        boolean z2;
+        if (this.l5 == null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        ValueAnimator valueAnimator = this.n5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n5 = null;
+        }
+        this.l5 = Boolean.valueOf(z);
+        float f = 0.0f;
+        if (z2) {
+            float f2 = this.m5;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.n5 = ofFloat;
+            ofFloat.addUpdateListener(new usb(this, (byte) 13));
+            this.n5.setInterpolator(m93.g);
+            this.n5.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.m5 = f;
+        l0();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.i5 = true;
+        rn rnVar = this.g5;
+        if (rnVar != null) {
+            rnVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.i5 = false;
+        rn rnVar = this.g5;
+        if (rnVar != null) {
+            rnVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        xf9 xf9Var;
+        int M;
+        cb cbVar;
+        qkc qkcVar = this.o5;
+        if (qkcVar.getMessagesController().E2(-qkcVar.a)) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (this.n0 && (cbVar = this.t2) != null) {
+            f = cbVar.getProgress() * cn.M(30.0f);
+        } else {
+            f = 0.0f;
+        }
+        this.I3 = f;
+        canvas.save();
+        float f2 = this.I3;
+        int i = -cn.M(4.0f);
+        this.H3 = i;
+        canvas.translate(f2, i);
+        canvas.drawColor(qkcVar.getThemedColor(l8c.X5));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(this.z1, 0.0f);
+        if (this.d5) {
+            if (this.w2) {
+                M = 0;
             } else {
-                i3 = -1;
+                M = cn.M(this.L);
             }
-            if (i3 == i2) {
-                return true;
+            boolean z = xo6.a0;
+            float f3 = this.z1;
+            if (z) {
+                canvas.drawLine(0.0f - f3, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, l8c.h0);
+            } else {
+                canvas.drawLine(M - f3, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, l8c.h0);
             }
         }
-        return false;
-    }
-
-    public static defpackage.av3 h(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nkc.h(byte[]):av3");
-    }
-
-    public static int i(jf1 jf1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && jf1Var.e(); i3++) {
-            i2++;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return jf1Var.f(iArr[i2]) + i4;
-    }
-
-    public static is4 j(ab4 ab4Var, int i2, is4 is4Var) {
-        int i3;
-        m88 m88Var = new m88(i2);
-        if (ab4Var.d(m88Var.a, 0, i2, true)) {
-            ab4Var.i();
-            int i4 = m88Var.i();
-            if (c(i4) == 1) {
-                if (m88Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    m88Var.k(0, 10, bArr);
-                    int b2 = b(bArr);
-                    if (b2 > 0 && m88Var.c >= b2 + 4) {
-                        m88Var.N(b2);
-                        i4 = m88Var.i();
-                    }
-                }
-            }
-            if (c(i4) == 2 && m88Var.a() >= 7) {
-                int i5 = m88Var.b;
-                byte[] bArr2 = new byte[7];
-                m88Var.k(0, 7, bArr2);
-                m88Var.N(i5);
-                jf1 d2 = d(bArr2);
-                d2.n(42);
-                if (d2.e()) {
-                    i3 = 12;
+        if ((!this.j5 || (xf9Var = this.h2) == null || xf9Var.C != 0.0f) && (this.g5 != null || this.h5 != null)) {
+            int M2 = cn.M(10.0f);
+            int M3 = cn.M(10.0f);
+            int M4 = cn.M(28.0f);
+            rn rnVar = this.g5;
+            boolean z2 = xo6.a0;
+            if (rnVar != null) {
+                if (z2) {
+                    rnVar.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
                 } else {
-                    i3 = 8;
+                    rnVar.setBounds(M2, M3, M2 + M4, M4 + M3);
                 }
-                int f2 = d2.f(i3) + 1;
-                if (f2 > 0 && m88Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    m88Var.k(0, f2, bArr3);
-                    String str = h(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(is4Var.t, str)) {
-                        return is4Var;
-                    }
-                    hs4 a2 = is4Var.a();
-                    a2.s = yn7.n(str);
-                    return new is4(a2);
+                this.g5.draw(canvas);
+            } else {
+                Drawable drawable = this.h5;
+                if (z2) {
+                    drawable.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    drawable.setBounds(M2, M3, M2 + M4, M4 + M3);
                 }
+                this.h5.draw(canvas);
             }
         }
-        return is4Var;
+        canvas.restore();
+    }
+
+    public void setAnimatedEmojiDrawable(rn rnVar) {
+        rn rnVar2 = this.g5;
+        if (rnVar2 != rnVar) {
+            if (rnVar2 != null && this.i5) {
+                rnVar2.o(this);
+            }
+            if (rnVar != null) {
+                rnVar.setColorFilter(l8c.p3);
+            }
+            this.g5 = rnVar;
+            if (rnVar != null && this.i5) {
+                rnVar.b(this);
+            }
+        }
+    }
+
+    public void setForumIcon(Drawable drawable) {
+        this.h5 = drawable;
+    }
+
+    public void setTopicIcon(TLRPC.TL_forumTopic tL_forumTopic) {
+        boolean z;
+        boolean z2;
+        int i;
+        int i2;
+        boolean z3;
+        this.f5 = tL_forumTopic;
+        boolean z4 = false;
+        if (tL_forumTopic != null && tL_forumTopic.closed) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.k5 = z;
+        if (this.n0) {
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            m0(z3);
+        }
+        if (tL_forumTopic != null && tL_forumTopic.id == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.j5 = z2;
+        qkc qkcVar = this.o5;
+        if (tL_forumTopic != null && this != qkcVar.g1) {
+            if (tL_forumTopic.hidden) {
+                this.O1 = true;
+                this.P1 = l8c.X8;
+                this.Q1 = l8c.W8;
+                this.R1 = "Unhide";
+                this.S1 = 2131743330;
+                this.T1 = l8c.w1;
+            } else {
+                this.O1 = true;
+                this.P1 = l8c.W8;
+                this.Q1 = l8c.X8;
+                this.R1 = "Hide";
+                this.S1 = 2131748964;
+                this.T1 = l8c.v1;
+            }
+            invalidate();
+        }
+        if (this.n0) {
+            return;
+        }
+        if (tL_forumTopic != null) {
+            if (tL_forumTopic.id == 1) {
+                setAnimatedEmojiDrawable(null);
+                setForumIcon(px4.c(getContext(), 1.0f, qkcVar.getThemedColor(l8c.ld), false));
+            } else if (tL_forumTopic.icon_emoji_id != 0) {
+                setForumIcon(null);
+                rn rnVar = this.g5;
+                if (rnVar == null || rnVar.h() != tL_forumTopic.icon_emoji_id) {
+                    if (qkcVar.y0) {
+                        i = 13;
+                    } else {
+                        i = 10;
+                    }
+                    i2 = ((e) qkcVar).currentAccount;
+                    setAnimatedEmojiDrawable(new rn(i, i2, tL_forumTopic.icon_emoji_id));
+                }
+            }
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z4 = true;
+            }
+            m0(z4);
+            v();
+        }
+        setAnimatedEmojiDrawable(null);
+        setForumIcon(px4.e(tL_forumTopic));
+        if (tL_forumTopic != null) {
+            z4 = true;
+        }
+        m0(z4);
+        v();
+    }
+
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            if (this.l5 != null) {
+                l0();
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void v() {
+        super.v();
+        l0();
     }
 }

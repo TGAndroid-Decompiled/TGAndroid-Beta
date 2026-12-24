@@ -1,26 +1,14 @@
 package defpackage;
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class pdf {
-    public static int a(int i, int i2, int i3) {
-        return (n2f.m(i) * i2) + i3;
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        return n2f.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return jxf.o(i) + i2 + i3;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

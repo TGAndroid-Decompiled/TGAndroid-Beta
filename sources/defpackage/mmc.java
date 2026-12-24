@@ -1,104 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class mmc extends ma4 {
-    public final byte X;
-    public final Object Y;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class mmc {
+    public final int a;
+    public final ix4 b;
+    public boolean i;
+    public byte[] j;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayDeque f = new ArrayDeque();
+    public final ArrayDeque g = new ArrayDeque();
+    public final HashMap h = new HashMap();
+    public long k = -9223372036854775807L;
 
-    public mmc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new Object();
+    public mmc(int i, ix4 ix4Var) {
+        this.a = i;
+        this.b = ix4Var;
     }
 
-    @Override
-    public final jya B1(int i) {
-        switch (this.X) {
-            case 2:
-                jya jyaVar = (jya) this.Y;
-                jyaVar.b = 100.0f;
-                jyaVar.a = 100.0f;
-                return jyaVar;
-            default:
-                return super.B1(i);
+    public final int a() {
+        ix4 ix4Var = this.b;
+        if (zt7.i(ix4Var.t)) {
+            int i = ix4Var.P;
+            if (i != -1) {
+                return i;
+            }
+            return 48000;
         }
-    }
-
-    @Override
-    public final void S(yj2 yj2Var, zi9 zi9Var, View view, v4 v4Var) {
-        d65 d65Var;
-        switch (this.X) {
-            case 2:
-                super.S(yj2Var, zi9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                if (collectionItemInfo != null) {
-                    d65Var = new d65(collectionItemInfo);
-                } else {
-                    d65Var = null;
-                }
-                if (d65Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) d65Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.S(yj2Var, zi9Var, view, v4Var);
-                return;
-        }
-    }
-
-    @Override
-    public final int V0(zi9 zi9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (((pmc) obj).i3) {
-                    return bm.q.y;
-                }
-                return super.V0(zi9Var);
-            case 1:
-                if (((pmc) obj).i3) {
-                    return bm.q.y;
-                }
-                return super.V0(zi9Var);
-            default:
-                return super.V0(zi9Var);
-        }
-    }
-
-    @Override
-    public final void y0(zi9 zi9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(zi9Var, iArr);
-                iArr[1] = Math.max(iArr[1], oua.a(1) << 1);
-                return;
-            default:
-                super.y0(zi9Var, iArr);
-                return;
-        }
-    }
-
-    @Override
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    public mmc(pmc pmcVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = pmcVar;
+        return 90000;
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class pue implements m08 {
+public final class pue implements y68 {
     public static final pue a = new Object();
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
+            z68 z68Var = (z68) obj2;
             throw null;
         }
         throw new ClassCastException();

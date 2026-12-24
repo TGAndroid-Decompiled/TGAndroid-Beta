@@ -1,32 +1,65 @@
 package defpackage;
-public final class lj2 implements Runnable {
-    public final byte a;
-    public final mj2 b;
 
-    public lj2(mj2 mj2Var, byte b) {
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class lj2 implements RequestDelegate {
+    public final byte a;
+
+    public lj2(byte b) {
         this.a = b;
-        this.b = mj2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mj2 mj2Var = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                za zaVar = mj2Var.a;
-                if (zaVar != null) {
-                    zaVar.g3.O(true);
-                    return;
-                }
+                return;
+            case 1:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 2:
+                cn.g3(new am1(tL_error, (byte) 1));
+                return;
+            case 3:
+                cn.g3(new wm7(tLObject, (byte) 1));
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.o7;
+                return;
+            case 5:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 6:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 7:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 8:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 9:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 10:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 11:
+                cn.g3(new wd((byte) 10));
+                return;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
                 return;
             default:
-                za zaVar2 = mj2Var.a;
-                if (zaVar2 != null) {
-                    zaVar2.g3.O(true);
-                    return;
-                }
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
                 return;
         }
+    }
+
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -1,239 +1,196 @@
 package defpackage;
+public enum slf implements pce {
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(0),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(1),
+    CUSTOM_MODEL_LOAD(2),
+    ON_DEVICE_FACE_CLOSE(3),
+    ON_DEVICE_FACE_LOAD(4),
+    ON_DEVICE_TEXT_DETECT(11),
+    ON_DEVICE_TEXT_CREATE(12),
+    ON_DEVICE_TEXT_CLOSE(13),
+    ON_DEVICE_TEXT_LOAD(14),
+    ON_DEVICE_BARCODE_DETECT(21),
+    ON_DEVICE_BARCODE_CREATE(22),
+    ON_DEVICE_BARCODE_CLOSE(23),
+    ON_DEVICE_BARCODE_LOAD(24),
+    ON_DEVICE_IMAGE_LABEL_DETECT(141),
+    ON_DEVICE_IMAGE_LABEL_CREATE(142),
+    ON_DEVICE_IMAGE_LABEL_CLOSE(143),
+    ON_DEVICE_IMAGE_LABEL_LOAD(144),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(151),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(152),
+    CUSTOM_MODEL_LOAD(153),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(154),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(155),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(161),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(162),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(164),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(163),
+    CUSTOM_MODEL_LOAD(171),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(172),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(173),
+    CUSTOM_MODEL_LOAD(174),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(175),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(241),
+    CUSTOM_MODEL_LOAD(242),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(243),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(244),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(245),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(191),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(192),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(193),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(194),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(311),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(312),
+    CUSTOM_MODEL_LOAD(313),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(314),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(315),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(321),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(322),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(323),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(324),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(325),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(331),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(332),
+    CUSTOM_MODEL_LOAD(333),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(334),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(341),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(342),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(343),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(344),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(351),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(352),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(353),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(354),
+    CUSTOM_MODEL_LOAD(31),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(32),
+    CUSTOM_MODEL_LOAD(33),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(41),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(42),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(43),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(51),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(52),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(53),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(61),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(62),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(63),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(71),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(72),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(73),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(81),
+    CUSTOM_MODEL_LOAD(82),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(83),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(91),
+    CUSTOM_MODEL_LOAD(92),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(93),
+    CUSTOM_MODEL_LOAD(111),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(112),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(113),
+    CUSTOM_MODEL_LOAD(121),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(122),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(123),
+    CUSTOM_MODEL_LOAD(131),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(132),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(133),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(102),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(103),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(104),
+    CUSTOM_MODEL_LOAD(105),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(181),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(182),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(183),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(184),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(100),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(101),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(251),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(252),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(260),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(261),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(200),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(201),
+    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(202),
+    AGGREGATED_ON_DEVICE_FACE_DETECTION(203),
+    AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION(204),
+    AGGREGATED_ON_DEVICE_OBJECT_INFERENCE(205),
+    AGGREGATED_ON_DEVICE_TEXT_DETECTION(206),
+    AGGREGATED_ON_DEVICE_POSE_DETECTION(207),
+    AGGREGATED_ON_DEVICE_SEGMENTATION(208),
+    AGGREGATED_CUSTOM_OBJECT_INFERENCE(209),
+    AGGREGATED_CUSTOM_IMAGE_LABEL_DETECTION(210),
+    AGGREGATED_ON_DEVICE_EXPLICIT_CONTENT_DETECTION(211),
+    AGGREGATED_ON_DEVICE_SELFIE_FACE_DETECTION(212),
+    REMOTE_CONFIG_FETCH(271),
+    REMOTE_CONFIG_ACTIVATE(272),
+    REMOTE_CONFIG_LOAD(273),
+    REMOTE_CONFIG_FRC_FETCH(281),
+    INSTALLATION_ID_INIT(291),
+    INSTALLATION_ID_REGISTER_NEW_ID(292),
+    INSTALLATION_ID_REFRESH_TEMPORARY_TOKEN(293),
+    INSTALLATION_ID_FIS_CREATE_INSTALLATION(301),
+    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(302),
+    INPUT_IMAGE_CONSTRUCTION(361),
+    HANDLE_LEAKED(371),
+    CAMERA_SOURCE(381),
+    OPTIONAL_MODULE_IMAGE_LABELING(391),
+    OPTIONAL_MODULE_LANGUAGE_ID(401),
+    OPTIONAL_MODULE_LANGUAGE_ID_CREATE(402),
+    OPTIONAL_MODULE_LANGUAGE_ID_INIT(403),
+    OPTIONAL_MODULE_LANGUAGE_ID_INFERENCE(404),
+    OPTIONAL_MODULE_LANGUAGE_ID_RELEASE(405),
+    OPTIONAL_MODULE_NLCLASSIFIER(411),
+    OPTIONAL_MODULE_NLCLASSIFIER_CREATE(412),
+    OPTIONAL_MODULE_NLCLASSIFIER_INIT(413),
+    OPTIONAL_MODULE_NLCLASSIFIER_INFERENCE(414),
+    OPTIONAL_MODULE_NLCLASSIFIER_RELEASE(415),
+    NLCLASSIFIER_CLIENT_LIBRARY(421),
+    NLCLASSIFIER_CLIENT_LIBRARY_CREATE(422),
+    NLCLASSIFIER_CLIENT_LIBRARY_CLASSIFY(423),
+    NLCLASSIFIER_CLIENT_LIBRARY_CLOSE(424),
+    OPTIONAL_MODULE_FACE_DETECTION(441),
+    OPTIONAL_MODULE_FACE_DETECTION_CREATE(461),
+    OPTIONAL_MODULE_FACE_DETECTION_INIT(462),
+    OPTIONAL_MODULE_FACE_DETECTION_INFERENCE(463),
+    OPTIONAL_MODULE_FACE_DETECTION_RELEASE(464),
+    ACCELERATION_ALLOWLIST_GET(431),
+    ACCELERATION_ALLOWLIST_FETCH(432),
+    ODML_IMAGE(442),
+    OPTIONAL_MODULE_BARCODE_DETECTION(443),
+    OPTIONAL_MODULE_BARCODE_DETECTION_CREATE(471),
+    OPTIONAL_MODULE_BARCODE_DETECTION_INIT(472),
+    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE(473),
+    OPTIONAL_MODULE_BARCODE_DETECTION_RELEASE(474),
+    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE_AFTER_RELEASE(475),
+    TOXICITY_DETECTION_CREATE_EVENT(451),
+    TOXICITY_DETECTION_LOAD_EVENT(452),
+    TOXICITY_DETECTION_INFERENCE_EVENT(453),
+    TOXICITY_DETECTION_DOWNLOAD_EVENT(454),
+    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_CREATE(481),
+    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INIT(482),
+    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INFERENCE(483),
+    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_RELEASE(484),
+    CODE_SCANNER_SCAN_API(491),
+    CODE_SCANNER_OPTIONAL_MODULE(492),
+    ON_DEVICE_EXPLICIT_CONTENT_CREATE(501),
+    ON_DEVICE_EXPLICIT_CONTENT_LOAD(502),
+    ON_DEVICE_EXPLICIT_CONTENT_DETECT(503),
+    ON_DEVICE_EXPLICIT_CONTENT_CLOSE(504),
+    ON_DEVICE_SELFIE_FACE_CREATE(511),
+    ON_DEVICE_SELFIE_FACE_LOAD(512),
+    ON_DEVICE_SELFIE_FACE_DETECT(513),
+    ON_DEVICE_SELFIE_FACE_CLOSE(514),
+    OPTIONAL_MODULE_SMART_REPLY_CREATE(521),
+    OPTIONAL_MODULE_SMART_REPLY_INIT(522),
+    OPTIONAL_MODULE_SMART_REPLY_INFERENCE(523),
+    OPTIONAL_MODULE_SMART_REPLY_RELEASE(524);
+    
+    public final short a;
 
-import java.io.IOException;
-public abstract class slf {
-    public static int a(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    slf(int i) {
+        this.a = i;
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
-        z6f z6fVar = (z6f) n8fVar;
-        int h = h(bArr, i2, ytdVar);
-        z6fVar.i(ytdVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, ytdVar);
-            if (i != ytdVar.a) {
-                break;
-            }
-            h = h(bArr, h2, ytdVar);
-            z6fVar.i(ytdVar.a);
-        }
-        return h;
-    }
-
-    public static int c(int i, byte[] bArr, int i2, int i3, tif tifVar, ytd ytdVar) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                tifVar.a(i, Integer.valueOf(a(i2, bArr)));
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        tif b = tif.b();
-                        int i5 = (i & (-8)) | 4;
-                        int i6 = 0;
-                        while (true) {
-                            if (i2 >= i3) {
-                                break;
-                            }
-                            int h = h(bArr, i2, ytdVar);
-                            int i7 = ytdVar.a;
-                            if (i7 != i5) {
-                                i2 = c(i7, bArr, h, i3, b, ytdVar);
-                                i6 = i7;
-                            } else {
-                                i6 = i7;
-                                i2 = h;
-                                break;
-                            }
-                        }
-                        if (i2 <= i3 && i6 == i5) {
-                            tifVar.a(i, b);
-                            return i2;
-                        }
-                        throw new IOException("Failed to parse the message.");
-                    }
-                    int h2 = h(bArr, i2, ytdVar);
-                    int i8 = ytdVar.a;
-                    if (i8 >= 0) {
-                        if (i8 <= bArr.length - h2) {
-                            if (i8 == 0) {
-                                tifVar.a(i, u1f.c);
-                            } else {
-                                tifVar.a(i, u1f.j(h2, i8, bArr));
-                            }
-                            return h2 + i8;
-                        }
-                        throw i8f.a();
-                    }
-                    throw i8f.b();
-                }
-                tifVar.a(i, Long.valueOf(j(i2, bArr)));
-                return i2 + 8;
-            }
-            int i9 = i(bArr, i2, ytdVar);
-            tifVar.a(i, Long.valueOf(ytdVar.b));
-            return i9;
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
-    }
-
-    public static int d(int i, byte[] bArr, int i2, ytd ytdVar) {
-        int i3 = i & 127;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            ytdVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            ytdVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            ytdVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            ytdVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                ytdVar.a = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int e(agf agfVar, int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
-        int g = g(agfVar, bArr, i2, i3, ytdVar);
-        n8fVar.add(ytdVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, ytdVar);
-            if (i != ytdVar.a) {
-                break;
-            }
-            g = g(agfVar, bArr, h, i3, ytdVar);
-            n8fVar.add(ytdVar.c);
-        }
-        return g;
-    }
-
-    public static int f(agf agfVar, byte[] bArr, int i, int i2, int i3, ytd ytdVar) {
-        udf udfVar = (udf) agfVar;
-        Object zza = udfVar.zza();
-        int j = udfVar.j(zza, bArr, i, i2, i3, ytdVar);
-        udfVar.b(zza);
-        ytdVar.c = zza;
-        return j;
-    }
-
-    public static int g(agf agfVar, byte[] bArr, int i, int i2, ytd ytdVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, ytdVar);
-            i4 = ytdVar.a;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            Object zza = agfVar.zza();
-            int i6 = i5 + i4;
-            agfVar.c(zza, bArr, i5, i6, ytdVar);
-            agfVar.b(zza);
-            ytdVar.c = zza;
-            return i6;
-        }
-        throw i8f.a();
-    }
-
-    public static int h(byte[] bArr, int i, ytd ytdVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            ytdVar.a = b;
-            return i2;
-        }
-        return d(b, bArr, i2, ytdVar);
-    }
-
-    public static int i(byte[] bArr, int i, ytd ytdVar) {
-        byte b;
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            ytdVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        ytdVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, ytd ytdVar) {
-        int h = h(bArr, i, ytdVar);
-        int i2 = ytdVar.a;
-        if (i2 >= 0) {
-            if (i2 == 0) {
-                ytdVar.c = "";
-                return h;
-            }
-            ytdVar.c = new String(bArr, h, i2, j7f.a);
-            return h + i2;
-        }
-        throw i8f.b();
-    }
-
-    public static int l(byte[] r17, int r18, defpackage.ytd r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.slf.l(byte[], int, ytd):int");
-    }
-
-    public static int m(byte[] bArr, int i, ytd ytdVar) {
-        int h = h(bArr, i, ytdVar);
-        int i2 = ytdVar.a;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - h) {
-                if (i2 == 0) {
-                    ytdVar.c = u1f.c;
-                    return h;
-                }
-                ytdVar.c = u1f.j(h, i2, bArr);
-                return h + i2;
-            }
-            throw i8f.a();
-        }
-        throw i8f.b();
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

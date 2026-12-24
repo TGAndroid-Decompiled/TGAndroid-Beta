@@ -1,18 +1,12 @@
 package defpackage;
+public final class h9f extends use {
+    public final void c(abf abfVar) {
+        b();
+        t9f.q((t9f) this.b, (tbf) abfVar.a());
+    }
 
-import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Map;
-public abstract class h9f {
-    public static int a(String str) {
-        try {
-            Map map = ResourceProvider.a;
-            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
-            if (num != null) {
-                return num.intValue();
-            }
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-        }
-        return 0;
+    public final void d(jjf jjfVar) {
+        b();
+        t9f.s((t9f) this.b, (rjf) jjfVar.a());
     }
 }

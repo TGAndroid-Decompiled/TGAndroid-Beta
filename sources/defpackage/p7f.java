@@ -1,25 +1,17 @@
 package defpackage;
+public final class p7f implements y68 {
+    public static final p7f a = new Object();
 
-import java.util.Map;
-public abstract class p7f {
-    public static int a(int i) {
-        if (i < 3) {
-            uae.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

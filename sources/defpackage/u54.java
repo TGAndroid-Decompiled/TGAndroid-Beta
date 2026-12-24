@@ -1,16 +1,28 @@
 package defpackage;
 
-import java.util.Map;
-public final class u54 extends mv5 {
-    public static final u54 h = new mv5(lk9.h, 0);
+import android.content.Context;
+public final class u54 extends yg0 {
+    public final x54 K;
 
-    @Override
-    public final Map a() {
-        return this.e;
+    public u54(x54 x54Var, Context context) {
+        super(context);
+        this.K = x54Var;
     }
 
     @Override
-    public final pv5 m() {
-        return this.e;
+    public final void invalidate() {
+        if (cv5.b(this)) {
+            return;
+        }
+        super.invalidate();
+        this.K.f();
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (cv5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

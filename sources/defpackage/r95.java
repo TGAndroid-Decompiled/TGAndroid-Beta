@@ -1,6 +1,8 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
 public interface r95 {
-    long a(TL_wallet.walletStakingPrepared walletstakingprepared);
+    void J();
+
+    void U0();
+
+    void Z(u95 u95Var);
 }

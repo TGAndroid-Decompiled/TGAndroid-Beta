@@ -1,17 +1,42 @@
 package defpackage;
-public final class g0f implements m08 {
-    public static final g0f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+import java.util.Iterator;
+public final class g0f extends gxe {
+    public final transient Object s;
+
+    public g0f(Object obj) {
+        super((byte) 5);
+        this.s = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new lxe(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return yz6.m("[", this.s.toString(), "]");
     }
 }

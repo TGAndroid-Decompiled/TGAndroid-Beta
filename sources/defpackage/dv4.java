@@ -1,58 +1,103 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
-public final class dv4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gv4 b;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+public final class dv4 extends ListView {
+    public final fv4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public dv4(gv4 gv4Var, byte b) {
-        this.a = b;
-        this.b = gv4Var;
+    public dv4(fv4 fv4Var) {
+        super(fv4Var.a);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = id5.i;
+        id5.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, cn.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        int[] iArr2 = new int[8];
+        id5.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(16.0f), iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = fv4Var;
+        setVerticalScrollBarEnabled(false);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue;
-        byte b = this.a;
-        gv4 gv4Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gv4Var.O = floatValue2;
-                gv4Var.d(fp2.f(floatValue2, gv4Var.M[2], gv4Var.N[2]));
-                gv4Var.n.setTextColor(fp2.f(gv4Var.O, gv4Var.M[3], gv4Var.N[3]));
-                int[] iArr = gv4Var.M;
-                int f = fp2.f(0.25f, iArr[1], iArr[2]);
-                int[] iArr2 = gv4Var.N;
-                int f2 = fp2.f(gv4Var.O, f, fp2.f(0.25f, iArr2[1], iArr2[2]));
-                GradientDrawable gradientDrawable = gv4Var.r;
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColor(f2);
-                }
-                l99[] l99VarArr = gv4Var.F;
-                if (l99VarArr != null) {
-                    for (l99 l99Var : l99VarArr) {
-                        p0c.F1(l99Var.getBackground(), f2, false);
-                    }
-                }
-                gv4Var.invalidate();
-                return;
-            case 1:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gv4Var.y = floatValue3;
-                gv4Var.h.setTranslationY(gv4Var.x + floatValue3);
-                gv4Var.n.setTranslationY(floatValue3);
-                gv4Var.invalidate();
-                return;
-            case 2:
-                gv4Var.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gv4Var.invalidate();
-                return;
-            default:
-                gv4Var.W = o40.y((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                gv4Var.invalidate();
-                return;
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        float y = view.getY();
+        float height = y + view.getHeight();
+        if (y < cn.M(16.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (height > getHeight() - cn.M(16.0f)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z && !z2) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (z) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), cn.M(16.0f), this.c);
+        }
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - cn.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        fv4 fv4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(fv4Var.I.getHeight() - fv4Var.H.getHeight(), 1073741824));
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
+        matrix.reset();
+        matrix.postTranslate(0.0f, i2 - cn.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

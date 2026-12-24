@@ -1,18 +1,21 @@
 package defpackage;
+public final class ru1 extends r97 {
+    public final yx1 l;
 
-import android.content.Context;
-public abstract class ru1 extends bi9 implements eib {
-    public final zv1 f3;
-
-    public ru1(zv1 zv1Var, Context context, xv1 xv1Var) {
-        super(context, xv1Var);
-        this.f3 = zv1Var;
+    public ru1(yx1 yx1Var, vt1 vt1Var, yt1 yt1Var) {
+        super(vt1Var, yt1Var);
+        this.l = yx1Var;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        zv1 zv1Var = this.f3;
-        iArr[0] = ((int) zv1Var.T9) - bm.M(4.0f);
-        iArr[1] = nu9.f(3.0f, zv1Var.B0.getPaddingBottom(), zv1Var.B0.getMeasuredHeight());
+    public final void e(int i) {
+        if (this.l.yb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

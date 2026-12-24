@@ -1,3 +1,3 @@
 package defpackage;
-public final class xd9 extends aa3 {
+public abstract class xd9 implements zf1 {
 }

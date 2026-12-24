@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.view.View;
-public final class qf3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.nio.ByteBuffer;
+public final class qf3 {
+    public long a;
+    public final d50 b;
+    public final sl1 c;
+    public final rf3 d;
 
-    public qf3(lac lacVar) {
-        this.a = (byte) 2;
-        this.c = lacVar;
-        Context context = lacVar.a.getContext();
-        CharSequence charSequence = lacVar.h;
-        ?? obj = new Object();
-        obj.e = 4096;
-        obj.g = 4096;
-        obj.l = null;
-        obj.m = null;
-        obj.n = false;
-        obj.o = false;
-        obj.p = 16;
-        obj.i = context;
-        obj.a = charSequence;
-        this.b = obj;
+    public qf3(rf3 rf3Var, d50 d50Var, sl1 sl1Var, long j) {
+        this.d = rf3Var;
+        this.b = d50Var;
+        this.a = j;
+        this.c = sl1Var;
     }
 
-    @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf3.onClick(android.view.View):void");
-    }
-
-    public qf3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public qf3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    public final void a(long j, ByteBuffer byteBuffer) {
+        boolean z;
+        if (j >= this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.f(z);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+        this.a = j;
     }
 }

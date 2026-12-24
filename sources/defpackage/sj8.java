@@ -1,131 +1,165 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class sj8 extends FrameLayout {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class sj8 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
+    public int e;
+    public final p f;
 
-    public sj8(uj8 uj8Var, Context context) {
-        super(context);
-        this.f = uj8Var;
-        View mf0Var = new mf0(context);
-        this.b = mf0Var;
-        addView(mf0Var, o6f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230870);
-        addView(linearLayout, o6f.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView j = nu9.j(linearLayout, textView, o6f.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.d = j;
-        j.setTextSize(1, 13.0f);
-        j.setTextColor(-1);
-        j.setSingleLine(true);
-        j.setEllipsize(truncateAt);
-        j.setMaxLines(1);
-        j.setGravity(80);
-        linearLayout.addView(j, o6f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.e = view;
-        view.setBackgroundDrawable(p0c.L0(false));
-        addView(view, o6f.c(-1.0f, -1));
+    public sj8(p pVar) {
+        this.f = pVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Paint paint = (Paint) this.e;
-                Paint paint2 = (Paint) this.d;
-                RectF rectF = bm.P;
-                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-                float M = bm.M(8.0f);
-                Paint paint3 = (Paint) this.c;
-                paint3.setColor(0);
-                float O = bm.O(1.0f);
-                float O2 = bm.O(0.33f);
-                k3c k3cVar = (k3c) this.f;
-                paint3.setShadowLayer(O, 0.0f, O2, fp2.p(-16777216, (int) (k3cVar.T1.getAlpha() * 27.0f)));
-                canvas.drawRoundRect(rectF, M, M, paint3);
-                a3c a3cVar = k3cVar.z0;
-                wja wjaVar = (wja) this.b;
-                p0c.G1(this, a3cVar, wjaVar);
-                canvas.drawRoundRect(rectF, M, M, wjaVar.b(k3cVar.T1.getAlpha(), 1));
-                if (k3cVar.O1) {
-                    float f = k3cVar.p1;
-                    if (f > 0.0f) {
-                        paint.setColor(fp2.p(-16777216, (int) (f * 255.0f * k3cVar.q1)));
-                        canvas.drawRoundRect(rectF, M, M, paint);
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.s0) {
+            return;
+        }
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i8 = i9;
+        }
+        pVar.s0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
+            while (true) {
+                if (i11 < i6) {
+                    if (i11 != 0) {
+                        if (i11 != i7) {
+                            strArr = this.b;
+                            i4 = 14;
+                            str = "xxxx xxxx xxxx xx";
+                        } else {
+                            strArr = this.a;
+                            i4 = 15;
+                            str = "xxxx xxxx xxxx xxx";
+                        }
+                    } else {
+                        strArr = this.c;
+                        i4 = 16;
+                        str = "xxxx xxxx xxxx xxxx";
+                    }
+                    i = i7;
+                    for (int i12 = i5; i12 < strArr.length; i12++) {
+                        String str3 = strArr[i12];
+                        if (sb2.length() <= str3.length()) {
+                            if (str3.startsWith(sb2)) {
+                                i10 = i4;
+                                str2 = str;
+                                break;
+                            }
+                        } else if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    }
+                    if (str2 != null) {
+                        break;
+                    }
+                    i11++;
+                    i7 = i;
+                    i5 = 0;
+                    i6 = 3;
+                } else {
+                    i = i7;
+                    break;
+                }
+            }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
+        } else {
+            i = 1;
+        }
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            n9c.X(editTextBoldCursor, l8c.A6, pVar.c1);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                } else if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
+                } else {
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
                     }
                 }
-                paint2.setColor(520093695);
-                paint2.setAlpha((int) (k3cVar.T1.getAlpha() * 30.0f));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                super.dispatchDraw(canvas);
+            }
+        }
+        if (!sb.toString().equals(editable.toString())) {
+            z = false;
+            editable.replace(0, editable.length(), sb);
+        } else {
+            z = false;
+        }
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        }
+        pVar.s0 = z;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == ' ' && i > 0) {
+                this.d = 3;
+                this.e = i - 1;
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            }
+            this.d = 2;
+        } else {
+            this.d = -1;
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Paint paint = ((uj8) this.f).e;
-                mf0 mf0Var = (mf0) this.b;
-                if (!mf0Var.getImageReceiver().D() || mf0Var.getImageReceiver().i1 != 1.0f) {
-                    paint.setColor(p0c.v0(null, p0c.R9, false));
-                    canvas.drawRect(0.0f, 0.0f, mf0Var.getMeasuredWidth(), mf0Var.getMeasuredHeight(), paint);
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public sj8(k3c k3cVar, Activity activity) {
-        super(activity);
-        this.f = k3cVar;
-        this.b = new wja(k3cVar.a);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Paint(1);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,30 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class ns1 extends ag2 {
-    public final zv1 f;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ns1 extends o54 {
+    public final os1 P1;
 
-    public ns1(zv1 zv1Var, Context context) {
-        super(context);
-        this.f = zv1Var;
+    public ns1(os1 os1Var, e eVar, Activity activity, h8c h8cVar, ArrayList arrayList) {
+        super(eVar, activity, h8cVar, arrayList);
+        this.P1 = os1Var;
     }
 
     @Override
-    public final void a(boolean z) {
-        zv1 zv1Var = this.f;
-        zv1Var.E5();
-        zv1Var.C5();
-        zv1Var.F5();
-        zv1Var.G5();
-        gt1 gt1Var = zv1Var.bc;
-        if (gt1Var != null) {
-            gt1Var.setTranslationY(zv1Var.X9 + getCurrentHeight());
-        }
-        if (z) {
-            zv1Var.ha = true;
-            zv1Var.Uc();
-            return;
-        }
-        zv1Var.L7();
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.p.E6(false, true, 0.0f);
     }
 }

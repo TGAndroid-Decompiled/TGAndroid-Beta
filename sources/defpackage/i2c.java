@@ -1,12 +1,3 @@
 package defpackage;
-
-import android.view.MotionEvent;
-public final class i2c extends wya {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
+public interface i2c {
 }

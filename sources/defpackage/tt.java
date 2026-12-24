@@ -1,31 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.o;
-public final class tt implements View.OnApplyWindowInsetsListener {
-    public final byte a;
+import android.os.Build;
+public final class tt {
+    public final String a;
+    public final tl b;
 
-    public tt(yaa yaaVar) {
-        this.a = (byte) 3;
+    public tt(String str, tl tlVar) {
+        String str2 = Build.MODEL;
+        String str3 = Build.VERSION.RELEASE;
+        str.getClass();
+        str2.getClass();
+        str3.getClass();
+        this.a = str;
+        this.b = tlVar;
     }
 
-    @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return xy0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return fca.e(view, windowInsets);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof tt) {
+                tt ttVar = (tt) obj;
+                if (q46.a(this.a, ttVar.a)) {
+                    String str = Build.MODEL;
+                    if (q46.a(str, str)) {
+                        String str2 = Build.VERSION.RELEASE;
+                        if (!q46.a(str2, str2) || !this.b.equals(ttVar.b)) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public tt(byte b) {
-        this.a = b;
+    public final int hashCode() {
+        int k = ax2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
+        return this.b.hashCode() + ((kr6.LOG_ENVIRONMENT_PROD.hashCode() + k) * 31);
+    }
+
+    public final String toString() {
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + kr6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
     }
 }

@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class am3 extends ou4 {
-    public final byte L;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class am3 extends ReplacementSpan {
+    public final int a;
 
-    public am3(Context context, k0c k0cVar, byte b) {
-        super(context, k0cVar);
-        this.L = b;
+    public am3(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L) {
-            case 0:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

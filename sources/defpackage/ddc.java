@@ -1,39 +1,44 @@
 package defpackage;
+public interface ddc {
+    void A0(long j);
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ddc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ldc b;
+    void G();
 
-    public ddc(ldc ldcVar, byte b) {
-        this.a = b;
-        this.b = ldcVar;
-    }
+    void H(boolean z, float f);
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ldc ldcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ldcVar.b0 == animator) {
-                    ldcVar.b0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (ldcVar.k0 == animator) {
-                    ldcVar.k0 = null;
-                }
-                ldcVar.b(1.0f);
-                return;
-            default:
-                if (ldcVar.K == animator) {
-                    ldcVar.K = null;
-                    return;
-                }
-                return;
-        }
-    }
+    void J(float f);
+
+    void O(boolean z);
+
+    void P(float f, int i);
+
+    void S(float f);
+
+    void Z(long j);
+
+    void a0(boolean z);
+
+    void c0(float f, int i);
+
+    void e0(float f);
+
+    void i0(float f);
+
+    void m(int i);
+
+    void p(float f);
+
+    void p0(float f, int i);
+
+    void q0(float f);
+
+    void r0();
+
+    void t0(float f);
+
+    void v(float f);
+
+    void x0(int i, long j);
+
+    void y(long j, boolean z);
 }

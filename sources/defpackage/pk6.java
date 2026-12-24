@@ -1,11 +1,7 @@
 package defpackage;
-public final class pk6 {
-    public long a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public fc7 h;
+public final class pk6 extends in0 {
+    @Override
+    public final void a(lee leeVar) {
+        leeVar.l(this);
+    }
 }

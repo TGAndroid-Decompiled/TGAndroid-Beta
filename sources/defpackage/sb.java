@@ -21,29 +21,29 @@ public final class sb implements Runnable {
         switch (b) {
             case 0:
                 Activity parentActivity = fcVar.getParentActivity();
-                if (!fcVar.Z && fcVar.b0.end_date == 0) {
+                if (!fcVar.c0 && fcVar.e0.end_date == 0) {
                     i = 2131754312;
                 } else {
                     i = 2131754299;
                 }
-                s11.u(parentActivity, wi6.M0(i, null));
+                m31.u(parentActivity, xo6.M0(i, null));
                 return;
             case 1:
-                xb xbVar = fcVar.W;
-                int i2 = fcVar.b0.end_date;
+                xb xbVar = fcVar.Z;
+                int i2 = fcVar.e0.end_date;
                 if (i2 != 0) {
-                    str = aea.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = rla.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 xbVar.g(str, true);
-                if (fcVar.b0.end_date != 0 && fcVar.e0) {
-                    bm.h3(fcVar.Y, 1000L);
+                if (fcVar.e0.end_date != 0 && fcVar.h0) {
+                    cn.h3(fcVar.b0, 1000L);
                     return;
                 }
                 return;
             default:
                 TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
-                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().q1(fcVar.S);
-                TL_payments.starRefProgram starrefprogram = fcVar.b0;
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().r1(fcVar.V);
+                TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 tLMethod_bots_updateStarRefProgram.commission_permille = starrefprogram.commission_permille;
                 int i3 = starrefprogram.duration_months;
                 tLMethod_bots_updateStarRefProgram.duration_months = i3;
@@ -55,9 +55,9 @@ public final class sb implements Runnable {
                     tLMethod_bots_updateStarRefProgram.flags = i4 & (-2);
                     starrefprogram.duration_months = i3 & (-2);
                 }
-                de deVar = new de(3, null, fcVar.getParentActivity());
-                deVar.r(150L);
-                fcVar.getConnectionsManager().sendRequest(tLMethod_bots_updateStarRefProgram, new tb(fcVar, deVar, (byte) 1));
+                ef efVar = new ef(3, null, fcVar.getParentActivity());
+                efVar.r(150L);
+                fcVar.getConnectionsManager().sendRequest(tLMethod_bots_updateStarRefProgram, new tb(fcVar, efVar, (byte) 1));
                 return;
         }
     }

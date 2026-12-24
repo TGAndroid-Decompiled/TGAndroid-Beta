@@ -1,103 +1,174 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class wz3 extends vz3 {
-    public Drawable i;
-    public Drawable j;
-    public StaticLayout k;
-    public float l;
-    public float m;
-    public Paint n;
-    public final zz3 o;
-
-    public wz3(zz3 zz3Var, int i, int i2, String str) {
-        super(zz3Var);
-        float f;
-        this.o = zz3Var;
-        this.a = i;
-        Drawable mutate = zz3Var.getContext().getResources().getDrawable(i2).mutate();
-        this.i = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        String upperCase = str.toUpperCase();
-        TextPaint textPaint = zz3Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = this.k.getLineWidth(0);
-        } else {
-            f = 0.0f;
-        }
-        this.l = f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = bm.O(45.6f) + this.l;
-        this.c = bm.O(36.0f);
-    }
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
+public final class wz3 extends ni0 {
+    public static final Logger p = Logger.getLogger(wz3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public xe3 m;
+    public z9a n;
+    public ArrayList o;
 
     @Override
-    public final void a(Canvas canvas, float f, float f2) {
-        RectF rectF = this.f;
-        rectF.set(f, f2, this.b + f, this.c + f2);
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.o.a);
-        if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, 255, 31);
+    public final void b(ByteBuffer byteBuffer) {
+        int i;
+        int i2;
+        this.d = qef.f(byteBuffer);
+        int a = qef.a(byteBuffer.get());
+        int i3 = a >>> 7;
+        this.e = i3;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i3 == 1) {
+            this.k = qef.f(byteBuffer);
         }
-        Drawable drawable = this.i;
-        int i = 0;
-        oy3 oy3Var = drawable;
-        if (drawable == null) {
-            oy3 f3 = sy3.f(null);
-            this.i = f3;
-            boolean B = vu8.B(f3);
-            oy3Var = f3;
-            if (B) {
-                f3.a = false;
-                oy3Var = f3;
+        if (this.f == 1) {
+            int a2 = qef.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
         }
-        if (oy3Var != null) {
-            float M = bm.M(24.0f) / 2;
-            this.i.setBounds((int) ((rectF.left + bm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + bm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
-            this.i.draw(canvas);
+        if (this.g == 1) {
+            this.l = qef.f(byteBuffer);
         }
-        if (this.j != null) {
-            RectF rectF2 = bm.P;
-            rectF2.set(rectF.left + bm.M(18.55f), ((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.55f), rectF.left + bm.M(29.45f), rectF.left + bm.M(31.0f));
-            canvas.drawRoundRect(rectF2, bm.M(6.0f), bm.M(6.0f), this.n);
-            this.j.setBounds((int) (rectF.left + bm.M(18.0f)), (int) (((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.0f)), (int) (rectF.left + bm.M(30.0f)), (int) ((rectF.top + this.c) - bm.M(5.0f)));
-            this.j.draw(canvas);
-            canvas.restore();
+        int i4 = this.c + 4;
+        int i5 = 0;
+        if (this.e == 1) {
+            i = 2;
+        } else {
+            i = 0;
         }
-        float f4 = rectF.left;
-        if (this.i != null) {
-            i = 28;
+        int i6 = i4 + i;
+        if (this.f == 1) {
+            i2 = this.i + 1;
+        } else {
+            i2 = 0;
         }
-        nu9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + bm.M(6 + i)) - this.m, canvas);
-        this.k.draw(canvas);
-        canvas.restore();
+        int i7 = i6 + i2;
+        if (this.g == 1) {
+            i5 = 2;
+        }
+        int i8 = i7 + i5;
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i9 = i8 + 2;
+        Logger logger = p;
+        if (a3 > i9) {
+            ni0 a4 = x68.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i8 += a5;
+            if (a4 instanceof xe3) {
+                this.m = (xe3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i8 + 2) {
+            ni0 a6 = x68.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i8 += a7;
+            if (a6 instanceof z9a) {
+                this.n = (z9a) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i8 > 2) {
+            int position3 = byteBuffer.position();
+            ni0 a8 = x68.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i8 += a9;
+            this.o.add(a8);
+        }
     }
 
-    public wz3(zz3 zz3Var, CharSequence charSequence) {
-        super(zz3Var);
-        this.o = zz3Var;
-        this.a = (byte) 5;
-        TextPaint textPaint = zz3Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = bm.O(12.0f) + this.l;
-        this.c = bm.O(36.0f);
+    public final int c() {
+        int i;
+        if (this.e > 0) {
+            i = 7;
+        } else {
+            i = 5;
+        }
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        s60 s60Var = this.m.j;
+        int i2 = 0;
+        if (s60Var != null) {
+            if (s60Var.e == 2) {
+                i2 = 4;
+            } else {
+                yid.d("can't serialize that yet");
+                return 0;
+            }
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
+    }
+
+    public final boolean equals(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz3.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int i5 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
+        xe3 xe3Var = this.m;
+        if (xe3Var != null) {
+            i2 = xe3Var.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        z9a z9aVar = this.n;
+        if (z9aVar != null) {
+            i3 = z9aVar.d;
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        ArrayList arrayList = this.o;
+        if (arrayList != null) {
+            i5 = arrayList.hashCode();
+        }
+        return i8 + i5;
+    }
+
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

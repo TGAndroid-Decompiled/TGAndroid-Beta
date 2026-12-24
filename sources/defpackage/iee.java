@@ -1,24 +1,17 @@
 package defpackage;
+public final class iee implements y68 {
+    public static final iee a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class iee extends c4 {
-    public static final Parcelable.Creator<iee> CREATOR = new u8e((byte) 23);
-    public final int a;
-    public final ArrayList b;
-
-    public iee(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.p(parcel, 3, this.b);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

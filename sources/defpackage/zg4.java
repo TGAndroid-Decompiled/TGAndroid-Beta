@@ -1,16 +1,20 @@
 package defpackage;
-
-import java.util.LinkedHashSet;
 public final class zg4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final rja a;
-    public final aw4 b;
-    public final yv4 c;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-    public zg4(rja rjaVar, aw4 aw4Var, yv4 yv4Var) {
-        this.a = rjaVar;
-        this.b = aw4Var;
-        this.c = yv4Var;
+    public zg4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
+
+    public zg4(int i) {
+        this.a = i;
     }
 }

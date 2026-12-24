@@ -1,35 +1,52 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class va4 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
+import android.animation.TimeInterpolator;
+import android.app.Activity;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class va4 extends FrameLayout {
+    public final ua4 a;
+    public final TransitionSet b;
+    public boolean c;
 
-    public va4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    public va4(Activity activity) {
+        super(activity);
+        this.c = false;
+        setWillNotDraw(false);
+        ua4 ua4Var = new ua4(activity);
+        this.a = ua4Var;
+        addView(ua4Var, mgf.e(52, 52, 5));
+        TransitionSet transitionSet = new TransitionSet();
+        this.b = transitionSet;
+        transitionSet.setOrdering(0);
+        transitionSet.addTransition(new a6((byte) 1));
+        transitionSet.setDuration(500L);
+        transitionSet.setInterpolator((TimeInterpolator) m93.f);
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-            default:
-                String str = LaunchActivity.G1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
+    public final void a(View.OnClickListener onClickListener, boolean z) {
+        if (this.c) {
+            return;
         }
+        this.c = true;
+        if (z) {
+            TransitionManager.beginDelayedTransition(this, this.b);
+        }
+        ua4 ua4Var = this.a;
+        ua4Var.w = 255;
+        ua4Var.n = -1;
+        ua4Var.s = 0;
+        ua4Var.r = cn.M(8.0f);
+        ViewGroup.LayoutParams layoutParams = ua4Var.getLayoutParams();
+        layoutParams.width = -1;
+        ua4Var.setLayoutParams(layoutParams);
+        cn.h3(new j34(this, onClickListener, (byte) 9), 500L);
+    }
+
+    public ua4 getEndCloseView() {
+        return this.a;
     }
 }

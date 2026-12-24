@@ -1,20 +1,12 @@
 package defpackage;
-public final class t6c extends j16 {
-    public final StringBuilder e;
+public interface t6c {
+    int getBottom();
 
-    public t6c() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
-    }
+    int getTop();
 
-    @Override
-    public final j16 s() {
-        j16.t(this.e);
-        return this;
-    }
+    float getX();
 
-    @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
-    }
+    float getY();
+
+    void invalidate();
 }

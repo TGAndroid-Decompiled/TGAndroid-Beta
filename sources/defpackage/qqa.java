@@ -1,151 +1,216 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.regex.Pattern;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class qqa implements Runnable {
-    public final byte a;
-    public final kua b;
+public final class qqa extends View implements e8c {
+    public static final m5b x;
+    public ImageReceiver a;
+    public le0 b;
+    public l4a c;
+    public Paint d;
+    public Paint e;
+    public g9b f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
-    public qqa(kua kuaVar, byte b) {
-        this.a = b;
-        this.b = kuaVar;
+    static {
+        m5b m5bVar = new m5b(new vga((byte) 1), new vga((byte) 2));
+        m5bVar.c = 100.0f;
+        x = m5bVar;
+    }
+
+    public final void a(boolean z, boolean z2, float f) {
+        if (z) {
+            g9b g9bVar = this.f;
+            if (g9bVar != null) {
+                g9bVar.d();
+            }
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            final boolean z3 = false;
+            this.s = false;
+            this.r = false;
+            float f2 = this.n;
+            if (z2) {
+                final float f3 = f2 * 100.0f;
+                g9b g9bVar2 = new g9b(this, x);
+                g9bVar2.b = f3;
+                g9bVar2.c = true;
+                this.f = g9bVar2;
+                if (f < this.n) {
+                    z3 = true;
+                }
+                final float f4 = f * 100.0f;
+                this.s = z3;
+                this.r = !z3;
+                h9b h9bVar = new h9b(f4);
+                h9bVar.i = f4;
+                h9bVar.b(450.0f);
+                h9bVar.a(1.0f);
+                g9bVar2.m = h9bVar;
+                this.f.b(new mz3() {
+                    @Override
+                    public final void a(g9b g9bVar3, float f5, float f6) {
+                        qqa qqaVar = qqa.this;
+                        boolean z4 = z3;
+                        if (z4) {
+                            if (f5 > f3 / 2.0f || !qqaVar.s) {
+                                return;
+                            }
+                        } else if (f5 < f4 / 2.0f || !qqaVar.r) {
+                            return;
+                        }
+                        qqaVar.s = !z4;
+                        qqaVar.r = z4;
+                    }
+                });
+                this.f.a(new dz0(this, (byte) 10));
+                this.f.h();
+                return;
+            }
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+            this.h = duration;
+            duration.setInterpolator(m93.f);
+            this.h.addUpdateListener(new mia(this, (byte) 6));
+            this.h.addListener(new j59(this, (byte) 21));
+            this.h.start();
+            return;
+        }
+        this.n = f;
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        tra traVar;
-        byte b = this.a;
-        int i = 0;
-        kua kuaVar = this.b;
-        switch (b) {
-            case 0:
-                kuaVar.b2 = (int) kuaVar.D0.c(kua.i2);
-                kuaVar.n();
-                if (kuaVar.L != null) {
-                    kuaVar.J1();
-                }
-                gta[] gtaVarArr = kuaVar.V;
-                if (gtaVarArr != null) {
-                    for (gta gtaVar : gtaVarArr) {
-                        if (gtaVar != null) {
-                            int paddingTop = gtaVar.h.getPaddingTop();
-                            tra traVar2 = gtaVar.h;
-                            int paddingLeft = traVar2.getPaddingLeft();
-                            int U = kuaVar.U(gtaVar.y);
-                            int paddingRight = gtaVar.h.getPaddingRight();
-                            tra traVar3 = gtaVar.h;
-                            int T = kuaVar.T(kuaVar.y0());
-                            traVar3.i3 = T;
-                            traVar2.setPadding(paddingLeft, U, paddingRight, T);
-                            bm.K(gtaVar.h, new tqa(gtaVar, paddingTop - gtaVar.h.getPaddingTop(), (byte) 0));
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                kuaVar.setVisibleHeight(kuaVar.A1);
-                return;
-            case 2:
-                dk.P(kuaVar.getContext(), kuaVar.h1, kuaVar.r1, new rqa(kuaVar));
-                return;
-            case 3:
-                Bundle j = j47.j(2, "type");
-                j.putLong("dialog_id", -kuaVar.T0.id);
-                bu6 bu6Var = new bu6(j, null);
-                bu6Var.c = kuaVar.T0;
-                kuaVar.h1.presentFragment(bu6Var);
-                return;
-            case 4:
-                e eVar = kuaVar.h1;
-                xnb D = xnb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j2 = kuaVar.Z0;
-                String currentLang = kuaVar.K.getCurrentLang();
-                D.w0 = j2;
-                D.x0 = currentLang;
-                D.R(null);
-                D.w0 = j2;
-                D.x0 = currentLang;
-                return;
-            case 5:
-                kuaVar.K.f();
-                return;
-            case 6:
-                lra lraVar = kuaVar.K;
-                if (lraVar.d()) {
-                    lraVar.h();
-                    return;
-                } else {
-                    lraVar.f();
-                    return;
-                }
-            case 7:
-                lra lraVar2 = kuaVar.K;
-                lraVar2.b(lraVar2.getCurrentLang());
-                return;
-            case 8:
-                e eVar2 = kuaVar.h1;
-                eVar2.getMessagesController().e5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new zv1(bundle), true);
-                return;
-            case 9:
-                e eVar3 = kuaVar.h1;
-                try {
-                    uz6 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = uz6.U1;
-                    mediaDataController.A0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
-            case 10:
-                e eVar4 = kuaVar.h1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                dk.r(eVar4, false, null, f, false, true, false, true, new n2a(kuaVar, f, (byte) 7));
-                return;
-            case 11:
-                mra mraVar = kuaVar.L;
-                mraVar.getClass();
-                mraVar.i(new g49(mraVar, (byte) 1), null);
-                return;
-            case 12:
-                kuaVar.L.setReordering(true);
-                return;
-            case 13:
-                break;
-            case 14:
-                kuaVar.r1(false);
-                dxa dxaVar = kuaVar.f;
-                if (dxaVar != null) {
-                    dxaVar.w(true);
-                } else {
-                    kuaVar.e.r(true);
-                }
-                kuaVar.Q0 = 0;
-                return;
-            default:
-                kuaVar.j0();
-                return;
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        this.c.setState(getDrawableState());
+    }
+
+    public float getProgress() {
+        return this.n;
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        this.c.jumpToCurrentState();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.d;
+        Paint paint2 = this.e;
+        canvas.save();
+        float f = 1.0f;
+        if (this.r) {
+            f = 1.0f - this.n;
+        } else if (this.s) {
+            f = this.n;
         }
-        while (true) {
-            gta[] gtaVarArr2 = kuaVar.V;
-            if (i < gtaVarArr2.length) {
-                gta gtaVar2 = gtaVarArr2[i];
-                if (gtaVar2 == null || (traVar = gtaVar2.h) == null || !traVar.g0()) {
-                    i++;
-                } else {
-                    return;
-                }
-            } else {
-                kuaVar.G1();
-                return;
+        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        int i = (int) (this.n * 255.0f);
+        paint.setAlpha(i);
+        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
+        canvas.save();
+        paint2.setAlpha(i);
+        float strokeWidth = paint2.getStrokeWidth() + cn.M(10.0f);
+        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
+        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
+        canvas.restore();
+        this.c.setBounds(0, 0, getWidth(), getHeight());
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, 1073741824), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, 1073741824));
+        this.a.h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        String str;
+        le0 le0Var = this.b;
+        if (tLObject instanceof TLRPC.User) {
+            str = uwc.k((TLRPC.User) tLObject, true);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            str = ((TLRPC.Chat) tLObject).title;
+        } else if (tLObject instanceof TLRPC.ChatInvite) {
+            str = ((TLRPC.ChatInvite) tLObject).title;
+        } else {
+            str = "";
+        }
+        setContentDescription(xo6.a0("AccDescrSendAsPeer", null, 2131754770, str));
+        le0Var.k(tLObject);
+        this.a.T(tLObject, le0Var, null);
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        if (f != 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a(true, z, f);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.d.setColor(l8c.v0(null, l8c.Of, false));
+        this.e.setColor(l8c.v0(null, l8c.Nf, false));
+        if (this.c != null) {
+            int q1 = l8c.q1(0.2f, l8c.v0(null, l8c.X5, false));
+            if (q1 != this.w) {
+                this.w = q1;
+                l8c.G1(this.c, q1, true);
             }
+            invalidate();
+            return;
         }
+        this.w = l8c.q1(0.2f, l8c.v0(null, l8c.X5, false));
+        int M = cn.M(18.0f);
+        int i = this.w;
+        l4a h0 = l8c.h0(M, M, M, M, 0, i, i);
+        this.c = h0;
+        h0.setCallback(this);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && this.c != drawable) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

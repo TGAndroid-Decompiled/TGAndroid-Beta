@@ -1,37 +1,142 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
-public final class un0 implements cqc {
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class un0 extends Drawable {
     public final byte a;
-    public final AtomicBoolean b;
-    public final r11 c;
+    public final Drawable b;
+    public int c;
+    public int d;
 
-    public un0(AtomicBoolean atomicBoolean, r11 r11Var, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = r11Var;
+    public un0() {
+        this.a = (byte) 1;
+        this.d = 255;
+        this.b = y50.e(a.b, 2131232728);
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        r11 r11Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+        Drawable drawable = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    r11Var.b();
-                    return;
-                }
+                drawable.draw(canvas);
                 return;
             default:
-                if (!atomicBoolean.get() && r11Var != null) {
-                    r11Var.b();
-                    return;
+                float exactCenterX = getBounds().exactCenterX();
+                float exactCenterY = getBounds().exactCenterY();
+                int v0 = l8c.v0(null, l8c.A6, false);
+                int v02 = l8c.v0(null, l8c.X5, false);
+                if (this.c != v02) {
+                    this.c = v02;
+                    drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
                 }
+                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(7.6666665f), l8c.k0(or2.p(v02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(6.6666665f), l8c.k0(or2.p(v0, this.d)));
+                yx3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, cn.M(0.66f));
+                canvas.save();
+                canvas.rotate(90.0f, exactCenterX, exactCenterY);
+                yx3.b(canvas, drawable, 0.8f);
+                canvas.restore();
                 return;
         }
+    }
+
+    @Override
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b.getAlpha();
+            default:
+                return this.d;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return cn.M(13.333333f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return cn.M(13.333333f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return this.b.getOpacity();
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 0:
+                super.onBoundsChange(rect);
+                int width = rect.width();
+                int i = this.c;
+                int i2 = (width - i) / 2;
+                int height = rect.height();
+                int i3 = this.d;
+                int i4 = (height - i3) / 2;
+                this.b.setBounds(i2, i4, i + i2, i3 + i4);
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.setAlpha(i);
+                return;
+            default:
+                this.d = i;
+                drawable.setAlpha(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public un0(int i, int i2, Drawable drawable) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = drawable;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
     }
 }

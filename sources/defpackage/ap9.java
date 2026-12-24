@@ -1,29 +1,38 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ap9 implements Serializable {
-    public final Throwable a;
-
-    public ap9(Throwable th) {
-        th.getClass();
-        this.a = th;
+import android.database.Observable;
+public final class ap9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ap9) {
-            if (ry5.a(this.a, ((ap9) obj).a)) {
-                return true;
-            }
-            return false;
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).a();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
     }
 
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bp9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

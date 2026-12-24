@@ -1,35 +1,28 @@
 package defpackage;
-public final class rtf extends xxf {
-    private static final rtf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private emf zzg;
+public final class rtf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final y7e e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(rtf.class, xxfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", gxf.w, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public rtf(dlf dlfVar) {
+        this.a = dlfVar.a;
+        this.b = dlfVar.b;
+        this.c = dlfVar.c;
+        this.d = dlfVar.d;
+        this.e = (y7e) dlfVar.k;
+        this.f = dlfVar.e;
+        this.g = dlfVar.f;
+        this.h = dlfVar.g;
+        this.i = dlfVar.h;
+        this.j = dlfVar.i;
+        this.k = dlfVar.j;
     }
 }

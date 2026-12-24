@@ -1,20 +1,31 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-public final class u36 implements lqc {
-    public static final SimpleDateFormat a;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
+public interface u36 {
+    boolean A();
 
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
+    boolean B();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ((mqc) obj2).b(a.format((Date) obj));
-    }
+    boolean D(int[] iArr);
+
+    void L(a27 a27Var, n0d n0dVar, boolean z, int i, boolean z2, long j);
+
+    boolean O();
+
+    boolean T(int[] iArr);
+
+    void Z(ArrayList arrayList);
+
+    float g();
+
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    void u(Bitmap bitmap);
 }

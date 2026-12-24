@@ -1,13 +1,12 @@
 package defpackage;
-public final class j46 {
-    public static final j46[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    j46 EF5;
+public interface j46 {
+    Object a(sd3 sd3Var);
 
-    public static j46 valueOf(String str) {
-        return (j46) Enum.valueOf(j46.class, str);
-    }
+    Object b(x13 x13Var);
 
-    public static j46[] values() {
-        return (j46[]) a.clone();
-    }
+    Object c(c15 c15Var, x13 x13Var);
+
+    iv4 d();
+
+    Object e(q15 q15Var, x13 x13Var);
 }

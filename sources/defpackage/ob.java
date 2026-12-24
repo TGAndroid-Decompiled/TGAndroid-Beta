@@ -1,65 +1,69 @@
 package defpackage;
 
 import java.util.List;
-public final class ob implements za4 {
+public final class ob implements tf4 {
     public final int a;
-    public final m88 d;
-    public final jf1 e;
-    public bb4 f;
+    public final pb b;
+    public final ye8 c;
+    public final ye8 d;
+    public final dh1 e;
+    public vf4 f;
     public long g;
+    public long h;
+    public int i;
     public boolean j;
     public boolean k;
     public boolean l;
-    public final pb b = new pb(0, null, "audio/mp4a-latm", true);
-    public final m88 c = new m88(2048);
-    public int i = -1;
-    public long h = -1;
 
     public ob(int i) {
-        this.a = i;
-        m88 m88Var = new m88(10);
-        this.d = m88Var;
-        byte[] bArr = m88Var.a;
-        this.e = new jf1(bArr.length, bArr);
+        this.a = (i & 2) != 0 ? i | 1 : i;
+        this.b = new pb(0, null, "audio/mp4a-latm", true);
+        this.c = new ye8(2048);
+        this.i = -1;
+        this.h = -1L;
+        ye8 ye8Var = new ye8(10);
+        this.d = ye8Var;
+        byte[] bArr = ye8Var.a;
+        this.e = new dh1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.ab4 r20, defpackage.b31 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(ab4, b31):int");
+    public final int b(defpackage.uf4 r20, defpackage.w41 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(uf4, w41):int");
     }
 
     @Override
-    public final boolean c(ab4 ab4Var) {
-        sd3 sd3Var = (sd3) ab4Var;
-        int g = g(sd3Var);
+    public final boolean c(uf4 uf4Var) {
+        xg3 xg3Var = (xg3) uf4Var;
+        int g = g(xg3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            m88 m88Var = this.d;
-            sd3Var.d(m88Var.a, 0, 2, false);
-            m88Var.N(0);
-            if ((m88Var.H() & 65526) == 65520) {
+            ye8 ye8Var = this.d;
+            xg3Var.h(ye8Var.a, 0, 2, false);
+            ye8Var.N(0);
+            if ((ye8Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                sd3Var.d(m88Var.a, 0, 4, false);
-                jf1 jf1Var = this.e;
-                jf1Var.l(14);
-                int f = jf1Var.f(13);
+                xg3Var.h(ye8Var.a, 0, 4, false);
+                dh1 dh1Var = this.e;
+                dh1Var.l(14);
+                int f = dh1Var.f(13);
                 if (f <= 6) {
                     i++;
-                    sd3Var.f = 0;
-                    sd3Var.a(i, false);
+                    xg3Var.f = 0;
+                    xg3Var.a(i, false);
                 } else {
-                    sd3Var.a(f - 6, false);
+                    xg3Var.a(f - 6, false);
                     i3 += f;
                 }
             } else {
                 i++;
-                sd3Var.f = 0;
-                sd3Var.a(i, false);
+                xg3Var.f = 0;
+                xg3Var.a(i, false);
             }
             i2 = 0;
             i3 = 0;
@@ -70,39 +74,39 @@ public final class ob implements za4 {
     @Override
     public final void d(long j, long j2) {
         this.k = false;
-        this.b.d();
+        this.b.c();
         this.g = j2;
     }
 
     @Override
     public final List e() {
-        jv5 jv5Var = lv5.b;
-        return gk9.e;
+        bw4 bw4Var = b16.b;
+        return zq9.e;
     }
 
     @Override
-    public final void f(bb4 bb4Var) {
-        this.f = bb4Var;
-        this.b.h(bb4Var, new ljc(0, 1));
-        bb4Var.j0();
+    public final void f(vf4 vf4Var) {
+        this.f = vf4Var;
+        this.b.g(vf4Var, new rrc(0, 1));
+        vf4Var.a0();
     }
 
-    public final int g(sd3 sd3Var) {
+    public final int g(xg3 xg3Var) {
         int i = 0;
         while (true) {
-            m88 m88Var = this.d;
-            sd3Var.d(m88Var.a, 0, 10, false);
-            m88Var.N(0);
-            if (m88Var.D() != 4801587) {
+            ye8 ye8Var = this.d;
+            xg3Var.h(ye8Var.a, 0, 10, false);
+            ye8Var.N(0);
+            if (ye8Var.D() != 4801587) {
                 break;
             }
-            m88Var.O(3);
-            int z = m88Var.z();
+            ye8Var.O(3);
+            int z = ye8Var.z();
             i += z + 10;
-            sd3Var.a(z, false);
+            xg3Var.a(z, false);
         }
-        sd3Var.f = 0;
-        sd3Var.a(i, false);
+        xg3Var.f = 0;
+        xg3Var.a(i, false);
         if (this.h == -1) {
             this.h = i;
         }
@@ -110,7 +114,7 @@ public final class ob implements za4 {
     }
 
     @Override
-    public final za4 a() {
+    public final tf4 a() {
         return this;
     }
 

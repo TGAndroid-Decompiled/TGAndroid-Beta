@@ -1,66 +1,78 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class g24 implements Runnable {
+import android.app.Activity;
+import android.content.Context;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
+public final class g24 extends OrientationEventListener {
     public final byte a;
-    public final n54 b;
+    public final Object b;
 
-    public g24(n54 n54Var, byte b) {
+    public g24(byte b, Context context, Object obj) {
+        super(context);
         this.a = b;
-        this.b = n54Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n54 n54Var = this.b;
-        switch (b) {
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        bt8 bt8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
             case 0:
-                n54Var.X(false);
-                n54Var.C();
-                return;
-            case 1:
-                y34 y34Var = n54Var.S;
-                if (y34Var != null) {
-                    y34Var.F(true);
-                    return;
-                }
-                return;
-            case 2:
-                o44 o44Var = n54Var.u1;
-                if (o44Var != null) {
-                    o44Var.s(n54Var.S.h);
-                    return;
-                }
-                return;
-            case 3:
-                ArrayList<b44> emojipacks = n54Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = n54Var.S.s;
-                        char[] cArr = l04.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        n54Var.Q.I0();
-                        n54Var.U(i2);
-                        n54Var.E(i2, bm.M(-9.0f));
-                        n54Var.j(0, null);
+                n24 n24Var = (n24) obj;
+                kmd kmdVar = n24Var.l1;
+                if (n24Var.y1 != null && kmdVar.getVisibility() == 0 && (activity = n24Var.r1) != null && kmdVar.a0 && n24Var.F1) {
+                    if (i >= 240 && i <= 300) {
+                        n24Var.G1 = true;
+                        return;
+                    } else if (n24Var.G1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(n24Var.E1);
+                            n24Var.F1 = false;
+                            n24Var.G1 = false;
+                            return;
+                        }
+                        return;
+                    } else {
+                        return;
                     }
                 }
                 return;
-            case 4:
-                o44 o44Var2 = n54Var.u1;
-                if (o44Var2 != null) {
-                    o44Var2.p();
-                    return;
-                }
-                return;
             default:
-                n54Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", znc.h(n54Var.d1).e());
-                n54Var.Z1.presentFragment(new zv1(bundle));
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.Z3 != null && (bt8Var = photoViewer.C2) != null && bt8Var.getVisibility() == 0 && (activity2 = photoViewer.H) != null && (b = photoViewer.b4) != 0) {
+                    if (b == 1) {
+                        if (i >= 240 && i <= 300) {
+                            photoViewer.c4 = true;
+                            return;
+                        } else if (photoViewer.c4 && i > 0) {
+                            if (i >= 330 || i <= 30) {
+                                activity2.setRequestedOrientation(photoViewer.a4);
+                                photoViewer.b4 = (byte) 0;
+                                photoViewer.c4 = false;
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else if (i > 0 && (i >= 330 || i <= 30)) {
+                        photoViewer.c4 = true;
+                        return;
+                    } else if (photoViewer.c4 && i >= 240 && i <= 300) {
+                        activity2.setRequestedOrientation(photoViewer.a4);
+                        photoViewer.b4 = (byte) 0;
+                        photoViewer.c4 = false;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
                 return;
         }
     }

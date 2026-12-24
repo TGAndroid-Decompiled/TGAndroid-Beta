@@ -1,39 +1,42 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import java.util.Comparator;
-public final class kn implements Comparator {
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getCustomEmojiDocuments;
+public final class kn implements Runnable {
     public final byte a;
-    public final Spanned b;
+    public final nn b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public kn(Spanned spanned, byte b) {
+    public kn(nn nnVar, ArrayList arrayList, HashSet hashSet, byte b) {
         this.a = b;
-        this.b = spanned;
+        this.b = nnVar;
+        this.c = arrayList;
+        this.d = hashSet;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
+    public final void run() {
         byte b = this.a;
-        Spanned spanned = this.b;
+        HashSet hashSet = this.d;
+        ArrayList arrayList = this.c;
+        nn nnVar = this.b;
         switch (b) {
             case 0:
-                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
-            case 1:
-                spanStart = spanned.getSpanStart((tm2) obj2);
-                spanStart2 = spanned.getSpanStart((tm2) obj);
-                break;
-            case 2:
-                spanStart = spanned.getSpanStart((vyb) obj2);
-                spanStart2 = spanned.getSpanStart((vyb) obj);
-                break;
+                cn.g3(new kn(nnVar, arrayList, hashSet, (byte) 1));
+                return;
             default:
-                spanStart = spanned.getSpanStart((zu9) obj2);
-                spanStart2 = spanned.getSpanStart((zu9) obj);
-                break;
+                nnVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    TLMethod_messages_getCustomEmojiDocuments tLMethod_messages_getCustomEmojiDocuments = new TLMethod_messages_getCustomEmojiDocuments();
+                    tLMethod_messages_getCustomEmojiDocuments.document_id = arrayList2;
+                    ConnectionsManager.getInstance(nnVar.e).sendRequest(tLMethod_messages_getCustomEmojiDocuments, new ln(nnVar, arrayList2, (byte) 0));
+                    return;
+                }
+                return;
         }
-        return spanStart - spanStart2;
     }
 }

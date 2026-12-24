@@ -1,49 +1,154 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class ana extends LinearLayout implements h0c {
-    public final k0c a;
-    public final ud6 b;
-    public final ud6 c;
-    public final l61 d;
-    public final l61 e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ana extends View {
+    public final byte a = 0;
+    public final Paint b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ana(Context context, k0c k0cVar) {
+    public ana(Activity activity, h8c h8cVar) {
+        super(activity);
+        this.c = new fp0(380L, this, m93.h);
+        this.b = new Paint(1);
+        this.d = h8cVar;
+        ftc ftcVar = new ftc(true);
+        this.e = ftcVar;
+        ftcVar.setCallback(this);
+        ftcVar.b(-1);
+        ftcVar.i = true;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                ((ftc) this.e).d();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                ((ftc) this.e).e();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        View[] viewPages;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                float width = getWidth() / 2.0f;
+                float height = getHeight() / 2.0f;
+                super.onDraw(canvas);
+                int u0 = l8c.u0(l8c.Je, (h8c) obj);
+                Paint paint = this.b;
+                paint.setColor(u0);
+                canvas.drawCircle(width, height, cn.M(19.0f), paint);
+                float f = ((fp0) obj2).e;
+                float f2 = 1.0f - f;
+                if (f2 > 0.0f) {
+                    yx3.b(canvas, (ftc) obj3, f2 * 1.35f);
+                    invalidate();
+                }
+                if (f > 0.0f) {
+                    float M = cn.M(6.666f) * f;
+                    float M2 = cn.M(2.666f) * f;
+                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, l8c.k0(-1));
+                    return;
+                }
+                return;
+            default:
+                kdd kddVar = (kdd) obj3;
+                int U0 = kddVar.U0();
+                Paint paint2 = this.b;
+                paint2.setColor(U0);
+                ViewGroup viewGroup = kddVar.V1;
+                int[] iArr = (int[]) obj2;
+                viewGroup.getLocationInWindow(iArr);
+                int[] iArr2 = (int[]) obj;
+                getLocationInWindow(iArr2);
+                float f3 = iArr[0] - iArr2[0];
+                View view = ((z5d) viewGroup).getViewPages()[0];
+                if (view != null) {
+                    i2 = view.getPaddingLeft();
+                    i = view.getPaddingRight();
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                canvas.save();
+                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
+                for (View view2 : ((z5d) viewGroup).getViewPages()) {
+                    if (view2 != null && view2.getVisibility() == 0) {
+                        canvas.save();
+                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
+                        canvas.concat(view2.getMatrix());
+                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), cn.M(100.0f) + view2.getHeight(), paint2);
+                        canvas.restore();
+                    }
+                }
+                canvas.restore();
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                yx3.d((ftc) this.e, i / 2.0f, i2 / 2.0f, 17);
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                if (!super.verifyDrawable(drawable) && (drawable != ((ftc) this.e) || ((fp0) this.c).f)) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public ana(kdd kddVar, Context context) {
         super(context);
-        this.a = k0cVar;
-        setOrientation(1);
-        int i = p0c.A6;
-        ud6 a = tef.a(context, 15.0f, i, true, k0cVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, o6f.t(-1, -2, 55, 32, 20, 32, 0));
-        ud6 a2 = tef.a(context, 13.0f, i, false, k0cVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, o6f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        l61 i2 = m0c.i(24, k0cVar, context, true);
-        this.d = i2;
-        l61 i3 = m0c.i(24, k0cVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, o6f.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
-        linearLayout.addView(i3, o6f.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
-        addView(linearLayout, o6f.t(-1, -2, 55, 24, 18, 24, 16));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.A6));
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = p0c.A6;
-        k0c k0cVar = this.a;
-        this.b.setTextColor(p0c.u0(i, k0cVar));
-        this.c.setTextColor(p0c.u0(i, k0cVar));
+        this.e = kddVar;
+        this.b = new Paint(1);
+        this.c = new int[2];
+        this.d = new int[2];
     }
 }

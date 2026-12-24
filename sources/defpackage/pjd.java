@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class pjd extends xid implements qjd {
-    public static final int i = 0;
+public interface pjd {
+    void j(int i, int i2);
 }

@@ -1,49 +1,40 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface hsb extends MenuItem {
-    hsb a(u97 u97Var);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class hsb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final ksb c;
 
-    u97 b();
-
-    @Override
-    int getAlphabeticModifiers();
-
-    @Override
-    CharSequence getContentDescription();
-
-    @Override
-    ColorStateList getIconTintList();
-
-    @Override
-    PorterDuff.Mode getIconTintMode();
+    public hsb(ksb ksbVar, Context context) {
+        super(context);
+        this.c = ksbVar;
+        this.a = new Path();
+        this.b = new RectF();
+    }
 
     @Override
-    int getNumericModifiers();
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
+    }
 
     @Override
-    CharSequence getTooltipText();
-
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    hsb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    hsb setTooltipText(CharSequence charSequence);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), Path.Direction.CW);
+        isb isbVar = this.c.f;
+        if (isbVar != null) {
+            isbVar.setMaxWidth(getMeasuredWidth() - cn.M(32.0f));
+        }
+    }
 }

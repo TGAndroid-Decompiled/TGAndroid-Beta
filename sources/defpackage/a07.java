@@ -1,120 +1,194 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-public final class a07 extends h2 {
-    public static final gm3 E;
-    public static final gm3 F;
-    public static final gm3 G;
-    public static final gm3 H;
-    public static final gm3 I;
-    public static final gm3 J;
-    public static final gm3 s;
-    public static final gm3 w;
-    public static final gm3 x;
-    public static final gm3 y;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public String r;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.animation.DecelerateInterpolator;
+public final class a07 extends Drawable {
+    public ep0 A;
+    public fh7 B;
+    public LinearGradient C;
+    public Matrix D;
+    public boolean E;
+    public final TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final RectF f;
+    public PorterDuffColorFilter g;
+    public float h;
+    public final DecelerateInterpolator i;
+    public boolean j;
+    public float k;
+    public int l;
+    public String m;
+    public int n;
+    public float o;
+    public int p;
+    public int q;
+    public float r;
+    public float s;
+    public long t;
+    public boolean u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    static {
-        pb4 pb4Var = new pb4(a07.class, "MediaHeaderBox.java");
-        s = pb4Var.e(pb4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        w = pb4Var.e(pb4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        J = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        x = pb4Var.e(pb4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        y = pb4Var.e(pb4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        E = pb4Var.e(pb4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        F = pb4Var.e(pb4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
-        pb4Var.e(pb4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
-        G = pb4Var.e(pb4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
-        H = pb4Var.e(pb4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
-        I = pb4Var.e(pb4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+    public a07() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new RectF();
+        this.h = 1.0f;
+        this.i = new DecelerateInterpolator();
+        this.k = 400.0f;
+        this.l = -1;
+        this.o = 1.0f;
+        this.r = 1.0f;
+        paint.setColor(-1);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(cn.M(3.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint3.setColor(-1);
+        textPaint.setTypeface(cn.o());
+        textPaint.setTextSize(cn.M(13.0f));
+        textPaint.setColor(-1);
+        paint2.setColor(-1);
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = cwe.b(q4f.h(byteBuffer));
-            this.f = cwe.b(q4f.h(byteBuffer));
-            this.h = q4f.g(byteBuffer);
-            this.n = q4f.h(byteBuffer);
-        } else {
-            this.e = cwe.b(q4f.g(byteBuffer));
-            this.f = cwe.b(q4f.g(byteBuffer));
-            this.h = q4f.g(byteBuffer);
-            this.n = q4f.g(byteBuffer);
-        }
-        int f = q4f.f(byteBuffer);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
-            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
-        }
-        this.r = sb.toString();
-        q4f.f(byteBuffer);
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(cwe.a(date));
-            byteBuffer.putLong(cwe.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) cwe.a(date));
-            byteBuffer.putInt((int) cwe.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
-        }
-        String str = this.r;
-        if (str.getBytes().length == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < 3; i2++) {
-                i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
+    public final void a(boolean z) {
+        fh7 fh7Var = this.B;
+        if (fh7Var != null && fh7Var.l() && !this.E) {
+            Rect bounds = getBounds();
+            fh7 fh7Var2 = this.B;
+            Shader shader = fh7Var2.a;
+            Matrix matrix = fh7Var2.k;
+            matrix.reset();
+            this.B.a();
+            if (z) {
+                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
+            } else {
+                matrix.postTranslate(0.0f, -this.B.r);
             }
-            s4f.d(i, byteBuffer);
-            s4f.d(0, byteBuffer);
+            shader.setLocalMatrix(matrix);
+        }
+    }
+
+    public final float b() {
+        if (this.u) {
+            return this.r;
+        }
+        return 1.0f;
+    }
+
+    public final void c(int i) {
+        int i2 = (-16777216) | i;
+        this.b.setColor(i2);
+        this.d.setColor(i2);
+        this.e.setColor(i2);
+        this.a.setColor(i2);
+        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+    }
+
+    public final void d(int r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a07.d(int, boolean):void");
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a07.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(boolean z, float f) {
+        if (this.w == f) {
             return;
         }
-        vi6.i(ho4.x("\"", str, "\" language string isn't exactly 3 characters long!"));
+        if (!z) {
+            this.x = f;
+            this.y = f;
+        } else {
+            float f2 = this.x;
+            if (f2 > f) {
+                this.x = f;
+                f2 = f;
+            }
+            this.y = f2;
+        }
+        this.w = f;
+        this.z = 0.0f;
+        invalidateSelf();
     }
 
     @Override
-    public final long getContentSize() {
-        long j;
-        if (e() == 1) {
-            j = 32;
-        } else {
-            j = 20;
-        }
-        return j + 4;
+    public final int getIntrinsicHeight() {
+        return cn.M(48.0f);
     }
 
-    public final String toString() {
-        yja b = pb4.b(J, this, this);
-        ym9.a().getClass();
-        ym9.b(b);
-        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
-        xr1.s(pb4.b(s, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        xr1.s(pb4.b(w, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        xr1.s(pb4.b(x, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        xr1.s(pb4.b(y, this, this));
-        sb.append(this.n);
-        sb.append(";language=");
-        xr1.s(pb4.b(E, this, this));
-        return o40.l(sb, this.r, "]");
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return cn.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return cn.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        ep0 ep0Var = this.A;
+        if (ep0Var != null) {
+            ep0Var.a.invalidate();
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        float M = (i3 - i) / cn.M(48.0f);
+        this.h = M;
+        if (M < 0.7f) {
+            this.b.setStrokeWidth(cn.M(2.0f));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

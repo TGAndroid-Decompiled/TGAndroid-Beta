@@ -1,6 +1,8 @@
 package defpackage;
-public abstract class ax4 extends zw4 {
-    public ax4(int i, Class cls, String str, String str2, int i2) {
-        super(i, db1.NO_RECEIVER, cls, str, str2, i2);
+public final class ax4 implements zw4 {
+    public final bx4[] a;
+
+    public ax4(bx4[] bx4VarArr) {
+        this.a = bx4VarArr;
     }
 }

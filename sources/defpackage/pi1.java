@@ -1,107 +1,68 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class pi1 extends View {
-    public final byte a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final e w;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class pi1 extends wt8 {
+    public final aj1 a;
 
-    public pi1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
-        this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public pi1(aj1 aj1Var) {
+        this.a = aj1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
-        switch (b) {
-            case 0:
-                super.onDraw(canvas);
-                fj1 fj1Var = (fj1) eVar;
-                boolean z = fj1Var.K;
-                float f6 = fj1Var.o0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        fo1 fo1Var;
+        fi7 messageObject;
+        eg2 eg2Var;
+        fi7 messageObject2;
+        aj1 aj1Var = this.a;
+        int childCount = aj1Var.w.getChildCount();
+        int i2 = 0;
+        while (true) {
+            ImageReceiver imageReceiver = null;
+            if (i2 >= childCount) {
+                return null;
+            }
+            View childAt = aj1Var.w.getChildAt(i2);
+            if (childAt instanceof eg2) {
+                if (fi7Var != null && (messageObject2 = (eg2Var = (eg2) childAt).getMessageObject()) != null && messageObject2.i1() == fi7Var.i1()) {
+                    imageReceiver = eg2Var.getPhotoImage();
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                fj1Var.M.draw(canvas);
-                canvas.restore();
-                return;
-            case 1:
-                super.onDraw(canvas);
-                oe8 oe8Var = (oe8) eVar;
-                boolean z2 = oe8Var.T;
-                float f7 = oe8Var.Z;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
+            } else if ((childAt instanceof fo1) && (messageObject = (fo1Var = (fo1) childAt).getMessageObject()) != null) {
+                if (fi7Var != null) {
+                    if (messageObject.i1() == fi7Var.i1()) {
+                        imageReceiver = fo1Var.getPhotoImage();
                     }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                oe8Var.L.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                k3c k3cVar = (k3c) eVar;
-                boolean a = k3cVar.a.a();
-                float f8 = k3cVar.k2;
-                if (a) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
+                } else if (fileLocation != null && messageObject.p0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= messageObject.p0.size()) {
+                            break;
+                        }
+                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
+                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
+                            imageReceiver = fo1Var.getPhotoImage();
+                            break;
+                        }
+                        i3++;
                     }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                k3cVar.Q1.draw(canvas);
-                canvas.restore();
-                return;
+            }
+            if (imageReceiver != null) {
+                int[] iArr = new int[2];
+                childAt.getLocationInWindow(iArr);
+                du8 du8Var = new du8();
+                du8Var.b = iArr[0];
+                du8Var.c = iArr[1];
+                du8Var.d = aj1Var.w;
+                du8Var.a = imageReceiver;
+                du8Var.e = imageReceiver.o();
+                du8Var.h = imageReceiver.y();
+                du8Var.l = true;
+                return du8Var;
+            }
+            i2++;
         }
     }
 }

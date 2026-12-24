@@ -1,29 +1,19 @@
 package defpackage;
+public final class dl3 {
+    public final a5c a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public dl3 e;
+    public dl3 f;
+    public int g = 1;
+    public int h = 1;
 
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class dl3 extends zm0 {
-    @Override
-    public final int H1() {
-        return bm.M(48.0f);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public dl3(a5c a5cVar, char c, boolean z, boolean z2, dl3 dl3Var) {
+        this.a = a5cVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = dl3Var;
     }
 }

@@ -1,10 +1,18 @@
 package defpackage;
-public final class a11 {
-    public final String a;
-    public final int b;
+public interface a11 {
+    void a(boolean z);
 
-    public a11(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
-    }
+    void b(boolean z);
+
+    u01 c();
+
+    b11 mo23d();
+
+    int e(int i);
+
+    boolean i();
+
+    boolean k(o01 o01Var);
+
+    void release();
 }

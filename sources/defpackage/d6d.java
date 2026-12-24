@@ -1,36 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class d6d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final vpc c;
-    public final TL_wallet.walletTransaction d;
-    public final String e;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class d6d {
+    public final WeakReference a;
 
-    public d6d(WalletEngine2 walletEngine2, vpc vpcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = vpcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    public d6d(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        vpc vpcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(vpcVar, wallettransaction, str);
-                return;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(vpcVar, wallettransaction, str);
-                return;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(g6d g6dVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (g6dVar != null) {
+                view.animate().setListener(new fh8((Object) g6dVar, view, (byte) 23));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

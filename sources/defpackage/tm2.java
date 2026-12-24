@@ -1,43 +1,115 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class tm2 extends CharacterStyle {
-    public final String a;
-    public final String b;
-    public final float c;
-    public final boolean d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public class tm2 extends Drawable {
+    public static final mg4 h = new mg4((byte) 1);
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
 
-    public tm2(String str, String str2, boolean z) {
-        int length;
+    public tm2(float f, float f2, int i) {
+        this.a = cn.M(18.0f);
+        this.b = cn.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
+    }
+
+    public static void a(float f, float[] fArr) {
         int i;
-        this.d = z;
-        this.a = str;
-        this.b = str2;
-        if (str2 == null) {
-            length = 0;
-        } else {
-            length = str2.length();
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i2 = 0; i2 < 4; i2++) {
+            mg4 mg4Var = h;
+            fArr[1] = (mg4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (mg4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
-        mx8 mx8Var = wm2.a;
-        if (length > 120) {
-            i = 5;
-        } else if (length > 50) {
-            i = 3;
-        } else {
-            i = 2;
-        }
-        this.c = i;
+    }
+
+    public final void b(int i) {
+        this.e.setColor(i);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        if (this.d) {
-            textPaint.setTextSize(bm.M(hqa.T0 - this.c));
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
         }
-        textPaint.setColor(p0c.v0(null, p0c.Pc, false));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
+        float[] fArr = this.d;
+        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        Paint paint = this.e;
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
+        invalidateSelf();
+    }
+
+    @Override
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(ds1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public tm2(int i) {
+        this.a = cn.M(18.0f);
+        this.b = cn.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

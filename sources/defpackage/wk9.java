@@ -1,19 +1,19 @@
 package defpackage;
-public final class wk9 extends oz2 {
-    public or7 a;
-    public Object b;
-    public final xk9 c;
-    public int d;
 
-    public wk9(xk9 xk9Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.c = xk9Var;
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wk9 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(this);
+    public wk9(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
+        }
     }
 }

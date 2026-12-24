@@ -1,17 +1,25 @@
 package defpackage;
-public final class oge implements m08 {
-    public static final oge a = new Object();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+public final class oge extends lfe {
+    @Override
+    public final void a(long j, Object obj) {
+        ((x2e) ((dde) kse.l(j, obj))).a = false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final void b(mbe mbeVar, mbe mbeVar2, long j) {
+        dde ddeVar = (dde) kse.l(j, mbeVar);
+        dde ddeVar2 = (dde) kse.l(j, mbeVar2);
+        int size = ddeVar.size();
+        int size2 = ddeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((x2e) ddeVar).a) {
+                ddeVar = ddeVar.i(size2 + size);
+            }
+            ddeVar.addAll(ddeVar2);
         }
-        throw new ClassCastException();
+        if (size > 0) {
+            ddeVar2 = ddeVar;
+        }
+        kse.d(j, mbeVar, ddeVar2);
     }
 }

@@ -1,18 +1,20 @@
 package defpackage;
 
-import java.util.HashMap;
-public abstract class l79 {
-    public static final t79 a;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class l79 extends jxa {
+    public final m79 T2;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(l79.class, s80.a);
-        hashMap2.remove(l79.class);
-        hashMap.put(jn7.class, r80.a);
-        hashMap2.remove(jn7.class);
-        hashMap.put(in7.class, q80.a);
-        hashMap2.remove(in7.class);
-        a = new t79(new HashMap(hashMap), new HashMap(hashMap2));
+    public l79(m79 m79Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.T2 = m79Var;
+    }
+
+    @Override
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        cn.h3(new l49(this, mv6Var, i, (byte) 16), 250L);
     }
 }

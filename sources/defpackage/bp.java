@@ -1,24 +1,30 @@
 package defpackage;
+public final class bp implements Runnable {
+    public final byte a;
+    public final kp b;
 
-import com.google.android.gms.common.api.Status;
-public class bp extends Exception {
-    @Deprecated
-    protected final Status mStatus;
-
-    public bp(com.google.android.gms.common.api.Status r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bp.<init>(com.google.android.gms.common.api.Status):void");
+    public bp(kp kpVar, byte b) {
+        this.a = b;
+        this.b = kpVar;
     }
 
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        kp kpVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = kpVar.f;
+                if (charSequence != null) {
+                    kpVar.c(charSequence, kpVar.h, true);
+                    kpVar.f = null;
+                    kpVar.h = false;
+                    return;
+                }
+                return;
+            default:
+                kpVar.requestLayout();
+                return;
+        }
     }
 }

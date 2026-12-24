@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class ur5 implements wr5 {
-    public IBinder a;
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class ur5 extends ViewOutlineProvider {
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void getOutline(View view, Outline outline) {
+        float M = cn.M(12.0f);
+        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
     }
 }

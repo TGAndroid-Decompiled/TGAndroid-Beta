@@ -1,26 +1,24 @@
 package defpackage;
-public final class xa3 extends lsb implements aw4 {
-    public Throwable a;
-    public byte b;
-    public final eb3 c;
+public final class xa3 {
+    public final ei9 a;
+    public final boolean b;
 
-    public xa3(eb3 eb3Var, nz2 nz2Var) {
-        super(1, nz2Var);
-        this.c = eb3Var;
+    public xa3(ei9 ei9Var, boolean z) {
+        this.a = ei9Var;
+        this.b = z;
     }
 
-    @Override
-    public final nz2 create(nz2 nz2Var) {
-        return new xa3(this.c, nz2Var);
+    public final boolean equals(Object obj) {
+        if (obj instanceof xa3) {
+            xa3 xa3Var = (xa3) obj;
+            if (xa3Var.a.equals(this.a) && xa3Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final Object invoke(Object obj) {
-        return ((xa3) create((nz2) obj)).invokeSuspend(emc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

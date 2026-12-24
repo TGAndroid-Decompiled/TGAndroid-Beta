@@ -1,82 +1,137 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.CheckBoxBase;
-public final class vw9 implements View.OnClickListener {
-    public final byte a;
-    public final dx9 b;
+public final class vw9 {
+    public final px9 a;
+    public final h8c b;
+    public final uw9 c;
+    public boolean d;
 
-    public vw9(dx9 dx9Var, byte b) {
-        this.a = b;
-        this.b = dx9Var;
+    public vw9(Context context, h8c h8cVar, uw9 uw9Var) {
+        this.b = h8cVar;
+        this.c = uw9Var;
+        px9 px9Var = new px9(context, h8cVar);
+        this.a = px9Var;
+        px9Var.setPadding(cn.M(2.0f), cn.M(4.0f), cn.M(2.0f), cn.M(2.0f));
+        px9Var.setAllowNewlines(false);
+        px9Var.setInputType(147457);
+        px9Var.setGravity(8388659);
+        px9Var.setTextSize(1, Math.max(8, yxa.S0 - 2));
+        px9Var.setHint(xo6.M0(2131754447, null));
+        px9Var.setListener(new ct4(this, uw9Var, false, (byte) 26));
+        px9Var.setDelegate(new ol8(this, uw9Var, (byte) 25));
+        a();
     }
 
-    @Override
-    public final void onClick(View view) {
-        Set set;
-        byte b = this.a;
-        dx9 dx9Var = this.b;
-        switch (b) {
-            case 0:
-                vl0 vl0Var = dx9Var.y;
-                if (vl0Var != null && vl0Var.e) {
-                    boolean z = !vl0Var.f;
-                    vl0Var.f = z;
-                    ((CheckBoxBase) dx9Var.e.b).f(-1, z, true);
-                    ax9 ax9Var = dx9Var.E;
-                    if (ax9Var != null) {
-                        vl0 vl0Var2 = dx9Var.y;
-                        boolean z2 = vl0Var2.f;
-                        ht9 ht9Var = ((rs9) ax9Var).a;
-                        vl0Var2.f = z2;
-                        wr9 wr9Var = ht9Var.R3;
-                        if (wr9Var != null) {
-                            wr9Var.d();
-                            ht9Var.R3.h();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ax9 ax9Var2 = dx9Var.E;
-                if (ax9Var2 != null) {
-                    vl0 vl0Var3 = dx9Var.y;
-                    ht9 ht9Var2 = ((rs9) ax9Var2).a;
-                    if (vl0Var3 != null && (vl0Var3.b instanceof TL_iv.pageBlockPreformatted) && (set = wm2.a.r) != null) {
-                        ArrayList arrayList = new ArrayList(set);
-                        Collections.sort(arrayList);
-                        TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) vl0Var3.b;
-                        g16 X = ht9Var2.p3.X(view);
-                        X.Z(p0c.Z(bm.M(3.0f), p0c.u0(p0c.X5, ht9Var2.o3)));
-                        X.r0 = true;
-                        X.p0 = bm.M(350.0f);
-                        X.h(new ds9(ht9Var2, vl0Var3, (byte) 22), wi6.M0(2131753984, null), TextUtils.isEmpty(pageblockpreformatted.language));
-                        if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
-                            X.h(null, cc7.b(pageblockpreformatted.language), true);
-                        }
-                        X.k();
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj = arrayList.get(i);
-                            i++;
-                            String str = (String) obj;
-                            X.h(new za9(ht9Var2, vl0Var3, str, (byte) 8), cc7.b(str), TextUtils.equals(str, pageblockpreformatted.language));
-                        }
-                        X.c0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public static void d(TL_iv.PageBlock pageBlock) {
+        if (pageBlock != null) {
+            TL_iv.PageCaption pageCaption = pageBlock.caption;
+            if (pageCaption == null) {
+                pageCaption = new TL_iv.PageCaption();
+                pageBlock.caption = pageCaption;
+            }
+            if (pageCaption.text == null) {
+                pageCaption.text = new TL_iv.textEmpty();
+            }
+            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
+            if (pageCaption2.credit == null) {
+                pageCaption2.credit = new TL_iv.textEmpty();
+            }
+        }
+    }
+
+    public final void a() {
+        px9 px9Var = this.a;
+        px9Var.updateColors();
+        int i = l8c.A6;
+        h8c h8cVar = this.b;
+        l8c.u0(i, h8cVar);
+        n9c.Y(px9Var, n9c.K(0.5f, i), h8cVar);
+        j9c K = n9c.K(0.35f, i);
+        n9c.n(px9Var, 1, K.a, -1, 2, K.d, h8cVar);
+    }
+
+    public final void b() {
+        TL_iv.PageBlock pageBlock;
+        nn0 a1 = this.c.a1();
+        if (a1 != null && (pageBlock = a1.b) != null) {
+            d(pageBlock);
+            TL_iv.RichText richText = a1.b.caption.text;
+            String l = y3a.l(richText);
+            px9 px9Var = this.a;
+            if (!String.valueOf(px9Var.getText()).equals(l)) {
+                px9Var.setTextSilently(y3a.r(richText, null, true));
+                px9Var.f();
+            }
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        uw9 uw9Var = this.c;
+        m6c E0 = uw9Var.E0();
+        if (E0 != null) {
+            px9 px9Var = this.a;
+            if (px9Var.getLayout() != null) {
+                canvas.save();
+                canvas.translate(px9Var.getPaddingLeft() + px9Var.getLeft(), px9Var.getPaddingTop() + px9Var.getTop());
+                E0.Y(canvas, uw9Var.W0(), 0);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final void e(ArrayList arrayList) {
+        px9 px9Var = this.a;
+        Layout layout = px9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new tw9(this, layout, px9Var.getPaddingLeft() + px9Var.getLeft(), px9Var.getPaddingTop() + px9Var.getTop()));
+    }
+
+    public final boolean f(int i, int i2) {
+        int lineForVertical;
+        px9 px9Var = this.a;
+        Layout layout = px9Var.getLayout();
+        if (layout == null) {
+            return false;
+        }
+        int paddingLeft = i - (px9Var.getPaddingLeft() + px9Var.getLeft());
+        int paddingTop = i2 - (px9Var.getPaddingTop() + px9Var.getTop());
+        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
+            float f = paddingLeft;
+            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void g(int i, int i2, int i3, int i4) {
+        int M = cn.M(16.0f) + i;
+        int max = Math.max(M, (i3 - i2) - cn.M(16.0f));
+        px9 px9Var = this.a;
+        px9Var.layout(M, i4, max, px9Var.getMeasuredHeight() + i4);
+    }
+
+    public final int h(int i, int i2, int i3) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (cn.M(16.0f) << 1)), 1073741824);
+        px9 px9Var = this.a;
+        px9Var.measure(makeMeasureSpec, 0);
+        return px9Var.getMeasuredHeight();
+    }
+
+    public final void i() {
+        TL_iv.PageBlock pageBlock;
+        nn0 a1 = this.c.a1();
+        if (a1 != null && (pageBlock = a1.b) != null) {
+            d(pageBlock);
+            a1.b.caption.text = y3a.f(this.a.getText());
         }
     }
 }

@@ -1,74 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class ne3 extends AnimatorListenerAdapter {
+import android.content.DialogInterface;
+public final class ne3 implements DialogInterface.OnClickListener {
     public final byte a;
-    public final oe3 b;
-    public final ViewPropertyAnimator c;
-    public final View d;
-    public final qe3 e;
+    public final int b;
 
-    public ne3(qe3 qe3Var, oe3 oe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+    public ne3(int i, byte b) {
         this.a = b;
-        this.e = qe3Var;
-        this.b = oe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qe3 qe3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        oe3 oe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                cj9 cj9Var = oe3Var.a;
-                qe3Var.O();
-                qe3Var.d(oe3Var.a);
-                qe3Var.B.remove(oe3Var.a);
-                qe3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                cj9 cj9Var2 = oe3Var.b;
-                qe3Var.O();
-                qe3Var.d(oe3Var.b);
-                qe3Var.B.remove(oe3Var.b);
-                qe3Var.G();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
+    public final void onClick(DialogInterface dialogInterface, int i) {
         switch (this.a) {
             case 0:
-                cj9 cj9Var = this.b.a;
-                return;
+                int i2 = 2 - i;
+                if (i2 == this.b) {
+                    yxa.v(-1);
+                    return;
+                } else {
+                    yxa.v(i2);
+                    return;
+                }
             default:
-                cj9 cj9Var2 = this.b.b;
-                return;
+                int i3 = 2 - i;
+                if (i3 == this.b) {
+                    yxa.v(-1);
+                    return;
+                } else {
+                    yxa.v(i3);
+                    return;
+                }
         }
     }
 }

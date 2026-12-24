@@ -1,59 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class jl4 extends hxe {
-    public final ol4 a;
+public final class jl4 implements Runnable {
+    public final byte a;
+    public final ql4 b;
+    public final TLRPC.TL_messages_sendMedia c;
+    public final Object[] d;
 
-    public jl4(ol4 ol4Var) {
-        this.a = ol4Var;
+    public jl4(ql4 ql4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ql4Var;
+        this.c = tL_messages_sendMedia;
+        this.d = objArr;
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        ol4 ol4Var = this.a;
-        ml4 ml4Var = (ml4) ol4Var.g3.get(i);
-        ml4 ml4Var2 = (ml4) ol4Var.f3.get(i2);
-        if (ml4Var.b(ml4Var2)) {
-            byte b = ml4Var.d;
-            if (b == 4) {
-                TLObject tLObject = ml4Var.f;
-                if (tLObject instanceof TLRPC.User) {
-                    TLObject tLObject2 = ml4Var2.f;
-                    if (tLObject2 instanceof TLRPC.User) {
-                        if (((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id) {
-                            return true;
-                        }
-                        return false;
-                    }
-                }
-                if (tLObject instanceof TLRPC.Chat) {
-                    TLObject tLObject3 = ml4Var2.f;
-                    if ((tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            } else if (b == 6) {
-                return ml4Var.c.equals(ml4Var2.c);
-            } else {
-                if (b == 7) {
-                    return true;
-                }
-                return false;
-            }
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ql4 ql4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                ql4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (qpa) objArr[4], booleanValue);
+                return;
+            default:
+                ql4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (qpa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.f3.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.a.g3.size();
     }
 }

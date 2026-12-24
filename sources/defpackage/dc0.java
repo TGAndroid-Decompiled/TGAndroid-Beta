@@ -1,7 +1,34 @@
 package defpackage;
+public final class dc0 extends t43 {
+    public final String a;
+    public final String b;
 
-import java.util.regex.Pattern;
-public final class dc0 extends sw5 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+    public dc0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof t43) {
+            dc0 dc0Var = (dc0) ((t43) obj);
+            if (this.a.equals(dc0Var.a) && this.b.equals(dc0Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return y50.k(sb, this.b, "}");
+    }
 }

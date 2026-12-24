@@ -1,115 +1,55 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class jz8 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class jz8 extends eg2 {
+    public final byte Ke;
+    public final int Le;
+    public final int Me;
 
-    public jz8(String str) {
-        ArrayList arrayList;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString("type");
-        this.d = optString2;
-        if (!TextUtils.isEmpty(optString)) {
-            if (!TextUtils.isEmpty(optString2)) {
-                this.e = jSONObject.optString("title");
-                jSONObject.optString("name");
-                jSONObject.optString("description");
-                jSONObject.optString("packageDisplayName");
-                jSONObject.optString("iconUrl");
-                this.f = jSONObject.optString("skuDetailsToken");
-                this.g = jSONObject.optString("serializedDocid");
-                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-                if (optJSONArray != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < optJSONArray.length(); i++) {
-                        arrayList2.add(new iz8(optJSONArray.getJSONObject(i)));
-                    }
-                    this.h = arrayList2;
-                } else {
-                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
-                        arrayList = null;
-                    } else {
-                        arrayList = new ArrayList();
-                    }
-                    this.h = arrayList;
-                }
-                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-                ArrayList arrayList3 = new ArrayList();
-                if (optJSONArray2 != null) {
-                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                        arrayList3.add(new gz8(optJSONArray2.getJSONObject(i2)));
-                    }
-                    this.i = arrayList3;
-                    return;
-                } else if (optJSONObject != null) {
-                    arrayList3.add(new gz8(optJSONObject));
-                    this.i = arrayList3;
-                    return;
-                } else {
-                    this.i = null;
-                    return;
-                }
-            }
-            vi6.i("Product type cannot be empty.");
-            throw null;
-        }
-        vi6.i("Product id cannot be empty.");
-        throw null;
+    public jz8(Context context, int i, h8c h8cVar, int i2, int i3, byte b) {
+        super(context, i, false, null, h8cVar);
+        this.Ke = b;
+        this.Le = i2;
+        this.Me = i3;
     }
 
-    public final gz8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return (gz8) arrayList.get(0);
+    @Override
+    public final void k1(Canvas canvas) {
+        switch (this.Ke) {
+            case 0:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.k1(canvas);
+                return;
+            default:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.k1(canvas);
+                return;
         }
-        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Ke) {
+            case 0:
+                setMeasuredDimension(this.Le, this.Me);
+                return;
+            default:
+                setMeasuredDimension(this.Le, this.Me);
+                return;
         }
-        if (!(obj instanceof jz8)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((jz8) obj).a);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void setPressed(boolean z) {
+        byte b = this.Ke;
     }
 
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        j47.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+    private final void A4(boolean z) {
+    }
+
+    private final void z4(boolean z) {
     }
 }

@@ -1,15 +1,4 @@
 package defpackage;
-public final class pa3 implements kq4 {
-    public final byte a;
-    public final Object b;
-
-    public pa3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final java.lang.Object c(java.lang.Object r9, defpackage.nz2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pa3.c(java.lang.Object, nz2):java.lang.Object");
-    }
+public abstract class pa3 {
+    public static final e36 a = new e36("RESUME_TOKEN", (byte) 2);
 }

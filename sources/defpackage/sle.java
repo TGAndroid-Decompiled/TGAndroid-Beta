@@ -1,17 +1,14 @@
 package defpackage;
-public final class sle implements m08 {
-    public static final sle a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
-    }
+import android.os.IInterface;
+public interface sle extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(lx5 lx5Var);
 }

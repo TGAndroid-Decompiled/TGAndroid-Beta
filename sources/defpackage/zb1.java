@@ -1,38 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraView;
-public final class zb1 implements Runnable {
-    public final byte a;
-    public final CameraView.CameraGLThread b;
+import android.view.View;
+import java.io.Serializable;
+public final class zb1 implements iyc, jyc, x78 {
+    public final mc1 a;
 
-    public zb1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    public zb1(mc1 mc1Var) {
+        this.a = mc1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
-        switch (b) {
-            case 0:
-                cameraGLThread.lambda$onDraw$4();
-                return;
-            case 1:
-                cameraGLThread.lambda$onDraw$5();
-                return;
-            case 2:
-                cameraGLThread.lambda$new$0();
-                return;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                return;
-            case 4:
-                cameraGLThread.lambda$new$2();
-                return;
-            default:
-                cameraGLThread.lambda$new$3();
-                return;
+    public final rqd A1(View view, rqd rqdVar) {
+        return this.a.onInsetsInternal(view, rqdVar);
+    }
+
+    @Override
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = htcVar.H;
+        if (obj instanceof jc1) {
+            this.a.h0(((jc1) obj).c, (ic1) view);
+            z = true;
+        } else {
+            z = false;
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.q0((htc) obj, (View) obj2);
     }
 }

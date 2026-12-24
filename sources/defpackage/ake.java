@@ -1,42 +1,95 @@
 package defpackage;
-public final class ake {
-    public final byte a;
-
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = yie.a(j, bArr);
-                    byte a2 = yie.a(j + 1, bArr);
-                    ake akeVar = pje.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
+public abstract class ake {
+    public static void a(long j, ye8 ye8Var, vmc[] vmcVarArr) {
+        int i;
+        int i2;
+        boolean z;
+        while (true) {
+            boolean z2 = true;
+            if (ye8Var.a() > 1) {
+                int i3 = 0;
+                while (true) {
+                    if (ye8Var.a() == 0) {
+                        i = -1;
+                        break;
                     }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
+                    int A = ye8Var.A();
+                    i3 += A;
+                    if (A != 255) {
+                        i = i3;
+                        break;
+                    }
+                }
+                int i4 = 0;
+                while (true) {
+                    if (ye8Var.a() == 0) {
+                        i4 = -1;
+                        break;
+                    }
+                    int A2 = ye8Var.A();
+                    i4 += A2;
+                    if (A2 != 255) {
+                        break;
+                    }
+                }
+                int i5 = ye8Var.b + i4;
+                if (i4 != -1 && i4 <= ye8Var.a()) {
+                    if (i == 4 && i4 >= 8) {
+                        int A3 = ye8Var.A();
+                        int H = ye8Var.H();
+                        if (H == 49) {
+                            i2 = ye8Var.m();
+                        } else {
+                            i2 = 0;
+                        }
+                        int A4 = ye8Var.A();
+                        if (H == 47) {
+                            ye8Var.O(1);
+                        }
+                        if (A3 == 181 && ((H == 49 || H == 47) && A4 == 3)) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (H == 49) {
+                            if (i2 != 1195456820) {
+                                z2 = false;
+                            }
+                            z &= z2;
+                        }
+                        if (z) {
+                            b(j, ye8Var, vmcVarArr);
+                        }
+                    }
                 } else {
-                    ad5.h();
-                    return 0;
+                    j3e.g("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                    i5 = ye8Var.c;
                 }
+                ye8Var.N(i5);
             } else {
-                byte a3 = yie.a(j, bArr);
-                ake akeVar2 = pje.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
+                return;
             }
-            return i ^ i3;
         }
-        ake akeVar3 = pje.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ake.b(byte[], int, int):boolean");
+    public static void b(long j, ye8 ye8Var, vmc[] vmcVarArr) {
+        boolean z;
+        int A = ye8Var.A();
+        if ((A & 64) != 0) {
+            ye8Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = ye8Var.b;
+            for (vmc vmcVar : vmcVarArr) {
+                ye8Var.N(i2);
+                vmcVar.e(i, ye8Var);
+                if (j != -9223372036854775807L) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                alf.q(z);
+                vmcVar.a(j, 1, i, 0, null);
+            }
+        }
     }
 }

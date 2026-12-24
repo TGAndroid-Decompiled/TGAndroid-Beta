@@ -1,35 +1,6 @@
 package defpackage;
-public enum l9c extends t9c {
-    public l9c() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
-    }
 
-    @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        u6c u6cVar = d7cVar.m;
-        char d = rl1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                o7c o7cVar = t9c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        u6cVar.g.append(d);
-                        return;
-                    }
-                    d7cVar.l(this);
-                    d7cVar.j();
-                    d7cVar.c = o7cVar;
-                    return;
-                }
-                d7cVar.m(this);
-                d7cVar.j();
-                d7cVar.c = o7cVar;
-                return;
-            }
-            d7cVar.c = t9c.C0;
-            return;
-        }
-        d7cVar.m(this);
-        u6cVar.g.append((char) 65533);
-    }
+import android.view.View;
+public interface l9c {
+    void d(int i, View view);
 }

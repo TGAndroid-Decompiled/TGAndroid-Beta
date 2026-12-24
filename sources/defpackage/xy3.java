@@ -1,51 +1,264 @@
 package defpackage;
-public final class xy3 implements cqc {
-    public final byte a;
-    public final b04 b;
+public final class xy3 implements Comparable {
+    public static final long b;
+    public static final long c;
+    public static final int d = 0;
+    public final long a;
 
-    public xy3(b04 b04Var, byte b) {
-        this.a = b;
-        this.b = b04Var;
+    static {
+        int i = zy3.a;
+        b = i8f.a(4611686018427387903L);
+        c = i8f.a(-4611686018427387903L);
+    }
+
+    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+        CharSequence charSequence;
+        sb.append(i);
+        if (i2 != 0) {
+            sb.append('.');
+            String valueOf = String.valueOf(i2);
+            valueOf.getClass();
+            if (i3 >= 0) {
+                if (i3 <= valueOf.length()) {
+                    charSequence = valueOf.subSequence(0, valueOf.length());
+                } else {
+                    StringBuilder sb2 = new StringBuilder(i3);
+                    int length = i3 - valueOf.length();
+                    int i4 = 1;
+                    if (1 <= length) {
+                        while (true) {
+                            sb2.append('0');
+                            if (i4 == length) {
+                                break;
+                            }
+                            i4++;
+                        }
+                    }
+                    sb2.append((CharSequence) valueOf);
+                    charSequence = sb2;
+                }
+                String obj = charSequence.toString();
+                int i5 = -1;
+                int length2 = obj.length() - 1;
+                if (length2 >= 0) {
+                    while (true) {
+                        int i6 = length2 - 1;
+                        if (obj.charAt(length2) != '0') {
+                            i5 = length2;
+                            break;
+                        } else if (i6 < 0) {
+                            break;
+                        } else {
+                            length2 = i6;
+                        }
+                    }
+                }
+                int i7 = i5 + 1;
+                if (!z && i7 < 3) {
+                    sb.append((CharSequence) obj, 0, i7);
+                } else {
+                    sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
+                }
+            } else {
+                wo6.j(rl4.p(i3, "Desired length ", " is less than zero."));
+                return;
+            }
+        }
+        sb.append(str);
+    }
+
+    public static int b(long j, long j2) {
+        long j3 = j ^ j2;
+        if (j3 >= 0 && (((int) j3) & 1) != 0) {
+            int i = (((int) j) & 1) - (((int) j2) & 1);
+            if (j < 0) {
+                return -i;
+            }
+            return i;
+        }
+        int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        if (i2 < 0) {
+            return -1;
+        }
+        if (i2 != 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public static final boolean c(long j) {
+        if (j != b && j != c) {
+            return false;
+        }
+        return true;
+    }
+
+    public static final long d(long j, bz3 bz3Var) {
+        bz3 bz3Var2;
+        if (j == b) {
+            return Long.MAX_VALUE;
+        }
+        if (j == c) {
+            return Long.MIN_VALUE;
+        }
+        long j2 = j >> 1;
+        if ((((int) j) & 1) == 0) {
+            bz3Var2 = bz3.NANOSECONDS;
+        } else {
+            bz3Var2 = bz3.MILLISECONDS;
+        }
+        return bz3Var.a.convert(j2, bz3Var2.a);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        b04 b04Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                iy0 iy0Var = b04Var.c;
-                boolean z = b04Var.q1;
-                boolean z2 = b04Var.d;
-                if (z != z2) {
-                    b04Var.q1 = z2;
-                    iy0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (b04Var.d) {
-                        int i = bm.q.y;
-                        int i2 = b04Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - b04Var.t1, (-i2) / 3.0f));
-                    }
-                    iy0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
-                    return;
-                }
-                return;
-            case 1:
-                ks1 ks1Var = b04Var.l1;
-                if (!ks1Var.s() && ks1Var.getCurrentPosition() != num.intValue()) {
-                    ks1Var.E(num.intValue());
-                    a04 a04Var = b04Var.m1;
-                    a04Var.G = num.intValue();
-                    a04Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                int intValue = num.intValue();
-                int i3 = b04.y1;
-                b04Var.D0(intValue);
-                return;
+    public final int compareTo(Object obj) {
+        return b(this.a, ((xy3) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xy3) {
+            if (this.a != ((xy3) obj).a) {
+                return false;
+            }
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        boolean z;
+        int d2;
+        int d3;
+        int d4;
+        long j;
+        int i;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        long j2 = this.a;
+        int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+        if (i2 == 0) {
+            return "0s";
+        }
+        if (j2 == b) {
+            return "Infinity";
+        }
+        if (j2 == c) {
+            return "-Infinity";
+        }
+        int i3 = 0;
+        if (i2 < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        StringBuilder sb = new StringBuilder();
+        if (z) {
+            sb.append('-');
+        }
+        if (i2 < 0) {
+            j2 = (((int) j2) & 1) + ((-(j2 >> 1)) << 1);
+            int i4 = zy3.a;
+        }
+        long d5 = d(j2, bz3.DAYS);
+        if (c(j2)) {
+            d2 = 0;
+        } else {
+            d2 = (int) (d(j2, bz3.HOURS) % 24);
+        }
+        if (c(j2)) {
+            d3 = 0;
+        } else {
+            d3 = (int) (d(j2, bz3.MINUTES) % 60);
+        }
+        if (c(j2)) {
+            d4 = 0;
+        } else {
+            d4 = (int) (d(j2, bz3.SECONDS) % 60);
+        }
+        if (c(j2)) {
+            i = 0;
+        } else {
+            int i5 = ((int) j2) & 1;
+            long j3 = j2 >> 1;
+            if (i5 == 1) {
+                j = (j3 % 1000) * 1000000;
+            } else {
+                j = j3 % 1000000000;
+            }
+            i = (int) j;
+        }
+        if (d5 != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (d2 != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (d3 != 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (d4 == 0 && i == 0) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z2) {
+            sb.append(d5);
+            sb.append('d');
+            i3 = 1;
+        }
+        if (z3 || (z2 && (z4 || z5))) {
+            int i6 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d2);
+            sb.append('h');
+            i3 = i6;
+        }
+        if (z4 || (z5 && (z3 || z2))) {
+            int i7 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d3);
+            sb.append('m');
+            i3 = i7;
+        }
+        if (z5) {
+            int i8 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            if (d4 == 0 && !z2 && !z3 && !z4) {
+                if (i >= 1000000) {
+                    a(sb, i / 1000000, i % 1000000, 6, "ms", false);
+                } else if (i >= 1000) {
+                    a(sb, i / 1000, i % 1000, 3, "us", false);
+                } else {
+                    sb.append(i);
+                    sb.append("ns");
+                }
+            } else {
+                a(sb, d4, i, 9, "s", false);
+            }
+            i3 = i8;
+        }
+        if (z && i3 > 1) {
+            sb.insert(1, '(').append(')');
+        }
+        return sb.toString();
     }
 }

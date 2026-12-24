@@ -1,73 +1,75 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class x85 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x85 extends View {
+    public final z85 a;
+    public String b;
 
-    public x85(rj8 rj8Var, String str, int i, TLObject tLObject, boolean z, TLRPC.User user) {
-        this.a = (byte) 1;
-        this.d = rj8Var;
-        this.e = str;
-        this.b = i;
-        this.f = tLObject;
-        this.c = z;
-        this.h = user;
+    public x85(Context context) {
+        super(context);
+        z85 z85Var = new z85(this, 1.0f);
+        this.a = z85Var;
+        z85Var.setCallback(this);
+    }
+
+    public final void a(int i, int i2) {
+        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, cn.M(48.0f), cn.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(String str, boolean z) {
+        int i;
+        this.b = str;
+        if (z) {
+            i = 10;
+        } else {
+            i = 11;
+        }
+        this.a.h(i, str, z);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x85.run():void");
+    public final void dispatchDraw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        z85 z85Var = this.a;
+        z85Var.setBounds(0, 0, width, height);
+        z85Var.draw(canvas);
     }
 
-    public x85(ht9 ht9Var, Uri uri, boolean z, String str, int i, vl0 vl0Var) {
-        this.a = (byte) 2;
-        this.d = ht9Var;
-        this.e = uri;
-        this.c = z;
-        this.f = str;
-        this.b = i;
-        this.h = vl0Var;
+    public CharSequence getText() {
+        return this.b;
     }
 
-    public x85(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
-        this.a = (byte) 5;
-        this.d = activity;
-        this.b = i;
-        this.e = inputGroupCall;
-        this.c = z;
-        this.f = groupCall;
-        this.h = hashSet;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(cn.M(50.0f), cn.M(50.0f));
     }
 
-    public x85(Object obj, TLObject tLObject, int i, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = tLObject;
-        this.b = i;
-        this.f = obj2;
-        this.h = obj3;
-        this.c = z;
+    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.a.e(stargiftattributebackdrop, false, false);
+        invalidate();
     }
 
-    public x85(c cVar, boolean z, j95 j95Var, TL_wallet.proofChallenge proofchallenge, int i, vpc vpcVar) {
-        this.a = (byte) 0;
-        this.d = cVar;
-        this.c = z;
-        this.e = j95Var;
-        this.f = proofchallenge;
-        this.b = i;
-        this.h = vpcVar;
+    public void setColor(int i) {
+        this.a.f(i);
+    }
+
+    public void setStrokeColor(int i) {
+        this.a.r.setColor(i);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.a != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,20 +1,32 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qo7 extends c4 {
-    public static final Parcelable.Creator<qo7> CREATOR = new fkd((byte) 1);
-    public final PendingIntent a;
+import org.telegram.tgnet.TLRPC;
+public final class qo7 implements xs7 {
+    public final pq7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final TLRPC.InputPeer e;
+    public final long f;
 
-    public qo7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public qo7(pq7 pq7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = pq7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.s(parcel, r);
+    public final void a(int i) {
+        pq7 pq7Var = this.a;
+        long e = pq7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            pq7Var.I1().b();
+        }
+        pq7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        pq7Var.H(1);
     }
 }

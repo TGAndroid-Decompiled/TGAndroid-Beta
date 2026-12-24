@@ -1,10 +1,10 @@
 package defpackage;
-public final class bf4 {
-    public final long a;
-    public final long b;
 
-    public bf4(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.io.ByteArrayOutputStream;
+public final class bf4 extends ByteArrayOutputStream {
+    public final byte[] a() {
+        byte[] bArr = ((ByteArrayOutputStream) this).buf;
+        bArr.getClass();
+        return bArr;
     }
 }

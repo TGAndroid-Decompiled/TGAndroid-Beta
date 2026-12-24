@@ -1,107 +1,90 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 public final class bu3 implements Runnable {
     public final byte a;
-    public final en7 b;
-    public final cu3 c;
+    public final File b;
 
-    public bu3(en7 en7Var, cu3 cu3Var, byte b) {
+    public bu3(File file, byte b) {
         this.a = b;
-        this.b = en7Var;
-        this.c = cu3Var;
+        this.b = file;
     }
 
     @Override
     public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
+        int c;
         byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        cu3 cu3Var = this.c;
-        en7 en7Var = this.b;
+        File file = this.b;
         switch (b) {
             case 0:
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences f1 = pq7.f1();
+                boolean z = true;
+                long[] jArr = {0};
                 try {
-                    try {
-                        sQLiteDatabase2 = en7Var.b;
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
+                    CountDownLatch e = ju3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
                         }
                     }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        cu3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        cu3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, cu3Var.a);
-                        sQLitePreparedStatement.bindLong(2, cu3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (cu3Var.G) {
-                            i = 1;
-                        } else if (cu3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
+                    TLRPC.TL_transcriptionModel f = ju3.f(ju3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        tk4.b("Dictation: tinylid: not on the server");
                     }
-                    return;
+                    if (ju3.i(f, file)) {
+                        tk4.b("Dictation: tinylid: a newer model on the server, updating");
+                    }
+                    c = ju3.c(f, file, true, new wq2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        f1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
                 } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
+                    th = th;
+                    z = false;
                 }
-            default:
-                try {
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
                     try {
-                        sQLiteDatabase = en7Var.b;
-                    } catch (Exception e2) {
-                        zf4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
+                        DictationLid.a.execute(new bu3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            tk4.e("Dictation: tinylid: download failed", th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.h();
+                            DictationAsr.g0("tinylid.bin");
                         }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        cu3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        cu3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, cu3Var.a);
-                        sQLitePreparedStatement.bindLong(2, cu3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (cu3Var.G) {
-                            i = 1;
-                        } else if (cu3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
                     }
                     return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
                 }
+                return;
+            case 1:
+                DictationLid.g(file);
+                return;
+            case 2:
+                DictationLid.g(file);
+                DictationLid.h = false;
+                DictationLid.h();
+                return;
+            default:
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
     }
 }

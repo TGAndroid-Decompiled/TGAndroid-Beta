@@ -1,80 +1,34 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class ae0 {
-    public int a;
-    public int b;
-    public int c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ae0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final ie0 c;
 
-    public ae0(String str, String str2) {
-        int l = dz9.l(35633, str);
-        this.b = l;
-        int l2 = dz9.l(35632, str2);
-        this.c = l2;
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, l);
-        GLES20.glAttachShader(glCreateProgram, l2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            this.a = glCreateProgram;
-            int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
-            GLES20.glUseProgram(glCreateProgram);
-            GLES20.glUniform1i(glGetUniformLocation, 0);
-            return;
-        }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        cub.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
-        throw null;
+    public ae0(ie0 ie0Var, Activity activity) {
+        super(activity);
+        this.c = ie0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    public static ae0 a(int i, byte[] bArr) {
-        ?? obj = new Object();
-        obj.a = bArr;
-        obj.b = Math.min(i, bArr.length);
-        if (obj.b() == -1590787827) {
-            obj.c();
-            obj.b();
-            int b = obj.b();
-            if (!obj.d && b > 0) {
-                int b2 = obj.b();
-                obj.c();
-                int b3 = obj.b();
-                obj.b();
-                if (!obj.d && b2 >= 0) {
-                    long j = obj.c + b2;
-                    if (j <= i) {
-                        int i2 = (int) j;
-                        return new ae0(b3, i2, i - i2);
-                    }
-                    return null;
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
-    }
-
-    public ae0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public ae0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        l8c.m(paint);
+        paint.setColor(l8c.u0(l8c.A8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

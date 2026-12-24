@@ -1,10 +1,35 @@
 package defpackage;
+public final class vq7 implements Runnable {
+    public final byte a;
+    public final et7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final long h;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-public final class vq7 implements zrb, Serializable {
+    public vq7(et7 et7Var, int i, int i2, int i3, int i4, long j) {
+        this.a = (byte) 1;
+        this.b = et7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = j;
+    }
+
     @Override
-    public final Object get() {
-        return new ArrayList(2);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq7.run():void");
+    }
+
+    public vq7(et7 et7Var, long j, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.h = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

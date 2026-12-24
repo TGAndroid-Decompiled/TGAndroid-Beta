@@ -1,79 +1,39 @@
 package defpackage;
+public final class xm0 implements z0d {
+    public final byte a;
+    public final zm0 b;
 
-import android.graphics.Color;
-public final class xm0 extends vm0 {
-    public final k0c s;
-
-    public xm0(k0c k0cVar, k0c k0cVar2) {
-        super(k0cVar);
-        this.s = k0cVar2;
+    public xm0(zm0 zm0Var, byte b) {
+        this.a = b;
+        this.b = zm0Var;
     }
 
     @Override
-    public final int H0() {
-        k0c k0cVar = this.s;
-        if (p0c.g1(k0cVar)) {
-            return p0c.u0(p0c.qa, k0cVar);
+    public final void run() {
+        byte b = this.a;
+        zm0 zm0Var = this.b;
+        switch (b) {
+            case 0:
+                if (zm0Var.d.isEmpty()) {
+                    qi3 qi3Var = zm0Var.h;
+                    qi3Var.getClass();
+                    qi3Var.b();
+                    re3.c();
+                    return;
+                }
+                zm0Var.s = true;
+                return;
+            case 1:
+                zm0Var.r++;
+                zm0Var.u();
+                return;
+            default:
+                u95 u95Var = zm0Var.n;
+                if (u95Var != null) {
+                    u95Var.a();
+                }
+                zm0Var.d.clear();
+                return;
         }
-        return 0;
-    }
-
-    @Override
-    public final int P0() {
-        int a = a(this.d);
-        k0c k0cVar = this.s;
-        if (p0c.g1(k0cVar) && Color.alpha(p0c.u0(p0c.qa, k0cVar)) != 0) {
-            return 0;
-        }
-        return a;
-    }
-
-    @Override
-    public final int P1() {
-        k0c k0cVar = this.s;
-        if (p0c.g1(k0cVar)) {
-            return p0c.u0(p0c.ra, k0cVar);
-        }
-        return a(this.b);
-    }
-
-    @Override
-    public final float b() {
-        if (p0c.g1(this.s)) {
-            return bm.O(1.0f);
-        }
-        return this.r;
-    }
-
-    @Override
-    public final float c() {
-        if (p0c.g1(this.s)) {
-            return bm.O(2.25f);
-        }
-        return this.n;
-    }
-
-    @Override
-    public final int r0() {
-        int a = a(this.c);
-        k0c k0cVar = this.s;
-        if (p0c.g1(k0cVar) && Color.alpha(p0c.u0(p0c.qa, k0cVar)) != 0) {
-            return 0;
-        }
-        return a;
-    }
-
-    @Override
-    public final float x1() {
-        return bm.O(0.6f);
-    }
-
-    @Override
-    public final int y1() {
-        k0c k0cVar = this.s;
-        if (p0c.g1(k0cVar)) {
-            return p0c.u0(p0c.sa, k0cVar);
-        }
-        return 0;
     }
 }

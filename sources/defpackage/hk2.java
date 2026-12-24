@@ -1,50 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class hk2 {
-    public final lff a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class hk2 implements yo5 {
+    public final ep5 a;
+    public final qk2 b;
 
-    public hk2(lff lffVar) {
-        saf.h(lffVar);
-        this.a = lffVar;
+    public hk2(qk2 qk2Var, ep5 ep5Var) {
+        this.b = qk2Var;
+        this.a = ep5Var;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (!(obj instanceof hk2)) {
-            return false;
-        }
-        try {
-            lff lffVar = this.a;
-            lff lffVar2 = ((hk2) obj).a;
-            r5f r5fVar = (r5f) lffVar;
-            Parcel R = r5fVar.R();
-            xzd.c(R, lffVar2);
-            Parcel Q = r5fVar.Q(R, 17);
-            if (Q.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return false;
-        }
+    @Override
+    public final void f(TLRPC.User user) {
+        this.b.F0(user.id, null, null, null, "", true, 0, false);
     }
 
-    public final int hashCode() {
-        try {
-            r5f r5fVar = (r5f) this.a;
-            Parcel Q = r5fVar.Q(r5fVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            hed.f(e);
-            return 0;
+    @Override
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
+        qk2 qk2Var = this.b;
+        qk2Var.getMessagesController().l(qk2Var.n, qk2Var, arrayList, i, new gy(this, (byte) 6), new i82((byte) 1), null);
     }
 }

@@ -1,26 +1,157 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public final class o6d implements Runnable {
-    public final byte a;
-    public final l6d b;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+public final class o6d {
+    public final fr a;
+    public final fr b;
+    public fr c;
+    public fr d;
+    public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public o6d(l6d l6dVar, byte b) {
-        this.a = b;
-        this.b = l6dVar;
+    public o6d() {
+        fr frVar = new fr(80, 80);
+        this.a = frVar;
+        fr frVar2 = new fr(80, 80);
+        this.b = frVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        frVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        frVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(102);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) frVar2.a).setAlpha(180);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        l6d l6dVar = this.b;
-        switch (b) {
-            case 0:
-                l6dVar.animate().rotation(0.0f).setDuration(120L).start();
-                return;
-            default:
-                l6dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                return;
+    public final void a(View view) {
+        this.m.add(view);
+    }
+
+    public final Paint b() {
+        if (this.i) {
+            return this.k;
         }
+        return (Paint) this.b.a;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        fr frVar = this.b;
+        float f4 = -f;
+        float f5 = -f2;
+        frVar.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) frVar.c).getHeight(), this.h);
+        this.d.j(f4, f5, this.f - f, this.g - f2);
+    }
+
+    public final void e(boolean z) {
+        if (this.i && !z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final o6d b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    o6d o6dVar = this.b;
+                    o6dVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            o6dVar.l.setAlpha(i);
+                            o6dVar.k.setAlpha((int) (floatValue * 102.0f));
+                            o6dVar.j.setAlpha(i);
+                            o6dVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) o6dVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) o6dVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            o6dVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new qib(this, (byte) 28));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final o6d b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    o6d o6dVar = this.b;
+                    o6dVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            o6dVar.l.setAlpha(i);
+                            o6dVar.k.setAlpha((int) (floatValue * 102.0f));
+                            o6dVar.j.setAlpha(i);
+                            o6dVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) o6dVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) o6dVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            o6dVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
+        } else {
+            this.i = z;
+        }
+        c();
     }
 }

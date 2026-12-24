@@ -1,52 +1,17 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class a99 extends c4 {
-    public static final Parcelable.Creator<a99> CREATOR = new ynd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+import android.content.Context;
+import android.view.View;
+public final class a99 extends View {
+    public final int a;
 
-    public a99(String str, String str2, String str3) {
-        saf.h(str);
-        this.a = str;
-        saf.h(str2);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a99)) {
-            return false;
-        }
-        a99 a99Var = (a99) obj;
-        if (!p9f.a(this.a, a99Var.a) || !p9f.a(this.b, a99Var.b) || !p9f.a(this.c, a99Var.c)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return o40.l(sb, this.c, "'}");
+    public a99(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.l(parcel, 4, this.c);
-        vcf.s(parcel, r);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 }

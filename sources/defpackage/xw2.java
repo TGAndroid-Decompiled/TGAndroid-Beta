@@ -1,41 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
-public final class xw2 extends cx2 {
-    public final ContactsActivity P;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class xw2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public xw2(ContactsActivity contactsActivity, Context context, int i, boolean z, kp6 kp6Var, int i2) {
-        super(context, i, z, kp6Var, i2);
-        this.P = contactsActivity;
+    public xw2(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xw2.R():int");
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    @Override
-    public final void f() {
-        boolean z = false;
-        X(false);
-        ContactsActivity contactsActivity = this.P;
-        bi9 bi9Var = contactsActivity.d;
-        if (bi9Var != null && bi9Var.getAdapter() == this) {
-            int b = b();
-            boolean z2 = contactsActivity.G;
-            bi9 bi9Var2 = contactsActivity.d;
-            if (z2) {
-                if (b != 2) {
-                    z = true;
-                }
-                bi9Var2.setFastScrollVisible(z);
-                return;
-            }
-            if (b != 0) {
-                z = true;
-            }
-            bi9Var2.setFastScrollVisible(z);
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
         }
+        return this.a;
     }
 }

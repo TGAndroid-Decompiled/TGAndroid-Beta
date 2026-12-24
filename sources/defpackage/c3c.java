@@ -1,8 +1,19 @@
 package defpackage;
-public interface c3c {
-    boolean a();
 
-    boolean i();
+import android.graphics.Canvas;
+import android.view.View;
+public interface c3c extends w6c {
+    int b();
 
-    void n(boolean z);
+    void d(Canvas canvas, View view);
+
+    void h(View view);
+
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
-public final class ox5 implements Runnable {
-    public final byte a;
-    public final r b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class ox5 implements qx5, IInterface {
+    public final IBinder a;
 
-    public ox5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public ox5(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final Parcel a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            try {
+                this.a.transact(i, parcel, obtain, 0);
+                obtain.readException();
+                return obtain;
+            } catch (RuntimeException e) {
+                obtain.recycle();
+                throw e;
+            }
+        } finally {
+            parcel.recycle();
+        }
     }
 
     @Override
-    public final void run() {
-        b0a b0aVar;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                b0a b0aVar2 = rVar.S;
-                if (b0aVar2 != null && b0aVar2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                return;
-            default:
-                int i2 = r.N0;
-                c0a c0aVar = rVar.Q;
-                if (c0aVar != null && (b0aVar = rVar.S) != null) {
-                    if (b0aVar.a == 3) {
-                        rVar.r();
-                        return;
-                    } else if (b0aVar.e) {
-                        c0aVar.p();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-        }
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

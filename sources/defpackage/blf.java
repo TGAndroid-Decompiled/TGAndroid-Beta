@@ -1,19 +1,17 @@
 package defpackage;
+public final class blf implements y68 {
+    public static final blf a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class blf {
-    public static SharedPreferences a;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
 
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) okf.a(new no7(context, (byte) 4));
-                a = sharedPreferences;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return sharedPreferences;
+        throw new ClassCastException();
     }
 }

@@ -1,62 +1,34 @@
 package defpackage;
+public final class id0 {
+    public final jd0 a;
+    public final ld0 b;
+    public final kd0 c;
 
-import android.content.Intent;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class id0 implements tw7 {
-    public final byte a;
-    public final Object b;
-
-    public id0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public id0(jd0 jd0Var, ld0 ld0Var, kd0 kd0Var) {
+        this.a = jd0Var;
+        this.b = ld0Var;
+        this.c = kd0Var;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                jd0 jd0Var = (jd0) obj;
-                if (jd0Var.g && i == jd0Var.e) {
-                    jd0Var.b(objArr);
-                    return;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof id0) {
+                id0 id0Var = (id0) obj;
+                if (this.a.equals(id0Var.a) && this.b.equals(id0Var.b) && this.c.equals(id0Var.c)) {
+                    return true;
                 }
-                return;
-            case 1:
-                nm6 nm6Var = (nm6) obj;
-                int intValue = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent = (Intent) objArr[2];
-                xw7.e().n(this, 314);
-                if (intValue == 200) {
-                    try {
-                        nm6Var.G = (GoogleSignInAccount) m2f.b(intent).getResult(bp.class);
-                        nm6Var.h(null);
-                        return;
-                    } catch (bp e) {
-                        zf4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                qn6 qn6Var = (qn6) obj;
-                int intValue2 = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent2 = (Intent) objArr[2];
-                xw7.e().n(this, 314);
-                if (intValue2 == 200) {
-                    try {
-                        qn6Var.E = (GoogleSignInAccount) m2f.b(intent2).getResult(bp.class);
-                        qn6Var.h(null);
-                        return;
-                    } catch (bp e2) {
-                        zf4.g(e2, true);
-                        return;
-                    }
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
     }
 }

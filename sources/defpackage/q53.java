@@ -1,20 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class q53 extends g53 {
-    public final Context e;
-    public w43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final f43 i;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class q53 implements TextWatcher {
+    public final a03 a;
+    public final o53 b;
 
-    public q53(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new f43(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public q53(a03 a03Var, o53 o53Var) {
+        this.a = a03Var;
+        this.b = o53Var;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        this.a.run();
+        this.b.run();
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

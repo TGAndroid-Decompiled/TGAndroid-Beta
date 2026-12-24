@@ -1,26 +1,33 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class u03 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+import android.content.ClipData;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+public final class u03 implements v03 {
+    public final ContentInfo.Builder a;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && u03.class == obj.getClass()) {
-            u03 u03Var = (u03) obj;
-            if (Objects.equals(this.a, u03Var.a) && Objects.equals(this.c, u03Var.c)) {
-                return true;
-            }
-        }
-        return false;
+    public u03(ClipData clipData, int i) {
+        this.a = t03.a(clipData, i);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.c);
+    @Override
+    public final z03 build() {
+        return new z03(new x03(this.a.build()));
+    }
+
+    @Override
+    public final void c(Uri uri) {
+        this.a.setLinkUri(uri);
+    }
+
+    @Override
+    public final void d(int i) {
+        this.a.setFlags(i);
+    }
+
+    @Override
+    public final void setExtras(Bundle bundle) {
+        this.a.setExtras(bundle);
     }
 }

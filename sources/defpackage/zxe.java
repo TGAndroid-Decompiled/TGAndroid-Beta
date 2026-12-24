@@ -1,17 +1,12 @@
 package defpackage;
-public final class zxe implements m08 {
-    public static final zxe a = new Object();
+
+import java.nio.charset.Charset;
+public abstract class zxe {
+    public static final Object a;
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

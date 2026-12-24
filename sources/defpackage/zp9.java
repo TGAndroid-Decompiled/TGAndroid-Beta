@@ -1,60 +1,134 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class zp9 implements azb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final bq9 d;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class zp9 implements kp9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final yp9 k;
+    public int b = -1;
+    public final int j = cn.M(80.0f);
+    public final kk7 l = new kk7(this, (byte) 15);
 
-    public zp9(bq9 bq9Var, Layout layout, int i, int i2) {
-        this.d = bq9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public zp9(yp9 yp9Var) {
+        this.k = yp9Var;
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        vl0 l1 = this.d.c.l1();
-        if (l1 != null && (pageBlock = l1.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return fx9.r(richText, null, true);
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        if (H != null) {
+            i = RecyclerView.U(H);
+        } else {
+            i = -1;
         }
-        return "";
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        yp9 yp9Var = this.k;
+        kk7 kk7Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            cn.r(kk7Var);
+                            cn.g3(kk7Var);
+                        }
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            cn.r(kk7Var);
+                            cn.g3(kk7Var);
+                        }
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        cn.r(kk7Var);
+                        this.g = false;
+                        this.h = false;
+                    }
+                }
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    yp9Var.O(H, !yp9Var.T(i));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        cn.r(kk7Var);
+        yp9Var.g(false);
     }
 
     @Override
-    public final int getX() {
-        return this.b;
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            cn.r(this.l);
+            this.k.g(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        cn.r(this.l);
+        this.g = false;
+        this.h = false;
+        yp9 yp9Var = this.k;
+        if (!yp9Var.p(i)) {
+            this.c = false;
+            return;
+        }
+        yp9Var.g(true);
+        yp9Var.O(view, z);
+        this.c = true;
+        this.b = i;
     }
 
     @Override
-    public final int getY() {
-        return this.c;
+    public final void c(boolean z) {
     }
 }

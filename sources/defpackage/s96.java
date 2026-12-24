@@ -1,3 +1,8 @@
 package defpackage;
-public final class s96 implements n4a {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface s96 {
+    String discriminator();
 }

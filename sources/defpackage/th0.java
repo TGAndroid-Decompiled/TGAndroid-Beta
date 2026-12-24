@@ -1,23 +1,21 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public abstract class th0 extends BasePendingResult implements uh0 {
-    public final yo o;
-    public final ap p;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class th0 extends c4 {
+    public static final Parcelable.Creator<th0> CREATOR = new faf((byte) 27);
+    public String a;
+    public String b;
+    public int c;
 
-    public th0(ap apVar, bld bldVar) {
-        super(bldVar);
-        saf.i(bldVar, "GoogleApiClient must not be null");
-        saf.i(apVar, "Api must not be null");
-        this.o = apVar.b;
-        this.p = apVar;
-    }
-
-    public abstract void n(k65 k65Var);
-
-    public final void o(Status status) {
-        saf.a("Failed result must not be success", !status.b());
-        a(d(status));
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        int i2 = this.c;
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        umf.s(parcel, r);
     }
 }

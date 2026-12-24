@@ -1,51 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class xm4 {
-    public static tm4 a;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class xm4 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final AlertDialog$Builder b;
 
-    public static defpackage.vi0 a(android.content.Context r8, defpackage.lrc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xm4.a(android.content.Context, lrc):vi0");
+    public xm4(AlertDialog$Builder alertDialog$Builder, byte b) {
+        this.a = b;
+        this.b = alertDialog$Builder;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
+    @Override
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        AlertDialog$Builder alertDialog$Builder = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 1:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 2:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            default:
+                if (i != 5) {
+                    return false;
                 }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return -1;
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return true;
         }
     }
 }

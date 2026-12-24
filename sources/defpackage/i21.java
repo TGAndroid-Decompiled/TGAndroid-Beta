@@ -1,58 +1,17 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.Locale;
-public abstract class i21 {
-    public static final int a = 0;
+import java.util.Comparator;
+public final class i21 implements Comparator {
+    public final byte a;
+    public final Object b;
 
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            qva.g(30);
-            qva.g(31);
-            qva.g(33);
-            qva.g(1000000);
-        }
+    public i21(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static final boolean a() {
-        Integer num;
-        Integer num2 = 0;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 33) {
-            if (i >= 32) {
-                String str = Build.VERSION.CODENAME;
-                str.getClass();
-                if (!"REL".equals(str)) {
-                    Locale locale = Locale.ROOT;
-                    String upperCase = str.toUpperCase(locale);
-                    upperCase.getClass();
-                    if (upperCase.equals("BAKLAVA")) {
-                        num = num2;
-                    } else {
-                        num = null;
-                    }
-                    String upperCase2 = "Tiramisu".toUpperCase(locale);
-                    upperCase2.getClass();
-                    if (!upperCase2.equals("BAKLAVA")) {
-                        num2 = null;
-                    }
-                    if (num != null) {
-                        if (num2 == null || num.intValue() >= num2.intValue()) {
-                            return true;
-                        }
-                    } else if (num2 == null) {
-                        String upperCase3 = str.toUpperCase(locale);
-                        upperCase3.getClass();
-                        String upperCase4 = "Tiramisu".toUpperCase(locale);
-                        upperCase4.getClass();
-                        if (upperCase3.compareTo(upperCase4) >= 0) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i21.compare(java.lang.Object, java.lang.Object):int");
     }
 }

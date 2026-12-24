@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class d83 {
-    public static final kf3 a = new kf3("RESUME_TOKEN", (byte) 2);
+
+import android.os.Binder;
+public final class d83 extends Binder {
 }

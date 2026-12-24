@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class x5d extends so3 {
-    public final y5d M;
+import java.util.ArrayList;
+public interface x5d {
+    void I();
 
-    public x5d(y5d y5dVar, Context context) {
-        super(context);
-        this.M = y5dVar;
-    }
+    void a(float f);
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.M.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
+    boolean b();
+
+    void d(int i, boolean z);
+
+    void e();
+
+    boolean j(int i);
+
+    void x(ArrayList arrayList);
 }

@@ -1,14 +1,35 @@
 package defpackage;
-public final class yfc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+public enum yfc extends rhc {
+    public yfc() {
+        super("ScriptDataDoubleEscapedDash", 29);
+    }
+
+    @Override
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        wfc wfcVar = rhc.V;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != 65535) {
+                        bfcVar.f(d);
+                        bfcVar.c = wfcVar;
+                        return;
+                    }
+                    bfcVar.l(this);
+                    bfcVar.c = rhc.a;
+                    return;
+                }
+                bfcVar.f(d);
+                bfcVar.c = rhc.Y;
+                return;
+            }
+            bfcVar.f(d);
+            bfcVar.c = rhc.X;
+            return;
+        }
+        bfcVar.m(this);
+        bfcVar.f((char) 65533);
+        bfcVar.c = wfcVar;
+    }
 }

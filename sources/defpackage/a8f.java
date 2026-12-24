@@ -1,18 +1,17 @@
 package defpackage;
+public final class a8f implements y68 {
+    public static final a8f a = new Object();
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-import java.util.List;
-public abstract class a8f {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(nu9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

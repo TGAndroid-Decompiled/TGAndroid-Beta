@@ -1,37 +1,33 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.lang.ref.WeakReference;
-public final class wm implements ym {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public bn d;
-    public Rect e;
-    public qm f;
-    public oy3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class wm extends ClickableSpan {
+    public final boolean a;
+    public final int b;
+    public final h8c c;
+    public final Runnable d;
 
-    public wm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public wm(boolean z, int i, h8c h8cVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = h8cVar;
+        this.d = runnable;
     }
 
     @Override
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(cn.o());
         }
-        if (this.b && view.getParent() != null) {
-            ((View) view.getParent()).invalidate();
-        } else {
-            view.invalidate();
-        }
+        textPaint.setColor(l8c.u0(this.b, this.c));
     }
 }

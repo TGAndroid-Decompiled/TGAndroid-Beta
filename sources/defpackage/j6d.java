@@ -1,15 +1,39 @@
 package defpackage;
-public final class j6d implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public j6d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public abstract class j6d {
+    public static final Method a;
+    public static final boolean b;
+
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 27) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (!declaredMethod.isAccessible()) {
+                declaredMethod.setAccessible(true);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j6d.run():void");
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = m4d.a;
+        if (view.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
     }
 }

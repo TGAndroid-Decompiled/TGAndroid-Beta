@@ -1,49 +1,12 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Locale;
-public final class dza {
-    public final long a;
-    public final long b;
-    public final int c;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class dza extends sb9 {
+    public final a2b e0;
 
-    public dza(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dza.class == obj.getClass()) {
-            dza dzaVar = (dza) obj;
-            if (this.a == dzaVar.a && this.b == dzaVar.b && this.c == dzaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = spc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = vu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public dza(a2b a2bVar, e eVar, Context context, int i, long j, h8c h8cVar, ko0 ko0Var) {
+        super(eVar, context, i, j, h8cVar, ko0Var);
+        this.e0 = a2bVar;
     }
 }

@@ -1,11 +1,9 @@
 package defpackage;
 public abstract class f3e {
-    public static final vb4 a;
-    public static final vb4[] b;
+    public static final o7g a = new o7g((byte) 18);
 
-    static {
-        vb4 vb4Var = new vb4("register", -1, 1L, true);
-        a = vb4Var;
-        b = new vb4[]{vb4Var, new vb4("unregister", -1, 1L, true)};
+    public static final void a(r96 r96Var, fra fraVar) {
+        fraVar.getClass();
+        q46.a(fraVar.e(), txb.b);
     }
 }

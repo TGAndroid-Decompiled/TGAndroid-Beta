@@ -1,582 +1,812 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.Editable;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.BitmapFactory;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.method.DigitsKeyListener;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_phone_setCallRating;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Wallet.c;
-public final class d8d extends FrameLayout implements h0c {
-    public static final a73 T = a73.h;
-    public int E;
-    public final k0c F;
-    public final boolean G;
-    public final ArrayList H;
-    public ValueAnimator I;
-    public float J;
-    public float K;
-    public String L;
-    public final ArrayList M;
-    public float N;
-    public float O;
-    public float P;
-    public String Q;
-    public String R;
-    public boolean S;
-    public int a;
-    public final LinearLayout b;
-    public final z7d c;
-    public final y5d d;
-    public final FrameLayout e;
-    public final TextView f;
-    public final mj h;
-    public ValueAnimator n;
-    public l1b r;
-    public l1b s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import org.telegram.ui.LaunchActivity;
+public abstract class d8d {
+    public static long a;
 
-    public d8d(int i, k0c k0cVar, Context context) {
-        super(context);
-        int i2 = p0c.xi;
-        this.a = i2;
-        this.H = new ArrayList();
-        this.J = 1.0f;
-        this.L = "";
-        this.M = new ArrayList();
-        this.P = 0.5f;
-        this.Q = ",";
-        this.R = ".";
-        this.F = k0cVar;
-        this.G = true;
-        setClipChildren(false);
-        setClipToPadding(false);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(16);
-        linearLayout.setLayoutDirection(0);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        addView(linearLayout, o6f.e(-2, -1, 17));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        frameLayout.setClipChildren(false);
-        frameLayout.setClipToPadding(false);
-        frameLayout.setTranslationZ(bm.M(1.0f));
-        linearLayout.addView(frameLayout, o6f.r(59, 60, 16));
-        this.E = bm.M(59.0f);
-        y5d y5dVar = new y5d(60, context, true);
-        this.d = y5dVar;
-        y5dVar.g();
-        frameLayout.addView(y5dVar, o6f.d(60, 60.0f, 19, 0.0f, -5.0f, -2.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        int i3 = p0c.t6;
-        r1c.X(textView, i3, k0cVar);
-        textView.setTextSize(1, 44.0f);
-        textView.setTypeface(bm.r1("fonts/gram.ttf"));
-        textView.setGravity(16);
-        textView.setIncludeFontPadding(false);
-        textView.setSingleLine(true);
-        textView.setVisibility(4);
-        textView.setAlpha(0.0f);
-        frameLayout.addView(textView, o6f.e(-2, 60, 19));
-        z7d z7dVar = new z7d(this, context);
-        this.c = z7dVar;
-        r1c.X(z7dVar, p0c.A6, k0cVar);
-        r1c.D(z7dVar, i3, k0cVar);
-        z7dVar.setHint("0");
-        z7dVar.setTextSize(1, 44.0f);
-        z7dVar.setTypeface(bm.r1("fonts/gram.ttf"));
-        z7dVar.setIncludeFontPadding(false);
-        z7dVar.setSingleLine(true);
-        z7dVar.setGravity(21);
-        z7dVar.setBackground(null);
-        z7dVar.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-        z7dVar.setMinWidth(bm.M(24.0f));
-        z7dVar.setHorizontallyScrolling(true);
-        z7dVar.setCursorWidth(3.0f);
-        z7dVar.setCursorSize(bm.M(48.0f));
-        p0c.u0(i2, k0cVar);
-        r1c.l(z7dVar, 30, i2, k0cVar);
-        r1c.l(z7dVar, 36, i2, k0cVar);
-        n1c K = r1c.K(0.3f, i2);
-        r1c.n(z7dVar, 3, K.a, -1, 2, K.d, k0cVar);
-        z7dVar.setAllowDrawCursor(true);
-        z7dVar.setInputType(8194);
-        z7dVar.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
-        z7dVar.setImeOptions(33554438);
-        linearLayout.addView(z7dVar, o6f.r(-2, 60, 16));
-        mj mjVar = new mj(context, false, true, false, true, true);
-        this.h = mjVar;
-        mjVar.c.m(0.35f, 420L, 3.5f, a73.h);
-        mjVar.setScaleProperty(0.2f);
-        mjVar.setAllowCancel(true);
-        mjVar.getDrawable().c0 = new j6d(mjVar, (byte) 3);
-        mjVar.setTextColor(p0c.u0(this.a, k0cVar));
-        mjVar.setTextSize(bm.M(28.0f));
-        mjVar.setTypeface(bm.r1("fonts/gram.ttf"));
-        mjVar.setGravity(3);
-        mjVar.getDrawable().T = false;
-        mjVar.c(wi6.M0(2131749205, null), false, true);
-        linearLayout.addView(mjVar, o6f.t(-2, 60, 16, 4, 0, 0, 0));
-        setOnClickListener(new umc(this, (byte) 5));
-        z7dVar.addTextChangedListener(new s12(this, (byte) 1));
+    public static boolean a(TLRPC.TL_messageActionPhoneCall tL_messageActionPhoneCall) {
+        TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = tL_messageActionPhoneCall.reason;
+        if (!(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy) && !(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed)) {
+            for (String str : pq7.v1(hwc.w0).c4.getStringSet("calls_access_hashes", Collections.EMPTY_SET)) {
+                String[] split = str.split(" ");
+                if (split.length >= 2) {
+                    String str2 = split[0];
+                    if (str2.equals(tL_messageActionPhoneCall.call_id + "")) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    public final void a(boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
+    public static void b(final TLRPC.User user, final TLRPC.Chat chat, final String str, final TLRPC.InputPeer inputPeer, boolean z, final boolean z2, final boolean z3, final boolean z4, final Activity activity, final e eVar, final k5 k5Var, boolean z5, boolean z6, boolean z7) {
+        fh2 h1;
+        TLRPC.ChatFull O0;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.ChatFull O02;
+        TLRPC.Peer peer;
+        if (activity != null) {
+            if (user == null && chat == null) {
+                return;
+            }
+            if (SystemClock.elapsedRealtime() - a >= (chat != null ? 200 : 2000)) {
+                if (z5 && chat != null && !z4 && (O02 = pq7.v1(k5Var.a).O0(chat.id)) != null && (peer = O02.groupcall_default_join_as) != null) {
+                    final TLRPC.InputPeer m1 = pq7.v1(k5Var.a).m1(fi7.F1(peer));
+                    d96.z0(activity, -chat.id, k5Var, new vs7() {
+                        @Override
+                        public final void p(boolean z8) {
+                            String str2 = str;
+                            Activity activity2 = activity;
+                            TLRPC.Chat chat2 = chat;
+                            TLRPC.User user2 = user;
+                            TLRPC.InputPeer inputPeer2 = m1;
+                            boolean z9 = z2;
+                            boolean z10 = z3;
+                            e eVar2 = eVar;
+                            k5 k5Var2 = k5Var;
+                            if (!z8 && str2 != null) {
+                                b8d b8dVar = new b8d(activity2, chat2, user2, chat2, str2, inputPeer2, z9, z10, activity2, eVar2, k5Var2);
+                                if (eVar2 != null) {
+                                    eVar2.showDialog(b8dVar);
+                                    return;
+                                }
+                                return;
+                            }
+                            d8d.b(user2, chat2, str2, inputPeer2, !z8, z9, z10, false, activity2, eVar2, k5Var2, false, false, false);
+                        }
+                    });
+                } else if (z5 && chat != null) {
+                    d96.A0(activity, -chat.id, k5Var, eVar, !z4 ? 1 : 0, null, new w7d(z4, activity, k5Var, chat, str, user, z2, z3, eVar));
+                } else if (z6 && !z && (inputPeer instanceof TLRPC.TL_inputPeerUser) && chat != null && (tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.anonymous && (!hh2.T(chat) || chat.megagroup)) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = xo6.M0(hh2.W(chat) ? 2131742889 : 2131742748, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.V = M0;
+                    efVar.X = xo6.M0(hh2.W(chat) ? 2131742919 : 2131742811, null);
+                    alertDialog$Builder.j(xo6.M0(2131742884, null), new we() {
+                        @Override
+                        public final void y(ef efVar2, int i) {
+                            d8d.b(TLRPC.User.this, chat, str, inputPeer, false, z2, z3, z4, activity, eVar, k5Var, false, false, false);
+                        }
+                    });
+                    j19.z(null, 2131752532, alertDialog$Builder, null);
+                } else {
+                    if (chat != null && inputPeer != null && (O0 = pq7.v1(k5Var.a).O0(chat.id)) != null) {
+                        if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                            O0.groupcall_default_join_as = tL_peerUser;
+                            tL_peerUser.user_id = inputPeer.user_id;
+                        } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                            TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                            O0.groupcall_default_join_as = tL_peerChat;
+                            tL_peerChat.chat_id = inputPeer.chat_id;
+                        } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                            O0.groupcall_default_join_as = tL_peerChannel;
+                            tL_peerChannel.channel_id = inputPeer.channel_id;
+                        }
+                        boolean z8 = O0 instanceof TLRPC.TL_chatFull;
+                        int i = O0.flags;
+                        if (z8) {
+                            O0.flags = i | 32768;
+                        } else {
+                            O0.flags = i | 67108864;
+                        }
+                    }
+                    if (chat != null && !z4 && (h1 = pq7.v1(k5Var.a).h1(chat.id, false, null)) != null && h1.k()) {
+                        yl5.O0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+                        return;
+                    }
+                    a = SystemClock.elapsedRealtime();
+                    Intent intent = new Intent(activity, VoIPService.class);
+                    if (user != null) {
+                        intent.putExtra("user_id", user.id);
+                    } else {
+                        intent.putExtra("chat_id", chat.id);
+                        intent.putExtra("createGroupCall", z4);
+                        intent.putExtra("hasFewPeers", z);
+                        intent.putExtra("isRtmpStream", z7);
+                        intent.putExtra("hash", str);
+                        if (inputPeer != null) {
+                            intent.putExtra("peerChannelId", inputPeer.channel_id);
+                            intent.putExtra("peerChatId", inputPeer.chat_id);
+                            intent.putExtra("peerUserId", inputPeer.user_id);
+                            intent.putExtra("peerAccessHash", inputPeer.access_hash);
+                        }
+                    }
+                    intent.putExtra("is_outgoing", true);
+                    intent.putExtra("start_incall_activity", true);
+                    intent.putExtra("video_call", z2);
+                    intent.putExtra("can_video_call", z3);
+                    intent.putExtra("account", hwc.w0);
+                    try {
+                        activity.startService(intent);
+                    } catch (Throwable th) {
+                        tk4.g(th, true);
+                    }
+                }
+            }
+        }
+    }
+
+    public static int c() {
+        boolean z = ix3.q(0).N.f;
+        boolean z2 = ix3.q(0).O.f;
+        boolean z3 = ix3.q(0).P.f;
+        if (z || z2 || z3) {
+            if (z && !z2 && !z3) {
+                return 3;
+            }
+            if (z && z2 && !z3) {
+                return 1;
+            }
+            if (z && z2 && z3) {
+                return 2;
+            }
+            if (g41.a) {
+                tk4.l("Invalid call data saving preset configuration: " + z + "/" + z2 + "/" + z3);
+            }
+        }
+        return 0;
+    }
+
+    public static String d(String str) {
+        Calendar calendar = Calendar.getInstance();
+        return new File(a.b.getExternalFilesDir(null), String.format(Locale.US, "logs/%02d_%02d_%04d_%02d_%02d_%02d_%s.txt", Integer.valueOf(calendar.get(5)), Integer.valueOf(calendar.get(2) + 1), Integer.valueOf(calendar.get(1)), Integer.valueOf(calendar.get(11)), Integer.valueOf(calendar.get(12)), Integer.valueOf(calendar.get(13)), str)).getAbsolutePath();
+    }
+
+    public static String e(String str) {
+        File file = new File(a.b.getCacheDir(), "voip_logs");
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        boolean z = g41.a;
+        return new File(file, str.concat("_stats.log")).getAbsolutePath();
+    }
+
+    public static void f(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Boolean bool, Activity activity, e eVar, k5 k5Var) {
+        boolean z4;
+        long j;
+        k5 k5Var2;
+        char c;
+        long j2;
+        String str2;
         int i;
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.n.cancel();
-            this.n = null;
+        String str3;
+        int i2;
+        String str4;
+        if (activity != null) {
+            if (user != null || chat != null) {
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    if (user != null) {
+                        j = user.id;
+                    } else {
+                        j = -chat.id;
+                    }
+                    long callerId = sharedInstance.getCallerId();
+                    if (callerId == j) {
+                        k5Var2 = k5Var;
+                        if (sharedInstance.getAccount() == k5Var2.a) {
+                            if (user == null && (activity instanceof LaunchActivity)) {
+                                if (!TextUtils.isEmpty(str)) {
+                                    sharedInstance.setGroupCallHash(str);
+                                }
+                                yl5.O0((LaunchActivity) activity, k5.a(hwc.w0), null, null, false, null);
+                                return;
+                            }
+                            Intent intent = new Intent(activity, LaunchActivity.class);
+                            if (user != null) {
+                                str4 = "voip";
+                            } else {
+                                str4 = "voip_chat";
+                            }
+                            activity.startActivity(intent.setAction(str4));
+                            return;
+                        }
+                    } else {
+                        k5Var2 = k5Var;
+                    }
+                    if (sharedInstance.isConference()) {
+                        StringBuilder sb = new StringBuilder();
+                        c = 1;
+                        if (sharedInstance.groupCall != null) {
+                            int account = sharedInstance.getAccount();
+                            int i3 = 0;
+                            int i4 = 0;
+                            j2 = 0;
+                            while (i3 < sharedInstance.groupCall.d.m()) {
+                                int i5 = i3;
+                                long n = km3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.n(i3)).peer);
+                                if (n != hwc.h(account).e()) {
+                                    i4++;
+                                    if (sb.length() > 0) {
+                                        sb.append(", ");
+                                    }
+                                    sb.append(km3.r(account, n));
+                                    if (i4 >= 2) {
+                                        break;
+                                    }
+                                }
+                                i3 = i5 + 1;
+                            }
+                            if (i4 < sharedInstance.groupCall.d.m() - 1) {
+                                sb.append(xo6.G((sharedInstance.groupCall.d.m() - 1) - i4, "AndOther", new Object[0]));
+                            }
+                        } else {
+                            j2 = 0;
+                        }
+                        if (j > j2) {
+                            i = 2131742709;
+                        } else {
+                            i = 2131742708;
+                        }
+                        str2 = sb.toString();
+                    } else {
+                        c = 1;
+                        j2 = 0;
+                        if (callerId > 0) {
+                            TLRPC.User user2 = sharedInstance.getUser();
+                            str2 = j03.m(0, user2.first_name, user2.last_name);
+                            if (j > 0) {
+                                i = 2131742715;
+                            } else {
+                                i = 2131742714;
+                            }
+                        } else {
+                            str2 = sharedInstance.getChat().title;
+                            if (j > 0) {
+                                i = 2131742711;
+                            } else {
+                                i = 2131742712;
+                            }
+                        }
+                    }
+                    if (user != null) {
+                        str3 = j03.m(0, user.first_name, user.last_name);
+                    } else {
+                        str3 = chat.title;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    if (callerId < j2) {
+                        i2 = 2131742710;
+                    } else {
+                        i2 = 2131742713;
+                    }
+                    String M0 = xo6.M0(i2, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.V = M0;
+                    Object[] objArr = new Object[2];
+                    objArr[0] = str2;
+                    objArr[c] = str3;
+                    efVar.X = cn.W2(xo6.a0(null, null, i, objArr));
+                    alertDialog$Builder.j(xo6.M0(2131747393, null), new w7d(user, chat, str, z, z2, z3, activity, eVar, k5Var2));
+                    j19.z(null, 2131752532, alertDialog$Builder, null);
+                } else if (VoIPService.callIShouldHavePutIntoIntent == null) {
+                    if (bool != null) {
+                        z4 = bool.booleanValue();
+                    } else {
+                        z4 = true;
+                    }
+                    b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, z4, true, false);
+                }
+            }
         }
-        l1b l1bVar = this.r;
-        if (l1bVar != null) {
-            l1bVar.d();
-        }
-        l1b l1bVar2 = this.s;
-        if (l1bVar2 != null) {
-            l1bVar2.d();
-        }
-        int i2 = 0;
-        TextView textView = this.f;
-        float f6 = 1.0f;
-        y5d y5dVar = this.d;
-        FrameLayout frameLayout = this.e;
-        if (!z) {
-            if (this.x) {
-                f5 = 0.0f;
-            } else {
-                f5 = 1.0f;
-            }
-            y5dVar.setAlpha(f5);
-            if (!this.y) {
-                f6 = 0.0f;
-            }
-            textView.setAlpha(f6);
-            y5dVar.setConversionWobble(0.0f);
-            textView.setRotation(0.0f);
-            y5dVar.setEnabled(!this.x);
-            if (this.x) {
-                i = 4;
-            } else {
-                i = 0;
-            }
-            y5dVar.setVisibility(i);
-            if (!this.y) {
-                i2 = 4;
-            }
-            textView.setVisibility(i2);
-            frameLayout.getLayoutParams().width = this.E;
-            frameLayout.requestLayout();
+    }
+
+    public static void g(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
+        if (activity == null) {
             return;
         }
-        int i3 = frameLayout.getLayoutParams().width;
-        float alpha = y5dVar.getAlpha();
-        float alpha2 = textView.getAlpha();
-        if (this.x) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(new me5(activity, i, inputGroupCall, z, groupCall, hashSet));
+            return;
         }
-        if (this.y) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.0f;
+        a = SystemClock.elapsedRealtime();
+        Intent intent = new Intent(activity, VoIPService.class);
+        intent.putExtra("chat_id", 0L);
+        int i2 = 0;
+        intent.putExtra("createGroupCall", false);
+        intent.putExtra("hasFewPeers", false);
+        intent.putExtra("isRtmpStream", false);
+        intent.putExtra("hash", (String) null);
+        intent.putExtra("is_outgoing", true);
+        intent.putExtra("start_incall_activity", true);
+        intent.putExtra("video_call", false);
+        SerializedData serializedData = new SerializedData(inputGroupCall.getObjectSize());
+        inputGroupCall.serializeToStream(serializedData);
+        intent.putExtra("joinConference", serializedData.toByteArray());
+        if (groupCall != null) {
+            SerializedData serializedData2 = new SerializedData(groupCall.getObjectSize());
+            groupCall.serializeToStream(serializedData2);
+            intent.putExtra("joinConferenceCall", serializedData2.toByteArray());
         }
-        if (alpha > 0.0f || f > 0.0f) {
-            y5dVar.setVisibility(0);
+        if (hashSet != null) {
+            long[] jArr = new long[hashSet.size()];
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                jArr[i2] = ((Long) it.next()).longValue();
+                i2++;
+            }
+            intent.putExtra("inviteUsers", jArr);
         }
-        if (alpha2 > 0.0f || f2 > 0.0f) {
-            textView.setVisibility(0);
-        }
-        y5dVar.setEnabled(!this.x);
-        if (this.x) {
-            f3 = 24.0f;
-        } else {
-            f3 = -24.0f;
-        }
-        if (y5dVar.getAlpha() < 0.01f) {
-            y5dVar.setConversionWobble(f3);
-        }
-        l1b l1bVar3 = new l1b(new to4(y5dVar.getConversionWobble()));
-        m1b m1bVar = new m1b(0.0f);
-        m1bVar.a(0.3f);
-        m1bVar.b(180.0f);
-        l1bVar3.m = m1bVar;
-        l1bVar3.f(0.1f);
-        l1bVar3.a = (-f3) * 10.0f;
-        l1bVar3.b(new p20(this, (byte) 21));
-        l1bVar3.h();
-        this.s = l1bVar3;
-        if (this.x) {
-            f4 = 18.0f;
-        } else {
-            f4 = -18.0f;
-        }
-        textView.setPivotX(textView.getLayoutParams().width / 2.0f);
-        textView.setPivotY(0.0f);
-        if (textView.getAlpha() < 0.01f) {
-            textView.setRotation(f4);
-        }
-        l1b l1bVar4 = new l1b(textView, l1b.s);
-        m1b m1bVar2 = new m1b(0.0f);
-        m1bVar2.a(0.3f);
-        m1bVar2.b(180.0f);
-        l1bVar4.m = m1bVar2;
-        l1bVar4.a = (-f4) * 10.0f;
-        l1bVar4.h();
-        this.r = l1bVar4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.n = ofFloat;
-        ofFloat.setDuration(320L);
-        this.n.setInterpolator(new LinearInterpolator());
-        this.n.addUpdateListener(new j87(this, alpha, f, alpha2, f2, i3, (byte) 1));
-        this.n.addListener(new l0d(this, (byte) 9));
-        this.n.start();
-    }
-
-    public final void b() {
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.I = null;
-            this.J = 1.0f;
-            c();
+        intent.putExtra("account", i);
+        intent.putExtra("video_call", z);
+        intent.putExtra("can_video_call", true);
+        try {
+            activity.startService(intent);
+        } catch (Throwable th) {
+            tk4.g(th, true);
         }
     }
 
-    public final void c() {
-        int M;
-        CharSequence charSequence;
-        z7d z7dVar = this.c;
-        Editable text = z7dVar.getText();
-        boolean z = this.G;
+    public static void h(Activity activity, Runnable runnable, int i) {
+        boolean z;
+        int i2;
+        int i3;
+        if (i == 102) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (activity.shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO") && (!z || activity.shouldShowRequestPermissionRationale("android.permission.CAMERA"))) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         if (z) {
-            if (text.length() == 0) {
-                charSequence = "0";
-            } else {
-                charSequence = null;
-            }
-            if (!TextUtils.equals(z7dVar.getHint(), charSequence)) {
-                z7dVar.setHint(charSequence);
-            }
-        }
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.H;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            a8d a8dVar = (a8d) arrayList.get(i);
-            a8dVar.d = f;
-            f += a8dVar.a();
-            if (text.getSpanStart(a8dVar) >= 0) {
-                text.setSpan(a8dVar, text.getSpanStart(a8dVar), text.getSpanEnd(a8dVar), 33);
-            }
-            i++;
-        }
-        if (text.length() == 0 && this.J < 1.0f) {
-            float measureText = z7dVar.getPaint().measureText("0");
-            int M2 = bm.M(24.0f);
-            float f2 = this.N;
-            z7dVar.setMinWidth(Math.max(M2, z7dVar.getPaddingRight() + z7dVar.getPaddingLeft() + Math.round((T.getInterpolation(this.J) * (measureText - f2)) + f2)));
+            i2 = 2131742726;
         } else {
-            if (z && text.length() > 0) {
-                M = bm.M(3.0f) + z7dVar.getPaddingRight() + z7dVar.getPaddingLeft();
-            } else {
-                M = bm.M(24.0f);
-            }
-            z7dVar.setMinWidth(M);
+            i2 = 2131742725;
         }
-        z7dVar.requestLayout();
-        z7dVar.invalidate();
+        SpannableStringBuilder W2 = cn.W2(xo6.M0(i2, null));
+        ef efVar = alertDialog$Builder.a;
+        efVar.X = W2;
+        alertDialog$Builder.j(xo6.M0(2131745048, null), new kg(activity, (byte) 4));
+        alertDialog$Builder.g(xo6.M0(2131751695, null), null);
+        efVar.setOnDismissListener(new rf(runnable, (byte) 3));
+        if (z) {
+            i3 = 2131624137;
+        } else {
+            i3 = 2131624141;
+        }
+        int i4 = l8c.F5;
+        alertDialog$Builder.l(i3, 72, l8c.v0(null, i4, false), null);
+        alertDialog$Builder.m(i4, null);
+        alertDialog$Builder.o();
     }
 
-    public final void d(c cVar, boolean z) {
-        boolean z2;
+    public static void i(Activity activity) {
+        final SharedPreferences f1 = pq7.f1();
+        LinearLayout m = rl4.m(activity, 1);
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 15.0f);
+        textView.setText("Please only change these settings if you know exactly what they do.");
+        n9c.X(textView, l8c.d5, null);
+        m.addView(textView, mgf.k(16.0f, 8.0f, 16.0f, 8.0f, -1, -2));
+        final g5c g5cVar = new g5c(activity);
+        g5cVar.f("Force TCP", f1.getBoolean("dbg_force_tcp_in_calls", false), false);
+        g5cVar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                g5c g5cVar2 = g5cVar;
+                SharedPreferences sharedPreferences = f1;
+                switch (b) {
+                    case 0:
+                        boolean z = sharedPreferences.getBoolean("dbg_force_tcp_in_calls", false);
+                        SharedPreferences.Editor edit = sharedPreferences.edit();
+                        boolean z2 = !z;
+                        edit.putBoolean("dbg_force_tcp_in_calls", z2);
+                        edit.commit();
+                        g5cVar2.setChecked(z2);
+                        return;
+                    case 1:
+                        boolean z3 = sharedPreferences.getBoolean("dbg_dump_call_stats", false);
+                        SharedPreferences.Editor edit2 = sharedPreferences.edit();
+                        boolean z4 = !z3;
+                        edit2.putBoolean("dbg_dump_call_stats", z4);
+                        edit2.commit();
+                        g5cVar2.setChecked(z4);
+                        return;
+                    default:
+                        boolean z5 = sharedPreferences.getBoolean("dbg_force_connection_service", false);
+                        SharedPreferences.Editor edit3 = sharedPreferences.edit();
+                        boolean z6 = !z5;
+                        edit3.putBoolean("dbg_force_connection_service", z6);
+                        edit3.commit();
+                        g5cVar2.setChecked(z6);
+                        return;
+                }
+            }
+        });
+        m.addView(g5cVar);
+        if (g41.a) {
+            final g5c g5cVar2 = new g5c(activity);
+            g5cVar2.f("Dump detailed stats", f1.getBoolean("dbg_dump_call_stats", false), false);
+            g5cVar2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view) {
+                    byte b = r3;
+                    g5c g5cVar22 = g5cVar2;
+                    SharedPreferences sharedPreferences = f1;
+                    switch (b) {
+                        case 0:
+                            boolean z = sharedPreferences.getBoolean("dbg_force_tcp_in_calls", false);
+                            SharedPreferences.Editor edit = sharedPreferences.edit();
+                            boolean z2 = !z;
+                            edit.putBoolean("dbg_force_tcp_in_calls", z2);
+                            edit.commit();
+                            g5cVar22.setChecked(z2);
+                            return;
+                        case 1:
+                            boolean z3 = sharedPreferences.getBoolean("dbg_dump_call_stats", false);
+                            SharedPreferences.Editor edit2 = sharedPreferences.edit();
+                            boolean z4 = !z3;
+                            edit2.putBoolean("dbg_dump_call_stats", z4);
+                            edit2.commit();
+                            g5cVar22.setChecked(z4);
+                            return;
+                        default:
+                            boolean z5 = sharedPreferences.getBoolean("dbg_force_connection_service", false);
+                            SharedPreferences.Editor edit3 = sharedPreferences.edit();
+                            boolean z6 = !z5;
+                            edit3.putBoolean("dbg_force_connection_service", z6);
+                            edit3.commit();
+                            g5cVar22.setChecked(z6);
+                            return;
+                    }
+                }
+            });
+            m.addView(g5cVar2);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            final g5c g5cVar3 = new g5c(activity);
+            g5cVar3.f("Enable ConnectionService", f1.getBoolean("dbg_force_connection_service", false), false);
+            g5cVar3.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view) {
+                    byte b = r3;
+                    g5c g5cVar22 = g5cVar3;
+                    SharedPreferences sharedPreferences = f1;
+                    switch (b) {
+                        case 0:
+                            boolean z = sharedPreferences.getBoolean("dbg_force_tcp_in_calls", false);
+                            SharedPreferences.Editor edit = sharedPreferences.edit();
+                            boolean z2 = !z;
+                            edit.putBoolean("dbg_force_tcp_in_calls", z2);
+                            edit.commit();
+                            g5cVar22.setChecked(z2);
+                            return;
+                        case 1:
+                            boolean z3 = sharedPreferences.getBoolean("dbg_dump_call_stats", false);
+                            SharedPreferences.Editor edit2 = sharedPreferences.edit();
+                            boolean z4 = !z3;
+                            edit2.putBoolean("dbg_dump_call_stats", z4);
+                            edit2.commit();
+                            g5cVar22.setChecked(z4);
+                            return;
+                        default:
+                            boolean z5 = sharedPreferences.getBoolean("dbg_force_connection_service", false);
+                            SharedPreferences.Editor edit3 = sharedPreferences.edit();
+                            boolean z6 = !z5;
+                            edit3.putBoolean("dbg_force_connection_service", z6);
+                            edit3.commit();
+                            g5cVar22.setChecked(z6);
+                            return;
+                    }
+                }
+            });
+            m.addView(g5cVar3);
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+        alertDialog$Builder.a.V = xo6.M0(2131751568, null);
+        alertDialog$Builder.n(m);
+        alertDialog$Builder.o();
+    }
+
+    public static void j(final Activity activity, bpc bpcVar, boolean z, final long j, final long j2, final int i, final boolean z2) {
+        File file;
         String str;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        TL_wallet.currencyRate currencyrate;
+        String str2;
+        String M0;
+        String str3;
+        boolean z3 = g41.a;
+        File file2 = new File(a.b.getExternalFilesDir(null), "logs");
+        String[] list = file2.list();
+        if (list != null) {
+            for (String str4 : list) {
+                if (str4.endsWith("voip" + j + ".txt")) {
+                    file = new File(file2, str4);
+                    break;
+                }
+            }
+        }
+        File file3 = new File(a.b.getCacheDir(), "voip_logs");
+        if (!file3.exists()) {
+            file3.mkdirs();
+        }
+        file = new File(file3, j + ".log");
+        final File file4 = file;
+        final int[] iArr = {0};
+        int i2 = 1;
+        LinearLayout m = rl4.m(activity, 1);
+        int M = cn.M(16.0f);
+        m.setPadding(M, M, M, 0);
+        final TextView textView = new TextView(activity);
+        textView.setTextSize(2, 16.0f);
+        n9c.X(textView, l8c.d5, null);
+        dg9.q(textView, 17, null, 2131742698);
+        m.addView(textView);
+        final ?? view = new View(activity);
+        view.c = new Paint();
+        view.d = (byte) 5;
+        view.e = 0;
+        view.a = BitmapFactory.decodeResource(view.getResources(), 2131231467).extractAlpha();
+        view.b = BitmapFactory.decodeResource(view.getResources(), 2131231466).extractAlpha();
+        m.addView((View) view, mgf.t(-2, -2, 1, 0, 16, 0, 0));
+        final LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        q30 q30Var = new q30((byte) 17);
+        if (z) {
+            str = "distorted_video";
+            str2 = "pixelated_video";
+        } else {
+            str = null;
+            str2 = null;
+        }
+        String[] strArr = {str, str2, "echo", "noise", "interruptions", "distorted_speech", "silent_local", "silent_remote", "dropped"};
+        int i3 = 0;
+        while (i3 < 9) {
+            if (strArr[i3] != null) {
+                jl2 jl2Var = new jl2(activity, i2);
+                jl2Var.setClipToPadding(false);
+                jl2Var.setTag(strArr[i3]);
+                switch (i3) {
+                    case 0:
+                        M0 = xo6.M0(2131745977, null);
+                        str3 = M0;
+                        break;
+                    case 1:
+                        M0 = xo6.M0(2131745976, null);
+                        str3 = M0;
+                        break;
+                    case 2:
+                        M0 = xo6.M0(2131745982, null);
+                        str3 = M0;
+                        break;
+                    case 3:
+                        M0 = xo6.M0(2131745980, null);
+                        str3 = M0;
+                        break;
+                    case 4:
+                        M0 = xo6.M0(2131745981, null);
+                        str3 = M0;
+                        break;
+                    case 5:
+                        M0 = xo6.M0(2131745984, null);
+                        str3 = M0;
+                        break;
+                    case 6:
+                        M0 = xo6.M0(2131745979, null);
+                        str3 = M0;
+                        break;
+                    case 7:
+                        M0 = xo6.M0(2131745978, null);
+                        str3 = M0;
+                        break;
+                    case 8:
+                        M0 = xo6.M0(2131745983, null);
+                        str3 = M0;
+                        break;
+                    default:
+                        str3 = null;
+                        break;
+                }
+                jl2Var.e(str3, null, false, false, false);
+                jl2Var.setOnClickListener(q30Var);
+                jl2Var.setTag(strArr[i3]);
+                linearLayout.addView(jl2Var);
+            }
+            i3++;
+            i2 = 1;
+        }
+        m.addView(linearLayout, mgf.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
+        linearLayout.setVisibility(8);
+        final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
+        editTextBoldCursor.setHint(xo6.M0(2131742849, null));
+        editTextBoldCursor.setInputType(147457);
+        n9c.X(editTextBoldCursor, l8c.d5, null);
+        n9c.D(editTextBoldCursor, l8c.n5, null);
+        editTextBoldCursor.setBackground(null);
+        n9c.F(editTextBoldCursor, l8c.o5, l8c.p5, l8c.k7, null);
+        editTextBoldCursor.setPadding(0, cn.M(4.0f), 0, cn.M(4.0f));
+        editTextBoldCursor.setTextSize(1, 18.0f);
+        editTextBoldCursor.setVisibility(8);
+        m.addView(editTextBoldCursor, mgf.k(8.0f, 8.0f, 8.0f, 0.0f, -1, -2));
+        final boolean[] zArr = {true};
+        final jl2 jl2Var2 = new jl2(activity, 1);
+        o2c o2cVar = new o2c(zArr, jl2Var2, (byte) 17);
+        jl2Var2.e(xo6.M0(2131752547, null), null, true, false, false);
+        jl2Var2.setClipToPadding(false);
+        jl2Var2.setOnClickListener(o2cVar);
+        m.addView(jl2Var2, mgf.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
+        final TextView textView2 = new TextView(activity);
+        textView2.setTextSize(2, 14.0f);
+        j19.y(textView2, l8c.l5, null, null, 2131752546);
+        textView2.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+        textView2.setOnClickListener(o2cVar);
+        m.addView(textView2);
+        jl2Var2.setVisibility(8);
+        textView2.setVisibility(8);
+        if (!file4.exists()) {
+            zArr[0] = false;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+        alertDialog$Builder.a.V = xo6.M0(2131752557, null);
+        alertDialog$Builder.n(m);
+        alertDialog$Builder.j(xo6.M0(2131745193, null), new vga((byte) 8));
+        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+        alertDialog$Builder.a.setOnDismissListener(new fr8(bpcVar, (byte) 17));
+        final ef efVar = alertDialog$Builder.a;
+        if (g41.a && file4.exists()) {
+            l9a l9aVar = new l9a(activity, file4, (byte) 28);
+            efVar.v0 = "Send log";
+            efVar.w0 = l9aVar;
+        }
+        efVar.show();
+        efVar.getWindow().setSoftInputMode(3);
+        final View d = efVar.d(-1);
+        d.setEnabled(false);
+        view.setOnRatingChangeListener(new ep0(d));
+        d.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view2) {
+                jl2 jl2Var3;
+                mk0 mk0Var = mk0.this;
+                int rating = mk0Var.getRating();
+                LinearLayout linearLayout2 = linearLayout;
+                EditTextBoldCursor editTextBoldCursor2 = editTextBoldCursor;
+                File file5 = file4;
+                ef efVar2 = efVar;
+                if (rating < 4) {
+                    int[] iArr2 = iArr;
+                    if (iArr2[0] != 1) {
+                        iArr2[0] = 1;
+                        mk0Var.setVisibility(8);
+                        textView.setVisibility(8);
+                        efVar2.setTitle(xo6.M0(2131752548, null));
+                        editTextBoldCursor2.setVisibility(0);
+                        if (file5.exists()) {
+                            jl2Var2.setVisibility(0);
+                            textView2.setVisibility(0);
+                        }
+                        linearLayout2.setVisibility(0);
+                        ((TextView) d).setText(xo6.M0(2131745193, null).toUpperCase());
+                        return;
+                    }
+                }
+                int i4 = hwc.w0;
+                TLMethod_phone_setCallRating tLMethod_phone_setCallRating = new TLMethod_phone_setCallRating();
+                tLMethod_phone_setCallRating.rating = mk0Var.getRating();
+                ArrayList arrayList = new ArrayList();
+                for (int i5 = 0; i5 < linearLayout2.getChildCount(); i5++) {
+                    if (((jl2) linearLayout2.getChildAt(i5)).b()) {
+                        arrayList.add("#" + jl2Var3.getTag());
+                    }
+                }
+                if (tLMethod_phone_setCallRating.rating < 5) {
+                    tLMethod_phone_setCallRating.comment = editTextBoldCursor2.getText().toString();
+                } else {
+                    tLMethod_phone_setCallRating.comment = "";
+                }
+                boolean isEmpty = arrayList.isEmpty();
+                boolean[] zArr2 = zArr;
+                if (!isEmpty && !zArr2[0]) {
+                    tLMethod_phone_setCallRating.comment += " " + TextUtils.join(" ", arrayList);
+                }
+                TLRPC.TL_inputPhoneCall tL_inputPhoneCall = new TLRPC.TL_inputPhoneCall();
+                tLMethod_phone_setCallRating.peer = tL_inputPhoneCall;
+                tL_inputPhoneCall.access_hash = j2;
+                tL_inputPhoneCall.id = j;
+                tLMethod_phone_setCallRating.user_initiative = z2;
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_setCallRating, new qv(i4, zArr2, file5, tLMethod_phone_setCallRating, arrayList, activity));
+                efVar2.dismiss();
+            }
+        });
+    }
+
+    public static void k(Activity activity, TLRPC.TL_messageActionPhoneCall tL_messageActionPhoneCall) {
+        for (String str : pq7.v1(hwc.w0).c4.getStringSet("calls_access_hashes", Collections.EMPTY_SET)) {
+            String[] split = str.split(" ");
+            if (split.length >= 2) {
+                String str2 = split[0];
+                if (str2.equals(tL_messageActionPhoneCall.call_id + "")) {
+                    try {
+                        j(activity, null, tL_messageActionPhoneCall.video, tL_messageActionPhoneCall.call_id, Long.parseLong(split[1]), hwc.w0, true);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    public static void l(TLRPC.Chat chat, String str, boolean z, Boolean bool, Activity activity, e eVar, k5 k5Var) {
         int i;
         int i2;
-        boolean z6;
-        int M;
-        TL_wallet.currencyRate currencyrate2;
-        String str2;
-        String str3;
-        int i3;
-        int i4;
-        int i5;
-        i73 i73Var = cVar.h;
-        if (this.w && isAttachedToWindow() && isShown()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        boolean z7 = this.G;
-        z7d z7dVar = this.c;
-        mj mjVar = this.h;
-        TextView textView = this.f;
-        if (z7) {
-            if (z) {
-                i3 = p0c.Ul;
-            } else {
-                i3 = p0c.xi;
-            }
-            this.a = i3;
-            k0c k0cVar = this.F;
-            int u0 = p0c.u0(i3, k0cVar);
-            if (z) {
-                i4 = p0c.Ul;
-            } else {
-                i4 = p0c.xi;
-            }
-            r1c.X(textView, i4, k0cVar);
-            mjVar.c.v(u0, z2);
-            mjVar.invalidate();
-            r1c.v(z7dVar, this.a, k0cVar);
-            r1c.l(z7dVar, 36, this.a, k0cVar);
-            if (z) {
-                i5 = p0c.Ul;
-            } else {
-                i5 = p0c.xi;
-            }
-            n1c K = r1c.K(0.3f, i5);
-            r1c.n(z7dVar, 3, K.a, -1, 2, K.d, k0cVar);
-        }
-        TL_wallet.currencyRate j = i73Var.j();
-        String g = i73Var.g();
-        boolean equals = TextUtils.equals(g, "USD");
-        if (j != null && !TextUtils.isEmpty(j.symbol)) {
-            str = j.symbol;
-        } else if (equals) {
-            str = "$";
-        } else {
-            str = g;
-        }
-        if (z && (j == null ? equals : j.symbolLeft)) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j != null && j.spaceBetween) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        if (this.x == z && this.y == z3 && (!z3 || TextUtils.equals(textView.getText(), str))) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (z3) {
-            textView.setText(str);
-            currencyrate = j;
-            textView.getLayoutParams().width = (int) Math.ceil(textView.getPaint().measureText(str));
-            textView.requestLayout();
-        } else {
-            currencyrate = j;
-        }
-        this.x = z;
-        this.y = z3;
-        if (!z) {
-            i = bm.M(59.0f);
-        } else if (z3) {
-            int ceil = (int) Math.ceil(textView.getPaint().measureText(str));
-            if (z4) {
-                i2 = bm.M(8.0f);
-            } else {
-                i2 = 0;
-            }
-            i = ceil + i2;
-        } else {
-            i = 0;
-        }
-        this.E = i;
-        if (z5 || !this.w) {
-            if (z2 && z5) {
-                z6 = true;
-            } else {
-                z6 = false;
-            }
-            a(z6);
-        }
-        this.w = true;
-        if (!z) {
-            g = wi6.M0(2131749205, null);
-        } else if (!z3) {
-            g = str;
-        }
-        mjVar.c(g, z2, true);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) mjVar.getLayoutParams();
-        if (z && !z3 && !z4) {
-            M = 0;
-        } else {
-            M = bm.M(4.0f);
-        }
-        layoutParams.leftMargin = M;
-        mjVar.setLayoutParams(layoutParams);
-        if (z && currencyrate != null) {
-            currencyrate2 = currencyrate;
-            str2 = currencyrate2.thousandsSeparator;
-            if (str2 == null) {
-                str2 = "";
-            }
-        } else {
-            currencyrate2 = currencyrate;
-            str2 = ",";
-        }
-        if (z && currencyrate2 != null && !TextUtils.isEmpty(currencyrate2.decimalSeparator)) {
-            str3 = currencyrate2.decimalSeparator;
-        } else {
-            str3 = ".";
-        }
-        if (TextUtils.equals(this.Q, str2) && TextUtils.equals(this.R, str3)) {
+        if (activity == null) {
             return;
         }
-        b();
-        this.Q = str2;
-        this.R = str3;
-        f(z7dVar.getText());
-        b();
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        int right;
-        boolean z2;
-        float f3 = 1.0f - f;
-        LinearLayout linearLayout = this.b;
-        float width = (getWidth() / 2.0f) - linearLayout.getLeft();
-        FrameLayout frameLayout = this.e;
-        y5d y5dVar = this.d;
-        frameLayout.setTranslationX((((width - frameLayout.getLeft()) - y5dVar.getLeft()) - (y5dVar.getWidth() / 2.0f)) * f3);
-        frameLayout.setTranslationY(nu9.e(y5dVar.getHeight(), 2.0f, (((getHeight() / 2.0f) - linearLayout.getTop()) - frameLayout.getTop()) - y5dVar.getTop(), f3) - (bm.M(36.0f) * ((float) Math.sin(f * 3.141592653589793d))));
-        mj mjVar = this.h;
-        int visibility = mjVar.getVisibility();
-        z7d z7dVar = this.c;
-        if (visibility == 8) {
-            right = z7dVar.getRight();
-        } else {
-            right = mjVar.getRight();
-        }
-        float A = (1.0f - f2) * xu2.A(z7dVar.getLeft(), right, 2.0f, width);
-        z7dVar.setTranslationX(A);
-        mjVar.setTranslationX(A);
-        z7dVar.setAlpha(f2);
-        mjVar.setAlpha(f2);
-        if (z && !this.x) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        y5dVar.setEnabled(z2);
-        y5dVar.setIntroProgress(f);
-    }
-
-    public final void f(android.text.Editable r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d8d.f(android.text.Editable):void");
-    }
-
-    public jo getCurrencyView() {
-        return this.h;
-    }
-
-    public y5d getDiamondView() {
-        return this.d;
-    }
-
-    public EditTextBoldCursor getEditText() {
-        return this.c;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        b();
-        a(false);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        z7d z7dVar = this.c;
-        int baseline = z7dVar.getBaseline() + z7dVar.getTop();
-        TextView textView = this.f;
-        if (textView.getVisibility() == 0) {
-            textView.setTranslationY(((baseline - this.e.getTop()) - textView.getTop()) - textView.getBaseline());
-        }
-        mj mjVar = this.h;
-        mjVar.setTranslationY((baseline - mjVar.getTop()) - mjVar.getBaseline());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        LinearLayout linearLayout = this.b;
-        linearLayout.measure(0, makeMeasureSpec);
-        float min = Math.min(1.0f, getMeasuredWidth() / Math.max(1, linearLayout.getMeasuredWidth()));
-        linearLayout.setPivotX(linearLayout.getMeasuredWidth() / 2.0f);
-        linearLayout.setPivotY(linearLayout.getMeasuredHeight() / 2.0f);
-        linearLayout.setScaleX(min);
-        linearLayout.setScaleY(min);
-    }
-
-    public void setAmountText(String str) {
-        this.S = true;
-        try {
-            this.c.setText(str);
-        } finally {
-            this.S = false;
-        }
-    }
-
-    public void setScaleProperty(float f) {
-        this.P = 1.0f - Math.max(0.0f, Math.min(1.0f, f));
-    }
-
-    @Override
-    public final void updateColors() {
-        mj mjVar;
-        z7d z7dVar = this.c;
-        if (z7dVar != null) {
-            try {
-                int u0 = p0c.u0(this.a, this.F);
-                z7dVar.setCursorColor(u0);
-                z7dVar.setHandlesColor(u0);
-                if (this.G && (mjVar = this.h) != null) {
-                    mjVar.c.v(u0, false);
-                    mjVar.invalidate();
+        if (ConnectionsManager.getInstance(hwc.w0).getConnectionState() != 3) {
+            boolean z2 = false;
+            if (Settings.System.getInt(activity.getContentResolver(), "airplane_mode_on", 0) != 0) {
+                z2 = true;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+            if (z2) {
+                i = 2131742718;
+            } else {
+                i = 2131742716;
+            }
+            String M0 = xo6.M0(i, null);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = M0;
+            if (z2) {
+                i2 = 2131742797;
+            } else {
+                i2 = 2131742798;
+            }
+            efVar.X = xo6.M0(i2, null);
+            alertDialog$Builder.j(xo6.M0(2131747393, null), null);
+            if (z2) {
+                Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
+                if (intent.resolveActivity(activity.getPackageManager()) != null) {
+                    alertDialog$Builder.h(xo6.M0(2131742717, null), new a8d(activity, intent, (byte) 1));
                 }
+            }
+            try {
+                alertDialog$Builder.o();
+                return;
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
+                return;
             }
         }
+        f(null, chat, str, false, false, z, bool, activity, eVar, k5Var);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static void m(org.telegram.tgnet.TLRPC.User r10, boolean r11, boolean r12, android.app.Activity r13, org.telegram.tgnet.TLRPC.UserFull r14, defpackage.k5 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d8d.m(org.telegram.tgnet.TLRPC$User, boolean, boolean, android.app.Activity, org.telegram.tgnet.TLRPC$UserFull, k5):void");
     }
 }

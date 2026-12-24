@@ -1,61 +1,111 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ri0 extends c4 {
-    public static final Parcelable.Creator<ri0> CREATOR = new fkd((byte) 17);
-    public final qi0 a;
-    public final ni0 b;
-    public final String c;
-    public final boolean d;
-    public final int e;
-    public final pi0 f;
-    public final oi0 h;
-    public final boolean n;
+import j$.util.Objects;
+public class ri0 {
+    public static final pi0 d;
+    public final oi0 a;
+    public final Character b;
+    public volatile ri0 c;
 
-    public ri0(qi0 qi0Var, ni0 ni0Var, String str, boolean z, int i, pi0 pi0Var, oi0 oi0Var, boolean z2) {
-        saf.h(qi0Var);
-        this.a = qi0Var;
-        saf.h(ni0Var);
-        this.b = ni0Var;
-        this.c = str;
-        this.d = z;
-        this.e = i;
-        this.f = pi0Var == null ? new pi0(false, null, null) : pi0Var;
-        this.h = oi0Var == null ? new oi0(null, false) : oi0Var;
-        this.n = z2;
+    static {
+        new qi0("base64()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
+        new qi0("base64Url()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+        new ri0("base32()", "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
+        new ri0("base32Hex()", "0123456789ABCDEFGHIJKLMNOPQRSTUV");
+        d = new pi0(new oi0("base16()", new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'}));
+    }
+
+    public ri0(oi0 oi0Var, Character ch) {
+        boolean z;
+        oi0Var.getClass();
+        this.a = oi0Var;
+        if (ch != null) {
+            char charValue = ch.charValue();
+            byte[] bArr = oi0Var.g;
+            if (charValue < bArr.length && bArr[charValue] != -1) {
+                z = false;
+                alf.h(z, "Padding character %s was already in alphabet", ch);
+                this.b = ch;
+            }
+        }
+        z = true;
+        alf.h(z, "Padding character %s was already in alphabet", ch);
+        this.b = ch;
+    }
+
+    public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
+        boolean z;
+        alf.n(i, i + i2, bArr.length);
+        oi0 oi0Var = this.a;
+        int i3 = oi0Var.f;
+        int i4 = oi0Var.d;
+        int i5 = 0;
+        if (i2 <= i3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.f(z);
+        long j = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            j = (j | (bArr[i + i6] & 255)) << 8;
+        }
+        int i7 = ((i2 + 1) << 3) - i4;
+        while (i5 < (i2 << 3)) {
+            sb.append(oi0Var.b[((int) (j >>> (i7 - i5))) & oi0Var.c]);
+            i5 += i4;
+        }
+        Character ch = this.b;
+        if (ch != null) {
+            while (i5 < (oi0Var.f << 3)) {
+                sb.append(ch.charValue());
+                i5 += i4;
+            }
+        }
+    }
+
+    public void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        alf.n(0, i, bArr.length);
+        while (i2 < i) {
+            oi0 oi0Var = this.a;
+            a(i2, Math.min(oi0Var.f, i - i2), sb, bArr);
+            i2 += oi0Var.f;
+        }
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof ri0)) {
-            return false;
+        if (obj instanceof ri0) {
+            ri0 ri0Var = (ri0) obj;
+            if (this.a.equals(ri0Var.a) && Objects.equals(this.b, ri0Var.b)) {
+                return true;
+            }
         }
-        ri0 ri0Var = (ri0) obj;
-        if (!p9f.a(this.a, ri0Var.a) || !p9f.a(this.b, ri0Var.b) || !p9f.a(this.f, ri0Var.f) || !p9f.a(this.h, ri0Var.h) || !p9f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
-            return false;
-        }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.f, this.h, this.c, Boolean.valueOf(this.d), Integer.valueOf(this.e), Boolean.valueOf(this.n)});
+        return this.a.hashCode() ^ Objects.hashCode(this.b);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.k(parcel, 2, this.b, i);
-        vcf.l(parcel, 3, this.c);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        vcf.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        vcf.k(parcel, 6, this.f, i);
-        vcf.k(parcel, 7, this.h, i);
-        vcf.q(parcel, 8, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        vcf.s(parcel, r);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BaseEncoding.");
+        oi0 oi0Var = this.a;
+        sb.append(oi0Var);
+        if (8 % oi0Var.d != 0) {
+            Character ch = this.b;
+            if (ch == null) {
+                sb.append(".omitPadding()");
+            } else {
+                sb.append(".withPadChar('");
+                sb.append(ch);
+                sb.append("')");
+            }
+        }
+        return sb.toString();
+    }
+
+    public ri0(String str, String str2) {
+        this(new oi0(str, str2.toCharArray()), (Character) '=');
     }
 }

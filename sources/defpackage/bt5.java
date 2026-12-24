@@ -1,37 +1,26 @@
 package defpackage;
-public final class bt5 extends jq6 {
-    public final byte g;
-    public final String h;
-    public final String i;
 
-    public bt5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+import java.util.List;
+public final class bt5 extends mj0 {
+    public final List d;
+    public final long e;
+
+    public bt5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
     @Override
-    public final void a(t4e t4eVar) {
-        switch (this.g) {
-            case 0:
-                t4eVar.i(this);
-                return;
-            default:
-                t4eVar.s(this);
-                return;
-        }
+    public final long B() {
+        a();
+        return this.e + ((ot5) this.d.get((int) this.c)).e;
     }
 
     @Override
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    public final long u0() {
+        a();
+        ot5 ot5Var = (ot5) this.d.get((int) this.c);
+        return this.e + ot5Var.e + ot5Var.c;
     }
 }

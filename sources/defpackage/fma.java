@@ -1,51 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public final class fma implements Application.ActivityLifecycleCallbacks {
-    public final cva a;
+import org.telegram.tgnet.tl.TL_stories;
+public final class fma {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public fma(cva cvaVar) {
-        cvaVar.getClass();
-        this.a = cvaVar;
+    public fma(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public fma(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public fma(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

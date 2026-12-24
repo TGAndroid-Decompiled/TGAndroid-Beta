@@ -1,30 +1,19 @@
 package defpackage;
-public interface c74 {
-    void A(e74 e74Var);
 
-    void B(boolean z);
+import android.content.Context;
+public final class c74 extends d94 {
+    public final p94 L;
 
-    void C();
+    public c74(p94 p94Var, Context context) {
+        super(p94Var, context, 0);
+        this.L = p94Var;
+    }
 
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(e74 e74Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(e74 e74Var);
-
-    void x();
+    @Override
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.L.B0.invalidate();
+        }
+    }
 }

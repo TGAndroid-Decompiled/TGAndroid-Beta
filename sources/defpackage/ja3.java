@@ -1,36 +1,54 @@
 package defpackage;
 
-import java.io.File;
-import java.util.LinkedHashSet;
-public final class ja3 extends c66 implements yv4 {
-    public final byte b;
-    public final eb3 c;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
+public final class ja3 implements Runnable {
+    public final byte a;
+    public final ma3 b;
 
-    public ja3(eb3 eb3Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = eb3Var;
+    public ja3(ma3 ma3Var, byte b) {
+        this.a = b;
+        this.b = ma3Var;
     }
 
     @Override
-    public final Object invoke() {
-        switch (this.b) {
+    public final void run() {
+        View view;
+        byte b = this.a;
+        ma3 ma3Var = this.b;
+        switch (b) {
             case 0:
-                return ((ch4) this.c.j.getValue()).c;
-            default:
-                zg4 zg4Var = this.c.a;
-                File canonicalFile = ((File) zg4Var.c.invoke()).getCanonicalFile();
-                synchronized (zg4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = zg4.d;
-                    if (!linkedHashSet.contains(absolutePath)) {
-                        absolutePath.getClass();
-                        linkedHashSet.add(absolutePath);
-                    } else {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                if (ma3Var.b == null && (view = ma3Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        ma3Var.b = (EditText) findFocus;
                     }
                 }
-                return new ch4(canonicalFile, zg4Var.a, (ky5) zg4Var.b.invoke(canonicalFile), new yg4(canonicalFile, (byte) 0));
+                EditText editText = ma3Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || ma3Var.e) {
+                        try {
+                            ma3Var.performHapticFeedback(3, 2);
+                            ma3Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        ma3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        ma3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (ma3Var.f) {
+                            ma3Var.postDelayed(ma3Var.h, 50L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ma3Var.n = false;
+                ma3Var.f = true;
+                ma3Var.h.run();
+                return;
         }
     }
 }

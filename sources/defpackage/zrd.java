@@ -1,133 +1,38 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class zrd extends AbstractSet {
-    public final byte a;
-    public final ur2 b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class zrd extends mtd {
+    public final IBinder h;
+    public final nra n;
 
-    public zrd(ur2 ur2Var, byte b) {
-        this.a = b;
-        this.b = ur2Var;
+    public zrd(nra nraVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = nraVar;
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                ur2Var.clear();
-                return;
-            default:
-                ur2Var.clear();
-                return;
+    public final void b() {
+        bsd bsdVar = (bsd) this.n.b;
+        bsdVar.n = (IInterface) bsdVar.i.a(this.h);
+        ktd ktdVar = bsdVar.b;
+        int i = 0;
+        ktdVar.b("linkToDeath", new Object[0]);
+        try {
+            bsdVar.n.asBinder().linkToDeath(bsdVar.k, 0);
+        } catch (RemoteException e) {
+            ktdVar.a(e, "linkToDeath failed", new Object[0]);
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = ur2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = ur2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = ur2Var.e;
-                        objArr.getClass();
-                        if (nnf.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ur2Var.containsKey(obj);
+        bsdVar.g = false;
+        ArrayList arrayList = bsdVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = ur2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new ord(ur2Var, (byte) 1);
-            default:
-                Map n2 = ur2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new ord(ur2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = ur2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!ur2Var.t()) {
-                        int w = ur2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = ur2Var.b;
-                        obj2.getClass();
-                        int[] iArr = ur2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = ur2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = ur2Var.e;
-                        objArr2.getClass();
-                        int a = yif.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            ur2Var.r(a, w);
-                            ur2Var.h--;
-                            ur2Var.f += 32;
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                Map n2 = ur2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (ur2Var.z(obj) != ur2.y) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                return ur2Var.size();
-            default:
-                return ur2Var.size();
-        }
+        bsdVar.d.clear();
     }
 }

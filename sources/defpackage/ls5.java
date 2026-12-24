@@ -1,110 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.FloatBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Collections;
+import java.util.List;
 public final class ls5 {
-    public static final String[] e0 = {"models/star.binobj"};
-    public static final String[] f0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/coin_logo.binobj", "models/coin_stars.binobj"};
-    public static final String[] g0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/deal_logo.binobj", "models/coin_stars.binobj"};
-    public int E;
-    public int F;
-    public boolean J;
-    public final int K;
-    public final int L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final int Q;
-    public final int R;
-    public final int S;
-    public final int T;
-    public final int U;
-    public final int V;
-    public final int W;
-    public final int X;
-    public final Bitmap Y;
-    public Bitmap Z;
-    public no3 a;
-    public final int a0;
-    public float b;
-    public final byte b0;
-    public float c;
-    public final int[] c0;
-    public float d;
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
     public final int f;
     public final int g;
     public final int h;
-    public final FloatBuffer[] i;
-    public final FloatBuffer[] j;
-    public final FloatBuffer[] k;
-    public final int l;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
     public final int m;
-    public final int n;
-    public final int o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public float x;
-    public final int[] y;
-    public float e = 1.0f;
-    public float z = 0.0f;
-    public float A = 1.0f;
-    public float B = 2.0f;
-    public float C = 0.13f;
-    public final float D = 1.0f;
-    public final float G = 0.2f;
-    public final int H = -1;
-    public final int I = -1;
-    public float d0 = 0.0f;
+    public final String n;
+    public final omd o;
 
-    public ls5(android.content.Context r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls5.<init>(android.content.Context, int):void");
+    public ls5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, omd omdVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = omdVar;
     }
 
-    public static String a(Context context, String str) {
-        StringBuilder sb = new StringBuilder();
+    public static ls5 a(ye8 ye8Var, boolean z, omd omdVar) {
+        String str;
+        boolean z2;
+        List singletonList;
+        z50 h;
+        int i;
+        int i2 = 4;
         try {
-            InputStream open = context.getAssets().open(str);
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open, StandardCharsets.UTF_8));
+            if (z) {
+                ye8Var.O(4);
+            } else {
+                ye8Var.O(21);
+            }
+            int A = ye8Var.A() & 3;
+            int A2 = ye8Var.A();
+            int i3 = ye8Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
             while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine == null) {
+                z2 = true;
+                if (i5 >= A2) {
                     break;
                 }
-                sb.append(readLine);
-                sb.append("\n");
+                ye8Var.O(1);
+                int H = ye8Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = ye8Var.H();
+                    i6 += H2 + 4;
+                    ye8Var.O(H2);
+                }
+                i5++;
             }
-            bufferedReader.close();
-            open.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+            ye8Var.N(i3);
+            byte[] bArr = new byte[i6];
+            omd omdVar2 = omdVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str2 = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = ye8Var.A() & 63;
+                int H3 = ye8Var.H();
+                int i20 = i4;
+                omd omdVar3 = omdVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = ye8Var.H();
+                    int i21 = A;
+                    System.arraycopy(v3e.c, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(ye8Var.a, ye8Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        omdVar3 = v3e.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            hy7 i23 = v3e.i(bArr, i22, i22 + H4, omdVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.h;
+                            int i24 = i23.i;
+                            i11 = i23.d + 8;
+                            i12 = i23.e + 8;
+                            int i25 = i23.l;
+                            i10 = i24;
+                            int i26 = i23.m;
+                            int i27 = i23.n;
+                            float f2 = i23.j;
+                            int i28 = i23.k;
+                            ey7 ey7Var = i23.b;
+                            if (ey7Var != null) {
+                                i = i28;
+                                str2 = ip2.a(ey7Var.a, ey7Var.c, ey7Var.d, ey7Var.f, ey7Var.b, ey7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = v3e.h(i22, i22 + H4, bArr)) != null && omdVar3 != null) {
+                            i4 = 0;
+                            if (h.a == ((dy7) ((b16) omdVar3.b).get(0)).b) {
+                                i16 = 4;
+                            } else {
+                                i16 = 5;
+                            }
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    ye8Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                omdVar2 = omdVar3;
+                i2 = 4;
+            }
+            int i29 = A;
+            if (i6 == 0) {
+                singletonList = Collections.EMPTY_LIST;
+            } else {
+                singletonList = Collections.singletonList(bArr);
+            }
+            return new ls5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, omdVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            if (z) {
+                str = "L-HEVC config";
+            } else {
+                str = "HEVC config";
+            }
+            throw bf8.a("Error parsing".concat(str), e);
         }
-        return sb.toString();
-    }
-
-    public static String b(String str) {
-        Matcher matcher = Pattern.compile("RGB#([0-9a-fA-F]{6})").matcher(str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (matcher.find()) {
-            String group = matcher.group(1);
-            matcher.appendReplacement(stringBuffer, String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", Double.valueOf(Integer.parseInt(group.substring(0, 2), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(2, 4), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(4, 6), 16) / 255.0d)));
-        }
-        matcher.appendTail(stringBuffer);
-        return stringBuffer.toString();
     }
 }

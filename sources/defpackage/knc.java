@@ -1,38 +1,33 @@
 package defpackage;
+public final class knc implements Runnable {
+    public final byte a;
+    public final fi7 b;
+    public final long c;
+    public final String d;
 
-import android.content.Context;
-import androidx.core.widget.NestedScrollView;
-public final class knc extends NestedScrollView {
-    public boolean W;
-    public final lnc a0;
-
-    public knc(lnc lncVar, Context context) {
-        super(context);
-        this.a0 = lncVar;
+    public knc(fi7 fi7Var, long j, String str, byte b) {
+        this.a = b;
+        this.b = fi7Var;
+        this.c = j;
+        this.d = str;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.A0();
-    }
-
-    @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.knc.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.A0();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.W) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        fi7 fi7Var = this.b;
+        switch (b) {
+            case 0:
+                j38 f = j38.f(fi7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(118, fi7Var, valueOf, str, bool, bool);
+                return;
+            default:
+                rnc.h(fi7Var, j, str);
+                return;
         }
-        super.requestLayout();
     }
 }

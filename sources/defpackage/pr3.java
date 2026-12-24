@@ -1,31 +1,29 @@
 package defpackage;
+public final class pr3 implements Runnable {
+    public final byte a;
+    public final lfa b;
+    public final int c;
+    public final String d;
+    public final String e;
 
-import java.util.concurrent.Executor;
-public final class pr3 implements Executor {
-    public static final pr3 a;
-    public static final pr3[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new pr3[]{r0};
-    }
-
-    public static pr3 valueOf(String str) {
-        return (pr3) Enum.valueOf(pr3.class, str);
-    }
-
-    public static pr3[] values() {
-        return (pr3[]) b.clone();
+    public pr3(lfa lfaVar, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = lfaVar;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr3.run():void");
     }
 
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public pr3(lfa lfaVar, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = lfaVar;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

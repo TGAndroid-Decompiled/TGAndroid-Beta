@@ -1,33 +1,71 @@
 package defpackage;
-public enum y7c extends t9c {
-    public y7c() {
-        super("ScriptDataDoubleEscaped", 28);
+
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+public final class y7c implements SensorEventListener {
+    @Override
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (!a.x && a.w) {
+            if (f > 500.0f) {
+                ceil = 1.0f;
+                l8c.h = 1.0f;
+            } else {
+                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+                l8c.h = ceil;
+            }
+            long j = 1800;
+            if (ceil <= l8c.q) {
+                MediaController x = MediaController.x();
+                if (x.M) {
+                    if (!x.I()) {
+                        fi7 fi7Var = x.y0;
+                        if (fi7Var != null && (fi7.d5(fi7Var.k) || x.y0.s4())) {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+                if (l8c.j) {
+                    l8c.j = false;
+                    cn.r(l8c.l);
+                }
+                if (!l8c.k) {
+                    l8c.k = true;
+                    rx rxVar = l8c.m;
+                    if (Math.abs(l8c.i - SystemClock.elapsedRealtime()) < 12000) {
+                        j = 12000;
+                    }
+                    cn.h3(rxVar, j);
+                    return;
+                }
+                return;
+            }
+            if (l8c.k) {
+                l8c.k = false;
+                cn.r(l8c.m);
+            }
+            if (!l8c.j) {
+                l8c.j = true;
+                rx rxVar2 = l8c.l;
+                if (Math.abs(l8c.i - SystemClock.elapsedRealtime()) < 12000) {
+                    j = 12000;
+                }
+                cn.h3(rxVar2, j);
+            }
+        }
     }
 
     @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        char i = rl1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        d7cVar.h(rl1Var.g('-', '<', 0));
-                        return;
-                    }
-                    d7cVar.l(this);
-                    d7cVar.c = t9c.a;
-                    return;
-                }
-                d7cVar.f(i);
-                d7cVar.a(t9c.V);
-                return;
-            }
-            d7cVar.f(i);
-            d7cVar.a(t9c.T);
-            return;
-        }
-        d7cVar.m(this);
-        rl1Var.a();
-        d7cVar.f((char) 65533);
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

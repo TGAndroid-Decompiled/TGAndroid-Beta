@@ -1,16 +1,43 @@
 package defpackage;
+public final class w2c {
+    public final byte a;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class w2c extends p7 {
-    @Override
-    public final void h() {
+    public w2c(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final void i() {
+    public final int a(d3c d3cVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
+    public final int b(d3c d3cVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

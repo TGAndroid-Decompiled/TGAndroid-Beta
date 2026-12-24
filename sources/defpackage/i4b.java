@@ -1,17 +1,19 @@
 package defpackage;
+public final class i4b implements kyc {
+    public final k4b a;
+    public final kyc b;
+    public final long c;
+    public final boolean d;
 
-import android.view.View;
-public final class i4b implements View.OnClickListener {
-    public final byte a;
-    public final o6b b;
-
-    public i4b(o6b o6bVar, byte b) {
-        this.a = b;
-        this.b = o6bVar;
+    public i4b(k4b k4bVar, kyc kycVar, long j, boolean z) {
+        this.a = k4bVar;
+        this.b = kycVar;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void onClick(android.view.View r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4b.onClick(android.view.View):void");
+    public final void a(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4b.a(java.lang.Object):void");
     }
 }

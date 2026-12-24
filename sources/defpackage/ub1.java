@@ -1,128 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
-public final class ub1 extends TextView {
-    public kd6 a;
-    public vd6 b;
-    public final rd6 c;
-    public final Paint d;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class ub1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public ub1(Context context, Paint paint) {
-        super(context);
-        this.d = paint;
-        this.c = new rd6(this);
+    public ub1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        kd6 kd6Var = this.a;
-        if (kd6Var != null) {
-            canvas.drawPath(kd6Var, this.d);
-        }
-        if (this.c.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        float f;
-        super.onMeasure(i, i2);
-        if (getText() instanceof Spanned) {
-            Spanned spanned = (Spanned) getText();
-            clc[] clcVarArr = (clc[]) spanned.getSpans(0, spanned.length(), clc.class);
-            if (clcVarArr != null && clcVarArr.length > 0) {
-                kd6 kd6Var = new kd6(true);
-                this.a = kd6Var;
-                kd6Var.n = false;
-                for (int i5 = 0; i5 < clcVarArr.length; i5++) {
-                    int spanStart = spanned.getSpanStart(clcVarArr[i5]);
-                    int spanEnd = spanned.getSpanEnd(clcVarArr[i5]);
-                    this.a.d(getLayout(), spanStart, 0.0f);
-                    if (getText() != null) {
-                        i3 = getPaint().baselineShift;
-                    } else {
-                        i3 = 0;
-                    }
-                    kd6 kd6Var2 = this.a;
-                    if (i3 != 0) {
-                        if (i3 > 0) {
-                            f = 5.0f;
-                        } else {
-                            f = -2.0f;
-                        }
-                        i4 = bm.M(f) + i3;
-                    } else {
-                        i4 = 0;
-                    }
-                    kd6Var2.o = i4;
-                    getLayout().getSelectionPath(spanStart, spanEnd, this.a);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = (FrameLayout) view;
+                vj6 vj6Var = (vj6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    vj6Var.setText(str);
+                    return;
                 }
-                this.a.n = true;
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Layout layout = getLayout();
-        int x = (int) (motionEvent.getX() - 0.0f);
-        int y = (int) (motionEvent.getY() - 0.0f);
-        int action = motionEvent.getAction();
-        rd6 rd6Var = this.c;
-        if (action == 0 || motionEvent.getAction() == 1) {
-            int lineForVertical = layout.getLineForVertical(y);
-            float f = x;
-            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-            float lineLeft = layout.getLineLeft(lineForVertical);
-            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                Spannable spannable = (Spannable) layout.getText();
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0) {
-                    rd6Var.e(true);
-                    if (motionEvent.getAction() == 0) {
-                        vd6 vd6Var = new vd6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                        this.b = vd6Var;
-                        vd6Var.d(771751935);
-                        rd6Var.a(this.b, null);
-                        int spanStart = spannable.getSpanStart(this.b.i);
-                        int spanEnd = spannable.getSpanEnd(this.b.i);
-                        kd6 b = this.b.b();
-                        b.d(layout, spanStart, 0.0f);
-                        layout.getSelectionPath(spanStart, spanEnd, b);
-                        return true;
+                return;
+            default:
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                h8c h8cVar = (h8c) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    if (zArr[0]) {
+                        i = l8c.xi;
+                    } else {
+                        i = l8c.t6;
                     }
-                    if (motionEvent.getAction() == 1) {
-                        vd6 vd6Var2 = this.b;
-                        if (vd6Var2 != null) {
-                            CharacterStyle characterStyle = vd6Var2.i;
-                            ClickableSpan clickableSpan = clickableSpanArr[0];
-                            if (characterStyle == clickableSpan) {
-                                clickableSpan.onClick(this);
-                            }
-                        }
-                        this.b = null;
+                    n9c.s(imageView, i, h8cVar, PorterDuff.Mode.SRC_IN);
+                    if (zArr[0]) {
+                        i2 = 2131232852;
+                    } else {
+                        i2 = 2131232853;
                     }
-                    return true;
+                    imageView.setImageResource(i2);
+                    return;
                 }
-            }
+                return;
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            rd6Var.e(true);
-            this.b = null;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

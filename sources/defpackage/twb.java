@@ -1,19 +1,13 @@
 package defpackage;
+public final class twb implements jf0 {
+    public final String a;
 
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-public final class twb {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+    public twb(String str) {
+        this.a = str;
+    }
 
-    public twb(File file) {
-        this.a = file;
+    @Override
+    public final int getType() {
+        return 1852994675;
     }
 }

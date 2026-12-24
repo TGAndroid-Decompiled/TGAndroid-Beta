@@ -1,4 +1,8 @@
 package defpackage;
-public interface q0f {
-    byte[] a(int i, int i2, byte[] bArr);
+public abstract class q0f {
+    public static final int a = 0;
+
+    static {
+        x2f x2fVar = x2f.c;
+    }
 }

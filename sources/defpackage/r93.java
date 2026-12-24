@@ -1,38 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.DataSettingsActivity;
-public final class r93 implements Runnable {
-    public final byte a;
-    public final DataSettingsActivity b;
+import java.util.List;
+public final class r93 {
+    public final b16 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    public r93(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
-    }
-
-    @Override
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().H(true);
-                return;
-            case 1:
-                dataSettingsActivity.X = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.t0(r9 == true ? 1 : 0);
-                    return;
-                }
-                return;
-            default:
-                i81.k0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                r93 r93Var = new r93(dataSettingsActivity2, (byte) 1);
-                bm.h3(r93Var, 100L);
-                i81.d0(new ohc(dataSettingsActivity2, r93Var, System.currentTimeMillis(), (byte) 1));
-                return;
+    public r93(long j, long j2, List list) {
+        this.a = b16.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
         }
+        this.d = j3;
     }
 }

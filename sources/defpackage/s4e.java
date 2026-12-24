@@ -1,17 +1,42 @@
 package defpackage;
-public final class s4e implements m08 {
-    public static final s4e a = new Object();
+public final class s4e implements sj1 {
+    public final npd a;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public s4e(npd npdVar) {
+        this.a = npdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final void a(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(f7e f7eVar) {
+        zkf.i(f7eVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj != null && s4e.class == obj.getClass() && this.a == ((s4e) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

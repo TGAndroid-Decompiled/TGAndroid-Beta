@@ -1,50 +1,24 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class b62 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final c62 b;
+import android.content.Context;
+import android.view.View;
+public final class b62 extends ei6 {
+    public final c62 r;
 
-    public b62(c62 c62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = c62Var;
-        this.a = surfaceTextureListener;
+    public b62(c62 c62Var, Context context) {
+        super(context);
+        this.r = c62Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        n62 n62Var = (n62) this.r.V;
+        return dg9.f(8.0f, n62Var.O.getPaddingTop() - n62Var.d.W.c, k);
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        c62 c62Var = this.b;
-        if (c62Var.S && x45.f().a) {
-            c62Var.o();
-        }
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

@@ -1,8 +1,8 @@
 package defpackage;
-public final class a75 implements pq5 {
-    public final dl0 a;
 
-    public a75(dl0 dl0Var) {
-        this.a = dl0Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class a75 {
+    public long a;
+    public String b;
+    public TLRPC.Document c;
 }

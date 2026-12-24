@@ -1,28 +1,17 @@
 package defpackage;
-public abstract class m7f {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+public final class m7f implements y68 {
+    public static final m7f a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

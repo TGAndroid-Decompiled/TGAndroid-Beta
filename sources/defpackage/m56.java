@@ -1,26 +1,139 @@
 package defpackage;
 
 import android.content.Context;
-public final class m56 extends b04 {
-    public final y56 z1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class m56 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public Boolean c;
+    public final a66 d;
 
-    public m56(y56 y56Var, Context context, y46 y46Var) {
-        super(y46Var, context, false, false);
-        this.z1 = y56Var;
+    public m56(a66 a66Var, Context context) {
+        super(context);
+        this.d = a66Var;
+        this.a = new RectF();
     }
 
     @Override
-    public final boolean A0(Integer num) {
-        if (num.intValue() == 6) {
-            qd1 qd1Var = this.z1.B1;
-            if (qd1Var != null && qd1Var.c()) {
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        boolean z;
+        boolean z2;
+        a66 a66Var = this.d;
+        int M = (a66Var.S1 - a66Var.u0) - cn.M(8.0f);
+        int M2 = cn.M(36.0f) + getMeasuredHeight();
+        int i2 = a66Var.u0;
+        int i3 = cn.m;
+        int i4 = M + i3;
+        int i5 = (M2 + i2) - i3;
+        boolean z3 = true;
+        if (this.b) {
+            int i6 = i3 << 1;
+            if (i4 + i2 < i6) {
+                int min = Math.min(i3, (i6 - i4) - i2);
+                i4 -= min;
+                i5 += min;
+                f = 1.0f - Math.min(1.0f, (min << 1) / cn.m);
+            } else {
+                f = 1.0f;
+            }
+            int i7 = a66Var.u0;
+            int i8 = i4 + i7;
+            int i9 = cn.m;
+            if (i8 < i9) {
+                i = Math.min(i9, (i9 - i4) - i7);
+            } else {
+                i = 0;
+            }
+        } else {
+            i = 0;
+            f = 1.0f;
+        }
+        a66Var.t0.setBounds(0, i4, getMeasuredWidth(), cn.M(10.0f) + i5 + cn.n);
+        a66Var.t0.draw(canvas);
+        if (f != 1.0f) {
+            l8c.q0.setColor(l8c.v0(null, l8c.b5, false));
+            int i10 = a66Var.u0 + i4;
+            RectF rectF = this.a;
+            rectF.set(a66Var.v0, a66Var.u0 + i4, getMeasuredWidth() - a66Var.v0, cn.M(24.0f) + i10);
+            canvas.drawRoundRect(rectF, cn.M(12.0f) * f, cn.M(12.0f) * f, l8c.q0);
+        }
+        if (i > 0) {
+            l8c.q0.setColor(l8c.v0(null, l8c.b5, false));
+            canvas.drawRect(a66Var.v0, cn.m - i, getMeasuredWidth() - a66Var.v0, cn.m, l8c.q0);
+        }
+        if (i > cn.m / 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.c;
+        if (bool != null && bool.booleanValue() == z) {
+            return;
+        }
+        if (cn.B(l8c.u0(l8c.b5, a66Var.K0)) > 0.721f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (cn.B(l8c.s(l8c.u0(l8c.m8, a66Var.K0), 855638016)) <= 0.721f) {
+            z3 = false;
+        }
+        this.c = Boolean.valueOf(z);
+        if (!z) {
+            z2 = z3;
+        }
+        cn.r3(a66Var.getWindow(), z2);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            a66 a66Var = this.d;
+            if (a66Var.S1 != 0 && motionEvent.getY() < a66Var.S1) {
+                a66Var.dismiss();
                 return true;
             }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d.E0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        a66 a66Var = this.d;
+        a66Var.T1 = true;
+        int i3 = a66Var.v0;
+        setPadding(i3, cn.m, i3, 0);
+        a66Var.T1 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+        this.b = true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.L && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.d.T1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

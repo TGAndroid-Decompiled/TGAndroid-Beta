@@ -1,20 +1,15 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-public final class ph6 {
-    public long a;
-    public da3 b;
-    public long c;
-    public Uri d;
-    public Map e = lk9.h;
-    public long f;
-    public long g;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ph6 extends LinearLayout {
+    public TextView a;
+    public TextView b;
+    public final mp0 c;
+    public LinearLayout d;
+    public final rh6 e;
 
-    public ph6(long j, da3 da3Var, long j2) {
-        this.a = j;
-        this.b = da3Var;
-        this.d = da3Var.a;
-        this.c = j2;
+    public ph6(defpackage.rh6 r44, android.content.Context r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ph6.<init>(rh6, android.content.Context):void");
     }
 }

@@ -1,52 +1,155 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ly implements Runnable {
-    public static Handler f;
-    public final zmd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final oo7 a = new oo7(this, new no7(this, (byte) 0));
+import android.view.View;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+public final class ly implements zt8 {
+    public final TLRPC.WebPage a;
+    public final List b;
+    public final o c;
 
-    public ly(zmd zmdVar) {
-        this.e = zmdVar;
-    }
-
-    public final void a() {
-        zmd zmdVar = this.e;
-        int i = 0;
-        for (s65 s65Var : zmdVar.j) {
-            if (s65Var.a(zmdVar)) {
-                i++;
-            }
-        }
-        try {
-            zmdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (ly.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new y4e((Object) this, obj, false, (byte) 7));
+    public ly(o oVar, TLRPC.WebPage webPage, List list) {
+        this.c = oVar;
+        this.a = webPage;
+        this.b = list;
     }
 
     @Override
-    public final void run() {
-        this.e.a();
+    public final boolean a(int i) {
+        if (i < this.b.size() && i >= 0 && cz.g(this.a, get(i))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final File b(int i) {
+        TLRPC.Document a;
+        TLRPC.PhotoSize y;
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                TLRPC.Photo e = cz.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (e != null && (y = ok4.y(e.sizes, cn.b1(false), false, null, false)) != null) {
+                    return cz.c(y);
+                }
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cz.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                return cz.c(a);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = ok4.y(((TLRPC.Photo) d).sizes, cn.b1(false), false, null, false);
+        }
+        return ok4.t(null, d);
+    }
+
+    @Override
+    public final TLObject d(int i) {
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                return cz.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return cz.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean e(int i) {
+        if (i < this.b.size() && i >= 0 && !cz.g(this.a, get(i))) {
+            dz dzVar = this.c.y0[0].c;
+            TL_iv.PageBlock pageBlock = get(i);
+            dzVar.getClass();
+            if (dz.I(pageBlock) == 5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        TLRPC.PhotoSize y;
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize y2 = ok4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
+            if (y2 != null) {
+                int i = y2.size;
+                iArr[0] = i;
+                if (i == 0) {
+                    iArr[0] = -1;
+                }
+                return y2;
+            }
+            iArr[0] = -1;
+            return null;
+        } else if (!(tLObject instanceof TLRPC.Document) || (y = ok4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            return null;
+        } else {
+            int i2 = y.size;
+            iArr[0] = i2;
+            if (i2 == 0) {
+                iArr[0] = -1;
+            }
+            return y;
+        }
+    }
+
+    @Override
+    public final Object g() {
+        return this.a;
+    }
+
+    @Override
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override
+    public final List getAll() {
+        return this.b;
+    }
+
+    @Override
+    public final void h(TL_iv.PageBlock pageBlock) {
+        o oVar = this.c;
+        int childCount = oVar.y0[0].b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = oVar.y0[0].b.getChildAt(i);
+            if (childAt instanceof ox) {
+                ox oxVar = (ox) childAt;
+                int indexOf = oxVar.e.items.indexOf(pageBlock);
+                if (indexOf != -1) {
+                    oxVar.b.x(indexOf, false);
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final java.lang.CharSequence i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ly.i(int):java.lang.CharSequence");
+    }
+
+    @Override
+    public final int j() {
+        return this.b.size();
     }
 }

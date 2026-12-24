@@ -1,35 +1,33 @@
 package defpackage;
-public enum e9c extends t9c {
-    public e9c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+
+import android.animation.ValueAnimator;
+public final class e9c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final g9c b;
+
+    public e9c(g9c g9cVar, byte b) {
+        this.a = b;
+        this.b = g9cVar;
     }
 
     @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        u6c u6cVar = d7cVar.m;
-        char d = rl1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                o7c o7cVar = t9c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        u6cVar.f.append(d);
-                        return;
-                    }
-                    d7cVar.l(this);
-                    d7cVar.j();
-                    d7cVar.c = o7cVar;
-                    return;
-                }
-                d7cVar.m(this);
-                d7cVar.j();
-                d7cVar.c = o7cVar;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        g9c g9cVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g9cVar.a.setStyleMorphProgress(floatValue);
+                g9cVar.x = floatValue;
+                g9cVar.requestLayout();
                 return;
-            }
-            d7cVar.c = t9c.w0;
-            return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g9cVar.s = floatValue2;
+                g9cVar.x = floatValue2;
+                g9cVar.requestLayout();
+                g9cVar.invalidate();
+                return;
         }
-        d7cVar.m(this);
-        u6cVar.f.append((char) 65533);
     }
 }

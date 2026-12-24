@@ -1,33 +1,109 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.ResultReceiver;
-import java.lang.ref.WeakReference;
-public final class cz extends ResultReceiver {
-    public final WeakReference a;
-    public final int b;
-
-    public cz(hz hzVar, int i) {
-        super(new Handler(Looper.getMainLooper()));
-        this.a = new WeakReference(hzVar);
-        this.b = i;
-    }
-
-    @Override
-    public final void onReceiveResult(int i, Bundle bundle) {
-        hz hzVar = (hz) this.a.get();
-        if (hzVar != null && !hzVar.N) {
-            if (this.b == hzVar.c0 && hzVar.b0 >= 0) {
-                if (i == 0) {
-                    hzVar.t();
-                } else if ((i == 3 || i == 1) && !hzVar.d0) {
-                    yy yyVar = hzVar.e0;
-                    bm.r(yyVar);
-                    bm.h3(yyVar, 2500L);
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public abstract class cz {
+    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Document document = webPage.document;
+            if (document != null && document.id == j) {
+                return document;
+            }
+            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
+                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
+                if (document2.id == j) {
+                    return document2;
                 }
             }
         }
+        return null;
+    }
+
+    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.documents.size(); i++) {
+            TLRPC.Document document = richMessage.documents.get(i);
+            if (document.id == j) {
+                return document;
+            }
+        }
+        return null;
+    }
+
+    public static File c(TLObject tLObject) {
+        ok4.I(hwc.w0);
+        File M = ok4.M(tLObject, null, false, true);
+        if (M != null && M.exists()) {
+            return M;
+        }
+        File M2 = ok4.M(tLObject, null, true, true);
+        if (M2 != null && M2.exists()) {
+            return M2;
+        }
+        if (M != null) {
+            return M;
+        }
+        return M2;
+    }
+
+    public static TLRPC.Photo d(long j, TLObject tLObject) {
+        if (tLObject instanceof TL_iv.RichMessage) {
+            return f((TL_iv.RichMessage) tLObject, j);
+        }
+        if (tLObject instanceof TL_iv.Page) {
+            TL_iv.Page page = (TL_iv.Page) tLObject;
+            for (int i = 0; i < page.photos.size(); i++) {
+                TLRPC.Photo photo = page.photos.get(i);
+                if (photo.id == j) {
+                    return photo;
+                }
+            }
+            return null;
+        } else if (!(tLObject instanceof TLRPC.WebPage)) {
+            return null;
+        } else {
+            return e((TLRPC.WebPage) tLObject, j);
+        }
+    }
+
+    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Photo photo = webPage.photo;
+            if (photo != null && photo.id == j) {
+                return photo;
+            }
+            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
+                if (photo2.id == j) {
+                    return photo2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.photos.size(); i++) {
+            TLRPC.Photo photo = richMessage.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
+        TLRPC.Document a;
+        if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+            return fi7.W4(a);
+        }
+        return false;
     }
 }

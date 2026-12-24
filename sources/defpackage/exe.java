@@ -1,55 +1,22 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class exe extends uye {
-    public final boolean a;
-
-    public exe(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        int i;
-        uye uyeVar = (uye) obj;
-        int zza = uyeVar.zza();
-        int c = uye.c((byte) -32);
-        if (c != zza) {
-            return c - uyeVar.zza();
-        }
-        exe exeVar = (exe) uyeVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != exeVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && exe.class == obj.getClass() && this.a == ((exe) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(uye.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
+public final class exe implements y68 {
+    public static final exe a = new Object();
+    public static final jj4 b = new jj4("maxMs", y50.o(ide.h(bde.class, new tbe(1))));
+    public static final jj4 c = new jj4("minMs", y50.o(ide.h(bde.class, new tbe(2))));
+    public static final jj4 d = new jj4("avgMs", y50.o(ide.h(bde.class, new tbe(3))));
+    public static final jj4 e = new jj4("firstQuartileMs", y50.o(ide.h(bde.class, new tbe(4))));
+    public static final jj4 f = new jj4("medianMs", y50.o(ide.h(bde.class, new tbe(5))));
+    public static final jj4 g = new jj4("thirdQuartileMs", y50.o(ide.h(bde.class, new tbe(6))));
 
     @Override
-    public final int zza() {
-        return uye.c((byte) -32);
+    public final void a(Object obj, Object obj2) {
+        hif hifVar = (hif) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, hifVar.a);
+        z68Var.a(c, hifVar.b);
+        z68Var.a(d, hifVar.c);
+        z68Var.a(e, hifVar.d);
+        z68Var.a(f, hifVar.e);
+        z68Var.a(g, hifVar.f);
     }
 }

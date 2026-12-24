@@ -1,10 +1,12 @@
 package defpackage;
+public final class dn8 extends qk7 {
+    @Override
+    public final h8c getResourceProvider() {
+        return new cb3();
+    }
 
-import android.view.animation.DecelerateInterpolator;
-public final class dn8 {
-    public static final dn8 e = new dn8();
-    public DecelerateInterpolator b;
-    public short a = 200;
-    public boolean c = true;
-    public boolean d = true;
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
+    }
 }

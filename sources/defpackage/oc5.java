@@ -1,32 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public interface oc5 {
-    boolean B(float f);
+import com.google.android.gms.location.LocationRequest;
+public final class oc5 implements bw5 {
+    public LocationRequest a;
 
-    void I();
+    public final void a() {
+        this.a.c = 1000L;
+    }
 
-    void J();
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
+        }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
 
-    int P(Object obj);
-
-    void Q(rc5 rc5Var);
-
-    float T();
-
-    int V();
-
-    void W(int i, boolean z);
-
-    int d(View view);
-
-    boolean i();
-
-    Object n(int i);
-
-    void v();
-
-    void w();
-
-    void y(float f, float f2, int i, int i2);
+    public final void c() {
+        this.a.a = 100;
+    }
 }

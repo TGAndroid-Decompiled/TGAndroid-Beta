@@ -1,38 +1,43 @@
 package defpackage;
-public final class g35 implements Runnable {
-    public final byte a;
-    public final a45 b;
-    public final cqc c;
 
-    public g35(a45 a45Var, cqc cqcVar, byte b) {
-        this.a = b;
-        this.b = a45Var;
-        this.c = cqcVar;
+import android.content.Context;
+import android.view.View;
+public final class g35 extends yg0 {
+    public final byte K;
+
+    public g35(Context context, byte b) {
+        super(context);
+        this.K = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cqc cqcVar = this.c;
-        a45 a45Var = this.b;
-        switch (b) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.K) {
             case 0:
-                if (cqcVar != null) {
-                    cqcVar.a(Boolean.FALSE);
-                }
-                a45Var.dismiss();
-                return;
-            case 1:
-                if (cqcVar != null) {
-                    cqcVar.a(Boolean.FALSE);
-                }
-                a45Var.dismiss();
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
                 return;
             default:
-                if (cqcVar != null) {
-                    cqcVar.a(Boolean.FALSE);
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.K) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
                 }
-                a45Var.dismiss();
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
                 return;
         }
     }

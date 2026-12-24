@@ -1,185 +1,177 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class uq2 implements vpc {
-    public final byte a;
-    public final gr2 b;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class uq2 {
+    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
+    public static final HashMap d;
 
-    public uq2(gr2 gr2Var, byte b) {
-        this.a = b;
-        this.b = gr2Var;
+    static {
+        HashMap hashMap = new HashMap();
+        d = hashMap;
+        ds1.p(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
+        hashMap.put("aqua", -16711681);
+        hashMap.put("aquamarine", -8388652);
+        ds1.p(-983041, hashMap, "azure", -657956, "beige");
+        ds1.p(-6972, hashMap, "bisque", -16777216, "black");
+        ds1.p(-5171, hashMap, "blanchedalmond", -16776961, "blue");
+        ds1.p(-7722014, hashMap, "blueviolet", -5952982, "brown");
+        ds1.p(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
+        ds1.p(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
+        ds1.p(-32944, hashMap, "coral", -10185235, "cornflowerblue");
+        ds1.p(-1828, hashMap, "cornsilk", -2354116, "crimson");
+        hashMap.put("cyan", -16711681);
+        hashMap.put("darkblue", -16777077);
+        ds1.p(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
+        hashMap.put("darkgray", -5658199);
+        hashMap.put("darkgreen", -16751616);
+        hashMap.put("darkgrey", -5658199);
+        hashMap.put("darkkhaki", -4343957);
+        ds1.p(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
+        ds1.p(-29696, hashMap, "darkorange", -6737204, "darkorchid");
+        ds1.p(-7667712, hashMap, "darkred", -1468806, "darksalmon");
+        ds1.p(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
+        hashMap.put("darkslategray", -13676721);
+        hashMap.put("darkslategrey", -13676721);
+        hashMap.put("darkturquoise", -16724271);
+        hashMap.put("darkviolet", -7077677);
+        ds1.p(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
+        hashMap.put("dimgray", -9868951);
+        hashMap.put("dimgrey", -9868951);
+        hashMap.put("dodgerblue", -14774017);
+        hashMap.put("firebrick", -5103070);
+        ds1.p(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
+        hashMap.put("fuchsia", -65281);
+        hashMap.put("gainsboro", -2302756);
+        ds1.p(-460545, hashMap, "ghostwhite", -10496, "gold");
+        hashMap.put("goldenrod", -2448096);
+        hashMap.put("gray", -8355712);
+        ds1.p(-16744448, hashMap, "green", -5374161, "greenyellow");
+        hashMap.put("grey", -8355712);
+        hashMap.put("honeydew", -983056);
+        ds1.p(-38476, hashMap, "hotpink", -3318692, "indianred");
+        ds1.p(-11861886, hashMap, "indigo", -16, "ivory");
+        ds1.p(-989556, hashMap, "khaki", -1644806, "lavender");
+        ds1.p(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
+        ds1.p(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
+        ds1.p(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
+        hashMap.put("lightgoldenrodyellow", -329006);
+        hashMap.put("lightgray", -2894893);
+        hashMap.put("lightgreen", -7278960);
+        hashMap.put("lightgrey", -2894893);
+        ds1.p(-18751, hashMap, "lightpink", -24454, "lightsalmon");
+        ds1.p(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
+        hashMap.put("lightslategray", -8943463);
+        hashMap.put("lightslategrey", -8943463);
+        hashMap.put("lightsteelblue", -5192482);
+        hashMap.put("lightyellow", -32);
+        ds1.p(-16711936, hashMap, "lime", -13447886, "limegreen");
+        hashMap.put("linen", -331546);
+        hashMap.put("magenta", -65281);
+        ds1.p(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
+        ds1.p(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
+        ds1.p(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
+        ds1.p(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
+        ds1.p(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
+        ds1.p(-15132304, hashMap, "midnightblue", -655366, "mintcream");
+        ds1.p(-6943, hashMap, "mistyrose", -6987, "moccasin");
+        ds1.p(-8531, hashMap, "navajowhite", -16777088, "navy");
+        ds1.p(-133658, hashMap, "oldlace", -8355840, "olive");
+        ds1.p(-9728477, hashMap, "olivedrab", -23296, "orange");
+        ds1.p(-47872, hashMap, "orangered", -2461482, "orchid");
+        ds1.p(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
+        ds1.p(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
+        ds1.p(-4139, hashMap, "papayawhip", -9543, "peachpuff");
+        ds1.p(-3308225, hashMap, "peru", -16181, "pink");
+        ds1.p(-2252579, hashMap, "plum", -5185306, "powderblue");
+        ds1.p(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
+        ds1.p(-65536, hashMap, "red", -4419697, "rosybrown");
+        ds1.p(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
+        ds1.p(-360334, hashMap, "salmon", -744352, "sandybrown");
+        ds1.p(-13726889, hashMap, "seagreen", -2578, "seashell");
+        ds1.p(-6270419, hashMap, "sienna", -4144960, "silver");
+        ds1.p(-7876885, hashMap, "skyblue", -9807155, "slateblue");
+        hashMap.put("slategray", -9404272);
+        hashMap.put("slategrey", -9404272);
+        hashMap.put("snow", -1286);
+        hashMap.put("springgreen", -16711809);
+        ds1.p(-12156236, hashMap, "steelblue", -2968436, "tan");
+        ds1.p(-16744320, hashMap, "teal", -2572328, "thistle");
+        ds1.p(-40121, hashMap, "tomato", 0, "transparent");
+        ds1.p(-12525360, hashMap, "turquoise", -1146130, "violet");
+        ds1.p(-663885, hashMap, "wheat", -1, "white");
+        ds1.p(-657931, hashMap, "whitesmoke", -256, "yellow");
+        hashMap.put("yellowgreen", -6632142);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        String G;
-        String str;
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        int i = 0;
-        gr2 gr2Var = this.b;
-        switch (b) {
-            case 0:
-                jmc jmcVar = (jmc) obj2;
-                gr2Var.A0((ArrayList) obj, true);
-                return;
-            case 1:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    vu8.v((FrameLayout) gr2Var.b, gr2Var.H0, tL_error, false);
-                    return;
-                }
-                return;
-            case 2:
-                ArrayList arrayList = (ArrayList) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                gr2Var.n1.setLoading(false);
-                if (tL_error2 != null) {
-                    vu8.v((FrameLayout) gr2Var.b, gr2Var.H0, tL_error2, false);
-                    return;
-                } else if (arrayList != null) {
-                    gr2Var.G1 = arrayList;
-                    if (arrayList.isEmpty()) {
-                        xu2.u(null, 2131751861, new j41((FrameLayout) gr2Var.b, gr2Var.H0), 2131624070, 36);
-                        return;
-                    }
-                    gr2Var.s1.d.g3.O(false);
-                    gr2Var.j1.E(2);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                jmc jmcVar2 = (jmc) obj2;
-                int i2 = gr2.L1;
-                gr2Var.A0((ArrayList) obj, false);
-                return;
-            case 4:
-                ArrayList arrayList2 = (ArrayList) obj;
-                jmc jmcVar3 = (jmc) obj2;
-                int i3 = gr2.L1;
-                arrayList2.add(ykc.G(99, Math.min(bm.M(176.0f) + bm.m, (int) (bm.q.y * 0.25f))));
-                arrayList2.add(ykc.G(0, bm.M(56.0f)));
-                String M0 = wi6.M0(2131751805, null);
-                ykc ykcVar = new ykc(39);
-                ykcVar.d = 101;
-                ykcVar.m = M0;
-                ykcVar.A = 0;
-                ykcVar.N(gr2Var.m1);
-                arrayList2.add(ykcVar);
-                arrayList2.add(ykc.D(2, wi6.M0(2131751804, null)));
-                or2 or2Var = gr2Var.C1;
-                if (or2Var.n && or2Var.l == 1 && or2Var.j.size() == 1) {
-                    arrayList2.add(ykc.u(3, wi6.M0(2131751860, null)));
-                    or2Var.c(arrayList2);
-                    arrayList2.add(ykc.G(5, bm.M(14.33f)));
-                } else {
-                    int i4 = or2Var.l;
-                    if (i4 > 0) {
-                        int i5 = or2Var.p;
-                        if (i4 == i5) {
-                            G = wi6.M0(2131751851, null);
-                        } else {
-                            G = wi6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
-                        }
-                        if (i5 > 0) {
-                            str = Integer.toString(i5);
-                        } else {
-                            str = null;
-                        }
-                        int i6 = sq2.b;
-                        ykc M = ykc.M(sq2.class);
-                        M.d = 100;
-                        M.k = 2131231172;
-                        M.m = G;
-                        M.o = str;
-                        M.C = -66560164762966547L;
-                        M.r = true;
-                        arrayList2.add(M);
-                        arrayList2.add(ykc.G(5, bm.M(14.33f)));
-                    }
-                }
-                yja v = pk7.u1(gr2Var.a).v(gr2Var.k1);
-                ArrayList arrayList3 = (ArrayList) v.e;
-                ArrayList arrayList4 = (ArrayList) v.d;
-                ArrayList arrayList5 = (ArrayList) v.c;
-                ArrayList arrayList6 = (ArrayList) v.b;
-                if (!arrayList6.isEmpty()) {
-                    arrayList2.add(ykc.u(21, wi6.M0(2131751834, null)));
-                    int size = arrayList6.size();
-                    int i7 = 0;
-                    while (i7 < size) {
-                        Object obj3 = arrayList6.get(i7);
-                        i7++;
-                        arrayList2.add(kr2.i((uj7) obj3, gr2Var));
-                    }
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!arrayList5.isEmpty()) {
-                    if (z) {
-                        arrayList2.add(ykc.G(22, bm.M(12.0f)));
-                    }
-                    arrayList2.add(ykc.u(23, wi6.M0(2131751831, null)));
-                    int size2 = arrayList5.size();
-                    int i8 = 0;
-                    while (i8 < size2) {
-                        Object obj4 = arrayList5.get(i8);
-                        i8++;
-                        arrayList2.add(kr2.i((uj7) obj4, gr2Var));
-                    }
-                    z = true;
-                }
-                if (!arrayList4.isEmpty()) {
-                    if (z) {
-                        arrayList2.add(ykc.G(24, bm.M(12.0f)));
-                    }
-                    arrayList2.add(ykc.u(25, wi6.M0(2131751832, null)));
-                    int size3 = arrayList4.size();
-                    int i9 = 0;
-                    while (i9 < size3) {
-                        Object obj5 = arrayList4.get(i9);
-                        i9++;
-                        arrayList2.add(kr2.i((uj7) obj5, gr2Var));
-                    }
-                } else {
-                    z2 = z;
-                }
-                if (!arrayList3.isEmpty()) {
-                    if (z2) {
-                        arrayList2.add(ykc.G(26, bm.M(12.0f)));
-                    }
-                    arrayList2.add(ykc.u(27, wi6.M0(2131751829, null)));
-                    int size4 = arrayList3.size();
-                    while (i < size4) {
-                        Object obj6 = arrayList3.get(i);
-                        i++;
-                        arrayList2.add(kr2.i((uj7) obj6, gr2Var));
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList7 = (ArrayList) obj;
-                jmc jmcVar4 = (jmc) obj2;
-                int i10 = gr2.L1;
-                or2 or2Var2 = gr2Var.C1;
-                arrayList7.add(ykc.G(99, (int) (bm.q.y * 0.35f)));
-                arrayList7.add(ykc.G(0, bm.M(48.0f)));
-                if (bf2.w(2, gr2Var.l1)) {
-                    arrayList7.add(ykc.D(1, bm.H2(bm.R2(wi6.M0(2131751850, null), -1, 0, new wq2(gr2Var, (byte) 2), null), true)));
-                } else {
-                    arrayList7.add(ykc.D(1, wi6.M0(2131751849, null)));
-                }
-                arrayList7.add(ykc.j(2, gr2Var.B1));
-                arrayList7.add(ykc.u(3, wi6.G(or2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
-                or2Var2.c(arrayList7);
-                return;
+    public static int a(String str, boolean z) {
+        Pattern pattern;
+        int parseInt;
+        alf.f(!TextUtils.isEmpty(str));
+        String replace = str.replace(" ", "");
+        if (replace.charAt(0) == '#') {
+            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
+            if (replace.length() == 7) {
+                return parseLong | (-16777216);
+            }
+            if (replace.length() == 9) {
+                return ((parseLong & 255) << 24) | (parseLong >>> 8);
+            }
+            qf8.d();
+            return 0;
         }
+        if (replace.startsWith("rgba")) {
+            if (z) {
+                pattern = c;
+            } else {
+                pattern = b;
+            }
+            Matcher matcher = pattern.matcher(replace);
+            if (matcher.matches()) {
+                if (z) {
+                    String group = matcher.group(4);
+                    group.getClass();
+                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
+                } else {
+                    String group2 = matcher.group(4);
+                    group2.getClass();
+                    parseInt = Integer.parseInt(group2, 10);
+                }
+                String group3 = matcher.group(1);
+                group3.getClass();
+                int parseInt2 = Integer.parseInt(group3, 10);
+                String group4 = matcher.group(2);
+                group4.getClass();
+                int parseInt3 = Integer.parseInt(group4, 10);
+                String group5 = matcher.group(3);
+                group5.getClass();
+                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+            }
+        } else if (replace.startsWith("rgb")) {
+            Matcher matcher2 = a.matcher(replace);
+            if (matcher2.matches()) {
+                String group6 = matcher2.group(1);
+                group6.getClass();
+                int parseInt4 = Integer.parseInt(group6, 10);
+                String group7 = matcher2.group(2);
+                group7.getClass();
+                int parseInt5 = Integer.parseInt(group7, 10);
+                String group8 = matcher2.group(3);
+                group8.getClass();
+                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
+            }
+        } else {
+            Integer num = (Integer) d.get(mge.c(replace));
+            if (num != null) {
+                return num.intValue();
+            }
+        }
+        qf8.d();
+        return 0;
     }
 }

@@ -1,105 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class j14 implements tw7 {
-    public final ArrayList a;
-    public ArrayList b;
-    public ArrayList[] c;
-    public final int d;
-    public boolean e = false;
-    public final l14 f;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class j14 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public j14(l14 l14Var, int i, ArrayList arrayList) {
-        this.f = l14Var;
-        this.d = i;
-        this.a = arrayList == null ? new ArrayList() : arrayList;
-    }
-
-    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        int i2;
-        ArrayList<Long> arrayList;
-        if (i >= 0) {
-            ArrayList[] arrayListArr = this.c;
-            if (i < arrayListArr.length) {
-                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
-                    arrayListArr[i] = new ArrayList();
-                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
-                        if (document == null) {
-                            this.c[i].add(null);
-                        } else {
-                            ?? obj = new Object();
-                            long j = document.id;
-                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
-                            }
-                            obj.a = tL_messages_stickerSet;
-                            obj.b = document.id;
-                            this.c[i].add(obj);
-                            if (this.f.x1) {
-                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                if (stickerSet != null && !stickerSet.emojis) {
-                                    i2 = 10;
-                                } else {
-                                    i2 = 16;
-                                }
-                                if (this.c[i].size() >= i2) {
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                    }
-                    return;
-                }
-                arrayListArr[i] = new ArrayList(12);
-                for (int i5 = 0; i5 < 12; i5++) {
-                    this.c[i].add(null);
-                }
-            }
-        }
+    public j14(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.StickerSet stickerSet;
-        ps1 ps1Var;
-        if (i == xw7.D0) {
-            for (int i3 = 0; i3 < this.b.size(); i3++) {
-                if (this.b.get(i3) == null) {
-                    uz6 e0 = uz6.e0(this.d);
-                    ArrayList arrayList = this.a;
-                    TLRPC.TL_messages_stickerSet o0 = e0.o0((TLRPC.InputStickerSet) arrayList.get(i3), true);
-                    if (this.b.size() == 1 && o0 != null && (stickerSet = o0.set) != null && !stickerSet.emojis) {
-                        l14 l14Var = this.f;
-                        l14Var.dismiss();
-                        Context context = l14Var.getContext();
-                        e eVar = l14Var.i1;
-                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
-                        e eVar2 = l14Var.i1;
-                        if (eVar2 instanceof zv1) {
-                            ps1Var = ((zv1) eVar2).b0;
-                        } else {
-                            ps1Var = null;
-                        }
-                        new ngb(context, eVar, inputStickerSet, null, ps1Var, l14Var.H0).show();
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                o14 o14Var = (o14) ((ab7) obj).c;
+                if (i == 0) {
+                    o14Var.e.remove(i2 - o14Var.n);
+                    o14Var.l0();
+                    n14 n14Var = o14Var.f;
+                    if (n14Var != null) {
+                        n14Var.a();
                         return;
                     }
-                    this.b.set(i3, o0);
-                    if (o0 != null) {
-                        a(i3, o0);
-                    }
+                    return;
                 }
-            }
-            l14 l14Var2 = ((y04) this).h;
-            l14Var2.E0();
-            ex exVar = l14Var2.m1;
-            if (exVar != null && exVar.getAdapter() != null) {
-                exVar.getAdapter().f();
-            }
+                return;
+            case 1:
+                ((NotificationsSettingsActivity) obj).K0(i2, i);
+                return;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = pq7.f1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                f0 f0Var = themeActivity.a;
+                if (f0Var != null) {
+                    f0Var.g(i2);
+                    return;
+                }
+                return;
         }
     }
 }

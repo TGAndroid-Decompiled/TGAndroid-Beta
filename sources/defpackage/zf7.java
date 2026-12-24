@@ -1,82 +1,59 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class zf7 implements Runnable {
-    public final byte a;
-    public final pk7 b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+import android.graphics.RectF;
+import android.view.View;
+public interface zf7 {
+    boolean a();
 
-    public zf7(pk7 pk7Var, long j, int i, int i2, boolean z, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
-    }
+    void b(e5b e5bVar, t7 t7Var);
 
-    @Override
-    public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
-            case 0:
-                bm.g3(new zf7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                pk7 pk7Var = this.b;
-                kp6 kp6Var = pk7Var.T;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) kp6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 != 0 && i2 < dialog.top_message) {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    } else {
-                        dialog.unread_count = 0;
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        pk7Var.getMessagesStorage().K1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        pk7Var.r2(j, 0L, null);
-                        if (pk7Var.l0()) {
-                            pk7Var.k5(null);
-                            pk7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    pk7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    pk7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    pk7Var.getNotificationsController().J(longSparseIntArray);
-                    return;
-                }
-                pk7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                longSparseIntArray2.put(j3, -1);
-                pk7Var.getNotificationsController().J(longSparseIntArray2);
-                return;
-        }
-    }
+    boolean c(t7 t7Var, RectF rectF);
+
+    boolean d();
+
+    boolean f();
+
+    boolean g(t7 t7Var);
+
+    int getButtonsGlassBackgroundColor();
+
+    ao0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    ao0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuMaxHeight();
+
+    h8c getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    e5b getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j();
+
+    boolean k(t7 t7Var);
+
+    io0 l(e5b e5bVar);
+
+    boolean m();
+
+    void setMenuGlassFrostedProgress(float f);
 }

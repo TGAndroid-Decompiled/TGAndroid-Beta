@@ -1,14 +1,14 @@
 package defpackage;
-public final class cf4 {
-    public long a;
-    public long b;
 
-    public cf4(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+public final class cf4 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    public final String toString() {
-        return "Range{start=" + this.a + ", end=" + this.b + '}';
+    public cf4(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

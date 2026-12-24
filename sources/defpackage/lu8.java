@@ -1,31 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class lu8 extends c66 implements yv4 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class lu8 implements Runnable {
+    public final byte a;
+    public final nu8 b;
 
-    public lu8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public lu8(nu8 nu8Var, byte b) {
+        this.a = b;
+        this.b = nu8Var;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
+    public final void run() {
+        byte b = this.a;
+        nu8 nu8Var = this.b;
         switch (b) {
             case 0:
-                return wve.a(context, ((String) ((n96) obj).a).concat(".preferences_pb"));
+                lt8 lt8Var = nu8Var.a;
+                RadialProgressView radialProgressView = lt8Var.n;
+                c8 c8Var = lt8Var.r;
+                radialProgressView.setVisibility(4);
+                if (lt8Var.J) {
+                    lt8Var.J = false;
+                    lt8Var.setPlaybackSpeed(lt8Var.I);
+                }
+                c8Var.setEnabled(true);
+                c8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = lt8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.u();
+                    return;
+                }
+                return;
             default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
+                nu8Var.a.h.setVisibility(4);
+                return;
         }
     }
 }

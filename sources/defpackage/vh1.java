@@ -1,23 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class vh1 extends jm5 {
-    public final ud6 r;
+import android.animation.ValueAnimator;
+public final class vh1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wh1 b;
 
-    public vh1(Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        int i;
-        ud6 ud6Var = new ud6(context, k0cVar);
-        this.r = ud6Var;
-        ud6Var.setTextSize(1, 14.0f);
-        r1c.X(ud6Var, p0c.t6, k0cVar);
-        r1c.G(ud6Var, p0c.F6, k0cVar);
-        ud6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        if (wi6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public vh1(wh1 wh1Var, byte b) {
+        this.a = b;
+        this.b = wh1Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        wh1 wh1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wh1Var.n = floatValue;
+                wh1Var.f.setTranslationX(floatValue * cn.M(16.0f));
+                wh1Var.d.setAlpha(wh1Var.n);
+                return;
+            default:
+                wh1Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = l8c.t6;
+                h8c h8cVar = wh1Var.b;
+                int f = or2.f(wh1Var.J, l8c.u0(i, h8cVar), l8c.u0(l8c.h6, h8cVar));
+                wh1Var.e.b(f);
+                wh1Var.f.setTextColor(f);
+                return;
         }
-        addView(ud6Var, o6f.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

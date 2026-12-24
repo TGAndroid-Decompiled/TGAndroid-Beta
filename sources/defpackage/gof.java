@@ -1,24 +1,17 @@
 package defpackage;
-public final class gof implements b48 {
-    public final byte a;
-    public final vb4[] b;
+public final class gof implements y68 {
+    public static final gof a = new Object();
 
-    public gof(vb4[] vb4VarArr, byte b) {
-        this.a = b;
-        this.b = vb4VarArr;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
     @Override
-    public final vb4[] a() {
-        byte b = this.a;
-        vb4[] vb4VarArr = this.b;
-        switch (b) {
-            case 0:
-                vb4[] vb4VarArr2 = c48.a;
-                return vb4VarArr;
-            default:
-                vb4[] vb4VarArr3 = c48.a;
-                return vb4VarArr;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

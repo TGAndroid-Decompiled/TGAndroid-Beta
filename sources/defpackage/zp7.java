@@ -1,27 +1,21 @@
 package defpackage;
-public final class zp7 implements Runnable {
-    public final byte a;
-    public final gq7 b;
+public final class zp7 {
+    public final int a;
+    public final int b;
 
-    public zp7(gq7 gq7Var, byte b) {
-        this.a = b;
-        this.b = gq7Var;
+    public zp7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        gq7 gq7Var = this.b;
-        switch (b) {
-            case 0:
-                gq7Var.dismiss();
-                return;
-            case 1:
-                gq7Var.X0(true, false);
-                return;
-            default:
-                gq7Var.X0(true, false);
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zp7)) {
+            return false;
         }
+        zp7 zp7Var = (zp7) obj;
+        if (this.a != zp7Var.a || this.b != zp7Var.b) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,187 +1,152 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.os.Build;
-import android.provider.Settings;
-import android.telephony.TelephonyManager;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_account;
-public abstract class xwa {
-    public static void a(TL_account.inputSimStatus inputsimstatus, ArrayList arrayList, boolean z, int i) {
-        boolean z2;
-        int size = arrayList.size();
-        TL_account.inputSimSlot inputsimslot = null;
-        boolean z3 = false;
-        TL_account.inputSimSlot inputsimslot2 = null;
-        TL_account.inputSimSlot inputsimslot3 = null;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            TL_account.inputSimSlot inputsimslot4 = (TL_account.inputSimSlot) obj;
-            if ((inputsimslot4.flags & 1) != 0) {
-                i2++;
-                if (inputsimslot4.subscription_id == i) {
-                    inputsimslot3 = inputsimslot4;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class xwa extends FrameLayout {
+    public final View a;
+    public final p5b b;
+    public final p5b c;
+    public final x79 d;
+    public boolean e;
+    public AnimatorSet f;
+    public final Paint h;
+    public final RectF n;
+    public final jxa r;
+
+    public xwa(jxa jxaVar, Context context) {
+        super(context);
+        this.r = jxaVar;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        View view = new View(context);
+        this.a = view;
+        int M = cn.M(18.0f);
+        int i = l8c.I5;
+        int i2 = jxa.S2;
+        Drawable Z = l8c.Z(M, l8c.u0(i, jxaVar.K0));
+        j9c M2 = n9c.M(i);
+        h8c h8cVar = jxaVar.K0;
+        view.setBackground(Z);
+        n9c.j(view, Z, M2, null, h8cVar);
+        addView(view, mgf.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        x79 x79Var = new x79((byte) 8, context, this);
+        this.d = x79Var;
+        addView(x79Var, mgf.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        p5b p5bVar = new p5b(context);
+        this.c = p5bVar;
+        int i3 = l8c.Wg;
+        n9c.W(p5bVar, i3, jxaVar.K0);
+        p5bVar.setTextSize(13);
+        p5bVar.setLeftDrawable(2131232411);
+        p5bVar.l(xo6.M0(2131742817, null), false);
+        p5bVar.setGravity(17);
+        addView(p5bVar, mgf.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
+        p5bVar.setOnClickListener(new View.OnClickListener(this) {
+            public final xwa b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                xwa xwaVar = this.b;
+                switch (b) {
+                    case 0:
+                        xwaVar.a(0);
+                        return;
+                    default:
+                        xwaVar.a(1);
+                        return;
                 }
             }
-            if (inputsimslot4.number_readable) {
-                i3++;
+        });
+        p5b p5bVar2 = new p5b(context);
+        this.b = p5bVar2;
+        n9c.W(p5bVar2, i3, jxaVar.K0);
+        p5bVar2.setTextSize(13);
+        p5bVar2.setLeftDrawable(2131232412);
+        p5bVar2.l(xo6.M0(2131742816, null), false);
+        p5bVar2.setGravity(17);
+        addView(p5bVar2, mgf.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
+        p5bVar2.setOnClickListener(new View.OnClickListener(this) {
+            public final xwa b;
+
+            {
+                this.b = this;
             }
-            if (inputsimslot4.number_matches && (inputsimslot2 == null || inputsimslot4 == inputsimslot3)) {
-                inputsimslot2 = inputsimslot4;
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                xwa xwaVar = this.b;
+                switch (b) {
+                    case 0:
+                        xwaVar.a(0);
+                        return;
+                    default:
+                        xwaVar.a(1);
+                        return;
+                }
             }
+        });
+    }
+
+    public final void a(int i) {
+        float measuredWidth;
+        if (this.e == i) {
+            return;
         }
+        this.e = i;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.f = animatorSet2;
+        boolean z = this.e;
+        x79 x79Var = this.d;
         if (!z) {
-            inputsimstatus.status = new TL_account.simMatchStatusNoPermission();
-            if (i > 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (inputsimslot3 != null) {
-                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
-                inputsimstatus.flags |= 2;
-            } else if (!z2) {
-                if (arrayList.size() == 1 && i2 == 1) {
-                    inputsimstatus.matched_subscription_id = ((TL_account.inputSimSlot) arrayList.get(0)).subscription_id;
-                    inputsimstatus.flags |= 2;
-                } else if (arrayList.size() > 1) {
-                    inputsimstatus.ambiguous = true;
-                }
-            }
-        } else if (inputsimslot2 != null) {
-            inputsimstatus.status = new TL_account.simMatchStatusMatched();
-            inputsimstatus.matched_subscription_id = inputsimslot2.subscription_id;
-            inputsimstatus.flags |= 2;
-        } else if (i3 == arrayList.size()) {
-            inputsimstatus.status = new TL_account.simMatchStatusNumberMismatch();
-            if (inputsimslot3 != null) {
-                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
-                inputsimstatus.flags |= 2;
-            }
+            measuredWidth = 0.0f;
         } else {
-            inputsimstatus.status = new TL_account.simMatchStatusNoNumberOnSim();
-            if (inputsimslot3 != null && !inputsimslot3.number_readable) {
-                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
-                inputsimstatus.flags |= 2;
-            } else if (i <= 0) {
-                int size2 = arrayList.size();
-                int i5 = 0;
-                int i6 = 0;
-                while (i6 < size2) {
-                    Object obj2 = arrayList.get(i6);
-                    i6++;
-                    TL_account.inputSimSlot inputsimslot5 = (TL_account.inputSimSlot) obj2;
-                    if (!inputsimslot5.number_readable) {
-                        i5++;
-                        inputsimslot = inputsimslot5;
-                    }
-                }
-                if (i5 == 1 && (inputsimslot.flags & 1) != 0) {
-                    inputsimstatus.matched_subscription_id = inputsimslot.subscription_id;
-                    inputsimstatus.flags |= 2;
-                    return;
-                }
-                if (i5 > 1) {
-                    z3 = true;
-                }
-                inputsimstatus.ambiguous = z3;
-            }
+            measuredWidth = x79Var.getMeasuredWidth();
         }
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(x79Var, View.TRANSLATION_X, measuredWidth));
+        this.f.setDuration(180L);
+        this.f.setInterpolator(m93.g);
+        this.f.addListener(new j59(this, (byte) 22));
+        this.f.start();
+        this.r.R0();
     }
 
-    public static boolean b(Context context) {
-        if (context.checkSelfPermission(c()) == 0) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int size = (View.MeasureSpec.getSize(i) - cn.M(28.0f)) / 2;
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+        layoutParams.width = size;
+        layoutParams.leftMargin = cn.M(14.0f) + size;
+        x79 x79Var = this.d;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) x79Var.getLayoutParams();
+        layoutParams2.width = size;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        return false;
-    }
-
-    public static String c() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return "android.permission.READ_PHONE_NUMBERS";
+        if (!this.e) {
+            f = 0.0f;
+        } else {
+            f = layoutParams2.width;
         }
-        return "android.permission.READ_PHONE_STATE";
-    }
-
-    public static defpackage.wwa d(int r22, android.content.Context r23, java.lang.String r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xwa.d(int, android.content.Context, java.lang.String):wwa");
-    }
-
-    public static TL_account.inputSimEnvironment e(Context context) {
-        Network network;
-        NetworkCapabilities networkCapabilities;
-        boolean z;
-        TL_account.inputSimEnvironment inputsimenvironment = new TL_account.inputSimEnvironment();
-        String str = null;
-        boolean z2 = true;
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-            if (connectivityManager != null) {
-                network = connectivityManager.getActiveNetwork();
-            } else {
-                network = null;
-            }
-            if (network != null) {
-                networkCapabilities = connectivityManager.getNetworkCapabilities(network);
-            } else {
-                networkCapabilities = null;
-            }
-            if (networkCapabilities != null) {
-                if (!networkCapabilities.hasTransport(1) && !networkCapabilities.hasTransport(3)) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                inputsimenvironment.wifi = z;
-                inputsimenvironment.cellular = networkCapabilities.hasTransport(0);
-                inputsimenvironment.vpn = networkCapabilities.hasTransport(4);
-            }
-        } catch (Throwable unused) {
-        }
-        try {
-            if (Settings.Global.getInt(context.getContentResolver(), "airplane_mode_on", 0) == 0) {
-                z2 = false;
-            }
-            inputsimenvironment.airplane = z2;
-        } catch (Throwable unused2) {
-        }
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-            if (telephonyManager != null && !inputsimenvironment.airplane) {
-                inputsimenvironment.roaming = telephonyManager.isNetworkRoaming();
-                String networkOperator = telephonyManager.getNetworkOperator();
-                if (networkOperator != null && networkOperator.matches("[0-9]{5,6}")) {
-                    str = networkOperator;
-                }
-                inputsimenvironment.network_mcc_mnc = str;
-            }
-        } catch (Throwable unused3) {
-        }
-        return inputsimenvironment;
-    }
-
-    public static String f(String str) {
-        if (str == null) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            char charAt = str.charAt(i2);
-            if (charAt >= '0' && charAt <= '9') {
-                sb.append(charAt);
-            }
-        }
-        while (i < sb.length() && sb.charAt(i) == '0') {
-            i++;
-        }
-        return sb.substring(i);
+        x79Var.setTranslationX(f);
+        super.onMeasure(i, i2);
     }
 }

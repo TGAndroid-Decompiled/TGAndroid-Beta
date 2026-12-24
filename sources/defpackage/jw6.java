@@ -1,5 +1,8 @@
 package defpackage;
+public final class jw6 extends l81 {
+    public int d;
 
-import android.support.v4.media.session.a;
-public final class jw6 extends a {
+    public final String toString() {
+        return yz6.p(new StringBuilder("mp3[pos="), this.b, "]");
+    }
 }

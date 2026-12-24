@@ -1,29 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class so8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final uo8 b;
-
-    public so8(uo8 uo8Var, byte b) {
-        this.a = b;
-        this.b = uo8Var;
-    }
+import android.view.View;
+public final class so8 extends View {
+    public int a;
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        uo8 uo8Var = this.b;
-        switch (b) {
-            case 0:
-                uo8Var.getClass();
-                uo8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo8Var.invalidate();
-                return;
-            default:
-                uo8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo8Var.invalidate();
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
+        } else {
+            i3 = this.a;
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

@@ -1,69 +1,66 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
 public final class ly7 implements Runnable {
-    public final byte a;
-    public final vy7 b;
-    public final ArrayList c;
+    public final InputStream a;
+    public final Socket b;
+    public final sy7 c;
 
-    public ly7(vy7 vy7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = vy7Var;
-        this.c = arrayList;
+    public ly7(sy7 sy7Var, InputStream inputStream, Socket socket) {
+        this.c = sy7Var;
+        this.a = inputStream;
+        this.b = socket;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                vy7 vy7Var = this.b;
-                vy7Var.x = this.c;
-                Intent intent = new Intent(a.b, PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", vy7Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                return;
-            case 1:
-                vy7 vy7Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    vy7Var2.w.remove(arrayList.get(i));
-                }
-                xw7.e().k(263, new Object[0]);
-                return;
-            case 2:
-                vy7 vy7Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    vy7Var3.w.remove(arrayList2.get(i2));
-                }
-                xw7.e().k(263, new Object[0]);
-                return;
-            case 3:
-                vy7 vy7Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    vy7Var4.w.remove(arrayList3.get(i3));
-                }
-                xw7.e().k(263, new Object[0]);
-                return;
-            default:
-                vy7 vy7Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    vy7Var5.w.remove(arrayList4.get(i4));
-                }
-                xw7.e().k(263, new Object[0]);
-                return;
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        sy7 sy7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
         }
+        try {
+            oy7 oy7Var = new oy7(sy7Var, new gm2((byte) 2), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                oy7Var.c();
+            }
+            sy7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                sy7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+            }
+            sy7.c(outputStream2);
+            sy7.c(inputStream);
+            sy7.c(socket);
+            ((List) sy7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            sy7.c(outputStream2);
+            sy7.c(inputStream);
+            sy7.c(socket);
+            ((List) sy7Var.c.c).remove(this);
+            throw th;
+        }
+        sy7.c(inputStream);
+        sy7.c(socket);
+        ((List) sy7Var.c.c).remove(this);
     }
 }

@@ -1,15 +1,31 @@
 package defpackage;
-public final class p16 extends v2 {
-    public static final p16 e = new p16(new Object[0]);
-    public final Object[] d;
 
-    public p16(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class p16 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public yj9 c;
+    public LinearLayout d;
 
     @Override
-    public final Object a(int i) {
-        return this.d[i];
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        n9c.q(textView);
+        textView.setTextColor(i);
     }
 }

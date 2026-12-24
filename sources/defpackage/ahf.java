@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class ahf {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        return false;
+        vga.n(dg9.m(i, "Expected positive parallelism level, but got "));
     }
 }

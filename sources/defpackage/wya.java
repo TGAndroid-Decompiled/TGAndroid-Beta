@@ -1,349 +1,398 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
 import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.util.Pair;
 import android.view.View;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.Utilities;
-public class wya extends View {
-    public final io E;
-    private final Path F;
-    private final Path G;
-    private final Path H;
-    private final Path I;
-    private final Path J;
-    public final gn K;
-    public final gn L;
-    public float M;
-    public long N;
-    public float O;
-    public int P;
-    public int Q;
-    public final TextPaint R;
-    public int S;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_messages_translateRichMessage;
+import org.telegram.tlgen.TLMethod_messages_translateText;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class wya implements Runnable {
     public final byte a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public final gn f;
-    public cqc h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final io y;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    public wya(Context context, int i) {
-        super(context);
-        this.b = 0.0f;
-        this.c = 1.0f;
-        a73 a73Var = a73.h;
-        this.f = new gn(this, 0L, 320L, a73Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        Paint paint3 = new Paint(1);
-        this.s = paint3;
-        Paint paint4 = new Paint(1);
-        this.w = paint4;
-        Paint paint5 = new Paint(1);
-        this.x = paint5;
-        io ioVar = new io(false, true, true);
-        this.y = ioVar;
-        this.F = new Path();
-        this.G = new Path();
-        this.H = new Path();
-        this.I = new Path();
-        this.J = new Path();
-        this.K = new gn(this, 0L, 350L, a73Var);
-        this.L = new gn(this, 0L, 350L, a73Var);
-        this.R = new TextPaint(1);
-        this.a = i;
-        ioVar.x(bm.o());
-        ioVar.n(0.3f, 40L, a73Var);
-        ioVar.setCallback(this);
-        ioVar.u(-1);
-        Point point = bm.q;
-        ioVar.N = point.x;
-        if (i == 0) {
-            ioVar.w(bm.M(15.0f));
-            this.E = null;
-            paint2.setColor(-1);
-            paint3.setColor(-1);
-            paint4.setColor(-1);
-            paint5.setColor(-1);
-            paint5.setStyle(Paint.Style.STROKE);
-            paint5.setStrokeCap(Paint.Cap.ROUND);
-        } else {
-            ioVar.w(bm.M(14.0f));
-            ioVar.b = 5;
-            io ioVar2 = new io(false, true, true);
-            this.E = ioVar2;
-            ioVar2.N = point.x;
-            ioVar2.w(bm.M(14.0f));
-            ioVar2.x(bm.o());
-            ioVar2.n(0.3f, 40L, a73Var);
-            ioVar2.setCallback(this);
-            ioVar2.u(-1);
-            if (i == 1) {
-                ioVar2.t(wi6.M0(2131750642, null), true, true);
-            } else if (i == 2) {
-                ioVar2.t(wi6.M0(2131750643, null), true, true);
-            } else if (i == 3) {
-                ioVar2.t(wi6.M0(2131742328, null), true, true);
-            }
-        }
-        ioVar.t("", true, true);
-        paint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
+    public wya(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    public final void a(float f) {
-        this.e = true;
-        float f2 = this.b;
-        this.d = (f - f2) / (this.c - f2);
-        d(f);
-    }
-
-    public final void b() {
-        this.b = 0.0f;
-        this.c = 0.9f;
-    }
-
-    public final void c(float f) {
-        float f2 = this.b;
-        float f3 = (f - f2) / (this.c - f2);
-        this.d = f3;
-        this.f.f(true, f3);
-        d(f);
-    }
-
-    public final void d(float f) {
-        long j;
-        String str = Math.round(100.0f * f) + "%";
-        io ioVar = this.y;
-        if (!TextUtils.equals(ioVar.i, str)) {
-            ioVar.a();
-            if (this.e) {
-                j = 320;
-            } else {
-                j = 40;
-            }
-            ioVar.n(0.3f, j, a73.h);
-            ioVar.t(str, true, true);
-        }
-        if (this.a == 1) {
-            this.n.setColor(no4.f(f));
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        boolean z;
-        super.dispatchDraw(canvas);
-        canvas.save();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, this.P, this.Q);
-        this.F.rewind();
-        Path path = this.F;
-        float f3 = this.O;
-        path.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.F);
-        boolean z2 = false;
-        if (this.e) {
-            f = this.f.f(false, this.d);
-        } else {
-            f = this.d;
-        }
-        float f4 = f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.P, this.Q, 255, 31);
-        byte b = this.a;
-        io ioVar = this.y;
-        if (b == 0) {
-            ioVar.setBounds(bm.M(42.0f), -bm.M(1.0f), this.P, this.Q - bm.M(1.0f));
-            ioVar.draw(canvas);
-            canvas.drawPath(this.G, this.r);
-            canvas.drawPath(this.H, this.s);
-            float f5 = this.c;
-            float f6 = this.b;
-            float f7 = f5 - f6;
-            if (f7 != 0.0f) {
-                f2 = (f7 * this.d) + f6;
-            } else {
-                f2 = 0.0f;
-            }
-            double d = f2;
-            if (d > 0.25d) {
-                z = true;
-            } else {
-                z = false;
-            }
-            float e = this.K.e(z);
-            canvas.save();
-            canvas.translate((1.0f - e) * (-bm.O(0.33f)), 0.0f);
-            Paint paint = this.w;
-            paint.setAlpha((int) (e * 255.0f));
-            canvas.drawPath(this.I, paint);
-            canvas.restore();
-            if (d > 0.5d) {
-                z2 = true;
-            }
-            float e2 = this.L.e(z2);
-            canvas.save();
-            canvas.translate((1.0f - e2) * (-bm.O(0.66f)), 0.0f);
-            Paint paint2 = this.x;
-            paint2.setAlpha((int) (e2 * 255.0f));
-            canvas.drawPath(this.J, paint2);
-            canvas.restore();
-        } else {
-            int c = (this.P - ((int) ioVar.c())) - bm.M(6.0f);
-            int M = this.Q - bm.M(1.0f);
-            io ioVar2 = this.E;
-            ioVar2.setBounds(bm.M(12.33f), -bm.M(1.0f), c, M);
-            ioVar2.draw(canvas);
-            ioVar.setBounds(this.P - bm.M(111.0f), -bm.M(1.0f), this.P - bm.M(11.0f), this.Q - bm.M(1.0f));
-            ioVar.draw(canvas);
-        }
-        canvas.save();
-        canvas.drawRect(0.0f, 0.0f, this.P * f4, this.Q, this.n);
-        canvas.restore();
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float f;
-        float i;
-        boolean z = false;
-        if (this.P <= 0) {
-            return false;
-        }
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.N = System.currentTimeMillis();
-            this.e = false;
-        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float f2 = this.c;
-            float f3 = this.b;
-            float f4 = 0.0f;
-            if (f2 - f3 != 0.0f) {
-                f = ho4.z(f2, f3, this.d, f3);
-            } else {
-                f = 0.0f;
-            }
-            if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.N < ViewConfiguration.getTapTimeout()) {
-                this.f.f(true, this.d);
-                i = x / this.P;
-                this.d = i;
-                this.e = true;
-            } else {
-                i = Utilities.i(((x - this.M) / this.P) + this.d, 1.0f, 0.0f);
-                this.d = i;
-                this.e = false;
-                z = true;
-            }
-            float f5 = this.c;
-            float f6 = this.b;
-            if (f5 - f6 != 0.0f) {
-                f4 = ho4.z(f5, f6, i, f6);
-            }
-            if (z) {
-                if ((f4 <= f6 && f > f4) || (f4 >= f5 && f < f4)) {
-                    try {
-                        performHapticFeedback(3, 1);
-                    } catch (Exception unused) {
-                    }
-                } else if (Math.floor(f * 5.0f) != Math.floor(5.0f * f4)) {
-                    bm.b4(this);
+    private final void a() {
+        hqc hqcVar = (hqc) this.c;
+        long j = this.b;
+        cqc cqcVar = (cqc) this.d;
+        synchronized (hqcVar) {
+            ArrayList arrayList = (ArrayList) hqcVar.M.get(Long.valueOf(j));
+            if (arrayList != null) {
+                arrayList.remove(cqcVar);
+                if (arrayList.isEmpty()) {
+                    hqcVar.M.remove(Long.valueOf(j));
                 }
             }
-            d(f4);
-            cqc cqcVar = this.h;
-            if (cqcVar != null) {
-                cqcVar.a(Float.valueOf(f4));
+        }
+        TLMethod_messages_translateRichMessage tLMethod_messages_translateRichMessage = new TLMethod_messages_translateRichMessage();
+        tLMethod_messages_translateRichMessage.flags |= 1;
+        tLMethod_messages_translateRichMessage.peer = hqcVar.getMessagesController().m1(j);
+        tLMethod_messages_translateRichMessage.id = cqcVar.b;
+        tLMethod_messages_translateRichMessage.to_lang = hqc.E(cqcVar.d);
+        int sendRequest = hqcVar.getConnectionsManager().sendRequest(tLMethod_messages_translateRichMessage, new im7(hqcVar, cqcVar, j, (byte) 21));
+        synchronized (hqcVar) {
+            cqcVar.f = sendRequest;
+        }
+    }
+
+    private final void b() {
+        int size;
+        hqc hqcVar = (hqc) this.c;
+        long j = this.b;
+        bqc bqcVar = (bqc) this.d;
+        synchronized (hqcVar) {
+            ArrayList arrayList = (ArrayList) hqcVar.I.get(Long.valueOf(j));
+            if (arrayList != null) {
+                arrayList.remove(bqcVar);
+                if (arrayList.isEmpty()) {
+                    hqcVar.I.remove(Long.valueOf(j));
+                }
             }
         }
-        this.M = x;
-        return true;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        this.O = bm.M(12.0f);
-        TextPaint textPaint = this.R;
-        textPaint.setTextSize(bm.M(16.0f));
-        this.y.w(bm.M(15.0f));
-        int i3 = this.S;
-        byte b = this.a;
-        if (i3 > 0) {
-            this.P = i3;
-            M = bm.M(48.0f);
-            this.Q = M;
-        } else if (b == 0) {
-            this.P = (int) Math.min(textPaint.measureText(wi6.M0(2131744201, null)) + bm.M(88.0f), View.MeasureSpec.getSize(i));
-            M = bm.M(48.0f);
-            this.Q = M;
-        } else {
-            this.P = bm.M(190.0f);
-            M = bm.M(44.0f);
-            this.Q = M;
+        TLMethod_messages_translateText tLMethod_messages_translateText = new TLMethod_messages_translateText();
+        tLMethod_messages_translateText.flags |= 2;
+        ArrayList arrayList2 = bqcVar.c;
+        int size2 = arrayList2.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList2.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            eqc eqcVar = (eqc) pair.first;
+            eqc eqcVar2 = (eqc) pair.second;
+            TLRPC.TL_textWithEntities tL_textWithEntities = eqcVar.a;
+            if (tL_textWithEntities != null && (eqcVar2 == null || eqcVar2.a == null)) {
+                tLMethod_messages_translateText.text.add(tL_textWithEntities);
+            }
+            int size3 = eqcVar.b.size();
+            if (eqcVar2 == null) {
+                size = 0;
+            } else {
+                size = eqcVar2.b.size();
+            }
+            if (size3 != size) {
+                ArrayList arrayList3 = eqcVar.b;
+                int size4 = arrayList3.size();
+                int i2 = 0;
+                while (i2 < size4) {
+                    Object obj2 = arrayList3.get(i2);
+                    i2++;
+                    tLMethod_messages_translateText.text.add(((TLRPC.PollAnswer) obj2).text);
+                }
+            }
+            TLRPC.TL_textWithEntities tL_textWithEntities2 = eqcVar.c;
+            if (tL_textWithEntities2 != null && (eqcVar2 == null || eqcVar2.c == null)) {
+                tLMethod_messages_translateText.text.add(tL_textWithEntities2);
+            }
         }
-        setMeasuredDimension(this.P, M);
-        if (b == 0) {
-            float M2 = bm.M(25.0f);
-            float f = this.Q / 2.0f;
-            this.r.setPathEffect(new CornerPathEffect(bm.O(1.33f)));
-            this.G.rewind();
-            this.G.moveTo(M2 - bm.O(8.66f), f - bm.O(2.9f));
-            this.G.lineTo(M2 - bm.O(3.0f), f - bm.O(2.9f));
-            this.G.lineTo(M2 - bm.O(3.0f), bm.O(2.9f) + f);
-            this.G.lineTo(M2 - bm.O(8.66f), bm.O(2.9f) + f);
-            this.G.close();
-            this.s.setPathEffect(new CornerPathEffect(bm.O(2.66f)));
-            this.H.rewind();
-            this.H.moveTo(M2 - bm.O(7.5f), f);
-            this.H.lineTo(M2, f - bm.O(7.33f));
-            this.H.lineTo(M2, bm.O(7.33f) + f);
-            this.H.close();
-            this.I.rewind();
-            RectF rectF = bm.P;
-            rectF.set((M2 - bm.O(0.33f)) - bm.M(4.33f), f - bm.M(4.33f), (M2 - bm.O(0.33f)) + bm.M(4.33f), bm.M(4.33f) + f);
-            this.I.arcTo(rectF, -60.0f, 120.0f);
-            this.I.close();
-            Paint.Style style = Paint.Style.STROKE;
-            Paint paint = this.x;
-            paint.setStyle(style);
-            paint.setStrokeWidth(bm.M(2.0f));
-            this.J.rewind();
-            rectF.set((M2 - bm.O(0.33f)) - bm.M(8.0f), f - bm.M(8.0f), (M2 - bm.O(0.33f)) + bm.M(8.0f), f + bm.M(8.0f));
-            this.J.arcTo(rectF, -70.0f, 140.0f);
+        tLMethod_messages_translateText.to_lang = hqc.E(bqcVar.e);
+        int sendRequest = hqcVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new im7(hqcVar, bqcVar, j, (byte) 20));
+        synchronized (hqcVar) {
+            bqcVar.h = sendRequest;
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.y && drawable != this.E && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void run() {
+        long j;
+        switch (this.a) {
+            case 0:
+                ((a2b) this.c).k1.presentFragment(yx1.ma(((fi7) this.d).i1(), this.b));
+                return;
+            case 1:
+                meb mebVar = (meb) this.c;
+                long j2 = this.b;
+                ((l31) this.d).c(false);
+                mebVar.z2((int) j2, mebVar.getContext(), true);
+                return;
+            case 2:
+                meb mebVar2 = (meb) this.c;
+                long j3 = this.b;
+                Runnable runnable = (Runnable) this.d;
+                mebVar2.z2((int) j3, mebVar2.getContext(), true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                long j4 = this.b;
+                TL_stories.Boost boost = (TL_stories.Boost) this.d;
+                i01 i01Var = ((i01[]) this.c)[0];
+                if (i01Var != null) {
+                    i01Var.dismiss();
+                }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(yx1.ma(boost.giveaway_msg_id, j4));
+                    return;
+                }
+                return;
+            case 4:
+                ((imb) this.c).K1((TLRPC.TL_messages_emojiGroups) this.d, this.b);
+                return;
+            case 5:
+                upb upbVar = (upb) this.c;
+                long j5 = this.b;
+                TLObject tLObject = (TLObject) this.d;
+                int i = upbVar.a;
+                upbVar.C.remove(Long.valueOf(j5));
+                if (tLObject != null) {
+                    TL_stories.TL_stories_peerStories tL_stories_peerStories = (TL_stories.TL_stories_peerStories) tLObject;
+                    pq7.v1(i).o4(tL_stories_peerStories.users, false);
+                    TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(j5));
+                    TL_stories.PeerStories peerStories = tL_stories_peerStories.stories;
+                    upbVar.i.k(km3.n(peerStories.peer), peerStories);
+                    if (a2 != null && (upbVar.N(a2) || a2.self)) {
+                        upbVar.f(peerStories);
+                        fqb fqbVar = upbVar.k;
+                        fqbVar.b.a.b(new eqb(fqbVar, peerStories, (byte) 1));
+                    }
+                    StringBuilder o = j19.o(j5, "StoriesController processAllStoriesResponse dialogId=", " overwrite stories ");
+                    o.append(tL_stories_peerStories.stories.stories.size());
+                    tk4.b(o.toString());
+                    j38.f(i).k(334, new Object[0]);
+                    return;
+                }
+                return;
+            case 6:
+                tpb tpbVar = (tpb) this.c;
+                long j6 = this.b;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.d;
+                upb upbVar2 = tpbVar.Q;
+                xx3 xx3Var = upbVar2.w;
+                tpbVar.d = true;
+                bsb bsbVar = tpbVar.c;
+                if (bsbVar.w) {
+                    xx3Var.b(bsbVar);
+                }
+                bsbVar.w = false;
+                bsbVar.x = null;
+                if (!bsbVar.b0) {
+                    ArrayList arrayList = xx3Var.b;
+                    if (!bsbVar.u && storyItem.media != null) {
+                        ArrayList arrayList2 = new ArrayList();
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (i2 < size) {
+                            Object obj = arrayList.get(i2);
+                            i2++;
+                            bsb bsbVar2 = (bsb) obj;
+                            if (bsbVar2.g && bsbVar2.f == storyItem.id) {
+                                arrayList2.add(bsbVar2);
+                            }
+                        }
+                        xx3Var.c(arrayList2);
+                        xx3Var.e(bsbVar);
+                        bsbVar.b = Utilities.b.nextLong();
+                        wx3 wx3Var = new wx3(bsbVar);
+                        bsbVar.g = true;
+                        wx3Var.G = true;
+                        bsbVar.e = j6;
+                        wx3Var.I = j6;
+                        int i3 = storyItem.id;
+                        bsbVar.f = i3;
+                        wx3Var.H = i3;
+                        long j7 = storyItem.expire_date * 1000;
+                        bsbVar.J = j7;
+                        wx3Var.L = j7;
+                        TLRPC.MessageMedia messageMedia = storyItem.media;
+                        TLRPC.Document document = messageMedia.document;
+                        if (document != null) {
+                            long j8 = document.id;
+                            bsbVar.H = j8;
+                            wx3Var.J = j8;
+                        } else {
+                            TLRPC.Photo photo = messageMedia.photo;
+                            if (photo != null) {
+                                long j9 = photo.id;
+                                bsbVar.I = j9;
+                                wx3Var.K = j9;
+                            }
+                        }
+                        arrayList.remove(bsbVar);
+                        arrayList.add(0, bsbVar);
+                        xx3Var.a(wx3Var);
+                    }
+                }
+                if (!tpbVar.b) {
+                    upbVar2.R = false;
+                    upbVar2.S = null;
+                    return;
+                }
+                return;
+            case 7:
+                ((fqb) this.c).l(this.b, (TL_stories.StoryItem) this.d);
+                return;
+            case 8:
+                ArrayList arrayList3 = (ArrayList) this.d;
+                long j10 = this.b;
+                et7 et7Var = ((fqb) this.c).b;
+                SQLiteDatabase sQLiteDatabase = et7Var.b;
+                try {
+                    String join = TextUtils.join(", ", arrayList3);
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j10 + " AND story_id IN (" + join + ")").stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    et7Var.p(th, true);
+                    return;
+                }
+            case 9:
+                long j11 = this.b;
+                ((View) this.d).invalidate();
+                pq7.v1(((jqb) this.c).a).R1().g0(j11, false);
+                return;
+            case 10:
+                ((rtb) this.c).e(this.b, ((TLRPC.ChatFull) this.d).participants);
+                return;
+            case 11:
+                qjc qjcVar = (qjc) this.c;
+                long j12 = this.b;
+                TLRPC.TL_messages_savedDialogsNotModified tL_messages_savedDialogsNotModified = (TLRPC.TL_messages_savedDialogsNotModified) this.d;
+                qjcVar.c.put(j12, 0);
+                ArrayList m = qjcVar.m(j12);
+                if (m != null) {
+                    j = m.size();
+                } else {
+                    j = 0;
+                }
+                if (j >= tL_messages_savedDialogsNotModified.count) {
+                    qjcVar.d.put(j12, 1);
+                    qjcVar.getUserConfig().j().edit().putBoolean("topics_end_reached_" + j12, true).apply();
+                }
+                qjcVar.getNotificationCenter().k(329, Long.valueOf(j12), Boolean.FALSE);
+                return;
+            case 12:
+                qjc qjcVar2 = (qjc) this.c;
+                long j13 = this.b;
+                TLObject tLObject2 = (TLObject) this.d;
+                qjcVar2.n.delete(j13);
+                if (tLObject2 instanceof TLRPC.TL_messages_forumTopics) {
+                    ArrayList<Long> arrayList4 = ((TLRPC.TL_messages_forumTopics) tLObject2).top_icons;
+                    if (arrayList4 == null) {
+                        arrayList4 = new ArrayList<>();
+                    }
+                    qjcVar2.f.k(j13, arrayList4);
+                    qjcVar2.h.put(j13, System.currentTimeMillis());
+                    qjcVar2.getNotificationCenter().k(329, Long.valueOf(j13), Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 13:
+                qjc qjcVar3 = (qjc) this.c;
+                ArrayList arrayList5 = (ArrayList) this.d;
+                long j14 = this.b;
+                mv6 mv6Var = qjcVar3.e;
+                ArrayList arrayList6 = null;
+                boolean z = false;
+                for (int i4 = 0; i4 < arrayList5.size(); i4++) {
+                    TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList5.get(i4);
+                    mv6 mv6Var2 = (mv6) qjcVar3.b.f(j14);
+                    if (mv6Var2 != null) {
+                        TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) mv6Var2.f(tL_forumTopic.id);
+                        if (tL_forumTopic2 != null && tL_forumTopic.top_message != -1 && tL_forumTopic.topMessage != null) {
+                            mv6Var.l(qjc.q(tL_forumTopic2.top_message, j14));
+                            TLRPC.Message message = tL_forumTopic.topMessage;
+                            int i5 = message.id;
+                            tL_forumTopic2.top_message = i5;
+                            tL_forumTopic2.topMessage = message;
+                            tL_forumTopic2.groupedMessages = tL_forumTopic.groupedMessages;
+                            mv6Var.k(qjc.q(i5, j14), tL_forumTopic2);
+                            z = true;
+                        } else if (tL_forumTopic.top_message == -1 || tL_forumTopic.topMessage == null) {
+                            if (arrayList6 == null) {
+                                arrayList6 = new ArrayList();
+                            }
+                            arrayList6.add(tL_forumTopic);
+                        }
+                    }
+                }
+                if (z) {
+                    qjcVar3.z(j14, true);
+                }
+                if (arrayList6 != null) {
+                    qjcVar3.w(j14, arrayList6, null);
+                    return;
+                }
+                return;
+            case 14:
+                a();
+                return;
+            case 15:
+                b();
+                return;
+            case 16:
+                ((VideoCapturerDevice) this.c).lambda$init$5(this.b, (String) this.d);
+                return;
+            case 17:
+                ((VideoCapturerDevice) this.c).lambda$init$2(this.b, (Point) this.d);
+                return;
+            case 18:
+                ((VideoFramesRewinder) this.c).lambda$new$1((ArrayList) this.d, this.b);
+                return;
+            case 19:
+                Object obj2 = this.d;
+                long j15 = this.b;
+                String str = ayc.a;
+                ae4 ae4Var = ((ud4) ((x2d) ((s8b) this.c).c)).a;
+                nf3 nf3Var = ae4Var.s;
+                pl U = nf3Var.U();
+                nf3Var.V(U, 26, new lb2(U, obj2, j15));
+                if (ae4Var.T == obj2) {
+                    ae4Var.m.e(26, new hv3((byte) 23));
+                    return;
+                }
+                return;
+            default:
+                omd omdVar = (omd) this.c;
+                nmd nmdVar = (nmd) this.d;
+                long j16 = this.b;
+                if (((nmd) omdVar.c) == nmdVar) {
+                    lmd lmdVar = (lmd) omdVar.e;
+                    if (lmdVar != null) {
+                        cn.r(lmdVar);
+                        omdVar.e = null;
+                    }
+                    synchronized (smd.y) {
+                        smd smdVar = smd.A;
+                        if (smdVar != null) {
+                            smdVar.q();
+                            smd.A = null;
+                        }
+                    }
+                    omdVar.c = null;
+                    nmdVar.c.run(j16);
+                    omdVar.o();
+                    return;
+                }
+                return;
         }
-        return true;
+    }
+
+    public wya(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

@@ -1,37 +1,27 @@
 package defpackage;
-public final class rq9 implements Runnable {
-    public final byte a;
-    public final wq9 b;
 
-    public rq9(wq9 wq9Var, byte b) {
-        this.a = b;
-        this.b = wq9Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wq9 wq9Var = this.b;
+import android.os.Handler;
+import android.os.Looper;
+public class rq9 extends Handler {
+    public rq9(Looper looper, byte b) {
+        super(looper);
         switch (b) {
-            case 0:
-                vt9 vt9Var = wq9Var.M2;
-                if (vt9Var != null && wq9Var.g2 != null) {
-                    wq9Var.N2 = true;
-                    vt9Var.b().a.m(false);
-                    try {
-                        wq9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((is9) wq9Var.g2).a(wq9Var, wq9Var.M2, true);
-                    return;
-                }
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
                 return;
-            case 1:
-                wq9Var.L();
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
                 return;
             default:
-                wq9Var.Q();
+                Looper.getMainLooper();
                 return;
         }
+    }
+
+    public rq9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

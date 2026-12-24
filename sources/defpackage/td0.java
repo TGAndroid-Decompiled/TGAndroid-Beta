@@ -1,55 +1,91 @@
 package defpackage;
+public final class td0 implements we, ar2 {
+    public final byte a;
+    public final ie0 b;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class td0 implements ee6, nh3 {
-    public final ImageReceiver a;
-    public final ad0 b;
-    public long c;
-    public boolean d;
-    public final ud0 e;
-
-    public td0(ud0 ud0Var, View view) {
-        this.e = ud0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.o0(ud0Var.e / 2);
-        ad0 ad0Var = new ad0((k0c) null);
-        this.b = ad0Var;
-        ad0Var.s(bm.M(22.0f));
+    public td0(ie0 ie0Var, byte b) {
+        this.a = b;
+        this.b = ie0Var;
     }
 
     @Override
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.J();
+    public final void c(int i, int i2, boolean z) {
+        ie0 ie0Var = this.b;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 == 3) {
+                        de0 de0Var = ie0Var.h0;
+                        int i3 = de0Var.f;
+                        if (i3 != i && (i3 == 0 || i == 0)) {
+                            de0 a = de0Var.a();
+                            ie0Var.h0 = a;
+                            ie0Var.a.b(a, true);
+                            ie0Var.B0();
+                        }
+                        ie0Var.h0.f = i;
+                    }
+                } else {
+                    de0 de0Var2 = ie0Var.h0;
+                    int i4 = de0Var2.e;
+                    if (i4 != i && (i4 == 0 || i == 0)) {
+                        de0 a2 = de0Var2.a();
+                        ie0Var.h0 = a2;
+                        ie0Var.a.b(a2, true);
+                        ie0Var.B0();
+                    }
+                    ie0Var.h0.e = i;
+                }
+            } else {
+                de0 de0Var3 = ie0Var.h0;
+                int i5 = de0Var3.d;
+                if (i5 != i && (i5 == 0 || i == 0)) {
+                    de0 a3 = de0Var3.a();
+                    ie0Var.h0 = a3;
+                    ie0Var.a.b(a3, true);
+                    ie0Var.B0();
+                }
+                ie0Var.h0.d = i;
+            }
+        } else {
+            de0 de0Var4 = ie0Var.h0;
+            int i6 = de0Var4.c;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                de0 a4 = de0Var4.a();
+                ie0Var.h0 = a4;
+                ie0Var.a.b(a4, true);
+                ie0Var.B0();
+            }
+            ie0Var.h0.c = i;
         }
-        this.c = 0L;
+        j38.e().k(j38.A4, new Object[0]);
+        ie0Var.a.invalidate();
     }
 
     @Override
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        ie0 ie0Var = this.b;
+        switch (b) {
+            case 0:
+                ie0Var.finishFragment();
+                return;
+            default:
+                ie0Var.finishFragment();
+                return;
         }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof td0) || this.c != ((td0) obj).c) {
-            return false;
-        }
-        return true;
     }
 
     @Override
-    public final int getHeight() {
-        return this.e.e;
+    public final void b() {
     }
 
     @Override
-    public final int getWidth() {
-        return this.e.e;
+    public final void a(boolean z) {
     }
 }

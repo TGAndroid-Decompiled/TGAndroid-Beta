@@ -1,63 +1,129 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-public abstract class bgf {
-    public static Bitmap a(eyf eyfVar, int i, int i2) {
-        int ceil = (int) Math.ceil(bm.p * 1.9f);
-        int b = b(eyfVar) << 1;
-        float max = Math.max(1.0f, bm.p * 2.5f);
-        float f = 1.9f * bm.p;
-        float f2 = i;
-        int ceil2 = (int) Math.ceil(f2 / max);
-        int i3 = ceil2 + 1;
-        float[] fArr = new float[i3];
-        int i4 = 0;
-        while (i4 < i3) {
-            int i5 = ((i2 ^ 40503) * 668265263) + (374761393 * i4);
-            int i6 = (i5 ^ (i5 >>> 13)) * 1274126177;
-            int i7 = i4;
-            fArr[i7] = (float) (((((i6 ^ (i6 >>> 16)) >>> 8) / 1.6777216E7d) - 0.5d) * 2.0d * f);
-            i4 = i7 + 1;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class bgf extends e6f {
+    private static Map<Object, bgf> zzd = new ConcurrentHashMap();
+    protected dsf zzb;
+    private int zzc;
+
+    public bgf() {
+        this.zza = 0;
+        this.zzb = dsf.f;
+        this.zzc = -1;
+    }
+
+    public static Object e(Method method, bgf bgfVar, Object... objArr) {
+        try {
+            return method.invoke(bgfVar, objArr);
+        } catch (IllegalAccessException e) {
+            w5c.i("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (!(cause instanceof RuntimeException)) {
+                if (!(cause instanceof Error)) {
+                    w5c.i("Unexpected exception thrown by generated accessor method.", cause);
+                    return null;
+                }
+                throw ((Error) cause);
+            }
+            throw ((RuntimeException) cause);
         }
-        Bitmap createBitmap = Bitmap.createBitmap(i, b, Bitmap.Config.ALPHA_8);
-        Canvas canvas = new Canvas(createBitmap);
-        float f3 = ceil;
-        float f4 = b - ceil;
-        float max2 = Math.max(1.0f, 2.5f * bm.p);
-        Path path = new Path();
-        for (int i8 = 0; i8 < i3; i8++) {
-            float min = Math.min(i8 * max2, f2);
-            float f5 = fArr[i8] + f3;
-            if (i8 == 0) {
-                path.moveTo(min, f5);
-            } else {
-                path.lineTo(min, f5);
+    }
+
+    public static bgf f(Class cls) {
+        bgf bgfVar = zzd.get(cls);
+        if (bgfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                bgfVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                hv3.f("Class initialization cannot fail.", e);
+                return null;
             }
         }
-        while (ceil2 >= 0) {
-            path.lineTo(Math.min(ceil2 * max2, f2), fArr[ceil2] + f4);
-            ceil2--;
+        if (bgfVar == null) {
+            try {
+                bgf bgfVar2 = (bgf) ((bgf) wsf.a.allocateInstance(cls)).d(6);
+                if (bgfVar2 != null) {
+                    zzd.put(cls, bgfVar2);
+                    return bgfVar2;
+                }
+                w5c.e();
+                return null;
+            } catch (InstantiationException e2) {
+                vga.q(e2);
+                return null;
+            }
         }
-        path.close();
-        Paint paint = new Paint(1);
-        paint.setColor(-16777216);
-        canvas.drawPath(path, paint);
-        return createBitmap;
+        return bgfVar;
     }
 
-    public static int b(eyf eyfVar) {
-        eyfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
+    public static void g(Class cls, bgf bgfVar) {
+        zzd.put(cls, bgfVar);
     }
 
-    public static void c(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static nhf i() {
+        return kgf.d;
+    }
+
+    @Override
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        sof sofVar = sof.c;
+        sofVar.getClass();
+        return sofVar.a(getClass()).f(this, (bgf) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i == -1) {
+            sof sofVar = sof.c;
+            sofVar.getClass();
+            int zzb = sofVar.a(getClass()).zzb(this);
+            this.zzc = zzb;
+            return zzb;
+        }
+        return i;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        sof sofVar = sof.c;
+        sofVar.getClass();
+        int g = sofVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        mde.c(this, sb, 0);
+        return sb.toString();
     }
 }

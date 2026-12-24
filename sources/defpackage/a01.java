@@ -1,170 +1,279 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class a01 implements guc {
-    public int a;
-    public boolean b;
-    public Object c;
-    public Object d;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.SessionsActivity;
+public final class a01 extends TextView {
+    public final byte a;
+    public Object b;
 
-    public a01(PhotoViewer photoViewer) {
-        this.d = photoViewer;
+    public a01(Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 5:
+                super(context);
+                this.b = new l03(this, (byte) 2);
+                return;
+            default:
+                return;
+        }
     }
 
-    public final ija a(mla mlaVar) {
-        ija ijaVar;
-        synchronized (this.c) {
-            int d = d();
-            ijaVar = new ija(d, mlaVar);
-            if (this.b) {
-                ijaVar.o();
-            } else {
-                ((pt) this.d).put(Integer.valueOf(d), ijaVar);
-            }
-        }
-        return ijaVar;
+    public final void a(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
     public final void b(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = huc.s0;
-        if (i == 2) {
-            Drawable[] drawableArr = PhotoViewer.f9;
-            photoViewer.n();
-            boolean z = true;
-            if (photoViewer.d2 == 1) {
-                photoViewer.l();
-                photoViewer.c8 = -1L;
-            }
-            ym8 ym8Var = photoViewer.g0;
-            if (ym8Var != null && ym8Var.y) {
-                z = ym8Var.H;
-            } else {
-                ctc ctcVar = photoViewer.G2;
-                if (ctcVar == null || !ctcVar.c0()) {
-                    z = false;
-                }
-            }
-            this.b = z;
-            if (z) {
-                photoViewer.H2 = false;
-                photoViewer.q1();
-                photoViewer.f0.invalidate();
-            }
+        FragmentContextView fragmentContextView = (FragmentContextView) this.b;
+        if (fragmentContextView.Q != i) {
+            qy4 qy4Var = fragmentContextView.d;
+            qy4Var.setPadding(qy4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.Q) + i, fragmentContextView.d.getPaddingBottom());
+            fragmentContextView.Q = i;
         }
     }
 
-    public final void c(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        a58 a58Var = (a58) this.c;
-        if (a58Var != null) {
-            bm.r(a58Var);
-            ((a58) this.c).run();
-        }
-        Drawable[] drawableArr = PhotoViewer.f9;
-        photoViewer.n();
-        int i2 = photoViewer.d2;
-        if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = huc.s0;
-            if (i == 2) {
-                photoViewer.l();
-                photoViewer.c8 = photoViewer.C8;
-                if (photoViewer.d8 == this.a) {
-                    photoViewer.o();
-                    return;
-                }
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.draw(canvas);
+                int M = cn.M(1.0f);
+                RectF rectF = cn.P;
+                float f = M;
+                rectF.set(f, f, getWidth() - M, getHeight() - M);
+                ((FragmentContextView) this.b).R.a(cn.M(16.0f), canvas, rectF, this);
                 return;
-            }
-        }
-        if (i2 != 1 && !this.b) {
-            return;
-        }
-        photoViewer.H2 = false;
-        photoViewer.s1();
-    }
-
-    public final int d() {
-        int i;
-        synchronized (this.c) {
-            i = this.a;
-            this.a = i + 1;
-        }
-        return i;
-    }
-
-    public final void e(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        if (photoViewer.G2 == null) {
-            return;
-        }
-        if (photoViewer.d2 == 1) {
-            h(0);
-        }
-        g(f);
-    }
-
-    public final void f(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        ctc ctcVar = photoViewer.G2;
-        if (ctcVar == null) {
-            return;
-        }
-        if (ctcVar.c0()) {
-            photoViewer.H2 = false;
-            photoViewer.G2.f0();
-            photoViewer.f0.invalidate();
-        }
-        h(2);
-        g(f);
-        photoViewer.q3.h(false, 1.0f);
-        photoViewer.Z7.setProgress(f);
-        photoViewer.Q2();
-    }
-
-    public final void g(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        this.a = (int) (photoViewer.p8 * f);
-        if (hqa.o() == 2) {
-            photoViewer.D1(this.a);
-            if (photoViewer.d2 == 1) {
-                long j = this.a;
-                photoViewer.e8 = j;
-                if (photoViewer.d8 != j) {
-                    photoViewer.d8 = -1L;
-                }
-            }
-            this.c = null;
-        } else if (((a58) this.c) == null) {
-            a58 a58Var = new a58(this, (byte) 24);
-            this.c = a58Var;
-            bm.h3(a58Var, 100L);
-        }
-    }
-
-    public final void h(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        if (photoViewer.d2 == 1) {
-            if (i != 0) {
-                if (photoViewer.D1 != null) {
-                    if (photoViewer.Z7.getLeftProgress() > photoViewer.D8 || photoViewer.Z7.getRightProgress() < photoViewer.D8) {
-                        photoViewer.D1.setVideoThumbVisible(false);
-                        float f = photoViewer.p8 * 1000.0f;
-                        if (i == 1) {
-                            photoViewer.C8 = photoViewer.Z7.getLeftProgress() * f;
-                        } else {
-                            photoViewer.C8 = photoViewer.Z7.getRightProgress() * f;
-                        }
-                        photoViewer.c8 = -1L;
+            case 6:
+                super.draw(canvas);
+                vta vtaVar = (vta) this.b;
+                jh1 jh1Var = vtaVar.c;
+                if (jh1Var.g <= 1.0f) {
+                    SessionsActivity sessionsActivity = vtaVar.f;
+                    if (sessionsActivity.Z && sessionsActivity.a0) {
+                        RectF rectF2 = cn.P;
+                        rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                        jh1Var.f = getMeasuredWidth();
+                        jh1Var.a(cn.M(8.0f), canvas, rectF2, null);
+                        invalidate();
                         return;
                     }
                     return;
                 }
                 return;
-            }
-            float progress = photoViewer.Z7.getProgress();
-            photoViewer.D8 = progress;
-            photoViewer.C8 = photoViewer.p8 * 1000.0f * progress;
+            default:
+                super.draw(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 5:
+                super.onAttachedToWindow();
+                j38.e().b((l03) this.b, 269);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 5:
+                super.onDetachedFromWindow();
+                j38.e().n((l03) this.b, 269);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.onDraw(canvas);
+                jh1 jh1Var = (jh1) this.b;
+                if (jh1Var == null) {
+                    jh1Var = new jh1();
+                    this.b = jh1Var;
+                    jh1Var.k = false;
+                    jh1Var.m = 2.0f;
+                }
+                jh1Var.f = getMeasuredWidth();
+                RectF rectF = cn.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                ((jh1) this.b).a(cn.M(22.0f), canvas, rectF, null);
+                invalidate();
+                return;
+            case 7:
+                super.onDraw(canvas);
+                Paint paint = (Paint) this.b;
+                paint.setColor(getCurrentTextColor());
+                RectF rectF2 = cn.P;
+                rectF2.set(cn.M(1.0f), cn.M(1.0f), getMeasuredWidth() - cn.M(1.0f), getMeasuredHeight() - cn.M(1.0f));
+                canvas.drawRoundRect(rectF2, cn.M(4.0f), cn.M(4.0f), paint);
+                return;
+            case 10:
+                ved vedVar = (ved) this.b;
+                float f = vedVar.l0.f(false, vedVar.j0);
+                TextPaint paint2 = getPaint();
+                Objects.requireNonNull(paint2);
+                vedVar.c(f, new if1(paint2, (byte) 3), new a9d(this, canvas, (byte) 14));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 9:
+                super.onLayout(z, i, i2, i3, i4);
+                if (z) {
+                    ((r7d) this.b).y();
+                    return;
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                i01 i01Var = (i01) this.b;
+                if (i01Var.T) {
+                    int measuredHeight = getMeasuredHeight();
+                    ViewGroup viewGroup = i01Var.Q;
+                    if (viewGroup != null) {
+                        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).topMargin = measuredHeight;
+                        return;
+                    } else if (i01Var.b != null) {
+                        for (int i3 = 1; i3 < i01Var.b.getChildCount(); i3++) {
+                            View childAt = i01Var.b.getChildAt(i3);
+                            if (childAt instanceof c01) {
+                                ((ViewGroup.MarginLayoutParams) childAt.getLayoutParams()).topMargin = measuredHeight;
+                                measuredHeight = cn.M(48.0f) + measuredHeight;
+                            }
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                super.onMeasure(i, i2);
+                b(getMeasuredWidth());
+                return;
+            case 8:
+                super.onMeasure(i, i2);
+                if (xo6.a0) {
+                    ((soc) this.b).b.setPivotX(getMeasuredWidth());
+                    return;
+                }
+                return;
+            case 11:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((thd) this.b).b0));
+                return;
+            case 12:
+                super.onMeasure(i, i2);
+                ((ild) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 3:
+                super.onSizeChanged(i, i2, i3, i4);
+                ((FragmentContextView) this.b).R.f = getWidth();
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (Math.abs(((ym5) this.b).R.getAlpha() - 1.0f) > 0.001f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(charSequence, bufferType);
+                ((a52) this.b).E(true);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                if (i != 0) {
+                    b(0);
+                    ((FragmentContextView) this.b).Q = 0;
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
+    }
+
+    public a01(Activity activity, Paint paint) {
+        super(activity);
+        this.a = (byte) 7;
+        this.b = paint;
+    }
+
+    public a01(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

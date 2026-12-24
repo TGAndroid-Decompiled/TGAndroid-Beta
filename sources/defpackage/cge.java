@@ -1,17 +1,7 @@
 package defpackage;
-public final class cge implements m08 {
-    public static final cge a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
+public final class cge extends ku7 implements kyb {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final pg4[] a() {
+        return new pg4[]{pa8.c};
     }
 }

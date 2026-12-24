@@ -1,27 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class fbd extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class fbd extends View {
+    public final byte a;
+    public final hbd b;
 
-    public final String a() {
-        boolean a = gbd.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return nu9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    public fbd(hbd hbdVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = hbdVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        int i = -1;
+        hbd hbdVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = cn.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!hbdVar.m0) {
+                    i = hbdVar.n0;
+                }
+                hbdVar.j(canvas, rectF, i, 1.0f);
+                return;
+            default:
+                RectF rectF2 = cn.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!hbdVar.m0) {
+                    i = hbdVar.n0;
+                }
+                hbdVar.e(canvas, rectF2, i, 1.0f);
+                return;
+        }
     }
 }

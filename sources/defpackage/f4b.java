@@ -1,29 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class f4b implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+public final class f4b implements RequestDelegate {
     public final byte a;
-    public final o6b b;
-    public final TLRPC.TL_payments_paymentResult c;
+    public final Object b;
+    public final Object c;
 
-    public f4b(o6b o6bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+    public f4b(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = o6bVar;
-        this.c = tL_payments_paymentResult;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        o6b o6bVar = this.b;
-        switch (b) {
-            case 0:
-                pk7.u1(o6bVar.a).b4(tL_payments_paymentResult.updates, false);
-                return;
-            default:
-                pk7.u1(o6bVar.a).b4(tL_payments_paymentResult.updates, false);
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r12, org.telegram.tgnet.TLRPC.TL_error r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f4b.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

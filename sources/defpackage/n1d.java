@@ -1,14 +1,12 @@
 package defpackage;
+public interface n1d {
+    void a(long j);
 
-import java.util.ArrayList;
-public final class n1d {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
-    public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+    void c(v0d v0dVar);
+
+    void g(int i, int i2);
+
+    void i(long j, boolean z);
+
+    void k(float f);
 }

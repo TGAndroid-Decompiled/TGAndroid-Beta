@@ -1,49 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nk5 implements l6a {
-    public final ok5 a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class nk5 extends cv8 {
+    public final yl5 T;
 
-    public nk5(ok5 ok5Var) {
-        this.a = ok5Var;
+    public nk5(yl5 yl5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = yl5Var;
     }
 
     @Override
-    public final boolean M1(int i) {
-        return true;
-    }
-
-    @Override
-    public final kp6 N0() {
-        return this.a.x.U1;
-    }
-
-    @Override
-    public final kp6 m1() {
-        return null;
-    }
-
-    @Override
-    public final void q(int i) {
-        ok5 ok5Var = this.a;
-        pk5 pk5Var = ok5Var.x;
-        if (i >= 0 && i == ok5Var.n && !ok5Var.h) {
-            boolean z = true;
-            int i2 = ok5Var.f - 1;
-            if (pk5Var.p1.getVisibility() != 0) {
-                z = false;
-            }
-            ok5Var.f();
-            if (ok5Var.f > i2) {
-                pk5Var.F0(i2);
-            }
-            if (!ok5Var.d.e() && pk5Var.j1.Z0()) {
-                pk5Var.p1.e(false, z);
-            }
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        yl5 yl5Var = this.T;
+        vj5 vj5Var = yl5Var.k1;
+        xj5 xj5Var = yl5Var.r4;
+        if (f > 0.0f) {
+            float x = yl5Var.b.getX() + xj5Var.getX();
+            float y = yl5Var.b.getY() + xj5Var.getY();
+            RectF rectF = cn.P;
+            rectF.set(x, y, vj5Var.getMeasuredWidth() + x, vj5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            xj5Var.draw(canvas);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void k2(ArrayList arrayList) {
+    public final void f() {
+        vj5 vj5Var = this.T.k1;
+        super.f();
+        for (int i = 0; i < vj5Var.getChildCount(); i++) {
+            vj5Var.getChildAt(i).invalidate();
+        }
     }
 }

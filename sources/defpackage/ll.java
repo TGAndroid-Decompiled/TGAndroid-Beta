@@ -1,183 +1,161 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.URLSpan;
-import android.text.util.Linkify;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class ll implements upc {
-    public final SpannableStringBuilder a;
-    public final byte b;
-    public final boolean c;
-    public final boolean d;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+public final class ll implements tf4 {
+    public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
+    public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
+    public static final byte[] u;
+    public static final byte[] v;
+    public final byte[] a;
+    public final int b;
+    public final lv3 c;
+    public boolean d;
+    public long e;
+    public int f;
+    public int g;
+    public long h;
+    public int i;
+    public int j;
+    public long k;
+    public vf4 l;
+    public vmc m;
+    public vmc n;
+    public iha o;
+    public boolean p;
+    public long q;
+    public boolean r;
 
-    public ll(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
-        this.a = spannableStringBuilder;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+    static {
+        String str = ayc.a;
+        Charset charset = StandardCharsets.UTF_8;
+        u = "#!AMR\n".getBytes(charset);
+        v = "#!AMR-WB\n".getBytes(charset);
+    }
+
+    public ll(int i) {
+        this.b = (i & 2) != 0 ? i | 1 : i;
+        this.a = new byte[1];
+        this.i = -1;
+        lv3 lv3Var = new lv3();
+        this.c = lv3Var;
+        this.n = lv3Var;
     }
 
     @Override
-    public final Object run() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        SpannableStringBuilder spannableStringBuilder;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        boolean z4;
-        SpannableStringBuilder spannableStringBuilder2 = this.a;
-        String obj = spannableStringBuilder2.toString();
-        int i7 = 0;
-        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
-            if (!bm.T.matcher(obj).find()) {
-                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), URLSpan.class);
-                boolean z5 = true;
-                int length = uRLSpanArr.length - 1;
-                while (true) {
-                    z3 = this.d;
-                    if (length < 0) {
-                        break;
-                    }
-                    URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof elc) || z3) {
-                        spannableStringBuilder2.removeSpan(uRLSpan);
-                    }
-                    length--;
-                }
-                ArrayList arrayList = new ArrayList();
-                boolean z6 = this.c;
-                int i8 = 4;
-                if (!z6 && (this.b & 4) != 0) {
-                    Linkify.addLinks(spannableStringBuilder2, 4);
-                }
-                Pattern pattern = ae6.a;
-                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
-                cl clVar = bm.d0;
-                if (TextUtils.indexOf((CharSequence) spannableStringBuilder2, (char) 9472) >= 0) {
-                    spannableStringBuilder = new SpannableStringBuilder(spannableStringBuilder2.toString().replace((char) 9472, ' '));
-                } else {
-                    spannableStringBuilder = spannableStringBuilder2;
-                }
-                if (!TextUtils.isEmpty(spannableStringBuilder) && TextUtils.lastIndexOf(spannableStringBuilder, '_') == spannableStringBuilder.length() - 1) {
-                    spannableStringBuilder = new SpannableStringBuilder(spannableStringBuilder.toString()).replace(spannableStringBuilder.length() - 1, spannableStringBuilder.length(), (CharSequence) "a");
-                }
-                Matcher matcher = pattern.matcher(spannableStringBuilder);
-                while (matcher.find()) {
-                    int start = matcher.start();
-                    int end = matcher.end();
-                    if (clVar != null && !clVar.acceptMatch(spannableStringBuilder, start, end)) {
-                        i5 = i7;
-                        z4 = z5;
-                    } else {
-                        ?? obj2 = new Object();
-                        String group = matcher.group(i7);
-                        i5 = i7;
-                        while (true) {
-                            if (i7 < i8) {
-                                String str = strArr[i7];
-                                if (group.regionMatches(true, 0, str, 0, str.length())) {
-                                    String str2 = strArr[i7];
-                                    if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
-                                        group = strArr[i7] + group.substring(strArr[i7].length());
-                                    }
-                                    i6 = 1;
-                                } else {
-                                    i7++;
-                                    i8 = 4;
-                                }
-                            } else {
-                                i6 = i5;
-                                break;
-                            }
-                        }
-                        if (i6 == 0) {
-                            group = o40.l(new StringBuilder(), strArr[i5], group);
-                        }
-                        if (z6) {
-                            z4 = true;
-                            if (!s11.g(Uri.parse(group), true, null)) {
-                            }
-                        } else {
-                            z4 = true;
-                        }
-                        obj2.a = group;
-                        obj2.b = start;
-                        obj2.c = end;
-                        arrayList.add(obj2);
-                    }
-                    z5 = z4;
-                    i7 = i5;
-                    i8 = 4;
-                }
-                int i9 = i7;
-                boolean z7 = z5;
-                Collections.sort(arrayList, new wa((byte) 2));
-                int size = arrayList.size();
-                int i10 = i9;
-                while (i10 < size - 1) {
-                    yl ylVar = (yl) arrayList.get(i10);
-                    int i11 = i10 + 1;
-                    yl ylVar2 = (yl) arrayList.get(i11);
-                    int i12 = ylVar.b;
-                    int i13 = ylVar2.b;
-                    if (i12 <= i13 && (i = ylVar.c) > i13) {
-                        int i14 = ylVar2.c;
-                        if (i14 <= i || (i3 = i - i12) > (i4 = i14 - i13)) {
-                            i2 = i11;
-                        } else if (i3 < i4) {
-                            i2 = i10;
-                        } else {
-                            i2 = -1;
-                        }
-                        if (i2 != -1) {
-                            arrayList.remove(i2);
-                            size--;
-                        }
-                    }
-                    i10 = i11;
-                }
-                z = i9;
-                if (arrayList.size() != 0) {
-                    int size2 = arrayList.size();
-                    for (int i15 = i9; i15 < size2; i15++) {
-                        yl ylVar3 = (yl) arrayList.get(i15);
-                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder2.getSpans(ylVar3.b, ylVar3.c, URLSpan.class);
-                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
-                            for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
-                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
-                                spannableStringBuilder2.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof elc) || z3) {
-                                    spannableStringBuilder2.removeSpan(uRLSpan2);
-                                }
-                            }
-                        }
-                        String str3 = ylVar3.a;
-                        if (str3 != null) {
-                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
-                        }
-                        if (!s11.l(str3)) {
-                            spannableStringBuilder2.setSpan(new URLSpan(str3), ylVar3.b, ylVar3.c, 33);
-                        }
-                    }
-                    z2 = z7;
-                    return Boolean.valueOf(z2);
-                }
-                z2 = z;
-                return Boolean.valueOf(z2);
+    public final int b(defpackage.uf4 r28, defpackage.w41 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll.b(uf4, w41):int");
+    }
+
+    @Override
+    public final boolean c(uf4 uf4Var) {
+        return h((xg3) uf4Var);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        long n0;
+        this.e = 0L;
+        this.f = 0;
+        this.g = 0;
+        this.q = j2;
+        iha ihaVar = this.o;
+        if (ihaVar instanceof z16) {
+            z16 z16Var = (z16) ihaVar;
+            re reVar = z16Var.b;
+            if (reVar.b == 0) {
+                n0 = -9223372036854775807L;
+            } else {
+                n0 = reVar.n0(ayc.c(z16Var.a, j));
             }
+            this.k = n0;
+            if (Math.abs(this.q - n0) < 20000) {
+                return;
+            }
+            this.p = true;
+            this.n = this.c;
+        } else if (j != 0 && (ihaVar instanceof hy2)) {
+            hy2 hy2Var = (hy2) ihaVar;
+            this.k = ((Math.max(0L, j - hy2Var.b) << 3) * 1000000) / hy2Var.e;
+        } else {
+            this.k = 0L;
         }
-        z = 0;
-        z2 = z;
-        return Boolean.valueOf(z2);
+    }
+
+    @Override
+    public final List e() {
+        bw4 bw4Var = b16.b;
+        return zq9.e;
+    }
+
+    @Override
+    public final void f(vf4 vf4Var) {
+        this.l = vf4Var;
+        vmc n1 = vf4Var.n1(0, 1);
+        this.m = n1;
+        this.n = n1;
+        vf4Var.a0();
+    }
+
+    public final int g(xg3 xg3Var) {
+        String str;
+        boolean z;
+        xg3Var.f = 0;
+        byte[] bArr = this.a;
+        xg3Var.h(bArr, 0, 1, false);
+        byte b = bArr[0];
+        if ((b & 131) <= 0) {
+            int i = (b >> 3) & 15;
+            if (i >= 0 && i <= 15 && (!(z = this.d) ? i < 12 || i > 14 : i < 10 || i > 13)) {
+                if (z) {
+                    return t[i];
+                }
+                return s[i];
+            }
+            StringBuilder sb = new StringBuilder("Illegal AMR ");
+            if (this.d) {
+                str = "WB";
+            } else {
+                str = "NB";
+            }
+            sb.append(str);
+            sb.append(" frame type ");
+            sb.append(i);
+            throw bf8.a(sb.toString(), null);
+        }
+        throw bf8.a("Invalid padding bits for frame header " + ((int) b), null);
+    }
+
+    public final boolean h(xg3 xg3Var) {
+        xg3Var.f = 0;
+        byte[] bArr = u;
+        byte[] bArr2 = new byte[bArr.length];
+        xg3Var.h(bArr2, 0, bArr.length, false);
+        if (Arrays.equals(bArr2, bArr)) {
+            this.d = false;
+            xg3Var.i(bArr.length, false);
+            return true;
+        }
+        xg3Var.f = 0;
+        byte[] bArr3 = v;
+        byte[] bArr4 = new byte[bArr3.length];
+        xg3Var.h(bArr4, 0, bArr3.length, false);
+        if (!Arrays.equals(bArr4, bArr3)) {
+            return false;
+        }
+        this.d = true;
+        xg3Var.i(bArr3.length, false);
+        return true;
+    }
+
+    @Override
+    public final tf4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class q9f implements m08 {
-    public static final q9f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class q9f {
+    public static void a(ye4 ye4Var, zq9 zq9Var, String str, String str2) {
+        ye4Var.a.d(zq9Var);
+        if (str != null) {
+            ye4Var.g = str;
         }
-        throw new ClassCastException();
+        if (str2 != null) {
+            ye4Var.n = str2;
+        }
     }
 }

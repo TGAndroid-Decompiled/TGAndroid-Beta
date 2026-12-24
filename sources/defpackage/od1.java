@@ -1,30 +1,12 @@
 package defpackage;
+public interface od1 {
+    void C(String str);
 
-import android.text.TextPaint;
-public final class od1 implements e5d {
-    public final byte a;
-    public final TextPaint b;
+    void K0(bw7 bw7Var);
 
-    public od1(TextPaint textPaint, byte b) {
-        this.a = b;
-        this.b = textPaint;
-    }
+    boolean L(String str, hd1 hd1Var);
 
-    public final float a(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-            case 0:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-            case 1:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-            default:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-        }
-    }
+    void onDismiss();
 
-    @Override
-    public final void c(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
-    }
+    String w0();
 }

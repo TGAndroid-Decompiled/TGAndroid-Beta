@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class dse {
-    public static final int a = 0;
+public final class dse implements y68 {
+    public static final dse a = new Object();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

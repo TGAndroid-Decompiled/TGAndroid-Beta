@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ug0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xg0 b;
+import java.util.regex.Pattern;
+public final class ug0 extends k26 {
+    public static final Pattern e = fz6.m;
 
-    public ug0(xg0 xg0Var, byte b) {
-        this.a = b;
-        this.b = xg0Var;
+    @Override
+    public final lw6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        fz6 fz6Var = this.a;
+        fz6Var.g = i;
+        if (fz6Var.d() == '\n') {
+            q94 q94Var = new q94((byte) 1);
+            this.d++;
+            return q94Var;
+        }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                a5c a5cVar = new a5c(str2.substring(i3, i3 + 1));
+                this.d++;
+                return a5cVar;
+            }
+        }
+        return e("\\");
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xg0 xg0Var = this.b;
-        switch (b) {
-            case 0:
-                xg0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg0Var.I = true;
-                xg0Var.invalidate();
-                return;
-            case 1:
-                xg0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg0Var.I = true;
-                xg0Var.invalidate();
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xg0Var.w0 = floatValue;
-                xg0Var.u0.setAlpha(floatValue);
-                xg0Var.invalidate();
-                return;
-        }
+    public final char c() {
+        return '\\';
     }
 }

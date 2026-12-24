@@ -1,26 +1,98 @@
 package defpackage;
-public final class qf implements Runnable {
-    public final byte a;
-    public final cqc b;
-    public final long c;
 
-    public qf(cqc cqcVar, long j, byte b) {
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import org.telegram.tgnet.TLRPC;
+public final class qf implements we, Continuation, bq7 {
+    public final byte a;
+    public final Runnable b;
+
+    public qf(Runnable runnable, byte b) {
         this.a = b;
-        this.b = cqcVar;
-        this.c = j;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
-        long j = this.c;
-        cqc cqcVar = this.b;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 9:
+                runnable.run();
+                return true;
+            case 10:
+                runnable.run();
+                return true;
+            case 11:
+                runnable.run();
+                return true;
+            case 12:
+                runnable.run();
+                return true;
+            case 13:
+                runnable.run();
+                return true;
+            default:
+                runnable.run();
+                return true;
+        }
+    }
+
+    @Override
+    public final Object then(Task task) {
+        this.b.run();
+        return Tasks.forResult(null);
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                cqcVar.a(Long.valueOf(j));
+                runnable.run();
                 return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                efVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 4:
+                runnable.run();
+                return;
+            case 5:
+                runnable.run();
+                return;
+            case 6:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
             default:
-                cqcVar.a(Long.valueOf(j));
+                runnable.run();
+                return;
+            case 7:
+                runnable.run();
+                return;
+            case 8:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 15:
+                runnable.run();
                 return;
         }
     }

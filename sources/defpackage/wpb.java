@@ -1,28 +1,33 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class wpb extends Exception {
-    public final String a;
+import android.view.ViewTreeObserver;
+import android.widget.TextView;
+public final class wpb implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final TextView a;
+    public final zvb b;
+    public final TextView c;
+    public final ew9 d;
 
-    public wpb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
+    public wpb(ew9 ew9Var, TextView textView, zvb zvbVar, TextView textView2) {
+        this.d = ew9Var;
+        this.a = textView;
+        this.b = zvbVar;
+        this.c = textView2;
     }
 
     @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = o40.j("; request-id: ", str2);
-        } else {
-            str = "";
+    public final void onGlobalLayout() {
+        int[] iArr = new int[2];
+        TextView textView = this.a;
+        textView.getLocationOnScreen(iArr);
+        int M = cn.M(24.0f) + iArr[1];
+        int measuredHeight = this.b.getMeasuredHeight();
+        ew9 ew9Var = this.d;
+        if (M > measuredHeight) {
+            textView.setLayoutParams(mgf.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(mgf.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            ew9Var.requestLayout();
         }
-        return o40.l(new StringBuilder(), super.toString(), str);
-    }
-
-    public wpb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+        ew9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 }

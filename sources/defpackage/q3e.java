@@ -1,6 +1,5 @@
 package defpackage;
-public @interface q3e {
-    int zza();
-
-    k3e zzb() default k3e.a;
+public abstract class q3e {
+    public static final tu7 a = new tu7(null, null, null);
+    public static tu7 b;
 }

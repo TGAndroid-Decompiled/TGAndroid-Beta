@@ -1,23 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class y06 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final g16 U;
+import java.io.Serializable;
+public final class y06 implements Serializable {
+    public static final y06 c = new y06(new int[0], 0);
+    public final int[] a;
+    public final int b;
 
-    public y06(g16 g16Var, Context context, k0c k0cVar, int i) {
-        super(2131232597, i, k0cVar, context);
-        this.U = g16Var;
+    public y06(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        g16 g16Var = this.U;
-        if (this == g16Var.H && (i3 = g16Var.p0) > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+    public static y06 c(int... iArr) {
+        boolean z;
+        if (iArr.length <= 2147483646) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.onMeasure(i, i2);
+        alf.e("the total number of elements must fit in an int", z);
+        int length = iArr.length + 1;
+        int[] iArr2 = new int[length];
+        iArr2[0] = 0;
+        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
+        return new y06(iArr2, length);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < this.b) {
+                if (this.a[i2] == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 < 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int b(int i) {
+        alf.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof y06) {
+                y06 y06Var = (y06) obj;
+                int i = y06Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (b(i3) == y06Var.b(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(iArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

@@ -1,113 +1,314 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class t0d extends in5 {
-    public final byte l1 = 1;
-    public final Object m1;
-    public final Object n1;
+import android.text.TextPaint;
+public final class t0d extends Drawable {
+    public static final int[] r = {10, 7, 26, 16, 10, 25};
+    public final Paint a;
+    public final TextPaint b;
+    private Path c;
+    public boolean d;
+    public final boolean e;
+    private Path f;
+    public int g;
+    public float h;
+    public float i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public long m;
+    public s0d n;
+    public long o;
+    public String p;
+    public float q;
 
-    public t0d(Activity activity) {
-        super(activity, 3);
+    public t0d(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.c = new Path();
+        this.q = 1.0f;
+        this.e = z;
+        paint.setColor(-1);
+        textPaint.setColor(-1);
+        textPaint.setTextSize(cn.M(12.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        this.c.reset();
+        int i = 0;
+        while (true) {
+            Path path = this.c;
+            if (i < 3) {
+                int[] iArr = r;
+                int i2 = i << 1;
+                if (i == 0) {
+                    path.moveTo(cn.M(iArr[i2]), cn.M(iArr[i2 + 1]));
+                } else {
+                    path.lineTo(cn.M(iArr[i2]), cn.M(iArr[i2 + 1]));
+                }
+                i++;
+            } else {
+                path.close();
+                return;
+            }
+        }
+    }
+
+    public final void a() {
+        s0d s0dVar = this.n;
+        if (s0dVar != null) {
+            s0dVar.invalidate();
+        } else {
+            invalidateSelf();
+        }
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = this.d;
+        if (z2 == z && this.h >= 1.0f && this.k) {
+            return;
+        }
+        if (z2 != z) {
+            this.o = 0L;
+            this.p = null;
+        }
+        this.d = z;
+        this.j = true;
+        this.h = 0.0f;
+        invalidateSelf();
+    }
+
+    public final void c(boolean z) {
+        if (this.k != z) {
+            this.k = z;
+            this.p = null;
+            this.o = 0L;
+            this.h = 0.0f;
+        }
+    }
+
+    public final void d(boolean z) {
+        this.l = z;
+        a();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int w;
         int i;
         int i2;
-        this.m1 = new cd9[2];
-        this.n1 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i3 = 0; i3 < 2; i3++) {
-            cd9[] cd9VarArr = (cd9[]) this.m1;
-            if (i3 == 0) {
-                i = 2131624290;
+        int i3;
+        int i4;
+        Rect bounds = getBounds();
+        int width = ((bounds.width() - cn.M(32.0f)) / 2) + bounds.left;
+        int height = ((bounds.height() - cn.M(32.0f)) / 2) + bounds.top;
+        if (this.d) {
+            w = dg9.f(16.0f, bounds.width() / 4, width);
+        } else {
+            w = dg9.w(16.0f, bounds.width() / 4, width);
+        }
+        canvas.save();
+        if (this.e) {
+            Path path = this.f;
+            if (path == null) {
+                path = new Path();
+                this.f = path;
+            }
+            int i5 = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
+            if (this.g != i5) {
+                path.reset();
+                RectF rectF = cn.P;
+                rectF.set(bounds);
+                this.f.addOval(rectF, Path.Direction.CCW);
+                this.g = i5;
+            }
+            canvas.clipPath(this.f);
+        } else {
+            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        }
+        boolean z = this.k;
+        TextPaint textPaint = this.b;
+        Paint paint = this.a;
+        if (!z) {
+            paint.setAlpha((int) (this.i * 80.0f));
+            textPaint.setAlpha((int) (this.i * 255.0f));
+        } else {
+            float f = this.h;
+            if (f <= 0.7f) {
+                paint.setAlpha((int) (Math.min(1.0f, f / 0.3f) * 80.0f));
+                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
             } else {
-                i = 2131624289;
+                paint.setAlpha((int) ((1.0f - ((f - 0.7f) / 0.3f)) * 80.0f));
+                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
             }
-            cd9VarArr[i3] = new cd9(i, bm.M(24.0f), bm.M(24.0f));
-            ((cd9[]) this.m1)[i3].setCallback(this);
-            if (i3 > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
+        }
+        int max = Math.max(bounds.width(), bounds.height()) / 4;
+        int i6 = 1;
+        if (this.d) {
+            i = -1;
+        } else {
+            i = 1;
+        }
+        canvas.drawCircle((max * i) + w, cn.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
+        canvas.restore();
+        String str = this.p;
+        if (str != null) {
+            int M = cn.M(32.0f);
+            if (this.d) {
+                i6 = -1;
             }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new ej2(((cd9[]) this.m1)[i3]), length, spannableStringBuilder.length(), 33);
-            if (i3 == 0) {
-                i2 = 2131748970;
+            canvas.drawText(str, (M * i6) + w, cn.M(15.0f) + cn.M(32.0f) + height, textPaint);
+        }
+        canvas.save();
+        float f2 = this.q;
+        float f3 = w;
+        float f4 = height;
+        canvas.scale(f2, f2, f3, (cn.M(32.0f) / 2.0f) + f4);
+        if (this.d) {
+            canvas.rotate(180.0f, f3, (cn.M(32.0f) / 2) + height);
+        }
+        canvas.translate(f3, f4);
+        float f5 = this.h;
+        if (f5 <= 0.6f) {
+            if (f5 < 0.4f) {
+                i4 = Math.min(255, (int) ((f5 * 255.0f) / 0.2f));
             } else {
-                i2 = 2131748971;
+                i4 = (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
             }
-            spannableStringBuilder.append((CharSequence) wi6.M0(i2, null));
+            if (!this.k) {
+                i4 = (int) (i4 * this.i);
+            }
+            paint.setAlpha(i4);
+            canvas.drawPath(this.c, paint);
         }
-        u(spannableStringBuilder);
-    }
-
-    @Override
-    public final void c(Canvas canvas, float f) {
-        switch (this.l1) {
-            case 0:
-                Paint paint = (Paint) this.m1;
-                dxc dxcVar = (dxc) this.n1;
-                paint.setShader(dxcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), dxcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (dxcVar.e) {
-                    paint.setShader(((Paint) dxcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+        canvas.translate(cn.M(18.0f), 0.0f);
+        float f6 = this.h;
+        if (f6 >= 0.2f && f6 <= 0.8f) {
+            float f7 = f6 - 0.2f;
+            if (f7 < 0.4f) {
+                i3 = Math.min(255, (int) ((f7 * 255.0f) / 0.2f));
+            } else {
+                i3 = (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i3 = (int) (i3 * this.i);
+            }
+            paint.setAlpha(i3);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(cn.M(18.0f), 0.0f);
+        float f8 = this.h;
+        if (f8 >= 0.4f && f8 <= 1.0f) {
+            float f9 = f8 - 0.4f;
+            if (f9 < 0.4f) {
+                i2 = Math.min(255, (int) ((f9 * 255.0f) / 0.2f));
+            } else {
+                i2 = (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i2 = (int) (i2 * this.i);
+            }
+            paint.setAlpha(i2);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.restore();
+        if (this.j) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.m;
+            if (j > 17) {
+                j = 17;
+            }
+            this.m = currentTimeMillis;
+            float f10 = this.h;
+            if (f10 < 1.0f) {
+                float f11 = (((float) j) / 800.0f) + f10;
+                this.h = f11;
+                if (!this.k) {
+                    if (f11 >= 1.0f) {
+                        if (this.l) {
+                            this.h = 0.0f;
+                        } else {
+                            this.h = 1.0f;
+                        }
+                    }
+                } else if (f11 >= 1.0f) {
+                    this.h = 0.0f;
+                    this.j = false;
+                    this.o = 0L;
+                    this.p = null;
                 }
-                canvas.restore();
-                return;
-            default:
-                super.c(canvas, f);
-                return;
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.l1) {
-            case 0:
-                ((dxc) this.n1).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.l1) {
-            case 1:
-                cd9[] cd9VarArr = (cd9[]) this.m1;
-                if ((cd9VarArr != null && (drawable == cd9VarArr[0] || drawable == cd9VarArr[1])) || super.verifyDrawable(drawable)) {
-                    return true;
+                a();
+            }
+            if (!this.k) {
+                boolean z2 = this.l;
+                float f12 = this.i;
+                if (z2) {
+                    if (f12 != 1.0f) {
+                        this.i = f12 + 0.10666667f;
+                        a();
+                    }
+                } else if (f12 != 0.0f) {
+                    this.i = f12 - 0.10666667f;
+                    a();
                 }
-                return false;
-            default:
-                return super.verifyDrawable(drawable);
+                float f13 = this.i;
+                if (f13 < 0.0f) {
+                    this.i = 0.0f;
+                } else if (f13 > 1.0f) {
+                    this.i = 1.0f;
+                }
+            }
         }
     }
 
-    public t0d(Activity activity, int i, dxc dxcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.m1 = paint;
-        this.n1 = dxcVar;
-        dxcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+    public final void e(long j) {
+        this.o = j;
+        if (j >= 1000) {
+            this.p = xo6.G((int) (j / 1000), "Seconds", new Object[0]);
+        } else {
+            this.p = null;
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return cn.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return cn.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

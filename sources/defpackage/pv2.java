@@ -1,38 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class pv2 implements Runnable {
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class pv2 implements ne9 {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final int d;
+    public final Object b;
+    public final Object c;
 
-    public pv2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public pv2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                return;
+                yu2 yu2Var = (yu2) obj;
+                return yu2Var.f.w(new rq2(yu2Var, (qv2) obj2));
             case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                return;
+                return new fs5((Context) obj2, (String) obj);
             default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                return;
+                hr4 hr4Var = (hr4) obj2;
+                Context context = (Context) obj;
+                String d = hr4Var.d();
+                uf9 uf9Var = (uf9) hr4Var.d.a(uf9.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = gk0.d(context);
+                    } else {
+                        context = null;
+                    }
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-    }
-
-    public pv2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
     }
 }

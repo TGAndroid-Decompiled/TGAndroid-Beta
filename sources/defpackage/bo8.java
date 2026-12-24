@@ -1,79 +1,65 @@
 package defpackage;
-
-import android.webkit.JavascriptInterface;
 public final class bo8 {
-    public final ym8 a;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
 
-    public bo8(ym8 ym8Var) {
-        this.a = ym8Var;
-    }
-
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        bm.g3(new cm7(this, Integer.parseInt(str), (byte) 10));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        bm.g3(new zn8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        ym8 ym8Var = this.a;
-        ym8Var.I = i * 1000;
-        String str = ym8Var.s;
-        if (str != null) {
-            ym8Var.g(str);
-            ym8Var.s = null;
-        }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        boolean z;
-        int i;
-        int parseInt = Integer.parseInt(str);
-        ym8 ym8Var = this.a;
-        boolean z2 = ym8Var.H;
+    public final String a(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(20);
+        boolean z = false;
+        int i = 0;
+        boolean z2 = false;
         boolean z3 = false;
-        if (parseInt != 1 && parseInt != 3) {
-            z = false;
-        } else {
-            z = true;
-        }
-        ym8Var.H = z;
-        ym8Var.a(z2);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt != 2) {
-                    if (parseInt != 3) {
-                        i = 1;
+        for (int i2 = 0; i2 < this.e.length(); i2++) {
+            char charAt = this.e.charAt(i2);
+            if (charAt != '#') {
+                if (charAt != '(') {
+                    if (charAt != 'c') {
+                        if (charAt == 'n') {
+                            if (str3 != null) {
+                                sb.append(str3);
+                            }
+                            z2 = true;
+                        }
+                    } else {
+                        if (str2 != null) {
+                            sb.append(str2);
+                        }
+                        z = true;
                     }
-                } else {
-                    i = 3;
+                } else if (i < str.length()) {
+                    z3 = true;
                 }
-            } else {
-                i = 3;
+                if (charAt == ' ' && i2 > 0) {
+                    int i3 = i2 - 1;
+                    if (this.e.charAt(i3) == 'n') {
+                        if (str3 == null) {
+                        }
+                    }
+                    if (this.e.charAt(i3) == 'c' && str2 == null) {
+                    }
+                }
+                if (i < str.length() || (z3 && charAt == ')')) {
+                    sb.append(this.e.substring(i2, i2 + 1));
+                    if (charAt == ')') {
+                        z3 = false;
+                    }
+                }
+            } else if (i < str.length()) {
+                int i4 = i + 1;
+                sb.append(str.substring(i, i4));
+                i = i4;
+            } else if (z3) {
+                sb.append(" ");
             }
-            z3 = true;
-        } else {
-            i = 4;
         }
-        if (i == 3 && ym8Var.h.getVisibility() != 4) {
-            bm.h3(new zn8(this, (byte) 1), 300L);
+        if (str2 != null && !z) {
+            sb.insert(0, str2.concat(" "));
+        } else if (str3 != null && !z2) {
+            sb.insert(0, str3);
         }
-        bm.g3(new dz6(this, z3, i, (byte) 1));
+        return sb.toString();
     }
 }

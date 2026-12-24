@@ -1,318 +1,209 @@
 package defpackage;
 
 import android.content.Context;
+import android.net.Uri;
 import android.text.TextUtils;
-import android.util.Pair;
+import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.RandomAccess;
-public final class eg3 {
-    public static final h48 l = new vr2(new t23((byte) 4));
-    public y94 a;
-    public bd3 b;
-    public xy4 c;
-    public final Context d;
-    public final rof e;
-    public zf3 f;
-    public zf3 g;
-    public volatile Thread h;
-    public d0b i;
-    public z00 j;
-    public Boolean k;
+public final class eg3 implements mc3 {
+    public final Context a;
+    public final ArrayList b;
+    public final mc3 c;
+    public nj4 d;
+    public kz e;
+    public r03 f;
+    public mc3 h;
+    public qtc n;
+    public fc3 r;
+    public tk9 s;
+    public mc3 w;
 
-    public eg3(Context context, rof rofVar) {
-        Context context2;
-        zf3 zf3Var = zf3.F0;
-        if (context != null) {
-            context2 = context.getApplicationContext();
-        } else {
-            context2 = null;
-        }
-        this.d = context2;
-        this.e = rofVar;
-        if (zf3Var == null) {
-            zf3Var.getClass();
-            yf3 yf3Var = new yf3(zf3Var);
-            yf3Var.d(zf3Var);
-            zf3Var = new zf3(yf3Var);
-        }
-        this.f = zf3Var;
-        this.g = zf3Var;
-        this.j = z00.i;
-        if (zf3Var.A0 && context == null) {
-            rtd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+    public eg3(Context context, mc3 mc3Var) {
+        this.a = context.getApplicationContext();
+        mc3Var.getClass();
+        this.c = mc3Var;
+        this.b = new ArrayList();
+    }
+
+    public static void b(mc3 mc3Var, snc sncVar) {
+        if (mc3Var != null) {
+            mc3Var.addTransferListener(sncVar);
         }
     }
 
-    public static void a(xy4 xy4Var, zf3 zf3Var, z94[] z94VarArr) {
-        int i = xy4Var.a;
-        for (int i2 = 0; i2 < i; i2++) {
-            tec tecVar = ((tec[]) xy4Var.c)[i2];
-            Map map = (Map) zf3Var.D0.get(i2);
-            if (map != null && map.containsKey(tecVar)) {
-                Map map2 = (Map) zf3Var.D0.get(i2);
-                if (map2 != null && map2.get(tecVar) != null) {
-                    xhc.e();
-                    return;
-                }
-                z94VarArr[i2] = null;
-            }
-        }
-    }
-
-    public static void b(xy4 xy4Var, zf3 zf3Var, z94[] z94VarArr) {
-        for (int i = 0; i < xy4Var.a; i++) {
-            int i2 = ((int[]) xy4Var.b)[i];
-            if (zf3Var.E0.get(i) || zf3Var.I.contains(Integer.valueOf(i2))) {
-                z94VarArr[i] = null;
-            }
-        }
-    }
-
-    public static void c(xy4 xy4Var, zf3 zf3Var, z94[] z94VarArr) {
-        z94 z94Var;
-        int i = xy4Var.a;
-        tec[] tecVarArr = (tec[]) xy4Var.c;
-        HashMap hashMap = new HashMap();
-        for (int i2 = 0; i2 < i; i2++) {
-            d(tecVarArr[i2], zf3Var, hashMap);
-        }
-        d((tec) xy4Var.f, zf3Var, hashMap);
-        for (int i3 = 0; i3 < i; i3++) {
-            yec yecVar = (yec) hashMap.get(Integer.valueOf(((int[]) xy4Var.b)[i3]));
-            if (yecVar != null) {
-                sec secVar = yecVar.a;
-                lv5 lv5Var = yecVar.b;
-                if (!lv5Var.isEmpty() && tecVarArr[i3].b(secVar) != -1) {
-                    z94Var = new z94(secVar, p4f.e(lv5Var));
-                } else {
-                    z94Var = null;
-                }
-                z94VarArr[i3] = z94Var;
-            }
-        }
-    }
-
-    public static void d(tec tecVar, zf3 zf3Var, HashMap hashMap) {
-        for (int i = 0; i < tecVar.a; i++) {
-            yec yecVar = (yec) zf3Var.H.get(tecVar.a(i));
-            if (yecVar != null) {
-                sec secVar = yecVar.a;
-                yec yecVar2 = (yec) hashMap.get(Integer.valueOf(secVar.c));
-                if (yecVar2 == null || (yecVar2.b.isEmpty() && !yecVar.b.isEmpty())) {
-                    hashMap.put(Integer.valueOf(secVar.c), yecVar);
-                }
-            }
-        }
-    }
-
-    public static Pair e(z94[] z94VarArr, int i) {
-        for (int i2 = 0; i2 < z94VarArr.length; i2++) {
-            z94 z94Var = z94VarArr[i2];
-            if (z94Var != null && z94Var.a.c == i) {
-                return Pair.create(z94Var, Integer.valueOf(i2));
-            }
-        }
-        return null;
-    }
-
-    public static int f(is4 is4Var, gk9 gk9Var) {
-        for (int i = 0; i < gk9Var.d; i++) {
-            for (int i2 = 0; i2 < is4Var.c.size(); i2++) {
-                if (((z56) is4Var.c.get(i2)).b.equals(gk9Var.get(i))) {
-                    return i;
-                }
-            }
-        }
-        return Integer.MAX_VALUE;
-    }
-
-    public static int g(is4 is4Var, String str, boolean z) {
-        if (!TextUtils.isEmpty(str) && str.equals(is4Var.d)) {
-            return 4;
-        }
-        String h = h(str);
-        String h2 = h(is4Var.d);
-        if (h2 != null && h != null) {
-            if (!h2.startsWith(h) && !h.startsWith(h2)) {
-                String str2 = spc.a;
-                if (!h2.split("-", 2)[0].equals(h.split("-", 2)[0])) {
-                    return 0;
-                }
-                return 2;
-            }
-            return 3;
-        } else if (!z || h2 != null) {
-            return 0;
-        } else {
-            return 1;
-        }
-    }
-
-    public static String h(String str) {
-        if (!TextUtils.isEmpty(str) && !TextUtils.equals(str, "und")) {
-            return str;
-        }
-        return null;
-    }
-
-    public static boolean j(zf3 zf3Var, int i, is4 is4Var) {
-        boolean z;
-        boolean z2;
-        if ((i & 3584) == 0) {
-            return false;
-        }
-        zec zecVar = zf3Var.w;
-        if (zecVar.c && (i & 2048) == 0) {
-            return false;
-        }
-        if (zecVar.b) {
-            if (is4Var.R == 0 && is4Var.S == 0) {
-                z = false;
+    public final void a(mc3 mc3Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                mc3Var.addTransferListener((snc) arrayList.get(i));
+                i++;
             } else {
-                z = true;
-            }
-            if ((i & 1024) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z && !z2) {
-                return false;
+                return;
             }
         }
-        return true;
     }
 
-    public static z94 k(tec tecVar, int[][] iArr, zf3 zf3Var) {
-        if (zf3Var.w.a != 2) {
-            int i = 0;
-            sec secVar = null;
-            xf3 xf3Var = null;
-            for (int i2 = 0; i2 < tecVar.a; i2++) {
-                sec a = tecVar.a(i2);
-                int[] iArr2 = iArr[i2];
-                for (int i3 = 0; i3 < a.a; i3++) {
-                    if (j47.c(iArr2[i3], zf3Var.B0)) {
-                        xf3 xf3Var2 = new xf3(a.d[i3], iArr2[i3]);
-                        if (xf3Var != null) {
-                            if (yr2.a.c(xf3Var2.b, xf3Var.b).c(xf3Var2.a, xf3Var.a).e() <= 0) {
-                            }
-                        }
-                        secVar = a;
-                        i = i3;
-                        xf3Var = xf3Var2;
-                    }
-                }
-            }
-            if (secVar != null) {
-                return new z94(secVar, i);
-            }
-        }
-        return null;
+    @Override
+    public final void addTransferListener(snc sncVar) {
+        sncVar.getClass();
+        this.c.addTransferListener(sncVar);
+        this.b.add(sncVar);
+        b(this.d, sncVar);
+        b(this.e, sncVar);
+        b(this.f, sncVar);
+        b(this.h, sncVar);
+        b(this.n, sncVar);
+        b(this.r, sncVar);
+        b(this.s, sncVar);
     }
 
-    public static Pair l(int i, xy4 xy4Var, int[][][] iArr, bg3 bg3Var, Comparator comparator) {
-        int i2;
-        RandomAccess randomAccess;
-        xy4 xy4Var2 = xy4Var;
-        ArrayList arrayList = new ArrayList();
-        int i3 = xy4Var2.a;
-        int i4 = 0;
-        while (i4 < i3) {
-            if (i == ((int[]) xy4Var2.b)[i4]) {
-                tec tecVar = ((tec[]) xy4Var2.c)[i4];
-                for (int i5 = 0; i5 < tecVar.a; i5++) {
-                    sec a = tecVar.a(i5);
-                    gk9 k = bg3Var.k(i4, a, iArr[i4][i5]);
-                    int i6 = a.a;
-                    boolean[] zArr = new boolean[i6];
-                    int i7 = 0;
-                    while (i7 < i6) {
-                        cg3 cg3Var = (cg3) k.get(i7);
-                        int a2 = cg3Var.a();
-                        if (!zArr[i7] && a2 != 0) {
-                            if (a2 == 1) {
-                                randomAccess = lv5.u(cg3Var);
-                            } else {
-                                ArrayList arrayList2 = new ArrayList();
-                                arrayList2.add(cg3Var);
-                                int i8 = i7 + 1;
-                                while (i8 < i6) {
-                                    cg3 cg3Var2 = (cg3) k.get(i8);
-                                    int i9 = i3;
-                                    if (cg3Var2.a() == 2 && cg3Var.b(cg3Var2)) {
-                                        arrayList2.add(cg3Var2);
-                                        zArr[i8] = true;
-                                    }
-                                    i8++;
-                                    i3 = i9;
-                                }
-                                randomAccess = arrayList2;
-                            }
-                            i2 = i3;
-                            arrayList.add(randomAccess);
-                        } else {
-                            i2 = i3;
-                        }
-                        i7++;
-                        i3 = i2;
-                    }
-                }
+    @Override
+    public final void close() {
+        mc3 mc3Var = this.w;
+        if (mc3Var != null) {
+            try {
+                mc3Var.close();
+            } finally {
+                this.w = null;
             }
-            i4++;
-            xy4Var2 = xy4Var;
-            i3 = i3;
         }
-        if (arrayList.isEmpty()) {
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        mc3 mc3Var = this.w;
+        if (mc3Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return mc3Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        mc3 mc3Var = this.w;
+        if (mc3Var == null) {
             return null;
         }
-        List list = (List) Collections.max(arrayList, comparator);
-        int[] iArr2 = new int[list.size()];
-        for (int i10 = 0; i10 < list.size(); i10++) {
-            iArr2[i10] = ((cg3) list.get(i10)).c;
-        }
-        cg3 cg3Var3 = (cg3) list.get(0);
-        return Pair.create(new z94(cg3Var3.b, iArr2), Integer.valueOf(cg3Var3.a));
+        return mc3Var.getUri();
     }
 
-    public final void i(bfc bfcVar) {
-        if (bfcVar == null) {
-            return;
+    @Override
+    public final long open(sc3 sc3Var) {
+        boolean z;
+        mc3 mc3Var;
+        if (this.w == null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (bfcVar instanceof zf3) {
-            this.g = (zf3) bfcVar;
-            return;
-        }
-        yf3 yf3Var = new yf3(this.g);
-        yf3Var.d(bfcVar);
-        this.g = new zf3(yf3Var);
-    }
-
-    public final void m(bfc bfcVar) {
-        if (bfcVar instanceof zf3) {
-            n((zf3) bfcVar);
-        }
-        yf3 yf3Var = new yf3(this.f);
-        yf3Var.d(bfcVar);
-        n(new zf3(yf3Var));
-    }
-
-    public final void n(zf3 zf3Var) {
-        boolean equals = this.f.equals(zf3Var);
-        this.f = zf3Var;
-        if (!equals) {
-            if (zf3Var.A0 && this.d == null) {
-                rtd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        alf.q(z);
+        Uri uri = sc3Var.a;
+        String scheme = uri.getScheme();
+        String str = ayc.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    kz kzVar = new kz(context);
+                    this.e = kzVar;
+                    a(kzVar);
+                }
+                mc3Var = this.e;
+                this.w = mc3Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    r03 r03Var = new r03(context);
+                    this.f = r03Var;
+                    a(r03Var);
+                }
+                mc3Var = this.f;
+                this.w = mc3Var;
+            } else {
+                boolean equals = "rtmp".equals(scheme);
+                mc3 mc3Var2 = this.c;
+                if (equals) {
+                    mc3Var = this.h;
+                    if (mc3Var == null) {
+                        try {
+                            mc3 mc3Var3 = (mc3) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = mc3Var3;
+                            a(mc3Var3);
+                        } catch (ClassNotFoundException unused) {
+                            j3e.g("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            w5c.i("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        mc3 mc3Var4 = this.h;
+                        if (mc3Var4 == null) {
+                            this.h = mc3Var2;
+                        } else {
+                            mc3Var2 = mc3Var4;
+                        }
+                        mc3Var = mc3Var2;
+                    }
+                    this.w = mc3Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        qtc qtcVar = new qtc();
+                        this.n = qtcVar;
+                        a(qtcVar);
+                    }
+                    mc3Var = this.n;
+                    this.w = mc3Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? mi0Var = new mi0(false);
+                        this.r = mi0Var;
+                        a(mi0Var);
+                    }
+                    mc3Var = this.r;
+                    this.w = mc3Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = mc3Var2;
+                    mc3Var = mc3Var2;
+                } else {
+                    if (this.s == null) {
+                        tk9 tk9Var = new tk9(context);
+                        this.s = tk9Var;
+                        a(tk9Var);
+                    }
+                    mc3Var = this.s;
+                    this.w = mc3Var;
+                }
             }
-            y94 y94Var = this.a;
-            if (y94Var != null) {
-                y94Var.h.c(10, zf3Var).b();
+        } else {
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    kz kzVar2 = new kz(context);
+                    this.e = kzVar2;
+                    a(kzVar2);
+                }
+                mc3Var = this.e;
+                this.w = mc3Var;
+            } else {
+                if (this.d == null) {
+                    ?? mi0Var2 = new mi0(false);
+                    this.d = mi0Var2;
+                    a(mi0Var2);
+                }
+                mc3Var = this.d;
+                this.w = mc3Var;
             }
         }
+        return mc3Var.open(sc3Var);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        mc3 mc3Var = this.w;
+        mc3Var.getClass();
+        return mc3Var.read(bArr, i, i2);
     }
 }

@@ -1,77 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qud extends c4 {
-    public static final Parcelable.Creator<qud> CREATOR = new zyf((byte) 13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+import j$.util.Objects;
+import java.util.Set;
+public final class qud implements bj0 {
+    public final yb5 a;
+    public final iq b;
+    public hv5 c;
+    public Set d;
+    public boolean e;
+    public final hc5 f;
 
-    public qud() {
-        this.a = 0;
-        this.b = true;
+    public qud(hc5 hc5Var, yb5 yb5Var, iq iqVar) {
+        Objects.requireNonNull(hc5Var);
+        this.f = hc5Var;
         this.c = null;
         this.d = null;
-        this.e = null;
-        this.f = false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            vu8.A("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            vu8.A("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
-            }
-            sb.append("] } ");
-        }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+        this.e = false;
+        this.a = yb5Var;
+        this.b = iqVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        int i2 = this.a;
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.l(parcel, 3, this.c);
-        vcf.l(parcel, 4, this.d);
-        vcf.c(parcel, 5, this.e);
-        vcf.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        vcf.s(parcel, r);
+    public final void a(vx2 vx2Var) {
+        this.f.y.post(new f25((Object) this, (Object) vx2Var, false, (byte) 15));
     }
 
-    public qud(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    public final void b(vx2 vx2Var) {
+        oud oudVar = (oud) this.f.s.get(this.b);
+        if (oudVar != null) {
+            oudVar.k(vx2Var);
+        }
     }
 }

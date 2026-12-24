@@ -1,62 +1,15 @@
 package defpackage;
+public final class tk8 extends oja {
+    public final wk8 e;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class tk8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-    public final Bitmap c;
-
-    public tk8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    public tk8(wk8 wk8Var, sk8 sk8Var) {
+        super(sk8Var);
+        this.e = wk8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.g3(new tk8(photoViewer, bitmap, (byte) 5));
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.g3(new tk8(photoViewer, bitmap, (byte) 4));
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                bm.g3(new tk8(photoViewer, bitmap, (byte) 6));
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.f(bitmap);
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.B4.d0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.B4.d0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                return;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                photoViewer.B4.d0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.e.s0 = null;
     }
 }

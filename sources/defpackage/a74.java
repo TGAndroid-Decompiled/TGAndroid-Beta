@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class a74 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final e74 b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class a74 extends ai5 {
+    public final p94 Q;
 
-    public a74(e74 e74Var, byte b) {
-        this.a = b;
-        this.b = e74Var;
+    public a74(p94 p94Var) {
+        super(5);
+        this.Q = p94Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        e74 e74Var = this.b;
-        switch (b) {
-            case 0:
-                e74Var.g(bm.d2(e74Var.N, e74Var.k0, e74Var.S.getAnimatedFraction()));
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e74Var.p0 = floatValue;
-                e74Var.setAlpha(floatValue);
-                d74 d74Var = e74Var.J;
-                if (d74Var != null) {
-                    d74Var.setScaleX(Utilities.i(e74Var.p0 * 1.25f, 1.0f, 0.0f) * bm.V1(0.9f, 1.0f, e74Var.l0));
-                    e74Var.J.setScaleY(Utilities.i(e74Var.p0 * 1.25f, 1.0f, 0.0f) * bm.V1(0.9f, 1.0f, e74Var.l0));
-                    e74Var.J.setAlpha(Math.max(0.0f, e74Var.p0 - 0.8f) * e74Var.l0 * 5.0f);
-                }
-                e74Var.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e74Var.l0 = floatValue2;
-                d74 d74Var2 = e74Var.J;
-                if (d74Var2 != null) {
-                    d74Var2.setScaleX(Utilities.i(e74Var.p0 * 1.25f, 1.0f, 0.0f) * bm.V1(0.9f, 1.0f, floatValue2));
-                    e74Var.J.setScaleY(Utilities.i(e74Var.p0 * 1.25f, 1.0f, 0.0f) * bm.V1(0.9f, 1.0f, e74Var.l0));
-                    e74Var.J.setAlpha(Math.max(0.0f, e74Var.p0 - 0.8f) * e74Var.l0 * 5.0f);
-                    return;
-                }
-                return;
-            case 3:
-                e74Var.k();
-                return;
-            case 4:
-                e74Var.k();
-                return;
-            default:
-                float d2 = bm.d2(e74Var.k0, e74Var.N, valueAnimator.getAnimatedFraction());
-                e74Var.Q = d2;
-                e74Var.g(d2);
-                return;
+    public final int n0(int i, em2 em2Var, sp9 sp9Var) {
+        int n0 = super.n0(i, em2Var, sp9Var);
+        p94 p94Var = this.Q;
+        if (n0 != 0 && p94Var.H0.getScrollState() == 1) {
+            p94Var.b2 = false;
+            p94Var.Y();
+        }
+        if (p94Var.X0 == null) {
+            j74 j74Var = new j74(p94Var, p94Var.g1, p94Var.x1.a(), p94Var.x1.f(), (byte) 0);
+            p94Var.X0 = j74Var;
+            j74Var.a();
+        }
+        p94Var.X0.b();
+        return n0;
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
+        try {
+            fi6 fi6Var = new fi6(recyclerView.getContext(), 2);
+            fi6Var.a = i;
+            v0(fi6Var);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 }

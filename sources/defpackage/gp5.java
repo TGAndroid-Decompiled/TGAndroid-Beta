@@ -1,19 +1,9 @@
 package defpackage;
+public final class gp5 extends na {
+    public final String c;
 
-import java.util.Map;
-public abstract class gp5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
-
-    public gp5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
-
-    public Map a() {
-        return this.c;
+    public gp5(int i, String str) {
+        super(i, true);
+        this.c = str;
     }
 }

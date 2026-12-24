@@ -1,115 +1,84 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class al0 implements Cloneable {
-    public int a;
-    public int b;
-    public int c;
-    public int[] d;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class al0 {
+    public Object a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public al0(int i, int i2) {
-        if (i >= 1 && i2 >= 1) {
-            this.a = i;
-            this.b = i2;
-            int i3 = (i + 31) / 32;
-            this.c = i3;
-            this.d = new int[i3 * i2];
-            return;
+    public al0(Context context, yk0 yk0Var, s8b s8bVar) {
+        this.a = context;
+        this.c = yk0Var;
+        this.d = s8bVar;
+        this.e = new t3g(this, true);
+        this.f = new t3g(this, false);
+    }
+
+    public final void a() {
+        this.a = null;
+        if (((aoa) this.f) != null) {
+            Utilities.e.a((aoa) this.f);
         }
-        vi6.i("Both dimensions must be greater than 0");
-        throw null;
-    }
-
-    public final void a(int i, int i2) {
-        int i3 = (i / 32) + (i2 * this.c);
-        int[] iArr = this.d;
-        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
-    }
-
-    public final boolean b(int i, int i2) {
-        int i3 = i2 * this.c;
-        if (((this.d[(i / 32) + i3] >>> (i & 31)) & 1) != 0) {
-            return true;
+        Bitmap bitmap = (Bitmap) this.c;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            ((Bitmap) this.c).recycle();
         }
-        return false;
+        this.c = null;
     }
 
-    public final void c(int i, int i2) {
-        int i3 = (i / 32) + (i2 * this.c);
-        int[] iArr = this.d;
-        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    public final Bitmap b(zz5 zz5Var) {
+        if (zz5Var == null) {
+            return null;
+        }
+        return c(zz5Var.c, zz5Var.a, zz5Var.e, 0, false);
     }
 
-    public final Object clone() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        ?? obj = new Object();
-        obj.a = i;
-        obj.b = i2;
-        obj.c = i3;
-        obj.d = (int[]) this.d.clone();
-        return obj;
-    }
-
-    public final void d(int i, int i2, int i3, int i4) {
-        if (i2 >= 0 && i >= 0) {
-            if (i4 >= 1 && i3 >= 1) {
-                int i5 = i3 + i;
-                int i6 = i4 + i2;
-                if (i6 <= this.b && i5 <= this.a) {
-                    while (i2 < i6) {
-                        int i7 = this.c * i2;
-                        for (int i8 = i; i8 < i5; i8++) {
-                            int[] iArr = this.d;
-                            int i9 = (i8 / 32) + i7;
-                            iArr[i9] = iArr[i9] | (1 << (i8 & 31));
-                        }
-                        i2++;
-                    }
-                    return;
+    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
+        if (bitmap != null && !bitmap.isRecycled()) {
+            if (TextUtils.equals((String) this.a, str)) {
+                Bitmap bitmap2 = (Bitmap) this.c;
+                if (bitmap2 != null) {
+                    return bitmap2;
                 }
-                vi6.i("The region must fit inside the matrix");
-                return;
-            }
-            vi6.i("Height and width must be at least 1");
-            return;
-        }
-        vi6.i("Left and top must be nonnegative");
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof al0)) {
-            return false;
-        }
-        al0 al0Var = (al0) obj;
-        if (this.a != al0Var.a || this.b != al0Var.b || this.c != al0Var.c || !Arrays.equals(this.d, al0Var.d)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
-    }
-
-    public final String toString() {
-        String str;
-        int i = this.b;
-        int i2 = this.a;
-        StringBuilder sb = new StringBuilder((i2 + 1) * i);
-        for (int i3 = 0; i3 < i; i3++) {
-            for (int i4 = 0; i4 < i2; i4++) {
-                if (b(i4, i3)) {
-                    str = "X ";
-                } else {
-                    str = "  ";
+                if (((aoa) this.f) != null) {
+                    return null;
                 }
-                sb.append(str);
             }
-            sb.append("\n");
+            if (((aoa) this.f) != null) {
+                Utilities.e.a((aoa) this.f);
+            }
+            this.a = str;
+            pv3 pv3Var = Utilities.e;
+            aoa aoaVar = new aoa(this, bitmap, i, i2, str, z);
+            this.f = aoaVar;
+            pv3Var.b(aoaVar);
+            return (Bitmap) this.c;
         }
-        return sb.toString();
+        return null;
+    }
+
+    public final Bitmap d(ImageReceiver imageReceiver) {
+        if (imageReceiver == null) {
+            return null;
+        }
+        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
+    }
+
+    public al0(int i, Runnable runnable) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.b = i;
+        this.e = runnable;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

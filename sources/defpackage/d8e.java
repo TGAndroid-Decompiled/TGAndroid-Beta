@@ -1,17 +1,29 @@
 package defpackage;
-public final class d8e implements m08 {
-    public static final d8e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class d8e extends e5e {
+    public final i8e h;
+
+    public d8e(i8e i8eVar) {
+        super((byte) 1);
+        this.h = i8eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        i8e i8eVar = this.h;
+        czf.a(i, i8eVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = i8eVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -1,8 +1,10 @@
 package defpackage;
+public interface yyb {
+    public static final q6g E = new q6g((byte) 27);
 
-import android.text.Layout;
-public interface yyb extends xyb {
-    Layout getStaticTextLayout();
+    azb M(ix4 ix4Var);
 
-    CharSequence getText();
+    int W0(ix4 ix4Var);
+
+    boolean t(ix4 ix4Var);
 }

@@ -1,71 +1,22 @@
 package defpackage;
-
-import android.media.MediaFormat;
-import j$.util.DesugarCollections;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
 public final class zm2 {
-    public static final zm2 b = new zm2(new HashMap());
-    public final Map a;
+    public static final zm2 a;
+    public static final zm2[] b;
+    zm2 EF0;
 
-    public zm2(HashMap hashMap) {
-        this.a = DesugarCollections.unmodifiableMap(hashMap);
+    static {
+        Enum r0 = new Enum("NONE", 0);
+        Enum r1 = new Enum("ALL_JSON_OBJECTS", 1);
+        ?? r3 = new Enum("POLYMORPHIC", 2);
+        a = r3;
+        b = new zm2[]{r0, r1, r3};
     }
 
-    public static vk9 a(MediaFormat mediaFormat, Set set) {
-        vk9 vk9Var = new vk9((byte) 1);
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (mediaFormat.containsKey(str)) {
-                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
-                HashMap hashMap = vk9Var.a;
-                if (valueTypeForKey != 1) {
-                    if (valueTypeForKey != 2) {
-                        if (valueTypeForKey != 3) {
-                            if (valueTypeForKey != 4) {
-                                if (valueTypeForKey == 5) {
-                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                                    if (byteBuffer == null) {
-                                        hashMap.put(str, null);
-                                    } else {
-                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
-                                        allocate.put(byteBuffer.duplicate());
-                                        allocate.flip();
-                                        hashMap.put(str, allocate);
-                                    }
-                                }
-                            } else {
-                                hashMap.put(str, mediaFormat.getString(str));
-                            }
-                        } else {
-                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
-                        }
-                    } else {
-                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
-                    }
-                } else {
-                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
-                }
-            }
-        }
-        return vk9Var;
+    public static zm2 valueOf(String str) {
+        return (zm2) Enum.valueOf(zm2.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof zm2)) {
-            return false;
-        }
-        return this.a.equals(((zm2) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public static zm2[] values() {
+        return (zm2[]) b.clone();
     }
 }

@@ -1,8 +1,10 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class h48 implements Comparator {
-    public h48 a() {
-        return new mp9(this);
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.graphics.drawable.Icon;
+public abstract class h48 {
+    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
+        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
     }
 }

@@ -1,20 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class e6f extends c4 {
-    public static final Parcelable.Creator<e6f> CREATOR = new t0f((byte) 19);
-    public final boolean a;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+public abstract class e6f {
+    protected int zza;
 
-    public e6f(boolean z) {
-        this.a = z;
+    public static void a(List list, List list2) {
+        Charset charset = ugf.a;
+        list.getClass();
+        if (list instanceof sjf) {
+            List zzd = ((sjf) list).zzd();
+            sjf sjfVar = (sjf) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(sjfVar.size() - size);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size2 = sjfVar.size() - 1; size2 >= size; size2--) {
+                        sjfVar.remove(size2);
+                    }
+                    uod.j(sb2);
+                    return;
+                } else if (obj instanceof gbf) {
+                    sjfVar.f((gbf) obj);
+                } else {
+                    sjfVar.add((String) obj);
+                }
+            }
+        } else if (list instanceof lof) {
+            list2.addAll(list);
+        } else {
+            if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+                ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+            }
+            int size3 = list2.size();
+            for (Object obj2 : list) {
+                if (obj2 == null) {
+                    StringBuilder sb3 = new StringBuilder(37);
+                    sb3.append("Element at index ");
+                    sb3.append(list2.size() - size3);
+                    sb3.append(" is null.");
+                    String sb4 = sb3.toString();
+                    for (int size4 = list2.size() - 1; size4 >= size3; size4--) {
+                        list2.remove(size4);
+                    }
+                    uod.j(sb4);
+                    return;
+                }
+                list2.add(obj2);
+            }
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
-    }
+    public abstract void b(int i);
+
+    public abstract int c();
 }

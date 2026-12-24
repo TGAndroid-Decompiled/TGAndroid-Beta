@@ -1,75 +1,82 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
-public final class nb2 extends wxb {
-    public final tb2 E;
-    public ValueAnimator x;
-    public int y;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class nb2 implements u42 {
+    public final a52 a;
+    public final qb2 b;
 
-    public nb2(tb2 tb2Var, Context context, k0c k0cVar) {
-        super(12, k0cVar, context);
-        this.E = tb2Var;
-        this.y = -1;
+    public nb2(qb2 qb2Var, a52 a52Var) {
+        this.b = qb2Var;
+        this.a = a52Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.y != -1) {
-            tb2 tb2Var = this.E;
-            if (tb2Var.n != null) {
-                ArrayList arrayList = new ArrayList();
-                boolean z2 = false;
-                for (int i5 = 0; i5 < tb2Var.n.getChildCount(); i5++) {
-                    View childAt = tb2Var.n.getChildAt(i5);
-                    if (z2) {
-                        arrayList.add(childAt);
-                    } else if (childAt == this) {
-                        z2 = true;
+    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        b0a b0aVar = this.b.N;
+        a52 a52Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = a52Var.s1;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            nn0 nn0Var = b0aVar.m4;
+            b0aVar.m4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof a27) {
+                    if (nn0Var != null) {
+                        b0aVar.X1(nn0Var, (a27) obj);
+                    } else {
+                        b0aVar.i2((a27) obj);
                     }
+                } else {
+                    i4++;
                 }
-                float height = this.y - getHeight();
-                ValueAnimator valueAnimator = this.x;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new un1(arrayList, height, (byte) 4));
-                this.x.setInterpolator(a73.h);
-                this.x.setDuration(350L);
-                this.x.start();
             }
         }
-        this.y = getHeight();
+        b0aVar.m4 = null;
+        a52Var.V(true);
     }
 
     @Override
-    public final void setText(CharSequence charSequence) {
-        String str;
-        if (charSequence != 0) {
-            charSequence = bm.W2(charSequence.toString());
-            int indexOf = charSequence.toString().indexOf(10);
-            tb2 tb2Var = this.E;
-            if (indexOf >= 0) {
-                charSequence.replace(indexOf, indexOf + 1, " ");
-                charSequence.setSpan(new fs4(p0c.j7, tb2.Z(tb2Var)), 0, indexOf, 33);
-            }
-            vkc[] vkcVarArr = (vkc[]) charSequence.getSpans(0, charSequence.length(), vkc.class);
-            n7 n7Var = tb2Var.b;
-            if (n7Var != null && n7Var.getText() != null) {
-                str = tb2Var.b.getText().toString();
-            } else {
-                str = "";
-            }
-            for (int i = 0; i < vkcVarArr.length; i++) {
-                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(vkcVarArr[i]), charSequence.getSpanEnd(vkcVarArr[i]), 33);
-                charSequence.removeSpan(vkcVarArr[i]);
-            }
-        }
-        super.setText(charSequence);
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final boolean N0() {
+        return false;
+    }
+
+    @Override
+    public final void u(o1 o1Var) {
+        j38.f(this.b.M).d(o1Var);
+    }
+
+    @Override
+    public final void h0() {
+    }
+
+    @Override
+    public final void k0() {
+    }
+
+    @Override
+    public final void B0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void y0(Object obj) {
+    }
+
+    @Override
+    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

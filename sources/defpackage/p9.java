@@ -38,7 +38,7 @@ public final class p9 implements Runnable {
                                 Application application = activity.getApplication();
                                 r9 r9Var = new r9(activity);
                                 application.registerActivityLifecycleCallbacks(r9Var);
-                                handler.post(new y4e(r9Var, obj2, (byte) 1));
+                                handler.post(new mee(r9Var, obj2, (byte) 1));
                                 if (i != 26 && i != 27) {
                                     z = false;
                                 } else {
@@ -50,7 +50,7 @@ public final class p9 implements Runnable {
                                 } else {
                                     activity.recreate();
                                 }
-                                handler.post(new dx4(application, r9Var, (byte) 2));
+                                handler.post(new f25(application, r9Var, (byte) 2));
                                 return;
                             }
                         } catch (Throwable unused) {
@@ -61,20 +61,20 @@ public final class p9 implements Runnable {
                 }
                 return;
             case 1:
-                int i2 = ChatActivityEnterView.V7;
-                bm.O3(activity);
+                float f = ChatActivityEnterView.s9;
+                cn.O3(activity);
                 return;
             case 2:
-                s11.u(activity, "https://promote.telegram.org/guidelines");
+                m31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 3:
-                s11.u(activity, "https://promote.telegram.org/guidelines");
+                m31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 4:
-                s11.u(activity, "https://promote.telegram.org/guidelines");
+                m31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                s11.u(activity, wi6.M0(2131744447, null));
+                m31.u(activity, xo6.M0(2131744416, null));
                 return;
         }
     }

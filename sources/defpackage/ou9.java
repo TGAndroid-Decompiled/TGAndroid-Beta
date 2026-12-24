@@ -1,11 +1,13 @@
 package defpackage;
+public enum ou9 {
+    b(2131745697, "BY_PRICE"),
+    c(2131749597, "BY_PRICE_DESC"),
+    d(2131745701, "BY_DATE"),
+    e(2131745699, "BY_NUMBER");
+    
+    public final int a;
 
-import android.text.StaticLayout;
-public final class ou9 {
-    public StaticLayout a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
+    ou9(int i, String str) {
+        this.a = r2;
+    }
 }

@@ -1,17 +1,9 @@
 package defpackage;
-public final class hx1 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
 
-    public hx1(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class hx1 extends fi7 {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx1.run():void");
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

@@ -116,13 +116,9 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             }
             if (!this.loadingCameras && !this.cameraInitied) {
                 this.loadingCameras = true;
-                this.threadPool.execute(new vh7(this, z, runnable, (byte) 7));
+                this.threadPool.execute(new xn7(this, z, runnable, (byte) 7));
             }
         }
-    }
-
-    public static void j(CameraController cameraController, boolean z, Runnable runnable) {
-        cameraController.lambda$initCamera$4(z, runnable);
     }
 
     public static void lambda$close$5(Runnable runnable, CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable2) {
@@ -135,12 +131,12 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 camera.stopPreview();
                 cameraSession.cameraInfo.camera.setPreviewCallbackWithBuffer(null);
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
             }
             try {
                 cameraSession.cameraInfo.camera.release();
             } catch (Exception e2) {
-                zf4.g(e2, true);
+                tk4.g(e2, true);
             }
             cameraSession.cameraInfo.camera = null;
         }
@@ -148,7 +144,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             countDownLatch.countDown();
         }
         if (runnable2 != null) {
-            bm.g3(runnable2);
+            cn.g3(runnable2);
         }
     }
 
@@ -158,7 +154,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             if (file != null) {
                 str = file.getAbsolutePath();
                 if (bitmap != null) {
-                    fu5.z().L(new BitmapDrawable(bitmap), Utilities.a(str), false);
+                    wz5.z().L(new BitmapDrawable(bitmap), Utilities.a(str), false);
                 }
             } else {
                 str = null;
@@ -216,7 +212,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             }
             arrayList.clear();
         }
-        xw7.e().k(xw7.t4, new Object[0]);
+        j38.e().k(j38.u4, new Object[0]);
     }
 
     public void lambda$initCamera$2(Runnable runnable) {
@@ -228,7 +224,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         this.loadingCameras = false;
         this.cameraInitied = false;
         if (!z && "APP_PAUSED".equals(exc.getMessage()) && runnable != null) {
-            bm.h3(new f41(this, runnable, (byte) 8), 1000L);
+            cn.h3(new h31(this, runnable, (byte) 10), 1000L);
         }
     }
 
@@ -238,8 +234,8 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         Camera.Parameters parameters;
         try {
             if (this.cameraInfos == null) {
-                SharedPreferences e1 = pk7.e1();
-                String string = e1.getString("cameraCache", null);
+                SharedPreferences f1 = pq7.f1();
+                String string = f1.getString("cameraCache", null);
                 wa waVar = new wa((byte) 17);
                 ArrayList<CameraInfo> arrayList = new ArrayList<>();
                 int i = 0;
@@ -269,7 +265,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                     while (i6 < numberOfCameras) {
                         Camera.getCameraInfo(i6, cameraInfo2);
                         CameraInfo cameraInfo3 = new CameraInfo(i6, cameraInfo2.facing);
-                        if (org.telegram.messenger.a.x && org.telegram.messenger.a.E) {
+                        if (org.telegram.messenger.a.x && org.telegram.messenger.a.H) {
                             throw new RuntimeException("APP_PAUSED");
                         }
                         Camera open = Camera.open(cameraInfo3.getCameraId());
@@ -277,7 +273,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                         List<Camera.Size> supportedPreviewSizes = parameters2.getSupportedPreviewSizes();
                         int i7 = i;
                         while (true) {
-                            sharedPreferences = e1;
+                            sharedPreferences = f1;
                             if (i7 >= supportedPreviewSizes.size()) {
                                 break;
                             }
@@ -291,11 +287,11 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                                 if (i10 < 2160) {
                                     parameters = parameters2;
                                     cameraInfo3.previewSizes.add(new Size(i10, i8));
-                                    if (l21.a) {
-                                        zf4.b("preview size = " + size.width + " " + size.height);
+                                    if (g41.a) {
+                                        tk4.b("preview size = " + size.width + " " + size.height);
                                     }
                                     i7++;
-                                    e1 = sharedPreferences;
+                                    f1 = sharedPreferences;
                                     cameraInfo2 = cameraInfo4;
                                     i6 = i9;
                                     open = camera;
@@ -306,7 +302,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                             }
                             parameters = parameters2;
                             i7++;
-                            e1 = sharedPreferences;
+                            f1 = sharedPreferences;
                             cameraInfo2 = cameraInfo4;
                             i6 = i9;
                             open = camera;
@@ -320,8 +316,8 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                             Camera.Size size2 = supportedPictureSizes.get(i12);
                             if (!"samsung".equals(Build.MANUFACTURER) || !"jflteuc".equals(Build.PRODUCT) || size2.width < 2048) {
                                 cameraInfo3.pictureSizes.add(new Size(size2.width, size2.height));
-                                if (l21.a) {
-                                    zf4.b("picture size = " + size2.width + " " + size2.height);
+                                if (g41.a) {
+                                    tk4.b("picture size = " + size2.width + " " + size2.height);
                                 }
                             }
                         }
@@ -331,11 +327,11 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                         Collections.sort(cameraInfo3.pictureSizes, waVar);
                         i5 += ((cameraInfo3.previewSizes.size() + cameraInfo3.pictureSizes.size()) << 3) + 8;
                         i6 = i11 + 1;
-                        e1 = sharedPreferences;
+                        f1 = sharedPreferences;
                         cameraInfo2 = cameraInfo5;
                         i = 0;
                     }
-                    SharedPreferences sharedPreferences2 = e1;
+                    SharedPreferences sharedPreferences2 = f1;
                     SerializedData serializedData2 = new SerializedData(i5);
                     serializedData2.writeInt32(arrayList.size());
                     for (int i13 = 0; i13 < numberOfCameras; i13++) {
@@ -362,10 +358,10 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 }
                 this.cameraInfos = arrayList;
             }
-            bm.g3(new ys0(this, (byte) 18));
+            cn.g3(new qu0(this, (byte) 19));
         } catch (Exception e) {
-            zf4.g(e, !"APP_PAUSED".equals(e.getMessage()));
-            bm.g3(new fh(this, z, e, runnable, (byte) 3));
+            tk4.g(e, !"APP_PAUSED".equals(e.getMessage()));
+            cn.g3(new gi(this, z, e, runnable, (byte) 3));
         }
     }
 
@@ -382,7 +378,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 if (camera != null) {
                     camera.release();
                 }
-                zf4.g(e, true);
+                tk4.g(e, true);
                 return;
             }
         }
@@ -410,15 +406,15 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         camera.setPreviewTexture(surfaceTexture);
         camera.startPreview();
         if (runnable2 != null) {
-            bm.g3(runnable2);
+            cn.g3(runnable2);
         }
     }
 
     public static void lambda$openRound$9(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
         Camera camera = cameraSession.cameraInfo.camera;
         try {
-            if (l21.a) {
-                zf4.b("start creating round camera session");
+            if (g41.a) {
+                tk4.b("start creating round camera session");
             }
             if (camera == null) {
                 CameraInfo cameraInfo = cameraSession.cameraInfo;
@@ -449,22 +445,22 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             camera.setPreviewTexture(surfaceTexture);
             camera.startPreview();
             if (runnable2 != null) {
-                bm.g3(runnable2);
+                cn.g3(runnable2);
             }
-            if (l21.a) {
-                zf4.b("round camera session created");
+            if (g41.a) {
+                tk4.b("round camera session created");
             }
         } catch (Exception e) {
             cameraSession.cameraInfo.camera = null;
             if (camera != null) {
                 camera.release();
             }
-            zf4.g(e, true);
+            tk4.g(e, true);
         }
     }
 
     public void lambda$recordVideo$12(ICameraView iCameraView, File file, boolean z, Runnable runnable) {
-        iCameraView.startRecording(file, new ync((byte) 7, this, z));
+        iCameraView.startRecording(file, new gwc((byte) 7, this, z));
         if (runnable != null) {
             runnable.run();
         }
@@ -488,13 +484,13 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                         camera.setParameters(parameters);
                         cameraSession.onStartRecord();
                     } catch (Exception e) {
-                        zf4.g(e, true);
+                        tk4.g(e, true);
                     }
                 }
             }
-            bm.g3(new oi7(this, iCameraView, file, z, runnable, (byte) 5));
+            cn.g3(new oo7(this, iCameraView, file, z, runnable, (byte) 5));
         } catch (Exception e2) {
-            zf4.g(e2, true);
+            tk4.g(e2, true);
         }
     }
 
@@ -513,7 +509,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                     parameters.setFlashMode(str);
                     camera.setParameters(parameters);
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    tk4.g(e, true);
                 }
                 camera.unlock();
                 try {
@@ -542,15 +538,15 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                     this.onVideoTakeCallback = videoTakeCallback;
                     this.recordedFile = file.getAbsolutePath();
                     if (runnable != null) {
-                        bm.g3(runnable);
+                        cn.g3(runnable);
                     }
                 } catch (Exception e2) {
                     this.recorder.release();
                     this.recorder = null;
-                    zf4.g(e2, true);
+                    tk4.g(e2, true);
                 }
             } catch (Exception e3) {
-                zf4.g(e3, true);
+                tk4.g(e3, true);
             }
         }
     }
@@ -576,7 +572,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 if (camera != null) {
                     camera.release();
                 }
-                zf4.g(e, true);
+                tk4.g(e, true);
                 return;
             }
         }
@@ -604,7 +600,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 if (camera != null) {
                     camera.release();
                 }
-                zf4.g(e, true);
+                tk4.g(e, true);
                 return;
             }
         }
@@ -617,7 +613,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             parameters.setFlashMode(cameraSession.getCurrentFlashMode());
             camera.setParameters(parameters);
         } catch (Exception e) {
-            zf4.g(e, true);
+            tk4.g(e, true);
         }
     }
 
@@ -629,12 +625,12 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 try {
                     mediaRecorder.stop();
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    tk4.g(e, true);
                 }
                 try {
                     mediaRecorder.release();
                 } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    tk4.g(e2, true);
                 }
             }
             if (obj instanceof CameraSession) {
@@ -645,12 +641,12 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                         camera.reconnect();
                         camera.startPreview();
                     } catch (Exception e3) {
-                        zf4.g(e3, true);
+                        tk4.g(e3, true);
                     }
                     try {
                         cameraSession.stopVideoRecording();
                     } catch (Exception e4) {
-                        zf4.g(e4, true);
+                        tk4.g(e4, true);
                     }
                 }
                 try {
@@ -658,9 +654,9 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                     parameters.setFlashMode("off");
                     camera.setParameters(parameters);
                 } catch (Exception e5) {
-                    zf4.g(e5, true);
+                    tk4.g(e5, true);
                 }
-                this.threadPool.execute(new f41(camera, cameraSession, (byte) 9));
+                this.threadPool.execute(new h31(camera, cameraSession, (byte) 11));
             }
             if (!z && this.onVideoTakeCallback != null) {
                 lambda$recordVideo$11(z2);
@@ -671,8 +667,8 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         }
     }
 
-    public static void lambda$takePicture$6(java.io.File r13, org.telegram.messenger.camera.CameraInfo r14, boolean r15, boolean r16, defpackage.cqc r17, byte[] r18, android.hardware.Camera r19) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.camera.CameraController.lambda$takePicture$6(java.io.File, org.telegram.messenger.camera.CameraInfo, boolean, boolean, cqc, byte[], android.hardware.Camera):void");
+    public static void lambda$takePicture$6(java.io.File r13, org.telegram.messenger.camera.CameraInfo r14, boolean r15, boolean r16, defpackage.kyc r17, byte[] r18, android.hardware.Camera r19) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.camera.CameraController.lambda$takePicture$6(java.io.File, org.telegram.messenger.camera.CameraInfo, boolean, boolean, kyc, byte[], android.hardware.Camera):void");
     }
 
     private static int pack(byte[] bArr, int i, int i2, boolean z) {
@@ -712,12 +708,12 @@ public class CameraController implements MediaRecorder.OnInfoListener {
 
     public void close(CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable, Runnable runnable2) {
         cameraSession.destroy();
-        this.threadPool.execute(new og7(runnable, cameraSession, countDownLatch, runnable2, (byte) 21));
+        this.threadPool.execute(new om7(runnable, cameraSession, countDownLatch, runnable2, (byte) 21));
         if (countDownLatch != null) {
             try {
                 countDownLatch.await();
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
             }
         }
     }
@@ -759,15 +755,15 @@ public class CameraController implements MediaRecorder.OnInfoListener {
 
     public void open(CameraSession cameraSession, SurfaceTexture surfaceTexture, Runnable runnable, Runnable runnable2) {
         if (cameraSession != null && surfaceTexture != null) {
-            this.threadPool.execute(new di7(this, cameraSession, runnable2, surfaceTexture, runnable, (byte) 12));
+            this.threadPool.execute(new fo7(this, cameraSession, runnable2, surfaceTexture, runnable, (byte) 12));
         }
     }
 
     public void openRound(CameraSession cameraSession, SurfaceTexture surfaceTexture, Runnable runnable, Runnable runnable2) {
         if (cameraSession != null && surfaceTexture != null) {
-            this.threadPool.execute(new og7(cameraSession, runnable2, surfaceTexture, runnable, (byte) 20));
-        } else if (l21.a) {
-            zf4.b("failed to open round " + cameraSession + " tex = " + surfaceTexture);
+            this.threadPool.execute(new om7(cameraSession, runnable2, surfaceTexture, runnable, (byte) 20));
+        } else if (g41.a) {
+            tk4.b("failed to open round " + cameraSession + " tex = " + surfaceTexture);
         }
     }
 
@@ -777,11 +773,11 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 this.recordingCurrentCameraView = iCameraView;
                 this.onVideoTakeCallback = videoTakeCallback;
                 this.recordedFile = file.getAbsolutePath();
-                this.threadPool.execute(new kha(this, obj, iCameraView, file, z2, runnable, (byte) 1));
+                this.threadPool.execute(new zoa((byte) 1, this, obj, iCameraView, file, runnable, z2));
             } else if (obj instanceof CameraSession) {
                 CameraSession cameraSession = (CameraSession) obj;
                 CameraInfo cameraInfo = cameraSession.cameraInfo;
-                this.threadPool.execute(new vx6(this, cameraInfo.camera, cameraSession, z, file, cameraInfo, videoTakeCallback, runnable, (byte) 1));
+                this.threadPool.execute(new x37(this, cameraInfo.camera, cameraSession, z, file, cameraInfo, videoTakeCallback, runnable, (byte) 1));
             }
         }
     }
@@ -795,13 +791,13 @@ public class CameraController implements MediaRecorder.OnInfoListener {
 
     public void startPreview(Object obj) {
         if (obj != null && (obj instanceof CameraSession)) {
-            this.threadPool.execute(new lb1(this, (CameraSession) obj, (byte) 1));
+            this.threadPool.execute(new ed1(this, (CameraSession) obj, (byte) 1));
         }
     }
 
     public void stopPreview(Object obj) {
         if (obj != null && (obj instanceof CameraSession)) {
-            this.threadPool.execute(new lb1(this, (CameraSession) obj, (byte) 0));
+            this.threadPool.execute(new ed1(this, (CameraSession) obj, (byte) 0));
         }
     }
 
@@ -812,10 +808,10 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             this.recordingCurrentCameraView = null;
             return;
         }
-        this.threadPool.execute(new mb1(this, obj, z, z2, (byte) 0));
+        this.threadPool.execute(new fd1(this, obj, z, z2, (byte) 0));
     }
 
-    public boolean takePicture(final File file, final boolean z, Object obj, final cqc cqcVar) {
+    public boolean takePicture(final File file, final boolean z, Object obj, final kyc kycVar) {
         if (obj != null && (obj instanceof CameraSession)) {
             CameraSession cameraSession = (CameraSession) obj;
             final CameraInfo cameraInfo = cameraSession.cameraInfo;
@@ -824,12 +820,12 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 cameraInfo.camera.takePicture(null, null, new Camera.PictureCallback() {
                     @Override
                     public final void onPictureTaken(byte[] bArr, Camera camera) {
-                        CameraController.lambda$takePicture$6(file, cameraInfo, isFlipFront, z, cqcVar, bArr, camera);
+                        CameraController.lambda$takePicture$6(file, cameraInfo, isFlipFront, z, kycVar, bArr, camera);
                     }
                 });
                 return true;
             } catch (Exception e) {
-                zf4.g(e, true);
+                tk4.g(e, true);
             }
         }
         return false;

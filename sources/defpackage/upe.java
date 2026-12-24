@@ -1,30 +1,17 @@
 package defpackage;
-public final class upe implements m08 {
+public final class upe implements y68 {
     public static final upe a = new Object();
-    public static final pe4 b = new pe4("durationMs", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("errorCode", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("isColdCall", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 e = new pe4("autoManageModelOnBackground", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 f = new pe4("autoManageModelOnLowMemory", o40.o(m0c.q(q3e.class, new i2e(5))));
-    public static final pe4 g = new pe4("isNnApiEnabled", o40.o(m0c.q(q3e.class, new i2e(6))));
-    public static final pe4 h = new pe4("eventsCount", o40.o(m0c.q(q3e.class, new i2e(7))));
-    public static final pe4 i = new pe4("otherErrors", o40.o(m0c.q(q3e.class, new i2e(8))));
-    public static final pe4 j = new pe4("remoteConfigValueForAcceleration", o40.o(m0c.q(q3e.class, new i2e(9))));
-    public static final pe4 k = new pe4("isAccelerated", o40.o(m0c.q(q3e.class, new i2e(10))));
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        oaf oafVar = (oaf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, oafVar.a);
-        n08Var.a(c, oafVar.b);
-        n08Var.a(d, oafVar.c);
-        n08Var.a(e, oafVar.d);
-        n08Var.a(f, oafVar.e);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, null);
-        n08Var.a(j, null);
-        n08Var.a(k, null);
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

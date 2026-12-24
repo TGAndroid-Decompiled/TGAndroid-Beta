@@ -1,58 +1,59 @@
 package defpackage;
 
-import android.widget.FrameLayout;
 import java.io.File;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
-public final class q62 implements vva {
-    public File a;
-    public boolean b;
-    public final k0c c;
-    public final FrameLayout d;
-    public final ChatAttachAlertPhotoLayout e;
+import java.util.Comparator;
+public final class q62 implements Comparator {
+    public final byte a;
+    public final g72 b;
 
-    public q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, k0c k0cVar, FrameLayout frameLayout) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.c = k0cVar;
-        this.d = frameLayout;
+    public q62(g72 g72Var, byte b) {
+        this.a = b;
+        this.b = g72Var;
     }
 
-    public final void a() {
-        d72 d72Var;
-        boolean z;
-        boolean z2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        u22 u22Var = chatAttachAlertPhotoLayout.d;
-        ShutterButton shutterButton = chatAttachAlertPhotoLayout.w0;
-        if (!chatAttachAlertPhotoLayout.E0 && (d72Var = chatAttachAlertPhotoLayout.e0) != null && d72Var.getCameraSession() != null) {
-            if (shutterButton.getState() == wva.b) {
-                chatAttachAlertPhotoLayout.K0();
-                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
-                shutterButton.a(wva.a);
-            } else if (!chatAttachAlertPhotoLayout.J0) {
-                m0c.x(null, 2131749231, new j41(chatAttachAlertPhotoLayout.e0, this.c), null);
-            } else {
-                e eVar = u22Var.k1;
-                if ((eVar instanceof zv1) && ((zv1) eVar).z()) {
-                    z = true;
-                } else {
-                    z = false;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        g72 g72Var = this.b;
+        z62 z62Var = (z62) obj;
+        z62 z62Var2 = (z62) obj2;
+        switch (b) {
+            case 0:
+                File file = z62Var.f;
+                if (file != null) {
+                    if (z62Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != z62Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else if (!isDirectory && !g72Var.t0) {
+                        int i = (z62Var.f.lastModified() > z62Var2.f.lastModified() ? 1 : (z62Var.f.lastModified() == z62Var2.f.lastModified() ? 0 : -1));
+                        if (i == 0) {
+                            return 0;
+                        }
+                        if (i <= 0) {
+                            return 1;
+                        }
+                    } else {
+                        return z62Var.f.getName().compareToIgnoreCase(z62Var2.f.getName());
+                    }
                 }
-                File r0 = bm.r0(null, z);
-                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.e0.getCameraSession().isSameTakePictureOrientation();
-                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.e0.getCameraSession();
-                if (!(u22Var.k1 instanceof zv1) && u22Var.Z1 != 2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                return -1;
+            default:
+                if (g72Var.t0) {
+                    return z62Var.f.getName().compareToIgnoreCase(z62Var2.f.getName());
                 }
-                cameraSession.setFlipFront(z2);
-                chatAttachAlertPhotoLayout.E0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.e0.getCameraSessionObject(), new o62(this, r0, isSameTakePictureOrientation, (byte) 0));
-                chatAttachAlertPhotoLayout.e0.startTakePictureAnimation(true);
-            }
+                int i2 = (z62Var.f.lastModified() > z62Var2.f.lastModified() ? 1 : (z62Var.f.lastModified() == z62Var2.f.lastModified() ? 0 : -1));
+                if (i2 == 0) {
+                    return 0;
+                }
+                if (i2 <= 0) {
+                    return 1;
+                }
+                return -1;
         }
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class n0a {
+public interface n0a {
+    void run(long j);
 }

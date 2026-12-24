@@ -1,17 +1,13 @@
 package defpackage;
-public final class fee implements m08 {
-    public static final fee a = new Object();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class fee {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            wo6.j(y50.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        wo6.h(i3, ax2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

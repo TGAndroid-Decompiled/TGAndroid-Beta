@@ -1,51 +1,97 @@
 package defpackage;
-public final class zm1 implements Runnable {
-    public final byte a;
-    public final zv1 b;
-    public final int c;
 
-    public zm1(zv1 zv1Var, int i, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = i;
+import j$.util.Objects;
+public final class zm1 implements xm1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final ac6 d;
+
+    public zm1(long j, long j2, boolean z, ac6 ac6Var) {
+        boolean z2;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        alf.f(z2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = ac6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.Z8(i);
-                return;
-            case 1:
-                zv1Var.a9(i);
-                return;
-            case 2:
-                zv1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 3:
-                this.b.k(this.c, 0, false, 0, true, 0);
-                return;
-            case 4:
-                zv1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 5:
-                zv1Var.B8(i);
-                return;
-            case 6:
-                zv1Var.A8(i);
-                return;
-            case 7:
-                zv1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
-            case 8:
-                zv1Var.F9(i);
-                return;
-            default:
-                zv1Var.getConnectionsManager().cancelRequest(i, true);
-                return;
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && zm1.class == obj.getClass()) {
+                zm1 zm1Var = (zm1) obj;
+                if (this.a == zm1Var.a && this.b == zm1Var.b && this.c == zm1Var.c && Objects.equals(this.d, zm1Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int b = (((ghf.b(this.b) + ((ghf.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        ac6 ac6Var = this.d;
+        if (ac6Var != null) {
+            i = ac6Var.hashCode();
+        } else {
+            i = 0;
+        }
+        return b + i;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        String l;
+        String str;
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        if (j == -9223372036854775807L) {
+            valueOf = "UNSET";
+        } else {
+            valueOf = Long.valueOf(j);
+        }
+        sb.append(valueOf);
+        long j2 = this.b;
+        String str2 = "";
+        if (j2 == -9223372036854775807L) {
+            l = "";
+        } else {
+            l = yz6.l(j2, ", endTimeMs=");
+        }
+        sb.append(l);
+        if (!this.c) {
+            str = "";
+        } else {
+            str = ", hidden";
+        }
+        sb.append(str);
+        ac6 ac6Var = this.d;
+        if (ac6Var != null) {
+            str2 = ", title=" + ac6Var;
+        }
+        sb.append(str2);
+        return sb.toString();
+    }
+
+    @Override
+    public final void b(y67 y67Var) {
     }
 }

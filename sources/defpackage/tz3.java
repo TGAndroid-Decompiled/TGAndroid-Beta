@@ -1,48 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class tz3 extends neb {
-    public final boolean H3;
-    public final uz3 I3;
+import java.nio.charset.Charset;
+import java.nio.charset.CharsetEncoder;
+import java.nio.charset.UnsupportedCharsetException;
+import java.util.ArrayList;
+public final class tz3 {
+    public static final ArrayList c = new ArrayList();
+    public final CharsetEncoder[] a;
+    public final int b;
 
-    public tz3(uz3 uz3Var, Context context, int i, k0c k0cVar, boolean z) {
-        super(i, k0cVar, context);
-        this.I3 = uz3Var;
-        this.H3 = z;
-    }
-
-    @Override
-    public final keb[] M1(keb[] kebVarArr) {
-        if (kebVarArr != null && this.H3) {
-            int i = 0;
-            while (true) {
-                if (i < kebVarArr.length) {
-                    keb kebVar = kebVarArr[i];
-                    if (kebVar != null && kebVar.b) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
+    static {
+        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
+        for (int i = 0; i < 20; i++) {
+            String str = strArr[i];
+            if (((pn1) pn1.d.get(str)) != null) {
+                try {
+                    c.add(Charset.forName(str).newEncoder());
+                } catch (UnsupportedCharsetException unused) {
                 }
-            }
-            if (i >= 0) {
-                int length = kebVarArr.length;
-                keb[] kebVarArr2 = new keb[length];
-                kebVarArr2[0] = kebVarArr[i];
-                for (int i2 = 1; i2 < length; i2++) {
-                    kebVarArr2[i2] = kebVarArr[i2 <= i ? i2 - 1 : i2];
-                }
-                return kebVarArr2;
             }
         }
-        return kebVarArr;
     }
 
-    @Override
-    public final void P1(int i) {
-        super.P1(i);
-        this.I3.d(false);
+    public tz3(java.lang.String r12, java.nio.charset.Charset r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tz3.<init>(java.lang.String, java.nio.charset.Charset):void");
     }
 }

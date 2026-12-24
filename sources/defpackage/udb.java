@@ -1,64 +1,171 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class udb implements x93 {
-    public final x93 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class udb {
+    public final Runnable a;
+    public tdb b;
+    public tdb c;
+    public tdb d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final tdb h;
+    public final tdb i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final io m;
+    public int n = -1;
 
-    public udb(x93 x93Var) {
-        x93Var.getClass();
-        this.a = x93Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public udb(Runnable runnable, ArrayList arrayList, tdb tdbVar, tdb tdbVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = tdbVar;
+        this.i = tdbVar2;
+        this.j = f;
+        this.k = i;
+        io ioVar = new io(runnable, 300L, m93.h);
+        this.m = ioVar;
+        ioVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = tdbVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
-    @Override
-    public final void addTransferListener(ufc ufcVar) {
-        ufcVar.getClass();
-        this.a.addTransferListener(ufcVar);
+    public final void a() {
+        this.h.a();
+        this.i.a();
     }
 
-    @Override
-    public final void close() {
-        this.a.close();
+    public final boolean b(float f) {
+        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
+    public final boolean c() {
+        if (this.c == this.i && this.f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(da3 da3Var) {
-        x93 x93Var = this.a;
-        this.c = da3Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return x93Var.open(da3Var);
-        } finally {
-            Uri uri = x93Var.getUri();
-            if (uri != null) {
-                this.c = uri;
+    public final tdb d(boolean z) {
+        ArrayList arrayList;
+        Object obj;
+        if (z) {
+            tdb tdbVar = this.i;
+            if (tdbVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return tdbVar;
+                }
+                this.l = i - 1;
             }
-            this.d = x93Var.getResponseHeaders();
         }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((tdb) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((tdb) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = cn.a;
+        if (arrayList2.isEmpty()) {
+            obj = null;
+        } else {
+            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
+        }
+        int intValue = ((Integer) obj).intValue();
+        this.n = intValue;
+        return (tdb) arrayList.get(intValue);
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
+    }
+
+    public final float f(boolean z, float f) {
+        int i;
+        long j;
+        boolean z2;
+        float f2;
+        tdb tdbVar;
+        tdb d;
+        int i2 = this.l;
+        byte b = this.k;
+        if (i2 >= b) {
+            j = 450;
+        } else {
+            if (b == 3) {
+                i = 4500;
+            } else {
+                i = 2500;
+            }
+            j = i;
         }
-        return read;
+        io ioVar = this.m;
+        ioVar.g = j;
+        if (i2 >= b) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float e = ioVar.e(z2);
+        if (b == 3) {
+            f2 = 0.75f;
+        } else {
+            f2 = 2.0f;
+        }
+        float V1 = (f * cn.V1(f2, 7.5f, e) * this.j) + this.f;
+        this.f = V1;
+        int i3 = (V1 > 0.0f ? 1 : (V1 == 0.0f ? 0 : -1));
+        tdb tdbVar2 = this.i;
+        if (i3 >= 0) {
+            double d2 = V1;
+            if (Math.floor(d2) + 1.0d > this.e && (tdbVar = this.c) != tdbVar2) {
+                this.b = tdbVar;
+                tdb tdbVar3 = this.d;
+                this.c = tdbVar3;
+                if (tdbVar3 == tdbVar2) {
+                    d = null;
+                } else {
+                    d = d(z);
+                }
+                this.d = d;
+                this.e = ((int) Math.floor(d2)) + 1;
+            }
+        }
+        if (this.c == tdbVar2) {
+            return Math.min(V1, this.e + 0.5f);
+        }
+        return V1;
     }
 }

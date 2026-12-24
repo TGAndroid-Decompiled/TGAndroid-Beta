@@ -1,89 +1,148 @@
 package defpackage;
 
-import android.text.Layout;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.text.TextUtils;
-public abstract class gcb {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_depositStarGift;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class gcb implements kyc {
+    public final byte a;
+    public final meb b;
+    public final g85[] c;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        if (alignmentArr.length >= 5) {
-            return alignmentArr[4];
-        }
-        return Layout.Alignment.ALIGN_OPPOSITE;
+    public gcb(meb mebVar, g85[] g85VarArr, byte b) {
+        this.a = b;
+        this.b = mebVar;
+        this.c = g85VarArr;
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        int offsetForHorizontal;
-        TextUtils.TruncateAt truncateAt2;
-        SpannableStringBuilder spannableStringBuilder = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(spannableStringBuilder, "\n") - 1;
-                if (indexOf > 0) {
-                    spannableStringBuilder = SpannableStringBuilder.valueOf(spannableStringBuilder.subSequence(0, indexOf)).append((CharSequence) "…");
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        g85[] g85VarArr = this.c;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                g85 g85Var = g85VarArr[0];
+                if (g85Var != null) {
+                    g85Var.dismiss();
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
-            }
-        } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    } else if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    } else {
-                        i4++;
+                this.b.M1(l.longValue());
+                return;
+            default:
+                Long l2 = (Long) obj;
+                int i = (l2.longValue() > (-97L) ? 1 : (l2.longValue() == (-97L) ? 0 : -1));
+                meb mebVar = this.b;
+                if (i == 0) {
+                    g85 g85Var2 = g85VarArr[0];
+                    TL_stars.TL_starGiftUnique A1 = mebVar.A1();
+                    if (mebVar.I2() != null && A1 != null && !TextUtils.isEmpty(A1.slug)) {
+                        long e = hwc.h(mebVar.a).e();
+                        TextView textView = new TextView(mebVar.getContext());
+                        textView.setTextSize(1, 13.0f);
+                        int i2 = l8c.l5;
+                        n9c.X(textView, i2, mebVar.K0);
+                        textView.setGravity(17);
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
+                        spannableStringBuilder.setSpan(new go6(cn.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
+                        textView.setText(spannableStringBuilder);
+                        TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr = new TL_stars.starGiftDepositPayload[1];
+                        long[] jArr = new long[1];
+                        Runnable[] runnableArr = new Runnable[1];
+                        boolean[] zArr = new boolean[1];
+                        TLMethod_payments_depositStarGift tLMethod_payments_depositStarGift = new TLMethod_payments_depositStarGift();
+                        tLMethod_payments_depositStarGift.peer = pq7.v1(mebVar.a).m1(e);
+                        tLMethod_payments_depositStarGift.slug = A1.slug;
+                        ConnectionsManager.getInstance(mebVar.a).sendRequestTyped(tLMethod_payments_depositStarGift, new oc((byte) 0), new fg5(mebVar, zArr, textView, stargiftdepositpayloadArr, runnableArr, jArr, (byte) 5));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mebVar.K0, mebVar.getContext());
+                        String M0 = xo6.M0(2131749986, null);
+                        ef efVar = alertDialog$Builder.a;
+                        efVar.V = M0;
+                        efVar.X = xo6.M0(2131749984, null);
+                        TLRPC.User f = hwc.h(mebVar.a).f();
+                        LinearLayout linearLayout = new LinearLayout(mebVar.getContext());
+                        linearLayout.setOrientation(1);
+                        FrameLayout frameLayout = new FrameLayout(mebVar.getContext());
+                        int M = cn.M(20.0f);
+                        int i3 = l8c.d5;
+                        ShapeDrawable Z = l8c.Z(M, l8c.q1(0.045f, l8c.u0(i3, mebVar.K0)));
+                        j9c K = n9c.K(0.045f, i3);
+                        h8c h8cVar = mebVar.K0;
+                        frameLayout.setBackground(Z);
+                        n9c.j(frameLayout, Z, K, null, h8cVar);
+                        yg0 yg0Var = new yg0(mebVar.getContext());
+                        yg0Var.setRoundRadius(cn.M(21.0f));
+                        le0 le0Var = new le0((h8c) null);
+                        le0Var.q(f);
+                        yg0Var.g(f, le0Var);
+                        frameLayout.addView(yg0Var, mgf.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+                        TextView textView2 = new TextView(mebVar.getContext());
+                        ax2.t(textView2, 1, 16.0f);
+                        n9c.X(textView2, i3, mebVar.K0);
+                        textView2.setSingleLine();
+                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                        textView2.setEllipsize(truncateAt);
+                        textView2.setText(u24.m(uwc.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                        frameLayout.addView(textView2, mgf.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
+                        TextView textView3 = new TextView(mebVar.getContext());
+                        textView3.setTextSize(1, 14.0f);
+                        n9c.X(textView3, i2, mebVar.K0);
+                        textView3.setSingleLine();
+                        textView3.setEllipsize(truncateAt);
+                        if (f != null) {
+                            if (!TextUtils.isEmpty(f.phone)) {
+                                ao8 g = ao8.g();
+                                textView3.setText(g.f("+" + f.phone));
+                            } else if (uwc.p(f) != null) {
+                                textView3.setText("@" + uwc.p(f));
+                            }
+                        }
+                        frameLayout.addView(textView3, mgf.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
+                        linearLayout.addView(frameLayout, mgf.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
+                        TextView textView4 = new TextView(mebVar.getContext());
+                        textView4.setTextSize(1, 15.0f);
+                        n9c.X(textView4, i3, mebVar.K0);
+                        dg9.q(textView4, 17, null, 2131749987);
+                        linearLayout.addView(textView4, mgf.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
+                        LinearLayout linearLayout2 = new LinearLayout(mebVar.getContext());
+                        linearLayout2.setOrientation(0);
+                        linearLayout2.setGravity(16);
+                        mebVar.Y0(linearLayout2, 2131232281, 14, i2, xo6.M0(2131747933, null), true);
+                        mebVar.Y0(linearLayout2, 2131231840, 14, i2, xo6.M0(2131746237, null), false);
+                        linearLayout.addView(linearLayout2, mgf.t(-2, -2, 1, 0, 7, 0, 3));
+                        linearLayout.addView(textView, mgf.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                        alertDialog$Builder.n(linearLayout);
+                        efVar.K = (byte) 20;
+                        alertDialog$Builder.j(xo6.M0(2131749988, null), new rr1(mebVar, e, stargiftdepositpayloadArr, jArr, g85Var2));
+                        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                        efVar.setOnDismissListener(new ch(zArr, runnableArr, (byte) 15));
+                        efVar.show();
+                        return;
                     }
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                if (lineLeft != 0.0f) {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineLeft);
+                    return;
+                } else if (l2.longValue() != -99 && l2.longValue() != -98) {
+                    long longValue = l2.longValue();
+                    g85 g85Var3 = g85VarArr[0];
+                    TL_stars.TL_starGiftUnique A12 = mebVar.A1();
+                    if (mebVar.I2() != null && A12 != null && !TextUtils.isEmpty(A12.slug)) {
+                        ef efVar2 = new ef(3, mebVar.K0, mebVar.getContext());
+                        efVar2.r(300L);
+                        TLMethod_payments_depositStarGift tLMethod_payments_depositStarGift2 = new TLMethod_payments_depositStarGift();
+                        tLMethod_payments_depositStarGift2.peer = pq7.v1(mebVar.a).m1(longValue);
+                        tLMethod_payments_depositStarGift2.slug = A12.slug;
+                        ConnectionsManager.getInstance(mebVar.a).sendRequestTyped(tLMethod_payments_depositStarGift2, new oc((byte) 0), new ls3(mebVar, efVar2, g85Var3, longValue));
+                        return;
+                    }
+                    return;
                 } else {
-                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineWidth);
+                    return;
                 }
-                if (lineWidth < i2 - bm.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder2.append((CharSequence) "…");
-                StaticLayout.Builder includePad = StaticLayout.Builder.obtain(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false);
-                if (((bn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), bn.class)).length > 0) {
-                    truncateAt2 = null;
-                } else {
-                    truncateAt2 = truncateAt;
-                }
-                return includePad.setEllipsize(truncateAt2).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
-            }
         }
-        zf4.g(e, z2);
-        return null;
-    }
-
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
     }
 }

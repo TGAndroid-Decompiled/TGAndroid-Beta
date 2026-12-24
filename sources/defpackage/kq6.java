@@ -1,50 +1,42 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class kq6 {
-    public static final il5 a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kq6 implements RequestDelegate {
+    public final byte a;
+    public final sq6 b;
 
-    static {
-        Object obj;
-        int i = ptb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
-        }
-        try {
-            Iterator it = Arrays.asList(new Object()).iterator();
-            it.getClass();
-            Iterator it2 = jja.a(new zv2(new kja(it, (byte) 1))).iterator();
-            if (!it2.hasNext()) {
-                obj = null;
-            } else {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((xk) next).getClass();
-                    do {
-                        ((xk) it2.next()).getClass();
-                    } while (it2.hasNext());
-                    obj = next;
-                } else {
-                    obj = next;
-                }
-            }
-            if (((xk) obj) != null) {
-                Looper mainLooper = Looper.getMainLooper();
-                if (mainLooper != null) {
-                    a = new il5(jl5.a(mainLooper), false);
-                    return;
-                } else {
-                    cub.b("The main looper is not available");
+    public kq6(sq6 sq6Var, byte b) {
+        this.a = b;
+        this.b = sq6Var;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        sq6 sq6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
                     return;
                 }
-            }
-            cub.b("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+                return;
+            case 1:
+                if (tL_error == null) {
+                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    sq6Var.getMessagesController().b4(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                    return;
+                }
+                sq6Var.getClass();
+                return;
         }
     }
 }

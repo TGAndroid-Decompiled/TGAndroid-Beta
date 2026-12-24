@@ -1,29 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-public final class av7 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final LinearLayout a;
-    public final int[] b;
-    public final int c;
-    public final int d;
-    public final ValueAnimator[] e;
-    public final float[] f;
-    public final g16 h;
+import java.util.Arrays;
+public final class av7 {
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
 
-    public av7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, g16 g16Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = g16Var;
-    }
-
-    @Override
-    public final void onGlobalLayout() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.av7.onGlobalLayout():void");
+    public final String toString() {
+        String str;
+        if (this.d) {
+            str = "columns ";
+        } else {
+            str = "rows ";
+        }
+        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

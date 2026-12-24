@@ -1,19 +1,15 @@
 package defpackage;
-public final class wp7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+public final class wp7 implements Runnable {
+    public final byte a;
+    public final yp7 b;
+
+    public wp7(yp7 yp7Var, byte b) {
+        this.a = b;
+        this.b = yp7Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp7.run():void");
+    }
 }

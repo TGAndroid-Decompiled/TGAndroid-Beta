@@ -1,24 +1,7 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class od0 extends jd0 {
-    @Override
-    public final void a() {
-        pk7.u1(znc.t0).q3(this.d, (TLRPC.User) this.c, false);
-    }
-
-    @Override
-    public final void b(Object... objArr) {
-        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
-            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
-            boolean z = this.g;
-            if (z) {
-                if (z) {
-                    this.g = false;
-                    this.b.n(this.a, this.e);
-                }
-                this.f.accept(userFull);
-            }
-        }
-    }
+import java.util.regex.Pattern;
+public final class od0 extends k26 {
+    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
+    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
 }

@@ -1,14 +1,10 @@
 package defpackage;
+public interface ed7 {
+    ed7 a();
 
-import android.graphics.RectF;
-public final class ed7 {
-    public final byte a;
-    public final dxb b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
+    ed7 b(wuf wufVar);
 
-    public ed7(int i, String str) {
-        this.a = i;
-        this.b = new dxb(str, 14.0f, bm.o());
-    }
+    ed7 c();
+
+    nj0 d(s67 s67Var);
 }

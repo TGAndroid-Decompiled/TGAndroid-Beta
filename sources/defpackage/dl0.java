@@ -1,17 +1,57 @@
 package defpackage;
-public final class dl0 {
-    public final xr5 a;
 
-    public dl0(xr5 xr5Var, byte b) {
-        switch (b) {
-            case 1:
-                saf.h(xr5Var);
-                this.a = xr5Var;
-                return;
-            default:
-                saf.h(xr5Var);
-                this.a = xr5Var;
-                return;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class dl0 {
+    public static void a(HashMap hashMap) {
+        if (!hashMap.isEmpty()) {
+            return;
         }
+        try {
+            InputStream open = a.b.getAssets().open("currencies.json");
+            String str = ayc.a;
+            JSONObject jSONObject = new JSONObject(new String(m81.b(open), rn1.a));
+            Iterator<String> keys = jSONObject.keys();
+            while (keys.hasNext()) {
+                String next = keys.next();
+                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
+            }
+            open.close();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    public static TLRPC.InputStorePaymentPurpose b(String str) {
+        tk4.b("BillingUtilities.getPurpose " + str);
+        SerializedData serializedData = new SerializedData(Utilities.v(str));
+        cl0 a = cl0.a(serializedData.readInt32(true), serializedData);
+        serializedData.cleanup();
+        if (a.c != null) {
+            tk4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
+            return a.c;
+        }
+        SerializedData serializedData2 = new SerializedData(8);
+        serializedData2.writeInt64(a.b);
+        String f = Utilities.f(serializedData2.toByteArray());
+        serializedData2.cleanup();
+        tk4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
+        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
+        if (string != null) {
+            tk4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
+            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
+            cl0 a2 = cl0.a(serializedData3.readInt32(true), serializedData3);
+            serializedData3.cleanup();
+            return a2.c;
+        }
+        tk4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
+        jr4.h(yz6.m("no purpose under ", f, " found :("));
+        return null;
     }
 }

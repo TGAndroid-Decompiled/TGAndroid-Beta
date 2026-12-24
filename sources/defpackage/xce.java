@@ -1,17 +1,30 @@
 package defpackage;
-public final class xce implements m08 {
-    public static final xce a = new Object();
+public final class xce extends fvc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    public xce(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ff5.o();
+        return null;
     }
 }

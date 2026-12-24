@@ -1,54 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class wyd extends hwd {
-    public final transient kqd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class wyd extends c4 {
+    public static final Parcelable.Creator<wyd> CREATOR = new sxd((byte) 14);
+    public final boolean a;
 
-    public wyd(kqd kqdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = kqdVar;
-        this.n = objArr;
-        this.r = true;
+    public wyd(boolean z) {
+        this.a = z;
     }
 
-    @Override
-    public final int c(Object[] objArr) {
-        tvd tvdVar = this.f;
-        if (tvdVar == null) {
-            tvdVar = new ryd(this);
-            this.f = tvdVar;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wyd) || this.a != ((wyd) obj).a) {
+            return false;
         }
-        return tvdVar.c(objArr);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        tvd tvdVar = this.f;
-        if (tvdVar == null) {
-            tvdVar = new ryd(this);
-            this.f = tvdVar;
-        }
-        return tvdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

@@ -1,180 +1,117 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_deleteStarGift;
-import org.telegram.tlgen.TLMethod_phone_getGroupCallStreamRtmpUrl;
+import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class ut0 implements bkc, jg3, vd, NativeLifecycleLock.NativePointerCallable, qh9, dk7, u2a, ftb {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ut0 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
+    public final a52 b;
 
-    public ut0(Object obj, long j, Object obj2, byte b) {
+    public ut0(a52 a52Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
+        this.b = a52Var;
     }
 
     @Override
-    public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        bm.g3(new zt0((t19) this.c, this.b, tL_chatAdminRights, str, z, (om3) this.d));
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        boolean z;
-        String str = (String) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((kl6) this.d).a;
-        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
-        try {
-            if (rawQuery.getCount() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            rawQuery.close();
-            long j = this.b;
-            if (!z) {
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("log_source", str);
-                contentValues.put("reason", Integer.valueOf(b));
-                contentValues.put("events_dropped_count", Long.valueOf(j));
-                sQLiteDatabase.insert("log_event_dropped", null, contentValues);
-                return null;
-            }
-            sQLiteDatabase.execSQL(vu8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
-            return null;
-        } catch (Throwable th) {
-            rawQuery.close();
-            throw th;
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$0;
-        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
-        return lambda$addTrack$0;
-    }
-
-    @Override
-    public final void f(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.g7;
-        profileActivity.L2(context, this.b, view, i, f, f2);
-    }
-
-    @Override
-    public final void g(x79 x79Var) {
-        ((o13) x79Var.get()).d((String) this.c, this.b, (xb0) this.d);
-    }
-
-    @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((fu0) this.c).q0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override
-    public final Object n() {
-        kb0 kb0Var = (kb0) this.c;
-        w2a w2aVar = (w2a) kb0Var.c;
-        long d = ((zl2) kb0Var.g).d() + this.b;
-        w2aVar.getClass();
-        w2aVar.d(new f12(d, (cc0) this.d));
-        return null;
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
+    public final void run() {
+        g14 g14Var;
+        long j;
+        o42 o42Var;
+        v92 v92Var;
         byte b = this.a;
-        int i2 = 0;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
+        boolean z = true;
+        boolean z2 = false;
+        a52 a52Var = this.b;
         switch (b) {
+            case 0:
+                a52Var.hide();
+                return;
+            case 1:
+                if (a52Var.k1) {
+                    g14Var = a52Var.b2;
+                } else {
+                    g14Var = a52Var.Q1;
+                }
+                if (g14Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(g14Var.getText().toString().trim())) {
+                    z = false;
+                }
+                a52Var.Z0(z);
+                return;
             case 2:
-                n43 n43Var = (n43) obj2;
-                l61 l61Var = (l61) obj;
-                if (!l61Var.R) {
-                    l61Var.setLoading(true);
-                    TLMethod_phone_getGroupCallStreamRtmpUrl tLMethod_phone_getGroupCallStreamRtmpUrl = new TLMethod_phone_getGroupCallStreamRtmpUrl();
-                    tLMethod_phone_getGroupCallStreamRtmpUrl.peer = pk7.u1(n43Var.a).l1(j);
-                    tLMethod_phone_getGroupCallStreamRtmpUrl.revoke = true;
-                    ConnectionsManager.getInstance(n43Var.a).sendRequest(tLMethod_phone_getGroupCallStreamRtmpUrl, new l43(n43Var, l61Var, (byte) 0));
+                a52Var.s1(false);
+                return;
+            case 3:
+                a52Var.s1(true);
+                return;
+            case 4:
+                a52Var.v3 = false;
+                a52Var.i1();
+                return;
+            case 5:
+                a52Var.y = null;
+                a52Var.H = (byte) 0;
+                a52Var.d();
+                return;
+            case 6:
+                a52 a52Var2 = this.b;
+                t02 t02Var = a52Var2.p1;
+                if (t02Var != null) {
+                    j = t02Var.i();
+                } else {
+                    j = 0;
+                }
+                long j2 = j;
+                c42 c42Var = a52Var2.U1;
+                a52Var2.Z1 = j2;
+                c42Var.setEffect(j2);
+                o42 o42Var2 = a52Var2.K1;
+                if (o42Var2 != a52Var2.s1 && o42Var2 != a52Var2.z1) {
+                    if (!o42Var2.W(false, 0, 0, j2, a52Var2.w0())) {
+                        a52Var2.dismiss();
+                    }
+                } else {
+                    z2 = a52Var2.R0(false, 0, 0, j2, a52Var2.w0());
+                }
+                t02 t02Var2 = a52Var2.p1;
+                if (t02Var2 != null) {
+                    t02Var2.f(!z2);
+                    a52Var2.p1 = null;
                     return;
                 }
                 return;
-            case 3:
-                e eVar = (e) obj2;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                cp1 cp1Var = new cp1(eVar, this.b, twoStepVerificationActivity, (vt0) obj, (byte) 3);
-                twoStepVerificationActivity.Z = (byte) 1;
-                twoStepVerificationActivity.b0 = cp1Var;
-                twoStepVerificationActivity.y0(new w75(eVar, twoStepVerificationActivity, (byte) 0));
-                return;
-            case 4:
-                jg5 jg5Var = (jg5) obj2;
-                e eVar2 = (e) jg5Var.X1.O().getFragmentStack().get(jg5Var.X1.O().getFragmentStack().size() - 1);
-                pk7.u1(jg5Var.j1.a).k(jg5Var.V0(), (TLRPC.User) obj, null, eVar2, false, new hu(jg5Var, j, (byte) 17), null);
-                return;
-            case 9:
-                o6b o6bVar = (o6b) obj2;
-                r11 h = deVar.h(-1, true, true);
-                h.d();
-                TLMethod_payments_deleteStarGift tLMethod_payments_deleteStarGift = new TLMethod_payments_deleteStarGift();
-                tLMethod_payments_deleteStarGift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(o6bVar.a).sendRequest(tLMethod_payments_deleteStarGift, new ig7(o6bVar, h, this.b, (byte) 16));
+            case 7:
+                a52Var.C2 = null;
+                o42 o42Var3 = a52Var.K1;
+                if (o42Var3 != a52Var.s1 && (o42Var = a52Var.L1) != (v92Var = a52Var.z1) && o42Var3 != o42Var && o42Var3 != v92Var) {
+                    a52Var.d.removeView(o42Var3);
+                }
+                a52Var.K1.setVisibility(8);
+                a52Var.K1.C();
+                a52Var.L1.U();
+                o42 o42Var4 = a52Var.L1;
+                a52Var.K1 = o42Var4;
+                a52Var.L1 = null;
+                int[] iArr = a52Var.i3.b;
+                iArr[0] = iArr[1];
+                if (a52Var.D3 == null && a52Var.C3 != a52.j1(o42Var4)) {
+                    a52Var.B(a52Var.K1);
+                }
+                a52Var.M0();
+                a52Var.p1(a52Var.K1);
+                a52Var.T0(a52Var.k1, false);
+                a52Var.E(true);
+                a52Var.U();
+                a52Var.b4 = Integer.MAX_VALUE;
+                a52Var.q1(a52Var.K1, 0);
                 return;
             default:
-                vlb vlbVar = (vlb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                vlbVar.d.put(Long.valueOf(j), arrayList);
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    vlbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                a52Var.V(true);
+                e eVar = a52Var.n1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    return;
                 }
-                vlbVar.j(true);
-                vlbVar.f(true);
-                vlbVar.g(true);
-                deVar.dismiss();
-                vlbVar.y.M = true;
                 return;
         }
-    }
-
-    @Override
-    public final boolean v(View view) {
-        return false;
-    }
-
-    public ut0(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-    }
-
-    @Override
-    public final void s(View view, float f, float f2) {
     }
 }

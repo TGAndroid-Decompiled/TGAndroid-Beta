@@ -1,112 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class vpa extends Drawable {
-    public final Paint a;
-    public final cd9 b;
-    public final Drawable c;
-    public final k0c d;
-    public int e;
-    public int f;
-    public int g;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
+public final class vpa {
+    public String a;
+    public TLRPC.InputPeer g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public int l;
+    public double m;
+    public long n;
+    public long o;
+    public final eqa q;
+    public ArrayList b = new ArrayList();
+    public final HashSet c = new HashSet();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList f = new ArrayList();
+    public int p = Integer.MAX_VALUE;
 
-    public vpa(Context context, View view, boolean z, int i, k0c k0cVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = 255;
-        this.d = k0cVar;
-        this.e = p0c.u0(p0c.Qk, k0cVar);
-        this.f = p0c.u0(p0c.Rk, k0cVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        if (z) {
-            cd9 cd9Var = new cd9(2131624236, bm.M(42.0f), bm.M(42.0f), true, null);
-            this.b = cd9Var;
-            cd9Var.N(view);
-            bm.h3(new m05(cd9Var, (byte) 8), 450L);
-            this.c = null;
-            return;
-        }
-        this.b = null;
-        Drawable e = o40.e(context, i);
-        this.c = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    public vpa(eqa eqaVar) {
+        this.q = eqaVar;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        k0c k0cVar = this.d;
-        try {
-            int u0 = p0c.u0(p0c.Qk, k0cVar);
-            int u02 = p0c.u0(p0c.Rk, k0cVar);
-            if (u0 != this.e || u02 != this.f) {
-                this.e = u0;
-                this.f = u02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    public final void a(String str, long j, float f) {
+        this.d.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.e;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!str.equals(this.a)) {
+            long j2 = this.i;
+            long j3 = this.o;
+            if (j2 != j3) {
+                long j4 = this.n;
+                if (elapsedRealtime != j4) {
+                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                    double d2 = this.m;
+                    if (d2 == 0.0d) {
+                        this.m = d;
+                    } else {
+                        d = (d * 0.01d) + (0.99d * d2);
+                        this.m = d;
+                    }
+                    this.p = (int) (((this.h - j2) * 1000) / d);
+                    this.o = j2;
+                    this.n = elapsedRealtime;
+                }
             }
-        } catch (Exception e) {
-            zf4.g(e, true);
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        if (drawable != null) {
-            f = 20.0f;
-        } else {
-            f = 15.0f;
-        }
-        int M = bm.M(f);
-        Rect rect = bm.Q;
-        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
+        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
+        if (this.l != i) {
+            this.l = i;
+            this.q.getNotificationCenter().k(j38.x1, Long.valueOf(this.j));
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(56.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(56.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(int i) {
+        eqa eqaVar = this.q;
+        if (i == 100) {
+            eqaVar.H.l(this.j);
+        }
+        eqaVar.getNotificationCenter().k(j38.x1, Long.valueOf(this.j));
     }
 }

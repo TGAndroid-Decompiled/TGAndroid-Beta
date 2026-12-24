@@ -31,7 +31,7 @@ public final class CallAudioDevice {
             return 0L;
         }
         try {
-            boolean z2 = hqa.T;
+            boolean z2 = yxa.T;
             JavaAudioDeviceModule.Builder builder = JavaAudioDeviceModule.builder(org.telegram.messenger.a.b);
             boolean z3 = false;
             if (!z2 && JavaAudioDeviceModule.isBuiltInAcousticEchoCancelerSupported()) {
@@ -43,35 +43,35 @@ public final class CallAudioDevice {
             if (!z2 && JavaAudioDeviceModule.isBuiltInNoiseSuppressorSupported()) {
                 z3 = true;
             }
-            JavaAudioDeviceModule createAudioDeviceModule = useHardwareAcousticEchoCanceler.setUseHardwareNoiseSuppressor(z3).setAudioAttributes(new AudioAttributes.Builder().setUsage(playoutUsage).setContentType(1).build()).setSamplesReadyCallback(new yn0((byte) 16)).setAudioRecordErrorCallback(new JavaAudioDeviceModule.AudioRecordErrorCallback() {
+            JavaAudioDeviceModule createAudioDeviceModule = useHardwareAcousticEchoCanceler.setUseHardwareNoiseSuppressor(z3).setAudioAttributes(new AudioAttributes.Builder().setUsage(playoutUsage).setContentType(1).build()).setSamplesReadyCallback(new po0((byte) 18)).setAudioRecordErrorCallback(new JavaAudioDeviceModule.AudioRecordErrorCallback() {
                 @Override
                 public void onWebRtcAudioRecordError(String str) {
-                    zf4.d("CallAudioDevice record: " + str);
+                    tk4.d("CallAudioDevice record: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordInitError(String str) {
-                    zf4.d("CallAudioDevice record init: " + str);
+                    tk4.d("CallAudioDevice record init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordStartError(JavaAudioDeviceModule.AudioRecordStartErrorCode audioRecordStartErrorCode, String str) {
-                    zf4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
+                    tk4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
                 }
             }).setAudioTrackErrorCallback(new JavaAudioDeviceModule.AudioTrackErrorCallback() {
                 @Override
                 public void onWebRtcAudioTrackError(String str) {
-                    zf4.d("CallAudioDevice track: " + str);
+                    tk4.d("CallAudioDevice track: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackInitError(String str) {
-                    zf4.d("CallAudioDevice track init: " + str);
+                    tk4.d("CallAudioDevice track init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackStartError(JavaAudioDeviceModule.AudioTrackStartErrorCode audioTrackStartErrorCode, String str) {
-                    zf4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
+                    tk4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
                 }
             }).createAudioDeviceModule();
             createAudioDeviceModule.setSpeakerMute(speakerMuted);
@@ -85,13 +85,13 @@ public final class CallAudioDevice {
             javaModule = createAudioDeviceModule;
             return j2;
         } catch (Throwable th) {
-            zf4.g(th, true);
+            tk4.g(th, true);
             return 0L;
         }
     }
 
     public static String getDebugOverride() {
-        return pk7.e1().getString("dbg_call_audio_device", "");
+        return pq7.f1().getString("dbg_call_audio_device", "");
     }
 
     public static int getMediaMode() {
@@ -104,10 +104,10 @@ public final class CallAudioDevice {
         if (!"opensles".equals(modeName) && (!"auto".equals(modeName) || !hasLowLatencyAudio())) {
             i2 = 1;
         }
-        if (l21.a) {
-            StringBuilder p = vu8.p("CallAudioDevice: ", modeName, " -> ");
+        if (g41.a) {
+            StringBuilder p = j19.p("CallAudioDevice: ", modeName, " -> ");
             p.append(modeToString(i2));
-            zf4.b(p.toString());
+            tk4.b(p.toString());
         }
         return prepare(i2);
     }
@@ -117,7 +117,7 @@ public final class CallAudioDevice {
         if (!TextUtils.isEmpty(debugOverride)) {
             return debugOverride;
         }
-        String str = pk7.u1(i).n4.O.f;
+        String str = pq7.v1(i).r4.O.f;
         if (TextUtils.isEmpty(str)) {
             return "java";
         }
@@ -152,7 +152,7 @@ public final class CallAudioDevice {
     }
 
     public static void setDebugOverride(String str) {
-        SharedPreferences.Editor edit = pk7.e1().edit();
+        SharedPreferences.Editor edit = pq7.f1().edit();
         if (TextUtils.isEmpty(str)) {
             edit.remove("dbg_call_audio_device");
         } else {

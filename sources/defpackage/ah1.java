@@ -1,169 +1,208 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getExportedChatInvite;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class ah1 implements fm1 {
-    public final ch1 a;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class ah1 extends hh1 {
+    public final byte i;
+    public final boolean j;
+    public final boolean k;
+    public List o;
+    public List p;
+    public byte q;
+    public byte r;
+    public boolean s;
+    public boolean t;
+    public byte u;
+    public byte v;
+    public boolean x;
+    public long y;
+    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
+    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
+    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
+    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
+    public final ye8 h = new ye8();
+    public final ArrayList m = new ArrayList();
+    public zg1 n = new zg1(0, 4);
+    public int w = 0;
+    public final long l = 16000000;
 
-    public ah1(ch1 ch1Var) {
-        this.a = ch1Var;
-    }
-
-    @Override
-    public final void I(im1 im1Var) {
-        fh1 fh1Var = this.a.n;
-        if (fh1Var.w != null) {
-            ViewParent parent = im1Var.getParent();
-            cv cvVar = fh1Var.w;
-            if (parent == cvVar) {
-                cvVar.getClass();
-                int U = RecyclerView.U(im1Var);
-                if (U != -1) {
-                    fh1Var.F.g(U);
-                }
-            }
+    public ah1(String str, int i) {
+        byte b;
+        if ("application/x-mp4-cea-608".equals(str)) {
+            b = 2;
+        } else {
+            b = 3;
         }
+        this.i = b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        j3e.g("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        this.k = false;
+                        this.j = false;
+                    } else {
+                        this.k = true;
+                        this.j = true;
+                    }
+                } else {
+                    this.k = false;
+                    this.j = true;
+                }
+            } else {
+                this.k = true;
+                this.j = false;
+            }
+        } else {
+            this.k = false;
+            this.j = false;
+        }
+        l(0);
+        k();
+        this.x = true;
+        this.y = -9223372036854775807L;
     }
 
     @Override
-    public final boolean R(im1 im1Var, float f, float f2) {
-        fh1 fh1Var = this.a.n;
-        int i = fh1.R0;
-        return fh1Var.N0(im1Var, 0.0f, 0.0f);
+    public final qb5 f() {
+        List list = this.o;
+        this.p = list;
+        list.getClass();
+        return new qb5(list);
     }
 
     @Override
-    public final long a() {
-        return -this.a.n.f.id;
+    public final void flush() {
+        super.flush();
+        this.o = null;
+        this.p = null;
+        l(0);
+        this.r = (byte) 4;
+        this.n.h = (byte) 4;
+        k();
+        this.s = false;
+        this.t = false;
+        this.u = (byte) 0;
+        this.v = (byte) 0;
+        this.w = 0;
+        this.x = true;
+        this.y = -9223372036854775807L;
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final void g(defpackage.fh1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah1.g(fh1):void");
+    }
+
+    @Override
+    public final String getName() {
+        return "Cea608Decoder";
+    }
+
+    @Override
+    public final wyb c() {
+        wyb wybVar;
+        wyb c = super.c();
+        if (c != null) {
+            return c;
+        }
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.y;
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (wybVar = (wyb) this.b.pollFirst()) != null) {
+                this.o = Collections.EMPTY_LIST;
+                this.y = -9223372036854775807L;
+                qb5 f = f();
+                long j3 = this.e;
+                wybVar.timeUs = j3;
+                wybVar.a = f;
+                wybVar.b = j3;
+                return wybVar;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
     public final boolean i() {
-        return true;
+        if (this.o != this.p) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void n(im1 im1Var) {
-        fh1 fh1Var = this.a.n;
-        fc7 messageObject = im1Var.getMessageObject();
-        if (messageObject.D == 22) {
-            fj1 fj1Var = new fj1(a());
-            fj1Var.m0 = fh1Var;
-            fh1Var.presentFragment(fj1Var);
-            return;
-        }
-        PhotoViewer.s0().U1(null, fh1Var, null);
-        TLRPC.PhotoSize y = uf4.y(messageObject.p0, 640, false, null, false);
-        if (y != null) {
-            PhotoViewer.s0().l1(y.location, gu5.i(y, messageObject.k.action.photo), fh1Var.D0);
-            return;
-        }
-        PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, fh1Var.D0);
-    }
-
-    @Override
-    public final e q() {
-        return this.a.n;
-    }
-
-    @Override
-    public final void s(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        Object obj;
-        fh1 fh1Var = this.a.n;
-        if (fh1Var.C0) {
-            return;
-        }
-        if (fh1Var.A0.containsKey(tL_chatInviteExported.link)) {
-            obj = fh1Var.A0.get(tL_chatInviteExported.link);
-        } else {
-            obj = null;
-        }
-        if (obj == null) {
-            TLMethod_messages_getExportedChatInvite tLMethod_messages_getExportedChatInvite = new TLMethod_messages_getExportedChatInvite();
-            tLMethod_messages_getExportedChatInvite.peer = fh1Var.getMessagesController().l1(-fh1Var.f.id);
-            tLMethod_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
-            fh1Var.C0 = true;
-            final boolean[] zArr = new boolean[1];
-            de deVar = new de(3, null, fh1Var.getParentActivity());
-            deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ah1.this.a.n.C0 = false;
-                    zArr[0] = true;
-                }
-            });
-            deVar.r(300L);
-            fh1Var.getConnectionsManager().bindRequestToGuid(fh1Var.getConnectionsManager().sendRequest(tLMethod_messages_getExportedChatInvite, new fv0(this, tL_chatInviteExported, zArr, deVar, (byte) 2)), fh1.q0(fh1Var));
-        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
-            fh1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, fh1Var.B0);
-        } else {
-            xu2.u(null, 2131748582, j41.b0(fh1Var), 2131624082, 36);
-        }
-    }
-
-    @Override
-    public final void y(long j) {
-        fh1 fh1Var = this.a.n;
-        if (j < 0) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -j);
-            if (pk7.u1(fh1.n0(fh1Var)).C(bundle, fh1Var, null, null)) {
-                fh1Var.presentFragment(new zv1(bundle), true);
+    public final ArrayList j() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        ArrayList arrayList2 = new ArrayList(size);
+        int i = 2;
+        for (int i2 = 0; i2 < size; i2++) {
+            o93 c = ((zg1) arrayList.get(i2)).c(Integer.MIN_VALUE);
+            arrayList2.add(c);
+            if (c != null) {
+                i = Math.min(i, c.i);
             }
-        } else if (j != znc.h(fh1.p0(fh1Var)).e()) {
-            Bundle k = j47.k(j, "user_id");
-            fh1Var.K0(k, j);
-            ProfileActivity profileActivity = new ProfileActivity(k, null);
-            profileActivity.L3(0);
-            fh1Var.presentFragment(profileActivity);
+        }
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            o93 o93Var = (o93) arrayList2.get(i3);
+            if (o93Var != null) {
+                if (o93Var.i != i) {
+                    o93Var = ((zg1) arrayList.get(i3)).c(i);
+                    o93Var.getClass();
+                }
+                arrayList3.add(o93Var);
+            }
+        }
+        return arrayList3;
+    }
+
+    public final void k() {
+        zg1 zg1Var = this.n;
+        zg1Var.g = this.q;
+        zg1Var.a.clear();
+        zg1Var.b.clear();
+        zg1Var.c.setLength(0);
+        zg1Var.d = 15;
+        zg1Var.e = 0;
+        zg1Var.f = 0;
+        ArrayList arrayList = this.m;
+        arrayList.clear();
+        arrayList.add(this.n);
+    }
+
+    public final void l(int i) {
+        byte b = this.q;
+        if (b != i) {
+            this.q = i;
+            if (i == 3) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.m;
+                    if (i2 < arrayList.size()) {
+                        ((zg1) arrayList.get(i2)).g = i;
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                k();
+                if (b != 3 && i != 1 && i != 0) {
+                    return;
+                }
+                this.o = Collections.EMPTY_LIST;
+            }
         }
     }
 
     @Override
-    public final void A(im1 im1Var) {
-    }
-
-    @Override
-    public final void J(im1 im1Var) {
-    }
-
-    @Override
-    public final void j(im1 im1Var) {
-    }
-
-    @Override
-    public final void l(im1 im1Var, String str) {
-    }
-
-    @Override
-    public final void v(im1 im1Var, int i) {
-    }
-
-    @Override
-    public final void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void m(im1 im1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void release() {
     }
 }

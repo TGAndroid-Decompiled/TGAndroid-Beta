@@ -1,17 +1,22 @@
 package defpackage;
-public final class qbe implements m08 {
-    public static final qbe a = new Object();
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.AbstractMap;
+public final class qbe extends oae {
+    public final wbe r;
+
+    public qbe(wbe wbeVar) {
+        super((byte) 4);
+        this.r = wbeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ece eceVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(eceVar.c.x.get(i), eceVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

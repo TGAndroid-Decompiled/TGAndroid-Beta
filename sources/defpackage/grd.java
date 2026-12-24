@@ -1,50 +1,30 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class grd extends wpd {
-    public static final grd w = new grd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
+public final class grd extends Binder {
+    public final ei3 a;
 
-    public grd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public grd(ei3 ei3Var) {
+        this.a = ei3Var;
     }
 
-    @Override
-    public final Object get(int i) {
-        xof.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void a(hrd hrdVar) {
+        if (Binder.getCallingUid() == Process.myUid()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+            }
+            Intent intent = hrdVar.a;
+            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            firebaseMessagingService.a.execute(new x33(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
+            taskCompletionSource.getTask().addOnCompleteListener(new oc((byte) 1), new red(hrdVar, (byte) 9));
+            return;
+        }
+        throw new SecurityException("Binding only allowed within app");
     }
 }

@@ -1,46 +1,45 @@
 package defpackage;
+public final class rrc {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import android.graphics.Point;
-import android.view.View;
-public final class rrc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final on9 c;
-
-    public rrc(on9 on9Var, View view) {
-        this.c = on9Var;
-        l1b l1bVar = new l1b((Object) view, (ro4) l1b.p, 0.0f);
-        on9Var.c = l1bVar;
-        l1bVar.m.a(1.0f);
-        ((l1b) on9Var.c).m.b(350.0f);
+    public rrc(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = ds1.o(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        Point point = bm.q;
-        if (point.x > point.y) {
-            z = true;
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
         } else {
-            z = false;
+            i = i2 + this.c;
         }
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
-        }
-        if (i6 != 0 && i6 != i2 && !this.b) {
-            on9 on9Var = this.c;
-            ((l1b) on9Var.c).d();
-            if (view.getVisibility() != 0) {
-                view.setTranslationY(0.0f);
-                return;
-            }
-            ((l1b) on9Var.c).m.i = 0.0d;
-            view.setTranslationY((i6 - i2) + 0.0f);
-            ((l1b) on9Var.c).h();
+        this.d = i;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
             return;
         }
-        this.b = false;
+        w5c.h("generateNewId() must be called before retrieving ids.");
+    }
+
+    public rrc(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

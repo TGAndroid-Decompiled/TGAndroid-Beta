@@ -1,22 +1,15 @@
 package defpackage;
 
-import android.view.View;
-public final class zbc implements View.OnClickListener {
-    public final scc a;
+import android.os.Handler;
+import android.os.Looper;
+public abstract class zbc {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public zbc(scc sccVar) {
-        this.a = sccVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        scc sccVar = this.a;
-        if (sccVar.N) {
-            dk.g0(sccVar, -sccVar.a, null, sccVar.f(), null, false, sccVar.K, new jg1(this, (byte) 7), sccVar.getResourceProvider());
-            return;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        sccVar.getMessagesController().k(sccVar.a, sccVar.getUserConfig().f(), null, sccVar, false, new ns4(sccVar, (byte) 3), new ubc(sccVar));
-        xw7.e().k(xw7.Q4, new Object[0]);
-        sccVar.T0(false);
     }
 }

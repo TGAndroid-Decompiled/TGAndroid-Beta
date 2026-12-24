@@ -1,59 +1,55 @@
 package defpackage;
-
-import java.io.File;
-import java.util.Comparator;
-public final class l42 implements Comparator {
+public final class l42 extends d6 {
     public final byte a;
-    public final b52 b;
+    public final a52 b;
 
-    public l42(b52 b52Var, byte b) {
+    public l42(a52 a52Var, byte b) {
         this.a = b;
-        this.b = b52Var;
+        this.b = a52Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void b(int i) {
+        o42 o42Var;
         byte b = this.a;
-        b52 b52Var = this.b;
-        u42 u42Var = (u42) obj;
-        u42 u42Var2 = (u42) obj2;
+        a52 a52Var = this.b;
         switch (b) {
             case 0:
-                File file = u42Var.f;
-                if (file != null) {
-                    if (u42Var2.f == null) {
-                        return 1;
+                o42 o42Var2 = a52Var.K1;
+                if (i == -1) {
+                    if (!o42Var2.s()) {
+                        a52Var.dismiss();
+                        return;
                     }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != u42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !b52Var.q0) {
-                        int i = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
-                    }
+                    return;
                 }
-                return -1;
+                o42Var2.J(i);
+                return;
             default:
-                if (b52Var.q0) {
-                    return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                v4b v4bVar = a52Var.k2;
+                if (i == -100) {
+                    v4bVar.T(a52Var.o2, a52Var.t2);
+                    return;
+                } else if (i == -101) {
+                    a52Var.v2.callOnClick();
+                    return;
+                } else if (i == -102) {
+                    t7 t7Var = a52Var.x2;
+                    if (t7Var != null) {
+                        t7Var.callOnClick();
+                        return;
+                    }
+                    return;
+                } else if (i == -103) {
+                    v4bVar.T(a52Var.r2, a52Var.z2);
+                    return;
+                } else if (i != -1 && (o42Var = a52Var.m4) != null) {
+                    o42Var.J(i);
+                    return;
+                } else {
+                    a52Var.j2.getActionBarMenuOnItemClick().b(i);
+                    return;
                 }
-                int i2 = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
-                }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
         }
     }
 }

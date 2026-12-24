@@ -1,10 +1,17 @@
 package defpackage;
-public final class bjf {
-    public static final bjf c = new Object();
-    public volatile Thread a;
-    public volatile bjf b;
+public final class bjf implements y68 {
+    public static final bjf a = new Object();
 
-    public bjf() {
-        bof.f.b(this, Thread.currentThread());
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

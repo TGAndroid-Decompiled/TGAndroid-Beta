@@ -1,50 +1,101 @@
 package defpackage;
-public final class yzb implements cqc {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public yzb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
+public final class yzb extends ActionMode {
+    public final Context a;
+    public final i9 b;
+
+    public yzb(Context context, i9 i9Var) {
+        this.a = context;
+        this.b = i9Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        n0c n0cVar = null;
-        j0c j0cVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        i9d i9dVar = (i9d) obj;
-        switch (b) {
-            case 0:
-                if (i9dVar != null && z && p0c.vm.add(str)) {
-                    o0c o0cVar = p0c.I;
-                    if (o0cVar != null) {
-                        n0cVar = o0cVar.i(false);
-                    }
-                    if (n0cVar != null && str.equals(n0cVar.o)) {
-                        p0c.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (i9dVar != null && z && p0c.vm.add(str)) {
-                    o0c o0cVar2 = p0c.I;
-                    if (o0cVar2 != null) {
-                        j0cVar = o0cVar2.j0;
-                    }
-                    if (j0cVar != null && str.equals(j0cVar.c)) {
-                        p0c.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return new og7(this.a, this.b.d());
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.o(charSequence);
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.b.q(charSequence);
+    }
+
+    @Override
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.r(z);
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+        this.b.n(i);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.b.p(i);
     }
 }

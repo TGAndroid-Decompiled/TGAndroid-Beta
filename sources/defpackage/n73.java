@@ -1,36 +1,42 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.json.JSONObject;
-public class n73 extends t43 {
-    public n73(String str, Bundle bundle, byte b) {
-        super(str, bundle);
-        switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                vi6.i("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
-                    }
-                }
-                vi6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
-            default:
-                bundle.getClass();
-                if (str.length() > 0) {
-                    return;
-                }
-                vi6.i("type should not be empty");
-                throw null;
+import android.os.ResultReceiver;
+public final class n73 {
+    public static v53 a(String str, String str2) {
+        if (q46.a(str, "CREATE_CANCELED")) {
+            return new t53(str2);
         }
+        if (q46.a(str, "CREATE_INTERRUPTED")) {
+            return new x53(str2);
+        }
+        return new u53(str2, (byte) 2);
+    }
+
+    public static w45 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new m28(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new x45(str2);
+                }
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new t45(str2);
+            }
+        }
+        return new v45(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(Integer.MAX_VALUE, bundle);
     }
 }

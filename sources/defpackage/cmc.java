@@ -1,54 +1,60 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class cmc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class cmc extends gtc {
+    public static final int b = 0;
 
-    public cmc(String str) {
+    static {
+        gtc.h(new gtc());
+    }
+
+    @Override
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        boolean z2;
         int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
+        dmc dmcVar = (dmc) view;
+        boolean z3 = false;
+        if (htcVar.s) {
+            dmcVar.f();
+        } else {
+            Object obj = htcVar.H;
+            if (obj == null) {
+                if (htcVar.d == -2) {
+                    dmcVar.c();
+                } else {
+                    if ((htcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    dmcVar.d(z2, htcVar.r, htcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z4 = htcVar.J;
+                long j = htcVar.y;
+                if (!z4) {
+                    dmcVar.g(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
+                } else {
+                    dmcVar.b(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
+                }
+            }
+        }
+        if (the.a(htcVar.z, 8)) {
+            i = cn.M(10.0f);
         } else {
             i = 0;
         }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            vi6.i("Product type cannot be empty.");
-            throw null;
+        dmcVar.P = i;
+        if (yucVar != null && yucVar.n3 && dmcVar.s) {
+            z3 = true;
         }
+        dmcVar.setReorder(z3);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cmc)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((cmc) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return nu9.l(sb, this.d, "}");
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new dmc(i, h8cVar, context);
     }
 }

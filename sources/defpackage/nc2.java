@@ -1,101 +1,47 @@
 package defpackage;
+public final class nc2 implements Runnable {
+    public final byte a;
+    public final vc2 b;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class nc2 extends ai9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public mc2 f;
-    public final oc2 h;
-
-    public nc2(oc2 oc2Var, Context context) {
-        this.h = oc2Var;
-        this.c = context;
+    public nc2(vc2 vc2Var, byte b) {
+        this.a = b;
+        this.b = vc2Var;
     }
 
     @Override
-    public final void A(cj9 cj9Var) {
-        View view = cj9Var.a;
-        if (view instanceof xq6) {
-            ((xq6) view).a();
+    public final void run() {
+        byte b = this.a;
+        vc2 vc2Var = this.b;
+        switch (b) {
+            case 0:
+                vc2Var.h.requestFocus();
+                return;
+            case 1:
+                vc2Var.h.setFocusableInTouchMode(true);
+                return;
+            case 2:
+                vc2Var.finishFragment();
+                return;
+            case 3:
+                if (vc2Var.T && !vc2Var.S) {
+                    vc2Var.S = true;
+                    j38.e().k(101, 512);
+                    vc2Var.c.setVisibility(0);
+                    vc2Var.c.setLayerType(2, null);
+                    vc2Var.q0(vc2Var.U.e);
+                    vc2Var.U.a(true, true);
+                    return;
+                }
+                return;
+            case 4:
+                m31.u(vc2Var.getParentActivity(), "https://t.me/stickers");
+                return;
+            case 5:
+                m31.u(vc2Var.getParentActivity(), xo6.M0(2131752340, null));
+                return;
+            default:
+                vc2Var.l0(false);
+                return;
         }
-    }
-
-    @Override
-    public final boolean D(cj9 cj9Var) {
-        if (cj9Var.f != 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        oc2 oc2Var = this.h;
-        if (!oc2Var.O) {
-            return;
-        }
-        this.d = arrayList;
-        this.e = arrayList2;
-        if (oc2Var.b.getAdapter() == oc2Var.e) {
-            oc2Var.d.c();
-        }
-        super.f();
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.d.clear();
-            this.e.clear();
-            super.f();
-            return;
-        }
-        wr3 wr3Var = Utilities.g;
-        mc2 mc2Var = new mc2(this, str, (byte) 0);
-        this.f = mc2Var;
-        wr3Var.c(mc2Var, 300L);
-    }
-
-    @Override
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
-        String K = bf2.K(chat, false);
-        CharSequence charSequence = (CharSequence) this.e.get(i);
-        CharSequence charSequence2 = null;
-        if (charSequence != null && !TextUtils.isEmpty(K)) {
-            if (charSequence.toString().startsWith("@" + K)) {
-                charSequence2 = charSequence;
-                charSequence = null;
-            }
-        }
-        xq6 xq6Var = (xq6) cj9Var.a;
-        xq6Var.setTag(Integer.valueOf(i));
-        xq6Var.c(chat, charSequence, charSequence2, false);
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        xq6 xq6Var = new xq6(6, 2, null, this.c, false);
-        r1c.h(p0c.X5, null, xq6Var);
-        return new cj9(xq6Var);
     }
 }

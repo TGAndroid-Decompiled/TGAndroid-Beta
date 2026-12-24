@@ -1,17 +1,42 @@
 package defpackage;
-public final class phe implements m08 {
-    public static final phe a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class phe {
+    public static daf a;
+
+    public static pm0 a(Bitmap bitmap) {
+        try {
+            daf dafVar = a;
+            zkf.i(dafVar, "IBitmapDescriptorFactory is not initialized");
+            nye nyeVar = (nye) dafVar;
+            Parcel R = nyeVar.R();
+            j9e.b(R, bitmap);
+            Parcel Q = nyeVar.Q(R, 6);
+            lx5 T = a78.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            uod.k(e);
+            return null;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static pm0 b(int i) {
+        try {
+            daf dafVar = a;
+            zkf.i(dafVar, "IBitmapDescriptorFactory is not initialized");
+            nye nyeVar = (nye) dafVar;
+            Parcel R = nyeVar.R();
+            R.writeInt(i);
+            Parcel Q = nyeVar.Q(R, 1);
+            lx5 T = a78.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            uod.k(e);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

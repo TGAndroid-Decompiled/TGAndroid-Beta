@@ -1,76 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class rs1 extends lw1 {
-    public tx9 e;
-    public int f;
-    public final boolean h;
-    public final zv1 n;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ProfileActivity;
+public final class rs1 implements View.OnClickListener {
+    public final oj7 a;
+    public final uo9 b;
+    public final LinearLayout c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final int[] e;
+    public final yx1 f;
 
-    public rs1(zv1 zv1Var, Context context, boolean z) {
-        super(context);
-        this.n = zv1Var;
-        this.h = z;
+    public rs1(yx1 yx1Var, oj7 oj7Var, uo9 uo9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.f = yx1Var;
+        this.a = oj7Var;
+        this.b = uo9Var;
+        this.c = linearLayout;
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.e = iArr;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(p0c.gf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        p0c.F1(drawable, 436207615 & themedColor, true);
+    public final void onClick(View view) {
+        oj7 oj7Var = this.a;
+        ArrayList arrayList = oj7Var.b;
+        ArrayList arrayList2 = oj7Var.c;
+        yx1 yx1Var = this.f;
+        if (yx1Var.o9 != null && !arrayList2.isEmpty()) {
+            if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject != null) {
+                    Bundle bundle = new Bundle();
+                    if (tLObject instanceof TLRPC.User) {
+                        bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                    } else if (tLObject instanceof TLRPC.Chat) {
+                        bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
                     }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
-                        return;
-                    }
+                    yx1Var.presentFragment(new ProfileActivity(bundle, null));
+                    yx1Var.S5(true);
+                    return;
                 }
+                return;
             }
-            if (this.h) {
-                i = bm.M(4.0f);
-            } else {
-                i = 0;
+            if (yxa.Y0 > 0 && yx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
+                w51 t = new d61(p41.a(yx1Var.getParentActivity()), yx1Var.Ma).t(cn.W2(xo6.M0(2131748124, null)), null);
+                yx1Var.G1 = t;
+                t.j = 4000;
+                t.j();
+                yxa.Q(yxa.Y0 - 1);
             }
-            int i2 = i;
-            tx9 U = p0c.U(bm.M(19.0f), themedColor & 436207615, i2, bm.M(3.0f), 0, bm.M(3.0f));
-            this.e = U;
-            setBackground(U);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = bm.M(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            textView.setMaxWidth(i);
+            uo9 uo9Var = this.b;
+            uo9Var.requestLayout();
+            this.c.requestLayout();
+            uo9Var.getAdapter().f();
+            this.d.getSwipeBack().e(this.e[0]);
         }
     }
 }

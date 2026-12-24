@@ -1,43 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class to8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final uo8 b;
-
-    public to8(uo8 uo8Var, byte b) {
-        this.a = b;
-        this.b = uo8Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class to8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        uo8 uo8Var = this.b;
-        switch (b) {
-            case 0:
-                uo8Var.h = false;
-                uo8Var.a = uo8Var.c;
-                uo8Var.invalidate();
-                int i = uo8Var.K;
-                if (i >= 0) {
-                    uo8Var.b(i);
-                    uo8Var.K = -1;
-                    return;
-                }
-                return;
-            default:
-                uo8Var.n = false;
-                uo8Var.h = false;
-                uo8Var.invalidate();
-                int i2 = uo8Var.K;
-                if (i2 >= 0) {
-                    uo8Var.b(i2);
-                    uo8Var.K = -1;
-                }
-                uo8Var.a();
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
+        } else {
+            i3 = this.d;
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232545);
+            imageView.setImageResource(2131232546);
+            textView.setText(xo6.M0(2131752536, null));
+            imageView2.setLayoutParams(mgf.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(mgf.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
+        }
+        imageView2.setImageResource(2131232547);
+        imageView.setImageResource(2131232548);
+        textView.setText(xo6.M0(2131750357, null));
+        imageView2.setLayoutParams(mgf.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(mgf.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

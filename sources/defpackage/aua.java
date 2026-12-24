@@ -1,127 +1,195 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
-public abstract class aua extends fta {
-    public TextPaint k3;
-    public StaticLayout l3;
-    public float m3;
-    public float n3;
-    public joc o3;
-    public pc5 p3;
-    public tc5 q3;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
+public class aua extends AbstractCollection implements Set {
+    public final Set a;
+    public final q09 b;
 
-    public final void I1(View view) {
-        if (view instanceof mc5) {
-            pc5 pc5Var = this.p3;
-            if (pc5Var != null && pc5Var.g()) {
-                if (view.getWidth() > 0) {
-                    ((mc5) view).a(this.p3.c.B / view.getWidth(), 1.0f);
-                    return;
-                }
-                return;
-            }
-            ((mc5) view).a(1.0f, 1.0f);
-        }
-    }
-
-    public final void J1() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            I1(getChildAt(i));
-        }
+    public aua(Set set, q09 q09Var) {
+        this.a = set;
+        this.b = q09Var;
     }
 
     @Override
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        pc5 pc5Var = this.p3;
-        if (pc5Var != null && pc5Var.g()) {
-            int itemDecorationCount = getItemDecorationCount();
-            for (int i = 0; i < itemDecorationCount; i++) {
-                mi9 b0 = b0(i);
-                if (b0 instanceof vp5) {
-                    ((vp5) b0).e(canvas, rectF);
+    public final boolean add(Object obj) {
+        alf.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        for (Object obj : collection) {
+            alf.f(this.b.apply(obj));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        q09 q09Var = this.b;
+        if (z && (set instanceof List)) {
+            List list = (List) set;
+            q09Var.getClass();
+            int i = 0;
+            for (int i2 = 0; i2 < list.size(); i2++) {
+                Object obj = list.get(i2);
+                if (!q09Var.apply(obj)) {
+                    if (i2 > i) {
+                        try {
+                            list.set(i, obj);
+                        } catch (IllegalArgumentException unused) {
+                            xef.d(list, q09Var, i, i2);
+                            return;
+                        } catch (UnsupportedOperationException unused2) {
+                            xef.d(list, q09Var, i, i2);
+                            return;
+                        }
+                    }
+                    i++;
                 }
             }
-            this.q3.a(canvas, rectF, j);
+            list.subList(i, list.size()).clear();
             return;
         }
-        super.Q0(canvas, rectF, j);
-    }
-
-    @Override
-    public final void a(erb erbVar, RectF rectF) {
-        pc5 pc5Var = this.p3;
-        if (pc5Var != null && pc5Var.g()) {
-            erbVar.b = true;
-        } else {
-            super.a(erbVar, rectF);
-        }
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            int R = kua.R(childAt);
-            float f = 1.0f;
-            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
-                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
-            }
-            if (childAt instanceof nua) {
-                nua nuaVar = (nua) childAt;
-                H1(nuaVar);
-                if (nuaVar.w != f) {
-                    nuaVar.w = f;
-                    nuaVar.invalidate();
-                }
-            } else if (childAt instanceof jqa) {
-                ((jqa) childAt).setEnterAnimationAlpha(f);
-            } else if (childAt instanceof fqa) {
-                ((fqa) childAt).setEnterAnimationAlpha(f);
+        Iterator it = set.iterator();
+        q09Var.getClass();
+        while (it.hasNext()) {
+            if (q09Var.apply(it.next())) {
+                it.remove();
             }
         }
-        super.dispatchDraw(canvas);
-        tc5 tc5Var = this.q3;
-        if (tc5Var != null) {
-            tc5Var.a(canvas, null, getDrawingTime());
-        }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        tc5 tc5Var = this.q3;
-        if (tc5Var != null && !tc5Var.d && tc5Var.b.g() && (view.getLayoutParams() instanceof oi9)) {
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (!z) {
             return false;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
+        return this.b.apply(obj);
     }
 
     @Override
-    public final void k0(View view) {
-        super.k0(view);
-        I1(view);
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        pc5 pc5Var = this.p3;
-        if (pc5Var != null) {
-            pc5Var.i();
+    public final boolean containsAll(Collection collection) {
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
         }
-        J1();
+        return true;
     }
 
-    public void H1(nua nuaVar) {
+    @Override
+    public final boolean equals(Object obj) {
+        return inf.a(this, obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return inf.c(this);
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return !xef.a(this.a, this.b);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        q09 q09Var = this.b;
+        q09Var.getClass();
+        return new o76(it, q09Var);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (contains(obj) && this.a.remove(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.apply(obj)) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            o76 o76Var = (o76) it;
+            if (o76Var.hasNext()) {
+                arrayList.add(o76Var.next());
+            } else {
+                return arrayList.toArray();
+            }
+        }
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            o76 o76Var = (o76) it;
+            if (o76Var.hasNext()) {
+                arrayList.add(o76Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

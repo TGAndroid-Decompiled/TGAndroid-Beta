@@ -1,38 +1,30 @@
 package defpackage;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
-public final class bmc extends LinkMovementMethod {
-    public final UndoView a;
+import android.animation.ValueAnimator;
+public final class bmc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final dmc b;
 
-    public bmc(UndoView undoView) {
-        this.a = undoView;
+    public bmc(dmc dmcVar, byte b) {
+        this.a = b;
+        this.b = dmcVar;
     }
 
     @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() == 1) {
-                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                    this.a.b(characterStyleArr2[0]);
-                }
-                Selection.removeSelection(spannable);
-                return true;
-            }
-            return super.onTouchEvent(textView, spannable, motionEvent);
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dmc dmcVar = this.b;
+        switch (b) {
+            case 0:
+                dd ddVar = dmcVar.f;
+                ddVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ddVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ddVar.invalidate();
+                return;
+            default:
+                dmcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dmcVar.h();
+                return;
         }
     }
 }

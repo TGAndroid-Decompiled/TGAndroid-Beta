@@ -1,36 +1,43 @@
 package defpackage;
-public final class klf extends xxf {
-    private static final byf zzb = new Object();
-    private static final klf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private ayf zzh = yxf.d;
-
-    static {
-        klf klfVar = new klf();
-        zzd = klfVar;
-        xxf.e(klf.class, klfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new wxf(zzd);
+public abstract class klf {
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
                 }
-                return new klf();
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
             }
-            return new uzf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", lif.E});
+        } else if (i3 < 0) {
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
+                }
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
+                }
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
+                }
+                return i10 + i2;
+            }
+        } else {
+            wo6.j("Step is zero.");
+            return 0;
         }
-        return (byte) 1;
+        return i2;
     }
 }

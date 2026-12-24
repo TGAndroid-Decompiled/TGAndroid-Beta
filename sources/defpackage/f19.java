@@ -1,71 +1,112 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class f19 extends qo8 {
-    public final ProfileActivity T;
+import j$.util.DesugarCollections;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Map;
+public final class f19 extends h45 {
+    private static final f19 DEFAULT_INSTANCE;
+    private static volatile af8 PARSER = null;
+    public static final int PREFERENCES_FIELD_NUMBER = 1;
+    private vx6 preferences_ = vx6.b;
 
-    public f19(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    static {
+        f19 f19Var = new f19();
+        DEFAULT_INSTANCE = f19Var;
+        h45.j(f19.class, f19Var);
     }
 
-    @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = bm.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), bm.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            fd9 fd9Var = profileActivity.s;
-            if (fd9Var != null && fd9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
+    public static d19 n() {
+        return (d19) ((f45) DEFAULT_INSTANCE.c(5));
+    }
+
+    public static f19 o(FileInputStream fileInputStream) {
+        f19 f19Var = DEFAULT_INSTANCE;
+        lp2 lp2Var = new lp2(fileInputStream);
+        if4 a = if4.a();
+        h45 i = f19Var.i();
+        try {
+            ge9 ge9Var = ge9.c;
+            ge9Var.getClass();
+            jca a2 = ge9Var.a(i.getClass());
+            xh0 xh0Var = lp2Var.b;
+            if (xh0Var == null) {
+                xh0Var = new xh0(lp2Var);
             }
-            canvas.restore();
+            a2.i(i, xh0Var, a);
+            a2.c(i);
+            if (h45.f(i, true)) {
+                return (f19) i;
+            }
+            throw new IOException(new muc().getMessage());
+        } catch (IOException e) {
+            if (e.getCause() instanceof z46) {
+                throw ((z46) e.getCause());
+            }
+            throw new IOException(e.getMessage(), e);
+        } catch (muc e2) {
+            throw new IOException(e2.getMessage());
+        } catch (RuntimeException e3) {
+            if (e3.getCause() instanceof z46) {
+                throw ((z46) e3.getCause());
+            }
+            throw e3;
+        } catch (z46 e4) {
+            if (e4.a) {
+                throw new IOException(e4.getMessage(), e4);
+            }
+            throw e4;
         }
     }
 
     @Override
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
-        }
-        fd9 fd9Var = profileActivity.s;
-        if (fd9Var != null) {
-            fd9Var.invalidate();
+    public final Object c(int i) {
+        af8 af8Var;
+        switch (j19.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new rk9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", e19.a});
+            case 3:
+                return new f19();
+            case 4:
+                return new f45(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                af8 af8Var2 = PARSER;
+                if (af8Var2 == null) {
+                    synchronized (f19.class) {
+                        af8 af8Var3 = PARSER;
+                        af8Var = af8Var3;
+                        if (af8Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            af8Var = obj;
+                        }
+                    }
+                    return af8Var;
+                }
+                return af8Var2;
+            default:
+                uod.b();
+                return null;
         }
     }
 
-    @Override
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
-            return true;
+    public final Map l() {
+        return DesugarCollections.unmodifiableMap(this.preferences_);
+    }
+
+    public final vx6 m() {
+        vx6 vx6Var = this.preferences_;
+        if (!vx6Var.a) {
+            vx6 c = vx6Var.c();
+            this.preferences_ = c;
+            return c;
         }
-        return false;
+        return vx6Var;
     }
 }

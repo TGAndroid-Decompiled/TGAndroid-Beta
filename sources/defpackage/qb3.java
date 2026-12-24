@@ -1,143 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class qb3 extends e {
-    public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
-    public static final int[] s = {p0c.Qj, p0c.Rj, p0c.Uj, p0c.Tj, p0c.Sj, p0c.Yj, p0c.Zj};
-    public static final int[] w = {2131232155, 2131232149, 2131232152, 2131232150, 2131232151, 2131232156, 2131232148};
-    public static final int[] x = {2131748428, 2131748437, 2131748432, 2131748111, 2131748434, 2131748444, 2131752570};
-    public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
-    public owc a;
-    public nwc b;
-    public FrameLayout c;
-    public View d;
-    public final oj9 e;
-    public boolean f;
-    public int h;
-    public int n;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_messages_checkChatInvite;
+import org.telegram.tlgen.TLMethod_messages_declineUrlAuth;
+import org.telegram.tlgen.TLMethod_messages_requestUrlAuth;
+import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.Wallet.c;
+public final class qb3 implements View.OnClickListener {
+    public final byte a = 2;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public qb3() {
-        super(null);
-        this.e = new oj9(0, false);
+    public qb3(f81 f81Var, TL_stars.StarsSubscription starsSubscription, int i, i01[] i01VarArr, h8c h8cVar, boolean[] zArr, Activity activity) {
+        this.c = f81Var;
+        this.d = starsSubscription;
+        this.b = i;
+        this.e = i01VarArr;
+        this.f = h8cVar;
+        this.h = zArr;
+        this.n = activity;
     }
 
     @Override
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(2131231248);
-        this.simpleActionBar.setTitle(wi6.M0(2131747960, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 11));
-        b6 b6Var = new b6(context, (byte) 10);
-        r1c.h(p0c.U6, null, b6Var);
-        owc owcVar = new owc(context, null);
-        this.a = owcVar;
-        owcVar.setAdapter(new wo2(this, (byte) 2));
-        this.c = new FrameLayout(context);
-        this.b = this.a.n(-2, true);
-        b6Var.addView(this.a, o6f.e(-1, -1, 119));
-        View view = new View(context);
-        this.d = view;
-        b6Var.addView(view, o6f.e(-1, 0, 48));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        this.c.setTranslationY(oh0.h(this.h) - bm.M(9.66f));
-        this.c.addView(this.b, o6f.c(48.0f, -1));
-        this.c.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        FrameLayout frameLayout = this.c;
-        qm0 c = getBaseSimpleGlass().c.c(this.c, null, false);
-        c.q(v7e.m(this.resourceProvider));
-        c.r(bm.M(9.66f));
-        c.s(bm.M(18.0f));
-        frameLayout.setBackground(c);
-        oh0 baseSimpleGlass = getBaseSimpleGlass();
-        owc owcVar2 = this.a;
-        dxa dxaVar = this.simpleActionBar;
-        k0c k0cVar = this.resourceProvider;
-        baseSimpleGlass.n = b6Var;
-        baseSimpleGlass.o = owcVar2;
-        baseSimpleGlass.a.c(owcVar2);
-        baseSimpleGlass.l(b6Var, dxaVar, k0cVar);
-        getBaseSimpleGlass().p = new nh0(this, b6Var, (byte) 4);
-        getBaseSimpleGlass().o = null;
-        b6Var.addView(this.c, o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        this.d.setBackground(getBaseSimpleGlass().b(this.d));
-        this.simpleActionBar.setBackground(null);
-        this.fragmentView = b6Var;
-        return b6Var;
-    }
-
-    @Override
-    public final k0c getResourceProvider() {
-        return null;
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        if (!this.f) {
-            return super.isLightStatusBar();
+    public final void onClick(View view) {
+        byte b = this.a;
+        JSONObject jSONObject = null;
+        int i = this.b;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                ((DataAutoDownloadActivity) obj6).w0((d5c) obj5, (d5c[]) obj4, this.b, (xz6[]) obj3, (g5c[]) obj2, (AnimatorSet[]) obj, view);
+                return;
+            case 1:
+                TLMethod_messages_requestUrlAuth tLMethod_messages_requestUrlAuth = (TLMethod_messages_requestUrlAuth) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                i01 i01Var = (i01) obj3;
+                f81 f81Var = (f81) obj2;
+                my0 my0Var = (my0) obj;
+                if (!((f81) obj6).U) {
+                    if (tLMethod_messages_requestUrlAuth != null && !TextUtils.isEmpty(tLMethod_messages_requestUrlAuth.url)) {
+                        if (!f81Var.U) {
+                            f81Var.setLoading(true);
+                            if (my0Var != null) {
+                                boolean z = my0.U0;
+                                try {
+                                    jSONObject = new JSONObject();
+                                } catch (Exception unused) {
+                                }
+                                my0Var.v("oauth_result_failed", jSONObject);
+                            }
+                            TLMethod_messages_declineUrlAuth tLMethod_messages_declineUrlAuth = new TLMethod_messages_declineUrlAuth();
+                            tLMethod_messages_declineUrlAuth.url = tLMethod_messages_requestUrlAuth.url;
+                            ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_messages_declineUrlAuth, new oc((byte) 0), new nn7(zArr, i01Var, (byte) 5));
+                            return;
+                        }
+                        return;
+                    }
+                    zArr[0] = true;
+                    i01Var.dismiss();
+                    return;
+                }
+                return;
+            case 2:
+                f81 f81Var2 = (f81) obj6;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
+                i01[] i01VarArr = (i01[]) obj4;
+                h8c h8cVar = (h8c) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                Activity activity = (Activity) obj;
+                if (!f81Var2.U) {
+                    f81Var2.setLoading(true);
+                    if (starsSubscription.chat_invite_hash != null) {
+                        TLMethod_messages_checkChatInvite tLMethod_messages_checkChatInvite = new TLMethod_messages_checkChatInvite();
+                        tLMethod_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
+                        int i2 = this.b;
+                        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_checkChatInvite, new ax0(f81Var2, i01VarArr, h8cVar, i2, tLMethod_messages_checkChatInvite));
+                        return;
+                    } else if (starsSubscription.invoice_slug != null) {
+                        zArr2[0] = true;
+                        m31.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new fib(f81Var2), null, false, true, false, false);
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                boolean[] zArr3 = (boolean[]) obj6;
+                oz7[] oz7VarArr = (oz7[]) obj5;
+                h8c h8cVar2 = (h8c) obj4;
+                e9b e9bVar = (e9b) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
+                String str = (String) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    jx0 jx0Var = new jx0(zArr3, oz7VarArr, h8cVar2, e9bVar, (byte) 17);
+                    if (wallettransaction.comment_encrypted_preparing) {
+                        jx0Var.a(wallettransaction.comment, null);
+                        return;
+                    }
+                    c F = c.F(i);
+                    String str2 = wallettransaction.comment;
+                    c.V("decrypting transaction comment");
+                    F.H(true, false, false, new o(F, jx0Var, str, str2));
+                    return;
+                }
+                return;
         }
-        if (bm.B(p0c.v0(null, p0c.q8, false)) <= 0.721f) {
-            return false;
-        }
-        return true;
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public qb3(f81 f81Var, TLMethod_messages_requestUrlAuth tLMethod_messages_requestUrlAuth, boolean[] zArr, i01 i01Var, f81 f81Var2, my0 my0Var, int i) {
+        this.c = f81Var;
+        this.d = tLMethod_messages_requestUrlAuth;
+        this.e = zArr;
+        this.f = i01Var;
+        this.h = f81Var2;
+        this.n = my0Var;
+        this.b = i;
     }
 
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        if (motionEvent != null) {
-            if (motionEvent.getY() <= bm.M(48.0f) + a.getCurrentActionBarHeight()) {
-                return true;
-            }
-        }
-        if (this.a.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
+    public qb3(DataAutoDownloadActivity dataAutoDownloadActivity, d5c d5cVar, d5c[] d5cVarArr, int i, xz6[] xz6VarArr, g5c[] g5cVarArr, AnimatorSet[] animatorSetArr) {
+        this.c = dataAutoDownloadActivity;
+        this.d = d5cVar;
+        this.e = d5cVarArr;
+        this.b = i;
+        this.f = xz6VarArr;
+        this.h = g5cVarArr;
+        this.n = animatorSetArr;
     }
 
-    @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.h = i2;
-        this.n = i4;
-        this.c.setTranslationY(oh0.h(i2) - bm.M(9.66f));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        Iterator it = this.e.iterator();
-        while (it.hasNext()) {
-            nb3 nb3Var = (nb3) it.next();
-            qb3 qb3Var = nb3Var.w3;
-            oh0.i(nb3Var, qb3Var.h, qb3Var.n, bm.M(42.0f) + a.getCurrentActionBarHeight(), 0);
-        }
-    }
-
-    @Override
-    public final void onTransitionAnimationProgress(boolean z, float f) {
-        if (f > 0.5f && !this.f) {
-            this.f = true;
-            xw7.e().k(xw7.z4, new Object[0]);
-        }
-        super.onTransitionAnimationProgress(z, f);
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void y0() {
-        View currentView = this.a.getCurrentView();
-        if (!(currentView instanceof nb3)) {
-            return;
-        }
-        nb3 nb3Var = (nb3) currentView;
-        nb3Var.k1(new jb3(nb3Var));
+    public qb3(boolean[] zArr, oz7[] oz7VarArr, h8c h8cVar, e9b e9bVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
+        this.c = zArr;
+        this.d = oz7VarArr;
+        this.e = h8cVar;
+        this.f = e9bVar;
+        this.h = wallettransaction;
+        this.b = i;
+        this.n = str;
     }
 }

@@ -1,8 +1,15 @@
 package defpackage;
+public final class gg3 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public int e;
 
-import android.media.MediaFormat;
-public final class gg3 implements ksc {
-    @Override
-    public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
+    public gg3(long j, boolean z, long j2, Object obj) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = obj;
     }
 }

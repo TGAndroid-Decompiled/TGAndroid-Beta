@@ -1,17 +1,6 @@
 package defpackage;
-public final class l8f implements m08 {
-    public static final l8f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class l8f extends IllegalArgumentException {
+    public l8f(int i, int i2) {
+        super(y50.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

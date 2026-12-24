@@ -1,17 +1,29 @@
 package defpackage;
-public final class eye implements m08 {
-    public static final eye a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class eye extends kwe {
+    public final kye r;
+
+    public eye(kye kyeVar) {
+        super((byte) 5);
+        this.r = kyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        kye kyeVar = this.r;
+        xuf.a(i, kyeVar.x);
+        Object[] objArr = kyeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

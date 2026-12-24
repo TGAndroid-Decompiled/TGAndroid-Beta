@@ -1,6 +1,23 @@
 package defpackage;
-public final class vka {
-    public final h46 serializer() {
-        return uka.a;
+
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class vka extends i51 {
+    public int c;
+
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(l8c.qj);
+            yg0 yg0Var = this.a;
+            if (yg0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                yg0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+            }
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 }

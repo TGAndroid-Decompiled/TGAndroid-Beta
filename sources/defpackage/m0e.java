@@ -1,10 +1,41 @@
 package defpackage;
-public final class m0e {
-    public final oce a;
-    public final m84 b;
 
-    public m0e(oce oceVar, m84 m84Var) {
-        this.a = oceVar;
-        this.b = m84Var;
+import java.util.Set;
+public abstract class m0e extends esd implements Set, j$.util.Set {
+    public transient mzd n;
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

@@ -1,6 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public interface aqc {
-    void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
+import org.telegram.tgnet.TLRPC;
+public final class aqc {
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

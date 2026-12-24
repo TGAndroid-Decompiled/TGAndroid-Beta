@@ -1,14 +1,79 @@
 package defpackage;
-public abstract class yyd {
-    public static final oyd a = new Object();
-    public static final oyd b;
 
-    static {
-        oyd oydVar = null;
-        try {
-            oydVar = (oyd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import java.util.ListIterator;
+public final class yyd extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final mzd d;
+
+    public yyd(mzd mzdVar, int i) {
+        super((byte) 6);
+        int size = mzdVar.size();
+        dzf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = mzdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        b = oydVar;
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,35 +1,33 @@
 package defpackage;
+public abstract class vg3 {
+    public static final kk3 a;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class vg3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
-
-    public vg3(ug3 ug3Var) {
-        this.n = ug3Var.a(new mnd(this, (byte) 27));
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
-    }
-
-    @Override
-    public final void d() {
+    static {
+        String str;
         boolean z;
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        if ((obj instanceof u3) && ((u3) obj).a) {
-            z = true;
+        kk3 kk3Var;
+        int i = n1c.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.main.delay");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str != null) {
+            z = Boolean.parseBoolean(str);
         } else {
             z = false;
         }
-        scheduledFuture.cancel(z);
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+        if (!z) {
+            kk3Var = ug3.w;
+        } else {
+            mi3 mi3Var = xv3.a;
+            wq5 wq5Var = mw6.a;
+            wq5 wq5Var2 = wq5Var.e;
+            kk3Var = wq5Var;
+            if (wq5Var == null) {
+                kk3Var = ug3.w;
+            }
+        }
+        a = kk3Var;
     }
 }

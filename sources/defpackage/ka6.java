@@ -1,13 +1,13 @@
 package defpackage;
+public final class ka6 {
+    public static final ka6[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    ka6 EF5;
 
-import android.app.Activity;
-import android.content.Intent;
-public interface ka6 {
-    void a(String str, ga6 ga6Var);
+    public static ka6 valueOf(String str) {
+        return (ka6) Enum.valueOf(ka6.class, str);
+    }
 
-    ga6 b(Class cls, String str);
-
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+    public static ka6[] values() {
+        return (ka6[]) a.clone();
+    }
 }

@@ -1,84 +1,88 @@
 package defpackage;
-public final class li0 implements af6 {
-    public final af6 a;
-    public byte b = 0;
-    public int c = -1;
-    public int d = -1;
 
-    public li0(af6 af6Var) {
-        this.a = af6Var;
+import org.telegram.tgnet.ConnectionsManager;
+public abstract class li0 {
+    protected final int currentAccount;
+    private k5 parentAccountInstance;
+
+    public li0(int i) {
+        this.parentAccountInstance = k5.a(i);
+        this.currentAccount = i;
     }
 
-    @Override
-    public final void K(int i, int i2) {
-        int i3;
-        if (this.b == 1 && i >= (i3 = this.c)) {
-            int i4 = this.d;
-            if (i <= i3 + i4) {
-                this.d = i4 + i2;
-                this.c = Math.min(i, i3);
-                return;
-            }
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 1;
+    public final k5 getAccountInstance() {
+        return this.parentAccountInstance;
     }
 
-    @Override
-    public final void K0(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
-            this.c = Math.min(i, i3);
-            this.d = Math.max(i4, i5) - this.c;
-            return;
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 3;
+    public final ht getAppGlobalConfig() {
+        return getMessagesController().r4;
     }
 
-    public final void a() {
-        byte b = this.b;
-        if (b == 0) {
-            return;
-        }
-        af6 af6Var = this.a;
-        if (b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    af6Var.K0(this.c, this.d);
-                }
-            } else {
-                af6Var.y0(this.c, this.d);
-            }
-        } else {
-            af6Var.K(this.c, this.d);
-        }
-        this.b = (byte) 0;
+    public final vn8 getColorPalette() {
+        return vn8.e(this.parentAccountInstance.a);
     }
 
-    @Override
-    public final void u(int i, int i2) {
-        a();
-        this.a.u(i, i2);
+    public final ConnectionsManager getConnectionsManager() {
+        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
     }
 
-    @Override
-    public final void y0(int i, int i2) {
-        int i3;
-        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
-            this.d += i2;
-            this.c = i;
-            return;
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 2;
+    public final j03 getContactsController() {
+        return j03.r(this.parentAccountInstance.a);
+    }
+
+    public final ix3 getDownloadController() {
+        return ix3.q(this.parentAccountInstance.a);
+    }
+
+    public final ok4 getFileLoader() {
+        return ok4.I(this.parentAccountInstance.a);
+    }
+
+    public final ql4 getFileRefController() {
+        return ql4.n(this.parentAccountInstance.a);
+    }
+
+    public final sq6 getLocationController() {
+        return sq6.f(this.parentAccountInstance.a);
+    }
+
+    public final x57 getMediaDataController() {
+        return x57.e0(this.parentAccountInstance.a);
+    }
+
+    public final ge7 getMemberRequestsController() {
+        return ge7.a(this.parentAccountInstance.a);
+    }
+
+    public final pq7 getMessagesController() {
+        return pq7.v1(this.parentAccountInstance.a);
+    }
+
+    public final et7 getMessagesStorage() {
+        return et7.a0(this.parentAccountInstance.a);
+    }
+
+    public final j38 getNotificationCenter() {
+        return j38.f(this.parentAccountInstance.a);
+    }
+
+    public final h58 getNotificationsController() {
+        return h58.n(this.parentAccountInstance.a);
+    }
+
+    public final bga getSecretChatHelper() {
+        return bga.i(this.parentAccountInstance.a);
+    }
+
+    public final eqa getSendMessagesHelper() {
+        return eqa.B(this.parentAccountInstance.a);
+    }
+
+    public final plb getStatsController() {
+        return plb.c(this.parentAccountInstance.a);
+    }
+
+    public final hwc getUserConfig() {
+        return hwc.h(this.parentAccountInstance.a);
     }
 }

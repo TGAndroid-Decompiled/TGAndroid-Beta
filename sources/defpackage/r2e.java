@@ -1,11 +1,4 @@
 package defpackage;
-public final class r2e {
-    public static final r2e b = new r2e(new q2e("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final r2e c = new r2e(new q2e("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
-
-    public r2e(Throwable th) {
-        th.getClass();
-        this.a = th;
-    }
+public abstract class r2e {
+    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
 }

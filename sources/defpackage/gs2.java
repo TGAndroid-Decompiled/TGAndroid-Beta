@@ -1,42 +1,81 @@
 package defpackage;
-public final class gs2 implements nz2 {
-    public static final gs2 b = new gs2((byte) 0);
-    public static final gs2 c = new gs2((byte) 1);
+
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.nio.charset.Charset;
+import java.util.List;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
+public final class gs2 implements jyc, nv2, we, NativeLifecycleLock.NativeDisposer, xnc, q95, hl6 {
     public final byte a;
 
-    public gs2(byte b2) {
-        this.a = b2;
+    @Override
+    public final Object apply(Object obj) {
+        ud3.b.getClass();
+        return c53.a.H0((a53) obj).getBytes(Charset.forName("UTF-8"));
     }
 
     @Override
-    public final a03 getContext() {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return t54.a;
-        }
+    public final void c(v0d v0dVar) {
+        j3e.e("DebugViewShaderProgram", "Exception caught by errorListener.", v0dVar);
     }
 
     @Override
-    public final void resumeWith(Object obj) {
+    public final List d(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        ql qlVar = (ql) obj;
         switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
+            case 21:
+                qlVar.getClass();
+                return;
+            case 22:
+                qlVar.getClass();
+                return;
+            case 23:
+                qlVar.getClass();
+                return;
+            case 24:
+                qlVar.getClass();
+                return;
+            case 25:
+                qlVar.getClass();
+                return;
+            case 26:
+                qlVar.getClass();
+                return;
+            case 27:
+                qlVar.getClass();
+                return;
+            case 28:
+                qlVar.getClass();
+                return;
             default:
+                qlVar.getClass();
                 return;
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "This continuation is already complete";
-            default:
-                return super.toString();
-        }
+    @Override
+    public final void y(ef efVar, int i) {
+        efVar.dismiss();
     }
 
-    private final void a(Object obj) {
+    public gs2(byte b) {
+        this.a = b;
     }
 }

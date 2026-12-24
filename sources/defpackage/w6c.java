@@ -1,7 +1,19 @@
 package defpackage;
-public final class w6c extends y6c {
-    @Override
-    public final String toString() {
-        return "</" + z() + ">";
-    }
+
+import android.graphics.Rect;
+import android.text.Layout;
+public interface w6c {
+    Layout a();
+
+    Rect c();
+
+    CharSequence getPrefix();
+
+    int getRow();
+
+    CharSequence getText();
+
+    int getX();
+
+    int getY();
 }

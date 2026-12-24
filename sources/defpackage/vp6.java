@@ -1,40 +1,40 @@
 package defpackage;
-public abstract class vp6 {
-    public final int a;
-    public final int b;
 
-    public vp6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class vp6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
+
+    public vp6(dq6 dq6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(2131231661).mutate();
+        le0 le0Var = new le0((h8c) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        le0Var.q(dq6Var.getUserConfig().f());
+        imageReceiver.T(dq6Var.getUserConfig().f(), le0Var, null);
     }
 
-    public abstract byte[] a();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int M = cn.M(62.0f);
+        int M2 = cn.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = cn.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.p0(M3);
+        imageReceiver.h0(cn.M(6.0f), cn.M(6.0f), cn.M(50.0f), cn.M(50.0f));
+        imageReceiver.g(canvas);
+    }
 
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
-                }
-                sb.append(c);
-            }
-            sb.append('\n');
-        }
-        return sb.toString();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(85.0f), 1073741824));
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public interface yw5 {
+
+import android.os.IInterface;
+public interface yw5 extends IInterface {
 }

@@ -1,118 +1,47 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class jwd implements Serializable, Iterable {
-    public static final jwd c = new jwd(k2e.b);
-    public static final wvd d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        ?? r0;
-        if (ptd.a()) {
-            r0 = new Object();
-        } else {
-            r0 = new Object();
+import android.os.IBinder;
+import android.os.IInterface;
+public final class jwd extends yb5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        d = r0;
-    }
-
-    public jwd(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static jwd i(int i, int i2, byte[] bArr) {
-        return new jwd(d.c(i, i2, bArr));
-    }
-
-    public final int c() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof jwd) && size() == ((jwd) obj).size()) {
-                if (size() != 0) {
-                    if (obj instanceof jwd) {
-                        jwd jwdVar = (jwd) obj;
-                        int i = this.a;
-                        int i2 = jwdVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int size = size();
-                            if (size <= jwdVar.size()) {
-                                if (size <= jwdVar.size()) {
-                                    byte[] bArr = jwdVar.b;
-                                    int c2 = c() + size;
-                                    int c3 = c();
-                                    int c4 = jwdVar.c();
-                                    while (c3 < c2) {
-                                        if (this.b[c3] != bArr[c4]) {
-                                            return false;
-                                        }
-                                        c3++;
-                                        c4++;
-                                    }
-                                    return true;
-                                }
-                                int size2 = jwdVar.size();
-                                StringBuilder sb = new StringBuilder(59);
-                                sb.append("Ran off end of other: 0, ");
-                                sb.append(size);
-                                sb.append(", ");
-                                sb.append(size2);
-                                throw new IllegalArgumentException(sb.toString());
-                            }
-                            int size3 = size();
-                            StringBuilder sb2 = new StringBuilder(40);
-                            sb2.append("Length too large: ");
-                            sb2.append(size);
-                            sb2.append(size3);
-                            throw new IllegalArgumentException(sb2.toString());
-                        }
-                        return false;
-                    }
-                    return obj.equals(this);
-                }
-                return true;
-            }
-            return false;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        if (queryLocalInterface instanceof kvd) {
+            return (kvd) queryLocalInterface;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int size = size();
-            int c2 = c();
-            int i2 = size;
-            for (int i3 = c2; i3 < c2 + size; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
+        return new yrd(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
     @Override
-    public final Iterator iterator() {
-        return new t61(this);
+    public final pg4[] f() {
+        return v6e.b;
     }
 
-    public final byte j(int i) {
-        return this.b[i];
+    @Override
+    public final int i() {
+        return 17895000;
     }
 
-    public final int size() {
-        return this.b.length;
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
     }
 
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    @Override
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
+public final class dd9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class dd9 extends ImageReceiver {
-    public final fd9 J1;
-
-    public dd9(fd9 fd9Var) {
-        super(null);
-        this.J1 = fd9Var;
+    public dd9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.J1.c();
-        }
-        return super.f0(drawable, str, i, z, i2);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd9.run():void");
     }
 }

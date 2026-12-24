@@ -1,56 +1,52 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class cx0 implements nya {
+import org.json.JSONObject;
+public final class cx0 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final String[] b;
+    public final int c;
+    public final hy0 d;
+    public final jy0 e;
 
-    public cx0(Object obj, byte b) {
+    public cx0(String[] strArr, int i, hy0 hy0Var, jy0 jy0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = strArr;
+        this.c = i;
+        this.d = hy0Var;
+        this.e = jy0Var;
     }
 
     @Override
-    public final void L(int i, boolean z) {
-        qo6 qo6Var;
-        u88 u88Var;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        jy0 jy0Var = this.e;
+        hy0 hy0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                sx0 sx0Var = ((by0) obj).x;
-                if (i > bm.M(20.0f)) {
-                    sx0Var.d(sx0Var.getTopActionBarOffsetY() + (-sx0Var.getOffsetY()));
-                    return;
-                }
-                return;
-            case 1:
-                cp6 cp6Var = (cp6) obj;
-                if (i > bm.M(20.0f) && cp6Var.A1()) {
-                    bm.x1(cp6Var.fragmentView);
-                }
-                if (i <= bm.M(20.0f) && (qo6Var = cp6Var.U) != null) {
-                    qo6Var.run();
-                    cp6Var.U = null;
-                    return;
-                }
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= bm.M(20.0f) && (u88Var = passcodeActivity.U) != null) {
-                    u88Var.run();
-                    passcodeActivity.U = null;
-                    return;
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        my0.t(i, hy0Var, jy0Var, "phone_requested", jSONObject);
+                        return;
+                    } catch (Exception e) {
+                        tk4.g(e, true);
+                        return;
+                    }
                 }
                 return;
             default:
-                a9d a9dVar = (a9d) obj;
-                if (i <= bm.M(20.0f)) {
-                    i = 0;
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    my0.t(i, hy0Var, jy0Var, "write_access_requested", jSONObject2);
+                    return;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
                 }
-                a9dVar.n = i;
-                a9dVar.onInsets(a9dVar.r, a9dVar.s, a9dVar.w, a9dVar.x);
-                return;
         }
     }
 }

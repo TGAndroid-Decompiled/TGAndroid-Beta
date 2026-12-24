@@ -1,87 +1,40 @@
 package defpackage;
+public final class vd9 implements ed7 {
+    public final kc3 a;
+    public final xc8 b;
+    public final b73 c;
+    public final sye d;
+    public final int e;
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vd9 implements Parcelable {
-    public static final Parcelable.Creator<vd9> CREATOR = new w47((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
-
-    public vd9(int i, float f) {
-        this.a = i;
-        this.b = f;
-    }
-
-    public static vd9 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new vd9(6, f);
-        }
-        rtd.c("Rating", "Invalid percentage-based rating value");
-        return null;
-    }
-
-    public static vd9 d(float f, int i) {
-        float f2;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    rtd.c("Rating", "Invalid rating style (" + i + ") for a star rating");
-                    return null;
-                }
-                f2 = 5.0f;
-            } else {
-                f2 = 4.0f;
-            }
-        } else {
-            f2 = 3.0f;
-        }
-        if (f >= 0.0f && f <= f2) {
-            return new vd9(i, f);
-        }
-        rtd.c("Rating", "Trying to set out of range star-based rating");
-        return null;
-    }
-
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
-    }
-
-    public final boolean b() {
-        if (this.b >= 0.0f) {
-            return true;
-        }
-        return false;
+    public vd9(kc3 kc3Var, yg3 yg3Var) {
+        xc8 xc8Var = new xc8(yg3Var, (byte) 26);
+        b73 b73Var = new b73((byte) 3);
+        ?? obj = new Object();
+        this.a = kc3Var;
+        this.b = xc8Var;
+        this.c = b73Var;
+        this.d = obj;
+        this.e = 1048576;
     }
 
     @Override
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String valueOf;
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        if (f < 0.0f) {
-            valueOf = "unrated";
-        } else {
-            valueOf = String.valueOf(f);
-        }
-        sb.append(valueOf);
-        return sb.toString();
+    public final wd9 d(s67 s67Var) {
+        s67Var.b.getClass();
+        return new wd9(s67Var, this.a, this.b, this.c.q(s67Var), this.d, this.e, null);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
+    public final ed7 a() {
+        return this;
+    }
+
+    @Override
+    public final ed7 c() {
+        return this;
+    }
+
+    @Override
+    public final ed7 b(wuf wufVar) {
+        return this;
     }
 }

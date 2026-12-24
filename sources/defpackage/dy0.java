@@ -1,84 +1,81 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class dy0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final yvc f;
-    public final int h;
-    public int n;
-    public int r;
+import android.net.Uri;
+import android.os.Build;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class dy0 extends WebViewClient {
+    public final WebView a;
+    public final ey0 b;
 
-    public dy0(Context context, yvc yvcVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = yvcVar;
-        this.h = i;
+    public dy0(ey0 ey0Var, WebView webView) {
+        this.b = ey0Var;
+        this.a = webView;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF;
-        int M;
-        bm.M(5.0f);
-        int i2 = this.n;
-        Paint paint = this.a;
-        if (i2 >= 0) {
-            paint.setColor((p0c.v0(null, i2, false) & 16777215) | (-1275068416));
-        } else {
-            if (p0c.B0().o()) {
-                i = -11184811;
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        h8c h8cVar;
+        Integer valueOf;
+        Boolean valueOf2;
+        int i = Build.VERSION.SDK_INT;
+        hy0 hy0Var = this.b.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
+            if (renderProcessGoneDetail == null) {
+                valueOf = null;
             } else {
-                i = -4473925;
+                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
             }
-            paint.setColor(i);
-        }
-        this.d = this.f.getCurrentItem();
-        int i3 = 0;
-        while (true) {
-            int i4 = this.h;
-            rectF = this.e;
-            if (i3 >= i4) {
-                break;
-            }
-            if (i3 != this.d) {
-                rectF.set(bm.M(11.0f) * i3, 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
-                canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
-            }
-            i3++;
-        }
-        int i5 = this.r;
-        if (i5 >= 0) {
-            paint.setColor(p0c.v0(null, i5, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M2 = bm.M(11.0f) * this.d;
-        if (this.b != 0.0f) {
-            if (this.c >= this.d) {
-                rectF.set(M2, 0.0f, (bm.M(11.0f) * this.b) + bm.M(5.0f) + M2, bm.M(5.0f));
+            sb.append(valueOf);
+            sb.append(" didCrash=");
+            if (renderProcessGoneDetail == null) {
+                valueOf2 = null;
             } else {
-                rectF.set(j47.z(1.0f, this.b, bm.M(11.0f), M2), 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
+                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
             }
+            sb.append(valueOf2);
+            hy0Var.b(sb.toString());
         } else {
-            rectF.set(M2, 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
+            hy0Var.b("newWebView.onRenderProcessGone");
         }
-        canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
+        try {
+            if (!cn.O1(hy0Var.getContext())) {
+                return true;
+            }
+            Context context = hy0Var.getContext();
+            my0 my0Var = hy0Var.U;
+            if (my0Var == null) {
+                h8cVar = null;
+            } else {
+                h8cVar = my0Var.e;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h8cVar, context);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = xo6.M0(2131752027, null);
+            efVar.X = cn.R2(xo6.M0(2131752028, null), -1, 0, new qu0(this, (byte) 5), null);
+            alertDialog$Builder.j(xo6.M0(2131747393, null), null);
+            efVar.setOnDismissListener(new n1(this, (byte) 8));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return false;
+        }
     }
 
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        my0 my0Var = this.b.e.U;
+        if (my0Var != null) {
+            Uri parse = Uri.parse(str);
+            boolean z = my0.U0;
+            my0Var.E(parse, null, !my0Var.s0, false, false);
+            this.a.destroy();
+        }
+        return true;
     }
 }

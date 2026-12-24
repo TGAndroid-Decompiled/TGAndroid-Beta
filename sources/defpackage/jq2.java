@@ -1,105 +1,227 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class jq2 extends FrameLayout implements h0c {
-    public final k0c a;
-    public final mf0 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-
-    public jq2(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(9.0f));
-        addView(mf0Var, o6f.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, o6f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, o6f.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232203);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        updateColors();
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public abstract class jq2 extends pq2 {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, c15 c15Var) {
+        iterable.getClass();
+        sb.append(charSequence2);
+        int i = 0;
+        for (Object obj : iterable) {
+            i++;
+            if (i > 1) {
+                sb.append(charSequence);
+            }
+            exb.a(sb, obj, c15Var);
+        }
+        sb.append(charSequence3);
     }
 
-    public final void a(int i, TLRPC.Chat chat) {
-        int i2;
-        if (chat == null) {
-            return;
+    public static String f(Iterable iterable, String str, String str2, String str3, c15 c15Var, int i) {
+        String str4;
+        String str5;
+        if ((i & 1) != 0) {
+            str = ", ";
         }
-        TLRPC.ChatFull N0 = pk7.u1(i).N0(chat.id);
-        setTitle(qi3.t(chat));
-        if (N0 != null) {
-            i2 = N0.linked_peers.size();
+        String str6 = str;
+        if ((i & 2) != 0) {
+            str4 = "";
         } else {
-            i2 = 0;
+            str4 = str2;
         }
-        setSubtitle(wi6.G(i2, "CommunityWithChats", new Object[0]));
-        this.b.g(chat, new ad0(chat));
+        if ((i & 4) != 0) {
+            str5 = "";
+        } else {
+            str5 = str3;
+        }
+        if ((i & 32) != 0) {
+            c15Var = null;
+        }
+        iterable.getClass();
+        StringBuilder sb = new StringBuilder();
+        e(iterable, sb, str6, str4, str5, "...", c15Var);
+        return sb.toString();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.t6));
-        hashSet.add(Integer.valueOf(p0c.A6));
+    public static List g(Iterable iterable, int i) {
+        Object next;
+        iterable.getClass();
+        if (i >= 0) {
+            y94 y94Var = y94.a;
+            if (i == 0) {
+                return y94Var;
+            }
+            if (iterable instanceof Collection) {
+                if (i >= ((Collection) iterable).size()) {
+                    return k(iterable);
+                }
+                if (i == 1) {
+                    if (iterable instanceof List) {
+                        List list = (List) iterable;
+                        if (!list.isEmpty()) {
+                            next = list.get(0);
+                        } else {
+                            throw new NoSuchElementException("List is empty.");
+                        }
+                    } else {
+                        Iterator it = iterable.iterator();
+                        if (it.hasNext()) {
+                            next = it.next();
+                        } else {
+                            throw new NoSuchElementException("Collection is empty.");
+                        }
+                    }
+                    return kq2.a(next);
+                }
+            }
+            ArrayList arrayList = new ArrayList(i);
+            int i2 = 0;
+            for (Object obj : iterable) {
+                arrayList.add(obj);
+                i2++;
+                if (i2 == i) {
+                    break;
+                }
+            }
+            int size = arrayList.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return arrayList;
+                }
+                return kq2.a(arrayList.get(0));
+            }
+            return y94Var;
+        }
+        vga.n(rl4.p(i, "Requested element count ", " is less than zero."));
+        return null;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = p0c.P0;
-        mf0 mf0Var = this.b;
-        eu3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
-        super.dispatchDraw(canvas);
+    public static byte[] h(ArrayList arrayList) {
+        byte[] bArr = new byte[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            bArr[i] = ((Number) obj).byteValue();
+            i++;
+        }
+        return bArr;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), 1073741824));
+    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
+        iterable.getClass();
+        for (Object obj : iterable) {
+            abstractCollection.add(obj);
+        }
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
+    public static int[] j(ArrayList arrayList) {
+        int[] iArr = new int[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            iArr[i] = ((Number) obj).intValue();
+            i++;
+        }
+        return iArr;
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    public static List k(Iterable iterable) {
+        ArrayList arrayList;
+        Object next;
+        iterable.getClass();
+        boolean z = iterable instanceof Collection;
+        y94 y94Var = y94.a;
+        if (z) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new ArrayList(collection);
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                return kq2.a(next);
+            }
+            return y94Var;
+        }
+        if (z) {
+            arrayList = new ArrayList((Collection) iterable);
+        } else {
+            arrayList = new ArrayList();
+            i(iterable, arrayList);
+        }
+        int size2 = arrayList.size();
+        if (size2 != 0) {
+            if (size2 != 1) {
+                return arrayList;
+            }
+            return kq2.a(arrayList.get(0));
+        }
+        return y94Var;
     }
 
-    @Override
-    public final void updateColors() {
-        int i = p0c.t6;
-        k0c k0cVar = this.a;
-        this.e.setColorFilter(p0c.u0(i, k0cVar));
-        this.c.setTextColor(p0c.u0(p0c.A6, k0cVar));
-        this.d.setTextColor(p0c.u0(i, k0cVar));
+    public static long[] l(Collection collection) {
+        collection.getClass();
+        long[] jArr = new long[collection.size()];
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            jArr[i] = ((Number) it.next()).longValue();
+            i++;
+        }
+        return jArr;
+    }
+
+    public static Set m(Iterable iterable) {
+        Object next;
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(uy6.b(collection.size()));
+                    i(iterable, linkedHashSet);
+                    return linkedHashSet;
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                Set singleton = Collections.singleton(next);
+                singleton.getClass();
+                return singleton;
+            }
+        } else {
+            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+            i(iterable, linkedHashSet2);
+            int size2 = linkedHashSet2.size();
+            if (size2 != 0) {
+                if (size2 != 1) {
+                    return linkedHashSet2;
+                }
+                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
+                singleton2.getClass();
+                return singleton2;
+            }
+        }
+        return ba4.a;
     }
 }

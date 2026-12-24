@@ -1,12 +1,37 @@
 package defpackage;
+public final class e60 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-public final class e60 {
-    public BiometricPrompt$AuthenticationCallback a;
-    public mnd b;
-    public final tk0 c;
+    public e60(int i, long j, long j2, String str) {
+        this.a = (byte) 2;
+        this.b = i;
+        this.e = str;
+        this.c = j;
+        this.d = j2;
+    }
 
-    public e60(tk0 tk0Var) {
-        this.c = tk0Var;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e60.run():void");
+    }
+
+    public e60(li0 li0Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.e = li0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+    }
+
+    public e60(Object obj, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

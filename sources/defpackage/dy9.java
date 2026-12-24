@@ -1,83 +1,193 @@
 package defpackage;
 
-import android.os.Handler;
-public final class dy9 implements Runnable {
-    public final byte a;
-    public final ky9 b;
-    public final ny9 c;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class dy9 implements q84 {
+    public final ly9 a;
 
-    public dy9(ky9 ky9Var, ny9 ny9Var, byte b) {
-        this.a = b;
-        this.b = ky9Var;
-        this.c = ny9Var;
+    public dy9(ly9 ly9Var) {
+        this.a = ly9Var;
     }
 
     @Override
-    public final void run() {
-        ty9 ty9Var;
-        switch (this.a) {
-            case 0:
-                ky9 ky9Var = this.b;
-                ny9 ny9Var = this.c;
-                ky9Var.getClass();
-                dy9 dy9Var = new dy9(ky9Var, ny9Var, (byte) 3);
-                Handler handler = ky9Var.n;
-                if (handler != null) {
-                    handler.post(dy9Var);
-                    return;
-                }
-                return;
-            case 1:
-                ky9 ky9Var2 = this.b;
-                ny9 ny9Var2 = this.c;
-                ky9Var2.getClass();
-                dy9 dy9Var2 = new dy9(ky9Var2, ny9Var2, (byte) 2);
-                Handler handler2 = ky9Var2.n;
-                if (handler2 != null) {
-                    handler2.post(dy9Var2);
-                    return;
-                }
-                return;
-            case 2:
-                ky9 ky9Var3 = this.b;
-                ny9 ny9Var3 = this.c;
-                if (ky9Var3.U && !ky9Var3.Y && ky9Var3.w == ny9Var3) {
-                    ky9Var3.f();
-                    if (ky9Var3.h0 == 0) {
-                        ky9Var3.h0 = ny9Var3.e;
-                    }
-                    oy9 oy9Var = ky9Var3.j;
-                    oy9Var.b("common A/V start completed: segmentElapsedMs=" + ky9.y(ky9Var3.E0));
-                    c0a c0aVar = (c0a) ky9Var3.k.b;
-                    c0aVar.i.post(new oz9(c0aVar, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                ky9 ky9Var4 = this.b;
-                ny9 ny9Var4 = this.c;
-                if (ky9Var4.U && !ky9Var4.Y && ky9Var4.w == ny9Var4 && ky9Var4.z != null && (ty9Var = ky9Var4.v) != null) {
-                    try {
-                        long j = ny9Var4.F;
-                        if (j > 0) {
-                            ty9Var.p = j;
-                            ty9Var.Q = -1L;
-                            ty9Var.R = 0L;
-                            ty9Var.S = -1L;
-                            ty9Var.q = Long.MAX_VALUE;
-                            ty9Var.t0 = true;
-                            oy9 oy9Var2 = ky9Var4.j;
-                            oy9Var2.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + ky9.y(ky9Var4.E0));
-                            return;
-                        }
-                        throw new IllegalArgumentException("Invalid recording time origin");
-                    } catch (RuntimeException e) {
-                        ky9Var4.f();
-                        ky9Var4.N(e);
-                        return;
-                    }
-                }
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        px9 focusedEditTextOrNull;
+        boolean z = false;
+        ly9 ly9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = ly9Var.T.getFocusedEditTextOrNull()) != null) {
+            ly9Var.V0 = focusedEditTextOrNull;
+            ly9Var.W0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
         }
+        if (i != 0) {
+            z = true;
+        }
+        ly9Var.G0 = z;
+        ly9Var.i0(z);
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        px9 B0 = this.a.B0();
+        if (B0 == null || B0.length() == 0) {
+            return false;
+        }
+        B0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        ly9 ly9Var = this.a;
+        px9 B0 = ly9Var.B0();
+        if (B0 != null) {
+            int C0 = ly9Var.C0(B0);
+            try {
+                CharSequence m = u24.m(str, B0.getPaint().getFontMetricsInt(), false, null, 0);
+                B0.setText(B0.getText().insert(C0, m));
+                int length = C0 + m.length();
+                B0.setSelection(length, length);
+                if (B0 == ly9Var.V0) {
+                    ly9Var.W0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        co coVar;
+        ly9 ly9Var = this.a;
+        px9 B0 = ly9Var.B0();
+        if (B0 != null) {
+            int C0 = ly9Var.C0(B0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    coVar = new co(document, B0.getPaint().getFontMetricsInt());
+                } else {
+                    coVar = new co(j, B0.getPaint().getFontMetricsInt());
+                }
+                coVar.cacheType = rn.f();
+                spannableString.setSpan(coVar, 0, spannableString.length(), 33);
+                B0.setText(B0.getText().insert(C0, spannableString));
+                int length = C0 + spannableString.length();
+                B0.setSelection(length, length);
+                if (B0 == ly9Var.V0) {
+                    ly9Var.W0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.G0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(jrc jrcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, int i) {
     }
 }

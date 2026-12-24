@@ -1,82 +1,132 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class bu2 {
-    public static final long a;
-    public static final long b;
-    public static final int c = 0;
-    private volatile Object _next$volatile;
-    private volatile Object _prev$volatile;
+import j$.util.Objects;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class bu2 extends AbstractSet {
+    public final byte a;
+    public final eu2 b;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(bu2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(bu2.class.getDeclaredField("_prev$volatile"));
+    public bu2(eu2 eu2Var, byte b) {
+        this.a = b;
+        this.b = eu2Var;
     }
 
-    public bu2(daa daaVar) {
-        this._prev$volatile = daaVar;
-    }
-
-    public final void b() {
-        cy.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final bu2 c() {
-        Object objectVolatile = cy.a.getObjectVolatile(this, a);
-        if (objectVolatile == mg3.a) {
-            return null;
+    @Override
+    public final void clear() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                eu2Var.clear();
+                return;
+            default:
+                eu2Var.clear();
+                return;
         }
-        return (bu2) objectVolatile;
     }
 
-    public abstract boolean d();
-
-    public final void e() {
-        bu2 bu2Var;
-        bu2 bu2Var2;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j = b;
-            bu2 bu2Var3 = (bu2) unsafe2.getObjectVolatile(this, j);
-            while (bu2Var3 != null && bu2Var3.d()) {
-                bu2Var3 = (bu2) cy.a.getObjectVolatile(bu2Var3, j);
-            }
-            bu2 c2 = c();
-            c2.getClass();
-            do {
-                bu2Var = c2;
-                if (!bu2Var.d()) {
-                    break;
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                if (d != null) {
+                    return d.entrySet().contains(obj);
                 }
-                c2 = bu2Var.c();
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = cy.a.getObjectVolatile(bu2Var, j);
-                if (((bu2) objectVolatile) == null) {
-                    bu2Var2 = null;
-                } else {
-                    bu2Var2 = bu2Var3;
-                }
-                do {
-                    unsafe = cy.a;
-                    if (unsafe.compareAndSwapObject(bu2Var, b, objectVolatile, bu2Var2)) {
-                        break;
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int f = eu2Var.f(entry.getKey());
+                    if (f != -1 && pjf.a(eu2Var.l(f), entry.getValue())) {
+                        return true;
                     }
-                } while (unsafe.getObjectVolatile(bu2Var, j) == objectVolatile);
-            }
-            if (bu2Var3 != null) {
-                unsafe.putObjectVolatile(bu2Var3, a, bu2Var);
-            }
-            if (!bu2Var.d() || bu2Var.c() == null) {
-                if (bu2Var3 == null || !bu2Var3.d()) {
-                    return;
                 }
-            }
+                return false;
+            default:
+                return eu2Var.containsKey(obj);
+        }
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                if (d != null) {
+                    return d.entrySet().iterator();
+                }
+                return new au2(eu2Var, (byte) 1);
+            default:
+                Map d2 = eu2Var.d();
+                if (d2 != null) {
+                    return d2.keySet().iterator();
+                }
+                return new au2(eu2Var, (byte) 0);
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                Map d = eu2Var.d();
+                if (d != null) {
+                    return d.entrySet().remove(obj);
+                }
+                if (!(obj instanceof Map.Entry)) {
+                    return false;
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                if (eu2Var.i()) {
+                    return false;
+                }
+                int e = eu2Var.e();
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                Object obj2 = eu2Var.b;
+                Objects.requireNonNull(obj2);
+                int[] iArr = eu2Var.c;
+                Objects.requireNonNull(iArr);
+                Object[] objArr = eu2Var.d;
+                Objects.requireNonNull(objArr);
+                Object[] objArr2 = eu2Var.e;
+                Objects.requireNonNull(objArr2);
+                int c = k1f.c(key, value, e, obj2, iArr, objArr, objArr2);
+                if (c == -1) {
+                    return false;
+                }
+                eu2Var.h(c, e);
+                eu2Var.h--;
+                eu2Var.f += 32;
+                return true;
+            default:
+                Map d2 = eu2Var.d();
+                if (d2 != null) {
+                    return d2.keySet().remove(obj);
+                }
+                if (eu2Var.j(obj) == eu2.w) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        eu2 eu2Var = this.b;
+        switch (b) {
+            case 0:
+                return eu2Var.size();
+            default:
+                return eu2Var.size();
         }
     }
 }

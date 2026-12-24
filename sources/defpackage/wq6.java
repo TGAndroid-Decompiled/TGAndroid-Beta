@@ -1,4 +1,4 @@
 package defpackage;
-public interface wq6 {
-    boolean c(xq6 xq6Var, boolean z);
+public abstract class wq6 {
+    public static final bq a = hj4.r;
 }

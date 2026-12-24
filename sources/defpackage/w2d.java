@@ -1,56 +1,38 @@
 package defpackage;
+public final class w2d implements Runnable {
+    public final byte a;
+    public final s8b b;
+    public final ye3 c;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class w2d extends s5d {
-    public final byte E = 1;
-    public final Object F;
-
-    public w2d(j7d j7dVar, Context context, j6d j6dVar) {
-        super(context, j6dVar, 0);
-        this.F = j7dVar;
+    public w2d(s8b s8bVar, ye3 ye3Var, byte b) {
+        this.a = b;
+        this.b = s8bVar;
+        this.c = ye3Var;
     }
 
     @Override
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                x2d x2dVar = (x2d) obj;
-                x2dVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                x2dVar.a.invalidate();
+                s8b s8bVar = this.b;
+                ye3 ye3Var = this.c;
+                String str = ayc.a;
+                nf3 nf3Var = ((ud4) ((x2d) s8bVar.c)).a.s;
+                pl U = nf3Var.U();
+                nf3Var.V(U, 1015, new jf3(U, ye3Var, (byte) 28));
                 return;
             default:
-                setPaused(true);
-                setVisibility(8);
-                ((j7d) obj).a.setVisibility(0);
-                return;
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
-            case 1:
-                ImageView imageView = ((j7d) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    return;
+                s8b s8bVar2 = this.b;
+                ye3 ye3Var2 = this.c;
+                synchronized (ye3Var2) {
                 }
-                return;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                String str2 = ayc.a;
+                ae4 ae4Var = ((ud4) ((x2d) s8bVar2.c)).a;
+                nf3 nf3Var2 = ae4Var.s;
+                pl R = nf3Var2.R((fd7) nf3Var2.d.e);
+                nf3Var2.V(R, 1020, new wq2(R, ye3Var2, (byte) 18));
+                ae4Var.S = null;
                 return;
         }
-    }
-
-    public w2d(x2d x2dVar, Context context, t2d t2dVar) {
-        super(context, t2dVar, 2);
-        this.F = x2dVar;
     }
 }

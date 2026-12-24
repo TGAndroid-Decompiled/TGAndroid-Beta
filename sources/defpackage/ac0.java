@@ -1,56 +1,26 @@
 package defpackage;
+public final class ac0 extends s43 {
+    public final String a;
 
-import android.os.Build;
-public final class ac0 {
-    public final boolean a;
-
-    public ac0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str != null) {
-            if (str2 != null) {
-                this.a = z;
-                return;
-            } else {
-                hed.e("Null osCodeName");
-                throw null;
-            }
-        }
-        hed.e("Null osRelease");
-        throw null;
+    public ac0(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ac0) {
-                ac0 ac0Var = (ac0) obj;
-                String str = Build.VERSION.RELEASE;
-                if (str.equals(str)) {
-                    String str2 = Build.VERSION.CODENAME;
-                    if (str2.equals(str2) && this.a == ac0Var.a) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof s43) {
+            return this.a.equals(((ac0) ((s43) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
-        if (this.a) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode ^ i;
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        return y50.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

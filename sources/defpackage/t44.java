@@ -1,115 +1,86 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class t44 extends ma4 {
-    public final jya X;
-    public final n54 Y;
+import java.nio.ByteBuffer;
+public final class t44 {
+    public static final ThreadLocal d = new ThreadLocal();
+    public final int a;
+    public final qra b;
+    public volatile byte c = 0;
 
-    public t44(n54 n54Var) {
-        super(100, true);
-        this.Y = n54Var;
-        this.X = new Object();
-        this.O = new es0(this, (byte) 6);
+    public t44(qra qraVar, int i) {
+        this.b = qraVar;
+        this.a = i;
     }
 
-    @Override
-    public final jya B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        n54 n54Var = this.Y;
-        s44 s44Var = n54Var.k0;
-        gi9 adapter = n54Var.i0.getAdapter();
-        s44 s44Var2 = n54Var.o0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter == s44Var2) {
-            int i2 = s44Var2.I;
-            if (i > i2) {
-                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) s44Var2.y.get((i - i2) - 1);
-                document = botInlineResult.document;
-                if (document != null) {
-                    arrayList2 = document.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument = botInlineResult.content;
-                    if (webDocument != null) {
-                        arrayList2 = webDocument.attributes;
-                    } else {
-                        TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                        if (webDocument2 != null) {
-                            arrayList2 = webDocument2.attributes;
-                        }
-                    }
-                }
-                arrayList = arrayList2;
-                document2 = document;
-                return D1(document2, arrayList);
-            } else if (i == i2) {
-                return null;
-            } else {
-                document2 = (TLRPC.Document) n54Var.j1.get(i);
-                arrayList = document2.attributes;
-                return D1(document2, arrayList);
-            }
-        } else if (!s44Var.y.isEmpty()) {
-            TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) s44Var.y.get(i);
-            document = botInlineResult2.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-                if (webDocument3 != null) {
-                    arrayList2 = webDocument3.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                    if (webDocument4 != null) {
-                        arrayList2 = webDocument4.attributes;
-                    }
-                }
-            }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
-        } else {
-            arrayList = null;
-            return D1(document2, arrayList);
+    public final int a(int i) {
+        tt7 b = b();
+        int a = b.a(16);
+        if (a != 0) {
+            ByteBuffer byteBuffer = b.b;
+            int i2 = a + b.a;
+            return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
         }
+        return 0;
     }
 
-    public final jya D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize y;
+    public final tt7 b() {
+        ThreadLocal threadLocal = d;
+        tt7 tt7Var = (tt7) threadLocal.get();
+        tt7 tt7Var2 = tt7Var;
+        if (tt7Var == null) {
+            ?? j2cVar = new j2c();
+            threadLocal.set(j2cVar);
+            tt7Var2 = j2cVar;
+        }
+        ut7 ut7Var = (ut7) this.b.b;
+        int a = ut7Var.a(6);
+        if (a != 0) {
+            int i = a + ut7Var.a;
+            int i2 = ut7Var.b.getInt(i) + i + 4 + (this.a << 2);
+            int i3 = ut7Var.b.getInt(i2) + i2;
+            ByteBuffer byteBuffer = ut7Var.b;
+            tt7Var2.b = byteBuffer;
+            if (byteBuffer != null) {
+                tt7Var2.a = i3;
+                int i4 = i3 - byteBuffer.getInt(i3);
+                tt7Var2.c = i4;
+                tt7Var2.d = tt7Var2.b.getShort(i4);
+                return tt7Var2;
+            }
+            tt7Var2.a = 0;
+            tt7Var2.c = 0;
+            tt7Var2.d = 0;
+        }
+        return tt7Var2;
+    }
+
+    public final String toString() {
         int i;
         int i2;
-        jya jyaVar = this.X;
-        jyaVar.b = 100.0f;
-        jyaVar.a = 100.0f;
-        if (document != null && (y = uf4.y(document.thumbs, 90, false, null, false)) != null && (i = y.w) != 0 && (i2 = y.h) != 0) {
-            jyaVar.a = i;
-            jyaVar.b = i2;
+        StringBuilder sb = new StringBuilder();
+        sb.append(super.toString());
+        sb.append(", id:");
+        tt7 b = b();
+        int a = b.a(4);
+        if (a != 0) {
+            i = b.b.getInt(a + b.a);
+        } else {
+            i = 0;
         }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    jyaVar.a = documentAttribute.w;
-                    jyaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
+        sb.append(Integer.toHexString(i));
+        sb.append(", codepoints:");
+        tt7 b2 = b();
+        int a2 = b2.a(16);
+        if (a2 != 0) {
+            int i3 = a2 + b2.a;
+            i2 = b2.b.getInt(b2.b.getInt(i3) + i3);
+        } else {
+            i2 = 0;
         }
-        return jyaVar;
-    }
-
-    @Override
-    public final int z() {
-        n54 n54Var = this.Y;
-        gi9 adapter = n54Var.i0.getAdapter();
-        s44 s44Var = n54Var.k0;
-        if (adapter == s44Var && s44Var.y.isEmpty()) {
-            return 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            sb.append(Integer.toHexString(a(i4)));
+            sb.append(" ");
         }
-        return A() - 1;
+        return sb.toString();
     }
 }

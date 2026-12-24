@@ -1,57 +1,48 @@
 package defpackage;
+public final class nif extends sue {
+    private static final nif zzb;
+    private int zzd;
+    private tbf zze;
+    private long zzf;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class nif {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String k;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                k = "null";
-            } else {
-                try {
-                    k = obj.toString();
-                } catch (Exception e) {
-                    String x = ho4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
-                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
+    static {
+        ?? sueVar = new sue();
+        zzb = sueVar;
+        sue.k(nif.class, sueVar);
+    }
+
+    public static void n(nif nifVar, tbf tbfVar) {
+        nifVar.zze = tbfVar;
+        nifVar.zzd |= 1;
+    }
+
+    public static void o(nif nifVar, long j) {
+        nifVar.zzd |= 2;
+        nifVar.zzf = j;
+    }
+
+    public static cif p() {
+        return (cif) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new use(zzb);
                 }
+                return new sue();
             }
-            objArr[i2] = k;
-            i2++;
+            return new j3f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+        return (byte) 1;
     }
 }

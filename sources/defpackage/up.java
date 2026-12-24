@@ -1,61 +1,23 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class up implements OnBackInvokedCallback {
-    public final byte a;
-    public final Object b;
+import android.view.animation.OvershootInterpolator;
+public abstract class up {
+    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
+    public static final sp b = new sp("alpha", (byte) 0);
+    public static final ro c;
+    public static final sp d;
+    public static final sp e;
+    public static final ro f;
+    public static final ro g;
+    public static final ro h;
 
-    public up(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bq) obj).r();
-                return;
-            case 1:
-                ((yv4) obj).invoke();
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                Activity activity = photoViewer.E;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).onBackPressed();
-                    return;
-                } else if (photoViewer.W0()) {
-                    photoViewer.C(true, false);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ((xnb) obj).L();
-                return;
-            case 4:
-                qob qobVar = (qob) obj;
-                LaunchActivity launchActivity = LaunchActivity.L1;
-                if (launchActivity != null) {
-                    launchActivity.onBackPressed();
-                    return;
-                } else {
-                    qobVar.p();
-                    return;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ((rxc) obj).run();
-                return;
-        }
+    static {
+        new sp("color", (byte) 1);
+        c = new ro("currentAlpha", (byte) 1);
+        d = new sp("alpha", (byte) 2);
+        e = new sp("alpha", (byte) 3);
+        f = new ro("animationProgress", (byte) 2);
+        g = new ro("animationValue", (byte) 3);
+        h = new ro("clipProgress", (byte) 4);
     }
 }

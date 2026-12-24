@@ -1,32 +1,97 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class xv0 extends om3 {
-    public final boolean[] J4;
-    public final sw0 K4;
-    public final vw0 L4;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xv0 implements RequestDelegate {
+    public final byte a;
+    public final gw0 b;
+    public final long c;
 
-    public xv0(vw0 vw0Var, Bundle bundle, boolean[] zArr, sw0 sw0Var) {
-        super(bundle);
-        this.L4 = vw0Var;
-        this.J4 = zArr;
-        this.K4 = sw0Var;
+    public xv0(gw0 gw0Var, long j, byte b) {
+        this.a = b;
+        this.b = gw0Var;
+        this.c = j;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        JSONObject jSONObject;
-        super.onFragmentDestroy();
-        boolean[] zArr = this.J4;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            try {
-                jSONObject = new JSONObject();
-            } catch (Exception unused) {
-                jSONObject = null;
-            }
-            this.L4.u(this.K4, "requested_chat_failed", jSONObject);
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final gw0 gw0Var = this.b;
+                final long j = this.c;
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j2 = j;
+                        TLObject tLObject2 = tLObject;
+                        gw0 gw0Var2 = gw0Var;
+                        switch (b) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap = gw0Var2.e;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j2), null);
+                                }
+                                gw0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                j38.f(gw0Var2.a).k(232, Long.valueOf(j2));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap2 = gw0Var2.c;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j2), null);
+                                }
+                                gw0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                j38.f(gw0Var2.a).k(232, Long.valueOf(j2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                final gw0 gw0Var2 = this.b;
+                final long j2 = this.c;
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j22 = j2;
+                        TLObject tLObject2 = tLObject;
+                        gw0 gw0Var22 = gw0Var2;
+                        switch (b) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap = gw0Var22.e;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j22), null);
+                                }
+                                gw0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                j38.f(gw0Var22.a).k(232, Long.valueOf(j22));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
+                                HashMap hashMap2 = gw0Var22.c;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j22), null);
+                                }
+                                gw0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                j38.f(gw0Var22.a).k(232, Long.valueOf(j22));
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

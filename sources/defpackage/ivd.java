@@ -1,83 +1,62 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class ivd extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final tvd d;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
+public final class ivd extends rvd {
+    public final fj0 b;
 
-    public ivd(tvd tvdVar, int i) {
-        super((byte) 8);
-        int size = tvdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = tvdVar;
-            return;
+    public ivd(int i, fj0 fj0Var) {
+        super(i);
+        this.b = fj0Var;
+    }
+
+    @Override
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        xu3.e(oof.e(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, yz6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        return false;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final void c(s8b s8bVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        fj0 fj0Var = this.b;
+        ((Map) s8bVar.b).put(fj0Var, valueOf);
+        fj0Var.b(new iwd(s8bVar, fj0Var));
+    }
+
+    @Override
+    public final void d(oud oudVar) {
+        try {
+            fj0 fj0Var = this.b;
+            try {
+                try {
+                    fj0Var.n(oudVar.b);
+                } catch (DeadObjectException e) {
+                    fj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                fj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

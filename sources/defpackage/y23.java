@@ -1,3 +1,4 @@
 package defpackage;
-public final class y23 {
+public interface y23 {
+    void l(long j);
 }

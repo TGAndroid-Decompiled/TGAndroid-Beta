@@ -1,39 +1,31 @@
 package defpackage;
-public final class ts3 implements w79 {
-    public static final Object c = new Object();
-    public volatile w79 a;
-    public volatile Object b;
 
-    public static w79 a(w79 w79Var) {
-        if (w79Var instanceof ts3) {
-            return w79Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = w79Var;
-        return obj;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class ts3 implements Runnable {
+    public final byte a;
+    public final b73 b;
+
+    public ts3(b73 b73Var, byte b) {
+        this.a = b;
+        this.b = b73Var;
     }
 
     @Override
-    public final Object mo8get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo8get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
+    public final void run() {
+        byte b = this.a;
+        b73 b73Var = this.b;
+        switch (b) {
+            case 0:
+                ft3[] ft3VarArr = DictationAsr.a;
+                ft3 ft3Var = (ft3) b73Var.b;
+                if (DictationAsr.o(ft3Var) != 0) {
+                    DictationAsr.s0(ft3Var);
+                    return;
                 }
-            }
-            return obj;
+                return;
+            default:
+                DictationAsr.O0((ft3) b73Var.b, false, new Object());
+                return;
         }
-        return obj2;
     }
 }

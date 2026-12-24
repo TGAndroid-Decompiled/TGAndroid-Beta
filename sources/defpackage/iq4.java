@@ -1,80 +1,92 @@
 package defpackage;
 
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.RelativeLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class iq4 {
-    public static final up4 p = new Object();
-    public static final List q = Arrays.asList(2131296505, 2131296493, 2131296499, 2131296511, 2131296501, 2131296514, 2131296510, 2131296500, 2131296504, 2131296495);
-    public static final List r = Arrays.asList(2131296493, 2131296499, 2131296511, 2131296500, 2131296501, 2131296514, 2131296510, 2131296504);
-    public final View a;
-    public final gq4 b;
-    public Menu e;
-    public final int i;
-    public Runnable j;
-    public gh0 k;
-    public final k0c n;
-    public final sm0 o;
-    public final Rect c = new Rect();
-    public final Rect d = new Rect();
-    public ArrayList f = new ArrayList();
-    public MenuItem.OnMenuItemClickListener g = p;
-    public boolean h = true;
-    public final vp4 l = new vp4(this);
-    public final t23 m = new t23((byte) 18);
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class iq4 extends FrameLayout implements e8c {
+    public p5b a;
+    public ImageView b;
+    public sr2 c;
+    public int d;
+    public int e;
 
-    public iq4(Context context, View view, int i, k0c k0cVar, sm0 sm0Var) {
-        this.a = view;
-        this.i = i;
-        this.o = sm0Var;
-        this.n = k0cVar;
-        this.b = new gq4(this, context, view);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.H6));
+        hashSet.add(Integer.valueOf(l8c.e7));
     }
 
-    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, View.ALPHA, 1.0f, 0.0f).setDuration(100L));
-        animatorSet.setStartDelay(i);
-        animatorSet.addListener(animatorListenerAdapter);
-        return animatorSet;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int measuredWidth;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        p5b p5bVar = this.a;
+        int textHeight = ((i4 - i2) - p5bVar.getTextHeight()) / 2;
+        float f = 23.0f;
+        if (xo6.a0) {
+            int measuredWidth2 = getMeasuredWidth() - p5bVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f = 64.0f;
+            }
+            M = measuredWidth2 - cn.M(f);
+        } else {
+            if (imageView.getVisibility() == 0) {
+                f = 64.0f;
+            }
+            M = cn.M(f);
+        }
+        p5bVar.layout(M, textHeight, p5bVar.getMeasuredWidth() + M, p5bVar.getMeasuredHeight() + textHeight);
+        if (!xo6.a0) {
+            measuredWidth = cn.M(20.0f);
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - cn.M(20.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
 
-    public static void e(android.view.View r4, android.view.MenuItem r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq4.e(android.view.View, android.view.MenuItem, boolean):void");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = cn.a;
+        this.a.measure(j19.g(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
+        setMeasuredDimension(size, cn.M(50.0f));
     }
 
-    public final android.widget.LinearLayout b(android.content.Context r22, android.view.MenuItem r23, boolean r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq4.b(android.content.Context, android.view.MenuItem, boolean, boolean, boolean):android.widget.LinearLayout");
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq4.c():void");
-    }
-
-    public final ArrayList d(Menu menu) {
-        gh0 gh0Var;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; menu != null && i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            if (item.isVisible() && item.isEnabled()) {
-                SubMenu subMenu = item.getSubMenu();
-                if (subMenu != null) {
-                    arrayList.addAll(d(subMenu));
-                } else if ((item.getItemId() != 2131296504 || (gh0Var = this.k) == null || ((Boolean) gh0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != 2131296505 || this.j == null)) {
-                    arrayList.add(item);
+    @Override
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof sr2) {
+                    sr2 sr2Var = (sr2) imageView.getDrawable();
+                    int v0 = l8c.v0(null, l8c.H6, false);
+                    int v02 = l8c.v0(null, l8c.e7, false);
+                    if (sr2Var != this.c || v0 != this.d || v02 != this.e) {
+                        this.c = sr2Var;
+                        this.d = v0;
+                        this.e = v02;
+                        Drawable drawable = sr2Var.a;
+                        if (drawable != null) {
+                            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                        }
+                        Drawable drawable2 = sr2Var.b;
+                        if (drawable2 != null) {
+                            drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
+                        }
+                        imageView.invalidate();
+                    }
                 }
+            } catch (Exception e) {
+                tk4.g(e, true);
             }
         }
-        return arrayList;
     }
 }

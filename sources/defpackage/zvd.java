@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class zvd {
-    public static final eyf a = new eyf((byte) 25);
+
+import android.content.DialogInterface;
+public abstract class zvd extends hg6 implements DialogInterface.OnCancelListener {
+    public abstract void a(vx2 vx2Var, int i);
+
+    public abstract void b();
 }

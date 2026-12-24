@@ -1,168 +1,229 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class c1b {
-    public static HashMap n;
-    public final double a;
-    public final double b;
-    public final boolean c;
-    public final y19 d;
-    public final rx5 e;
-    public b1b f;
-    public final int g;
-    public final int h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public int l = 0;
-    public final a1b m = new a1b(this, (byte) 0);
+import org.telegram.tgnet.TLRPC;
+public final class c1b implements n13 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.PollAnswer b;
+    public final eg2 c;
+    public final h1b d;
 
-    public c1b(int i, y19 y19Var, int i2, int i3) {
-        double d = 1.0d / ((int) bm.r);
-        this.a = d;
-        this.b = d * 4.0d;
-        this.c = i;
-        this.g = i2;
-        this.h = i3;
-        this.d = y19Var;
-        rx5 rx5Var = new rx5((byte) 2, y19Var.getContext(), this);
-        this.e = rx5Var;
-        rx5Var.setSurfaceTextureListener(new uy5(this, (byte) 3));
-        rx5Var.setOpaque(false);
-        y19Var.addView(rx5Var);
+    public c1b(h1b h1bVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, eg2 eg2Var) {
+        this.d = h1bVar;
+        this.a = tL_messageMediaPoll;
+        this.b = pollAnswer;
+        this.c = eg2Var;
     }
 
-    public static c1b d(int i, View view, ViewGroup viewGroup) {
-        int min;
-        if (view != null) {
-            HashMap hashMap = n;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                n = hashMap;
-            }
-            c1b c1bVar = (c1b) hashMap.get(Integer.valueOf(i));
-            if (c1bVar == null) {
-                int o = hqa.o();
-                if (o != 1) {
-                    if (o != 2) {
-                        Point point = bm.q;
-                        min = Math.min(720, (int) (((point.x + point.y) / 2.0f) * 0.7f));
-                    } else {
-                        Point point2 = bm.q;
-                        min = Math.min(1280, (int) (((point2.x + point2.y) / 2.0f) * 1.0f));
-                    }
-                } else {
-                    Point point3 = bm.q;
-                    min = Math.min(900, (int) (((point3.x + point3.y) / 2.0f) * 0.8f));
-                }
-                if (viewGroup != null) {
-                    HashMap hashMap2 = n;
-                    Integer valueOf = Integer.valueOf(i);
-                    y19 y19Var = new y19(viewGroup.getContext(), (byte) 9);
-                    viewGroup.addView(y19Var);
-                    c1b c1bVar2 = new c1b(i, y19Var, min, min);
-                    hashMap2.put(valueOf, c1bVar2);
-                    c1bVar = c1bVar2;
-                } else {
-                    return null;
-                }
-            }
-            c1bVar.a(view);
-            return c1bVar;
-        }
+    @Override
+    public final fi7 B() {
+        return this.c.getMessageObject();
+    }
+
+    @Override
+    public final boolean D() {
+        return false;
+    }
+
+    @Override
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String I(boolean z) {
         return null;
     }
 
-    public static c1b e(View view) {
-        Activity X = bm.X(view.getContext());
-        ViewGroup viewGroup = null;
-        if (X != null) {
-            View rootView = X.findViewById(16908290).getRootView();
-            if (rootView instanceof ViewGroup) {
-                viewGroup = (ViewGroup) rootView;
-            }
-        }
-        return d(0, view, viewGroup);
+    @Override
+    public final boolean M() {
+        return false;
     }
 
-    public static void f(boolean z) {
-        b1b b1bVar;
-        HashMap hashMap = n;
-        if (hashMap != null) {
-            for (c1b c1bVar : hashMap.values()) {
-                if (!c1bVar.c && (b1bVar = c1bVar.f) != null) {
-                    b1bVar.b = z;
-                }
-            }
-        }
+    @Override
+    public final g76 N(ViewGroup viewGroup) {
+        return null;
     }
 
-    public final void a(View view) {
-        if (!this.i) {
-            ArrayList arrayList = this.j;
-            if (!arrayList.contains(view)) {
-                arrayList.add(view);
-                int i = this.l;
-                this.l = i + 1;
-                this.k.put(view, Integer.valueOf(i));
-            }
-        }
+    @Override
+    public final boolean Q() {
+        return false;
     }
 
-    public final void b(View view) {
-        this.j.remove(view);
-        this.k.remove(view);
-        if (!this.i) {
-            a1b a1bVar = this.m;
-            bm.r(a1bVar);
-            bm.h3(a1bVar, 30L);
+    @Override
+    public final void R() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        eqa.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
+    }
+
+    @Override
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        h1b h1bVar = this.d;
+        j1b j1bVar = h1bVar.c;
+        if (inputStickerSet != null && j1bVar.s.getContext() != null) {
+            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+            tL_inputStickerSetID.id = inputStickerSet.id;
+            iob iobVar = new iob(j1bVar.s.getContext(), j1bVar.s.k1, tL_inputStickerSetID, null, null, h1bVar.b);
+            iobVar.j0 = true;
+            iobVar.h = true;
+            iobVar.b2 = z;
+            iobVar.show();
         }
     }
 
-    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
-        if (canvas != null && view != null) {
-            canvas.save();
-            Integer num = (Integer) this.k.get(view);
-            if (num == null) {
-                num = 0;
-            }
-            int i3 = this.g;
-            int i4 = this.h;
-            if (i > i3 || i2 > i4) {
-                float max = Math.max(i / i3, i2 / i4);
-                canvas.scale(max, max);
-            }
-            if (num.intValue() % 4 == 1) {
-                canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 2) {
-                canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 3) {
-                canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            rx5 rx5Var = this.e;
-            if (z) {
-                Bitmap bitmap = rx5Var.getBitmap();
-                if (bitmap != null) {
-                    Paint paint = new Paint(7);
-                    paint.setColor(-1);
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    bitmap.recycle();
-                }
-            } else {
-                rx5Var.setAlpha(f);
-                rx5Var.draw(canvas);
-            }
-            canvas.restore();
-        }
+    @Override
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean Y() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return this.d.c.s.c1;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer j() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final boolean o(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void u() {
+        eqa.B(this.d.a).v0(this.c.getMessageObject(), null, null);
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void A(String str) {
+    }
+
+    @Override
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void O(xpa xpaVar) {
+    }
+
+    @Override
+    public final void V(String str) {
+    }
+
+    @Override
+    public final void q(String str) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void m(CharSequence charSequence, String str, ww1 ww1Var) {
+    }
+
+    @Override
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

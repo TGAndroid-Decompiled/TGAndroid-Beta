@@ -1,248 +1,83 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public class jo extends View {
-    public boolean a;
-    public Drawable b;
-    public final io c;
-    public int d;
-    public int e;
-    public CharSequence f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
+import java.util.Map;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+public final class jo implements ToIntFunction {
+    public final byte a;
 
-    public jo(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        super(context);
-        this.n = true;
-        this.r = true;
-        io ioVar = new io(z, z2, z3, z4, z5);
-        this.c = ioVar;
-        ioVar.setCallback(this);
-        ioVar.J = new zn(this, (byte) 0);
+    public jo(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        this.c.a();
-    }
-
-    public final void b(float f, long j, a73 a73Var) {
-        this.c.n(f, j, a73Var);
-    }
-
-    public final void c(CharSequence charSequence, boolean z, boolean z2) {
-        boolean z3;
-        if (!this.r && z) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.r = false;
-        io ioVar = this.c;
-        if (z3 && !TextUtils.equals(charSequence, ioVar.i)) {
-            if (ioVar.K) {
-                ValueAnimator valueAnimator = ioVar.t;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    ioVar.t = null;
+    @Override
+    public final int applyAsInt(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((ko) obj).d;
+            case 1:
+                return ((ko) obj).e;
+            case 2:
+                return ((en0) obj).a;
+            case 3:
+                return ((fi7) obj).i1();
+            case 4:
+                return -((TLRPC.TL_forumTopic) obj).top_message;
+            case 5:
+                return ((i55) obj).e.bid_date;
+            case 6:
+                return ((String) ((Map.Entry) obj).getKey()).hashCode();
+            case 7:
+                uu5 uu5Var = (uu5) obj;
+                return uu5Var.d - uu5Var.b;
+            case 8:
+                return Integer.parseInt((String) obj);
+            case 9:
+                return ((TLRPC.Message) obj).id;
+            case 10:
+                return ((TLRPC.Message) obj).id;
+            case 11:
+                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
+                int i = messagePeerReaction.date;
+                if (i <= 0 || messagePeerReaction.reaction != null) {
+                    return Integer.MIN_VALUE;
                 }
-            } else if (ioVar.h()) {
-                this.f = charSequence;
-                this.h = z2;
-                return;
-            }
+                return -i;
+            case 12:
+                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
+                int i2 = messagePeerReaction2.date;
+                if (i2 <= 0 || messagePeerReaction2.reaction != null) {
+                    return Integer.MIN_VALUE;
+                }
+                return -i2;
+            case 13:
+                return -((TL_stories.StoryView) obj).date;
+            case 14:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 15:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
+                }
+                return -1;
+            case 16:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 17:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 18:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
+                }
+                return -1;
+            case 19:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 20:
+                return ((TL_stories.StoryItem) obj).date;
+            case 21:
+                return -((TL_stories.StoryItem) y50.g(1, ((TL_stories.PeerStories) obj).stories)).date;
+            default:
+                return ((Integer) ((Object[]) obj)[1]).intValue();
         }
-        ioVar.setBounds(getPaddingLeft(), getPaddingTop(), this.d - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-        ioVar.t(charSequence, z3, z2);
-        float e = (int) ioVar.e();
-        if (e >= ioVar.e() && (z3 || e == ioVar.e())) {
-            return;
-        }
-        requestLayout();
-    }
-
-    public final int d() {
-        return getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(this.c.c()));
-    }
-
-    public io getDrawable() {
-        return this.c;
-    }
-
-    public TextPaint getPaint() {
-        return this.c.a;
-    }
-
-    public float getRightPadding() {
-        return this.c.O;
-    }
-
-    public Drawable getSizeableBackground() {
-        return this.b;
-    }
-
-    public CharSequence getText() {
-        return this.c.i;
-    }
-
-    public int getTextColor() {
-        return this.c.a.getColor();
-    }
-
-    public int getTextHeight() {
-        return getPaint().getFontMetricsInt().descent - getPaint().getFontMetricsInt().ascent;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        invalidate();
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        int i;
-        Drawable drawable = this.b;
-        io ioVar = this.c;
-        if (drawable != null && (!this.a || ioVar.i() > 0.0f)) {
-            int c = (int) (ioVar.c() + getPaddingLeft() + getPaddingRight());
-            int i2 = ioVar.b & 7;
-            if (i2 == 5) {
-                i = getWidth() - c;
-            } else if (i2 == 1) {
-                i = (getWidth() - c) / 2;
-            } else {
-                i = 0;
-            }
-            this.b.setBounds(i, 0, c + i, getHeight());
-            this.b.draw(canvas);
-        }
-        ioVar.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(getText());
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int i3 = this.e;
-        if (i3 > 0) {
-            size = Math.min(size, i3);
-        }
-        int i4 = this.d;
-        io ioVar = this.c;
-        if (i4 != size && getLayoutParams().width != 0) {
-            ioVar.setBounds(getPaddingLeft(), getPaddingTop(), size - getPaddingRight(), size2 - getPaddingBottom());
-            ioVar.t(ioVar.i, false, true);
-        }
-        this.d = size;
-        if (this.n && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = getPaddingRight() + getPaddingLeft() + ((int) Math.ceil(ioVar.e()));
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    public void setAllowCancel(boolean z) {
-        this.c.K = z;
-    }
-
-    public void setEllipsizeByGradient(boolean z) {
-        this.c.q(z);
-    }
-
-    public void setEmojiCacheType(int i) {
-        this.c.p = i;
-    }
-
-    public void setEmojiColor(int i) {
-        io ioVar = this.c;
-        if (ioVar.a0 != i) {
-            ioVar.a0 = i;
-            ioVar.b0 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        }
-        invalidate();
-    }
-
-    public void setEmojiColorFilter(ColorFilter colorFilter) {
-        this.c.b0 = colorFilter;
-        invalidate();
-    }
-
-    public void setGravity(int i) {
-        this.c.b = i;
-    }
-
-    public void setHideBackgroundIfEmpty(boolean z) {
-        this.a = z;
-    }
-
-    public void setIgnoreRTL(boolean z) {
-        this.c.L = z;
-    }
-
-    public void setIncludeFontPadding(boolean z) {
-        this.c.T = z;
-    }
-
-    public void setMaxWidth(int i) {
-        this.e = i;
-    }
-
-    public void setOnWidthUpdatedListener(Runnable runnable) {
-        this.c.c0 = runnable;
-    }
-
-    public void setRightPadding(float f) {
-        io ioVar = this.c;
-        ioVar.O = f;
-        ioVar.invalidateSelf();
-    }
-
-    public void setScaleProperty(float f) {
-        this.c.B = f;
-    }
-
-    public void setSizeableBackground(Drawable drawable) {
-        this.b = drawable;
-        invalidate();
-    }
-
-    public void setText(CharSequence charSequence) {
-        c(charSequence, true, true);
-    }
-
-    public void setTextColor(int i) {
-        this.c.u(i);
-        invalidate();
-    }
-
-    public void setTextSize(float f) {
-        this.c.w(f);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.c.x(typeface);
-    }
-
-    public jo(Context context, boolean z, boolean z2, boolean z3) {
-        this(context, z, z2, z3, false, false);
     }
 }

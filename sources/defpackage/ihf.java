@@ -1,38 +1,72 @@
 package defpackage;
-public final class ihf implements m08 {
-    public static final ihf a = new Object();
-    public static final pe4 b = new pe4("appId", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("appVersion", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("firebaseProjectId", o40.o(m0c.p(m1e.class, new gzd(3))));
-    public static final pe4 e = new pe4("mlSdkVersion", o40.o(m0c.p(m1e.class, new gzd(4))));
-    public static final pe4 f = new pe4("tfliteSchemaVersion", o40.o(m0c.p(m1e.class, new gzd(5))));
-    public static final pe4 g = new pe4("gcmSenderId", o40.o(m0c.p(m1e.class, new gzd(6))));
-    public static final pe4 h = new pe4("apiKey", o40.o(m0c.p(m1e.class, new gzd(7))));
-    public static final pe4 i = new pe4("languages", o40.o(m0c.p(m1e.class, new gzd(8))));
-    public static final pe4 j = new pe4("mlSdkInstanceId", o40.o(m0c.p(m1e.class, new gzd(9))));
-    public static final pe4 k = new pe4("isClearcutClient", o40.o(m0c.p(m1e.class, new gzd(10))));
-    public static final pe4 l = new pe4("isStandaloneMlkit", o40.o(m0c.p(m1e.class, new gzd(11))));
-    public static final pe4 m = new pe4("isJsonLogging", o40.o(m0c.p(m1e.class, new gzd(12))));
-    public static final pe4 n = new pe4("buildLevel", o40.o(m0c.p(m1e.class, new gzd(13))));
-    public static final pe4 o = new pe4("optionalModuleVersion", o40.o(m0c.p(m1e.class, new gzd(14))));
+public final class ihf extends sue {
+    private static final ihf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private zdf zzg;
+    private lef zzh;
+
+    static {
+        ihf ihfVar = new ihf();
+        zzb = ihfVar;
+        sue.k(ihf.class, ihfVar);
+    }
+
+    public static void n(ihf ihfVar, t9f t9fVar) {
+        ihfVar.zzf = t9fVar;
+        ihfVar.zze = 2;
+    }
+
+    public static void o(ihf ihfVar, taf tafVar) {
+        ihfVar.zzf = tafVar;
+        ihfVar.zze = 3;
+    }
+
+    public static void p(ihf ihfVar, jcf jcfVar) {
+        jcfVar.getClass();
+        ihfVar.zzf = jcfVar;
+        ihfVar.zze = 7;
+    }
+
+    public static void q(ihf ihfVar, zdf zdfVar) {
+        zdfVar.getClass();
+        ihfVar.zzg = zdfVar;
+        ihfVar.zzd |= 1;
+    }
+
+    public static void r(ihf ihfVar, nif nifVar) {
+        ihfVar.zzf = nifVar;
+        ihfVar.zze = 8;
+    }
+
+    public static void s(ihf ihfVar, cjf cjfVar) {
+        ihfVar.zzf = cjfVar;
+        ihfVar.zze = 4;
+    }
+
+    public static zgf t() {
+        return (zgf) zzb.f();
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        dwf dwfVar = (dwf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, dwfVar.a);
-        n08Var.a(c, dwfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, dwfVar.c);
-        n08Var.a(f, dwfVar.d);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, dwfVar.e);
-        n08Var.a(j, dwfVar.f);
-        n08Var.a(k, dwfVar.g);
-        n08Var.a(l, dwfVar.h);
-        n08Var.a(m, dwfVar.i);
-        n08Var.a(n, dwfVar.j);
-        n08Var.a(o, dwfVar.k);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new use(zzb);
+                }
+                return new ihf();
+            }
+            return new j3f(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", t9f.class, taf.class, cjf.class, jdf.class, "zzh", jcf.class, nif.class});
+        }
+        return (byte) 1;
     }
 }

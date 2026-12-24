@@ -1,28 +1,17 @@
 package defpackage;
-public final class zne extends xmc {
-    public boolean b;
-    public final Object c;
+public final class zne implements y68 {
+    public static final zne a = new Object();
 
-    public zne(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        ad5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

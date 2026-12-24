@@ -1,185 +1,212 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 public final class rmc {
-    public static final rmc f = new rmc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final String b;
+    public final int c;
+    public final ix4[] d;
+    public int e;
 
-    public rmc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    static {
+        String str = ayc.a;
+        f = "0";
+        g = "1";
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
+    public rmc(String str, ix4... ix4VarArr) {
+        boolean z;
+        int h;
+        if (ix4VarArr.length > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.f(z);
+        this.b = str;
+        this.d = ix4VarArr;
+        this.a = ix4VarArr.length;
+        String str2 = ix4VarArr[0].t;
+        if (TextUtils.isEmpty(str2)) {
+            h = zt7.h(ix4VarArr[0].s);
+        } else {
+            h = zt7.h(str2);
+        }
+        this.c = h;
+        String str3 = ix4VarArr[0].d;
+        str3 = (str3 == null || str3.equals("und")) ? "" : "";
+        int i = ix4VarArr[0].f | 16384;
+        for (int i2 = 1; i2 < ix4VarArr.length; i2++) {
+            String str4 = ix4VarArr[i2].d;
+            if (!str3.equals((str4 == null || str4.equals("und")) ? "" : "")) {
+                b("languages", i2, ix4VarArr[0].d, ix4VarArr[i2].d);
+                return;
+            } else if (i != (ix4VarArr[i2].f | 16384)) {
+                b("role flags", i2, Integer.toBinaryString(ix4VarArr[0].f), Integer.toBinaryString(ix4VarArr[i2].f));
+                return;
             }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
         }
     }
 
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 != 3) {
-                            if (i7 == 5) {
-                                ((Integer) this.c[i4]).getClass();
-                                g2 = hn2.g(i6) + 4;
-                            } else {
-                                ila.m(zy5.b());
-                                return 0;
-                            }
-                        } else {
-                            g = hn2.g(i6) << 1;
-                            i = ((rmc) this.c[i4]).b();
-                        }
-                    } else {
-                        int g3 = hn2.g(i6);
-                        int size = ((w61) this.c[i4]).size();
-                        i3 = j47.f(size, size, g3, i3);
-                    }
-                } else {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = hn2.g(i6) + 8;
+    public static void b(String str, int i, String str2, String str3) {
+        StringBuilder l = xyb.l("Different ", str, " combined in one TrackGroup: '", str2, "' (track 0) and '");
+        l.append(str3);
+        l.append("' (track ");
+        l.append(i);
+        l.append(")");
+        j3e.e("TrackGroup", "", new IllegalStateException(l.toString()));
+    }
+
+    public final int a(ix4 ix4Var) {
+        int i = 0;
+        while (true) {
+            ix4[] ix4VarArr = this.d;
+            if (i < ix4VarArr.length) {
+                if (ix4Var == ix4VarArr[i]) {
+                    return i;
                 }
-                i3 = g2 + i3;
+                i++;
             } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = hn2.g(i6);
-                i = hn2.i(longValue);
+                return -1;
             }
-            i3 = i + g + i3;
         }
-        this.d = i3;
-        return i3;
     }
 
-    public final void c(int i, Object obj) {
-        if (this.e) {
-            a(this.a + 1);
-            int[] iArr = this.b;
-            int i2 = this.a;
-            iArr[i2] = i;
-            this.c[i2] = obj;
-            this.a = i2 + 1;
-            return;
-        }
-        hed.b();
-    }
-
-    public final void d(mnd mndVar) {
-        if (this.a != 0) {
-            mndVar.getClass();
-            hn2 hn2Var = (hn2) mndVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 != 0) {
-                    if (i4 != 1) {
-                        if (i4 != 2) {
-                            if (i4 != 3) {
-                                if (i4 == 5) {
-                                    hn2Var.q(i3, ((Integer) obj).intValue());
-                                } else {
-                                    cub.c(zy5.b());
-                                    return;
-                                }
-                            } else {
-                                hn2Var.A(i3, 3);
-                                ((rmc) obj).d(mndVar);
-                                hn2Var.A(i3, 4);
-                            }
-                        } else {
-                            hn2Var.o(i3, (w61) obj);
-                        }
-                    } else {
-                        hn2Var.s(i3, ((Long) obj).longValue());
-                    }
-                } else {
-                    hn2Var.D(i3, ((Long) obj).longValue());
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        ix4[] ix4VarArr = this.d;
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(ix4VarArr.length);
+        int length = ix4VarArr.length;
+        int i = 0;
+        while (i < length) {
+            ix4 ix4Var = ix4VarArr[i];
+            List list = ix4Var.w;
+            Bundle bundle2 = new Bundle();
+            bundle2.putString(ix4.a0, ix4Var.a);
+            bundle2.putString(ix4.b0, ix4Var.b);
+            String str = ix4.F0;
+            b16 b16Var = ix4Var.c;
+            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(b16Var.size());
+            int size = b16Var.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = b16Var.get(i2);
+                i2++;
+                ac6 ac6Var = (ac6) obj;
+                ac6Var.getClass();
+                Bundle bundle3 = new Bundle();
+                ix4[] ix4VarArr2 = ix4VarArr;
+                String str2 = ac6Var.a;
+                int i3 = length;
+                if (str2 != null) {
+                    bundle3.putString(ac6.c, str2);
                 }
+                bundle3.putString(ac6.d, ac6Var.b);
+                arrayList2.add(bundle3);
+                ix4VarArr = ix4VarArr2;
+                length = i3;
             }
+            ix4[] ix4VarArr3 = ix4VarArr;
+            int i4 = length;
+            bundle2.putParcelableArrayList(str, arrayList2);
+            bundle2.putString(ix4.c0, ix4Var.d);
+            bundle2.putInt(ix4.d0, ix4Var.e);
+            bundle2.putInt(ix4.e0, ix4Var.f);
+            bundle2.putFloat(ix4.O0, ix4Var.g);
+            int i5 = ix4Var.h;
+            if (i5 != ix4.Z.h) {
+                bundle2.putInt(ix4.G0, i5);
+            }
+            bundle2.putInt(ix4.f0, ix4Var.i);
+            bundle2.putInt(ix4.g0, ix4Var.j);
+            bundle2.putString(ix4.h0, ix4Var.l);
+            String str3 = ix4Var.n;
+            if (str3 != null) {
+                bundle2.putString(ix4.K0, str3);
+            }
+            bundle2.putString(ix4.i0, ix4Var.s);
+            bundle2.putString(ix4.j0, ix4Var.t);
+            bundle2.putInt(ix4.k0, ix4Var.u);
+            for (int i6 = 0; i6 < list.size(); i6++) {
+                bundle2.putByteArray(ix4.l0 + "_" + Integer.toString(i6, 36), (byte[]) list.get(i6));
+            }
+            bundle2.putParcelable(ix4.m0, ix4Var.x);
+            bundle2.putLong(ix4.n0, ix4Var.y);
+            bundle2.putInt(ix4.o0, ix4Var.A);
+            bundle2.putInt(ix4.p0, ix4Var.B);
+            bundle2.putInt(ix4.N0, ix4Var.C);
+            bundle2.putInt(ix4.I0, ix4Var.D);
+            bundle2.putInt(ix4.J0, ix4Var.E);
+            bundle2.putFloat(ix4.q0, ix4Var.F);
+            bundle2.putInt(ix4.r0, ix4Var.G);
+            bundle2.putBoolean(ix4.M0, ix4Var.H);
+            bundle2.putFloat(ix4.s0, ix4Var.I);
+            bundle2.putByteArray(ix4.t0, ix4Var.J);
+            bundle2.putInt(ix4.u0, ix4Var.K);
+            tq2 tq2Var = ix4Var.L;
+            if (tq2Var != null) {
+                String str4 = ix4.v0;
+                Bundle bundle4 = new Bundle();
+                bundle4.putInt(tq2.j, tq2Var.a);
+                bundle4.putInt(tq2.k, tq2Var.b);
+                bundle4.putInt(tq2.l, tq2Var.c);
+                bundle4.putByteArray(tq2.m, tq2Var.d);
+                bundle4.putInt(tq2.n, tq2Var.e);
+                bundle4.putInt(tq2.o, tq2Var.f);
+                bundle2.putBundle(str4, bundle4);
+            }
+            bundle2.putInt(ix4.H0, ix4Var.M);
+            bundle2.putInt(ix4.w0, ix4Var.N);
+            bundle2.putInt(ix4.L0, ix4Var.O);
+            bundle2.putInt(ix4.x0, ix4Var.P);
+            bundle2.putInt(ix4.y0, ix4Var.Q);
+            bundle2.putInt(ix4.z0, ix4Var.R);
+            bundle2.putInt(ix4.A0, ix4Var.S);
+            bundle2.putInt(ix4.B0, ix4Var.T);
+            bundle2.putInt(ix4.D0, ix4Var.V);
+            bundle2.putInt(ix4.E0, ix4Var.W);
+            bundle2.putInt(ix4.C0, ix4Var.X);
+            arrayList.add(bundle2);
+            i++;
+            ix4VarArr = ix4VarArr3;
+            length = i4;
         }
+        bundle.putParcelableArrayList(f, arrayList);
+        bundle.putString(g, this.b);
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || !(obj instanceof rmc)) {
-            return false;
-        }
-        rmc rmcVar = (rmc) obj;
-        int i = this.a;
-        if (i == rmcVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = rmcVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = rmcVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
+        if (obj != null && rmc.class == obj.getClass()) {
+            rmc rmcVar = (rmc) obj;
+            if (this.b.equals(rmcVar.b) && Arrays.equals(this.d, rmcVar.d)) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+        int i = this.e;
+        if (i == 0) {
+            int hashCode = Arrays.hashCode(this.d) + ax2.k(527, 31, this.b);
+            this.e = hashCode;
+            return hashCode;
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        return i;
+    }
+
+    public final String toString() {
+        return this.b + ": " + Arrays.toString(this.d);
     }
 }

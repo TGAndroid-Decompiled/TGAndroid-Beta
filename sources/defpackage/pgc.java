@@ -1,40 +1,38 @@
 package defpackage;
+public enum pgc extends rhc {
+    public pgc() {
+        super("CommentStartDash", 45);
+    }
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class pgc extends gi9 {
-    public Context c;
-    public View d;
-    public int e;
-
-    public final void D(View view) {
-        if (this.d == view) {
+    @Override
+    public final void c(bfc bfcVar, on1 on1Var) {
+        rec recVar = bfcVar.n;
+        char d = on1Var.d();
+        qgc qgcVar = rhc.n0;
+        if (d != 0) {
+            if (d != '-') {
+                mfc mfcVar = rhc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        recVar.e.append(d);
+                        bfcVar.c = qgcVar;
+                        return;
+                    }
+                    bfcVar.l(this);
+                    bfcVar.i();
+                    bfcVar.c = mfcVar;
+                    return;
+                }
+                bfcVar.m(this);
+                bfcVar.i();
+                bfcVar.c = mfcVar;
+                return;
+            }
+            bfcVar.c = rhc.m0;
             return;
         }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
-    @Override
-    public final int b() {
-        return 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new cj9(new ogc(this.c, (byte) 0));
-        }
-        return new cj9(this.d);
+        bfcVar.m(this);
+        recVar.e.append((char) 65533);
+        bfcVar.c = qgcVar;
     }
 }

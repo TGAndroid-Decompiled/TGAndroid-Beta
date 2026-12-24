@@ -1,48 +1,54 @@
 package defpackage;
-public final class zwd extends gtd {
-    public static final zwd r = new zwd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public zwd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class zwd extends xrd implements IInterface {
+    public final byte b;
+    public final cxd c;
+
+    public zwd(cxd cxdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = cxdVar;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        dmf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        cxd cxdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) twd.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) twd.a(parcel, Status.CREATOR);
+                twd.b(parcel);
+                uod.b();
+                return false;
+            case 102:
+                Status status2 = (Status) twd.a(parcel, Status.CREATOR);
+                twd.b(parcel);
+                switch (b) {
+                    case 0:
+                        cxdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) twd.a(parcel, Status.CREATOR);
+                twd.b(parcel);
+                switch (b) {
+                    case 1:
+                        cxdVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

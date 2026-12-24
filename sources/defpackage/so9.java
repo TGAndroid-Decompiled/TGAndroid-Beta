@@ -1,23 +1,25 @@
 package defpackage;
+public final class so9 {
+    public static final so9 a;
+    public static final so9 b;
+    public static final so9[] c;
+    so9 EF0;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.util.SparseArray;
-import java.util.WeakHashMap;
-public abstract class so9 {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final WeakHashMap b = new WeakHashMap(0);
-    public static final Object c = new Object();
+    static {
+        Enum r0 = new Enum("FULL_BACKGROUND", 0);
+        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
+        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
+        a = r3;
+        ?? r5 = new Enum("DRAW_VERTICES", 3);
+        b = r5;
+        c = new so9[]{r0, r1, r3, r5};
+    }
 
-    public static void a(ro9 ro9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
-        synchronized (c) {
-            WeakHashMap weakHashMap = b;
-            SparseArray sparseArray = (SparseArray) weakHashMap.get(ro9Var);
-            if (sparseArray == null) {
-                sparseArray = new SparseArray();
-                weakHashMap.put(ro9Var, sparseArray);
-            }
-            sparseArray.append(i, new qo9(colorStateList, ro9Var.a.getConfiguration(), theme));
-        }
+    public static so9 valueOf(String str) {
+        return (so9) Enum.valueOf(so9.class, str);
+    }
+
+    public static so9[] values() {
+        return (so9[]) c.clone();
     }
 }

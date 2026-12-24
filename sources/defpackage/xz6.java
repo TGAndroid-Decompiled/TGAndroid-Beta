@@ -1,65 +1,153 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xz6 implements Parcelable {
-    public static final Parcelable.Creator<xz6> CREATOR = new m41((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public abstract class xz6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public a21 c;
+    public long d;
 
-    public xz6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
-    }
-
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = this.b;
+        a21 a21Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        float f5 = 0.5f;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(a21Var, "alpha", f4));
+            if (z) {
+                f5 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
+            return;
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        a21Var.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        textView.setAlpha(f5);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    public long getSize() {
+        return this.d;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (xo6.a0) {
+            M = 0.0f;
+        } else {
+            M = cn.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (xo6.a0) {
+            i = cn.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - cn.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(y50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), cn.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), 1073741824));
+        this.c.measure(j19.g(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(xo6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, cn.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
+            }
+        }
+        this.c.setProgress(Math.min(1.0f, f2));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

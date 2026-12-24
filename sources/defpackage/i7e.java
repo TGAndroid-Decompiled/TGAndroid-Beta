@@ -1,11 +1,3 @@
 package defpackage;
-public abstract class i7e {
-    public void b() {
-    }
-
-    public void c(pk0 pk0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
-    }
+public interface i7e {
 }

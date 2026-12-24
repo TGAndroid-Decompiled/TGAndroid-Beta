@@ -1,54 +1,92 @@
 package defpackage;
 
-import android.content.ClipData;
 import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
-public final class kzb {
-    public static oy2 a(View view, oy2 oy2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + oy2Var);
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+public final class kzb extends e implements f38 {
+    public final long a;
+    public yuc b;
+
+    public kzb(long j) {
+        super(null);
+        this.a = j;
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(xo6.M0(2131752408, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new v49(this, (byte) 19));
+        i6b i6bVar = new i6b(context, null);
+        n9c.h(l8c.U6, this.resourceProvider, i6bVar);
+        yuc yucVar = new yuc(this, new zib(this, (byte) 4), new jzb(this, (byte) 0), null);
+        this.b = yucVar;
+        i6bVar.addView(yucVar, mgf.e(-1, -1, 119));
+        this.b.z1();
+        this.fragmentView = i6bVar;
+        return i6bVar;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yuc yucVar;
+        if (i == j38.R3 && ((Long) objArr[0]).longValue() == this.a && (yucVar = this.b) != null && (yucVar.getAdapter() instanceof suc)) {
+            ((suc) this.b.getAdapter()).O(true);
         }
-        ny2 ny2Var = oy2Var.a;
-        if (ny2Var.f() == 2) {
-            return oy2Var;
+    }
+
+    public final void g0(ArrayList arrayList, suc sucVar) {
+        ew0 e = gw0.g(this.currentAccount).e(this.a);
+        ArrayList arrayList2 = e.e;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            Object obj = arrayList2.get(i);
+            int i2 = nj1.b;
+            htc M = htc.M(nj1.class);
+            M.H = obj;
+            M.s = false;
+            arrayList.add(M);
         }
-        ClipData b = ny2Var.b();
-        int a = ny2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (!z) {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                } else {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                }
-            }
+        if (e.h) {
+            arrayList.add(htc.p(29));
+            arrayList.add(htc.p(29));
+            arrayList.add(htc.p(29));
         }
-        return null;
+    }
+
+    @Override
+    public final uo9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    public final void h0(htc htcVar) {
+        Object obj = htcVar.H;
+        if (obj instanceof TL_payments.starRefProgram) {
+            rj1.R0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        j38.f(this.currentAccount).b(this, j38.R3);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        j38.f(this.currentAccount).n(this, j38.R3);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,18 +1,44 @@
 package defpackage;
-public final class bla extends oz2 {
-    public Object a;
-    public final cla b;
-    public int c;
+public final class bla implements Runnable {
+    public final byte a;
+    public final gla b;
 
-    public bla(cla claVar, oz2 oz2Var) {
-        super(oz2Var);
-        this.b = claVar;
+    public bla(gla glaVar, byte b) {
+        this.a = b;
+        this.b = glaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public final void run() {
+        byte b = this.a;
+        gla glaVar = this.b;
+        switch (b) {
+            case 0:
+                glaVar.Z0(true);
+                return;
+            case 1:
+                glaVar.e1(true, false);
+                return;
+            case 2:
+                glaVar.U0();
+                return;
+            case 3:
+                glaVar.e1(true, false);
+                return;
+            case 4:
+                glaVar.e1(true, false);
+                return;
+            case 5:
+                glaVar.e1(true, false);
+                return;
+            case 6:
+                glaVar.Y1.clear();
+                glaVar.Z1.clear();
+                glaVar.dismiss();
+                return;
+            default:
+                glaVar.dismiss();
+                return;
+        }
     }
 }

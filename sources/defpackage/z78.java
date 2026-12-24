@@ -1,47 +1,50 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class z78 implements Serializable {
-    public final Object a;
-    public final Object b;
+import java.util.ListIterator;
+public final class z78 extends dc6 implements a15 {
+    public final byte b;
+    public final f88 c;
 
-    public z78(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public z78(f88 f88Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = f88Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object invoke() {
+        ?? r3;
+        byte b = this.b;
+        nuc nucVar = nuc.a;
+        f88 f88Var = this.c;
+        switch (b) {
+            case 0:
+                f88Var.a();
+                return nucVar;
+            case 1:
+                zy4 zy4Var = f88Var.c;
+                if (zy4Var == null) {
+                    lu luVar = f88Var.b;
+                    ListIterator listIterator = luVar.listIterator(luVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            r3 = listIterator.previous();
+                            if (((zy4) r3).a) {
+                            }
+                        } else {
+                            r3 = 0;
+                        }
+                    }
+                    zy4Var = r3;
+                }
+                f88Var.c = null;
+                if (zy4Var != null) {
+                    zy4Var.a();
+                }
+                return nucVar;
+            default:
+                f88Var.a();
+                return nucVar;
         }
-        if (!(obj instanceof z78)) {
-            return false;
-        }
-        z78 z78Var = (z78) obj;
-        if (ry5.a(this.a, z78Var.a) && ry5.a(this.b, z78Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
     }
 }

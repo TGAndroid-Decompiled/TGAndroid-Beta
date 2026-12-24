@@ -1,17 +1,24 @@
 package defpackage;
-public final class eje implements m08 {
-    public static final eje a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class eje extends c4 {
+    public static final Parcelable.Creator<eje> CREATOR = new hie((byte) 2);
+    public final int a;
+    public final ArrayList b;
+
+    public eje(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.p(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

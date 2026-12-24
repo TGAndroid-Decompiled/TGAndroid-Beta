@@ -1,12 +1,15 @@
 package defpackage;
-
-import android.view.View;
-public interface fj9 {
-    void U(View view, boolean z);
-
-    void e(boolean z);
-
-    boolean e0(int i);
-
-    boolean g(int i);
+public final class fj9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public int i;
+    public w6c j;
+    public float k;
+    public float l;
 }

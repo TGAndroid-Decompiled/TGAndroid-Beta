@@ -1,27 +1,12 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class lp3 {
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public lp3(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.isEmpty() ? str : ho4.x(str, "/", str2);
-    }
-
-    public final boolean a() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b) && TextUtils.isEmpty(this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public lp3(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+import android.graphics.Canvas;
+public final class lp3 extends qn {
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(cn.M(-2.0f), cn.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

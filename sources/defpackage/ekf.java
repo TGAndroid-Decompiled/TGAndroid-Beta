@@ -1,46 +1,17 @@
 package defpackage;
-public final class ekf {
-    public final byte a;
+public final class ekf implements y68 {
+    public static final ekf a = new Object();
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = mjf.a(j, bArr);
-                    byte a2 = mjf.a(j + 1, bArr);
-                    ekf ekfVar = ujf.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    ad5.h();
-                    return 0;
-                }
-            } else {
-                byte a3 = mjf.a(j, bArr);
-                ekf ekfVar2 = ujf.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        ekf ekfVar3 = ujf.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ekf.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ekf.c(int, int, byte[]):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

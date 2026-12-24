@@ -1,105 +1,74 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class qad implements pad {
-    public final bb4 a;
-    public final wec b;
-    public final cz9 c;
-    public final is4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class qad implements azb {
+    public static final r93 e;
+    public final ye8 a = new ye8();
+    public final ye8 b = new ye8();
+    public final pad c;
+    public Inflater d;
 
-    public qad(bb4 bb4Var, wec wecVar, cz9 cz9Var, String str, int i) {
-        int i2;
-        this.a = bb4Var;
-        this.b = wecVar;
-        this.c = cz9Var;
-        int i3 = cz9Var.a;
-        int i4 = cz9Var.b;
-        int i5 = (cz9Var.d * i3) / 8;
-        int i6 = cz9Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
-            hs4 hs4Var = new hs4();
-            hs4Var.r = yn7.n("audio/wav");
-            hs4Var.s = yn7.n(str);
-            hs4Var.i = i8;
-            hs4Var.j = i8;
-            hs4Var.t = max;
-            hs4Var.M = i3;
-            int i9 = cz9Var.e;
-            if (i9 == 0) {
-                i2 = -1;
-            } else {
-                i2 = i9 << 2;
-            }
-            hs4Var.N = i2;
-            hs4Var.O = i4;
-            hs4Var.P = i;
-            this.d = new is4(hs4Var);
-            return;
-        }
-        throw p88.a("Expected block size: " + i5 + "; got: " + i6, null);
+    static {
+        bw4 bw4Var = b16.b;
+        e = new r93(-9223372036854775807L, -9223372036854775807L, zq9.e);
     }
 
-    @Override
-    public final boolean a(sd3 sd3Var, long j) {
+    public qad(List list) {
+        String[] split;
         int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
+        pad padVar = new pad();
+        this.c = padVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = ayc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                padVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = padVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        j3e.h("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    j3e.g("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        padVar.g = Integer.parseInt(split3[0]);
+                        padVar.h = Integer.parseInt(split3[1]);
+                        padVar.d = true;
+                    } catch (RuntimeException e3) {
+                        j3e.h("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
             }
-            int f = this.b.f(sd3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
-            }
         }
-        cz9 cz9Var = this.c;
-        int i4 = cz9Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = cz9Var.b;
-            String str = spc.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + spc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
-        }
-        if (i <= 0) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
+    public final pyb j(int i, int i2, byte[] bArr) {
+        return xyb.d(this, bArr, i2);
     }
 
     @Override
-    public final void c(int i, long j) {
-        tad tadVar = new tad(this.c, 1, i, j);
-        this.a.u0(tadVar);
-        is4 is4Var = this.d;
-        wec wecVar = this.b;
-        wecVar.g(is4Var);
-        wecVar.d(tadVar.e);
+    public final void s(byte[] r26, int r27, int r28, defpackage.zyb r29, defpackage.ny2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qad.s(byte[], int, int, zyb, ny2):void");
+    }
+
+    @Override
+    public final int t() {
+        return 2;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

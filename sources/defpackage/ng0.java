@@ -1,121 +1,59 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public abstract class ng0 implements w30 {
-    public s30 b;
-    public s30 c;
-    public s30 d;
-    public s30 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public boolean h;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+public final class ng0 implements Runnable {
+    public final byte a = 0;
+    public final sg0 b;
+    public final Runnable[] c;
+    public final h46 d;
+    public final int e;
+    public final dhe[] f;
 
-    public ng0() {
-        ByteBuffer byteBuffer = w30.a;
-        this.f = byteBuffer;
-        this.g = byteBuffer;
-        s30 s30Var = s30.e;
-        this.d = s30Var;
-        this.e = s30Var;
-        this.b = s30Var;
-        this.c = s30Var;
+    public ng0(sg0 sg0Var, h46 h46Var, Runnable[] runnableArr, int i, dhe[] dheVarArr) {
+        this.b = sg0Var;
+        this.d = h46Var;
+        this.c = runnableArr;
+        this.e = i;
+        this.f = dheVarArr;
     }
 
     @Override
-    public boolean a() {
-        if (this.h && this.g == w30.a) {
-            return true;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sg0 sg0Var = this.b;
+                h46 h46Var = this.d;
+                Runnable[] runnableArr = this.c;
+                int i = this.e;
+                dhe[] dheVarArr = this.f;
+                try {
+                    GradientDrawable.Orientation orientation = sg0Var.getOrientation();
+                    int[] iArr = sg0Var.a;
+                    int i2 = h46Var.a;
+                    int i3 = h46Var.b;
+                    Rect d = sg0.d(orientation, i2, i3);
+                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
+                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
+                    cn.g3(new pg(sg0Var, runnableArr, createBitmap, h46Var, i, dheVarArr, (byte) 2));
+                    return;
+                } catch (Throwable th) {
+                    cn.g3(new ng0(sg0Var, runnableArr, h46Var, i, dheVarArr));
+                    throw th;
+                }
+            default:
+                this.b.e(this.c, null, this.d, this.e, this.f);
+                return;
         }
-        return false;
     }
 
-    @Override
-    public ByteBuffer b() {
-        ByteBuffer byteBuffer = this.g;
-        this.g = w30.a;
-        return byteBuffer;
-    }
-
-    @Override
-    public final void c(u30 u30Var) {
-        this.g = w30.a;
-        this.h = false;
-        this.b = this.d;
-        this.c = this.e;
-        i();
-    }
-
-    @Override
-    public final s30 e(s30 s30Var) {
-        this.d = s30Var;
-        this.e = h(s30Var);
-        if (isActive()) {
-            return this.e;
-        }
-        return s30.e;
-    }
-
-    @Override
-    public final void f() {
-        this.h = true;
-        j();
-    }
-
-    public s30 h(s30 s30Var) {
-        if (s30Var.c == 2) {
-            if (s30Var.a == -1) {
-                return s30.e;
-            }
-            return s30Var;
-        }
-        throw new v30(s30Var);
-    }
-
-    @Override
-    public boolean isActive() {
-        if (this.e != s30.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ByteBuffer l(int i) {
-        if (this.f.capacity() < i) {
-            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
-        } else {
-            this.f.clear();
-        }
-        ByteBuffer byteBuffer = this.f;
-        this.g = byteBuffer;
-        return byteBuffer;
-    }
-
-    @Override
-    public final void reset() {
-        ByteBuffer byteBuffer = w30.a;
-        this.g = byteBuffer;
-        this.h = false;
-        this.f = byteBuffer;
-        s30 s30Var = s30.e;
-        this.d = s30Var;
-        this.e = s30Var;
-        this.b = s30Var;
-        this.c = s30Var;
-        k();
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k() {
-    }
-
-    @Override
-    public long g(long j) {
-        return j;
+    public ng0(sg0 sg0Var, Runnable[] runnableArr, h46 h46Var, int i, dhe[] dheVarArr) {
+        this.b = sg0Var;
+        this.c = runnableArr;
+        this.d = h46Var;
+        this.e = i;
+        this.f = dheVarArr;
     }
 }

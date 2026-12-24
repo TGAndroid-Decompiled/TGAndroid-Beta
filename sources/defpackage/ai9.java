@@ -1,10 +1,11 @@
 package defpackage;
-public abstract class ai9 extends gi9 {
-    public boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        if (i != 2 && i != 0) {
-            return true;
-        }
-        return false;
-    }
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public final class ai9 {
+    public pn a;
+    public long b;
+    public Bitmap c;
+    public Paint d;
+    public int e;
 }

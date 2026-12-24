@@ -1,12 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class a97 {
-    public final TLRPC.Document a;
-    public final Object b;
+import android.widget.TextView;
+public final class a97 extends y87 {
+    public final int A;
+    public final e97 B;
+    public final TextView z;
 
-    public a97(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    public a97(defpackage.e97 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a97.<init>(e97, android.view.View):void");
     }
 }

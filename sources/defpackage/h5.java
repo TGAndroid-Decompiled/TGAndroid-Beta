@@ -18,23 +18,23 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 1:
                 return;
             case 2:
-                mdf.a.edit().putInt("dismissed_count", mdf.a.getInt("dismissed_count", 0) + 1).apply();
+                knf.a.edit().putInt("dismissed_count", knf.a.getInt("dismissed_count", 0) + 1).apply();
                 return;
             case 3:
             case 4:
                 return;
             case 5:
-                MediaController.N1 = false;
+                MediaController.Q1 = false;
                 return;
             case 6:
                 return;
             default:
-                zed.i = false;
+                ood.i = false;
                 return;
         }
     }
 
-    public h5(vc vcVar, boolean[] zArr, byte b) {
+    public h5(wd wdVar, boolean[] zArr, byte b) {
         this.a = b;
     }
 

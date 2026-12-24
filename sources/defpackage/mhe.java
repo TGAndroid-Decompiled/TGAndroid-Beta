@@ -1,10 +1,11 @@
 package defpackage;
-
-import java.util.logging.Logger;
 public abstract class mhe {
-    public static final int a = 0;
+    public void b() {
+    }
 
-    static {
-        Logger.getLogger(mhe.class.getName());
+    public void c(bm0 bm0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

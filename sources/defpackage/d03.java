@@ -1,61 +1,40 @@
 package defpackage;
-public abstract class d03 extends d2 implements yz2 {
-    public static final c03 b = new c03(bm2.b, new b03((byte) 0));
 
-    public d03() {
-        super(bm2.b);
-    }
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class d03 implements Runnable {
+    public final byte a;
+    public final j03 b;
+    public final HashMap c;
+    public final HashMap d;
 
-    public void d(a03 a03Var, Runnable runnable) {
-        he3.d.d(a03Var, runnable);
-    }
-
-    public boolean e(a03 a03Var) {
-        return !(this instanceof mlc);
-    }
-
-    public d03 f(int i) {
-        b7f.a(i);
-        return new rb6(this, i);
+    public d03(j03 j03Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = j03Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
     @Override
-    public final yz2 get(zz2 zz2Var) {
-        yz2 yz2Var;
-        zz2Var.getClass();
-        if (zz2Var instanceof c03) {
-            c03 c03Var = (c03) zz2Var;
-            zz2 zz2Var2 = this.a;
-            if ((zz2Var2 != c03Var && c03Var.b != zz2Var2) || (yz2Var = (yz2) c03Var.a.invoke(this)) == null) {
-                return null;
-            }
-            return yz2Var;
-        } else if (bm2.b != zz2Var) {
-            return null;
-        } else {
-            return this;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                j03 j03Var = this.b;
+                Utilities.e.b(new d03(j03Var, this.c, this.d, (byte) 1));
+                if (!j03Var.e) {
+                    j03Var.e = true;
+                    et7 messagesStorage = j03Var.getMessagesStorage();
+                    messagesStorage.a.b(new fs7(messagesStorage, false, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                j03 j03Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                j03Var2.o0 = hashMap;
+                j03Var2.p0 = hashMap2;
+                return;
         }
-    }
-
-    @Override
-    public final a03 minusKey(zz2 zz2Var) {
-        zz2Var.getClass();
-        if (zz2Var instanceof c03) {
-            c03 c03Var = (c03) zz2Var;
-            zz2 zz2Var2 = this.a;
-            if (zz2Var2 != c03Var && c03Var.b != zz2Var2) {
-                return this;
-            }
-            if (((yz2) c03Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (bm2.b != zz2Var) {
-            return this;
-        }
-        return t54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + bc3.a(this);
     }
 }

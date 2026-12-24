@@ -1,41 +1,50 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class wb2 implements ku5 {
-    public boolean a;
-    public final f51 b;
-    public final h51 c;
+import java.util.concurrent.atomic.AtomicReference;
+public final class wb2 implements Runnable {
+    public final byte a;
+    public final ec2 b;
 
-    public wb2(h51 h51Var, f51 f51Var) {
-        this.c = h51Var;
-        this.b = f51Var;
+    public wb2(ec2 ec2Var, byte b) {
+        this.a = b;
+        this.b = ec2Var;
     }
 
     @Override
-    public final void G(int i, Drawable drawable) {
-        cd9 cd9Var;
-        nl0 nl0Var;
-        if (!this.a) {
-            if ((i == 0 || i == 3) && drawable != null) {
-                this.a = true;
-                boolean z = drawable instanceof cd9;
-                f51 f51Var = this.b;
-                if (z && (nl0Var = (cd9Var = (cd9) drawable).A0) != null && nl0Var.h()) {
-                    cd9Var.z0 = new dz1(this, f51Var, (byte) 26);
+    public final void run() {
+        byte b = this.a;
+        ec2 ec2Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = ec2Var.n;
+                p5b p5bVar = (p5b) atomicReference.get();
+                if (p5bVar != null) {
+                    ec2Var.removeView(p5bVar);
+                    atomicReference.set(null);
                     return;
                 }
-                this.c.d();
-                f51Var.run();
-            }
+                return;
+            case 1:
+                AtomicReference atomicReference2 = ec2Var.w;
+                p5b p5bVar2 = (p5b) atomicReference2.get();
+                if (p5bVar2 != null) {
+                    ec2Var.removeView(p5bVar2);
+                    atomicReference2.set(null);
+                    if (!ec2Var.b) {
+                        ec2Var.setClipChildren(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ec2Var.n0 = false;
+                ec2Var.l0.c(false);
+                if (ec2Var.a()) {
+                    ec2Var.f();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void o(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

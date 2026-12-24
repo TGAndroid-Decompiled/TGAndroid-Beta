@@ -1,36 +1,23 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class qpe extends une {
-    public final transient cqe s;
-    public final transient wpe w;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qpe extends c4 {
+    public static final Parcelable.Creator<qpe> CREATOR = new hie((byte) 28);
+    public final int a;
+    public final String b;
 
-    public qpe(cqe cqeVar, wpe wpeVar) {
-        super((byte) 5);
-        this.s = cqeVar;
-        this.w = wpeVar;
+    public qpe(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

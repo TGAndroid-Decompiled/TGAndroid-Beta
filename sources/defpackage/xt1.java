@@ -1,31 +1,63 @@
 package defpackage;
+public final class xt1 extends gf2 {
+    public Runnable W;
+    public final yx1 X;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-public final class xt1 extends e45 {
-    public final zv1 i1;
-
-    public xt1(zv1 zv1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = zv1Var;
+    public xt1(yx1 yx1Var, yx1 yx1Var2, vt1 vt1Var, h8c h8cVar) {
+        super(yx1Var2, vt1Var, h8cVar);
+        this.X = yx1Var;
     }
 
     @Override
-    public final void A0() {
-        zv1 zv1Var = this.i1;
-        zv1Var.getMessagesController().Q(zv1Var.getParentActivity(), zv1Var.e, zv1Var, new bf1(this, (byte) 9));
-    }
-
-    @Override
-    public final void z0() {
-        zv1 zv1Var = this.i1;
-        zv1Var.h6();
-        UndoView undoView = zv1Var.O3;
-        if (undoView == null) {
-            return;
+    public final void F() {
+        yx1 yx1Var = this.X;
+        if (yx1Var.pa == -1) {
+            yx1Var.pa = yx1Var.getNotificationCenter().p(yx1.de, yx1Var.pa, false);
         }
-        undoView.j(75, 0L, null);
-        zv1Var.getMessagesController().y4(zv1Var.m6, "CONVERT_GIGAGROUP");
+    }
+
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cn.r(runnable);
+            this.W = null;
+        }
+        wt1 wt1Var = new wt1(this, (byte) 0);
+        this.W = wt1Var;
+        cn.g3(wt1Var);
+    }
+
+    @Override
+    public final void W() {
+        yx1 yx1Var = this.X;
+        yx1Var.pa = yx1Var.getNotificationCenter().p(yx1.de, yx1Var.pa, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cn.r(runnable);
+            this.W = null;
+        }
+        if (g41.a) {
+            tk4.b("chatItemAnimator disable notifications");
+        }
+        o1 o1Var = yx1Var.e0.getAdjustPanLayoutHelper().h;
+        cn.r(o1Var);
+        o1Var.run();
+        g02 g02Var = yx1Var.e0.P4;
+        cn.r(g02Var);
+        g02Var.run();
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cn.r(runnable);
+        }
+        wt1 wt1Var = new wt1(this, (byte) 1);
+        this.W = wt1Var;
+        cn.g3(wt1Var);
     }
 }

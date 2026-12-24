@@ -1,18 +1,18 @@
 package defpackage;
+public final class snd {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-import android.os.Process;
-public final class snd extends Thread {
-    @Override
-    public final void run() {
-        Process.setThreadPriority(19);
-        synchronized (this) {
-            while (true) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            }
-        }
+    public final defpackage.n93 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.snd.a():n93");
     }
 }

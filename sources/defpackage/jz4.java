@@ -1,205 +1,33 @@
 package defpackage;
-public final class jz4 {
-    public final iz4 a;
-    public final int[] b;
 
-    public jz4(iz4 iz4Var, int[] iArr) {
-        if (iArr.length != 0) {
-            this.a = iz4Var;
-            int length = iArr.length;
-            int i = 1;
-            if (length > 1 && iArr[0] == 0) {
-                while (i < length && iArr[i] == 0) {
-                    i++;
-                }
-                if (i == length) {
-                    this.b = new int[]{0};
-                    return;
-                }
-                int i2 = length - i;
-                int[] iArr2 = new int[i2];
-                this.b = iArr2;
-                System.arraycopy(iArr, i, iArr2, 0, i2);
-                return;
-            }
-            this.b = iArr;
-            return;
-        }
-        ze8.h();
-        throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class jz4 implements Parcelable {
+    public static final Parcelable.Creator<jz4> CREATOR = new g61((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public fg0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
+
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final jz4 a(jz4 jz4Var) {
-        iz4 iz4Var = jz4Var.a;
-        iz4 iz4Var2 = this.a;
-        if (iz4Var2.equals(iz4Var)) {
-            if (e()) {
-                return jz4Var;
-            }
-            if (jz4Var.e()) {
-                return this;
-            }
-            int[] iArr = jz4Var.b;
-            int[] iArr2 = this.b;
-            if (iArr2.length > iArr.length) {
-                iArr = iArr2;
-                iArr2 = iArr;
-            }
-            int[] iArr3 = new int[iArr.length];
-            int length = iArr.length - iArr2.length;
-            System.arraycopy(iArr, 0, iArr3, 0, length);
-            for (int i = length; i < iArr.length; i++) {
-                iArr3[i] = iArr2[i - length] ^ iArr[i];
-            }
-            return new jz4(iz4Var2, iArr3);
-        }
-        vi6.i("GenericGFPolys do not have same GenericGF field");
-        return null;
-    }
-
-    public final int b(int i) {
-        if (i == 0) {
-            return c(0);
-        }
-        int[] iArr = this.b;
-        if (i == 1) {
-            int i2 = 0;
-            for (int i3 : iArr) {
-                iz4 iz4Var = iz4.h;
-                i2 ^= i3;
-            }
-            return i2;
-        }
-        int i4 = iArr[0];
-        int length = iArr.length;
-        for (int i5 = 1; i5 < length; i5++) {
-            i4 = this.a.c(i, i4) ^ iArr[i5];
-        }
-        return i4;
-    }
-
-    public final int c(int i) {
-        int[] iArr = this.b;
-        return iArr[(iArr.length - 1) - i];
-    }
-
-    public final int d() {
-        return this.b.length - 1;
-    }
-
-    public final boolean e() {
-        if (this.b[0] != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final jz4 f(int i) {
-        iz4 iz4Var = this.a;
-        if (i == 0) {
-            return iz4Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = iz4Var.c(iArr[i2], i);
-        }
-        return new jz4(iz4Var, iArr2);
-    }
-
-    public final jz4 g(jz4 jz4Var) {
-        iz4 iz4Var = jz4Var.a;
-        iz4 iz4Var2 = this.a;
-        if (iz4Var2.equals(iz4Var)) {
-            if (!e() && !jz4Var.e()) {
-                int[] iArr = this.b;
-                int length = iArr.length;
-                int[] iArr2 = jz4Var.b;
-                int length2 = iArr2.length;
-                int[] iArr3 = new int[(length + length2) - 1];
-                for (int i = 0; i < length; i++) {
-                    int i2 = iArr[i];
-                    for (int i3 = 0; i3 < length2; i3++) {
-                        int i4 = i + i3;
-                        iArr3[i4] = iArr3[i4] ^ iz4Var2.c(i2, iArr2[i3]);
-                    }
-                }
-                return new jz4(iz4Var2, iArr3);
-            }
-            return iz4Var2.c;
-        }
-        vi6.i("GenericGFPolys do not have same GenericGF field");
-        return null;
-    }
-
-    public final jz4 h(int i, int i2) {
-        if (i >= 0) {
-            iz4 iz4Var = this.a;
-            if (i2 == 0) {
-                return iz4Var.c;
-            }
-            int[] iArr = this.b;
-            int length = iArr.length;
-            int[] iArr2 = new int[i + length];
-            for (int i3 = 0; i3 < length; i3++) {
-                iArr2[i3] = iz4Var.c(iArr[i3], i2);
-            }
-            return new jz4(iz4Var, iArr2);
-        }
-        ze8.h();
-        return null;
-    }
-
-    public final String toString() {
-        if (e()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(d() << 3);
-        for (int d = d(); d >= 0; d--) {
-            int c = c(d);
-            if (c != 0) {
-                if (c < 0) {
-                    if (d == d()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    c = -c;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
-                }
-                if (d == 0 || c != 1) {
-                    iz4 iz4Var = this.a;
-                    if (c != 0) {
-                        int i = iz4Var.b[c];
-                        if (i == 0) {
-                            sb.append('1');
-                        } else if (i == 1) {
-                            sb.append('a');
-                        } else {
-                            sb.append("a^");
-                            sb.append(i);
-                        }
-                    } else {
-                        iz4Var.getClass();
-                        ze8.h();
-                        return null;
-                    }
-                }
-                if (d != 0) {
-                    if (d == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(d);
-                    }
-                }
-            }
-        }
-        return sb.toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

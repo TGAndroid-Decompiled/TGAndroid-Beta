@@ -1,196 +1,151 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
 import android.widget.FrameLayout;
-public class gpc extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final jpc e;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_translateText;
+public final class gpc extends k11 {
+    public ImageView R1;
+    public FrameLayout S1;
+    public f81 T1;
+    public CharSequence U1;
+    public boolean V1;
+    public CharSequence W1;
+    public o04 X1;
+    public String Y1;
+    public String Z1;
+    public int a2;
+    public String[] b2;
+    public String[] c2;
+    public suc d2;
+    public boolean e2;
+    public int f2;
+    public int g2;
+    public int h2;
 
-    public gpc(jpc jpcVar, Context context) {
-        super(context);
-        this.e = jpcVar;
-        this.c = false;
+    @Override
+    public final to9 C0(uo9 uo9Var) {
+        suc sucVar = new suc(uo9Var, getContext(), this.a, 0, true, new yoc(this, (byte) 0), this.K0);
+        this.d2 = sucVar;
+        sucVar.r = false;
+        return sucVar;
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final CharSequence F0() {
+        return "Translate";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        boolean z;
-        boolean z2;
-        canvas.save();
-        jpc jpcVar = this.e;
-        Drawable drawable = jpcVar.m1;
-        RectF rectF = jpcVar.s1;
-        int M = bm.M(6.0f) + (jpcVar.t1 - jpcVar.r0);
-        int M2 = (jpcVar.t1 - jpcVar.r0) - bm.M(13.0f);
-        int M3 = bm.M(50.0f) + getMeasuredHeight();
-        int i4 = jpcVar.r0;
-        int i5 = bm.m;
-        int i6 = M2 + i5;
-        int i7 = M + i5;
-        int i8 = (M3 + i4) - i5;
-        float translationY = getTranslationY() + i4 + i6;
-        int i9 = bm.m;
-        boolean z3 = true;
-        if (translationY < (i9 << 1)) {
-            int min = (int) Math.min(i9, ((i - i6) - jpcVar.r0) - getTranslationY());
-            i6 -= min;
-            i8 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / bm.m);
+    public final void H0(float f) {
+        ImageView imageView = this.R1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(cn.V1(0.6f, 1.0f, f2));
+        imageView.setScaleY(cn.V1(0.6f, 1.0f, f2));
+    }
+
+    public final void U0(g76 g76Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = l8c.y8;
+        int i2 = l8c.z8;
+        c8 c8Var = new c8(1, this.K0, getContext(), false, false);
+        c8Var.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        c8Var.setText(str);
+        c8Var.setChecked(z);
+        c8Var.d(l8c.u0(i, this.K0), l8c.u0(i2, this.K0));
+        c8Var.setSelectorColor(l8c.q1(0.12f, l8c.u0(i, this.K0)));
+        c8Var.setOnClickListener(new p(g76Var, z, runnable, (byte) 1));
+        linearLayout.addView(c8Var, mgf.o(-1, -2));
+    }
+
+    public final void V0() {
+        if (this.f2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.f2, true);
+            this.f2 = -1;
+        }
+    }
+
+    public final void W0() {
+        String charSequence;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {this.U1};
+        tL_textWithEntities.entities = x57.e0(this.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
         } else {
-            f = 1.0f;
+            charSequence = charSequence2.toString();
         }
-        float translationY2 = getTranslationY() + jpcVar.r0 + i6;
-        float f2 = bm.m;
-        if (translationY2 < f2) {
-            i3 = (int) Math.min(f2, ((i2 - i6) - jpcVar.r0) - getTranslationY());
+        tL_textWithEntities.text = charSequence;
+        if (this.X1 != null) {
+            this.T1.setLoading(true);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) xo6.M0(2131748415, null));
+        spannableStringBuilder.setSpan(new go6(null, cn.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.W1 = spannableStringBuilder;
+        this.V1 = true;
+        TLMethod_messages_translateText tLMethod_messages_translateText = new TLMethod_messages_translateText();
+        tLMethod_messages_translateText.to_lang = this.Z1;
+        tLMethod_messages_translateText.flags |= 2;
+        tLMethod_messages_translateText.text.add(tL_textWithEntities);
+        int i = this.a2;
+        if (i != 1) {
+            tLMethod_messages_translateText.tone = this.b2[i];
+        }
+        this.f2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_messages_translateText, new oc((byte) 0), new yoc(this, (byte) 1));
+        this.d2.O(true);
+    }
+
+    @Override
+    public final void b0() {
+        super.b0();
+        ValueAnimator valueAnimator = this.Q0;
+        FrameLayout frameLayout = this.S1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
         } else {
-            i3 = 0;
+            frameLayout.setTranslationY(0.0f);
         }
-        drawable.setBounds(0, i6, getMeasuredWidth(), i8);
-        drawable.draw(canvas);
-        if (!jpcVar.I1) {
-            if (f != 1.0f) {
-                p0c.q0.setColor(jpcVar.v1);
-                rectF.set(jpcVar.s0, jpcVar.r0 + i6, getMeasuredWidth() - jpcVar.s0, bm.M(24.0f) + jpcVar.r0 + i6);
-                canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, p0c.q0);
-            }
-            int M4 = bm.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i7, (getMeasuredWidth() + M4) / 2, bm.M(4.0f) + i7);
-            p0c.q0.setColor(p0c.v0(null, jpcVar.y1, false));
-            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
-        }
-        if (i3 > 0) {
-            p0c.q0.setColor(jpcVar.v1);
-        }
-        if (i3 > bm.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (bm.B(p0c.u0(p0c.b5, jpcVar.H0)) > 0.721f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (bm.B(p0c.s(p0c.u0(p0c.m8, jpcVar.H0), 855638016)) <= 0.721f) {
-                z3 = false;
-            }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            bm.r3(jpcVar.getWindow(), z2);
-        }
-        canvas.restore();
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            jpc jpcVar = this.e;
-            if (y < jpcVar.t1) {
-                jpcVar.dismiss();
-                return true;
+    public final void l0() {
+        FrameLayout frameLayout = this.S1;
+        try {
+            super.l0();
+            int u0 = l8c.u0(l8c.U6, this.K0);
+            if (u0 != this.h2) {
+                this.h2 = u0;
+                o0(u0);
             }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.H0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        jpc jpcVar = this.e;
-        r6a r6aVar = jpcVar.j1;
-        int i3 = jpcVar.s0;
-        setPadding(i3, bm.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (jpcVar.d) {
-            M = bm.M(8.0f);
-            jpcVar.n0(false);
-            int i4 = jpcVar.t1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new wlb(this, (byte) 18));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(kb.w);
-                this.a.addListener(new eeb(this, (byte) 22));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
+            if (frameLayout != null && (frameLayout.getBackground() instanceof GradientDrawable) && u0 != this.g2) {
+                this.g2 = u0;
+                ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{l8c.q1(0.0f, u0), u0, u0});
             }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + bm.M(8.0f);
-            jpcVar.p0 = true;
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        if (r6aVar.getPaddingTop() != M) {
-            this.c = true;
-            r6aVar.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.I && super.onTouchEvent(motionEvent)) {
-            return true;
+    public final void show() {
+        f81 f81Var = this.T1;
+        super.show();
+        g11 g11Var = this.n1;
+        if (g11Var != null) {
+            g11Var.setTitle("Translate");
         }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
+        this.d2.O(false);
+        W0();
+        if (this.X1 != null) {
+            f81Var.setText("Use This Translation");
+            f81Var.setOnClickListener(new xoc(this, (byte) 3));
         }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
     }
 }

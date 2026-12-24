@@ -1,21 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class w00 extends FrameLayout {
-    public final float a;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class w00 implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public w00(Context context, float f) {
-        super(context);
-        this.a = f;
+    public w00() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
+    }
+
+    public final int c(String str) {
+        if (str != null) {
+            for (int i = 0; i < this.a; i++) {
+                if (str.equals(this.b[i])) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        wo6.j("Object must not be null");
+        return 0;
+    }
+
+    public final Object clone() {
+        try {
+            w00 w00Var = (w00) super.clone();
+            w00Var.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return w00Var;
+        } catch (CloneNotSupportedException e) {
+            w5c.m(e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && w00.class == obj.getClass()) {
+            w00 w00Var = (w00) obj;
+            if (this.a == w00Var.a && Arrays.equals(this.b, w00Var.b)) {
+                return Arrays.equals(this.c, w00Var.c);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final Iterator iterator() {
+        return new v2(this);
     }
 }

@@ -1,19 +1,46 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hgc extends qgc {
-    public final ko1 P1;
-
-    public hgc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, ko1 ko1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = ko1Var;
+public enum hgc extends rhc {
+    public hgc() {
+        super("AttributeValue_singleQuoted", 38);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final void c(bfc bfcVar, on1 on1Var) {
+        String g = on1Var.g(rhc.I0);
+        int length = g.length();
+        wec wecVar = bfcVar.i;
+        if (length > 0) {
+            wecVar.w(g);
+        } else {
+            wecVar.j = true;
+        }
+        char d = on1Var.d();
+        if (d != 0) {
+            if (d != 65535) {
+                if (d != '&') {
+                    if (d != '\'') {
+                        bfcVar.i.v(d);
+                        return;
+                    } else {
+                        bfcVar.c = rhc.h0;
+                        return;
+                    }
+                }
+                int[] c = bfcVar.c('\'', true);
+                wec wecVar2 = bfcVar.i;
+                if (c != null) {
+                    wecVar2.x(c);
+                    return;
+                } else {
+                    wecVar2.v('&');
+                    return;
+                }
+            }
+            bfcVar.l(this);
+            bfcVar.c = rhc.a;
+            return;
+        }
+        bfcVar.m(this);
+        bfcVar.i.v((char) 65533);
     }
 }

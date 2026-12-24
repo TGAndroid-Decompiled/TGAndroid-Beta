@@ -1,29 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gc7 extends fc7 {
-    public final byte B3;
-    public final jc7 C3;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class gc7 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public gc7(jc7 jc7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.C3 = jc7Var;
-        this.B3 = i2;
+    public gc7(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void o0(TLRPC.User user) {
-        super.o0(user);
-        if (this.B3 == 2) {
-            this.C3.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final boolean z5() {
-        if (this.C3.k) {
+        if (!(obj instanceof gc7)) {
             return false;
         }
-        return super.z5();
+        gc7 gc7Var = (gc7) obj;
+        int i = gc7Var.c;
+        String str = gc7Var.a;
+        int i2 = gc7Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

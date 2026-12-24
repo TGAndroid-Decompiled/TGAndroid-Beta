@@ -1,14 +1,17 @@
 package defpackage;
+public final class ive implements y68 {
+    public static final ive a = new Object();
 
-import java.util.concurrent.Executor;
-public final class ive {
-    public static final ive d = new ive(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public ive c;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+    }
 
-    public ive(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

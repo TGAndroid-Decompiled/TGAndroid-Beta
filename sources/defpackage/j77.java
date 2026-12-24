@@ -1,16 +1,22 @@
 package defpackage;
+public interface j77 extends zqa {
+    long b(long j);
 
-import java.io.IOException;
-public interface j77 {
-    void O(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, int i2);
+    long d(ne4[] ne4VarArr, boolean[] zArr, cba[] cbaVarArr, boolean[] zArr2, long j);
 
-    void j(int i, f77 f77Var, t07 t07Var);
+    void e();
 
-    void k(int i, f77 f77Var, t07 t07Var);
+    long i(long j, jha jhaVar);
 
-    void s(int i, f77 f77Var, qh6 qh6Var, t07 t07Var);
+    void k();
 
-    void u(int i, f77 f77Var, qh6 qh6Var, t07 t07Var);
+    long m(long j);
 
-    void w(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, IOException iOException, boolean z);
+    void n(long j);
+
+    long p();
+
+    void q(i77 i77Var, long j);
+
+    smc s();
 }

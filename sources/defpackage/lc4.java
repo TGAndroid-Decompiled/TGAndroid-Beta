@@ -1,25 +1,16 @@
 package defpackage;
+public enum lc4 implements j68 {
+    EVENT_TYPE_UNKNOWN(0),
+    SESSION_START(1);
+    
+    public final boolean a;
 
-import android.text.TextUtils;
-public final class lc4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lc4) {
-            lc4 lc4Var = (lc4) obj;
-            if (this.a == lc4Var.a && this.b == lc4Var.b && this.d == lc4Var.d && TextUtils.equals(this.c, lc4Var.c)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    lc4(int i) {
+        this.a = i;
     }
 
-    public final int hashCode() {
-        int i = this.b * 7;
-        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    @Override
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

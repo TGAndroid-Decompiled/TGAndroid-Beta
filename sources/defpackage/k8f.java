@@ -1,9 +1,17 @@
 package defpackage;
-public final class k8f {
-    public Long a;
-    public Long b;
-    public Long c;
-    public Long d;
-    public Long e;
-    public Long f;
+public final class k8f implements y68 {
+    public static final k8f a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

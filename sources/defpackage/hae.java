@@ -1,49 +1,46 @@
 package defpackage;
+public final class hae extends oae {
+    public final transient int r;
+    public final transient int s;
+    public final oae w;
 
-import android.view.View;
-public abstract class hae {
-    public static fc7 a(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getMessageObject();
-        }
-        if (view instanceof im1) {
-            return ((im1) view).getMessageObject();
-        }
-        return null;
+    public hae(oae oaeVar, int i, int i2) {
+        super((byte) 4);
+        this.w = oaeVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static fc7 b(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getPrimaryMessageObject();
-        }
-        if (view instanceof im1) {
-            return ((im1) view).getMessageObject();
-        }
-        return null;
+    @Override
+    public final Object get(int i) {
+        vtf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public static boolean c(View view) {
-        if (!(view instanceof yd2) && !(view instanceof im1)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    public static boolean d(View view) {
-        if (view instanceof yd2) {
-            if (((yd2) view).getCurrentMessagesGroup() == null) {
-                return true;
-            }
-            return false;
-        }
-        return view instanceof im1;
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    public static void e(View view, boolean z) {
-        if (view instanceof yd2) {
-            ((yd2) view).setShowTopic(z);
-        } else if (view instanceof im1) {
-            ((im1) view).setShowTopic(z);
-        }
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final oae subList(int i, int i2) {
+        vtf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

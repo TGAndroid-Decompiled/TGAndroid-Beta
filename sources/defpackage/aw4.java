@@ -1,4 +1,7 @@
 package defpackage;
-public interface aw4 extends pw4 {
-    Object invoke(Object obj);
+public abstract class aw4 extends t2 implements o2 {
+    @Override
+    public final boolean isCancelled() {
+        return this.a instanceof h2;
+    }
 }

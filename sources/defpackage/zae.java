@@ -1,14 +1,17 @@
 package defpackage;
+public final class zae implements y68 {
+    public static final zae a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class zae {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new ClassCastException();
     }
 }

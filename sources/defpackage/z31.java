@@ -1,135 +1,146 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class z31 extends v21 implements h0c {
-    public final k0c a;
-    public Runnable b;
-    public Runnable c;
-    public b41 d;
-    public final TextView e;
-    public boolean f;
-    public final Drawable h;
-    public final Drawable n;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class z31 implements zbd {
+    public Object a = c41.p;
+    public zd1 b;
+    public final a41 c;
 
-    public z31(k0c k0cVar, Context context, boolean z, boolean z2) {
-        super(context);
-        int v0;
-        float f;
-        float f2;
-        this.a = k0cVar;
-        int i = p0c.pj;
-        if (k0cVar != null) {
-            v0 = k0cVar.h(i);
-        } else {
-            v0 = p0c.v0(null, i, false);
-        }
-        if (z) {
-            TextView textView = new TextView(context);
-            this.e = textView;
-            textView.setBackground(p0c.d0((v0 & 16777215) | 419430400, 7, -1));
-            this.h = textView.getBackground();
-            xu2.r(textView, 1, 14.0f);
-            vu8.y(textView, i, k0cVar, null, 2131743362);
-            textView.setGravity(16);
-            if (z2) {
-                f = 34.0f;
-            } else {
-                f = 12.0f;
-            }
-            if (wi6.a0) {
-                f2 = 12.0f;
-            } else {
-                f2 = f;
-                f = 12.0f;
-            }
-            ghf.a(textView, f2, 8.0f, f, 8.0f);
-            addView(textView, o6f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        if (z2) {
-            ImageView imageView = new ImageView(getContext());
-            imageView.setImageResource(2131231006);
-            r1c.s(imageView, i, k0cVar, PorterDuff.Mode.MULTIPLY);
-            if (!z) {
-                imageView.setBackground(p0c.d0((v0 & 16777215) | 419430400, 1, -1));
-                this.n = imageView.getBackground();
-            }
-            ghf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, o6f.h(56.0f, 48.0f, 16));
-        }
-        setOnClickListener(new k1(this, (byte) 25));
+    public z31(a41 a41Var) {
+        this.c = a41Var;
     }
 
     @Override
-    public final void c() {
-        this.d = null;
-        Runnable runnable = this.c;
-        if (runnable != null && !this.f) {
-            runnable.run();
+    public final void a(rha rhaVar, int i) {
+        zd1 zd1Var = this.b;
+        if (zd1Var != null) {
+            zd1Var.a(rhaVar, i);
         }
     }
 
-    @Override
-    public final void d(b41 b41Var) {
-        this.d = b41Var;
-    }
-
-    public final void e(String str) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setText(str);
+    public final Object b(y13 y13Var) {
+        wm1 wm1Var;
+        wm1 wm1Var2;
+        Object obj = this.a;
+        boolean z = true;
+        if (obj == c41.p || obj == c41.l) {
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = a41.f;
+            a41 a41Var = this.c;
+            wm1 wm1Var3 = (wm1) atomicReferenceFieldUpdater.get(a41Var);
+            while (true) {
+                if (a41Var.s()) {
+                    this.a = c41.l;
+                    Throwable k = a41Var.k();
+                    if (k == null) {
+                        z = false;
+                    } else {
+                        int i = w9b.a;
+                        throw k;
+                    }
+                } else {
+                    long andIncrement = a41.c.getAndIncrement(a41Var);
+                    long j = c41.b;
+                    long j2 = andIncrement / j;
+                    int i2 = (int) (andIncrement % j);
+                    if (wm1Var3.d != j2) {
+                        wm1 h = a41Var.h(j2, wm1Var3);
+                        if (h != null) {
+                            wm1Var = h;
+                        } else {
+                            continue;
+                        }
+                    } else {
+                        wm1Var = wm1Var3;
+                    }
+                    Object C = a41Var.C(wm1Var, i2, andIncrement, null);
+                    e36 e36Var = c41.m;
+                    if (C != e36Var) {
+                        e36 e36Var2 = c41.o;
+                        if (C == e36Var2) {
+                            if (andIncrement < a41Var.o()) {
+                                wm1Var.b();
+                            }
+                            wm1Var3 = wm1Var;
+                        } else if (C == c41.n) {
+                            zd1 a = tje.a(jef.a(y13Var));
+                            try {
+                                this.b = a;
+                                Object C2 = a41Var.C(wm1Var, i2, andIncrement, this);
+                                if (C2 == e36Var) {
+                                    a(wm1Var, i2);
+                                } else {
+                                    if (C2 == e36Var2) {
+                                        if (andIncrement < a41Var.o()) {
+                                            wm1Var.b();
+                                        }
+                                        wm1 wm1Var4 = (wm1) a41.f.get(a41Var);
+                                        while (true) {
+                                            if (a41Var.s()) {
+                                                zd1 zd1Var = this.b;
+                                                zd1Var.getClass();
+                                                this.b = null;
+                                                this.a = c41.l;
+                                                Throwable k2 = a41Var.k();
+                                                if (k2 == null) {
+                                                    zd1Var.resumeWith(Boolean.FALSE);
+                                                } else {
+                                                    zd1Var.resumeWith(new tv9(k2));
+                                                }
+                                            } else {
+                                                long andIncrement2 = a41.c.getAndIncrement(a41Var);
+                                                long j3 = c41.b;
+                                                long j4 = andIncrement2 / j3;
+                                                int i3 = (int) (andIncrement2 % j3);
+                                                if (wm1Var4.d != j4) {
+                                                    wm1 h2 = a41Var.h(j4, wm1Var4);
+                                                    if (h2 != null) {
+                                                        wm1Var2 = h2;
+                                                    } else {
+                                                        continue;
+                                                    }
+                                                } else {
+                                                    wm1Var2 = wm1Var4;
+                                                }
+                                                C2 = a41Var.C(wm1Var2, i3, andIncrement2, this);
+                                                rha rhaVar = wm1Var2;
+                                                if (C2 == c41.m) {
+                                                    a(rhaVar, i3);
+                                                    break;
+                                                } else if (C2 == c41.o) {
+                                                    if (andIncrement2 < a41Var.o()) {
+                                                        rhaVar.b();
+                                                    }
+                                                    wm1Var4 = rhaVar;
+                                                } else if (C2 != c41.n) {
+                                                    rhaVar.b();
+                                                } else {
+                                                    throw new IllegalStateException("unexpected");
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        wm1Var.b();
+                                    }
+                                    this.a = C2;
+                                    this.b = null;
+                                    a.A(Boolean.TRUE, null);
+                                }
+                                return a.q();
+                            } catch (Throwable th) {
+                                a.z();
+                                throw th;
+                            }
+                        } else {
+                            wm1Var.b();
+                            this.a = C;
+                        }
+                    } else {
+                        w5c.h("unreachable");
+                        return null;
+                    }
+                }
+            }
         }
-    }
-
-    public final void f() {
-        if (this.d != null) {
-            this.f = true;
-            Runnable runnable = this.b;
-            if (runnable != null) {
-                runnable.run();
-            }
-            b41 b41Var = this.d;
-            if (b41Var != null) {
-                b41Var.b();
-            }
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        int v0;
-        Drawable drawable;
-        try {
-            int i = p0c.pj;
-            k0c k0cVar = this.a;
-            if (k0cVar != null) {
-                v0 = k0cVar.h(i);
-            } else {
-                v0 = p0c.v0(null, i, false);
-            }
-            int i2 = (v0 & 16777215) | 419430400;
-            TextView textView = this.e;
-            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                p0c.F1(drawable, i2, true);
-            }
-            Drawable drawable2 = this.n;
-            if (drawable2 != null) {
-                p0c.F1(drawable2, i2, true);
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public z31(k0c k0cVar, Context context, boolean z) {
-        this(k0cVar, context, z, !z);
+        return Boolean.valueOf(z);
     }
 }

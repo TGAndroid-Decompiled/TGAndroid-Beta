@@ -1,79 +1,69 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class dv1 extends tpa {
-    public final fc7 Q2;
-    public final jv1 R2;
+public final class dv1 extends bm9 {
+    public final int[] q1;
+    public ValueAnimator r1;
+    public boolean s1;
+    public final yx1 t1;
 
-    public dv1(jv1 jv1Var, Activity activity, zv1 zv1Var, ArrayList arrayList, boolean z, boolean z2, k0c k0cVar, boolean z3, fc7 fc7Var) {
-        super(activity, zv1Var, arrayList, null, null, z, null, null, false, false, z2, null, k0cVar);
-        this.R2 = jv1Var;
-        this.Q2 = fc7Var;
-        this.R1 = z3;
+    public dv1(yx1 yx1Var, yx1 yx1Var2, Activity activity, int i, h8c h8cVar) {
+        super(3, i, h8cVar, activity, yx1Var2);
+        this.t1 = yx1Var;
+        this.q1 = new int[2];
+        this.s1 = true;
     }
 
     @Override
-    public final void E() {
-        int i;
-        zv1 zv1Var = this.R2.a;
-        Activity parentActivity = zv1Var.getParentActivity();
-        i = ((e) zv1Var).classGuid;
-        bm.Z2(parentActivity, i);
-        super.E();
-        if (zv1Var.b0.getVisibility() == 0) {
-            zv1Var.fragmentView.requestLayout();
-        }
-    }
-
-    @Override
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int i2;
-        zv1 zv1Var = this.R2.a;
-        int i3 = zv1.Sd;
-        zv1Var.h6();
-        if (zv1Var.O3 != null && z) {
-            if (kp6Var.m() == 1) {
-                if (((TLRPC.Dialog) kp6Var.n(0)).id == zv1Var.getUserConfig().e()) {
-                    i2 = i;
-                    if (j41.b0(zv1Var).h0(i2, ((TLRPC.Dialog) kp6Var.n(0)).id)) {
-                        return;
-                    }
-                } else {
-                    i2 = i;
-                }
-                zv1Var.O3.k(((TLRPC.Dialog) kp6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.t1).actionBar;
+        t7 i6 = aVar.u(null).i(28);
+        if (i6 != null) {
+            int[] iArr = this.q1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            i6.getLocationInWindow(iArr);
+            float width2 = (i6.getWidth() / 2.0f) + iArr[0];
+            int M = cn.M(20.0f);
+            boolean z2 = xo6.a0;
+            if (z2) {
+                i5 = -1;
+            } else {
+                i5 = 1;
             }
-            zv1Var.O3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(kp6Var.m()), null, null);
+            float f = width2 + (M * i5);
+            boolean z3 = this.s1;
+            if (z2) {
+                q(!z3, f - x);
+            } else {
+                q(!z3, f - width);
+            }
+            this.s1 = false;
         }
     }
 
-    @Override
-    public final void I0(View view) {
-        rnb rnbVar;
-        zv1 zv1Var = this.R2.a;
-        ac7 ac7Var = null;
-        if (view instanceof wpa) {
-            rnbVar = tnb.b((wpa) view);
-        } else {
-            rnbVar = null;
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.r1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r1 = null;
         }
-        ArrayList arrayList = new ArrayList();
-        fc7 fc7Var = this.Q2;
-        if (fc7Var.g1() != 0) {
-            ac7Var = (ac7) zv1Var.Q6.f(fc7Var.g1());
+        if (!z) {
+            setBubbleOffset(f);
+            return;
         }
-        if (ac7Var != null) {
-            arrayList.addAll(ac7Var.d);
-        } else {
-            arrayList.add(fc7Var);
-        }
-        xnb D = xnb.D(zv1Var.getParentActivity(), this.a);
-        D.S = new yu1(this, D, view, (byte) 0);
-        D.U(rnbVar, hkb.x(arrayList));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.Y0, f);
+        this.r1 = ofFloat;
+        ofFloat.addUpdateListener(new cv1(this, (byte) 0));
+        this.r1.setInterpolator(m93.h);
+        this.r1.setDuration(420L);
+        this.r1.start();
     }
 }

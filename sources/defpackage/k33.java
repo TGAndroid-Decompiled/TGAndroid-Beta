@@ -1,25 +1,41 @@
 package defpackage;
-public final class k33 extends l33 {
-    public k33(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
-        }
+
+import android.view.View;
+import android.view.WindowInsets;
+public final class k33 implements pz4, x78 {
+    public final p33 a;
+
+    public k33(p33 p33Var) {
+        this.a = p33Var;
     }
 
-    public k33(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
+    @Override
+    public final rqd A1(View view, rqd rqdVar) {
+        boolean z;
+        WindowInsets g = rqdVar.g();
+        p33 p33Var = this.a;
+        p33Var.m0(g);
+        fp0 fp0Var = p33Var.S1;
+        if (rqdVar.a.f(8).d > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        vi6.i("type must not be empty");
-        throw null;
+        fp0Var.a(z, true);
+        return rqd.b;
+    }
+
+    @Override
+    public final void a(int i) {
+        int min = Math.min(i, cn.M(144.0f));
+        if (i > 0) {
+            min -= cn.M(8.0f);
+        }
+        p33 p33Var = this.a;
+        if (p33Var.f2 != min) {
+            p33Var.f2 = min;
+            p33Var.R1.a(min);
+            p33Var.b2.postOnAnimation(new mg2(p33Var, (byte) 21));
+        }
     }
 }

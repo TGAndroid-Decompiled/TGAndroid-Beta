@@ -1,116 +1,191 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.animation.ObjectAnimator;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class zr0 extends Drawable implements jz {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public final Drawable f;
-    public int h;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+public abstract class zr0 extends FrameLayout {
+    public ObjectAnimator a;
+    public gi9 b;
+    public ew c;
+    public Paint d;
+    public float e;
+    public boolean f;
+    public float h;
+    public boolean n;
+    public io0 r;
 
-    public zr0(Context context, TLRPC.User user, TLRPC.User user2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.e = imageReceiver2;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-1);
-        Drawable mutate = context.getResources().getDrawable(2131231134).mutate();
-        this.f = mutate;
-        int v0 = p0c.v0(null, p0c.F5, false);
-        this.h = v0;
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        ad0 ad0Var = new ad0((k0c) null);
-        ad0Var.q(user);
-        imageReceiver.S(user, ad0Var, null);
-        imageReceiver.o0(bm.M(25.0f));
-        ad0 ad0Var2 = new ad0((k0c) null);
-        ad0Var2.q(user2);
-        imageReceiver2.S(user2, ad0Var2, null);
-        imageReceiver2.o0(bm.M(25.0f));
-    }
-
-    @Override
-    public final void a(fd9 fd9Var) {
-        this.e.n0(fd9Var);
-        this.d.n0(fd9Var);
-    }
-
-    @Override
-    public final void b(ImageReceiver imageReceiver) {
-        this.d.J();
-        this.e.J();
-    }
-
-    @Override
-    public final void c(ImageReceiver imageReceiver) {
-        this.d.H();
-        this.e.H();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = p0c.F5;
-        int v0 = p0c.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        float M = bm.M(136.0f) / 2.0f;
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.g0(bounds.centerX() - M, bounds.centerY() - bm.M(25.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.g(canvas);
-        float centerX = (bounds.centerX() - M) + bm.M(41.0f);
-        float M2 = bm.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M2, bm.M(14.0f), paint);
-        canvas.drawCircle(centerX, M2, bm.M(12.0f), this.c);
-        int v02 = p0c.v0(null, i, false);
-        int i2 = this.h;
-        Drawable drawable = this.f;
-        if (v02 != i2) {
-            this.h = v02;
-            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    public final void a() {
+        ObjectAnimator objectAnimator = this.a;
+        if (objectAnimator != null) {
+            objectAnimator.removeAllListeners();
+            this.a.cancel();
+            this.a = null;
         }
-        drawable.setBounds((int) (centerX - bm.M(9.0f)), (int) (M2 - bm.M(9.0f)), (int) (centerX + bm.M(9.0f)), (int) (M2 + bm.M(9.0f)));
-        drawable.draw(canvas);
-        int centerX2 = bounds.centerX();
-        Paint paint2 = this.a;
-        canvas.drawLine(bounds.centerX() - bm.M(3.33f), bounds.centerY() - bm.M(7.0f), bm.M(3.33f) + centerX2, bounds.centerY(), paint2);
-        canvas.drawLine(bounds.centerX() - bm.M(3.33f), bm.M(7.0f) + bounds.centerY(), bm.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.g0((bounds.centerX() + M) - bm.M(50.0f), bounds.centerY() - bm.M(25.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver2.g(canvas);
+    }
+
+    public final void b() {
+        ew ewVar = this.c;
+        io0 io0Var = this.r;
+        if (io0Var != null) {
+            io0Var.setBounds(0, ((int) this.h) - cn.M(25.0f), getMeasuredWidth(), cn.M(5.0f) + getMeasuredHeight());
+            ewVar.invalidateOutline();
+            ewVar.invalidate();
+        }
+    }
+
+    public final void c() {
+        if (!this.f) {
+            this.f = true;
+            a();
+            ew ewVar = this.c;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ewVar, FrameLayout.TRANSLATION_Y, ewVar.getTranslationY(), (getMeasuredHeight() - this.h) + cn.M(40.0f));
+            this.a = ofFloat;
+            ofFloat.addListener(new g0(this, (byte) 27));
+            this.a.setDuration(150L);
+            this.a.setInterpolator(m93.f);
+            this.a.start();
+            ds0 ds0Var = ((u02) this).w.p0;
+            if (ds0Var != null) {
+                ds0Var.setOpened(false);
+            }
+        }
+    }
+
+    public final void d(boolean z) {
+        if (this.f) {
+            return;
+        }
+        ew ewVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ewVar, FrameLayout.TRANSLATION_Y, ewVar.getTranslationY(), 0.0f);
+        this.a = ofFloat;
+        if (z) {
+            ofFloat.setDuration(320L);
+            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+        } else {
+            ofFloat.setDuration(150L);
+            this.a.setInterpolator(m93.f);
+        }
+        this.a.start();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - cn.M(24.0f)) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public uo9 getListView() {
+        return this.c;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public int getNestedScrollAxes() {
+        return this.b.b();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onMeasure(int i, int i2) {
+        ew ewVar = this.c;
+        super.onMeasure(i, i2);
+        if (this.n && !this.f) {
+            ewVar.setTranslationY(cn.M(16.0f) + (ewVar.getMeasuredHeight() - ewVar.getPaddingTop()));
+            d(true);
+            this.n = false;
+        }
+        b();
+    }
+
+    @Override
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        ew ewVar = this.c;
+        if (!this.f) {
+            a();
+            float translationY = ewVar.getTranslationY();
+            float f = 0.0f;
+            if (translationY > 0.0f && i2 > 0) {
+                float f2 = translationY - i2;
+                iArr[1] = i2;
+                if (f2 >= 0.0f) {
+                    f = f2;
+                }
+                ewVar.setTranslationY(f);
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        ew ewVar = this.c;
+        if (!this.f) {
+            a();
+            if (i4 != 0) {
+                float translationY = ewVar.getTranslationY() - i4;
+                if (translationY < 0.0f) {
+                    translationY = 0.0f;
+                }
+                ewVar.setTranslationY(translationY);
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.b.b = i;
+        if (this.f) {
+            return;
+        }
+        a();
+    }
+
+    @Override
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        if (!this.f && i == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onStopNestedScroll(View view) {
+        this.b.b = 0;
+        boolean z = this.f;
+        if (z || z) {
+            return;
+        }
+        if (this.c.getTranslationY() > cn.M(16.0f)) {
+            c();
+        } else {
+            d(false);
+        }
+    }
+
+    public void setBackgroundDrawable(io0 io0Var) {
+        this.r = io0Var;
+        io0Var.s(cn.M(22.0f));
+        this.r.r(cn.M(5.0f));
+        ew ewVar = this.c;
+        co0 co0Var = io0Var.W;
+        if (co0Var == null) {
+            co0Var = new co0(io0Var, (byte) 0);
+            io0Var.W = co0Var;
+        }
+        ewVar.setOutlineProvider(co0Var);
     }
 }

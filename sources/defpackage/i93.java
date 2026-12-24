@@ -1,20 +1,28 @@
 package defpackage;
-public enum i93 implements wz7 {
-    COLLECTION_UNKNOWN(0),
-    COLLECTION_SDK_NOT_INSTALLED(1),
-    COLLECTION_ENABLED(2),
-    COLLECTION_DISABLED(3),
-    COLLECTION_DISABLED_REMOTE(4),
-    COLLECTION_SAMPLED(5);
-    
-    public final byte a;
 
-    i93(int i) {
-        this.a = i;
-    }
+import android.media.MediaCodec;
+import android.os.Build;
+public final class i93 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final h93 j;
 
-    @Override
-    public final int a() {
-        return this.a;
+    public i93() {
+        h93 h93Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            h93Var = new h93(cryptoInfo);
+        } else {
+            h93Var = null;
+        }
+        this.j = h93Var;
     }
 }

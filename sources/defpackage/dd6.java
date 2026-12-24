@@ -1,57 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class dd6 implements vpc {
+public final class dd6 implements Runnable {
     public final byte a;
-    public final jd6 b;
-    public final String c;
+    public final pc6 b;
 
-    public dd6(jd6 jd6Var, String str, byte b) {
+    public dd6(pc6 pc6Var, byte b) {
         this.a = b;
-        this.b = jd6Var;
-        this.c = str;
+        this.b = pc6Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        String str = this.c;
-        jd6 jd6Var = this.b;
+        pc6 pc6Var = this.b;
         switch (b) {
             case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                jd6Var.c();
-                if (passkeys != null) {
-                    jd6Var.v(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        jd6Var.y("addPasskeyRow");
-                        return;
-                    }
+                String str = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
+                    return;
+                } catch (Exception e) {
+                    tk4.g(e, true);
                     return;
                 }
-                return;
+            case 1:
+                String str2 = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
+                    return;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
             default:
-                kb5 kb5Var = (kb5) obj;
-                String str2 = (String) obj2;
-                jd6Var.c();
-                if (kb5Var == null) {
-                    if (str2 == null) {
-                        str2 = wi6.M0(2131742379, null);
-                    }
-                    j41.c0(str2);
+                String str3 = LaunchActivity.J1;
+                try {
+                    pc6Var.run();
+                    return;
+                } catch (Exception e3) {
+                    tk4.g(e3, true);
                     return;
                 }
-                e T = LaunchActivity.T();
-                if (T != null && T.getContext() != null) {
-                    pb5.D(T.getContext(), jd6Var.b, kb5Var, null, T.getResourceProvider(), null, new cd6(jd6Var, str, (byte) 3));
-                    return;
-                }
-                return;
         }
     }
 }

@@ -1,26 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class qs3 extends ReplacementSpan {
-    public int b;
-    public final Paint a = new Paint(1);
-    public float c = 3.0f;
-    public float d = 3.0f;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class qs3 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final pnc c;
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        if (color != 0) {
-            paint2.setColor(paint.getColor());
-        }
-        canvas.drawCircle(f + (bm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, bm.O(this.d) / 2.0f, paint2);
+    public qs3(boolean[] zArr, pnc pncVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = pncVar;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.c);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                boolean[] zArr = this.b;
+                pnc pncVar = this.c;
+                ft3[] ft3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    pncVar.a(null, null, true);
+                    return;
+                }
+                return;
+            case 1:
+                boolean[] zArr2 = this.b;
+                pnc pncVar2 = this.c;
+                ft3[] ft3VarArr2 = DictationAsr.a;
+                if (!zArr2[0]) {
+                    pncVar2.a(null, null, true);
+                    return;
+                }
+                return;
+            case 2:
+                boolean[] zArr3 = this.b;
+                pnc pncVar3 = this.c;
+                ft3[] ft3VarArr3 = DictationAsr.a;
+                if (!zArr3[0]) {
+                    pncVar3.a(null, null, true);
+                    return;
+                }
+                return;
+            default:
+                boolean[] zArr4 = this.b;
+                pnc pncVar4 = this.c;
+                ft3[] ft3VarArr4 = DictationAsr.a;
+                if (!zArr4[0]) {
+                    pncVar4.a(null, null, true);
+                    return;
+                }
+                return;
+        }
     }
 }

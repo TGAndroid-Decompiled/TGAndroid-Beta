@@ -1,23 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class rc1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class rc1 implements VideoSink {
+    public final byte a;
+    public final ViewGroup b;
 
-    public rc1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public rc1(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                if (SystemClock.elapsedRealtime() - ((sc1) this.b).r > 1000) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ((sc1) this.b).r = SystemClock.elapsedRealtime();
+                ((sc1) this.b).s = videoFrame.getRotatedWidth();
+                ((sc1) this.b).w = videoFrame.getRotatedHeight();
+                ((sc1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((sc1) this.b).x) {
+                    ((sc1) this.b).x = true;
+                    cn.g3(((sc1) this.b).y);
+                    return;
+                }
+                return;
+            default:
+                ((on5) this.b).s = SystemClock.elapsedRealtime();
+                ((on5) this.b).w = videoFrame.getRotatedWidth();
+                ((on5) this.b).x = videoFrame.getRotatedHeight();
+                r9d r9dVar = ((on5) this.b).c;
+                if (r9dVar != null) {
+                    r9dVar.d.onFrame(videoFrame);
+                    return;
+                }
+                return;
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

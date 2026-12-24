@@ -1,34 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class k8a implements Runnable {
-    public final byte a;
-    public final q8a b;
-    public final TLRPC.EncryptedChat c;
+import android.view.Surface;
+public final class k8a implements r9a {
+    public final l8a a;
+    public final r9a b;
 
-    public k8a(q8a q8aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = q8aVar;
-        this.c = encryptedChat;
+    public k8a(l8a l8aVar, r9a r9aVar) {
+        this.a = l8aVar;
+        this.b = r9aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        q8a q8aVar = this.b;
-        switch (b) {
-            case 0:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                q8aVar.w(encryptedChat, null);
-                return;
-            case 1:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                q8aVar.w(encryptedChat, null);
-                return;
-            default:
-                q8aVar.getNotificationCenter().k(38, encryptedChat);
-                return;
+    public final void a(int i, int i2) {
+        if (this.a.Z != i || this.a.a0 != i2) {
+            this.a.Z = i;
+            this.a.a0 = i2;
+            cn.g3(new hy9(this, (byte) 14));
         }
+        this.b.a(i, i2);
+    }
+
+    @Override
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

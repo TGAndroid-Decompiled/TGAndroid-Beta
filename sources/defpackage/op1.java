@@ -1,17 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 public final class op1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final long b;
     public final Object c;
     public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public op1(vpc vpcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
-        this.a = (byte) 26;
-        this.b = vpcVar;
-        this.d = updates;
-        this.c = tL_error;
+    public op1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
     }
 
     @Override
@@ -19,10 +25,13 @@ public final class op1 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.op1.run():void");
     }
 
-    public op1(Object obj, Object obj2, Object obj3, byte b) {
+    public op1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = tLObject;
+        this.h = obj4;
+        this.b = j;
     }
 }

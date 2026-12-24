@@ -1,204 +1,29 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.SpannedString;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class c73 {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final String F;
-    public static final String G;
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String K;
-    public static final String L;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public final CharSequence a;
-    public final Layout.Alignment b;
-    public final Layout.Alignment c;
-    public final Bitmap d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final float h;
-    public final int i;
-    public final float j;
-    public final float k;
-    public final boolean l;
-    public final int m;
-    public final int n;
-    public final float o;
-    public final int p;
-    public final float q;
-    public final int r;
+import android.content.Context;
+public final class c73 implements me9 {
+    public final byte a;
+    public final v9 b;
 
-    static {
-        new c73("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
-        String str = spc.a;
-        s = "0";
-        t = "h";
-        u = "1";
-        v = "2";
-        w = "3";
-        x = "i";
-        y = "4";
-        z = "5";
-        A = "6";
-        B = "7";
-        C = "8";
-        D = "9";
-        E = "a";
-        F = "b";
-        G = "c";
-        H = "d";
-        I = "e";
-        J = "f";
-        K = "g";
-        L = "j";
+    public c73(v9 v9Var, byte b) {
+        this.a = b;
+        this.b = v9Var;
     }
 
-    public c73(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
-        boolean z3;
-        if (charSequence == null) {
-            bitmap.getClass();
-        } else {
-            if (bitmap == null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            vaf.f(z3);
+    @Override
+    public final Object mo24get() {
+        byte b = this.a;
+        v9 v9Var = this.b;
+        switch (b) {
+            case 0:
+                return new b73((Context) v9Var.a, new Object(), new vrf((byte) 29), (byte) 0);
+            default:
+                String packageName = ((Context) v9Var.a).getPackageName();
+                if (packageName == null) {
+                    uod.j("Cannot return null from a non-@Nullable @Provides method");
+                    return null;
+                }
+                return packageName;
         }
-        if (charSequence instanceof Spanned) {
-            this.a = SpannedString.valueOf(charSequence);
-        } else if (charSequence != null) {
-            this.a = charSequence.toString();
-        } else {
-            this.a = null;
-        }
-        this.b = alignment;
-        this.c = alignment2;
-        this.d = bitmap;
-        this.e = f;
-        this.f = i;
-        this.g = i2;
-        this.h = f2;
-        this.i = i3;
-        this.j = f4;
-        this.k = f5;
-        this.l = z2;
-        this.m = i5;
-        this.n = i4;
-        this.o = f3;
-        this.p = i6;
-        this.q = f6;
-        this.r = i7;
-    }
-
-    public final Bundle a() {
-        p2a[] p2aVarArr;
-        uxb[] uxbVarArr;
-        y1d[] y1dVarArr;
-        Bundle bundle = new Bundle();
-        CharSequence charSequence = this.a;
-        if (charSequence != null) {
-            bundle.putCharSequence(s, charSequence);
-            if (charSequence instanceof Spanned) {
-                Spanned spanned = (Spanned) charSequence;
-                String str = e83.a;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (p2a p2aVar : (p2a[]) spanned.getSpans(0, spanned.length(), p2a.class)) {
-                    p2aVar.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString(p2a.c, p2aVar.a);
-                    bundle2.putInt(p2a.d, p2aVar.b);
-                    arrayList.add(e83.a(spanned, p2aVar, 1, bundle2));
-                }
-                for (uxb uxbVar : (uxb[]) spanned.getSpans(0, spanned.length(), uxb.class)) {
-                    uxbVar.getClass();
-                    Bundle bundle3 = new Bundle();
-                    bundle3.putInt(uxb.d, uxbVar.a);
-                    bundle3.putInt(uxb.e, uxbVar.b);
-                    bundle3.putInt(uxb.f, uxbVar.c);
-                    arrayList.add(e83.a(spanned, uxbVar, 2, bundle3));
-                }
-                for (xo5 xo5Var : (xo5[]) spanned.getSpans(0, spanned.length(), xo5.class)) {
-                    arrayList.add(e83.a(spanned, xo5Var, 3, null));
-                }
-                for (y1d y1dVar : (y1d[]) spanned.getSpans(0, spanned.length(), y1d.class)) {
-                    y1dVar.getClass();
-                    Bundle bundle4 = new Bundle();
-                    bundle4.putString(y1d.b, y1dVar.a);
-                    arrayList.add(e83.a(spanned, y1dVar, 4, bundle4));
-                }
-                if (!arrayList.isEmpty()) {
-                    bundle.putParcelableArrayList(t, arrayList);
-                }
-            }
-        }
-        bundle.putSerializable(u, this.b);
-        bundle.putSerializable(v, this.c);
-        bundle.putFloat(y, this.e);
-        bundle.putInt(z, this.f);
-        bundle.putInt(A, this.g);
-        bundle.putFloat(B, this.h);
-        bundle.putInt(C, this.i);
-        bundle.putInt(D, this.n);
-        bundle.putFloat(E, this.o);
-        bundle.putFloat(F, this.j);
-        bundle.putFloat(G, this.k);
-        bundle.putBoolean(I, this.l);
-        bundle.putInt(H, this.m);
-        bundle.putInt(J, this.p);
-        bundle.putFloat(K, this.q);
-        bundle.putInt(L, this.r);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && c73.class == obj.getClass()) {
-                c73 c73Var = (c73) obj;
-                if (TextUtils.equals(this.a, c73Var.a) && this.b == c73Var.b && this.c == c73Var.c) {
-                    Bitmap bitmap = c73Var.d;
-                    Bitmap bitmap2 = this.d;
-                    if (bitmap2 == null) {
-                        if (bitmap != null) {
-                            return false;
-                        }
-                    } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
-                        return false;
-                    }
-                    if (this.e == c73Var.e && this.f == c73Var.f && this.g == c73Var.g && this.h == c73Var.h && this.i == c73Var.i && this.j == c73Var.j && this.k == c73Var.k && this.l == c73Var.l && this.m == c73Var.m && this.n == c73Var.n && this.o == c73Var.o && this.p == c73Var.p && this.q == c73Var.q && this.r == c73Var.r) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
     }
 }

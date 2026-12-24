@@ -1,161 +1,153 @@
 package defpackage;
 
-import android.text.Html;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class sqb implements frb {
-    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
-    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
-    public final StringBuilder a = new StringBuilder();
-    public final ArrayList b = new ArrayList();
-    public final m88 c = new m88();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class sqb {
+    public static CharSequence[] y;
+    public int a;
+    public Long b;
+    public Integer c;
+    public Integer d;
+    public boolean e;
+    public TLRPC.Document g;
+    public SpannableStringBuilder k;
+    public String l;
+    public boolean m;
+    public z4c n;
+    public z4c o;
+    public boolean p;
+    public boolean q;
+    public View r;
+    public Runnable s;
+    public int x;
+    public boolean f = true;
+    public final io h = new io(0, 350, m93.h);
+    public final v71 i = new v71((View) null);
+    public final l4a j = l8c.W(553648127, 0, 0);
+    public final Paint t = new Paint(1);
+    public final Paint u = new Paint(1);
+    private final Path v = new Path();
+    public final RectF w = new RectF();
 
-    public static defpackage.c73 a(android.text.Spanned r21, java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sqb.a(android.text.Spanned, java.lang.String):c73");
+    public static CharSequence d() {
+        CharSequence[] charSequenceArr = y;
+        if (charSequenceArr == null) {
+            charSequenceArr = new CharSequence[2];
+            y = charSequenceArr;
+        }
+        if (charSequenceArr[0] == null) {
+            charSequenceArr[0] = new SpannableStringBuilder("u");
+            pr2 pr2Var = new pr2(2131231197, 0);
+            pr2Var.c(cn.M(16.0f));
+            pr2Var.K = 1.0f;
+            pr2Var.r = -cn.M(1.0f);
+            pr2Var.s = cn.M(1.0f);
+            ((SpannableStringBuilder) y[0]).setSpan(pr2Var, 0, 1, 33);
+        }
+        return y[0];
     }
 
-    public static long b(Matcher matcher, int i) {
-        long j;
-        String group = matcher.group(i + 1);
-        if (group != null) {
-            j = Long.parseLong(group) * 3600000;
-        } else {
-            j = 0;
-        }
-        String group2 = matcher.group(i + 2);
-        group2.getClass();
-        long parseLong = (Long.parseLong(group2) * 60000) + j;
-        String group3 = matcher.group(i + 3);
-        group3.getClass();
-        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
-        String group4 = matcher.group(i + 4);
-        if (group4 != null) {
-            parseLong2 += Long.parseLong(group4);
-        }
-        return parseLong2 * 1000;
-    }
-
-    @Override
-    public final vqb k(int i, int i2, byte[] bArr) {
-        return nu9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        ArrayList arrayList;
-        String n;
-        String str;
-        sqb sqbVar = this;
-        long j = erbVar.a;
-        m88 m88Var = sqbVar.c;
-        m88Var.L(i + i2, bArr);
-        m88Var.N(i);
-        Charset J = m88Var.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
-        }
-        long j2 = -9223372036854775807L;
-        if (j != -9223372036854775807L && erbVar.b) {
-            arrayList = new ArrayList();
-        } else {
-            arrayList = null;
-        }
-        while (true) {
-            String n2 = m88Var.n(J);
-            if (n2 == null) {
-                break;
-            } else if (!n2.isEmpty()) {
-                try {
-                    Integer.parseInt(n2);
-                    n = m88Var.n(J);
-                } catch (NumberFormatException unused) {
-                    rtd.f("SubripParser", "Skipping invalid index: ".concat(n2));
-                }
-                if (n == null) {
-                    rtd.f("SubripParser", "Unexpected end");
-                    break;
-                }
-                Matcher matcher = d.matcher(n);
-                if (matcher.matches()) {
-                    long b = b(matcher, 1);
-                    long b2 = b(matcher, 6);
-                    StringBuilder sb = sqbVar.a;
-                    sb.setLength(0);
-                    long j3 = j2;
-                    ArrayList arrayList2 = sqbVar.b;
-                    arrayList2.clear();
-                    for (String n3 = m88Var.n(J); !TextUtils.isEmpty(n3); n3 = m88Var.n(J)) {
-                        if (sb.length() > 0) {
-                            sb.append("<br>");
-                        }
-                        String trim = n3.trim();
-                        StringBuilder sb2 = new StringBuilder(trim);
-                        Matcher matcher2 = e.matcher(trim);
-                        int i3 = 0;
-                        while (matcher2.find()) {
-                            String group = matcher2.group();
-                            arrayList2.add(group);
-                            int start = matcher2.start() - i3;
-                            int length = group.length();
-                            sb2.replace(start, start + length, "");
-                            i3 += length;
-                            j = j;
-                        }
-                        sb.append(sb2.toString());
-                    }
-                    long j4 = j;
-                    Spanned fromHtml = Html.fromHtml(sb.toString());
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < arrayList2.size()) {
-                            str = (String) arrayList2.get(i4);
-                            if (str.matches("\\{\\\\an[1-9]\\}")) {
-                                break;
-                            }
-                            i4++;
-                        } else {
-                            str = null;
-                            break;
-                        }
-                    }
-                    if (j4 != j3 && b2 < j4) {
-                        if (arrayList != null) {
-                            arrayList.add(new f73(b, b2 - b, lv5.u(a(fromHtml, str))));
-                        }
-                    } else {
-                        cw2Var.accept(new f73(b, b2 - b, lv5.u(a(fromHtml, str))));
-                    }
-                    sqbVar = this;
-                    j2 = j3;
-                    j = j4;
-                } else {
-                    rtd.f("SubripParser", "Skipping invalid timing: ".concat(n));
-                    sqbVar = this;
-                }
+    public final void a(Canvas canvas, float f) {
+        Typeface o;
+        float f2;
+        String str = "";
+        if (this.n == null) {
+            SpannableStringBuilder spannableStringBuilder = this.k;
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = "";
             }
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                cw2Var.accept((f73) obj);
+            if (this.g != null) {
+                o = null;
+                f2 = 12.0f;
+            } else {
+                o = cn.o();
+                f2 = 14.0f;
             }
+            this.n = new z4c(spannableStringBuilder, f2, o);
+        }
+        if (this.o == null || this.m) {
+            String str2 = this.l;
+            if (str2 != null) {
+                str = str2;
+            }
+            this.o = new z4c(str, 14.0f, null);
+        }
+        float e = this.h.e(this.f);
+        Paint paint = this.t;
+        paint.setColor(1073741824);
+        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + cn.Y1(e, cn.M(20.0f), cn.M(18.0f)));
+        this.x = min;
+        int Y1 = cn.Y1(e, cn.M(42.0f), cn.M(22.0f));
+        float f3 = min;
+        RectF rectF = this.w;
+        rectF.set(0.0f, 0.0f, f3, Y1);
+        canvas.save();
+        float a = this.i.a(0.02f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        float Y12 = cn.Y1(e, cn.M(5.0f), cn.M(11.0f));
+        canvas.drawRoundRect(rectF, Y12, Y12, paint);
+        canvas.save();
+        this.v.rewind();
+        this.v.addRoundRect(rectF, Y12, Y12, Path.Direction.CW);
+        canvas.clipPath(this.v);
+        l4a l4aVar = this.j;
+        l4aVar.setBounds(0, 0, min, Y1);
+        l4aVar.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.clipRect(0, 0, cn.M(3.0f), cn.M(42.0f));
+        RectF rectF2 = cn.P;
+        rectF2.set(0.0f, 0.0f, cn.M(10.0f), cn.M(42.0f));
+        Paint paint2 = this.u;
+        paint2.setColor(-1);
+        float f4 = 1.0f - e;
+        paint2.setAlpha((int) (255.0f * f4));
+        canvas.drawRoundRect(rectF2, cn.M(5.0f), cn.M(5.0f), paint2);
+        canvas.restore();
+        int M = min - cn.M(20.0f);
+        if (f3 < f) {
+            M = (int) Math.min(cn.M(12.0f) + M, f - cn.M(20.0f));
+        }
+        z4c z4cVar = this.n;
+        float f5 = M;
+        z4cVar.p = f5;
+        z4cVar.c(cn.Y1(e, cn.M(10.0f), cn.M(7.0f)), cn.Y1(e, cn.M(12.0f), cn.M(11.0f)), 1.0f, -1, canvas);
+        z4c z4cVar2 = this.o;
+        z4cVar2.p = f5;
+        z4cVar2.c(cn.M(10.0f), cn.M(30.0f), f4, -1, canvas);
+        canvas.restore();
+    }
+
+    public final int b() {
+        float f;
+        if (this.f) {
+            f = 22.0f;
+        } else {
+            f = 42.0f;
+        }
+        return cn.M(f);
+    }
+
+    public final void c() {
+        if (!this.p && !this.q && this.b != null && this.c != null && this.r != null) {
+            this.q = true;
+            pq7.v1(this.a).R1().f0(this.c.intValue(), this.b.longValue(), new fz9(this, (byte) 18));
         }
     }
 
-    @Override
-    public final int o() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
+    public final void e(float f, float f2, boolean z) {
+        this.i.c(z);
+        int[] iArr = z ? new int[]{16842919, 16842910} : new int[0];
+        l4a l4aVar = this.j;
+        l4aVar.setState(iArr);
+        if (z) {
+            l4aVar.setHotspot(f, f2);
+        }
     }
 }

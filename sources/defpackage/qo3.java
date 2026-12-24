@@ -1,158 +1,118 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.GLSurfaceView;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
-public final class qo3 implements GLSurfaceView.Renderer {
-    public long a;
-    public boolean b;
-    public int c;
-    public final so3 d;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.ui.PhotoViewer;
+public final class qo3 extends g22 {
+    public final byte C0 = 3;
+    public final Object D0;
 
-    public qo3(so3 so3Var) {
-        this.d = so3Var;
+    public qo3(g0a g0aVar, Context context, h8c h8cVar) {
+        super(2131232725, h8cVar, context, true);
+        this.D0 = g0aVar;
     }
 
     @Override
-    public final void onDrawFrame(GL10 gl10) {
-        float min;
-        if (this.d.r) {
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(16384);
-        } else if (!this.d.y) {
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(16384);
-            if (!this.d.E) {
-                this.d.E = true;
-                final int i = this.d.F;
-                this.d.post(new Runnable(this) {
-                    public final qo3 b;
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((ly9) this.D0).p0();
+            default:
+                return super.b();
+        }
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        switch (r3) {
-                            case 0:
-                                qo3 qo3Var = this.b;
-                                qo3Var.d.d(i);
-                                return;
-                            default:
-                                qo3 qo3Var2 = this.b;
-                                int i2 = i;
-                                so3 so3Var = qo3Var2.d;
-                                if (so3Var.e && !so3Var.r && i2 == qo3Var2.d.H) {
-                                    so3 so3Var2 = qo3Var2.d;
-                                    so3Var2.s = true;
-                                    Runnable runnable = so3Var2.w;
-                                    so3Var2.w = null;
-                                    if (runnable != null) {
-                                        runnable.run();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        } else {
-            try {
-                long nanoTime = System.nanoTime();
-                ex4 ex4Var = this.d.a;
-                long j = this.a;
-                if (j == 0) {
-                    min = 0.016666668f;
-                } else {
-                    min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
+    @Override
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 0:
+            case 1:
+                return true;
+            case 2:
+                if (!((ly9) obj).P0 && this.w <= 0) {
+                    return false;
                 }
-                ex4Var.G = min;
-                this.a = nanoTime;
-                so3 so3Var = this.d;
-                so3Var.a.c.A = so3Var.x;
-                this.d.a.onDrawFrame(gl10);
-                int glGetError = GLES20.glGetError();
-                if (glGetError == 0) {
-                    if (!this.b) {
-                        this.b = true;
-                        final int i2 = this.c;
-                        this.d.post(new Runnable(this) {
-                            public final qo3 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void run() {
-                                switch (r3) {
-                                    case 0:
-                                        qo3 qo3Var = this.b;
-                                        qo3Var.d.d(i2);
-                                        return;
-                                    default:
-                                        qo3 qo3Var2 = this.b;
-                                        int i22 = i2;
-                                        so3 so3Var2 = qo3Var2.d;
-                                        if (so3Var2.e && !so3Var2.r && i22 == qo3Var2.d.H) {
-                                            so3 so3Var22 = qo3Var2.d;
-                                            so3Var22.s = true;
-                                            Runnable runnable = so3Var22.w;
-                                            so3Var22.w = null;
-                                            if (runnable != null) {
-                                                runnable.run();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    return;
+                return true;
+            case 3:
+                if (!((g0a) obj).d0 && this.w <= 0) {
+                    return false;
                 }
-                throw new IllegalStateException("Diamond GL error: " + glGetError);
-            } catch (RuntimeException e) {
-                zf4.g(e, true);
-                this.d.r = true;
-                this.d.post(new uf3(this, (byte) 13));
-            }
+                return true;
+            default:
+                return true;
         }
     }
 
     @Override
-    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        this.b = false;
-        this.c = this.d.H;
-        if (!this.d.r) {
-            this.d.a.onSurfaceChanged(gl10, i, i2);
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = l8c.ig;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return l8c.u0(l8c.M5, ((jxa) obj).K0);
+            default:
+                return super.getFillColor();
         }
     }
 
     @Override
-    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        so3 so3Var = this.d;
-        int i = so3Var.H + 1;
-        so3Var.H = i;
-        this.c = i;
-        this.b = false;
-        this.a = 0L;
-        this.d.r = false;
-        ex4 ex4Var = this.d.a;
-        ex4Var.c = null;
-        try {
-            ex4Var.onSurfaceCreated(gl10, eGLConfig);
-        } catch (RuntimeException e) {
-            zf4.g(e, true);
-            this.d.r = true;
-            this.d.post(new uf3(this, (byte) 13));
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
         }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(xo6.G(((gq3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    public qo3(ly9 ly9Var, Context context, int i, h8c h8cVar) {
+        super(i, h8cVar, context, true);
+        this.D0 = ly9Var;
+    }
+
+    public qo3(jxa jxaVar, Context context, h8c h8cVar) {
+        super(2131232725, h8cVar, context, false);
+        this.D0 = jxaVar;
+    }
+
+    public qo3(gq3 gq3Var, Context context, h8c h8cVar) {
+        super(2131232725, h8cVar, context, false);
+        this.D0 = gq3Var;
+    }
+
+    public qo3(PhotoViewer photoViewer, Context context, h8c h8cVar) {
+        super(2131232725, h8cVar, context, false);
+        this.D0 = photoViewer;
     }
 }

@@ -1,33 +1,8 @@
 package defpackage;
-public class r11 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
+public interface r11 {
+    int a();
 
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
-    }
+    int b();
 
-    public void b() {
-        c(false);
-    }
-
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
-        }
-    }
+    int c();
 }

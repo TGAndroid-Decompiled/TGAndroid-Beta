@@ -1,186 +1,183 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
-public final class qo {
-    public final byte a;
-    public int[] b;
-    public int c;
-    public int d;
-    public int e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public abstract class qo extends Drawable {
+    public final TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public CharSequence d;
+    public final ArrayList e;
+    public final ArrayList f;
+    private final Path g;
+    public final RectF h;
+    public final short i;
+    public final byte j;
+    public final short k;
+    public final float l;
+    public final float m;
+    public final m93 n;
+    public int o;
 
-    public qo(byte b) {
-        this.a = b;
-        switch (b) {
-            case 3:
-                return;
-            default:
-                this.e = 7;
-                this.b = new int[8];
-                return;
-        }
+    public qo() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.g = new Path();
+        this.h = new RectF();
+        this.i = (short) 260;
+        this.j = (byte) 14;
+        this.k = (short) 300;
+        this.l = 0.18f;
+        this.m = 0.18f;
+        this.n = m93.h;
+        this.o = 255;
+        textPaint.setTextSize(cn.M(16.0f));
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        int i2 = this.d;
-        iArr[i2] = i;
-        int i3 = (i2 + 1) & this.e;
-        this.d = i3;
-        int i4 = this.c;
-        if (i3 == i4) {
-            int length = iArr.length;
-            int i5 = length - i4;
-            int i6 = length << 1;
-            int[] iArr2 = new int[i6];
-            System.arraycopy(iArr, i4, iArr2, 0, i5);
-            System.arraycopy(this.b, 0, iArr2, i5, this.c);
-            this.b = iArr2;
-            this.c = 0;
-            this.d = length;
-            this.e = i6 - 1;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        if (i >= 0) {
-            if (i2 >= 0) {
-                int i3 = this.e;
-                int i4 = i3 << 1;
-                int[] iArr = this.b;
-                if (iArr == null) {
-                    int[] iArr2 = new int[4];
-                    this.b = iArr2;
-                    Arrays.fill(iArr2, -1);
-                } else if (i4 >= iArr.length) {
-                    int[] iArr3 = new int[i3 << 2];
-                    this.b = iArr3;
-                    System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
+    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
+        float primaryHorizontal;
+        int lineForOffset = staticLayout.getLineForOffset(i);
+        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
+        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
+            int max = Math.max(i, staticLayout.getLineStart(i3));
+            int min = Math.min(i2, staticLayout.getLineEnd(i3));
+            if (min > max) {
+                this.g.reset();
+                staticLayout.getSelectionPath(max, min, this.g);
+                Path path = this.g;
+                RectF rectF = this.h;
+                path.computeBounds(rectF, true);
+                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
+                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
+                    if (min >= staticLayout.getLineEnd(i3)) {
+                        primaryHorizontal = staticLayout.getLineRight(i3);
+                    } else {
+                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
+                    }
+                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
                 }
-                int[] iArr4 = this.b;
-                iArr4[i4] = i;
-                iArr4[i4 + 1] = i2;
-                this.e++;
-                return;
+                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
+                    arrayList.add(new po(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
+                }
             }
-            vi6.i("Pixel distance must be non-negative");
+        }
+    }
+
+    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
+        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
+        if (max <= 0) {
             return;
         }
-        vi6.i("Layout positions must be non-negative");
-    }
-
-    public final void c(RecyclerView recyclerView, boolean z) {
-        boolean z2;
-        int i;
-        this.e = 0;
-        int[] iArr = this.b;
-        int i2 = -1;
-        if (iArr != null) {
-            Arrays.fill(iArr, -1);
+        float f5 = f - (rectF.left + 0.0f);
+        float f6 = rectF.top;
+        float f7 = f2 - f6;
+        if (i == 0) {
+            f6 -= cn.M(4.0f);
         }
-        ni9 ni9Var = recyclerView.y;
-        if (recyclerView.x != null && ni9Var != null && ni9Var.h) {
+        int lineCount = staticLayout.getLineCount() - 1;
+        float f8 = rectF.bottom;
+        if (i == lineCount) {
+            f8 += cn.M(4.0f);
+        }
+        canvas.save();
+        canvas.translate(f5, f7);
+        if (f3 != 1.0f) {
+            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
+        }
+        canvas.translate(0.0f, 0.0f);
+        canvas.clipRect(rectF.left, f6, rectF.right, f8);
+        if (max < 255) {
             if (z) {
-                if (!recyclerView.d.g()) {
-                    int b = recyclerView.x.b();
-                    cc6 cc6Var = (cc6) ni9Var;
-                    bc6 bc6Var = cc6Var.B;
-                    if (bc6Var != null && (i = bc6Var.a) >= 0) {
-                        z2 = bc6Var.c;
-                    } else {
-                        cc6Var.e1();
-                        z2 = cc6Var.v;
-                        i = cc6Var.y;
-                        if (i == -1) {
-                            i = z2 ? b - 1 : 0;
-                        }
-                    }
-                    if (!z2) {
-                        i2 = 1;
-                    }
-                    for (int i3 = 0; i3 < cc6Var.E && i >= 0 && i < b; i3++) {
-                        b(i, 0);
-                        i += i2;
-                    }
-                }
-            } else if (!recyclerView.d0()) {
-                int i4 = this.c;
-                int i5 = this.d;
-                zi9 zi9Var = recyclerView.v0;
-                cc6 cc6Var2 = (cc6) ni9Var;
-                if (cc6Var2.o) {
-                    i4 = i5;
-                }
-                if (cc6Var2.r() != 0 && i4 != 0) {
-                    cc6Var2.F0();
-                    if (i4 > 0) {
-                        i2 = 1;
-                    }
-                    cc6Var2.l1(i2, Math.abs(i4), true, zi9Var);
-                    cc6Var2.z0(zi9Var, cc6Var2.p, this);
-                }
+                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
+                staticLayout.draw(canvas);
+                canvas.restoreToCount(saveLayerAlpha);
+            } else {
+                TextPaint paint = staticLayout.getPaint();
+                int alpha = paint.getAlpha();
+                paint.setAlpha((max * alpha) / 255);
+                staticLayout.draw(canvas);
+                paint.setAlpha(alpha);
             }
-            int i6 = this.e;
-            if (i6 > ni9Var.i) {
-                ni9Var.i = i6;
-                ni9Var.j = z;
-                recyclerView.b.m();
+        } else {
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final float c(float f) {
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        if (f >= 1.0f) {
+            return 1.0f;
+        }
+        m93 m93Var = this.n;
+        if (m93Var == null) {
+            return f;
+        }
+        return m93Var.getInterpolation(f);
+    }
+
+    public final boolean d() {
+        if (!this.f.isEmpty()) {
+            return true;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                return false;
             }
+            if (((po) arrayList.get(i)).a(uptimeMillis)) {
+                return true;
+            }
+            i++;
         }
     }
 
-    public final void d() {
-        int[] iArr = this.b;
-        int i = znc.t0;
-        if (this.c != i) {
-            xw7.f(i).j(this.d);
-            this.d = -1;
-            this.c = i;
-        }
-        this.d = xw7.f(i).p(iArr, this.d, true);
-        this.e = xw7.e().p(iArr, this.e, true);
+    @Override
+    public final void draw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo.draw(android.graphics.Canvas):void");
     }
 
     public final void e() {
-        xw7.f(this.c).j(this.d);
-        xw7.e().j(this.e);
+        this.c = null;
+        this.d = null;
+        this.e.clear();
+        this.f.clear();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                int[] iArr = this.b;
-                StringBuilder sb = new StringBuilder("GalleryDiff[");
-                for (int i = 0; i < this.c; i++) {
-                    if (i > 0) {
-                        sb.append(", ");
-                    }
-                    int i2 = i * 3;
-                    sb.append("RIC".charAt(iArr[i2]));
-                    sb.append(iArr[i2 + 1]);
-                    sb.append('x');
-                    sb.append(iArr[i2 + 2]);
-                }
-                sb.append(']');
-                return sb.toString();
-            default:
-                return super.toString();
-        }
+    public final void f(android.text.StaticLayout r52, boolean r53) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo.f(android.text.StaticLayout, boolean):void");
     }
 
-    public qo(int i, int i2, int i3, int[] iArr) {
-        this.a = (byte) 2;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    @Override
+    public final int getAlpha() {
+        return this.o;
     }
 
-    public qo(int[] iArr) {
-        this.a = (byte) 0;
-        this.c = znc.t0;
-        this.d = -1;
-        this.e = -1;
-        this.b = iArr;
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.o = Math.max(0, Math.min(255, i));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

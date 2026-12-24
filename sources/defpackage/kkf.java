@@ -1,13 +1,17 @@
 package defpackage;
+public final class kkf implements y68 {
+    public static final kkf a = new Object();
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class kkf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, g3e g3eVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(g3eVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(g3eVar) != obj && atomicReferenceFieldUpdater.get(g3eVar) != obj) {
-                return false;
-            }
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

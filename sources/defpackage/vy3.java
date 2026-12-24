@@ -1,32 +1,32 @@
 package defpackage;
+public final class vy3 implements Runnable {
+    public final byte a;
+    public final wy3 b;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class vy3 {
-    public float a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public boolean i;
-    public sm j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public int p;
-    public TLRPC.Document q;
-    public final ImageReceiver r;
-    public String s;
+    public vy3(wy3 wy3Var, byte b) {
+        this.a = b;
+        this.b = wy3Var;
+    }
 
-    public vy3() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.r = imageReceiver;
-        imageReceiver.z1 = true;
-        imageReceiver.b = true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wy3 wy3Var = this.b;
+        switch (b) {
+            case 0:
+                if (wy3Var.O > 0) {
+                    wy3Var.dualToggleShape();
+                    try {
+                        wy3Var.performHapticFeedback(0, 1);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                wy3Var.focusToPoint((int) wy3Var.M, (int) wy3Var.N);
+                return;
+        }
     }
 }

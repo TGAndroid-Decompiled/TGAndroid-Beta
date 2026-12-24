@@ -1,10 +1,10 @@
 package defpackage;
-public final class fq9 {
-    public static long a = 1;
 
-    public static long a() {
-        long j = a;
-        a = 1 + j;
-        return j;
+import java.io.Serializable;
+public final class fq9 implements Serializable {
+    public Object a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

@@ -1,33 +1,49 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class yf2 implements st8 {
-    public final byte a;
-    public final ViewGroup b;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+public final class yf2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final le0 c;
+    public final RectF d;
+    public final v71 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public boolean j;
+    public int k;
+    public int[] l;
+    public int[] m;
+    public boolean n;
+    public int o;
+    public int p;
+    public float q;
+    public l4a r;
+    public int s;
+    public do6 t;
+    public boolean u;
+    public final float[] v;
+    public final eg2 w;
 
-    public yf2(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public yf2(eg2 eg2Var, boolean z) {
+        this.w = eg2Var;
+        ImageReceiver imageReceiver = new ImageReceiver(eg2Var);
+        this.b = imageReceiver;
+        this.c = new le0((h8c) null);
+        this.d = new RectF();
+        this.e = new v71(eg2Var);
+        this.v = new float[8];
+        this.a = z;
+        imageReceiver.p0(cn.M(16.0f) / 2);
+        if (eg2Var.R0) {
+            imageReceiver.H();
+        }
     }
 
-    @Override
-    public final void a(float f, float f2) {
-        byte b = this.a;
-        ViewGroup viewGroup = this.b;
-        switch (b) {
-            case 0:
-                zf2 zf2Var = (zf2) viewGroup;
-                FrameLayout frameLayout = zf2Var.c;
-                if (frameLayout != null) {
-                    frameLayout.setAlpha(1.0f - f2);
-                }
-                zf2Var.f = f2;
-                zf2Var.b();
-                return;
-            default:
-                ((mxa) viewGroup).invalidate();
-                return;
-        }
+    public final void a(java.lang.String r19, org.telegram.tgnet.TLObject r20, java.lang.CharSequence r21, android.text.TextPaint r22, java.lang.CharSequence r23, int r24, boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf2.a(java.lang.String, org.telegram.tgnet.TLObject, java.lang.CharSequence, android.text.TextPaint, java.lang.CharSequence, int, boolean):void");
     }
 }

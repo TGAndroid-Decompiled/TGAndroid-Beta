@@ -1,19 +1,12 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class ruf {
-    public static final ruf d = new ruf();
-    public final Runnable a;
-    public final Executor b;
-    public ruf c;
-
-    public ruf() {
-        this.a = null;
-        this.b = null;
-    }
-
-    public ruf(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+public abstract class ruf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class zge implements m08 {
-    public static final zge a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
-    }
+import java.nio.charset.Charset;
+public final class zge {
+    public static final jbe b = new jbe((byte) 1);
+    public final nhe a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public zge() {
+        fje fjeVar;
+        try {
+            fjeVar = (fje) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            fjeVar = b;
         }
-        throw new ClassCastException();
+        fje[] fjeVarArr = {jbe.b, fjeVar};
+        ?? obj = new Object();
+        obj.a = fjeVarArr;
+        Charset charset = vbe.a;
+        this.a = obj;
     }
 }

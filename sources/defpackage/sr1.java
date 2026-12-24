@@ -1,66 +1,41 @@
 package defpackage;
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class sr1 extends z92 {
-    public final zv1 B0;
+public final class sr1 implements Runnable {
+    public final byte a = 1;
+    public final yx1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.User e;
 
-    public sr1(zv1 zv1Var, Context context, zv1 zv1Var2, boolean z, k0c k0cVar) {
-        super(context, zv1Var2, z, k0cVar);
-        this.B0 = zv1Var;
+    public sr1(yx1 yx1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
+        this.b = yx1Var;
+        this.c = tL_attachMenuBot;
+        this.d = tL_error;
+        this.e = user;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        zv1 zv1Var = this.B0;
-        if (!zv1Var.tb && !zv1Var.isInPreviewMode()) {
-            z = ((e) zv1Var).inBubbleMode;
-            if (!z && zv1Var.l0 != null && !zv1Var.I3) {
-                if ((!zv1Var.i8() || zv1Var.y4) && !moc.B(zv1Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.e;
+        TLRPC.TL_error tL_error = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        yx1 yx1Var = this.b;
+        switch (b) {
+            case 0:
+                yx1Var.r9(tL_attachMenuBot, tL_error, user);
+                return;
+            default:
+                yx1Var.p9(tL_attachMenuBot, tL_error, user);
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final boolean d() {
-        zv1 zv1Var = this.B0;
-        TLRPC.User user = zv1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            zv1Var.showDialog(new gr2(zv1Var, zv1Var.f.linked_community_id, null, null));
-            return true;
-        }
-        TLRPC.Chat chat = zv1Var.e;
-        if (chat != null && chat.linked_community_id != 0) {
-            zv1Var.showDialog(new gr2(zv1Var, zv1Var.e.linked_community_id, null, null));
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        zv1 zv1Var = this.B0;
-        if (zv1Var.h8()) {
-            str = "";
-        } else {
-            str = null;
-        }
-        zv1Var.Aa(str);
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.B0.h4 == 3) {
-            return true;
-        }
-        return false;
+    public sr1(yx1 yx1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
+        this.b = yx1Var;
+        this.d = tL_error;
+        this.c = tL_attachMenuBot;
+        this.e = user;
     }
 }

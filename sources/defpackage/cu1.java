@@ -1,47 +1,87 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
-public final class cu1 extends kn8 {
-    public final fc7 a;
-    public final xv6 b;
-    public final du1 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class cu1 extends fo1 {
+    public final yx1 B0;
 
-    public cu1(du1 du1Var, fc7 fc7Var, xv6 xv6Var) {
-        this.c = du1Var;
-        this.a = fc7Var;
-        this.b = xv6Var;
+    public cu1(yx1 yx1Var, h8c h8cVar, Context context) {
+        super(h8cVar, context, false);
+        this.B0 = yx1Var;
     }
 
     @Override
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        iu1 iu1Var = this.c.a;
-        fc7 fc7Var = this.a;
-        fc7Var.q = true;
-        xv6 xv6Var = this.b;
-        if (xv6Var.h == null && !xv6Var.b) {
-            TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
-            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-            tLMethod_photos_updateProfilePhoto.id = tL_inputPhoto;
-            TLRPC.Photo photo = fc7Var.k.action.photo;
-            tL_inputPhoto.id = photo.id;
-            tL_inputPhoto.access_hash = photo.access_hash;
-            tL_inputPhoto.file_reference = photo.file_reference;
-            iu1Var.R.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new km(this, fc7Var, (byte) 17));
-            return;
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        yx1 yx1Var = this.B0;
+        if (yx1Var.Z8 == null) {
+            float y = ((yx1Var.E0.getY() + yx1Var.X9) - getY()) - cn.M(4.0f);
+            aVar = ((e) yx1Var).actionBar;
+            if (aVar.getVisibility() == 0 || yx1Var.La != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y > 0.0f) {
+                if (y < getMeasuredHeight()) {
+                    canvas.save();
+                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                    super.onDraw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            super.onDraw(canvas);
         }
-        zv1 zv1Var = iu1Var.R;
-        bu1 bu1Var = new bu1(fc7Var, (byte) 0);
-        tr5 parentLayout = zv1Var.getParentLayout();
-        int currentAccount = zv1Var.getCurrentAccount();
-        vu5 vu5Var = new vu5(0, true, true);
-        vu5Var.a = zv1Var;
-        vu5Var.s(xv6Var);
-        vu5Var.b = new ao(currentAccount, bu1Var, parentLayout, vu5Var);
     }
 
     @Override
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.a.R.kb.M(this.a, fileLocation, i, z, false);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            yx1 yx1Var = this.B0;
+            aVar = ((e) yx1Var).actionBar;
+            if (!aVar.D() && !yx1Var.i8()) {
+                return super.onInterceptTouchEvent(motionEvent);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            yx1 yx1Var = this.B0;
+            aVar = ((e) yx1Var).actionBar;
+            if (!aVar.D() && !yx1Var.i8()) {
+                return super.onTouchEvent(motionEvent);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        super.setAlpha(f);
+        if (f > 0.0f) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        setVisibility(i);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

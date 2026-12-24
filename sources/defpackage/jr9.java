@@ -1,84 +1,41 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class jr9 implements o22 {
-    public final u22 a;
-    public final sr9 b;
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class jr9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
 
-    public jr9(sr9 sr9Var, u22 u22Var) {
-        this.b = sr9Var;
-        this.a = u22Var;
+    public jr9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    @Override
-    public final void E0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        u22 u22Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = u22Var.p1;
-        sr9 sr9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            ht9 ht9Var = sr9Var.Q;
-            vl0 vl0Var = ht9Var.j4;
-            ht9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof xv6) {
-                    ht9 ht9Var2 = sr9Var.Q;
-                    if (vl0Var != null) {
-                        ht9Var2.X1(vl0Var, (xv6) obj);
-                    } else {
-                        ht9Var2.i2((xv6) obj);
-                    }
-                } else {
-                    i4++;
+    public static RemoteInput[] a(jr9[] jr9VarArr) {
+        if (jr9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[jr9VarArr.length];
+        for (int i = 0; i < jr9VarArr.length; i++) {
+            jr9 jr9Var = jr9VarArr[i];
+            jr9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(jr9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(jr9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = jr9Var.c.iterator();
+                while (it.hasNext()) {
+                    b30.j(addExtras, (String) it.next());
                 }
             }
+            if (Build.VERSION.SDK_INT >= 29) {
+                ue.C(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
         }
-        sr9Var.Q.j4 = null;
-        u22Var.V(true);
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean I0() {
-        return false;
-    }
-
-    @Override
-    public final void s(p1 p1Var) {
-        xw7.f(this.b.getCurrentAccount()).d(p1Var);
-    }
-
-    @Override
-    public final void Q() {
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void j0(Object obj) {
-    }
-
-    @Override
-    public final void u0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void m0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        return remoteInputArr;
     }
 }

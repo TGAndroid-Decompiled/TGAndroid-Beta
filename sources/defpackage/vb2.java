@@ -1,57 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.widget.TextView;
-public final class vb2 extends TextView {
-    public u6b a;
-    private final Path b;
+import android.text.TextPaint;
+import android.view.View;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public abstract class vb2 {
+    public static volatile int c;
+    public static boolean d;
+    public static long e;
+    public static TextPaint f;
+    public static Paint g;
+    public static final ArrayList a = new ArrayList(2);
+    public static final WeakHashMap b = new WeakHashMap();
+    public static final RectF h = new RectF();
 
-    public vb2(Context context) {
-        super(context);
-        this.b = new Path();
+    public static void a(android.view.View r32, android.graphics.Canvas r33, int r34, defpackage.fi7 r35, defpackage.ho r36, org.telegram.messenger.ImageReceiver r37, int r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb2.a(android.view.View, android.graphics.Canvas, int, fi7, ho, org.telegram.messenger.ImageReceiver, int):void");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    public static boolean b(File file) {
+        if (file != null && file.exists() && file.length() > 0) {
+            String name = file.getName();
+            if (!name.endsWith(".temp") && !name.endsWith(".preload")) {
+                return true;
+            }
         }
-        super.onDraw(canvas);
+        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        u6b u6bVar = new u6b(10);
-        this.a = u6bVar;
-        u6bVar.N = 100;
-        u6bVar.I = false;
-        u6bVar.L = true;
-        u6bVar.G = false;
-        u6bVar.J = true;
-        u6bVar.H = true;
-        u6bVar.r = (byte) 1;
-        u6bVar.w = 0.98f;
-        u6bVar.v = 0.98f;
-        u6bVar.u = 0.98f;
-        u6bVar.g = false;
-        u6bVar.o = 0.0f;
-        u6bVar.x = (short) 750;
-        u6bVar.y = (short) 750;
-        u6bVar.c();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+    public static void c(boolean z) {
+        int i = c;
+        if (z) {
+            c = i + 1;
+        } else {
+            c = Math.max(0, i - 1);
+        }
+    }
+
+    public static void d() {
+        b.clear();
+        ArrayList arrayList = a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            ub2 ub2Var = (ub2) arrayList.remove(size);
+            ub2Var.a();
+            View view = ub2Var.a;
+            if (view.isAttachedToWindow()) {
+                view.invalidate();
+            }
+        }
+    }
+
+    public static void e(View view) {
+        b.remove(view);
+        ArrayList arrayList = a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (((ub2) arrayList.get(size)).a == view) {
+                ((ub2) arrayList.remove(size)).a();
+            }
+        }
     }
 }

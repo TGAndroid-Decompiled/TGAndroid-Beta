@@ -1,44 +1,47 @@
 package defpackage;
-public final class bte extends ste {
-    public final int d;
-    public final int e;
+public abstract class bte {
+    public static final mte a;
 
-    public bte(byte[] bArr, int i, int i2) {
-        super(bArr);
-        ste.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override
-    public final byte c(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(nu9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    static {
+        mte mteVar;
+        if (kse.f && kse.e) {
+            mteVar = new mte((byte) 1);
+        } else {
+            mteVar = new mte((byte) 0);
         }
-        return this.b[this.d + i];
+        a = mteVar;
     }
 
-    @Override
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    ff5.i();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
+        }
     }
 }

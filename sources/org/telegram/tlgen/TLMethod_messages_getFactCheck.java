@@ -12,7 +12,7 @@ public class TLMethod_messages_getFactCheck extends TLMethod<Vector<TLRPC.TL_fac
 
     @Override
     public Vector<TLRPC.TL_factCheck> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new ila((byte) 28));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 3));
     }
 
     @Override

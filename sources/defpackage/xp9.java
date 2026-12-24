@@ -1,33 +1,67 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class xp9 extends xkc {
-    public static final int b = 0;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class xp9 extends r4 {
+    public final RecyclerView d;
+    public final wp9 e = new wp9(this);
 
-    static {
-        xkc.h(new xkc());
+    public xp9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        yp9 yp9Var = (yp9) view;
-        vl0 vl0Var = (vl0) ykcVar.H;
-        yp9Var.a = vl0Var;
-        yp9Var.F = (wp9) ykcVar.I;
-        yp9Var.c(vl0Var);
-        yp9Var.i();
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                di6 di6Var = (di6) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = di6Var.b;
+                em2 em2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !di6Var.b.canScrollVertically(-1) && !di6Var.b.canScrollHorizontally(-1) && !di6Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    zo9 zo9Var = di6Var.b.x;
+                    if (zo9Var != null) {
+                        accessibilityEvent.setItemCount(zo9Var.b());
+                    }
+                }
+                if (di6Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(di6Var.K0());
+                    accessibilityEvent.setToIndex(di6Var.M0());
+                }
+            }
+        }
     }
 
     @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        yp9 yp9Var = new yp9(i, k0cVar, context);
-        yp9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        return yp9Var;
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                gp9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.y0, v4Var);
+            }
+        }
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.d0() && !recyclerView.y0.g) {
+            return false;
+        }
+        return true;
     }
 }

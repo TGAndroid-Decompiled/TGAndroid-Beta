@@ -1,95 +1,52 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class t20 implements Runnable {
+import java.util.Map;
+public final class t20 implements q09 {
     public final byte a;
-    public final u20 b;
 
-    public t20(u20 u20Var, byte b) {
+    public t20(byte b) {
         this.a = b;
-        this.b = u20Var;
     }
 
     @Override
-    public final void run() {
-        long U;
-        long j;
-        float f;
-        byte b = this.a;
-        u20 u20Var = this.b;
-        switch (b) {
+    public final boolean apply(Object obj) {
+        switch (this.a) {
             case 0:
-                int i = u20Var.w + 1;
-                u20Var.w = i;
-                if (i == 1) {
-                    p30 p30Var = u20Var.I;
-                    p30Var.w2 = -1;
-                    p30Var.x2 = MediaController.y().v0.b0;
-                    u20Var.x = System.currentTimeMillis();
-                    bm.h3(this, 2000L);
-                    bm.g3(u20Var.F);
-                    return;
-                } else if (i == 2) {
-                    bm.h3(this, 2000L);
-                    return;
-                } else {
-                    return;
+                return !((u20) obj).a.m;
+            case 1:
+                if (((Map.Entry) obj).getKey() == null) {
+                    return false;
                 }
+                return true;
+            case 2:
+                if (((String) obj) == null) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (((ze4) obj).b == null) {
+                    return false;
+                }
+                return true;
+            case 4:
+                if (((ze4) obj).c == null) {
+                    return false;
+                }
+                return true;
+            case 5:
+                m46 m46Var = (m46) obj;
+                if (!m46Var.b.equals("com.apple.iTunes") || !m46Var.c.equals("iTunSMPB")) {
+                    return false;
+                }
+                return true;
+            case 6:
+                return xef.a(((r14) obj).a, new t20((byte) 9));
+            case 7:
+                return xef.a(((r14) obj).a, new t20((byte) 8));
+            case 8:
+                return !((q14) obj).f.b.isEmpty();
             default:
-                p30 p30Var2 = u20Var.I;
-                ctc ctcVar = MediaController.y().j0;
-                if (ctcVar == null) {
-                    U = 0;
-                } else {
-                    U = ctcVar.U();
-                }
-                if (U != 0 && U != -9223372036854775807L) {
-                    float f2 = p30Var2.x2;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j2 = currentTimeMillis - u20Var.x;
-                    u20Var.x = currentTimeMillis;
-                    long j3 = currentTimeMillis - u20Var.y;
-                    int i2 = u20Var.w;
-                    if (i2 == 1) {
-                        j = 3;
-                    } else if (i2 == 2) {
-                        j = 6;
-                    } else {
-                        j = 12;
-                    }
-                    long j4 = j2 * j;
-                    float f3 = ((f2 * f) - ((float) j4)) / ((float) U);
-                    if (f3 < 0.0f) {
-                        f3 = 0.0f;
-                    }
-                    p30Var2.x2 = f3;
-                    fc7 fc7Var = MediaController.y().v0;
-                    if (fc7Var != null && fc7Var.S3()) {
-                        p30Var2.S0(fc7Var, false);
-                    }
-                    if (p30Var2.w2 == -1 && u20Var.w > 0) {
-                        if (j3 > 200 || p30Var2.x2 == 0.0f) {
-                            u20Var.y = currentTimeMillis;
-                            if (p30Var2.x2 == 0.0f) {
-                                MediaController.y().f0(MediaController.y().v0, 0.0f);
-                                ctc ctcVar2 = MediaController.y().j0;
-                                if (ctcVar2 != null) {
-                                    ctcVar2.f0();
-                                }
-                            } else {
-                                MediaController.y().f0(MediaController.y().v0, f3);
-                            }
-                        }
-                        if (u20Var.w > 0 && p30Var2.x2 > 0.0f) {
-                            bm.h3(u20Var.F, 16L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                u20Var.x = System.currentTimeMillis();
-                return;
+                return !((q14) obj).f.a.isEmpty();
         }
     }
 }

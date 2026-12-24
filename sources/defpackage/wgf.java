@@ -1,47 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class wgf {
-    public static u0g j;
-    public static final hpd k;
-    public final String a;
-    public final String b;
-    public final cgf c;
-    public final pua d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new hpd(objArr);
+import java.util.List;
+public abstract class wgf {
+    public static void a(pyb pybVar, int i, ny2 ny2Var) {
+        long j = pybVar.j(i);
+        List p = pybVar.p(j);
+        if (!p.isEmpty()) {
+            if (i != pybVar.q() - 1) {
+                long j2 = pybVar.j(i + 1) - pybVar.j(i);
+                if (j2 > 0) {
+                    ny2Var.accept(new r93(j, j2, p));
+                    return;
+                }
+                return;
+            }
+            w5c.e();
+        }
     }
 
-    public wgf(Context context, pua puaVar, cgf cgfVar, String str) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = rp2.a(context);
-        this.d = puaVar;
-        this.c = cgfVar;
-        lif.m();
-        this.g = str;
-        cq6.Q();
-        this.e = cq6.V(new no7(this, (byte) 5));
-        cq6.Q();
-        puaVar.getClass();
-        this.f = cq6.V(new lgf(puaVar, (byte) 0));
-        hpd hpdVar = k;
-        if (hpdVar.containsKey(str)) {
-            i = xv3.d(context, (String) hpdVar.get(str), false);
-        } else {
-            i = -1;
-        }
-        this.h = i;
+    public static void b(defpackage.pyb r12, defpackage.zyb r13, defpackage.ny2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wgf.b(pyb, zyb, ny2):void");
     }
 }

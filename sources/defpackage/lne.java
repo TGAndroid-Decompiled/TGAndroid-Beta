@@ -1,17 +1,16 @@
 package defpackage;
-public final class lne implements m08 {
-    public static final lne a = new Object();
+public interface lne {
+    Object a();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(3)), 4)), 5)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, m3e m3eVar);
+
+    void d(mbe mbeVar, mbe mbeVar2);
+
+    int e(mbe mbeVar);
+
+    boolean f(mbe mbeVar, mbe mbeVar2);
+
+    boolean g(Object obj);
 }

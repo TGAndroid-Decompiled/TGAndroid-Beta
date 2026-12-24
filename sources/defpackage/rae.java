@@ -1,17 +1,15 @@
 package defpackage;
-public final class rae implements m08 {
-    public static final rae a = new Object();
+public final class rae {
+    public static final rae a;
+    public static final rae[] b;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new rae[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static rae[] values() {
+        return (rae[]) b.clone();
     }
 }

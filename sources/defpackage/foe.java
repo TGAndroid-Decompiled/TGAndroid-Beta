@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class foe {
-    public static final int a = 0;
+public final class foe implements y68 {
+    public static final foe a = new Object();
 
     static {
-        System.currentTimeMillis();
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

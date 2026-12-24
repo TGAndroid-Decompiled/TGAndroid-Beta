@@ -1,8 +1,3 @@
 package defpackage;
-public abstract class p0e {
-    public static final int a = 0;
-
-    static {
-        p0e.class.getClassLoader();
-    }
+public final class p0e extends yrd implements a1e {
 }

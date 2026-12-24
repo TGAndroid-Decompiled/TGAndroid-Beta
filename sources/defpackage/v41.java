@@ -1,13 +1,10 @@
 package defpackage;
-public final class v41 implements kw4 {
-    public final byte a;
+public interface v41 {
+    void a();
 
-    public v41(byte b) {
-        this.a = b;
-    }
+    void b();
 
-    @Override
-    public final java.lang.Object apply(java.lang.Object r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v41.apply(java.lang.Object):java.lang.Object");
-    }
+    void c();
+
+    void d(w51 w51Var);
 }

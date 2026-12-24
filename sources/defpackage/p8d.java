@@ -1,32 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class p8d extends AnimatorListenerAdapter {
-    public final u22 a;
-    public final y5d b;
-    public final q8d c;
+import org.telegram.messenger.voip.VoIPService;
+public final class p8d implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final int c;
 
-    public p8d(q8d q8dVar, u22 u22Var, y5d y5dVar) {
-        this.c = q8dVar;
-        this.a = u22Var;
-        this.b = y5dVar;
+    public p8d(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            bm.x1(this.b);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$28(i);
+                return;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                return;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                return;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                return;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
+                return;
+            default:
+                voIPService.lambda$updateConnectionState$78(i);
+                return;
         }
     }
 }

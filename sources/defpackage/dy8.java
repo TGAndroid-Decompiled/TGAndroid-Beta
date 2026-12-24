@@ -1,124 +1,139 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_contacts_deleteContacts;
-import org.telegram.tlgen.TLMethod_payments_clearSavedInfo;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PrivacySettingsActivity;
-public final class dy8 implements vd {
-    public final byte a;
-    public final PrivacySettingsActivity b;
+import org.telegram.ui.Components.RadialProgress2;
+public final class dy8 extends ay8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    public dy8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public dy8(String str) {
+        long j;
+        String str2;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
+        }
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        if (split.length > 1) {
+            str2 = split[split.length - 1];
+        } else {
+            str2 = "?";
+        }
+        this.f = str2;
+        int p1 = cn.p1(name, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            TextPaint textPaint = new TextPaint(1);
+            dg9.p(textPaint, cn.M(13.0f));
+            textPaint.setColor(l8c.v0(null, l8c.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, cn.M(34.0f), TextUtils.TruncateAt.END), textPaint, cn.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 
-    public final void a() {
-        int i;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 2:
-                fy8 fy8Var = privacySettingsActivity.a;
-                if (fy8Var != null && (i = privacySettingsActivity.s) >= 0) {
-                    fy8Var.g(i);
-                    return;
+    public static cy8 d(View view, String str, String str2, TLRPC.Document document, fi7 fi7Var) {
+        cy8 cy8Var = new cy8();
+        cy8Var.a.setColor(l8c.v0(null, l8c.A6, false));
+        cy8Var.b.setColor(l8c.v0(null, l8c.s6, false));
+        cy8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        cy8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(cn.M(21.0f));
+        cy8Var.c.f(l8c.Te, l8c.Ue, l8c.fd, l8c.gd);
+        if (fi7.V3(document)) {
+            if (fi7.i3(document)) {
+                TLRPC.PhotoSize y = ok4.y(document.thumbs, cn.M(22.0f), true, null, false);
+                cy8Var.c.i(ok4.y(document.thumbs, cn.M(44.0f), true, y, true), y, document, fi7Var);
+            } else {
+                String u0 = fi7.u0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(u0);
+                RadialProgress2 radialProgress22 = cy8Var.c;
+                if (!isEmpty) {
+                    radialProgress22.g(u0);
+                } else {
+                    radialProgress22.h(null, null, null);
                 }
-                return;
-            default:
-                privacySettingsActivity.E0();
-                return;
+            }
+            cy8Var.c.setIcon(0, false, false);
+        } else {
+            cy8Var.c.setIcon(5, false, false);
         }
+        if (str == null) {
+            str = "";
+        }
+        cy8Var.e = str;
+        cy8Var.f = str2;
+        cy8Var.m = -1;
+        cy8Var.g = null;
+        cy8Var.h = null;
+        cy8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new by8(cy8Var));
+        return cy8Var;
     }
 
     @Override
-    public final void u(de deVar, int i) {
-        String M0;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.getClass();
-                try {
-                    Dialog dialog = privacySettingsActivity.visibleDialog;
-                    if (dialog != null) {
-                        dialog.dismiss();
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = wi6.M0(2131746388, "PrivacyPaymentsClearAlertTitle");
-                de deVar2 = alertDialog$Builder.a;
-                deVar2.S = M02;
-                deVar2.U = wi6.M0(2131746390, "PrivacyPaymentsClearAlert");
-                alertDialog$Builder.j(wi6.M0(2131752055, "ClearButton"), new dy8(privacySettingsActivity, (byte) 1));
-                alertDialog$Builder.g(wi6.M0(2131752564, "Cancel"), null);
-                privacySettingsActivity.showDialog(deVar2);
-                privacySettingsActivity.showDialog(deVar2);
-                TextView textView = (TextView) deVar2.d(-1);
-                if (textView != null) {
-                    r1c.X(textView, p0c.k7, null);
-                    return;
-                }
-                return;
-            case 1:
-                privacySettingsActivity.getClass();
-                TLMethod_payments_clearSavedInfo tLMethod_payments_clearSavedInfo = new TLMethod_payments_clearSavedInfo();
-                boolean[] zArr = privacySettingsActivity.a0;
-                tLMethod_payments_clearSavedInfo.credentials = zArr[1];
-                tLMethod_payments_clearSavedInfo.info = zArr[0];
-                privacySettingsActivity.getUserConfig().y = null;
-                privacySettingsActivity.getUserConfig().u(false);
-                privacySettingsActivity.getConnectionsManager().sendRequest(tLMethod_payments_clearSavedInfo, new eh2((byte) 0));
-                if (zArr[0]) {
-                    if (zArr[1]) {
-                        M0 = wi6.M0(2131746386, "PrivacyPaymentsPaymentShippingCleared");
-                    } else {
-                        M0 = wi6.M0(2131746385, "PrivacyPaymentsShippingInfoCleared");
-                    }
-                } else if (zArr[1]) {
-                    M0 = wi6.M0(2131746387, "PrivacyPaymentsPaymentInfoCleared");
-                } else {
-                    return;
-                }
-                j41.b0(privacySettingsActivity).Q(2131623982, 36, M0).j();
-                return;
-            case 2:
-            case 3:
-            default:
-                de o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
-                privacySettingsActivity.c = o;
-                o.j0 = false;
-                if (privacySettingsActivity.T != privacySettingsActivity.U) {
-                    znc userConfig = privacySettingsActivity.getUserConfig();
-                    boolean z = privacySettingsActivity.U;
-                    userConfig.V = z;
-                    privacySettingsActivity.T = z;
-                    privacySettingsActivity.getUserConfig().u(false);
-                }
-                yx2 contactsController = privacySettingsActivity.getContactsController();
-                cy8 cy8Var = new cy8(privacySettingsActivity, (byte) 1);
-                contactsController.K();
-                TLMethod_contacts_deleteContacts tLMethod_contacts_deleteContacts = new TLMethod_contacts_deleteContacts();
-                int size = contactsController.f0.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    tLMethod_contacts_deleteContacts.id.add(contactsController.getMessagesController().q1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
-                }
-                contactsController.getConnectionsManager().sendRequest(tLMethod_contacts_deleteContacts, new km(contactsController, cy8Var, (byte) 26));
-                return;
-            case 4:
-                privacySettingsActivity.getClass();
-                cp6 cp6Var = new cp6();
-                cy8 cy8Var2 = new cy8(privacySettingsActivity, (byte) 2);
-                cp6Var.G = (byte) 3;
-                cp6Var.a = 12;
-                cp6Var.g0 = cy8Var2;
-                privacySettingsActivity.presentFragment(cp6Var);
-                return;
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - cn.M(34.0f)) / 2.0f, cn.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public dy8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String w = MediaController.w(uri);
+        this.d = w;
+        String[] split = w.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int p1 = cn.p1(w, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            dg9.p(textPaint, cn.M(13.0f));
+            textPaint.setColor(l8c.v0(null, l8c.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, cn.M(34.0f), TextUtils.TruncateAt.END), textPaint, cn.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

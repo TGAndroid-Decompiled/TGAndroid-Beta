@@ -1,10 +1,15 @@
 package defpackage;
+public enum mgc extends rhc {
+    public mgc() {
+        super("BogusComment", 42);
+    }
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class mgc extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
+    public final void c(bfc bfcVar, on1 on1Var) {
+        on1Var.q();
+        rec recVar = new rec();
+        recVar.e.append(on1Var.f('>'));
+        bfcVar.g(recVar);
+        bfcVar.a(rhc.a);
     }
 }

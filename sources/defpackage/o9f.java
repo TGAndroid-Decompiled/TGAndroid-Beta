@@ -1,12 +1,11 @@
 package defpackage;
-public abstract class o9f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+public final class o9f {
+    public static final pka a;
+
+    static {
+        int i = dbe.r;
+        Object[] objArr = nee.I;
+        new rfe("FIDO");
+        a = new pka(Boolean.FALSE);
     }
 }

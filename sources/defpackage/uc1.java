@@ -1,219 +1,147 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.RoundedCorner;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewParent;
-import android.view.WindowInsets;
 import android.widget.FrameLayout;
-public final class uc1 extends nx3 {
-    public en0 d0;
-    public qm0 e0;
-    public final k0c f0;
-    public final an0 g0;
-    public final ad1 h0;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class uc1 extends FrameLayout {
+    public final r9d a;
+    public final pc1 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
+    public final sc1 f;
+    public TLRPC.User h;
+    public boolean n;
+    public long r;
 
-    public uc1(ad1 ad1Var, Context context, oya oyaVar, int i, n83 n83Var, k0c k0cVar, an0 an0Var) {
-        super(context, oyaVar, null, i, true, n83Var);
-        this.h0 = ad1Var;
-        this.f0 = k0cVar;
-        this.g0 = an0Var;
-    }
-
-    @Override
-    public final void C() {
-        this.h0.M.a();
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ad1 ad1Var = this.h0;
-        if ((ad1Var instanceof jd1) && ((jd1) ad1Var).O1) {
-            return false;
+    public uc1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n = false;
+        this.r = SystemClock.elapsedRealtime();
+        setBackgroundColor(-14999773);
+        r9d r9dVar = new r9d(launchActivity, false, true, false, false);
+        this.a = r9dVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
+        p9d p9dVar = r9dVar.d;
+        p9dVar.setScalingType(scalingType);
+        p9dVar.setEnableHardwareScaler(true);
+        p9dVar.setRotateTextureWithScreen(true);
+        r9dVar.e0 = (byte) 1;
+        p9dVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = r9dVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
-        return super.dispatchTouchEvent(motionEvent);
+        addView(r9dVar, mgf.c(-1.0f, -1));
+        pc1 pc1Var = new pc1(launchActivity);
+        this.b = pc1Var;
+        addView(pc1Var, mgf.c(-1.0f, -1));
+        TextView textView = new TextView(launchActivity);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 13.0f);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(1);
+        textView.setShadowLayer(cn.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        addView(textView, mgf.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
+        TextView textView2 = new TextView(launchActivity);
+        this.d = textView2;
+        textView2.setTextColor(-1275068417);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setSingleLine();
+        textView2.setGravity(1);
+        textView2.setShadowLayer(cn.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        textView2.setVisibility(8);
+        addView(textView2, mgf.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
+        sc1 sc1Var = new sc1(launchActivity);
+        this.f = sc1Var;
+        addView(sc1Var, mgf.c(-1.0f, -1));
+        sc1Var.a();
+        ImageView imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(l8c.I(cn.M(28.0f), 1711276032));
+        addView(imageView, mgf.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        n54 emojiView = getEmojiView();
-        if (emojiView != null) {
-            ad1 ad1Var = this.h0;
-            if (ad1Var.getEditTextStyle() == 2 || ad1Var.getEditTextStyle() == 3) {
-                emojiView.x0 = false;
-                emojiView.w2 = false;
-                emojiView.setShouldDrawBackground(false);
-                if (ad1Var instanceof ed1) {
-                    emojiView.setPadding(0, 0, 0, bm.n);
-                    emojiView.c = 3;
-                }
-                emojiView.updateColors();
-            }
-        }
-        if (emojiView != null) {
-            emojiView.K2 = true;
-            emojiView.setClipToOutline(true);
-            emojiView.setOutlineProvider(new sj((byte) 1));
-        }
-    }
-
-    @Override
-    public final void h(Canvas canvas, ix3 ix3Var) {
-        float Y1;
-        Bitmap bitmap;
-        ?? r1;
-        int i;
-        int i2;
-        WindowInsets rootWindowInsets;
-        ix3 ix3Var2 = ix3Var;
-        ad1 ad1Var = this.h0;
-        ypb ypbVar = ad1Var.d;
-        RectF rectF = ad1Var.z0;
-        rectF.set(0.0f, 0.0f, ix3Var2.getWidth(), bm.M(29.0f) + ix3Var2.getHeight());
-        int i3 = 0;
-        if (ad1Var.h0 != null) {
-            if (this.e0 == null) {
-                if (Build.VERSION.SDK_INT >= 31 && (rootWindowInsets = getRootWindowInsets()) != null) {
-                    RoundedCorner roundedCorner = rootWindowInsets.getRoundedCorner(3);
-                    RoundedCorner roundedCorner2 = rootWindowInsets.getRoundedCorner(2);
-                    if (roundedCorner == null) {
-                        i2 = 0;
-                    } else {
-                        i2 = roundedCorner.getRadius();
-                    }
-                    if (roundedCorner2 == null) {
-                        i = 0;
-                    } else {
-                        i = roundedCorner2.getRadius();
-                    }
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                qm0 c = ad1Var.h0.c(ix3Var2, null, false);
-                c.q(v7e.i(this.f0));
-                this.e0 = c;
-                c.u(bm.M(29.0f), bm.M(29.0f), i, i2, true);
-                qm0 qm0Var = this.e0;
-                qm0Var.U = true;
-                qm0Var.v(bm.M(32.0f));
-                qm0 qm0Var2 = this.e0;
-                qm0Var2.S.g = 0.4f;
-                qm0Var2.o();
-            }
-            Rect rect = bm.Q;
-            rectF.round(rect);
-            this.e0.setBounds(rect);
-            this.e0.draw(canvas);
-        } else if (ad1Var.g()) {
-            en0 en0Var = this.d0;
-            if (en0Var == null) {
-                en0Var = new en0(this.g0, ix3Var2, 7, false);
-                this.d0 = en0Var;
-            }
-            ad1Var.h(en0Var, canvas, ad1Var.z0, bm.M(29.0f), false, 0.0f, -ix3Var2.getY(), false);
-            ypbVar.m = bm.M(29.0f);
-            ypbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, bm.M(29.0f) + ((int) rectF.bottom));
-            ypbVar.draw(canvas);
-        } else {
-            Paint paint = ad1Var.e;
-            FrameLayout frameLayout = ad1Var.K;
-            if (ad1Var.o0 > 0.0f && ad1Var.u0 != null && ad1Var.s0 != null && (bitmap = ad1Var.r0) != null && !bitmap.isRecycled()) {
-                ad1Var.t0.reset();
-                ad1Var.t0.postScale(frameLayout.getWidth() / ad1Var.r0.getWidth(), frameLayout.getHeight() / ad1Var.r0.getHeight());
-                float f = 0.0f;
-                float f2 = 0.0f;
-                ix3 ix3Var3 = ix3Var2;
-                while (i3 < 8 && ix3Var3 != null) {
-                    f += ix3Var3.getX();
-                    f2 += ix3Var3.getY();
-                    ViewParent parent = ix3Var3.getParent();
-                    if (parent instanceof View) {
-                        r1 = (View) parent;
-                    } else {
-                        r1 = 0;
-                    }
-                    i3++;
-                    ix3Var3 = r1;
-                }
-                ad1Var.t0.postTranslate(-f, -f2);
-                ad1Var.s0.setLocalMatrix(ad1Var.t0);
-                ad1Var.u0.setAlpha((int) (ad1Var.o0 * 255.0f * 0.95f));
-                canvas.drawRoundRect(rectF, 0.0f, 0.0f, ad1Var.u0);
-            }
-            if (ad1Var.u0 == null) {
-                Y1 = 128.0f;
-            } else {
-                Y1 = bm.Y1(ad1Var.o0, 128, 153) * 0.95f;
-            }
-            paint.setAlpha((int) Y1);
-            canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
-        }
-    }
-
-    @Override
-    public final void r() {
-        this.h0.M.a();
-    }
-
-    @Override
-    public final void t(int i, int i2) {
-        this.h0.s(i, i2);
-    }
-
-    @Override
-    public final boolean w(int i) {
-        ad1 ad1Var = this.h0;
-        uc1 uc1Var = ad1Var.f;
-        ObjectAnimator objectAnimator = ad1Var.g0;
-        if (objectAnimator != null && objectAnimator.isRunning() && i == ad1Var.c0) {
-            return false;
-        }
-        ad1Var.invalidate();
-        if (ad1Var.a0) {
-            ad1Var.a0 = false;
-            if (ad1Var.b0 != i) {
-                ObjectAnimator objectAnimator2 = ad1Var.g0;
-                if (objectAnimator2 == null || !objectAnimator2.isRunning() || i != ad1Var.c0) {
-                    ObjectAnimator objectAnimator3 = ad1Var.g0;
-                    if (objectAnimator3 != null) {
-                        objectAnimator3.cancel();
-                    }
-                    uc1Var.getEditText().setScrollY(ad1Var.b0);
-                    zw3 editText = uc1Var.getEditText();
-                    int i2 = ad1Var.b0;
-                    ad1Var.c0 = i;
-                    ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);
-                    ad1Var.g0 = ofInt;
-                    ofInt.setDuration(240L);
-                    ad1Var.g0.setInterpolator(a73.h);
-                    ad1Var.g0.addListener(new l91(this, (byte) 2));
-                    ad1Var.g0.start();
-                    return false;
-                }
-                return true;
-            }
+    public static boolean a(VoIPService voIPService) {
+        if (voIPService != null && voIPService.getRemoteVideoState() == 2) {
             return true;
         }
-        return true;
+        return false;
     }
 
-    @Override
-    public final void x() {
-        this.h0.M.e = true;
+    public final void b() {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
+        }
+        TLRPC.User user = sharedInstance.getUser();
+        TextView textView = this.c;
+        pc1 pc1Var = this.b;
+        if (user != null && user != this.h) {
+            this.h = user;
+            sharedInstance.getAccount();
+            pc1Var.a(user);
+            textView.setText(uwc.r(user));
+        }
+        boolean a = a(sharedInstance);
+        boolean z2 = true;
+        r9d r9dVar = this.a;
+        if (a && !r9dVar.d.c.S && SystemClock.elapsedRealtime() - this.r < 1200) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!a || (!r9dVar.d.c.S && !z)) {
+            z2 = false;
+        }
+        if (this.n != z2) {
+            this.n = z2;
+            if (z2) {
+                i2 = 8;
+            } else {
+                i2 = 0;
+            }
+            pc1Var.setVisibility(i2);
+            if (z2) {
+                i3 = 8;
+            } else {
+                i3 = 0;
+            }
+            textView.setVisibility(i3);
+        }
+        if (sharedInstance.isMicMute()) {
+            i = 2131232442;
+        } else {
+            i = 2131232446;
+        }
+        this.e.setImageResource(i);
+        this.f.c();
+        int callState = sharedInstance.getCallState();
+        TextView textView2 = this.d;
+        if (callState == 5) {
+            textView2.setText(xo6.M0(2131742695, null));
+            textView2.setVisibility(0);
+        } else if (callState != 3) {
+            textView2.setText(xo6.M0(2131742861, null));
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(8);
+        }
     }
 }

@@ -1,34 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class ar implements AdapterView.OnItemClickListener {
-    public final byte a;
-    public final Object b;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
+public final class ar extends ContentFrameLayout {
+    public final cr r;
 
-    public ar(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ar(cr crVar, w13 w13Var) {
+        super(w13Var);
+        this.r = crVar;
     }
 
     @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cr crVar = (cr) obj;
-                fr frVar = crVar.X;
-                frVar.setSelection(i);
-                if (frVar.getOnItemClickListener() != null) {
-                    frVar.performItemClick(view, i, crVar.U.getItemId(i));
-                }
-                crVar.dismiss();
-                return;
-            default:
-                ((SearchView) obj).m(i);
-                return;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                cr crVar = this.r;
+                crVar.h(crVar.p(0), true);
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(kfe.a(getContext(), i));
     }
 }

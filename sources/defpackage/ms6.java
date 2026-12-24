@@ -1,24 +1,40 @@
 package defpackage;
 
-import java.util.Map;
-public final class ms6 extends n3 {
-    public final Map.Entry b;
-    public final ps6 c;
+import android.content.Context;
+import org.telegram.ui.PasscodeActivity;
+public final class ms6 extends ro2 {
+    public final byte h;
+    public final Object n;
 
-    public ms6(Map.Entry entry, ps6 ps6Var) {
-        super((byte) 0, false);
-        this.b = entry;
-        this.c = ps6Var;
+    public ms6(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b.getKey();
-    }
-
-    @Override
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.c(entry.getKey(), entry.getValue());
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                ((ps6) obj).h(null);
+                return;
+            case 1:
+                ((it6) obj).h(null);
+                return;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.I) {
+                    postDelayed(new x28(this, (byte) 11), 260L);
+                    return;
+                } else {
+                    passcodeActivity.C0();
+                    return;
+                }
+            default:
+                ((usc) obj).K0();
+                return;
+        }
     }
 }

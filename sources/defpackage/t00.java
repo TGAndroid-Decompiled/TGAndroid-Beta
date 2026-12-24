@@ -1,9 +1,3 @@
 package defpackage;
-
-import android.view.MotionEvent;
-public final class t00 extends u35 {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
+public final class t00 extends Exception {
 }

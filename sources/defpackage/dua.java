@@ -1,4 +1,3 @@
 package defpackage;
-public interface dua {
-    void Q();
+public final class dua extends p2 {
 }

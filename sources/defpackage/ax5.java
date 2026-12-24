@@ -1,27 +1,40 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
-public final class ax5 extends InputConnectionWrapper {
-    public final cx5 a;
+import org.telegram.tgnet.TLRPC;
+public interface ax5 {
+    boolean a();
 
-    public ax5(InputConnection inputConnection, cx5 cx5Var) {
-        super(inputConnection, false);
-        this.a = cx5Var;
-    }
+    void b(boolean z, boolean z2);
 
-    @Override
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        pr4 pr4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            pr4Var = new pr4(new dx5(inputContentInfo), (byte) 8);
-        }
-        if (this.a.a(pr4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean f();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    fi7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean h();
+
+    boolean j();
 }

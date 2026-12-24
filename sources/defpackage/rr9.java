@@ -1,112 +1,103 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class rr9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
+public final class rr9 extends i0c implements q15 {
+    public byte a;
+    public final sr9 b;
+    public final Map c;
+    public final nl1 d;
+    public final ad3 e;
 
-    public rr9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(p0c.I.o());
+    public rr9(sr9 sr9Var, Map map, nl1 nl1Var, ad3 ad3Var, x13 x13Var) {
+        super(2, x13Var);
+        this.b = sr9Var;
+        this.c = map;
+        this.d = nl1Var;
+        this.e = ad3Var;
     }
 
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = bm.M(12.0f);
-        float M2 = bm.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    @Override
+    public final x13 create(Object obj, x13 x13Var) {
+        return new rr9(this.b, this.c, this.d, this.e, x13Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((rr9) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        nuc nucVar = nuc.a;
+        ad3 ad3Var = this.e;
+        t23 t23Var = t23.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
+            }
+            this.a = (byte) 3;
+            ad3Var.invoke(message, this);
+            if (nucVar == t23Var) {
+            }
         }
-        this.b.setShadowLayer(M, 0.0f, M2, p0c.p1(f, -16777216));
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b == 3) {
+                    jmf.b(obj);
+                } else {
+                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+            } else {
+                jmf.b(obj);
+            }
+        } else {
+            jmf.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+            }
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                }
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                nl1 nl1Var = this.d;
+                this.a = (byte) 1;
+                if (nl1Var.invoke(jSONObject, this) == t23Var) {
+                    return t23Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                ad3Var.invoke("Bad response code: " + responseCode, this);
+                if (nucVar == t23Var) {
+                    return t23Var;
+                }
+            }
+        }
+        return nucVar;
     }
 }

@@ -1,48 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class mz7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public yi2 c;
-    public boolean d;
-    public lz7 e;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
+public final class mz7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final w03 a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (wi6.a0) {
-                f = 0.0f;
-            } else {
-                f = 60.0f;
-            }
-            float M = bm.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!wi6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, p0c.h0);
+    public mz7(w03 w03Var) {
+        this.a = w03Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        boolean z;
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        int i = 5;
+        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
+            z = false;
+        } else {
+            z = true;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+        if (z) {
+            i = 10;
+        }
+        this.a.i(i);
     }
 }

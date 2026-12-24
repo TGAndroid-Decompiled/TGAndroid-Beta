@@ -1,56 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class rp0 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class rp0 implements Runnable {
+    public final byte a = 1;
+    public final TLRPC.Chat b;
 
-    public rp0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public rp0(meb mebVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && rp0.class == obj.getClass()) {
-                rp0 rp0Var = (rp0) obj;
-                TL_stories.Boost boost = rp0Var.d;
-                boolean z2 = rp0Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = rp0Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat != null) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    LaunchActivity.R().showAsSheet(new kr0(-chat.id), obj);
+                    return;
                 }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == rp0Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+                return;
+            default:
+                meb.h2(llb.l0(chat, true));
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public rp0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    public rp0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

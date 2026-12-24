@@ -1,47 +1,31 @@
 package defpackage;
 
+import android.view.View;
+import android.view.WindowInsets;
 import org.telegram.ui.o;
-public final class vu extends uef {
+public final class vu implements View.OnApplyWindowInsetsListener {
     public final byte a;
-    public final o b;
 
-    public vu(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public vu(nia niaVar) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final void a(boolean z) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    oVar.i0.h(false);
-                    return;
-                }
-                return;
-            default:
-                ry0 ry0Var = oVar.J;
-                if (ry0Var != null) {
-                    ry0Var.C0 = z;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b() {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         switch (this.a) {
             case 0:
-                if (bm.G3()) {
-                    new j41(this.b.h0, null).i(wi6.M0(2131743671, null)).j();
-                    return;
-                }
-                return;
+                return o.J(windowInsets);
+            case 1:
+                return o01.c(view, windowInsets);
+            case 2:
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
             default:
-                return;
+                return tja.e(view, windowInsets);
         }
+    }
+
+    public vu(byte b) {
+        this.a = b;
     }
 }

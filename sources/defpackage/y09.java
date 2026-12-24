@@ -1,32 +1,18 @@
 package defpackage;
+public final class y09 implements tc3 {
+    public final tc3 a;
 
-import android.graphics.Paint;
-import org.telegram.ui.ProfileActivity;
-public final class y09 extends Paint {
-    public final byte a;
-    public final Object b;
-
-    public y09(Object obj, byte b) {
-        super(1);
-        this.a = b;
-        this.b = obj;
+    public y09(tc3 tc3Var) {
+        this.a = tc3Var;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.setAlpha(i);
-                ((ProfileActivity) obj).fragmentView.invalidate();
-                return;
-            default:
-                super.setAlpha(i);
-                gz9 gz9Var = (gz9) obj;
-                gz9Var.a.setAlpha(Math.round(i * 0.2f));
-                gz9Var.invalidate();
-                return;
-        }
+    public final Object a(q15 q15Var, y13 y13Var) {
+        return this.a.a(new x09(q15Var, null, (byte) 0), y13Var);
+    }
+
+    @Override
+    public final iv4 getData() {
+        return this.a.getData();
     }
 }

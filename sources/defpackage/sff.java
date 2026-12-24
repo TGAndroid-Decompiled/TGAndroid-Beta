@@ -1,28 +1,17 @@
 package defpackage;
-public final class sff {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final myf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class sff implements y68 {
+    public static final sff a = new Object();
 
-    public sff(sbf sbfVar) {
-        this.a = sbfVar.a;
-        this.b = sbfVar.b;
-        this.c = sbfVar.c;
-        this.d = sbfVar.d;
-        this.e = (myf) sbfVar.k;
-        this.f = sbfVar.e;
-        this.g = sbfVar.f;
-        this.h = sbfVar.g;
-        this.i = sbfVar.h;
-        this.j = sbfVar.i;
-        this.k = sbfVar.j;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

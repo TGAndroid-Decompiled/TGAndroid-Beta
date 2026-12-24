@@ -1,50 +1,19 @@
 package defpackage;
-public final class gke extends q6f {
-    private static final gke zzd;
-    private static volatile gff zze;
-    private n8f zzc = xff.d;
-
-    static {
-        gke gkeVar = new gke();
-        zzd = gkeVar;
-        q6f.g(gke.class, gkeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        gff gffVar;
-        switch (ple.a[i - 1]) {
-            case 1:
-                return new gke();
-            case 2:
-                return new m6f(zzd);
-            case 3:
-                return new vff(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", yke.class});
-            case 4:
-                return zzd;
-            case 5:
-                gff gffVar2 = zze;
-                if (gffVar2 == null) {
-                    synchronized (gke.class) {
-                        gff gffVar3 = zze;
-                        gffVar = gffVar3;
-                        if (gffVar3 == null) {
-                            ?? obj = new Object();
-                            zze = obj;
-                            gffVar = obj;
-                        }
-                    }
-                    return gffVar;
-                }
-                return gffVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                hed.b();
-                break;
+public abstract class gke {
+    public static final Object a(k23 k23Var, Object obj, Object obj2, q15 q15Var, x13 x13Var) {
+        Object c = g6e.c(k23Var, obj2);
+        try {
+            s9b s9bVar = new s9b(x13Var, k23Var);
+            wsc.a(2, q15Var);
+            Object invoke = q15Var.invoke(obj, s9bVar);
+            g6e.a(k23Var, c);
+            if (invoke == t23.a) {
+                x13Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            g6e.a(k23Var, c);
+            throw th;
         }
-        return null;
     }
 }

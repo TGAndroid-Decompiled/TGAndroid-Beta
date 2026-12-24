@@ -1,261 +1,173 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-public final class lq0 extends View implements h0c {
-    public final tx9 E;
-    public boolean F;
-    public int G;
-    public cd9 H;
-    public int I;
-    public int J;
-    public final RectF a;
-    public final Paint b;
-    public final TextPaint c;
-    public final iq0 d;
-    public final cd9 e;
-    public boolean f;
-    public float h;
-    public String n;
-    public StaticLayout r;
-    public float s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import android.app.Activity;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_channels_convertToGigagroup;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UserInfoActivity;
+public final class lq0 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public lq0(Context context) {
-        super(context);
-        this.a = new RectF();
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        iq0 iq0Var = new iq0(this);
-        this.d = iq0Var;
-        cd9 cd9Var = new cd9(2131623945, bm.M(20.0f), bm.M(20.0f));
-        this.e = cd9Var;
-        this.n = wi6.M0(2131752866, null);
-        this.F = true;
-        updateColors();
-        iq0Var.n = true;
-        iq0Var.h = false;
-        iq0Var.a(false, 0.0f);
-        iq0Var.setCallback(this);
-        textPaint.setTypeface(bm.o());
-        iq0Var.a.setStrokeCap(Paint.Cap.ROUND);
-        iq0Var.l = true;
-        int M = bm.M(16.0f);
-        int v0 = p0c.v0(null, p0c.zi, false);
-        this.G = v0;
-        tx9 h0 = p0c.h0(M, M, M, M, 0, v0, v0);
-        this.E = h0;
-        h0.setCallback(this);
-        cd9Var.setCallback(this);
-        cd9Var.N(this);
-        setContentDescription(wi6.M0(2131754913, "AccDescrBotMenu"));
+    public lq0(b69 b69Var, bl0 bl0Var, dyc dycVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
+        this.a = b;
+        this.e = b69Var;
+        this.c = bl0Var;
+        this.f = dycVar;
+        this.d = activity;
+        this.g = inputStorePaymentPurpose;
+        this.b = list;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.Of));
-        hashSet.add(Integer.valueOf(p0c.Qf));
-        hashSet.add(Integer.valueOf(p0c.zi));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        if (this.r != null) {
-            boolean z2 = this.f;
-            float f = this.h;
-            if (z2) {
-                if (f != 1.0f) {
-                    float f2 = f + 0.10666667f;
-                    this.h = f2;
-                    if (f2 > 1.0f) {
-                        this.h = 1.0f;
-                    } else {
-                        invalidate();
-                    }
-                    z = true;
-                }
-                z = false;
-            } else {
-                if (f != 0.0f) {
-                    float f3 = f - 0.10666667f;
-                    this.h = f3;
-                    if (f3 < 0.0f) {
-                        this.h = 0.0f;
-                    } else {
-                        invalidate();
-                    }
-                    z = true;
-                }
-                z = false;
-            }
-            float interpolation = a73.f.getInterpolation(this.h);
-            if (z && interpolation > 0.0f) {
-                this.c.setAlpha((int) (255.0f * interpolation));
-            }
-            if (this.F) {
-                this.a.set(0.0f, 0.0f, nu9.v(this.s, bm.M(4.0f), interpolation, bm.M(40.0f)), getMeasuredHeight());
-                canvas.drawRoundRect(this.a, bm.M(16.0f), bm.M(16.0f), this.b);
-                int v0 = p0c.v0(null, p0c.zi, false);
-                if (v0 != this.G) {
-                    tx9 tx9Var = this.E;
-                    this.G = v0;
-                    p0c.F1(tx9Var, v0, true);
-                }
-                tx9 tx9Var2 = this.E;
-                RectF rectF = this.a;
-                tx9Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.E.draw(canvas);
-            }
-            if (this.x) {
-                canvas.save();
-                canvas.translate(bm.M(9.5f), bm.M(6.0f));
-                cd9 cd9Var = this.e;
-                cd9Var.setBounds(0, 0, cd9Var.b, cd9Var.c);
-                cd9Var.draw(canvas);
-                canvas.restore();
-                if (cd9Var.j0) {
-                    invalidate();
-                }
-            } else {
-                canvas.save();
-                canvas.translate(bm.M(8.0f), bm.M(4.0f));
-                this.d.draw(canvas);
-                canvas.restore();
-            }
-            if (interpolation > 0.0f) {
-                canvas.save();
-                canvas.translate(bm.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
-                this.r.draw(canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.E.setState(getDrawableState());
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.E.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
-        if (this.J != size || this.r == null) {
-            this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            TextPaint textPaint = this.c;
-            textPaint.setTextSize(bm.M(15.0f));
-            this.J = size;
-            CharSequence m = sy3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
-            int i3 = (int) (bm.q.x * 0.6f);
-            StaticLayout c = gcb.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
-            this.r = c;
-            if (c.getLineCount() > 0) {
-                f = this.r.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.s = f;
-        }
-        int M = bm.M(40.0f);
-        if (this.f) {
-            M = nu9.w(4.0f, (int) this.s, M);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
-    }
-
-    public void setDrawBackgroundDrawable(boolean z) {
-        this.F = z;
-        invalidate();
-    }
-
-    public void setOpened(boolean z) {
-        float f;
-        if (this.w != z) {
-            this.w = z;
-        }
-        int i = 1;
-        if (this.x) {
-            if (this.y != z) {
-                cd9 cd9Var = this.e;
-                cd9Var.stop();
-                cd9Var.h = true;
-                if (z) {
-                    i = cd9Var.e[0];
-                }
-                cd9Var.L(i);
-                cd9Var.start();
-                this.y = z;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.c;
+        Object obj5 = this.b;
+        Object obj6 = this.e;
+        switch (b) {
+            case 0:
+                cn.g3(new mq0(tL_error, (sq0) obj6, tLObject, (List) obj5, (bl0) obj4, (sq0) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, (byte) 0));
                 return;
-            }
-            return;
+            case 1:
+                cn.g3(new mq0(tL_error, (kyc) obj6, tLObject, (List) obj5, (bl0) obj4, (kyc) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, (byte) 1));
+                return;
+            case 2:
+                cn.g3(new mq0((Object) ((dv6) obj6), tL_error, tLObject, (Object) ((Bundle) obj5), (Object) ((String) obj4), (Object) ((b73) obj3), (Object) ((TLRPC.TL_codeSettings) obj2), (Object) ((TLMethod) obj), (byte) 7));
+                return;
+            case 3:
+                pq7 pq7Var = (pq7) obj6;
+                Activity activity = (Activity) obj5;
+                ef efVar = (ef) obj4;
+                vs7 vs7Var = (vs7) obj3;
+                e eVar = (e) obj2;
+                TLMethod_channels_convertToGigagroup tLMethod_channels_convertToGigagroup = (TLMethod_channels_convertToGigagroup) obj;
+                pq7Var.getClass();
+                if (tL_error == null) {
+                    if (activity != null) {
+                        cn.g3(new bp7(activity, efVar, (byte) 0));
+                    }
+                    pq7Var.d4((TLRPC.Updates) tLObject, false);
+                    cn.g3(new qg(vs7Var, (byte) 2));
+                    return;
+                }
+                cn.g3(new lo7(pq7Var, vs7Var, activity, efVar, tL_error, eVar, tLMethod_channels_convertToGigagroup, (byte) 1));
+                return;
+            case 4:
+                r18 r18Var = (r18) obj6;
+                r18Var.getClass();
+                cn.g3(new mq0((Object) r18Var, tL_error, (TLObject) obj5, (Object) tLObject, (Object) ((qp1) obj4), (Object) ((String) obj3), (Object) ((ConnectionsManager) obj2), (Object) ((xv1) obj), (byte) 9));
+                return;
+            case 5:
+                cn.g3(new mq0(tLObject, (b69) obj6, (bl0) obj4, (dyc) ((g55) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGift) obj), (List) obj5, tL_error, (byte) 10));
+                return;
+            case 6:
+                cn.g3(new mq0(tLObject, (b69) obj6, (bl0) obj4, (dyc) ((ej2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 11));
+                return;
+            case 7:
+                final hqc hqcVar = (hqc) obj6;
+                final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
+                final String str = (String) obj4;
+                final fqc fqcVar = (fqc) obj3;
+                final jv jvVar = (jv) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                hqcVar.getClass();
+                if (tLObject instanceof TLRPC.TL_messages_translateResult) {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
+                    if (arrayList.size() <= 0) {
+                        cn.g3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r6;
+                                jv jvVar2 = jvVar;
+                                fqc fqcVar2 = fqcVar;
+                                String str2 = str;
+                                TL_stories.StoryItem storyItem2 = storyItem;
+                                hqc hqcVar2 = hqcVar;
+                                hqcVar2.getClass();
+                                switch (b2) {
+                                    case 0:
+                                        storyItem2.translatedLng = str2;
+                                        storyItem2.translatedText = null;
+                                        hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                        hqcVar2.O.remove(fqcVar2);
+                                        jvVar2.run();
+                                        return;
+                                    default:
+                                        storyItem2.translatedLng = str2;
+                                        storyItem2.translatedText = null;
+                                        hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                        hqcVar2.O.remove(fqcVar2);
+                                        jvVar2.run();
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    } else {
+                        cn.g3(new lo7(hqcVar, storyItem, str, tL_textWithEntities, arrayList.get(0), fqcVar, jvVar, (byte) 21));
+                        return;
+                    }
+                }
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r6;
+                        jv jvVar2 = jvVar;
+                        fqc fqcVar2 = fqcVar;
+                        String str2 = str;
+                        TL_stories.StoryItem storyItem2 = storyItem;
+                        hqc hqcVar2 = hqcVar;
+                        hqcVar2.getClass();
+                        switch (b2) {
+                            case 0:
+                                storyItem2.translatedLng = str2;
+                                storyItem2.translatedText = null;
+                                hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                hqcVar2.O.remove(fqcVar2);
+                                jvVar2.run();
+                                return;
+                            default:
+                                storyItem2.translatedLng = str2;
+                                storyItem2.translatedText = null;
+                                hqcVar2.getMessagesController().R1().k.h(storyItem2.dialogId, storyItem2);
+                                hqcVar2.O.remove(fqcVar2);
+                                jvVar2.run();
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cn.g3(new mq0((UserInfoActivity) obj6, tL_error, (TLMethod) obj5, (TL_account.TL_birthday) obj4, (TLRPC.UserFull) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
+                return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d.a(true, f);
     }
 
-    public void setWebView(boolean z) {
-        this.x = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.c;
-        try {
-            this.b.setColor(p0c.v0(null, p0c.Of, false));
-            int v0 = p0c.v0(null, p0c.Qf, false);
-            iq0 iq0Var = this.d;
-            iq0Var.k = v0;
-            iq0Var.j = v0;
-            cd9 cd9Var = this.e;
-            if (cd9Var != null && (cd9Var != this.H || v0 != this.I)) {
-                this.H = cd9Var;
-                this.I = v0;
-                cd9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            int alpha = textPaint.getAlpha();
-            textPaint.setColor(v0);
-            if (alpha != 255) {
-                textPaint.setAlpha(alpha);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && this.E != drawable) {
-            return false;
-        }
-        return true;
+    public lq0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.f = obj4;
+        this.d = obj5;
+        this.g = obj6;
     }
 }

@@ -1,11 +1,13 @@
 package defpackage;
-public final class zdd {
-    public static final jla c = new jla((byte) 23);
-    public final aed a;
-    public final int b;
 
-    public zdd(aed aedVar, int i) {
-        this.a = aedVar;
-        this.b = i;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class zdd extends CharacterStyle implements UpdateAppearance {
+    public int a;
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

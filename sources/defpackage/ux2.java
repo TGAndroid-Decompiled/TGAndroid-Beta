@@ -1,23 +1,50 @@
 package defpackage;
 
-import java.text.CollationKey;
-import java.text.Collator;
-public final class ux2 extends Collator {
-    @Override
-    public final int compare(String str, String str2) {
-        if (str != null && str2 != null) {
-            return str.compareTo(str2);
+import android.os.Bundle;
+public final class ux2 {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final int a;
+    public final int b;
+    public final String c;
+    public final int d;
+    public final Bundle e;
+
+    static {
+        String str = ayc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+    }
+
+    public ux2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
+        this.a = i2;
+        this.b = i3;
+        this.c = str;
+        this.d = i4;
+        this.e = bundle;
+    }
+
+    public static ux2 a(Bundle bundle) {
+        int i2 = bundle.getInt(f, 0);
+        int i3 = bundle.getInt(j, 0);
+        String string = bundle.getString(g);
+        string.getClass();
+        String str = h;
+        alf.f(bundle.containsKey(str));
+        int i4 = bundle.getInt(str);
+        Bundle bundle2 = bundle.getBundle(i);
+        int i5 = bundle.getInt(k, 0);
+        if (bundle2 == null) {
+            bundle2 = Bundle.EMPTY;
         }
-        return 0;
-    }
-
-    @Override
-    public final CollationKey getCollationKey(String str) {
-        return null;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
+        return new ux2(i2, i3, string, i4, bundle2, i5);
     }
 }

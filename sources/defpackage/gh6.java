@@ -1,37 +1,59 @@
 package defpackage;
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
-public final class gh6 implements Runnable {
-    public final byte a;
-    public final ih6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class gh6 extends View {
+    public final byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public gh6(ih6 ih6Var, byte b) {
-        this.a = b;
-        this.b = ih6Var;
+    public gh6(Context context, Context context2) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(2131231610).mutate();
     }
 
     @Override
-    public final void run() {
-        zo8 zo8Var;
-        LaunchActivity launchActivity;
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        ih6 ih6Var = this.b;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
         switch (b) {
             case 0:
-                zo8 zo8Var2 = ih6Var.a;
-                if (zo8Var2 != null) {
-                    zo8Var2.e();
-                    return;
-                }
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                d29.d().f(-cn.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - cn.M(2.0f), d29.d().e());
+                float M = cn.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
                 return;
             default:
-                qob qobVar = ih6Var.c;
-                if (qobVar != null && ih6Var.P() && (zo8Var = ih6Var.a) != null && zo8Var.c == 0 && (launchActivity = LaunchActivity.L1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    qobVar.S();
-                    return;
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
                 }
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
+                drawable.draw(canvas);
                 return;
         }
+    }
+
+    public gh6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

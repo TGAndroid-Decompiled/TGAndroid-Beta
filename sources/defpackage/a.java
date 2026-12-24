@@ -1,68 +1,68 @@
 package defpackage;
 public final class a implements Runnable {
     public final byte a;
-    public final b1 b;
+    public final a1 b;
 
-    public a(b1 b1Var, byte b) {
+    public a(a1 a1Var, byte b) {
         this.a = b;
-        this.b = b1Var;
+        this.b = a1Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        b1 b1Var = this.b;
+        a1 a1Var = this.b;
         switch (b) {
             case 0:
-                a1 a1Var = b1Var.q2;
-                if (a1Var == null || a1Var.getSelectedTone() == null) {
-                    in5 in5Var = b1Var.u2;
-                    if (in5Var != null) {
-                        in5Var.f(true);
-                        b1Var.u2 = null;
+                z0 z0Var = a1Var.t2;
+                if (z0Var == null || z0Var.getSelectedTone() == null) {
+                    ws5 ws5Var = a1Var.x2;
+                    if (ws5Var != null) {
+                        ws5Var.f(true);
+                        a1Var.x2 = null;
                     }
-                    in5 in5Var2 = new in5(b1Var.getContext(), 1);
-                    b1Var.u2 = in5Var2;
-                    in5Var2.s();
-                    b1Var.u2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                    b1Var.u2.r(20.0f);
-                    b1Var.u2.t(bm.M(12.0f), bm.M(4.0f), p0c.p1(0.25f, -16777216));
-                    b1Var.u2.u(wi6.M0(2131754997, null));
-                    if (fp2.h(p0c.u0(p0c.X5, b1Var.H0)) < 0.5d) {
-                        b1Var.u2.i(956301311);
-                        in5 in5Var3 = b1Var.u2;
-                        in5Var3.I.u(-1);
-                        in5Var3.K.setColor(-1);
-                        b1Var.u2.t(bm.M(12.0f), bm.M(4.0f), p0c.p1(0.12f, -16777216));
+                    ws5 ws5Var2 = new ws5(a1Var.getContext(), 1);
+                    a1Var.x2 = ws5Var2;
+                    ws5Var2.t();
+                    a1Var.x2.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+                    a1Var.x2.s(20.0f);
+                    a1Var.x2.u(cn.M(12.0f), cn.M(4.0f), l8c.q1(0.25f, -16777216));
+                    a1Var.x2.v(xo6.M0(2131754997, null));
+                    if (or2.h(l8c.u0(l8c.X5, a1Var.K0)) < 0.5d) {
+                        a1Var.x2.i(956301311);
+                        ws5 ws5Var3 = a1Var.x2;
+                        ws5Var3.L.u(-1);
+                        ws5Var3.N.setColor(-1);
+                        a1Var.x2.u(cn.M(12.0f), cn.M(4.0f), l8c.q1(0.12f, -16777216));
                     }
-                    b1Var.u2.o(0.5f, 0.0f);
-                    in5 in5Var4 = b1Var.u2;
-                    in5Var4.d = 8000L;
-                    b1Var.b.addView(in5Var4, o6f.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
-                    b1Var.u2.x();
-                    b1Var.f1(true);
-                    b1Var.j1.getViewTreeObserver().addOnPreDrawListener(new z(b1Var, b1Var.u2, (byte) 0));
+                    a1Var.x2.p(0.5f, 0.0f);
+                    ws5 ws5Var4 = a1Var.x2;
+                    ws5Var4.d = 8000L;
+                    a1Var.b.addView(ws5Var4, mgf.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+                    a1Var.x2.y();
+                    a1Var.f1(true);
+                    a1Var.m1.getViewTreeObserver().addOnPreDrawListener(new y(a1Var, a1Var.x2, (byte) 0));
                     return;
                 }
                 return;
             case 1:
-                if (!b1Var.D2) {
-                    b1Var.w2.setVisibility(8);
+                if (!a1Var.G2) {
+                    a1Var.z2.setVisibility(8);
                     return;
                 }
                 return;
             case 2:
-                if (b1Var.D2) {
-                    b1Var.v2.setVisibility(8);
+                if (a1Var.G2) {
+                    a1Var.y2.setVisibility(8);
                     return;
                 }
                 return;
             case 3:
-                bm.I3(b1Var.t2.d);
+                cn.I3(a1Var.w2.d);
                 return;
             default:
-                b1Var.i1(0, 0, false);
-                b1Var.dismiss();
+                a1Var.i1(0, 0, false);
+                a1Var.dismiss();
                 return;
         }
     }

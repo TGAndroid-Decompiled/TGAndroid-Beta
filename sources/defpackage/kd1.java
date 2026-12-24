@@ -1,67 +1,20 @@
 package defpackage;
-
-import android.content.res.Resources;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-public final class kd1 {
-    public final int a;
-    public final Drawable b;
-    public final b61 c;
-    public final gn d;
-    public final gn e;
-    public final RectF f;
-    public String g;
-    public dxb h;
-    public dxb i;
-    public float j;
-    public boolean k;
-    public final ld1 l;
+public final class kd1 extends pd1 {
+    public final ld1 l0;
 
     public kd1(ld1 ld1Var, int i) {
-        int i2;
-        this.l = ld1Var;
-        this.c = new b61(ld1Var);
-        a73 a73Var = a73.h;
-        this.d = new gn(ld1Var, 0L, 260L, a73Var);
-        this.e = new gn(ld1Var, 0L, 260L, a73Var);
-        this.f = new RectF();
-        this.a = i;
-        Resources resources = ld1Var.getContext().getResources();
-        if (i < 0) {
-            i2 = 2131230936;
-        } else {
-            i2 = 2131230935;
-        }
-        this.b = resources.getDrawable(i2).mutate();
+        super(i);
+        this.l0 = ld1Var;
     }
 
-    public final float a() {
-        float M = bm.M(30.0f);
-        int i = this.a;
-        ld1 ld1Var = this.l;
-        if (i < 0) {
-            float f = M / 2.0f;
-            return Math.max(bm.M(8.0f) + f, (ld1Var.h - bm.M(8.0f)) - f);
-        }
-        return (M / 2.0f) + ld1Var.n + bm.M(8.0f);
+    @Override
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
     }
 
-    public final void b(String str) {
-        dxb dxbVar;
-        if (TextUtils.equals(str, this.g)) {
-            return;
-        }
-        this.g = str;
-        ld1 ld1Var = this.l;
-        if (str == null) {
-            dxbVar = null;
-        } else {
-            dxb dxbVar2 = new dxb(str, 14.0f, bm.o());
-            dxbVar2.p = o40.d(110.0f, ld1Var.getWidth(), bm.M(40.0f));
-            dxbVar = dxbVar2;
-        }
-        this.h = dxbVar;
-        ld1Var.invalidate();
+    @Override
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
     }
 }

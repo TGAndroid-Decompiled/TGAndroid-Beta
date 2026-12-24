@@ -1,10 +1,21 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class sca extends FrameLayout {
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+public final class sca implements tca {
+    public final ScrollFeedbackProvider a;
+
+    public sca(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(240.0f), 1073741824));
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

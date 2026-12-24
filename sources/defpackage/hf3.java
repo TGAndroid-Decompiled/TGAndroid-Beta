@@ -1,14 +1,14 @@
 package defpackage;
 public final class hf3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final long a;
+    public final long b;
+    public long c;
+    public int d;
 
-    public hf3(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public hf3(int i, long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = i;
     }
 }

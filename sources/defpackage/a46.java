@@ -1,13 +1,9 @@
 package defpackage;
+public final class a46 extends umd {
+    public final int b;
 
-import java.util.regex.Pattern;
-public abstract class a46 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
-
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a46.a(java.lang.Object, java.lang.Object):boolean");
+    public a46(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
     }
 }

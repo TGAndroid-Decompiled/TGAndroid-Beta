@@ -1,74 +1,116 @@
 package defpackage;
-public final class ih3 {
-    public final kb9 a;
-    public final byte b;
-    public final byte c;
 
-    public ih3(kb9 kb9Var, int i, int i2) {
-        waf.a(kb9Var, "Null dependency anInterface.");
-        this.a = kb9Var;
-        this.b = i;
-        this.c = i2;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class ih3 extends qbf implements Map {
+    public final Map b;
+
+    public ih3(Map map) {
+        this.b = map;
     }
 
-    public static ih3 a(kb9 kb9Var) {
-        return new ih3(kb9Var, 1, 0);
+    @Override
+    public final void clear() {
+        this.b.clear();
     }
 
-    public static ih3 b(Class cls) {
-        return new ih3(1, 0, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ih3) {
-            ih3 ih3Var = (ih3) obj;
-            if (this.a.equals(ih3Var.a) && this.b == ih3Var.b && this.c == ih3Var.c) {
-                return true;
-            }
-            return false;
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        if (b == 1) {
-            str = "required";
-        } else if (b == 0) {
-            str = "optional";
-        } else {
-            str = "set";
-        }
-        sb.append(str);
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 != 0) {
-            if (b2 != 1) {
-                if (b2 == 2) {
-                    str2 = "deferred";
-                } else {
-                    o67.b(nu9.k(b2, "Unsupported injection: "));
-                    return null;
+    @Override
+    public final boolean containsValue(Object obj) {
+        vnc vncVar = new vnc(entrySet().iterator());
+        if (obj == null) {
+            while (vncVar.hasNext()) {
+                if (vncVar.next() == null) {
+                    return true;
                 }
-            } else {
-                str2 = "provider";
             }
-        } else {
-            str2 = "direct";
+            return false;
         }
-        return o40.l(sb, str2, "}");
+        while (vncVar.hasNext()) {
+            if (obj.equals(vncVar.next())) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public ih3(int i, int i2, Class cls) {
-        this(kb9.a(cls), i, i2);
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return inf.b(this.b.entrySet(), new t20((byte) 1));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && khf.b(this, obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return inf.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return inf.b(this.b.keySet(), new t20((byte) 2));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

@@ -1,201 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Bundle;
+import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.Components.FragmentContextView;
-public final class st4 extends fd9 {
-    public boolean r;
-    public boolean s;
-    public final rt4 w;
-    public final rt4 x;
-    public final FragmentContextView y;
+public abstract class st4 extends bha {
+    public final boolean d;
 
-    public st4(FragmentContextView fragmentContextView, Context context) {
-        super(context);
-        this.y = fragmentContextView;
-        this.w = new Runnable(this) {
-            public final st4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                int i;
-                byte b = r2;
-                st4 st4Var = this.b;
-                switch (b) {
-                    case 0:
-                        FragmentContextView fragmentContextView2 = st4Var.y;
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            cd9 cd9Var = fragmentContextView2.E;
-                            if (fragmentContextView2.P) {
-                                i = 15;
-                            } else {
-                                i = 29;
-                            }
-                            if (cd9Var.L(i)) {
-                                boolean z = fragmentContextView2.P;
-                                cd9 cd9Var2 = fragmentContextView2.E;
-                                if (z) {
-                                    cd9Var2.I(0);
-                                } else {
-                                    cd9Var2.I(14);
-                                }
-                            }
-                            fragmentContextView2.y.d();
-                            p0c.E0().c(true);
-                            fragmentContextView2.a.h(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        FragmentContextView fragmentContextView3 = st4Var.y;
-                        if (st4Var.r && VoIPService.getSharedInstance() != null) {
-                            st4Var.r = false;
-                            st4Var.s = true;
-                            fragmentContextView3.P = false;
-                            bm.h3(st4Var.w, 90L);
-                            try {
-                                fragmentContextView3.y.performHapticFeedback(3, 2);
-                                return;
-                            } catch (Exception unused) {
-                                return;
-                            }
-                        }
-                        return;
-                }
-            }
-        };
-        this.x = new Runnable(this) {
-            public final st4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                int i;
-                byte b = r2;
-                st4 st4Var = this.b;
-                switch (b) {
-                    case 0:
-                        FragmentContextView fragmentContextView2 = st4Var.y;
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            cd9 cd9Var = fragmentContextView2.E;
-                            if (fragmentContextView2.P) {
-                                i = 15;
-                            } else {
-                                i = 29;
-                            }
-                            if (cd9Var.L(i)) {
-                                boolean z = fragmentContextView2.P;
-                                cd9 cd9Var2 = fragmentContextView2.E;
-                                if (z) {
-                                    cd9Var2.I(0);
-                                } else {
-                                    cd9Var2.I(14);
-                                }
-                            }
-                            fragmentContextView2.y.d();
-                            p0c.E0().c(true);
-                            fragmentContextView2.a.h(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        FragmentContextView fragmentContextView3 = st4Var.y;
-                        if (st4Var.r && VoIPService.getSharedInstance() != null) {
-                            st4Var.r = false;
-                            st4Var.s = true;
-                            fragmentContextView3.P = false;
-                            bm.h3(st4Var.w, 90L);
-                            try {
-                                fragmentContextView3.y.performHapticFeedback(3, 2);
-                                return;
-                            } catch (Exception unused) {
-                                return;
-                            }
-                        }
-                        return;
-                }
-            }
-        };
+    public st4(boolean z) {
+        this.d = z;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        if (this.y.P) {
-            i = 2131742703;
-        } else {
-            i = 2131742766;
-        }
-        accessibilityNodeInfo.setText(wi6.M0(i, null));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        FragmentContextView fragmentContextView = this.y;
-        int i = fragmentContextView.U;
-        if (i != 3 && i != 1) {
-            return super.onTouchEvent(motionEvent);
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        rt4 rt4Var = this.w;
-        rt4 rt4Var2 = this.x;
-        if (sharedInstance == null) {
-            bm.r(rt4Var2);
-            bm.r(rt4Var);
-            this.r = false;
-            this.s = false;
+    public final boolean a() {
+        if (k() > j()) {
             return true;
         }
-        if (motionEvent.getAction() == 0 && sharedInstance.isMicMute()) {
-            bm.h3(rt4Var2, 300L);
-            this.r = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            bm.r(rt4Var);
-            if (this.r) {
-                bm.r(rt4Var2);
-                this.r = false;
-            } else if (this.s) {
-                fragmentContextView.P = true;
-                if (fragmentContextView.E.L(15)) {
-                    boolean z = fragmentContextView.P;
-                    cd9 cd9Var = fragmentContextView.E;
-                    if (z) {
-                        cd9Var.I(0);
-                    } else {
-                        cd9Var.I(14);
-                    }
-                }
-                fragmentContextView.y.d();
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        fragmentContextView.y.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                this.s = false;
-                p0c.E0().c(true);
-                fragmentContextView.a.h(true);
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
+        return false;
     }
+
+    @Override
+    public final boolean b() {
+        if (k() < i()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+        }
+    }
+
+    @Override
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i == s4.j.a()) {
+            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+            return true;
+        }
+        return false;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

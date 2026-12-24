@@ -1,5 +1,6 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class j6f extends qxe implements bff, RandomAccess {
+public final class j6f extends RuntimeException {
+    public j6f() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    }
 }

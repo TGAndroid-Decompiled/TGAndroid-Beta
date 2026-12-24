@@ -1,42 +1,10 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import java.util.logging.Logger;
 public abstract class t4f {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
-        }
-        return str;
-    }
+    public static final int a = 0;
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return xr1.p(1, list);
-            }
-            ad5.n();
-            return null;
-        }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
-    }
-
-    public static void c(List list, cu8 cu8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (cu8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+    static {
+        Logger.getLogger(t4f.class.getName());
     }
 }

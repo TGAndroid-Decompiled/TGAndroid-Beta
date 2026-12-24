@@ -1,97 +1,51 @@
 package defpackage;
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
-public final class bz4 extends p10 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+import java.lang.reflect.InvocationTargetException;
+public final class bz4 {
+    public static final f5b b = new f5b(0);
+    public final hz4 a;
 
-    public bz4(String str) {
-        this.b = new AudioDecoder(str);
+    public bz4(hz4 hz4Var) {
+        this.a = hz4Var;
     }
 
-    @Override
-    public final short a() {
-        short s;
-        if (this.j) {
-            int i = this.f;
-            if (i < this.e) {
-                this.f = i + 1;
-                return (short) 0;
-            }
-            f();
-            ShortBuffer shortBuffer = this.i;
-            if (shortBuffer != null && shortBuffer.remaining() > 0) {
-                s = this.i.get();
-            } else {
-                s = 0;
-            }
-            f();
-            ShortBuffer shortBuffer2 = this.i;
-            if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-                return s;
-            }
-            this.j = false;
-            return s;
+    public static Class b(ClassLoader classLoader, String str) {
+        f5b f5bVar = b;
+        f5b f5bVar2 = (f5b) f5bVar.get(classLoader);
+        if (f5bVar2 == null) {
+            f5bVar2 = new f5b(0);
+            f5bVar.put(classLoader, f5bVar2);
         }
-        nm4.j("Audio input has no remaining value.");
-        return (short) 0;
-    }
-
-    @Override
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer != null && shortBuffer.remaining() > 0) {
-            return;
+        Class cls = (Class) f5bVar2.get(str);
+        if (cls == null) {
+            Class<?> cls2 = Class.forName(str, false, classLoader);
+            f5bVar2.put(str, cls2);
+            return cls2;
         }
-        AudioDecoder audioDecoder = this.b;
-        AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-        if (decode.index >= 0) {
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
-            return;
-        }
-        this.i = null;
+        return cls;
     }
 
-    public bz4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final ey4 a(String str) {
+        try {
+            return (ey4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new RuntimeException(yz6.m("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

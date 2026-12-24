@@ -1,38 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public final class ar9 implements View.OnClickListener {
-    public final byte a;
-    public final ry0 b;
-    public final Runnable c;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class ar9 extends b16 {
+    public final br9 c;
 
-    public ar9(ry0 ry0Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ry0Var;
-        this.c = runnable;
+    public ar9(br9 br9Var) {
+        this.c = br9Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ry0 ry0Var = this.b;
-        switch (b) {
-            case 0:
-                ry0Var.dismiss();
-                runnable.run();
-                return;
-            case 1:
-                ry0Var.dismiss();
-                runnable.run();
-                return;
-            default:
-                ry0Var.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public final Object get(int i) {
+        br9 br9Var = this.c;
+        alf.j(i, br9Var.h);
+        Object[] objArr = br9Var.e;
+        int i2 = i << 1;
+        boolean z = br9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

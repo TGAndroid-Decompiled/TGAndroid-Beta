@@ -1,6 +1,19 @@
 package defpackage;
-public final class bw7 extends vz4 {
-    public bw7(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
-    }
+public final class bw7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

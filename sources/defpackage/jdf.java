@@ -1,17 +1,39 @@
 package defpackage;
-public final class jdf implements m08 {
-    public static final jdf a = new Object();
+public final class jdf extends sue {
+    private static final jdf zzb;
+    private int zzd;
+    private int zzf;
+    private tbf zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private mve zzg = xue.e;
+    private qve zzh = d3f.e;
 
     static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
+        jdf jdfVar = new jdf();
+        zzb = jdfVar;
+        sue.k(jdf.class, jdfVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new use(zzb);
+                }
+                return new jdf();
+            }
+            return new j3f(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", oje.f, "zzg", oje.e, "zzh", xhf.class, "zzi", "zzj", "zzk"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

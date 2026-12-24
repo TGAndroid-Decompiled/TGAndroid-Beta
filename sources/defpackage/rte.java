@@ -1,123 +1,53 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class rte extends ebe implements RandomAccess {
-    public static final Object[] d;
-    public static final rte e;
-    public Object[] b;
-    public int c;
+public final class rte extends bgf {
+    private static final rte zzg;
+    private static volatile qof zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
-        Object[] objArr = new Object[0];
-        d = objArr;
-        e = new rte(objArr, 0, false);
-    }
-
-    public rte(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
+        rte rteVar = new rte();
+        zzg = rteVar;
+        bgf.g(rte.class, rteVar);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            Object[] objArr = this.b;
-            int length = objArr.length;
-            if (i2 < length) {
-                System.arraycopy(objArr, i, objArr, i3, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
-                System.arraycopy(this.b, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final Object d(int i) {
+        qof qofVar;
+        switch (bve.a[i - 1]) {
+            case 1:
+                return new rte();
+            case 2:
+                return new xff(zzg);
+            case 3:
+                return new fpf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", rve.h, "zze", rve.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                qof qofVar2 = zzh;
+                if (qofVar2 == null) {
+                    synchronized (rte.class) {
+                        qof qofVar3 = zzh;
+                        qofVar = qofVar3;
+                        if (qofVar3 == null) {
+                            ?? obj = new Object();
+                            zzh = obj;
+                            qofVar = obj;
+                        }
+                    }
+                    return qofVar;
+                }
+                return qofVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                uod.b();
+                break;
         }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final eme zzd(int i) {
-        Object[] copyOf;
-        if (i >= this.c) {
-            if (i == 0) {
-                copyOf = d;
-            } else {
-                copyOf = Arrays.copyOf(this.b, i);
-            }
-            return new rte(copyOf, this.c, true);
-        }
-        ze8.h();
         return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i == length) {
-            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 }

@@ -1,129 +1,162 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class fc9 implements ValueAnimator.AnimatorUpdateListener {
-    public final ic9 a;
-    public final yd2 b;
+public final class fc9 extends LinearLayout implements e8c {
+    public final h8c a;
+    public final do6 b;
     public final ImageReceiver c;
-    public final long d;
-    public hm0 e;
-    public hm0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+    public final TextView d;
+    public boolean e;
 
-    public fc9(ic9 ic9Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        ad0 ad0Var = new ad0((k0c) null);
-        int i = znc.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(ic9Var.a);
-        this.c = imageReceiver2;
-        this.a = ic9Var;
-        yd2 yd2Var = ic9Var.E;
-        this.b = yd2Var;
-        this.d = j;
-        ad0Var.p = 1.0f;
-        if (qi3.D(j)) {
-            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(j));
-            ad0Var.q(Z1);
-            if (moc.D(Z1)) {
-                str2 = wi6.M0(2131745491, null);
-                ad0Var.f(1);
-                ad0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.X(null, null, null, null, ad0Var, 0L, null, Z1, 0);
-                imageReceiver.o0(bm.M(21.0f));
-                imageReceiver.g0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-                Paint g2 = yd2Var.g2("paintChatActionText");
-                if (str2 == null && g2 != null) {
-                    int M = bm.M(48.0f);
-                    TextPaint textPaint = new TextPaint(g2);
-                    CharSequence ellipsize = TextUtils.ellipsize(str2, textPaint, bm.q.x - M, TextUtils.TruncateAt.END);
-                    this.h = new StaticLayout(ellipsize, textPaint, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    return;
-                }
-            }
-            imageReceiver = imageReceiver2;
-            str = Z1 != null ? yx2.m(0, Z1.first_name, Z1.last_name) : "";
-            imageReceiver.S(Z1, ad0Var, null);
+    public fc9(Context context, h8c h8cVar) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = h8cVar;
+        setOrientation(1);
+        do6 do6Var = new do6();
+        this.b = do6Var;
+        int i6 = l8c.A6;
+        int u0 = l8c.u0(i6, h8cVar);
+        do6Var.h(l8c.q1(0.05f, u0), l8c.q1(0.15f, u0), l8c.q1(0.1f, u0), l8c.q1(0.3f, u0));
+        do6Var.k(4.0f);
+        do6Var.x.setStrokeWidth(cn.M(1.0f));
+        imageReceiver.p0(cn.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        if (xo6.a0) {
+            i = 5;
         } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            ad0Var.p(M0);
-            imageReceiver.S(M0, ad0Var, null);
+            i = 3;
         }
-        str2 = str;
-        imageReceiver.o0(bm.M(21.0f));
-        imageReceiver.g0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-        Paint g22 = yd2Var.g2("paintChatActionText");
-        if (str2 == null) {
+        textView.setGravity(i);
+        n9c.X(textView, i6, h8cVar);
+        textView.setTextSize(1, 16.0f);
+        boolean z = xo6.a0;
+        if (z) {
+            i2 = 70;
+        } else {
+            i2 = 18;
         }
+        if (z) {
+            i3 = 18;
+        } else {
+            i3 = 70;
+        }
+        addView(textView, mgf.t(-1, -2, 55, i2, 10, i3, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(xo6.a0 ? 5 : 3);
+        j19.y(textView2, l8c.t6, h8cVar, null, 2131752632);
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = xo6.a0;
+        if (z2) {
+            i4 = 70;
+        } else {
+            i4 = 18;
+        }
+        if (z2) {
+            i5 = 18;
+        } else {
+            i5 = 70;
+        }
+        addView(textView2, mgf.t(-1, -2, 55, i4, 0, i5, 8));
+        setWillNotDraw(false);
     }
 
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 > f8) {
-            float f9 = (f3 + f4) / 2.0f;
-            float f10 = f2 - f8;
-            float max = Math.max(0.0f, f3 - f6);
-            float max2 = Math.max(0.0f, f7 - f4);
-            float f11 = max + max2;
-            if (f11 < 0.1f) {
-                return f9;
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.b0(xz5.p(kld.b(tL_businessLocation.geo_point, cn.M(44.0f), cn.M(44.0f), 15, Math.min(2, (int) Math.ceil(cn.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.f0(null);
             }
-            return o40.B(f10, 2.0f, (max - max2) / f11, f9);
-        } else if (f6 < f3) {
-            return f3 + f5;
-        } else {
-            if (f7 > f4) {
-                return f4 - f5;
-            }
-            return f;
         }
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / bm.M(21.0f), f3 / bm.M(21.0f));
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(((this.l * 0.25f) + 0.75f) * f4);
-        imageReceiver.g(canvas);
-        canvas.restore();
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
+        invalidate();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    public final void onDraw(Canvas canvas) {
+        int width;
+        float f;
+        if (xo6.a0) {
+            width = cn.M(16.0f);
+        } else {
+            width = getWidth() - cn.M(60.0f);
         }
-        this.a.invalidateSelf();
+        float f2 = width;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.h0(f2, cn.M(8.0f), cn.M(44.0f), cn.M(44.0f));
+        imageReceiver.g(canvas);
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint V0 = l8c.V0(this.a);
+            if (V0 == null) {
+                V0 = l8c.h0;
+            }
+            Paint paint = V0;
+            float f3 = 21.33f;
+            if (xo6.a0) {
+                f = 0.0f;
+            } else {
+                f = 21.33f;
+            }
+            float M = cn.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width2 = getWidth();
+            if (!xo6.a0) {
+                f3 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width2 - cn.M(f3), getMeasuredHeight(), paint);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        do6 do6Var = this.b;
+        if (do6Var != null) {
+            try {
+                int u0 = l8c.u0(l8c.A6, this.a);
+                do6Var.h(l8c.q1(0.05f, u0), l8c.q1(0.15f, u0), l8c.q1(0.1f, u0), l8c.q1(0.3f, u0));
+                invalidate();
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

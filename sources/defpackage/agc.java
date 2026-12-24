@@ -1,10 +1,17 @@
 package defpackage;
+public enum agc extends rhc {
+    public agc() {
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
+    }
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class agc extends FrameLayout {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void c(bfc bfcVar, on1 on1Var) {
+        if (on1Var.m('/')) {
+            bfcVar.f('/');
+            bfcVar.e();
+            bfcVar.a(rhc.Z);
+            return;
+        }
+        bfcVar.c = rhc.V;
     }
 }

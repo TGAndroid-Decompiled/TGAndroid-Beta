@@ -1,4 +1,3 @@
 package defpackage;
-public interface crd {
-    int zza();
+public enum crd extends erd {
 }

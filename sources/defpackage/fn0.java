@@ -1,310 +1,342 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.Buffer;
+import android.graphics.BitmapFactory;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.Utilities;
 public final class fn0 {
-    public FloatBuffer e;
-    public FloatBuffer f;
-    public FloatBuffer g;
-    public boolean h;
-    public int l;
-    public int m;
-    public ByteBuffer o;
-    public Bitmap p;
-    public boolean q;
-    public an0 t;
-    public int a = 1;
-    public int b = 1;
-    public boolean c = false;
-    public final bn0[] d = new bn0[2];
-    public final float[] i = new float[9];
-    public final float[] j = new float[16];
-    public final Object k = new Object();
-    public final Object n = new Object();
-    public final int[] r = new int[3];
-    public final int[] s = new int[3];
-    public final vz u = new vz(this, (byte) 14);
-    public final Matrix v = new Matrix();
+    public static int A;
+    public static lr B;
+    public static boolean v;
+    public static volatile boolean x;
+    public static ThreadPoolExecutor z;
+    public final dn0 a;
+    public final int b;
+    public final int c;
+    public final AtomicInteger d = new AtomicInteger(0);
+    public final ArrayList e;
+    public final boolean f;
+    public byte[] g;
+    public final Object h;
+    public int i;
+    public boolean j;
+    public volatile boolean k;
+    public final byte l;
+    public final File m;
+    public int n;
+    public final AtomicBoolean o;
+    public final o1 p;
+    public volatile boolean q;
+    public volatile boolean r;
+    public RandomAccessFile s;
+    public BitmapFactory.Options t;
+    public Bitmap u;
+    public static final ConcurrentHashMap w = new ConcurrentHashMap();
+    public static final int y = Utilities.j(Runtime.getRuntime().availableProcessors() - 2, 6, 1);
 
-    public final void a(int i, int i2, int i3, float[] fArr) {
-        char c;
-        float f;
-        Object obj;
-        if (fArr != null) {
-            c = 1;
+    public fn0(File file, dn0 dn0Var, cn0 cn0Var, int i, int i2, boolean z2, int i3) {
+        String str;
+        String str2;
+        RandomAccessFile randomAccessFile;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.h = new Object();
+        this.o = new AtomicBoolean(false);
+        this.p = new o1(this, (byte) 9);
+        this.a = dn0Var;
+        this.b = i;
+        this.c = i2;
+        this.l = cn0Var.a;
+        String name = file.getName();
+        if (z == null) {
+            int i4 = y;
+            z = new ThreadPoolExecutor(i4, i4, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue());
+        }
+        File file2 = new File(ok4.k(4), "acache");
+        boolean z3 = true;
+        if (!v) {
+            file2.mkdir();
+            v = true;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(name);
+        sb.append("_");
+        sb.append(i);
+        sb.append("_");
+        sb.append(i2);
+        if (z2) {
+            str = "_nolimit";
         } else {
-            c = 0;
+            str = " ";
         }
-        bn0 bn0Var = this.d[c];
-        if (bn0Var != null) {
-            GLES20.glBindFramebuffer(36160, this.r[0]);
-            GLES20.glViewport(0, 0, this.a, this.b);
-            GLES20.glClear(16384);
-            GLES20.glUseProgram(bn0Var.a);
-            GLES20.glUniform1i(bn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            if (c != 0) {
-                GLES20.glBindTexture(36197, i);
-            } else {
-                GLES20.glBindTexture(3553, i);
-            }
-            GLES20.glEnableVertexAttribArray(bn0Var.c);
-            GLES20.glVertexAttribPointer(bn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-            GLES20.glEnableVertexAttribArray(bn0Var.b);
-            GLES20.glVertexAttribPointer(bn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-            GLES20.glUniform2f(bn0Var.f, this.a, this.b);
-            float f2 = i2;
-            float f3 = i3;
-            GLES20.glUniform2f(bn0Var.g, f2, f3);
-            GLES20.glUniform1i(bn0Var.j, 0);
-            int i4 = bn0Var.k;
-            float f4 = 1.0f;
-            if (c != 0) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            GLES20.glUniform1f(i4, f);
-            if (c != 0) {
-                GLES20.glUniformMatrix4fv(bn0Var.l, 1, false, fArr, 0);
-            }
-            int i5 = bn0Var.m;
-            if (c == 0) {
-                f4 = 0.0f;
-            }
-            GLES20.glUniform1f(i5, f4);
-            xna.a(bn0Var.h, this.l);
-            xna.a(bn0Var.i, this.m);
-            synchronized (this.k) {
-                GLES20.glUniformMatrix4fv(bn0Var.d, 1, false, this.j, 0);
-            }
-            GLES20.glDrawArrays(5, 0, 4);
-            if (c != 0) {
-                bn0Var = this.d[0];
-                if (bn0Var == null) {
-                    return;
+        sb.append(str);
+        if (i3 != 0) {
+            str2 = dg9.m(i3, "_fitz");
+        } else {
+            str2 = "";
+        }
+        File file3 = new File(file2, y50.k(sb, str2, ".pcache2"));
+        this.m = file3;
+        this.f = (i >= cn.M(60.0f) || i2 >= cn.M(60.0f)) ? false : z3;
+        if (yxa.o() >= 2) {
+            this.k = file3.exists();
+            if (this.k) {
+                try {
+                    try {
+                        randomAccessFile = new RandomAccessFile(file3, "r");
+                        try {
+                            this.q = randomAccessFile.readBoolean();
+                            if (this.q && arrayList.isEmpty()) {
+                                randomAccessFile.seek(randomAccessFile.readInt());
+                                int readInt = randomAccessFile.readInt();
+                                e(randomAccessFile, readInt > 10000 ? 0 : readInt);
+                                if (arrayList.size() == 0) {
+                                    this.q = false;
+                                    this.k = false;
+                                    file3.delete();
+                                } else {
+                                    if (this.s != randomAccessFile) {
+                                        b();
+                                    }
+                                    this.s = randomAccessFile;
+                                }
+                            }
+                            if (this.s != randomAccessFile) {
+                                randomAccessFile.close();
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            try {
+                                th.printStackTrace();
+                                this.m.delete();
+                                this.k = false;
+                                if (this.s != randomAccessFile && randomAccessFile != null) {
+                                    randomAccessFile.close();
+                                }
+                            } catch (Throwable th2) {
+                                try {
+                                    if (this.s != randomAccessFile && randomAccessFile != null) {
+                                        randomAccessFile.close();
+                                    }
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                                throw th2;
+                            }
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        randomAccessFile = null;
+                    }
+                } catch (IOException e2) {
+                    e2.printStackTrace();
                 }
-                GLES20.glUseProgram(bn0Var.a);
-                GLES20.glEnableVertexAttribArray(bn0Var.c);
-                GLES20.glVertexAttribPointer(bn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-                GLES20.glEnableVertexAttribArray(bn0Var.b);
-                GLES20.glVertexAttribPointer(bn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-                GLES20.glUniform2f(bn0Var.f, this.a, this.b);
-                GLES20.glUniform2f(bn0Var.g, f2, f3);
-                GLES20.glUniform1i(bn0Var.j, 0);
-                xna.a(bn0Var.h, this.l);
-                xna.a(bn0Var.i, this.m);
-                GLES20.glUniform1f(bn0Var.k, 0.0f);
-                synchronized (this.k) {
-                    GLES20.glUniformMatrix4fv(bn0Var.d, 1, false, this.j, 0);
-                }
             }
-            GLES20.glBindFramebuffer(36160, this.r[1]);
-            GLES20.glUniform1i(bn0Var.j, 1);
-            GLES20.glUniform1i(bn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[0]);
-            GLES20.glDrawArrays(5, 0, 4);
-            GLES20.glBindFramebuffer(36160, this.r[2]);
-            int i6 = this.a;
-            int i7 = (this.c ? 1 : 0) << 1;
-            GLES20.glViewport(0, 0, i6 + i7, this.b + i7);
-            GLES20.glClear(16384);
-            GLES20.glEnableVertexAttribArray(bn0Var.b);
-            GLES20.glVertexAttribPointer(bn0Var.b, 2, 5126, false, 8, (Buffer) this.f);
-            GLES20.glUniform1i(bn0Var.j, 2);
-            GLES20.glUniform1i(bn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[1]);
-            an0 an0Var = this.t;
-            if (an0Var != null) {
-                obj = an0Var.h;
-            } else {
-                obj = null;
-            }
-            if (obj != null) {
-                synchronized (obj) {
-                    GLES20.glDrawArrays(5, 0, 4);
-                }
-            } else {
-                GLES20.glDrawArrays(5, 0, 4);
-            }
-            ByteBuffer byteBuffer = this.o;
-            if (byteBuffer != null) {
-                byteBuffer.rewind();
-                int i8 = this.a;
-                int i9 = (this.c ? 1 : 0) << 1;
-                GLES20.glReadPixels(0, 0, i8 + i9, this.b + i9, 6408, 5121, this.o);
-                synchronized (this.n) {
-                    this.p.copyPixelsFromBuffer(this.o);
-                    this.q = true;
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-            }
-            bm.r(this.u);
-            bm.g3(this.u);
+        } else {
+            this.k = false;
+            this.q = false;
         }
     }
 
-    public final boolean b(float f, int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
-        this.b = (int) Math.round(Math.sqrt(324.0f / f));
-        this.c = i;
-        if (!this.h) {
-            Matrix matrix = new Matrix();
-            Matrix matrix2 = this.v;
-            matrix.invert(matrix2);
-            matrix2.preScale(1.0f, 1.0f);
-            matrix2.postScale(1.0f, 1.0f);
-            c(matrix2);
-        }
-        float[] fArr = new float[8];
-        fArr[0] = -1.0f;
-        fArr[1] = 1.0f;
-        fArr[2] = 1.0f;
-        fArr[3] = 1.0f;
-        fArr[4] = -1.0f;
-        fArr[5] = -1.0f;
-        fArr[6] = 1.0f;
-        fArr[7] = -1.0f;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
-        allocateDirect.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
-        this.e = asFloatBuffer;
-        asFloatBuffer.put(fArr);
-        this.e.position(0);
-        for (int i6 = 0; i6 < 4; i6++) {
-            int i7 = i6 << 1;
-            fArr[i7] = ((i4 - i) / this.a) * fArr[i7];
-            int i8 = i7 + 1;
-            fArr[i8] = ((i5 - i) / this.b) * fArr[i8];
-        }
-        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
-        allocateDirect2.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
-        this.f = asFloatBuffer2;
-        asFloatBuffer2.put(fArr);
-        this.f.position(0);
-        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
-        allocateDirect3.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
-        this.g = asFloatBuffer3;
-        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        this.g.position(0);
-        String z2 = bm.z2(null, 2131623943);
-        String z22 = bm.z2(null, 2131623942);
-        if (z2 != null && z22 != null) {
-            int i9 = 0;
-            while (true) {
-                if (i9 < 2) {
-                    if (i9 == 1) {
-                        z22 = "#extension GL_OES_EGL_image_external : require\n" + z22.replace("sampler2D tex", "samplerExternalOES tex");
-                    }
-                    int h = rj4.h(35633, z2);
-                    int h2 = rj4.h(35632, z22);
-                    if (h == 0 || h2 == 0) {
+    public static void a(CountDownLatch[] countDownLatchArr) {
+        for (CountDownLatch countDownLatch : countDownLatchArr) {
+            if (countDownLatch != null) {
+                boolean z2 = false;
+                while (true) {
+                    try {
+                        countDownLatch.await();
                         break;
+                    } catch (InterruptedException unused) {
+                        z2 = true;
                     }
-                    int glCreateProgram = GLES20.glCreateProgram();
-                    GLES20.glAttachShader(glCreateProgram, h);
-                    GLES20.glAttachShader(glCreateProgram, h2);
-                    GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
-                    GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
-                    GLES20.glLinkProgram(glCreateProgram);
-                    int[] iArr = new int[1];
-                    GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-                    if (iArr[0] == 0) {
-                        GLES20.glDeleteProgram(glCreateProgram);
-                        return false;
-                    }
-                    ?? obj = new Object();
-                    obj.a = glCreateProgram;
-                    obj.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
-                    obj.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
-                    obj.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
-                    obj.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
-                    obj.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
-                    obj.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
-                    obj.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
-                    obj.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
-                    obj.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
-                    obj.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
-                    obj.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
-                    obj.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
-                    this.d[i9] = obj;
-                    i9++;
-                } else {
-                    int[] iArr2 = this.r;
-                    GLES20.glGenFramebuffers(3, iArr2, 0);
-                    int[] iArr3 = this.s;
-                    GLES20.glGenTextures(3, iArr3, 0);
-                    for (int i10 = 0; i10 < 3; i10++) {
-                        GLES20.glBindTexture(3553, iArr3[i10]);
-                        int i11 = this.a;
-                        if (i10 == 2) {
-                            i2 = i << 1;
-                        } else {
-                            i2 = 0;
-                        }
-                        int i12 = i11 + i2;
-                        int i13 = this.b;
-                        if (i10 == 2) {
-                            i3 = i << 1;
-                        } else {
-                            i3 = 0;
-                        }
-                        GLES20.glTexImage2D(3553, 0, 6408, i12, i13 + i3, 0, 6408, 5121, null);
-                        GLES20.glTexParameteri(3553, 10242, 33071);
-                        GLES20.glTexParameteri(3553, 10243, 33071);
-                        GLES20.glTexParameteri(3553, 10241, 9729);
-                        GLES20.glTexParameteri(3553, 10240, 9729);
-                        GLES20.glBindFramebuffer(36160, iArr2[i10]);
-                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr3[i10], 0);
-                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
-                        }
-                    }
-                    GLES20.glBindFramebuffer(36160, 0);
-                    int i14 = i << 1;
-                    this.p = Bitmap.createBitmap(this.a + i14, this.b + i14, Bitmap.Config.ARGB_8888);
-                    this.o = ByteBuffer.allocateDirect(((i14 + this.b) * (this.a + i14)) << 2);
-                    return true;
+                }
+                if (z2) {
+                    Thread.currentThread().interrupt();
                 }
             }
         }
-        return false;
     }
 
-    public final void c(Matrix matrix) {
-        this.h = true;
-        matrix.getValues(this.i);
-        synchronized (this.k) {
-            float[] fArr = this.j;
-            float[] fArr2 = this.i;
-            fArr[0] = fArr2[0];
-            fArr[1] = fArr2[3];
-            fArr[2] = 0.0f;
-            fArr[3] = fArr2[6];
-            fArr[4] = fArr2[1];
-            fArr[5] = fArr2[4];
-            fArr[6] = 0.0f;
-            fArr[7] = fArr2[7];
-            fArr[8] = 0.0f;
-            fArr[9] = 0.0f;
-            fArr[10] = 1.0f;
-            fArr[11] = 0.0f;
-            fArr[12] = fArr2[2];
-            fArr[13] = fArr2[5];
-            fArr[14] = 0.0f;
-            fArr[15] = fArr2[8];
+    public static void d() {
+        int i = A - 1;
+        A = i;
+        if (i <= 0) {
+            A = 0;
+            vj9.V0.postRunnable(new wd((byte) 9));
         }
+    }
+
+    public final void b() {
+        RandomAccessFile randomAccessFile = this.s;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn0.c():void");
+    }
+
+    public final void e(RandomAccessFile randomAccessFile, int i) {
+        if (i != 0) {
+            byte[] bArr = new byte[i << 3];
+            randomAccessFile.read(bArr);
+            ByteBuffer wrap = ByteBuffer.wrap(bArr);
+            for (int i2 = 0; i2 < i; i2++) {
+                en0 en0Var = new en0(i2);
+                en0Var.c = wrap.getInt();
+                en0Var.b = wrap.getInt();
+                this.e.add(en0Var);
+            }
+        }
+    }
+
+    public final byte[] f(en0 en0Var) {
+        boolean z2;
+        byte[] bArr;
+        if (this.f && Thread.currentThread().getName().startsWith("DispatchQueuePoolThreadSafety_")) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            bArr = (byte[]) w.get(Thread.currentThread());
+        } else {
+            bArr = this.g;
+        }
+        if (bArr != null && bArr.length >= en0Var.b) {
+            return bArr;
+        }
+        byte[] bArr2 = new byte[(int) (en0Var.b * 1.3f)];
+        if (z2) {
+            w.put(Thread.currentThread(), bArr2);
+            if (!x) {
+                x = true;
+                cn.h3(this.p, 5000L);
+            }
+            return bArr2;
+        }
+        this.g = bArr2;
+        return bArr2;
+    }
+
+    public final int g(int i, Bitmap bitmap) {
+        RandomAccessFile randomAccessFile;
+        boolean z2;
+        BitmapFactory.Options options;
+        if (!this.j) {
+            RandomAccessFile randomAccessFile2 = null;
+            try {
+                if (this.q || this.k) {
+                    if (!this.q || (randomAccessFile = this.s) == null) {
+                        randomAccessFile = new RandomAccessFile(this.m, "r");
+                        try {
+                            this.q = randomAccessFile.readBoolean();
+                            if (this.q && this.e.isEmpty()) {
+                                randomAccessFile.seek(randomAccessFile.readInt());
+                                e(randomAccessFile, randomAccessFile.readInt());
+                            }
+                            if (this.e.size() == 0) {
+                                this.q = false;
+                            }
+                            if (!this.q) {
+                                randomAccessFile.close();
+                                return -1;
+                            }
+                        } catch (FileNotFoundException unused) {
+                            randomAccessFile2 = randomAccessFile;
+                            if (this.j && randomAccessFile2 != null) {
+                                try {
+                                    randomAccessFile2.close();
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                            return -1;
+                        } catch (Throwable th) {
+                            th = th;
+                            randomAccessFile2 = randomAccessFile;
+                            tk4.g(th, false);
+                            int i2 = this.n + 1;
+                            this.n = i2;
+                            if (i2 > 10) {
+                                this.j = true;
+                            }
+                            if (this.j) {
+                                randomAccessFile2.close();
+                            }
+                            return -1;
+                        }
+                    }
+                    if (this.e.size() != 0) {
+                        en0 en0Var = (en0) this.e.get(Utilities.j(i, this.e.size() - 1, 0));
+                        randomAccessFile.seek(en0Var.c);
+                        byte[] f = f(en0Var);
+                        randomAccessFile.readFully(f, 0, en0Var.b);
+                        if (!this.r) {
+                            if (this.s != randomAccessFile) {
+                                b();
+                            }
+                            this.s = randomAccessFile;
+                        } else {
+                            this.s = null;
+                            randomAccessFile.close();
+                        }
+                        if (this.t == null) {
+                            this.t = new BitmapFactory.Options();
+                        }
+                        if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (z2) {
+                            Bitmap bitmap2 = this.u;
+                            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || this.u.getHeight() != bitmap.getHeight()) {
+                                this.u = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+                            }
+                            options = this.t;
+                            options.inBitmap = this.u;
+                        } else {
+                            options = this.t;
+                            options.inBitmap = bitmap;
+                        }
+                        BitmapFactory.decodeByteArray(f, 0, en0Var.b, options);
+                        if (z2) {
+                            Utilities.extractAlpha(this.u, bitmap);
+                        }
+                        this.t.inBitmap = null;
+                        return 0;
+                    }
+                }
+            } catch (FileNotFoundException unused2) {
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        }
+        return -1;
+    }
+
+    public final boolean h() {
+        if (this.q && this.k) {
+            return false;
+        }
+        return true;
     }
 }

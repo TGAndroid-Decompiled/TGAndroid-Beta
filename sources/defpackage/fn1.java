@@ -1,23 +1,50 @@
 package defpackage;
+public final class fn1 extends hn1 {
+    public static final fn1 c = new fn1("CharMatcher.any()", (byte) 0);
+    public static final fn1 d = new fn1("CharMatcher.ascii()", (byte) 1);
+    public static final fn1 e = new fn1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final fn1 f = new fn1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final byte b;
 
-import android.view.View;
-public final class fn1 implements View.OnLongClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-
-    public fn1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public fn1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
     @Override
-    public final boolean onLongClick(android.view.View r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn1.onLongClick(android.view.View):boolean");
+    public final boolean b(char c2) {
+        switch (this.b) {
+            case 0:
+                return true;
+            case 1:
+                if (c2 <= 127) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
+                    return false;
+                }
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final ln1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

@@ -1,183 +1,208 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class rv extends View implements pyb, ax {
-    public final up5 a;
-    public final ay b;
-    public yw c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockFooter f;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_phone_exportGroupCallInvite;
+import org.telegram.tlgen.TLMethod_stickers_addStickerToSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class rv implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public rv(Activity activity, up5 up5Var, ay ayVar) {
-        super(activity);
-        this.a = up5Var;
-        this.b = ayVar;
+    public rv(ef efVar, l31 l31Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+        this.a = (byte) 8;
+        this.e = efVar;
+        this.f = l31Var;
+        this.c = tLObject;
+        this.d = i;
+        this.b = activity;
+        this.h = tL_inputGroupCallSlug;
+        this.n = tL_error;
     }
 
     @Override
-    public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return vu8.i(this.a, 18.0f, ywVar.m() + i);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rv.run():void");
     }
 
-    @Override
-    public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return vu8.D(this.a, 18.0f, ywVar.n() + i);
+    public rv(ef efVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLMethod_stickers_addStickerToSet tLMethod_stickers_addStickerToSet) {
+        this.a = (byte) 18;
+        this.e = efVar;
+        this.c = tLObject;
+        this.d = i;
+        this.f = document;
+        this.b = tL_error;
+        this.h = obj;
+        this.n = tLMethod_stickers_addStickerToSet;
     }
 
-    @Override
-    public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return vu8.D(this.a, 18.0f, ywVar.o() + i);
+    public rv(my0 my0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, hy0 hy0Var, jy0 jy0Var) {
+        this.a = (byte) 1;
+        this.e = my0Var;
+        this.b = str;
+        this.c = tLObject;
+        this.f = tL_error;
+        this.d = i;
+        this.h = hy0Var;
+        this.n = jy0Var;
     }
 
-    public int getMinWidth() {
-        return vu8.a(this);
+    public rv(nu6 nu6Var, String str, bl0 bl0Var, List list, String str2, String str3, int i) {
+        this.a = (byte) 13;
+        this.e = nu6Var;
+        this.b = str;
+        this.f = bl0Var;
+        this.c = list;
+        this.h = str2;
+        this.n = str3;
+        this.d = i;
     }
 
-    @Override
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
+    public rv(ye7 ye7Var, int i, ArrayList arrayList, mv6 mv6Var, TLRPC.TL_error tL_error, TLObject tLObject, pq7 pq7Var) {
+        this.a = (byte) 14;
+        this.e = ye7Var;
+        this.d = i;
+        this.f = arrayList;
+        this.b = mv6Var;
+        this.h = tL_error;
+        this.c = tLObject;
+        this.n = pq7Var;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
+    public rv(f38 f38Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+        this.a = b;
+        this.e = f38Var;
+        this.c = tLObject;
+        this.f = obj;
+        this.h = tLObject2;
+        this.n = obj2;
+        this.d = i;
+        this.b = str;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
+    public rv(dza dzaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, h8c h8cVar, e eVar) {
+        this.a = (byte) 16;
+        this.e = dzaVar;
+        this.d = i;
+        this.b = str;
+        this.f = tL_starGiftCollection;
+        this.c = context;
+        this.h = h8cVar;
+        this.n = eVar;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        yw ywVar = this.c;
-        up5 up5Var = this.a;
-        if (ywVar != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(up5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-        o.r(canvas, up5Var, this.f, getMeasuredHeight());
+    public rv(Object obj, int i, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.d = i;
+        this.f = obj2;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754860, o.g(this.a, this.b, ywVar)));
+    public rv(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
+        this.d = i;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        rv rvVar;
-        int i3;
-        Layout.Alignment alignment;
-        int D;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockFooter pageblockfooter = this.f;
-        if (pageblockfooter != null) {
-            int i4 = pageblockfooter.level;
-            up5 up5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                up5Var.getClass();
-                this.e = bm.M(8.0f);
-                up5Var.getClass();
-                this.d = bm.M(18.0f);
-            } else {
-                this.e = 0;
-                up5Var.getClass();
-                this.d = bm.M((this.f.level * 14) + 18);
-            }
-            TL_iv.RichText richText = this.f.text;
-            up5 up5Var2 = this.a;
-            int i5 = vu8.i(up5Var2, 36.0f, size) - this.d;
-            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
-            ay ayVar = this.b;
-            if (ayVar != null && ayVar.H) {
-                alignment = gcb.a();
-            } else {
-                alignment = Layout.Alignment.ALIGN_NORMAL;
-            }
-            rvVar = this;
-            yw n = o.n(up5Var2, rvVar, null, richText, i5, 0, pageblockfooter2, alignment, 0, this.b);
-            rvVar.c = n;
-            if (n != null) {
-                int height = n.d.getHeight();
-                if (rvVar.f.level > 0) {
-                    D = vu8.D(up5Var, 8.0f, height);
-                } else {
-                    D = vu8.D(up5Var, 16.0f, height);
-                }
-                i3 = D;
-                yw ywVar = rvVar.c;
-                ywVar.s = rvVar.d;
-                ywVar.w = rvVar.e;
-            }
-        } else {
-            rvVar = this;
-            i3 = 1;
-        }
-        rvVar.setMeasuredDimension(size, i3);
+    public rv(TLObject tLObject, ef efVar, Context context, int i, TLMethod_phone_exportGroupCallInvite tLMethod_phone_exportGroupCallInvite, h8c h8cVar, to5 to5Var) {
+        this.a = (byte) 2;
+        this.c = tLObject;
+        this.e = efVar;
+        this.f = context;
+        this.d = i;
+        this.b = tLMethod_phone_exportGroupCallInvite;
+        this.h = h8cVar;
+        this.n = to5Var;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
+    public rv(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, jr1 jr1Var) {
+        this.a = (byte) 5;
+        this.e = tL_error;
+        this.c = tLObject;
+        this.f = arrayList;
+        this.d = i;
+        this.b = atomicInteger;
+        this.h = arrayList2;
+        this.n = jr1Var;
     }
 
-    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
-        this.f = pageblockfooter;
-        requestLayout();
+    public rv(c cVar, fbd fbdVar, qb5 qb5Var, ArrayList arrayList, ArrayList arrayList2, int i, yad yadVar) {
+        this.a = (byte) 4;
+        this.e = cVar;
+        this.f = fbdVar;
+        this.c = qb5Var;
+        this.b = arrayList;
+        this.h = arrayList2;
+        this.d = i;
+        this.n = yadVar;
+    }
+
+    public rv(LaunchActivity launchActivity, TLObject tLObject, int i, gq3 gq3Var, e eVar, TLRPC.User user, String str) {
+        this.a = (byte) 12;
+        this.e = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.f = gq3Var;
+        this.h = eVar;
+        this.n = user;
+        this.b = str;
+    }
+
+    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ef efVar, pc6 pc6Var, String str) {
+        this.a = (byte) 10;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.h = efVar;
+        this.n = pc6Var;
+        this.b = str;
+    }
+
+    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, pc6 pc6Var, int i, String str) {
+        this.a = (byte) 9;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.h = tL_inputInvoiceSlug;
+        this.n = pc6Var;
+        this.d = i;
+        this.b = str;
+    }
+
+    public rv(ProfileActivity profileActivity, View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
+        this.a = (byte) 15;
+        this.e = profileActivity;
+        this.f = view;
+        this.b = str;
+        this.d = i;
+        this.c = zArr;
+        this.h = strArr;
+        this.n = str2;
     }
 }

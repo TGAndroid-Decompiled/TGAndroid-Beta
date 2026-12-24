@@ -1,51 +1,152 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class a14 extends yp {
-    public final l14 c;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+public final class a14 extends t04 {
+    public Drawable i2;
+    public final int j2;
+    public final g14 k2;
 
-    public a14(l14 l14Var) {
-        this.c = l14Var;
+    public a14(g14 g14Var, Context context, h8c h8cVar, int i) {
+        super(context, h8cVar);
+        this.k2 = g14Var;
+        this.j2 = i;
+        this.i2 = null;
     }
 
     @Override
-    public final int i(int i) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        l14 l14Var = this.c;
-        jc5 jc5Var = l14Var.t1;
-        y04 y04Var = l14Var.k1;
-        ex exVar = l14Var.m1;
-        if (exVar.getAdapter() != null && exVar.getAdapter().d(i) == 1) {
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = y04Var.c;
-                if (i2 >= arrayListArr.length) {
-                    break;
-                }
-                int size = arrayListArr[i2].size();
-                if (y04Var.c.length > 1) {
-                    size = Math.min(jc5Var.J << 1, size);
-                }
-                i3 += size + 2;
-                if (i < i3) {
-                    break;
-                }
-                i2++;
-            }
-            ArrayList arrayList = y04Var.b;
-            if (arrayList != null && i2 < arrayList.size()) {
-                tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) y04Var.b.get(i2);
-            } else {
-                tL_messages_stickerSet = null;
-            }
-            if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && !stickerSet.emojis) {
-                return 8;
-            }
-            return 5;
+    public final void H(int i, int i2) {
+        this.k2.t(i, i2);
+    }
+
+    @Override
+    public final int e() {
+        return this.k2.i();
+    }
+
+    @Override
+    public final int getActionModeStyle() {
+        int i = this.j2;
+        if (i == 2 || i == 3) {
+            return 2;
         }
-        return jc5Var.J;
+        return super.getActionModeStyle();
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        boolean z;
+        g14 g14Var = this.k2;
+        if (g14Var.a()) {
+            if (g14Var.O == 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            yx1.L6(menu, null, z, true, true, true);
+            return;
+        }
+        g14Var.j(actionMode, menu);
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        boolean z2;
+        super.onFocusChanged(z, i, rect);
+        g14 g14Var = this.k2;
+        f14 f14Var = g14Var.T;
+        if (f14Var != null) {
+            if (z && ((a52) ((fxd) f14Var).b).J) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            g14Var.w = z2;
+            if (!z) {
+                g14Var.e();
+            }
+        }
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        boolean z;
+        super.onSelectionChanged(i, i2);
+        g14 g14Var = this.k2;
+        ps9 ps9Var = g14Var.c;
+        if (ps9Var != null) {
+            boolean z2 = false;
+            if (i2 != i) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (g14Var.a() && z) {
+                esf.b();
+                z2 = true;
+            }
+            if (g14Var.n != z2) {
+                g14Var.n = z2;
+                if (z2) {
+                    this.i2 = ps9Var.d;
+                    ps9Var.a(2131232131, true);
+                    return;
+                }
+                ps9Var.b(this.i2, true);
+                this.i2 = null;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        b14 b14Var;
+        g14 g14Var = this.k2;
+        if (g14Var.e && motionEvent.getAction() == 0) {
+            g14Var.x();
+            if (g14Var.y && (b14Var = g14Var.d) != null) {
+                b14Var.r(false);
+                g14Var.y = false;
+                g14Var.m(true);
+                cn.I3(this);
+            } else {
+                if (cn.D) {
+                    i = 0;
+                } else {
+                    i = 2;
+                }
+                g14Var.B(i);
+            }
+            g14Var.z();
+        }
+        if (motionEvent.getAction() == 0) {
+            boolean isFocused = isFocused();
+            requestFocus();
+            if (!cn.I3(this)) {
+                clearFocus();
+                requestFocus();
+            }
+            if (!isFocused) {
+                setSelection(getText().length());
+            }
+        }
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (Exception e) {
+            tk4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override
+    public final void scrollTo(int i, int i2) {
+        if (this.k2.w(i2)) {
+            super.scrollTo(i, i2);
+        }
     }
 }

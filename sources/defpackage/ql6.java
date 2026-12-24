@@ -1,63 +1,53 @@
 package defpackage;
 
-import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-public final class ql6 {
-    public final String a;
-    public final boolean b;
+public final class ql6 extends na {
     public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public ql6(String str, String str2) {
-        boolean z;
-        String x;
-        saf.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        if (str.length() <= 23) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        if (TextUtils.isEmpty(str2)) {
-            x = null;
-        } else {
-            x = ho4.x("[", str2, "] ");
-        }
-        this.c = x;
+    public ql6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr), exc);
+    public static ql6 b(int i, String str) {
+        return new ql6(4, 0, i, 0, str);
+    }
+
+    public static ql6 c(int i, int i2, String str) {
+        return new ql6(3, i, i2, 0, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ql6) {
+                ql6 ql6Var = (ql6) obj;
+                int i = ql6Var.a;
+                int i2 = this.a;
+                if (i == i2) {
+                    if (i2 != 3 || ql6Var.d == this.d) {
+                        if (i2 != 5 || ql6Var.f == this.f) {
+                            if ((i2 != 3 && i2 != 4) || ql6Var.e == this.e) {
+                                if ((i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) && !TextUtils.equals(ql6Var.c, this.c)) {
+                                    return false;
+                                }
+                                return true;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
             }
+            return false;
         }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr));
-            }
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        if (!TextUtils.isEmpty(str2)) {
-            return String.valueOf(str2).concat(str);
-        }
-        return str;
+        return true;
     }
 }

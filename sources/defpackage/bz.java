@@ -1,78 +1,59 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class bz extends AnimatorListenerAdapter {
-    public final byte a;
-    public final u22 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.o;
+public final class bz extends FrameLayout {
+    public final dha a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final TextPaint e;
+    public final o f;
 
-    public bz(u22 u22Var, byte b) {
-        this.a = b;
-        this.b = u22Var;
+    public bz(o oVar, Context context) {
+        super(context);
+        this.f = oVar;
+        this.b = (byte) 12;
+        this.c = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setTextSize(cn.M(16.0f));
+        dha dhaVar = new dha(null, context, false);
+        this.a = dhaVar;
+        dhaVar.setReportChanges(true);
+        dhaVar.setSeparatorsCount(19);
+        dhaVar.setDelegate(new qb5(this));
+        addView(dhaVar, mgf.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        u22 u22Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = u22Var.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    u22Var.y = null;
-                    u22Var.E = (byte) 0;
-                    return;
-                }
-                return;
-            case 1:
-            default:
-                super.onAnimationCancel(animator);
-                return;
-            case 2:
-                AnimatorSet animatorSet2 = u22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    u22Var.y = null;
-                    u22Var.E = (byte) 0;
-                    return;
-                }
-                return;
-        }
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        l1b l1bVar;
-        byte b = this.a;
-        u22 u22Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = u22Var.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    u22Var.y = null;
-                    u22Var.E = (byte) 0;
-                    bm.g3(new c1(this, (byte) 29));
-                }
-                xw7.e().k(102, 512);
-                return;
-            case 1:
-                if (u22Var.A3 == animator) {
-                    u22Var.A3 = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = u22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (l1bVar = u22Var.R3) != null && !l1bVar.f) {
-                    op1 op1Var = u22Var.T3;
-                    u22Var.T3 = null;
-                    if (op1Var != null) {
-                        op1Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        int v0 = l8c.v0(null, l8c.C6, false);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(yxa.V0), getMeasuredWidth() - cn.M(39.0f), cn.M(28.0f), textPaint);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.d != size) {
+            int i3 = yxa.V0;
+            byte b = this.b;
+            this.a.setProgress((i3 - b) / (this.c - b));
+            this.d = size;
         }
     }
 }

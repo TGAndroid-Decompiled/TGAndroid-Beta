@@ -1,91 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class fja implements Iterator, nz2 {
-    public byte a;
-    public Object b;
-    public nz2 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class fja extends AnimatorListenerAdapter {
+    public final byte a;
+    public final hja b;
 
-    public final RuntimeException a() {
+    public fja(hja hjaVar, byte b) {
+        this.a = b;
+        this.b = hjaVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
+        hja hjaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                hjaVar.K = null;
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                hjaVar.K = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                hjaVar.P = 0.0f;
+                hjaVar.K = null;
+                hjaVar.O = false;
+                hjaVar.d(true, false);
+                return;
         }
-        return new NoSuchElementException();
-    }
-
-    public final void c(Object obj, zo9 zo9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = zo9Var;
-    }
-
-    @Override
-    public final a03 getContext() {
-        return t54.a;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            nz2 nz2Var = this.c;
-            nz2Var.getClass();
-            this.c = null;
-            nz2Var.resumeWith(emc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
-                }
-                throw a();
-            }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            ad5.n();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        jcf.b(obj);
-        this.a = (byte) 4;
     }
 }

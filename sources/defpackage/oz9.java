@@ -1,95 +1,100 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.File;
-import java.io.IOException;
-public final class oz9 implements Runnable {
-    public final byte a;
-    public final c0a b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class oz9 implements d1a {
+    public final ae7 a;
+    public final nn0 b;
+    public final b0a c;
 
-    public oz9(c0a c0aVar, byte b) {
-        this.a = b;
-        this.b = c0aVar;
+    public oz9(b0a b0aVar, ae7 ae7Var, nn0 nn0Var) {
+        this.c = b0aVar;
+        this.a = ae7Var;
+        this.b = nn0Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                c0a c0aVar = this.b;
-                xy9 xy9Var = c0aVar.V;
-                File file = c0aVar.W;
-                if (xy9Var != null) {
-                    try {
-                        synchronized (xy9Var) {
-                            xy9Var.x = true;
-                            xy9Var.g();
-                            xy9Var.x = false;
-                        }
-                    } catch (IOException unused) {
-                    }
-                    qcf.c(xy9Var.a);
-                }
-                if (file != null) {
-                    qcf.c(file);
-                    return;
-                }
-                return;
-            case 1:
-                c0a c0aVar2 = this.b;
-                if (c0aVar2.b0 == 3) {
-                    c0aVar2.q();
-                    return;
-                }
-                return;
-            case 2:
-                c0a c0aVar3 = this.b;
-                int i = c0aVar3.b0;
-                if (i == 2 || i == 6) {
-                    c0aVar3.K = SystemClock.elapsedRealtime();
-                    oy9 oy9Var = c0aVar3.m;
-                    oy9Var.b("recording started: retainedDurationMs=" + c0aVar3.J);
-                    c0aVar3.x(3);
-                    long j = ((long) c0aVar3.r) - c0aVar3.J;
-                    if (j > 0 && !c0aVar3.E) {
-                        c0aVar3.i.postDelayed(c0aVar3.Y, j);
-                        return;
-                    }
-                    c0aVar3.E = false;
-                    c0aVar3.q();
-                    return;
-                }
-                return;
-            default:
-                c0a c0aVar4 = this.b;
-                c0aVar4.F = false;
-                oy9 oy9Var2 = c0aVar4.m;
-                oy9Var2.b("recording segment stopped: state=" + nu9.A(c0aVar4.b0) + ", retainedDurationMs=" + c0aVar4.J);
-                if (c0aVar4.D) {
-                    c0aVar4.D = false;
-                    c0aVar4.i();
-                    return;
-                } else if (c0aVar4.B) {
-                    c0aVar4.B = false;
-                    boolean z = c0aVar4.C;
-                    c0aVar4.j.execute(new sj7(c0aVar4, c0aVar4.V, z, c0aVar4.U, (byte) 13));
-                    return;
-                } else if (c0aVar4.b0 == 4) {
-                    try {
-                        File d = c0aVar4.d("round_video_preview_");
-                        c0aVar4.W = d;
-                        c0aVar4.O = System.nanoTime();
-                        oy9 oy9Var3 = c0aVar4.m;
-                        oy9Var3.b("preview snapshot started: file=" + d.getName());
-                        c0aVar4.j.execute(new za9(c0aVar4, c0aVar4.V, d, (byte) 13));
-                        return;
-                    } catch (IOException e) {
-                        c0aVar4.h(e);
-                        return;
-                    }
-                } else {
-                    return;
-                }
+    public final void a() {
+        ae7 ae7Var = this.a;
+        ae7Var.a = (byte) 3;
+        b0a b0aVar = this.c;
+        b0aVar.k4.remove(ae7Var);
+        b0aVar.z4(this.b, ae7Var);
+        b0aVar.s3.onContentChanged();
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        if (i > 0 && i2 > 0) {
+            ae7 ae7Var = this.a;
+            ae7Var.j = i;
+            ae7Var.k = i2;
         }
+        View K1 = this.c.K1(this.b);
+        if (K1 instanceof y0a) {
+            K1.requestLayout();
+            K1.invalidate();
+        }
+    }
+
+    @Override
+    public final void c(TLRPC.Photo photo) {
+        int i;
+        int i2;
+        ae7 ae7Var = this.a;
+        ae7Var.g = photo;
+        ae7Var.a = (byte) 2;
+        TLRPC.PhotoSize y = ok4.y(photo.sizes, cn.b1(false), false, null, false);
+        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
+            ae7Var.j = i;
+            ae7Var.k = i2;
+        }
+        nn0 nn0Var = this.b;
+        TL_iv.PageBlock R3 = b0a.R3(nn0Var, ae7Var);
+        if (R3 instanceof TL_iv.pageBlockPhoto) {
+            ((TL_iv.pageBlockPhoto) R3).photo_id = photo.id;
+        }
+        b0a b0aVar = this.c;
+        b0aVar.k4.remove(ae7Var);
+        b0aVar.w4(nn0Var);
+        b0aVar.s3.onContentChanged();
+    }
+
+    @Override
+    public final void d(TLRPC.Document document) {
+        ae7 ae7Var = this.a;
+        ae7Var.h = document;
+        ae7Var.a = (byte) 2;
+        nn0 nn0Var = this.b;
+        TL_iv.PageBlock R3 = b0a.R3(nn0Var, ae7Var);
+        if (R3 instanceof TL_iv.pageBlockVideo) {
+            ((TL_iv.pageBlockVideo) R3).video_id = document.id;
+        }
+        b0a b0aVar = this.c;
+        b0aVar.k4.remove(ae7Var);
+        b0aVar.w4(nn0Var);
+        b0aVar.s3.onContentChanged();
+    }
+
+    @Override
+    public final void g(float f) {
+        this.a.f = f;
+        nn0 nn0Var = this.b;
+        b0a b0aVar = this.c;
+        View K1 = b0aVar.K1(nn0Var);
+        if (K1 instanceof y0a) {
+            K1.requestLayout();
+            K1.invalidate();
+        }
+        b0aVar.s3.onContentChanged();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void f(TLRPC.Document document) {
     }
 }

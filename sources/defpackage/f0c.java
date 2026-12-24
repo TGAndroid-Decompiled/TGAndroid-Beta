@@ -1,49 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class f0c extends Drawable {
-    public final RectF a = new RectF();
+import android.view.Surface;
+public final class f0c {
+    public final Surface a;
     public final int b;
     public final int c;
     public final int d;
-    public final int e;
-    public final float f;
+    public final boolean e;
 
-    public f0c(int i, int i2, int i3, int i4, float f) {
+    public f0c(Surface surface, int i, int i2, int i3, boolean z) {
+        boolean z2;
+        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        alf.e("orientationDegrees must be 0, 90, 180, or 270", z2);
+        this.a = surface;
         this.b = i;
         this.c = i2;
         this.d = i3;
-        this.e = i4;
-        this.f = f;
+        this.e = z;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        rectF.left += this.b;
-        rectF.top += this.c;
-        rectF.right -= this.d;
-        rectF.bottom -= this.e;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, p0c.z);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof f0c) {
+                f0c f0cVar = (f0c) obj;
+                if (this.b == f0cVar.b && this.c == f0cVar.c && this.d == f0cVar.d && this.e == f0cVar.e && this.a.equals(f0cVar.a)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int hashCode() {
+        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
     }
 }

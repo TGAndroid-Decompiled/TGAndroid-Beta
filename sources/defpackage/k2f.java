@@ -1,38 +1,26 @@
 package defpackage;
-public final class k2f implements m08 {
-    public static final k2f a = new Object();
-    public static final pe4 b = new pe4("appId", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("appVersion", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("firebaseProjectId", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 e = new pe4("mlSdkVersion", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 f = new pe4("tfliteSchemaVersion", o40.o(m0c.q(q3e.class, new i2e(5))));
-    public static final pe4 g = new pe4("gcmSenderId", o40.o(m0c.q(q3e.class, new i2e(6))));
-    public static final pe4 h = new pe4("apiKey", o40.o(m0c.q(q3e.class, new i2e(7))));
-    public static final pe4 i = new pe4("languages", o40.o(m0c.q(q3e.class, new i2e(8))));
-    public static final pe4 j = new pe4("mlSdkInstanceId", o40.o(m0c.q(q3e.class, new i2e(9))));
-    public static final pe4 k = new pe4("isClearcutClient", o40.o(m0c.q(q3e.class, new i2e(10))));
-    public static final pe4 l = new pe4("isStandaloneMlkit", o40.o(m0c.q(q3e.class, new i2e(11))));
-    public static final pe4 m = new pe4("isJsonLogging", o40.o(m0c.q(q3e.class, new i2e(12))));
-    public static final pe4 n = new pe4("buildLevel", o40.o(m0c.q(q3e.class, new i2e(13))));
-    public static final pe4 o = new pe4("optionalModuleVersion", o40.o(m0c.q(q3e.class, new i2e(14))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k2f extends c4 {
+    public static final Parcelable.Creator<k2f> CREATOR = new gre((byte) 15);
+    public final String a;
+    public final String b;
+    public final long c;
+
+    public k2f(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        gkf gkfVar = (gkf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, gkfVar.a);
-        n08Var.a(c, gkfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, gkfVar.c);
-        n08Var.a(f, gkfVar.d);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, gkfVar.e);
-        n08Var.a(j, gkfVar.f);
-        n08Var.a(k, gkfVar.g);
-        n08Var.a(l, gkfVar.h);
-        n08Var.a(m, gkfVar.i);
-        n08Var.a(n, gkfVar.j);
-        n08Var.a(o, gkfVar.k);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        umf.s(parcel, r);
     }
 }

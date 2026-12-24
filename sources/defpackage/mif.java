@@ -1,7 +1,17 @@
 package defpackage;
+public final class mif implements y68 {
+    public static final mif a = new Object();
 
-import java.io.Closeable;
-public abstract class mif implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,14 +1,22 @@
 package defpackage;
-public final class d70 implements m08 {
-    public static final d70 a = new Object();
-    public static final pe4 b = pe4.c("files");
-    public static final pe4 c = pe4.c("orgId");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        t13 t13Var = (t13) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((r90) t13Var).a);
-        n08Var.a(c, ((r90) t13Var).b);
+import android.os.Handler;
+public final class d70 {
+    public final Handler a;
+    public final c70 b;
+    public final e70 c;
+
+    public d70(e70 e70Var) {
+        this.c = e70Var;
+        Handler r = ayc.r(null);
+        this.a = r;
+        c70 c70Var = new c70(this);
+        this.b = c70Var;
+        e70Var.a.registerStreamEventCallback(new b70(r, (byte) 0), c70Var);
+    }
+
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
     }
 }

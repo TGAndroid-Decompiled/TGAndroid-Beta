@@ -1,96 +1,40 @@
 package defpackage;
+public final class xn8 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-public final class xn8 extends FrameLayout {
-    public final m5c a;
-    public final l61 b;
-    public final mw3 c;
-    public ctc d;
-    public long e;
-    public float f;
-    public py4 h;
-    public cqc n;
-    public Runnable r;
-
-    public xn8(Context context, k0c k0cVar, an0 an0Var) {
-        super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, k0cVar);
-        aVar.setBackButtonImage(2131231248);
-        aVar.setTitle(wi6.M0(2131751161, null));
-        aVar.K(-1, false);
-        aVar.J(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new bz5(this, (byte) 23));
-        addView(aVar, o6f.e(-1, -2, 55));
-        m5c m5cVar = new m5c(context, null, null, k0cVar, an0Var);
-        this.a = m5cVar;
-        m5cVar.Y0 = true;
-        addView(m5cVar, o6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        l61 l61Var = new l61(k0cVar, context, true);
-        this.b = l61Var;
-        l61Var.i(wi6.M0(2131751162, null), false, true);
-        l61Var.f();
-        addView(l61Var, o6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        mw3 mw3Var = new mw3(context, wi6.M0(2131751163, null));
-        this.c = mw3Var;
-        mw3Var.setOnClickListener(new p25(this, context, k0cVar, (byte) 16));
-        addView(mw3Var, o6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        m5cVar.setDelegate(new xq4(this));
+    public xn8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
     }
 
-    public final void a(xv6 xv6Var, ctc ctcVar, k0c k0cVar) {
-        int i;
-        l61 l61Var = this.b;
-        l61Var.a = k0cVar;
-        l61Var.F = false;
-        l61Var.updateColors();
-        int i2 = xv6Var.F;
-        if (i2 > 0 && (i = xv6Var.G) > 0) {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
-        } else {
-            this.f = 1.39f;
+    public static xn8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new xn8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-        this.d = ctcVar;
-        long j = xv6Var.d;
-        if (j >= 0) {
-            this.e = j;
-            ctcVar.p0(j, false);
-        } else {
-            this.e = ctcVar.S();
-        }
-        String path = ctcVar.G.getPath();
-        long U = ctcVar.U();
-        o94 o94Var = ctcVar.d;
-        o94Var.y1();
-        this.a.u(false, path, U, o94Var.b0);
-        long U2 = ctcVar.U();
-        float max = 2.8f / ((float) Math.max(60L, U2));
-        float max2 = (1.0f - max) * (((float) this.e) / ((float) Math.max(1L, ctcVar.U())));
-        m5c m5cVar = this.a;
-        m5cVar.setVideoLeft(max2);
-        m5cVar.setVideoRight(max2 + max);
-        m5cVar.a1 = 0L;
-        m5cVar.b1 = U2;
-        g5c g5cVar = m5cVar.h;
-        if (g5cVar != null) {
-            g5cVar.a(true);
-        }
-        m5cVar.p();
-    }
-
-    public long getTime() {
-        return this.e;
-    }
-
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    public void setOnGalleryImage(cqc cqcVar) {
-        this.n = cqcVar;
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = y50.c(f12, f10, f14 * f9, f15);
+        float c2 = y50.c(f9, f13, f11 * f10, f15);
+        return new xn8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

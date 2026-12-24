@@ -1,3 +1,5 @@
 package defpackage;
-public interface ji8 {
+public final class ji8 {
+    public float a;
+    public float b;
 }

@@ -1,27 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-public final class co6 extends lm2 {
-    public final byte h;
-    public final fo6 n;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgressView;
+public final class co6 extends FrameLayout {
+    public final int a;
 
-    public co6(fo6 fo6Var, Context context, byte b) {
+    public co6(Context context, int i, int i2) {
         super(context);
-        this.h = b;
-        this.n = fo6Var;
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, mgf.e(-2, -2, 17));
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        fo6 fo6Var = this.n;
-        switch (b) {
-            case 0:
-                fo6Var.h(null);
-                return;
-            default:
-                fo6Var.h(null);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    }
+
+    public co6(Context context) {
+        this(context, cn.M(40.0f), cn.M(54.0f));
     }
 }

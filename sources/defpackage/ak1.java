@@ -1,110 +1,97 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-public final class ak1 implements RequestDelegate {
-    public final byte a;
-    public final sk1 b;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ak1 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public TL_stories.TL_premium_myBoosts h;
+    public int i = 0;
+    public long j;
+    public TLRPC.Chat k;
+    public boolean l;
+    public boolean m;
 
-    public ak1(sk1 sk1Var, byte b) {
-        this.a = b;
-        this.b = sk1Var;
-    }
-
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final sk1 sk1Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error != null) {
-                    bm.g3(new ck1(tL_error, (byte) 0));
-                    return;
-                } else if (tLObject instanceof TLRPC.Updates) {
-                    bm.g3(new wj1(sk1Var, (byte) 3));
-                    pk7.u1(sk1Var.o0).b4((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    return;
+    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
+        this.h = tL_premium_myBoosts;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
+            this.b = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            if (this.j == km3.n(tL_myBoost.peer)) {
+                this.i++;
+            }
+        }
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
+                break;
+            }
+            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
+            i2++;
+            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
+            if (tL_myBoost3.peer == null) {
+                this.g = tL_myBoost3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
+                i3++;
+                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
+                TLRPC.Peer peer = tL_myBoost5.peer;
+                if (peer != null && km3.n(peer) != (-this.k.id)) {
+                    arrayList3.add(tL_myBoost5);
                 }
-            case 1:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        sk1 sk1Var2 = sk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    sk1Var2.l1 = pdb.g0(tL_payments_starsRevenueStats.top_hours_graph, wi6.M0(2131748064, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    sk1Var2.m1 = pdb.g0(statsGraph, wi6.M0(2131748063, null), 2, false);
-                                    bdb bdbVar = sk1Var2.l1;
-                                    if (bdbVar != null) {
-                                        bdbVar.n = true;
-                                    }
-                                    sk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    sk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    sk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(a73.h).withEndAction(new wj1(sk1Var2, (byte) 5)).start();
-                                    sk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    sk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        sk1 sk1Var2 = sk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    sk1Var2.l1 = pdb.g0(tL_payments_starsRevenueStats.top_hours_graph, wi6.M0(2131748064, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    sk1Var2.m1 = pdb.g0(statsGraph, wi6.M0(2131748063, null), 2, false);
-                                    bdb bdbVar = sk1Var2.l1;
-                                    if (bdbVar != null) {
-                                        bdbVar.n = true;
-                                    }
-                                    sk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    sk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    sk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(a73.h).withEndAction(new wj1(sk1Var2, (byte) 5)).start();
-                                    sk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    sk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+            }
+            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
+                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                this.c = km3.n(tL_myBoost6.peer);
+                this.g = tL_myBoost6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!nq0.k()) {
+                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                    this.c = km3.n(tL_myBoost7.peer);
+                    this.g = tL_myBoost7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
+        } else {
+            this.a = true;
+        }
+        if (this.m) {
+            this.a = false;
         }
     }
 }

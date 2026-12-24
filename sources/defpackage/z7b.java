@@ -1,41 +1,12 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class z7b implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final vpc b;
-    public final boolean[] c;
+import android.view.ViewGroup;
+public abstract class z7b {
+    public boolean a;
 
-    public z7b(byte b, vpc vpcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = zArr;
-    }
+    public abstract void a(ViewGroup viewGroup);
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    vpcVar.a(0L, Boolean.FALSE);
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    vpcVar.a(Boolean.FALSE, null);
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    vpcVar.a(Boolean.FALSE, null);
-                    return;
-                }
-                return;
-        }
-    }
+    public abstract void b(bg0 bg0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

@@ -1,57 +1,192 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class rj0 {
-    public static void a(HashMap hashMap) {
-        if (!hashMap.isEmpty()) {
-            return;
+import android.os.SystemClock;
+import java.util.Arrays;
+import java.util.List;
+public abstract class rj0 implements ne4 {
+    public static final wa g = new wa((byte) 7);
+    public final rmc a;
+    public final int b;
+    public final int[] c;
+    public final ix4[] d;
+    public final long[] e;
+    public int f;
+
+    public rj0(int i, rmc rmcVar, int[] iArr) {
+        boolean z;
+        ix4[] ix4VarArr;
+        int i2 = 0;
+        if (iArr.length > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        try {
-            InputStream open = a.b.getAssets().open("currencies.json");
-            String str = spc.a;
-            JSONObject jSONObject = new JSONObject(new String(s61.b(open), ul1.a));
-            Iterator<String> keys = jSONObject.keys();
-            while (keys.hasNext()) {
-                String next = keys.next();
-                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
+        alf.q(z);
+        rmcVar.getClass();
+        this.a = rmcVar;
+        int length = iArr.length;
+        this.b = length;
+        this.d = new ix4[length];
+        int i3 = 0;
+        while (true) {
+            int length2 = iArr.length;
+            ix4VarArr = this.d;
+            if (i3 >= length2) {
+                break;
             }
-            open.close();
-        } catch (Exception e) {
-            zf4.g(e, true);
+            ix4VarArr[i3] = rmcVar.d[iArr[i3]];
+            i3++;
+        }
+        Arrays.sort(ix4VarArr, g);
+        this.c = new int[this.b];
+        while (true) {
+            int i4 = this.b;
+            if (i2 < i4) {
+                this.c[i2] = rmcVar.a(this.d[i2]);
+                i2++;
+            } else {
+                this.e = new long[i4];
+                return;
+            }
         }
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        zf4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        qj0 a = qj0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            zf4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
+    @Override
+    public final boolean a(int i, long j) {
+        if (this.e[i] > j) {
+            return true;
         }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        zf4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string != null) {
-            zf4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-            qj0 a2 = qj0.a(serializedData3.readInt32(true), serializedData3);
-            serializedData3.cleanup();
-            return a2.c;
+        return false;
+    }
+
+    @Override
+    public final rmc c() {
+        return this.a;
+    }
+
+    @Override
+    public final int e(ix4 ix4Var) {
+        for (int i = 0; i < this.b; i++) {
+            if (this.d[i] == ix4Var) {
+                return i;
+            }
         }
-        zf4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-        nm4.j(ho4.x("no purpose under ", f, " found :("));
-        return null;
+        return -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && getClass() == obj.getClass()) {
+            rj0 rj0Var = (rj0) obj;
+            if (this.a.equals(rj0Var.a) && Arrays.equals(this.c, rj0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        Arrays.fill(this.e, 0L);
+    }
+
+    @Override
+    public final boolean g(long j, hm2 hm2Var, List list) {
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.f;
+        if (i == 0) {
+            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
+            this.f = hashCode;
+            return hashCode;
+        }
+        return i;
+    }
+
+    @Override
+    public final ix4 i(int i) {
+        return this.d[i];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.c[i];
+    }
+
+    @Override
+    public int k(long j, List list) {
+        return list.size();
+    }
+
+    @Override
+    public final int length() {
+        return this.c.length;
+    }
+
+    @Override
+    public final int m() {
+        return this.c[d()];
+    }
+
+    @Override
+    public final ix4 n() {
+        return this.d[d()];
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean a = a(i, elapsedRealtime);
+        for (int i2 = 0; i2 < this.b && !a; i2++) {
+            if (i2 != i && !a(i2, elapsedRealtime)) {
+                a = true;
+            } else {
+                a = false;
+            }
+        }
+        if (!a) {
+            return false;
+        }
+        long[] jArr = this.e;
+        jArr[i] = Math.max(jArr[i], ayc.a(elapsedRealtime, j));
+        return true;
+    }
+
+    @Override
+    public final int u(int i) {
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if (this.c[i2] == i) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public void enable() {
+    }
+
+    @Override
+    public void l() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void h(boolean z) {
+    }
+
+    @Override
+    public void q(float f) {
     }
 }

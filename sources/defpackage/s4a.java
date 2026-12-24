@@ -1,106 +1,78 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class s4a extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.view.Surface;
+public final class s4a implements Runnable {
+    public final byte a;
+    public final d5a b;
+    public final boolean c;
 
-    public s4a(int i) {
-        String M0;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = 255;
-        this.h = (short) 255;
-        this.f = i;
-        nu9.p(textPaint, bm.M(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.0f));
-        if (i != 0) {
-            if (i != 2) {
-                M0 = wi6.M0(2131750799, null);
-            } else {
-                M0 = wi6.M0(2131744827, null);
-            }
-        } else {
-            M0 = wi6.M0(2131745452, null);
+    public s4a(d5a d5aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = d5aVar;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        String str;
+        CameraDevice cameraDevice;
+        b5a b5aVar;
+        Surface surface;
+        byte b = this.a;
+        boolean z = false;
+        boolean z2 = this.c;
+        switch (b) {
+            case 0:
+                d5a d5aVar = this.b;
+                g5a g5aVar = d5aVar.j;
+                if (d5aVar.P != z2) {
+                    d5aVar.P = z2;
+                    CameraCaptureSession cameraCaptureSession = d5aVar.A;
+                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
+                    sb.append(z2);
+                    sb.append(", available=");
+                    b5a b5aVar2 = d5aVar.s0;
+                    if (b5aVar2 != null && b5aVar2.b == y6a.b && d5a.D(b5aVar2.c)) {
+                        z = true;
+                    }
+                    sb.append(z);
+                    sb.append(", standbyId=");
+                    CameraDevice cameraDevice2 = d5aVar.r0;
+                    if (cameraDevice2 != null) {
+                        str = cameraDevice2.getId();
+                    } else {
+                        str = null;
+                    }
+                    sb.append(str);
+                    g5aVar.b(sb.toString());
+                    if (d5aVar.n0 && cameraCaptureSession != null && (cameraDevice = d5aVar.r0) != null && (b5aVar = d5aVar.s0) != null && (surface = d5aVar.u) != null) {
+                        try {
+                            CaptureRequest.Builder v = d5aVar.v(cameraDevice, surface, b5aVar, false, false);
+                            d5aVar.C = v;
+                            cameraCaptureSession.setRepeatingRequest(v.build(), d5aVar.A1, d5aVar.n);
+                            return;
+                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
+                            g5aVar.b("standby torch request failed: " + e.getMessage());
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            default:
+                d5a d5aVar2 = this.b;
+                d5aVar2.O = z2;
+                d5aVar2.Q = d5aVar2.G();
+                d5aVar2.R = 0;
+                d5aVar2.S = 0;
+                g5a g5aVar2 = d5aVar2.j;
+                g5aVar2.b("torch requested: enabled=" + z2 + ", available=" + d5aVar2.G() + ", cameraId=" + d5aVar2.o + ", facing=" + d5aVar2.F);
+                d5aVar2.a();
+                return;
         }
-        this.e = M0;
-        this.d = (int) Math.ceil(textPaint.measureText(M0));
-    }
-
-    public final void a() {
-        String M0;
-        int i = this.f;
-        if (i != 0) {
-            if (i != 2) {
-                M0 = wi6.M0(2131750799, null);
-            } else {
-                M0 = wi6.M0(2131744827, null);
-            }
-        } else {
-            M0 = wi6.M0(2131745452, null);
-        }
-        if (!M0.equals(this.e)) {
-            this.e = M0;
-            this.d = (int) Math.ceil(this.c.measureText(M0));
-        }
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + bm.M(5.0f), rectF.top + bm.M(12.0f), this.c);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(16.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(10.0f) + this.d;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,52 +1,72 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class f93 {
-    public final SharedPreferences a;
-    public final dm4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+import android.graphics.drawable.Drawable;
+public final class f93 implements Drawable.Callback {
+    public final byte a;
+    public final g93 b;
 
-    public f93(defpackage.dm4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f93.<init>(dm4):void");
+    public f93(g93 g93Var, byte b) {
+        this.a = b;
+        this.b = g93Var;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.invalidateSelf();
+                    return;
+                }
+                return;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.invalidateSelf();
+                    return;
+                }
+                return;
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
         }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        g93 g93Var = this.b;
+        switch (b) {
+            case 0:
+                if (g93Var.c < 1.0f) {
+                    g93Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+            default:
+                if (g93Var.c > 0.0f) {
+                    g93Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
         }
-        String k = o40.k("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", k, null);
-        }
-        return z;
     }
 }

@@ -1,20 +1,24 @@
 package defpackage;
-public abstract class qp5 extends sib {
-    @Override
-    public final void invalidate() {
-        if (pp5.c) {
-            pp5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (pp5.c) {
-            pp5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class qp5 {
+    public ArrayList a;
+    public ArrayList b;
+    public HashMap c;
+    public int d;
+    public int e;
+    public int f;
+    public float g;
+    public short h;
+    public float i;
+
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
+        return this.h / f;
     }
 }

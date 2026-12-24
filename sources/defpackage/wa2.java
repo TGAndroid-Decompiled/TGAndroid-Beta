@@ -1,32 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wa2 implements RequestDelegate {
-    public final byte a;
-    public final eb2 b;
+import android.content.Context;
+import android.view.View;
+public final class wa2 extends ei6 {
+    public final c62 r;
 
-    public wa2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    public wa2(c62 c62Var, Context context) {
+        super(context);
+        this.r = c62Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new op1(eb2Var, tL_error, tLObject, (byte) 14));
-                return;
-            case 1:
-                bm.g3(new ya2(eb2Var, (byte) 2));
-                return;
-            default:
-                eb2Var.getClass();
-                bm.g3(new ya2(eb2Var, (byte) 3));
-                return;
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        ab2 ab2Var = (ab2) this.r.V;
+        return dg9.f(8.0f, ab2Var.O.getPaddingTop() - ab2Var.d.W.c, k);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

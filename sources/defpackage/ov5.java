@@ -1,25 +1,17 @@
 package defpackage;
-public final class ov5 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public ov5(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
+import java.nio.charset.Charset;
+public enum ov5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    ov5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

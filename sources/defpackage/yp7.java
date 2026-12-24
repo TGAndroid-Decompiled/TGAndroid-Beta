@@ -1,93 +1,274 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class yp7 extends Drawable {
-    public xp7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_search;
+import org.telegram.tlgen.TLMethod_photos_getUserPhotos;
+public final class yp7 {
+    public final long a;
+    public boolean e;
+    public final pq7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public yp7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = 255;
-        this.d = 255;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.e = System.currentTimeMillis();
+    public yp7(pq7 pq7Var, long j) {
+        this.h = pq7Var;
+        this.a = j;
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(fp2.p(i, (int) ((alpha / 255.0f) * this.c)));
+    public final void a(final int i, final int i2) {
+        if (!this.e && i2 > 0 && i >= 0) {
+            if (i2 != this.g || i != this.f) {
+                this.e = true;
+                this.f = i;
+                this.g = i2;
+                long j = this.a;
+                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                pq7 pq7Var = this.h;
+                if (i3 >= 0) {
+                    TLRPC.User a2 = pq7Var.a2(Long.valueOf(j));
+                    if (a2 == null) {
+                        this.e = false;
+                        return;
+                    }
+                    TLMethod_photos_getUserPhotos tLMethod_photos_getUserPhotos = new TLMethod_photos_getUserPhotos();
+                    tLMethod_photos_getUserPhotos.offset = i;
+                    tLMethod_photos_getUserPhotos.limit = i2;
+                    tLMethod_photos_getUserPhotos.max_id = 0L;
+                    tLMethod_photos_getUserPhotos.user_id = pq7Var.t1(a2);
+                    pq7Var.getConnectionsManager().sendRequest(tLMethod_photos_getUserPhotos, new RequestDelegate(this) {
+                        public final yp7 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            switch (r4) {
+                                case 0:
+                                    if (tL_error == null) {
+                                        TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                        yp7 yp7Var = this.b;
+                                        yp7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
+                                        cn.g3(new at1(yp7Var, photos_photos, i, i2, (byte) 8));
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (tL_error == null) {
+                                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                        yp7 yp7Var2 = this.b;
+                                        yp7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                                        cn.g3(new at1(yp7Var2, messages_messages, i, i2, (byte) 9));
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
+                tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+                tLMethod_messages_search.add_offset = i;
+                tLMethod_messages_search.limit = i2;
+                tLMethod_messages_search.offset_id = 0;
+                tLMethod_messages_search.q = "";
+                tLMethod_messages_search.peer = pq7Var.m1(j);
+                pq7Var.getConnectionsManager().sendRequest(tLMethod_messages_search, new RequestDelegate(this) {
+                    public final yp7 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        switch (r4) {
+                            case 0:
+                                if (tL_error == null) {
+                                    TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                    yp7 yp7Var = this.b;
+                                    yp7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
+                                    cn.g3(new at1(yp7Var, photos_photos, i, i2, (byte) 8));
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error == null) {
+                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                    yp7 yp7Var2 = this.b;
+                                    yp7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                                    cn.g3(new at1(yp7Var2, messages_messages, i, i2, (byte) 9));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+            }
         }
-        this.f = i;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        Paint paint = this.b;
-        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (min >> 1) - bm.M(0.5f), paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - bm.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bm.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final Drawable.ConstantState getConstantState() {
-        xp7 xp7Var = this.a;
-        if (xp7Var == null) {
-            ?? constantState = new Drawable.ConstantState();
-            this.a = constantState;
-            return constantState;
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
         }
-        return xp7Var;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(12.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            float f = this.d / 255.0f;
-            this.b.setAlpha((int) (f * i));
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i >= 0 && i < arrayList.size()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (arrayList.get(i3) == null) {
+                    if (z) {
+                        while (arrayList.get(i) != null) {
+                            i++;
+                            if (i >= arrayList.size()) {
+                                i = 0;
+                            }
+                        }
+                        while (i2 <= 80) {
+                            int i4 = i + i2;
+                            if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                                break;
+                            }
+                            i2++;
+                        }
+                        if (i2 > 0) {
+                            a(i, i2);
+                            return;
+                        }
+                        return;
+                    }
+                    while (arrayList.get(i) != null) {
+                        i--;
+                        if (i < 0) {
+                            i = arrayList.size() - 1;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i5 = i - i2;
+                        if (i5 < 0 || arrayList.get(i5) != null) {
+                            break;
+                        }
+                        i2++;
+                    }
+                    if (i2 > 0) {
+                        a(i - i2, i2);
+                        return;
+                    }
+                    return;
+                }
+            }
         }
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(j38.k3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z;
+        TLRPC.Photo photo;
+        boolean z2 = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        if (max == arrayList.size() && i + i2 <= arrayList.size()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                if (i6 >= 0 && i6 < photos_photos.photos.size()) {
+                    photo = photos_photos.photos.get(i6);
+                } else {
+                    photo = null;
+                }
+                arrayList.add(photo);
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(j38.k3, this);
+        if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
+            a(arrayList.size() - 80, 80);
+        }
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(j38.k3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new wp7(this, (byte) 1));
     }
 }

@@ -1,90 +1,63 @@
 package defpackage;
+public final class pv6 extends vx4 {
+    public final byte f;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class pv6 {
-    public ov6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public fc7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public zv6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public fsc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
-
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
-        }
-        fsc fscVar = this.s;
-        if (fscVar != null && (fscVar.t || fscVar.a > 0 || fscVar.b > 0)) {
-            return true;
-        }
-        ov6 ov6Var = this.A;
-        if ((ov6Var == null || ov6Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
-            return false;
-        }
-        return true;
+    public pv6(wcc wccVar, byte b) {
+        super(wccVar);
+        this.f = b;
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        if (bool == null) {
-            return hqa.e1;
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wcc wccVar = this.e;
+                int e = wccVar.e(i, i2, z);
+                if (e == -1) {
+                    return wccVar.a(z);
+                }
+                return e;
+            default:
+                return super.e(i, i2, z);
         }
-        return bool.booleanValue();
     }
 
-    public boolean d() {
-        if ((this instanceof xv6) && ((xv6) this).d()) {
-            return true;
+    @Override
+    public final tcc f(int i, tcc tccVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, tccVar, z);
+                tccVar.f = true;
+                return tccVar;
+            default:
+                return super.f(i, tccVar, z);
         }
-        return false;
     }
 
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wcc wccVar = this.e;
+                int k = wccVar.k(i, i2, z);
+                if (k == -1) {
+                    return wccVar.c(z);
+                }
+                return k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override
+    public final vcc m(int i, vcc vccVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, vccVar, j);
+                vccVar.j = true;
+                return vccVar;
+            default:
+                return super.m(i, vccVar, j);
+        }
     }
 }

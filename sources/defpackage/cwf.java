@@ -1,44 +1,36 @@
 package defpackage;
+public final class cwf extends h7g {
+    private static final cwf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class cwf extends pvf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
-
-    public cwf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    static {
+        ?? h7gVar = new h7g();
+        zzb = h7gVar;
+        h7g.e(cwf.class, h7gVar);
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        gwf gwfVar = new gwf(Executors.callable(runnable, null));
-        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        bwf bwfVar = new bwf(runnable);
-        return new rvf(bwfVar, this.b.scheduleAtFixedRate(bwfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        bwf bwfVar = new bwf(runnable);
-        return new rvf(bwfVar, this.b.scheduleWithFixedDelay(bwfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        gwf gwfVar = new gwf(callable);
-        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new g7g(zzb);
+                }
+                return new h7g();
+            }
+            return new e9g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", nu7.r, "zzh"});
+        }
+        return (byte) 1;
     }
 }

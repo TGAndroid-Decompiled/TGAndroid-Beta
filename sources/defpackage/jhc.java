@@ -1,42 +1,35 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class jhc implements Runnable {
-    public final byte a;
-    public final bic b;
-    public final long c;
-
-    public jhc(bic bicVar, long j, byte b) {
-        this.a = b;
-        this.b = bicVar;
-        this.c = j;
+public enum jhc extends rhc {
+    public jhc() {
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        bic bicVar = this.b;
-        switch (b) {
-            case 0:
-                xw7.f(bicVar.currentAccount).k(133, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) bicVar.n.U.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        fc7 fc7Var = (fc7) arrayList.get(i);
-                        if (fc7Var != null && fc7Var.k != null) {
-                            arrayList2.add(bicVar.getMessagesStorage().e0(fc7Var.i1(), fc7.E0(fc7Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
+    public final void c(bfc bfcVar, on1 on1Var) {
+        sec secVar = bfcVar.m;
+        char d = on1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                mfc mfcVar = rhc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        secVar.g.append(d);
+                        return;
                     }
-                    bm.g3(new lz6(bicVar, arrayList2, arrayList, (byte) 5));
+                    bfcVar.l(this);
+                    bfcVar.j();
+                    bfcVar.c = mfcVar;
                     return;
                 }
+                bfcVar.m(this);
+                bfcVar.j();
+                bfcVar.c = mfcVar;
                 return;
+            }
+            bfcVar.c = rhc.F0;
+            return;
         }
+        bfcVar.m(this);
+        secVar.g.append((char) 65533);
     }
 }

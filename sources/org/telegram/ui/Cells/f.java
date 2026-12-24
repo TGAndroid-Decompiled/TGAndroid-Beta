@@ -11,76 +11,76 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public abstract class f extends bi9 implements tw7 {
-    public static final byte[] q3 = new byte[1024];
-    public boolean f3;
-    public final ys g3;
-    public final HashMap h3;
-    public final HashMap i3;
-    public o0c j3;
-    public final e k3;
-    public final ArrayList l3;
-    public final ArrayList m3;
-    public final byte n3;
-    public int o3;
-    public final org.telegram.ui.ActionBar.e p3;
+public abstract class f extends uo9 implements f38 {
+    public static final byte[] t3 = new byte[1024];
+    public boolean i3;
+    public final au j3;
+    public final HashMap k3;
+    public final HashMap l3;
+    public k8c m3;
+    public final e n3;
+    public final ArrayList o3;
+    public final ArrayList p3;
+    public final byte q3;
+    public int r3;
+    public final org.telegram.ui.ActionBar.e s3;
 
     public f(Context context, org.telegram.ui.ActionBar.e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
         super(context, null);
-        this.h3 = new HashMap();
-        this.i3 = new HashMap();
-        this.l3 = arrayList2;
-        this.m3 = arrayList;
-        this.n3 = i;
-        this.p3 = eVar;
+        this.k3 = new HashMap();
+        this.l3 = new HashMap();
+        this.o3 = arrayList2;
+        this.p3 = arrayList;
+        this.q3 = i;
+        this.s3 = eVar;
         if (i == 2) {
-            r1c.h(p0c.b5, null, this);
+            n9c.h(l8c.b5, null, this);
         } else {
-            r1c.h(p0c.X5, null, this);
+            n9c.h(l8c.X5, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
-        ys ysVar = new ys((byte) 18);
-        this.g3 = ysVar;
+        au auVar = new au((byte) 18);
+        this.j3 = auVar;
         setPadding(0, 0, 0, 0);
         setClipToPadding(false);
-        ysVar.i1(0);
-        setLayoutManager(ysVar);
+        auVar.i1(0);
+        setLayoutManager(auVar);
         e eVar2 = new e(this, context);
-        this.k3 = eVar2;
+        this.n3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new ph9() {
+        setOnItemClickListener(new io9() {
             @Override
-            public final void e(int i2, View view) {
-                o0c o0cVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+            public final void d(int i2, View view) {
+                k8c k8cVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.J1(o0cVar, view);
+                fVar.J1(k8cVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.C0(left - bm.M(8.0f), 0, null);
+                    fVar.C0(left - cn.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.C0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new rh9() {
+        setOnItemLongClickListener(new ko9() {
             @Override
-            public final boolean e(int i2, View view) {
+            public final boolean d(int i2, View view) {
                 f.this.K1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
             }
         });
     }
 
-    public final void H1(o0c o0cVar) {
+    public final void H1(k8c k8cVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == o0cVar && themesHorizontalListCell$InnerThemeView.c()) {
-                    themesHorizontalListCell$InnerThemeView.b.V = true;
+                if (themesHorizontalListCell$InnerThemeView.b == k8cVar && themesHorizontalListCell$InnerThemeView.c()) {
+                    themesHorizontalListCell$InnerThemeView.b.Y = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
             }
@@ -88,39 +88,39 @@ public abstract class f extends bi9 implements tw7 {
     }
 
     public final void I1(int i) {
-        o0c B0;
+        k8c B0;
         View view;
         if (i == 0 && (view = (View) getParent()) != null) {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
-            if (this.n3 == 1) {
-                B0 = p0c.J;
+            if (this.q3 == 1) {
+                B0 = l8c.J;
             } else {
-                B0 = p0c.B0();
+                B0 = l8c.B0();
             }
-            this.j3 = B0;
-            ArrayList arrayList = this.m3;
+            this.m3 = B0;
+            ArrayList arrayList = this.p3;
             int indexOf = arrayList.indexOf(B0);
-            if (indexOf < 0 && (indexOf = this.l3.indexOf(this.j3) + arrayList.size()) < 0) {
+            if (indexOf < 0 && (indexOf = this.o3.indexOf(this.m3) + arrayList.size()) < 0) {
                 return;
             }
-            this.g3.g1(indexOf, (i - bm.M(76.0f)) / 2);
+            this.j3.g1(indexOf, (i - cn.M(76.0f)) / 2);
         }
     }
 
-    public final void J1(o0c o0cVar, View view) {
+    public final void J1(k8c k8cVar, View view) {
         String str;
-        o0c B0;
+        k8c B0;
         boolean z;
         boolean z2;
-        TLRPC.TL_theme tL_theme = o0cVar.G;
+        TLRPC.TL_theme tL_theme = k8cVar.J;
         if (tL_theme != null) {
-            if (o0cVar.V) {
+            if (k8cVar.Y) {
                 if (tL_theme.document == null) {
-                    org.telegram.ui.ActionBar.e eVar = this.p3;
+                    org.telegram.ui.ActionBar.e eVar = this.s3;
                     if (eVar != null) {
-                        eVar.presentFragment(new t3c(o0cVar, null, true));
+                        eVar.presentFragment(new qbc(k8cVar, null, true));
                         return;
                     }
                     return;
@@ -130,29 +130,29 @@ public abstract class f extends bi9 implements tw7 {
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        if (this.n3 != 1 && !o0cVar.o()) {
+        if (this.q3 != 1 && !k8cVar.o()) {
             str = "lastDayTheme";
         } else {
             str = "lastDarkTheme";
         }
-        edit.putString(str, o0cVar.k());
+        edit.putString(str, k8cVar.k());
         edit.commit();
-        if (this.n3 == 1) {
-            if (o0cVar != p0c.J) {
-                if (p0c.I == p0c.J) {
+        if (this.q3 == 1) {
+            if (k8cVar != l8c.J) {
+                if (l8c.I == l8c.J) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                p0c.J = o0cVar;
+                l8c.J = k8cVar;
                 if (z2) {
-                    p0c.l(true);
+                    l8c.l(true);
                 }
             } else {
                 return;
             }
-        } else if (o0cVar != p0c.B0()) {
-            p0c.J1(o0cVar, false, -1, view);
+        } else if (k8cVar != l8c.B0()) {
+            l8c.K1(k8cVar, false, -1, view);
         } else {
             return;
         }
@@ -162,10 +162,10 @@ public abstract class f extends bi9 implements tw7 {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b0.n3 == 1) {
-                    B0 = p0c.J;
+                if (themesHorizontalListCell$InnerThemeView.e0.q3 == 1) {
+                    B0 = l8c.J;
                 } else {
-                    B0 = p0c.B0();
+                    B0 = l8c.B0();
                 }
                 RadioButton radioButton = themesHorizontalListCell$InnerThemeView.a;
                 if (themesHorizontalListCell$InnerThemeView.b == B0) {
@@ -176,9 +176,9 @@ public abstract class f extends bi9 implements tw7 {
                 radioButton.a(z, true);
             }
         }
-        e24.q(o0cVar, o0cVar.Z);
-        if (this.n3 != 1) {
-            p0c.L1(this.p3);
+        h64.r(k8cVar, k8cVar.c0);
+        if (this.q3 != 1) {
+            l8c.M1(this.s3);
         }
     }
 
@@ -186,20 +186,20 @@ public abstract class f extends bi9 implements tw7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.a2) {
+        if (i == j38.a2) {
             String str = (String) objArr[0];
             File file = (File) objArr[1];
-            o0c o0cVar = (o0c) this.h3.get(str);
-            if (o0cVar != null) {
-                this.h3.remove(str);
-                if (this.i3.remove(o0cVar) != null) {
-                    Utilities.e.b(new djb(this, o0cVar, file, (byte) 12));
+            k8c k8cVar = (k8c) this.k3.get(str);
+            if (k8cVar != null) {
+                this.k3.remove(str);
+                if (this.l3.remove(k8cVar) != null) {
+                    Utilities.e.b(new fpb(this, k8cVar, file, (byte) 14));
                 } else {
-                    H1(o0cVar);
+                    H1(k8cVar);
                 }
             }
-        } else if (i == xw7.b2) {
-            this.h3.remove((String) objArr[0]);
+        } else if (i == j38.b2) {
+            this.k3.remove((String) objArr[0]);
         }
     }
 
@@ -207,8 +207,8 @@ public abstract class f extends bi9 implements tw7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            xw7.f(i).b(this, xw7.a2);
-            xw7.f(i).b(this, xw7.b2);
+            j38.f(i).b(this, j38.a2);
+            j38.f(i).b(this, j38.b2);
         }
     }
 
@@ -216,8 +216,8 @@ public abstract class f extends bi9 implements tw7 {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            xw7.f(i).n(this, xw7.a2);
-            xw7.f(i).n(this, xw7.b2);
+            j38.f(i).n(this, j38.a2);
+            j38.f(i).n(this, j38.b2);
         }
     }
 
@@ -226,21 +226,21 @@ public abstract class f extends bi9 implements tw7 {
         float M;
         int i;
         super.onDraw(canvas);
-        if (this.f3) {
-            if (wi6.a0) {
+        if (this.i3) {
+            if (xo6.a0) {
                 M = 0.0f;
             } else {
-                M = bm.M(20.0f);
+                M = cn.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (wi6.a0) {
-                i = bm.M(20.0f);
+            if (xo6.a0) {
+                i = cn.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, p0c.h0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
         }
     }
 
@@ -259,9 +259,9 @@ public abstract class f extends bi9 implements tw7 {
     }
 
     public void setDrawDivider(boolean z) {
-        this.f3 = z;
+        this.i3 = z;
     }
 
-    public void K1(o0c o0cVar) {
+    public void K1(k8c k8cVar) {
     }
 }

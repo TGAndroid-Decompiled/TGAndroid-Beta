@@ -1,53 +1,30 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class vkc extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+import org.telegram.tgnet.TLRPC;
+public final class vkc extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public vkc() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public vkc(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = p0c.v0(null, i, false);
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+        if (obj == null || vkc.class != obj.getClass()) {
+            return false;
         }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
+        vkc vkcVar = (vkc) obj;
+        if (this.a != vkcVar.a) {
+            return false;
         }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = vkcVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
         }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public vkc(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public vkc(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
+        return false;
     }
 }

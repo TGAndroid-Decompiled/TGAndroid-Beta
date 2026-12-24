@@ -63,11 +63,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return q7e.a(i, i2);
+        return the.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return q7e.b(i, i2, z);
+        return the.b(i, i2, z);
     }
 
     public int getObjectSize() {

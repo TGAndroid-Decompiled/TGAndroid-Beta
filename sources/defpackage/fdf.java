@@ -1,17 +1,25 @@
 package defpackage;
-public final class fdf implements m08 {
-    public static final fdf a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class fdf {
+    public static volatile fdf a;
+    public static volatile fdf b;
+    public static final fdf c;
 
     static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (fdf.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

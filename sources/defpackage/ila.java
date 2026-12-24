@@ -1,159 +1,148 @@
 package defpackage;
 
-import android.content.pm.ShortcutManager;
-import android.util.Log;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import java.io.File;
-import java.io.FileNotFoundException;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class ila implements Continuation, kz4, vd, wpc, o1c, p1c, zva, OnFailureListener, eqc, Vector.TLDeserializer {
-    public final byte a;
+public final class ila extends ci0 {
+    public final fl2 s;
+    public TLRPC.TL_help_country w;
+    public final TextPaint x;
+    public final fka y;
 
-    public ila(byte b) {
-        this.a = b;
-    }
-
-    public static ShortcutManager a(Object obj) {
-        return (ShortcutManager) obj;
-    }
-
-    public static Class c() {
-        return ShortcutManager.class;
-    }
-
-    public static void j(Object obj) {
-        throw new IllegalArgumentException(obj.toString());
-    }
-
-    public static void l(Object obj, String str) {
-        throw new FileNotFoundException(str + obj);
-    }
-
-    public static void m(Throwable th) {
-        throw new IllegalStateException(th);
-    }
-
-    @Override
-    public final void d(int i, View view) {
-        ((z8b) view).setColor(i);
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 26:
-                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_factCheck.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_readParticipantDate.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override
-    public final int e(View view) {
-        return ((z8b) view).y;
-    }
-
-    @Override
-    public final float g(RecyclerView recyclerView) {
-        return bwa.j(recyclerView);
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        return ((cbb) view).a;
-    }
-
-    @Override
-    public final Object i(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        switch (this.a) {
-            case 11:
-                if (num.intValue() == 0) {
-                    return wi6.G(num2.intValue(), "MaximumReactionsValue", new Object[0]);
-                }
-                return String.valueOf(num2);
-            default:
-                if (num.intValue() == 0) {
-                    if (num2.intValue() == 0) {
-                        return wi6.M0(2131748474, null);
-                    }
-                    return wi6.H(',', "Stars", num2.intValue());
-                }
-                return String.valueOf(num2);
-        }
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        int i = tpa.P2;
-        return 0;
-    }
-
-    @Override
-    public final void r(RecyclerView recyclerView) {
-        nu9.d(recyclerView);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        boolean z;
-        if (task.isSuccessful()) {
-            m90 m90Var = (m90) task.getResult();
-            gpe gpeVar = gpe.b;
-            gpeVar.h("Crashlytics report successfully enqueued to DataTransport: " + m90Var.b);
-            File file = m90Var.c;
-            if (file.delete()) {
-                gpeVar.h("Deleted report file: " + file.getPath());
-            } else {
-                gpeVar.m("Crashlytics could not delete report file: " + file.getPath(), null);
-            }
-            z = true;
+    public ila(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        int i;
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new fka(this, (byte) 1);
+        textPaint.setTextSize(cn.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        fl2 fl2Var = new fl2(21, h8cVar, context);
+        this.s = fl2Var;
+        fl2Var.b(l8c.v5, l8c.d7, l8c.w5);
+        fl2Var.setDrawUnchecked(true);
+        fl2Var.setDrawBackgroundAsArc(10);
+        addView(fl2Var);
+        fl2Var.a(false, false);
+        if (xo6.a0) {
+            i = 5;
         } else {
-            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
-            z = false;
+            i = 3;
         }
-        return Boolean.valueOf(z);
+        fl2Var.setLayoutParams(mgf.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
     @Override
-    public final void u(de deVar, int i) {
-        switch (this.a) {
-            case 3:
-                return;
-            case 4:
-                deVar.dismiss();
-                return;
-            case 5:
-                deVar.dismiss();
-                return;
-            case 6:
-                deVar.dismiss();
-                return;
-            case 13:
-                o6b.h2(new lkc(6, null));
-                return;
-            default:
-                deVar.dismiss();
-                return;
+    public final int a() {
+        return 22;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final void c(boolean z, boolean z2) {
+        fl2 fl2Var = this.s;
+        if (fl2Var.getVisibility() == 0) {
+            fl2Var.a(z, z2);
         }
     }
 
     @Override
-    public final void onFailure(Exception exc) {
+    public final void d() {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        boolean z = xo6.a0;
+        int i3 = 3;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i4 = i | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 52.0f;
+        }
+        if (z) {
+            f2 = 52.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(mgf.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = xo6.a0;
+        if (z2) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 52.0f;
+        }
+        if (z2) {
+            f4 = 52.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(mgf.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        boolean z3 = xo6.a0;
+        if (z3) {
+            i3 = 5;
+        }
+        int i6 = i3 | 16;
+        if (z3) {
+            f5 = 15.0f;
+        } else {
+            f5 = 20.0f;
+        }
+        if (z3) {
+            f6 = 20.0f;
+        } else {
+            f6 = 15.0f;
+        }
+        this.f.setLayoutParams(mgf.d(22, 22.0f, i6, f5, 0.0f, f6, 0.0f));
     }
 
-    private final void n(de deVar, int i) {
+    public final void f() {
+        TLRPC.TL_help_country tL_help_country = this.w;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence p = u24.p(xo6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (p != null) {
+            spannableStringBuilder.append(p).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new hla(16), p.length(), p.length() + 1, 0);
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new hla(34), 0, 1, 0);
+        }
+        String i0 = xo6.i0(2131750439, tL_help_country.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = tL_help_country.default_name;
+        }
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
+    }
+
+    public TLRPC.TL_help_country getCountry() {
+        return this.w;
+    }
+
+    @Override
+    public int getFullHeight() {
+        return 44;
     }
 }

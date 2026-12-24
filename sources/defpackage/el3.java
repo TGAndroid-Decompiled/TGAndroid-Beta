@@ -1,19 +1,12 @@
 package defpackage;
-public final class el3 extends cc6 {
-    public final nm3 I;
-    public final fl3 J;
+public interface el3 {
+    void a(a5c a5cVar, a5c a5cVar2, int i);
 
-    public el3(fl3 fl3Var, nm3 nm3Var) {
-        this.J = fl3Var;
-        this.I = nm3Var;
-    }
+    char b();
 
-    @Override
-    public final int Q0() {
-        nm3 nm3Var = this.I;
-        if (nm3Var.s == 0 && this.J.a0.y3() && nm3Var.w == 2) {
-            return 1;
-        }
-        return 0;
-    }
+    int c();
+
+    int d(dl3 dl3Var, dl3 dl3Var2);
+
+    char e();
 }

@@ -1,32 +1,104 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class nk {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+public final class nk extends kp {
+    public final byte s;
 
-    public nk(d48 d48Var) {
-        lif lifVar = new lif((byte) 18);
-        nm5 nm5Var = new nm5((byte) 28);
-        this.c = lifVar;
-        this.b = new ArrayList();
-        this.a = nm5Var;
-        d48Var.a(new vg(this));
+    public nk(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context, z, z2, z3, z4, z5);
+        this.s = (byte) 5;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            d0e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.s) {
+            case 0:
+                return Button.class.getName();
+            case 1:
+            default:
+                return super.getAccessibilityClassName();
+            case 2:
+                return Button.class.getName();
         }
     }
 
-    public nk(Object obj) {
-        this.b = obj;
+    @Override
+    public final int getBaseline() {
+        switch (this.s) {
+            case 5:
+                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
+            default:
+                return super.getBaseline();
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                if (!cv5.b(this)) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                canvas.save();
+                canvas.translate(cn.M(17.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 1:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth());
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.q.x, Integer.MIN_VALUE), i2);
+                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public nk(Context context, boolean z, boolean z2, boolean z3, byte b) {
+        super(context, z, z2, z3);
+        this.s = b;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.s) {
+            case 3:
+                if (cv5.b(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public abstract class nde {
-    public static final uk2 a(nja njaVar) {
-        njaVar.getClass();
-        if (njaVar instanceof oja) {
-            return a(((oja) njaVar).a);
-        }
-        return null;
+
+import java.io.IOException;
+public final class nde extends IOException {
+    public static nde a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
+
+    public static nde b() {
+        return new IOException("Failed to parse the message.");
     }
 }

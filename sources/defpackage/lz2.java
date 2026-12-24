@@ -1,17 +1,19 @@
 package defpackage;
-public final class lz2 implements i03 {
-    public final a03 a;
 
-    public lz2(a03 a03Var) {
-        this.a = a03Var;
+import java.util.Comparator;
+public final class lz2 implements Comparator {
+    public final byte a;
+    public final pq7 b;
+    public final int c;
+
+    public lz2(pq7 pq7Var, int i, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = i;
     }
 
     @Override
-    public final a03 c() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "CoroutineScope(coroutineContext=" + this.a + ')';
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

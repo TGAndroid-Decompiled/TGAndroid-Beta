@@ -1,16 +1,14 @@
 package defpackage;
+public final class bc8 {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public final byte d;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class bc8 extends c4 {
-    public static final Parcelable.Creator<bc8> CREATOR = new zyf((byte) 16);
-    public PendingIntent a;
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 1, this.a, i);
-        vcf.s(parcel, r);
+    public bc8(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

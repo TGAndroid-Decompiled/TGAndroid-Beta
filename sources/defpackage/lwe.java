@@ -1,20 +1,17 @@
 package defpackage;
+public final class lwe implements y68 {
+    public static final lwe a = new Object();
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
-public abstract class lwe {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                rtd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    static {
+        xyb.w(xyb.o(d1e.class, new wzd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

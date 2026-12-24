@@ -1,47 +1,54 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ch0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ch0 implements Runnable {
+    public final byte a;
+    public final h8c b;
+    public final Context c;
 
-    public ch0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch0.<init>(java.lang.String, char[], byte[], boolean):void");
+    public ch0(yq3 yq3Var, h8c h8cVar, Context context) {
+        this.a = (byte) 1;
+        this.b = h8cVar;
+        this.c = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ch0) {
-            ch0 ch0Var = (ch0) obj;
-            if (this.h == ch0Var.h && Arrays.equals(this.b, ch0Var.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        h8c h8cVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new tib(context, h8cVar).show();
+                return;
+            case 1:
+                ef[] efVarArr = new ef[1];
+                SpannableStringBuilder U2 = cn.U2(cn.L2(xo6.M0(2131754128, null), h8cVar, new sk0(efVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(U2);
+                while (matcher.find()) {
+                    U2.setSpan(new pm(efVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h8cVar, context);
+                String M0 = xo6.M0(2131754127, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = U2;
+                alertDialog$Builder.j(xo6.M0(2131754129, null), null);
+                efVarArr[0] = alertDialog$Builder.o();
+                return;
+            default:
+                ied.V0(context, h8cVar);
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int hashCode = Arrays.hashCode(this.b);
-        if (this.h) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    public ch0(java.lang.String r10, char[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch0.<init>(java.lang.String, char[]):void");
+    public ch0(Context context, h8c h8cVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = h8cVar;
     }
 }

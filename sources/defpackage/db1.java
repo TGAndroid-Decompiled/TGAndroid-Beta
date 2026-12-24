@@ -1,115 +1,79 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class db1 implements d46, Serializable {
-    public static final Object NO_RECEIVER = cb1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient d46 reflected;
-    private final String signature;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.FrameLayout;
+public final class db1 extends FrameLayout {
+    public final byte a;
+    public int b;
+    public final f38 c;
 
-    public db1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    public db1(f38 f38Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.c = f38Var;
+        this.b = -1;
     }
 
     @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public d46 compute() {
-        d46 d46Var = this.reflected;
-        if (d46Var == null) {
-            d46 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+                if (this.b != measuredWidth) {
+                    this.b = measuredWidth;
+                    ((ob1) f38Var).P.f();
+                    return;
+                }
+                return;
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                int i5 = i4 - i2;
+                int i6 = this.b;
+                if (i6 != -1 && Math.abs(i6 - i5) > cn.M(20.0f)) {
+                    di2 di2Var = (di2) f38Var;
+                    di2Var.b.E0(di2Var.Z - 1);
+                }
+                this.b = i5;
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                Point point = cn.q;
+                int i7 = point.x + point.y;
+                int i8 = this.b;
+                if (i8 > 0 && i8 != i7) {
+                    setVisibility(8);
+                    fn5 fn5Var = (fn5) f38Var;
+                    fn5Var.y = false;
+                    fn5Var.a();
+                }
+                this.b = i7;
+                return;
         }
-        return d46Var;
-    }
-
-    public d46 computeReflected() {
-        pj9.a.getClass();
-        return this;
     }
 
     @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public e46 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 8) {
+                    this.b = -1;
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
-        if (this.isTopLevel) {
-            pj9.a.getClass();
-            return new t48(cls);
-        }
-        return pj9.a(cls);
     }
 
-    @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract d46 getReflected();
-
-    @Override
-    public i46 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override
-    public j46 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    public db1(ob1 ob1Var, Context context) {
+        super(context);
+        this.a = (byte) 0;
+        this.c = ob1Var;
     }
 }

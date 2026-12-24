@@ -1,50 +1,94 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_payments_saveStarGift;
-public final class h87 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class h87 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final l87 e;
 
-    public h87(p87 p87Var, boolean z, g87 g87Var, String str, boolean z2) {
-        this.d = p87Var;
-        this.b = z;
-        this.e = g87Var;
-        this.f = str;
-        this.c = z2;
+    public h87(l87 l87Var) {
+        Bitmap bitmap;
+        this.e = l87Var;
+        MediaDescriptionCompat mediaDescriptionCompat = l87Var.p0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+        }
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = l87Var.p0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    }
+
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = l87.J0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
+        }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                p87 p87Var = (p87) obj3;
-                p87Var.getClass();
-                bm.g3(new ly6(p87Var, this.b, (g87) obj2, (String) obj, tL_error, tLObject, this.c));
-                return;
-            default:
-                o6b o6bVar = (o6b) obj3;
-                o6bVar.getClass();
-                bm.g3(new ly6(o6bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TLMethod_payments_saveStarGift) obj));
-                return;
-        }
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h87.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public h87(o6b o6bVar, boolean z, TLRPC.Document document, boolean z2, TLMethod_payments_saveStarGift tLMethod_payments_saveStarGift) {
-        this.d = o6bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = tLMethod_payments_saveStarGift;
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        l87 l87Var = this.e;
+        l87Var.q0 = null;
+        Bitmap bitmap2 = l87Var.r0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(l87Var.s0, uri)) {
+            return;
+        }
+        l87Var.r0 = bitmap3;
+        l87Var.u0 = bitmap;
+        l87Var.s0 = uri;
+        l87Var.v0 = this.c;
+        boolean z = true;
+        l87Var.t0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        l87Var.q(z);
+    }
+
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        l87 l87Var = this.e;
+        l87Var.t0 = false;
+        l87Var.u0 = null;
+        l87Var.v0 = 0;
     }
 }

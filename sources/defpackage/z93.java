@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-public final class z93 implements hl0 {
-    public static final zrb d = hef.a(new u50((byte) 1));
-    public final uo7 a;
-    public final vj2 b;
-    public final int c;
-
-    public z93(qd qdVar) {
-        this.b = new vj2((Context) qdVar.c);
-        uo7 uo7Var = (uo7) d.get();
-        uo7Var.getClass();
-        this.a = uo7Var;
-        this.c = qdVar.b;
-    }
-
-    @Override
-    public final cf6 F(x07 x07Var) {
-        byte[] bArr = x07Var.k;
-        if (bArr != null) {
-            return O(bArr);
+import android.os.Bundle;
+import org.json.JSONObject;
+public class z93 extends f73 {
+    public z93(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                wo6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                wo6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                wo6.j("type should not be empty");
+                throw null;
         }
-        Uri uri = x07Var.n;
-        if (uri != null) {
-            return this.a.a(new y93(this, uri, (byte) 1));
-        }
-        return null;
-    }
-
-    @Override
-    public final cf6 O(byte[] bArr) {
-        return this.a.a(new y93(this, bArr, (byte) 0));
     }
 }

@@ -1,26 +1,72 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class kib extends ImageReceiver {
-    public final Runnable[] J1;
-    public final sw0 K1;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+public final class kib extends gtc {
+    public static final int b = 0;
 
-    public kib(Runnable[] runnableArr, sw0 sw0Var) {
-        super(null);
-        this.J1 = runnableArr;
-        this.K1 = sw0Var;
+    static {
+        gtc.h(new gtc());
     }
 
     @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean f0 = super.f0(drawable, str, i, z, i2);
-        Runnable runnable = this.J1[0];
-        if (runnable != null) {
-            bm.r(runnable);
-            ((c7b) this.K1.d).run();
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        boolean z2;
+        int i;
+        int i2;
+        int i3;
+        lib libVar = (lib) view;
+        ImageView imageView = libVar.b;
+        kp kpVar = libVar.a;
+        int i4 = libVar.c;
+        int i5 = htcVar.d;
+        if (i4 == i5) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        bm.g3(new mcb(this, (byte) 10));
-        return f0;
+        libVar.c = i5;
+        kpVar.c(htcVar.m, z2, true);
+        if (htcVar.r) {
+            i = l8c.i6;
+        } else {
+            i = l8c.A6;
+        }
+        l8c.t0(i);
+        if (htcVar.r) {
+            i2 = l8c.i6;
+        } else {
+            i2 = l8c.A6;
+        }
+        n9c.U(kpVar, i2, null);
+        if (htcVar.r) {
+            i3 = l8c.i6;
+        } else {
+            i3 = l8c.A6;
+        }
+        n9c.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
+        float f = 180.0f;
+        if (z2) {
+            ViewPropertyAnimator animate = imageView.animate();
+            if (htcVar.f) {
+                f = 0.0f;
+            }
+            animate.rotation(f).setDuration(340L).setInterpolator(m93.h);
+        } else {
+            if (htcVar.f) {
+                f = 0.0f;
+            }
+            imageView.setRotation(f);
+        }
+        libVar.d = z;
+        libVar.setWillNotDraw(!z);
+    }
+
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new lib(context);
     }
 }

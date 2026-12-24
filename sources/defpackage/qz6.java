@@ -1,5 +1,6 @@
 package defpackage;
 public final class qz6 {
-    public String a;
-    public String b;
+    public int a;
+    public int b = 5;
+    public long c;
 }

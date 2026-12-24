@@ -1,82 +1,355 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class yf7 implements vpc {
-    public final byte a;
-    public final pk7 b;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.ActionProvider;
+import android.view.CollapsibleActionView;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import java.lang.reflect.Method;
+public final class yf7 extends zq implements MenuItem {
+    public final d0c c;
+    public Method d;
 
-    public yf7(pk7 pk7Var, byte b) {
-        this.a = b;
-        this.b = pk7Var;
+    public yf7(Context context, d0c d0cVar) {
+        super(context);
+        if (d0cVar != null) {
+            this.c = d0cVar;
+        } else {
+            wo6.j("Wrapped Object can not be null.");
+            throw null;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                bm.g3(new dg7(pk7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 0));
-                return;
-            case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    pk7Var.h5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    return;
-                }
-                return;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (updates != null) {
-                    pk7Var.b4(updates, false);
-                }
-                bm.g3(new ai7(pk7Var, (byte) 2));
-                return;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (updates2 != null) {
-                    pk7Var.b4(updates2, false);
-                }
-                bm.g3(new ai7(pk7Var, (byte) 0));
-                return;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    pk7Var.h5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    return;
-                }
-                return;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
-                if (emojiGameInfo != null) {
-                    pk7Var.q5 = emojiGameInfo;
-                }
-                ArrayList arrayList = pk7Var.p5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((cqc) obj3).a(Boolean.valueOf(pk7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                pk7Var.p5 = null;
-                return;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
-                if (updates3 != null) {
-                    pk7Var.b4(updates3, false);
-                    return;
-                }
-                return;
+    public final boolean collapseActionView() {
+        return this.c.collapseActionView();
+    }
+
+    @Override
+    public final boolean expandActionView() {
+        return this.c.expandActionView();
+    }
+
+    @Override
+    public final ActionProvider getActionProvider() {
+        vf7 b = this.c.b();
+        if (b instanceof vf7) {
+            return b.a;
         }
+        return null;
+    }
+
+    @Override
+    public final View getActionView() {
+        View actionView = this.c.getActionView();
+        if (actionView instanceof wf7) {
+            return (View) ((wf7) actionView).a;
+        }
+        return actionView;
+    }
+
+    @Override
+    public final int getAlphabeticModifiers() {
+        return this.c.getAlphabeticModifiers();
+    }
+
+    @Override
+    public final char getAlphabeticShortcut() {
+        return this.c.getAlphabeticShortcut();
+    }
+
+    @Override
+    public final CharSequence getContentDescription() {
+        return this.c.getContentDescription();
+    }
+
+    @Override
+    public final int getGroupId() {
+        return this.c.getGroupId();
+    }
+
+    @Override
+    public final Drawable getIcon() {
+        return this.c.getIcon();
+    }
+
+    @Override
+    public final ColorStateList getIconTintList() {
+        return this.c.getIconTintList();
+    }
+
+    @Override
+    public final PorterDuff.Mode getIconTintMode() {
+        return this.c.getIconTintMode();
+    }
+
+    @Override
+    public final Intent getIntent() {
+        return this.c.getIntent();
+    }
+
+    @Override
+    public final int getItemId() {
+        return this.c.getItemId();
+    }
+
+    @Override
+    public final ContextMenu.ContextMenuInfo getMenuInfo() {
+        return this.c.getMenuInfo();
+    }
+
+    @Override
+    public final int getNumericModifiers() {
+        return this.c.getNumericModifiers();
+    }
+
+    @Override
+    public final char getNumericShortcut() {
+        return this.c.getNumericShortcut();
+    }
+
+    @Override
+    public final int getOrder() {
+        return this.c.getOrder();
+    }
+
+    @Override
+    public final SubMenu getSubMenu() {
+        return this.c.getSubMenu();
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.c.getTitle();
+    }
+
+    @Override
+    public final CharSequence getTitleCondensed() {
+        return this.c.getTitleCondensed();
+    }
+
+    @Override
+    public final CharSequence getTooltipText() {
+        return this.c.getTooltipText();
+    }
+
+    @Override
+    public final boolean hasSubMenu() {
+        return this.c.hasSubMenu();
+    }
+
+    @Override
+    public final boolean isActionViewExpanded() {
+        return this.c.isActionViewExpanded();
+    }
+
+    @Override
+    public final boolean isCheckable() {
+        return this.c.isCheckable();
+    }
+
+    @Override
+    public final boolean isChecked() {
+        return this.c.isChecked();
+    }
+
+    @Override
+    public final boolean isEnabled() {
+        return this.c.isEnabled();
+    }
+
+    @Override
+    public final boolean isVisible() {
+        return this.c.isVisible();
+    }
+
+    @Override
+    public final MenuItem setActionProvider(ActionProvider actionProvider) {
+        vf7 vf7Var = new vf7(this, actionProvider);
+        if (actionProvider == null) {
+            vf7Var = null;
+        }
+        this.c.a(vf7Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(int i) {
+        d0c d0cVar = this.c;
+        d0cVar.setActionView(i);
+        View actionView = d0cVar.getActionView();
+        if (actionView instanceof CollapsibleActionView) {
+            d0cVar.setActionView(new wf7(actionView));
+        }
+        return this;
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c) {
+        this.c.setAlphabeticShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setCheckable(boolean z) {
+        this.c.setCheckable(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setChecked(boolean z) {
+        this.c.setChecked(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setContentDescription(CharSequence charSequence) {
+        this.c.setContentDescription(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setEnabled(boolean z) {
+        this.c.setEnabled(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(Drawable drawable) {
+        this.c.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.c.setIconTintList(colorStateList);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.c.setIconTintMode(mode);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIntent(Intent intent) {
+        this.c.setIntent(intent);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c) {
+        this.c.setNumericShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        xf7 xf7Var;
+        if (onActionExpandListener != null) {
+            xf7Var = new xf7(this, onActionExpandListener);
+        } else {
+            xf7Var = null;
+        }
+        this.c.setOnActionExpandListener(xf7Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        a0c a0cVar;
+        if (onMenuItemClickListener != null) {
+            a0cVar = new a0c(this, onMenuItemClickListener);
+        } else {
+            a0cVar = null;
+        }
+        this.c.setOnMenuItemClickListener(a0cVar);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2) {
+        this.c.setShortcut(c, c2);
+        return this;
+    }
+
+    @Override
+    public final void setShowAsAction(int i) {
+        this.c.setShowAsAction(i);
+    }
+
+    @Override
+    public final MenuItem setShowAsActionFlags(int i) {
+        this.c.setShowAsActionFlags(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(CharSequence charSequence) {
+        this.c.setTitle(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitleCondensed(CharSequence charSequence) {
+        this.c.setTitleCondensed(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTooltipText(CharSequence charSequence) {
+        this.c.setTooltipText(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setVisible(boolean z) {
+        return this.c.setVisible(z);
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c, int i) {
+        this.c.setAlphabeticShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(int i) {
+        this.c.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c, int i) {
+        this.c.setNumericShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
+        this.c.setShortcut(c, c2, i, i2);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(int i) {
+        this.c.setTitle(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(View view) {
+        if (view instanceof CollapsibleActionView) {
+            view = new wf7(view);
+        }
+        this.c.setActionView(view);
+        return this;
     }
 }

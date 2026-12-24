@@ -1,41 +1,23 @@
 package defpackage;
+public final class u4a {
+    public final byte a;
+    public final zp8 b;
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class u4a extends w4a {
-    public final TLRPC.User b;
-
-    public u4a(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public u4a(zp8 zp8Var, byte b) {
+        this.a = b;
+        this.b = zp8Var;
     }
 
-    @Override
-    public final String b() {
-        return moc.r(this.b);
-    }
-
-    @Override
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id == znc.h(znc.t0).e()) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", user.id);
-            bundle.putBoolean("my_profile", true);
-            eVar.presentFragment(new ProfileActivity(bundle, null));
-            return;
+    public final void a(Exception exc) {
+        byte b = this.a;
+        zp8 zp8Var = this.b;
+        switch (b) {
+            case 0:
+                ((f7a) zp8Var.b).i.post(new u6a(zp8Var, exc, (byte) 0));
+                return;
+            default:
+                ((f7a) zp8Var.b).i.post(new u6a(zp8Var, exc, (byte) 1));
+                return;
         }
-        eVar.presentFragment(ProfileActivity.d3(user.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        ad0 ad0Var = new ad0((k0c) null);
-        TLRPC.User user = this.b;
-        ad0Var.q(user);
-        imageReceiver.S(user, ad0Var, null);
     }
 }

@@ -1,47 +1,13 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import org.telegram.ui.LaunchActivity;
-public final class qf5 extends xxa {
-    public LinearGradient O0;
-    public int P0;
-    public final Matrix Q0;
-    public float R0;
-    public float S0;
-    public float T0;
-    public float U0;
-    public float V0;
-    public long W0;
-    public final jg5 X0;
-
-    public qf5(jg5 jg5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.X0 = jg5Var;
-        this.Q0 = new Matrix();
-        this.R0 = -1.0f;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
+public abstract class qf5 {
+    public static Person.Builder a() {
+        return new Person.Builder();
     }
 
-    @Override
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.P0) {
-            float f = textWidth;
-            this.V0 = 1.3f * f;
-            float f2 = f * 2.0f;
-            int v0 = p0c.v0(null, p0c.Rh, false);
-            int v02 = p0c.v0(null, p0c.Th, false);
-            int i2 = p0c.Sh;
-            this.O0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, p0c.v0(null, i2, false), p0c.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.O0);
-            this.P0 = textWidth;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf5.onDraw(android.graphics.Canvas):void");
+    public static void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

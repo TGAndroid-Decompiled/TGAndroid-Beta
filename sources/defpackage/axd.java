@@ -1,14 +1,46 @@
 package defpackage;
-public abstract class axd {
-    public static final vb4 a;
-    public static final vb4[] b;
+public final class axd extends bxd {
+    public final transient int r;
+    public final transient int s;
+    public final bxd w;
 
-    static {
-        vb4 vb4Var = new vb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        vb4 vb4Var2 = new vb4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        vb4 vb4Var3 = new vb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        vb4 vb4Var4 = new vb4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = vb4Var4;
-        b = new vb4[]{vb4Var, vb4Var2, vb4Var3, vb4Var4, new vb4("fpnv_test_sessions", -1, 1L, true), new vb4("fpnv_verify_phone_number", -1, 1L, true)};
+    public axd(bxd bxdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = bxdVar;
+        this.r = i;
+        this.s = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        ysf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final bxd subList(int i, int i2) {
+        ysf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

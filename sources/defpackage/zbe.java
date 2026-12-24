@@ -1,17 +1,22 @@
 package defpackage;
-public final class zbe implements m08 {
-    public static final zbe a = new Object();
+public final class zbe {
+    public static final zbe c;
+    public static final zbe d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        if (rce.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new zbe(false, null);
+        c = new zbe(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public zbe(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,50 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class dta implements Runnable {
-    public final byte a;
-    public final eta b;
-    public final String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class dta extends c4 {
+    public static final Parcelable.Creator<dta> CREATOR = new hie((byte) 4);
+    public final x67 a;
+    public String b;
+    public final JSONObject c;
 
-    public dta(eta etaVar, String str, byte b) {
-        this.a = b;
-        this.b = etaVar;
-        this.c = str;
+    public dta(x67 x67Var, JSONObject jSONObject) {
+        this.a = x67Var;
+        this.c = jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dta)) {
+            return false;
+        }
+        dta dtaVar = (dta) obj;
+        if (!ba6.a(this.c, dtaVar.c)) {
+            return false;
+        }
+        return tjf.a(this.a, dtaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                eta etaVar = this.b;
-                String str = this.c;
-                etaVar.getClass();
-                bm.g3(new dta(etaVar, str, (byte) 1));
-                return;
-            default:
-                eta etaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                etaVar2.f = null;
-                if (!bf2.T(etaVar2.n) && etaVar2.s.T0 != null) {
-                    arrayList = new ArrayList(etaVar2.s.T0.participants.participants);
-                }
-                etaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new dra(etaVar2, str2, arrayList, (byte) 2));
-                } else {
-                    etaVar2.r = 1;
-                }
-                m6a m6aVar = etaVar2.e;
-                if (bf2.T(etaVar2.n)) {
-                    j = etaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                m6aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
+        this.b = jSONObject;
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 2, this.a, i);
+        umf.l(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

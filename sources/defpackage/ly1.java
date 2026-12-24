@@ -1,33 +1,59 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ly1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final Dialog b;
-    public final ChatActivityEnterView c;
+import android.view.View;
+import android.widget.FrameLayout;
+public abstract class ly1 extends FrameLayout {
+    public me a;
+    public jy1 b;
+    public boolean c;
 
-    public ly1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public final void a(jy1 jy1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = jy1Var;
+            jy1Var.setVisibility(8);
+            addView(jy1Var, layoutParams);
+        }
     }
 
-    @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new ep1(dialog, (byte) 14), 100L);
-                return true;
-            default:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new ep1(dialog, (byte) 14), 100L);
-                return true;
+    public final void b(me meVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = meVar;
+            addView(meVar, layoutParams);
         }
+    }
+
+    public jy1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        int i;
+        this.c = z;
+        me meVar = this.a;
+        int i2 = 0;
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        meVar.setVisibility(i);
+        jy1 jy1Var = this.b;
+        if (!z) {
+            i2 = 8;
+        }
+        jy1Var.setVisibility(i2);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
+        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

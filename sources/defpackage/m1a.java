@@ -1,35 +1,18 @@
 package defpackage;
+public final class m1a {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class m1a implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final de b;
-
-    public m1a(de deVar, byte b) {
-        this.a = b;
-        this.b = deVar;
-    }
-
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        de deVar = this.b;
-        switch (b) {
-            case 0:
-                bm.x1(textView);
-                View d = deVar.d(-1);
-                if (d != null) {
-                    d.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                deVar.d(-1).callOnClick();
-                return true;
-        }
+    public m1a(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

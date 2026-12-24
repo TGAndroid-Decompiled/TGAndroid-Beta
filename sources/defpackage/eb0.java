@@ -1,17 +1,17 @@
 package defpackage;
-public final class eb0 extends ya4 {
-    public final db0 a;
+public final class eb0 extends f43 {
+    public final fb0 a;
 
-    public eb0(db0 db0Var) {
-        this.a = db0Var;
+    public eb0(fb0 fb0Var) {
+        this.a = fb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ya4) {
-            return this.a.equals(((eb0) ((ya4) obj)).a);
+        if (obj instanceof f43) {
+            return this.a.equals(((eb0) ((f43) obj)).a);
         }
         return false;
     }
@@ -21,6 +21,6 @@ public final class eb0 extends ya4 {
     }
 
     public final String toString() {
-        return "ExternalPrivacyContext{prequest=" + this.a + "}";
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

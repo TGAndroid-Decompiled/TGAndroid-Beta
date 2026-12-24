@@ -1,23 +1,54 @@
 package defpackage;
+public final class ki implements d68 {
+    public final byte a;
+    public final int[] b;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class ki extends FrameLayout {
-    public final dj2[] a;
-
-    public ki(Activity activity, dj2[] dj2VarArr) {
-        super(activity);
-        this.a = dj2VarArr;
+    public ki(int[] iArr, byte b) {
+        this.a = b;
+        this.b = iArr;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        dj2[] dj2VarArr = this.a;
-        if (dj2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, bm.M(7.0f) + dj2VarArr[0].getMeasuredHeight() + measuredHeight);
+    public final String c(int i) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                int i2 = iArr[i];
+                if (i2 == 0) {
+                    return xo6.M0(2131753803, null);
+                }
+                if (i2 < 10080) {
+                    return xo6.G(i2 / 1440, "Days", new Object[0]);
+                }
+                if (i2 < 44640) {
+                    return xo6.G(i2 / 10080, "Weeks", new Object[0]);
+                }
+                if (i2 < 525600) {
+                    return xo6.G(i2 / 44640, "Months", new Object[0]);
+                }
+                return xo6.G(i2 / 525600, "Years", new Object[0]);
+            default:
+                int i3 = iArr[i];
+                if (i3 == 0) {
+                    return xo6.M0(2131747938, null);
+                }
+                if (i3 < 60) {
+                    return xo6.G(i3, "Minutes", new Object[0]);
+                }
+                if (i3 < 1440) {
+                    return xo6.G(i3 / 60, "Hours", new Object[0]);
+                }
+                if (i3 < 10080) {
+                    return xo6.G(i3 / 1440, "Days", new Object[0]);
+                }
+                if (i3 < 44640) {
+                    return xo6.G(i3 / 10080, "Weeks", new Object[0]);
+                }
+                if (i3 < 525600) {
+                    return xo6.G(i3 / 44640, "Months", new Object[0]);
+                }
+                return xo6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

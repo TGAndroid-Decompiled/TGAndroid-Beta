@@ -1,58 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class k22 extends l22 {
-    public byte b;
-    public final u22 c;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class k22 implements ao0 {
+    public final ao0 a;
+    public final boolean b;
 
-    public k22(u22 u22Var, Context context) {
-        super(context);
-        this.c = u22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        k0c k0cVar = u22Var.a;
-        b65 b65Var = new b65(context);
-        b65Var.d = k0cVar;
-        b65Var.R = true;
-        b65Var.U = true;
-        TextView textView = b65Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        b65Var.b(false);
-        b65Var.b.setLayoutParams(o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        b65Var.x = p0c.u0(p0c.Ll, k0cVar);
-        b65Var.s = p0c.u0(p0c.Jl, k0cVar);
-        b65Var.w = p0c.u0(p0c.Kl, k0cVar);
-        b65Var.a();
-        this.a = b65Var;
-        addView(b65Var, o6f.c(-1.0f, -1));
+    public k22(ao0 ao0Var, boolean z) {
+        this.a = ao0Var;
+        this.b = z;
     }
 
-    public final void a(int i, String str, a65 a65Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(a65Var);
-        this.b = i;
+    @Override
+    public final int B1() {
+        return this.a.B1();
     }
 
-    public final void b(boolean z) {
-        boolean z2;
-        if (this.b == this.c.f2) {
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override
+    public final int F0() {
+        return this.a.F0();
+    }
+
+    @Override
+    public final float J0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final float K0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final int i() {
+        int i;
+        int i2 = this.a.i();
+        float f = ChatActivityEnterView.s9;
+        if (f <= 0.0f) {
+            return i2;
         }
-        this.a.f(z2, z);
+        if (this.b) {
+            i = -394624370;
+        } else {
+            i = -253104912;
+        }
+        return or2.f(Math.min(1.0f, f), i2, i);
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final int k0() {
+        return this.a.k0();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
+    public final float l1() {
+        return this.a.l1();
+    }
+
+    @Override
+    public final int m1() {
+        return this.a.m1();
+    }
+
+    @Override
+    public final int y0() {
+        return this.a.y0();
     }
 }

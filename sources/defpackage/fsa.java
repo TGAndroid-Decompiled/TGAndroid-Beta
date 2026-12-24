@@ -1,113 +1,93 @@
 package defpackage;
+public final class fsa implements i45 {
+    public static final fsa a;
+    private static final fra descriptor;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.e;
-public final class fsa extends k7a {
-    public final kua J;
-
-    public fsa(kua kuaVar, Context context, e eVar, int i, long j, k0c k0cVar) {
-        super(context, eVar, i, j, k0cVar);
-        this.J = kuaVar;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        vx8 vx8Var = new vx8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
+        vx8Var.j("sessionsEnabled", false);
+        vx8Var.j("sessionSamplingRate", false);
+        vx8Var.j("sessionTimeoutSeconds", false);
+        vx8Var.j("cacheDurationSeconds", false);
+        vx8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = vx8Var;
     }
 
     @Override
-    public final void b(boolean z) {
-        hsa hsaVar = this.J.w0;
-        hsaVar.setAlpha(1.0f - this.F);
-        hsaVar.setPivotX(hsaVar.getWidth() / 2.0f);
-        hsaVar.setScaleX(((1.0f - this.F) * 0.2f) + 0.8f);
-        hsaVar.setPivotY(bm.M(48.0f));
-        hsaVar.setScaleY(((1.0f - this.F) * 0.2f) + 0.8f);
+    public final ia6[] a() {
+        ia6 a2 = cje.a(hp0.a);
+        ia6 a3 = cje.a(sw3.a);
+        f46 f46Var = f46.a;
+        return new ia6[]{a2, a3, cje.a(f46Var), cje.a(f46Var), cje.a(lv6.a)};
     }
 
     @Override
-    public final boolean f(vf9 vf9Var) {
-        boolean z;
-        rsa rsaVar;
-        boolean z2;
-        kua kuaVar = this.J;
-        t7 t7Var = kuaVar.b0;
-        if (t7Var == null) {
-            return false;
-        }
-        kuaVar.K0 = vf9Var;
-        String obj = t7Var.getSearchField().getText().toString();
-        if (obj.length() == 0 && kuaVar.K0 == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        kuaVar.I0 = z;
-        kuaVar.D1(false);
-        int i = kuaVar.V[0].y;
-        if (i == 11) {
-            wta wtaVar = kuaVar.I;
-            if (wtaVar != null) {
-                wtaVar.E(kuaVar.K0, obj);
-            }
-            bm.x1(t7Var.getSearchField());
-            return true;
-        }
-        if (i == 12 && (rsaVar = kuaVar.J) != null) {
-            hw1 hw1Var = rsaVar.a;
-            at1 at1Var = hw1Var.E1;
-            if (at1Var != null) {
-                at1Var.e(vf9Var, true);
-            }
-            if (TextUtils.isEmpty(hw1Var.J3) && hw1Var.G3 == null) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            hw1Var.I3 = z2;
-            hw1Var.s0 = z2;
-            hw1Var.Sc(false);
-            hw1Var.vd();
-        }
-        return true;
+    public final void b(u50 u50Var, Object obj) {
+        hsa hsaVar = (hsa) obj;
+        hsaVar.getClass();
+        fra fraVar = descriptor;
+        u50 a2 = u50Var.a(fraVar);
+        a2.h(fraVar, 0, hp0.a, hsaVar.a);
+        a2.h(fraVar, 1, sw3.a, hsaVar.b);
+        f46 f46Var = f46.a;
+        a2.h(fraVar, 2, f46Var, hsaVar.c);
+        a2.h(fraVar, 3, f46Var, hsaVar.d);
+        a2.h(fraVar, 4, lv6.a, hsaVar.e);
+        a2.l(fraVar);
     }
 
     @Override
-    public final void h(boolean z) {
-        boolean z2;
-        int i;
-        int i2;
-        super.h(z);
-        kua kuaVar = this.J;
-        fsa fsaVar = kuaVar.x0;
-        if (kuaVar.J0 && ((kuaVar.getSelectedTab() == 11 || kuaVar.getSelectedTab() == 12) && fsaVar.a())) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        g(z2);
-        t7 t7Var = kuaVar.a0;
-        if (t7Var != null) {
-            if (a() && kuaVar.h1.getUserConfig().p()) {
-                i2 = 2131232457;
-            } else {
-                i2 = 2131232516;
-            }
-            fd9 fd9Var = t7Var.y;
-            if (fd9Var != null && t7Var.E != i2) {
-                if (z) {
-                    t7Var.E = i2;
-                    bm.P3(fd9Var, i2);
+    public final Object c(u8g u8gVar) {
+        fra fraVar = descriptor;
+        u8g a2 = u8gVar.a(fraVar);
+        int i = 0;
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(fraVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b != 2) {
+                            if (b != 3) {
+                                if (b == 4) {
+                                    l = (Long) a2.j(fraVar, 4, lv6.a, l);
+                                    i |= 16;
+                                } else {
+                                    throw new z96(b);
+                                }
+                            } else {
+                                num2 = (Integer) a2.j(fraVar, 3, f46.a, num2);
+                                i |= 8;
+                            }
+                        } else {
+                            num = (Integer) a2.j(fraVar, 2, f46.a, num);
+                            i |= 4;
+                        }
+                    } else {
+                        d = (Double) a2.j(fraVar, 1, sw3.a, d);
+                        i |= 2;
+                    }
                 } else {
-                    t7Var.E = i2;
-                    fd9Var.setImageResource(i2);
+                    bool = (Boolean) a2.j(fraVar, 0, hp0.a, bool);
+                    i |= 1;
                 }
-            }
-        }
-        t7 t7Var2 = kuaVar.b0;
-        if (t7Var2 != null) {
-            if (fsaVar != null && fsaVar.a() && kuaVar.getSelectedTab() == 11) {
-                i = 2131745458;
             } else {
-                i = 2131745426;
+                z = false;
             }
-            t7Var2.setSearchFieldHint(wi6.M0(i, null));
         }
+        a2.o(fraVar);
+        return new hsa(i, bool, d, num, num2, l);
+    }
+
+    @Override
+    public final fra d() {
+        return descriptor;
     }
 }

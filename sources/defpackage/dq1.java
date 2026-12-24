@@ -1,39 +1,41 @@
 package defpackage;
-public final class dq1 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final zv1 c;
-    public final boolean d;
+public final class dq1 implements xs7 {
+    public final byte a;
+    public final yx1 b;
 
-    public dq1(int i, zv1 zv1Var, boolean z) {
-        this.b = i;
-        this.c = zv1Var;
-        this.d = z;
+    public dq1(yx1 yx1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(int i) {
         byte b = this.a;
-        boolean z = this.d;
-        zv1 zv1Var = this.c;
-        byte b2 = this.b;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                zv1Var.ld(b2, z);
+                if (yx1Var.getParentActivity() != null && yx1Var.fragmentView != null && i > 0) {
+                    d61.b0(yx1Var).m(c61.r, i, 0, 0, yx1Var.Ma).j();
+                    return;
+                }
+                return;
+            case 1:
+                yx1 yx1Var2 = this.b;
+                if (i == 0) {
+                    yx1Var2.I6 = false;
+                    yx1Var2.da();
+                    return;
+                }
+                yx1Var2.l(i, 0, false, 0, true, 0);
                 return;
             default:
-                if (b2 != 2) {
-                    zv1Var.ia();
-                    zv1Var.Gc();
+                if (i == 0) {
+                    yx1Var.Nd(true);
+                    return;
+                } else {
+                    yx1Var.finishFragment();
+                    return;
                 }
-                pr2.f(j41.b0(zv1Var), b2, z);
-                return;
         }
-    }
-
-    public dq1(zv1 zv1Var, boolean z, int i) {
-        this.c = zv1Var;
-        this.d = z;
-        this.b = i;
     }
 }

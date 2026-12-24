@@ -1,21 +1,17 @@
 package defpackage;
+public final class aze implements y68 {
+    public static final aze a = new Object();
 
-import java.lang.reflect.Method;
-public abstract class aze {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = s16.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = sp8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
-                    return;
-                }
-                return;
-            }
-            th.addSuppressed(th2);
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

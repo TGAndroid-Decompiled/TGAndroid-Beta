@@ -1,40 +1,44 @@
 package defpackage;
+public final class frd {
+    public static final frd a;
+    public static final frd b;
+    public static final frd c;
+    public static final frd d;
+    public static final frd e;
+    public static final frd f;
+    public static final frd h;
+    public static final frd n;
+    public static final frd r;
+    public static final frd[] s;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class frd extends lpd {
-    public final Object i;
-    public String j;
-    public iue k;
-
-    public frd(on9 on9Var, String str, iue iueVar) {
-        super(on9Var, str, iueVar);
-        this.i = new Object();
+    static {
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        q81 q81Var = q81.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new frd[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
     }
 
-    @Override
-    public final Object d(String str) {
-        iue iueVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    iue g = iue.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                iueVar = this.k;
-            }
-            return iueVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public static frd valueOf(String str) {
+        return (frd) Enum.valueOf(frd.class, str);
+    }
+
+    public static frd[] values() {
+        return (frd[]) s.clone();
     }
 }

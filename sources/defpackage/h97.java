@@ -1,25 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class h97 extends kn8 {
-    public final l97 a;
+import java.util.ArrayList;
+public final class h97 implements Runnable {
+    public final byte a;
+    public final ei3 b;
+    public final o87 c;
+    public final ArrayList d;
+    public final j97 e;
 
-    public h97(l97 l97Var) {
-        this.a = l97Var;
+    public h97(j97 j97Var, ei3 ei3Var, o87 o87Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = j97Var;
+        this.b = ei3Var;
+        this.c = o87Var;
+        this.d = arrayList;
     }
 
     @Override
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            l97 l97Var = this.a;
-            if (i < l97Var.R.size()) {
-                l97Var.y.k((TLRPC.BotInlineResult) l97Var.R.get(i), z, i2);
-            }
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        o87 o87Var = this.c;
+        j97 j97Var = this.e;
+        ei3 ei3Var = this.b;
+        switch (b) {
+            case 0:
+                ei3Var.N0(j97Var, o87Var, arrayList);
+                return;
+            default:
+                ei3Var.N0(j97Var, o87Var, arrayList);
+                return;
         }
-    }
-
-    @Override
-    public final defpackage.rn8 M(defpackage.fc7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h97.M(fc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rn8");
     }
 }

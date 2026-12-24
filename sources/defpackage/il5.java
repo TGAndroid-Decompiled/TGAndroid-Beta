@@ -1,124 +1,53 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CancellationException;
-public final class il5 extends d03 implements og3 {
-    public final Handler c;
-    public final boolean d;
-    public final il5 e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class il5 extends lp9 {
+    public final yl5 a;
 
-    public il5(Handler handler, boolean z) {
-        il5 il5Var;
-        this.c = handler;
-        this.d = z;
-        if (z) {
-            il5Var = this;
-        } else {
-            il5Var = new il5(handler, true);
-        }
-        this.e = il5Var;
+    public il5(yl5 yl5Var) {
+        this.a = yl5Var;
     }
 
     @Override
-    public final hs3 a(long j, p5c p5cVar, a03 a03Var) {
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(p5cVar, j)) {
-            return new hl5(this, p5cVar, (byte) 0);
-        }
-        g(a03Var, p5cVar);
-        return ew7.a;
-    }
-
-    @Override
-    public final void b(long j, gc1 gc1Var) {
-        y4e y4eVar = new y4e(gc1Var, this, (byte) 5);
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(y4eVar, j)) {
-            gc1Var.u(new c53(this, y4eVar, (byte) 3));
-        } else {
-            g(gc1Var.e, y4eVar);
-        }
-    }
-
-    @Override
-    public final void d(a03 a03Var, Runnable runnable) {
-        if (!this.c.post(runnable)) {
-            g(a03Var, runnable);
-        }
-    }
-
-    @Override
-    public final boolean e(a03 a03Var) {
-        if (this.d && ry5.a(Looper.myLooper(), this.c.getLooper())) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof il5) {
-            il5 il5Var = (il5) obj;
-            if (il5Var.c == this.c && il5Var.d == this.d) {
-                return true;
+    public final void a(RecyclerView recyclerView, int i) {
+        eo9 eo9Var;
+        yl5 yl5Var = this.a;
+        hl5 hl5Var = yl5Var.I1;
+        if (i == 0) {
+            int M = cn.M(74.0f);
+            hl5Var.getChildAt(0);
+            if ((yl5Var.r2 - M) + yl5Var.u0 < a.getCurrentActionBarHeight() && hl5Var.canScrollVertically(1) && (eo9Var = (eo9) hl5Var.N(0)) != null) {
+                View view = eo9Var.a;
+                if (view.getTop() > 0) {
+                    hl5Var.C0(0, view.getTop(), null);
+                    return;
+                }
+                return;
             }
-            return false;
+            return;
         }
-        return false;
-    }
-
-    public final void g(a03 a03Var, Runnable runnable) {
-        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
-        f26 f26Var = (f26) a03Var.get(nm5.c);
-        if (f26Var != null) {
-            f26Var.cancel(cancellationException);
+        xs5 xs5Var = yl5Var.e2;
+        if (xs5Var != null) {
+            xs5Var.a();
         }
-        if3 if3Var = es3.a;
-        he3.c.d(a03Var, runnable);
-    }
-
-    public final int hashCode() {
-        int i;
-        int identityHashCode = System.identityHashCode(this.c);
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
+        xs5 xs5Var2 = yl5Var.f2;
+        if (xs5Var2 != null) {
+            xs5Var2.a();
         }
-        return identityHashCode ^ i;
     }
 
     @Override
-    public final String toString() {
-        il5 il5Var;
-        String str;
-        if3 if3Var = es3.a;
-        il5 il5Var2 = kq6.a;
-        if (this == il5Var2) {
-            str = "Dispatchers.Main";
-        } else {
-            try {
-                il5Var = il5Var2.e;
-            } catch (UnsupportedOperationException unused) {
-                il5Var = null;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        fh2 fh2Var;
+        yl5 yl5Var = this.a;
+        if (yl5Var.I1.getChildCount() > 0 && (fh2Var = yl5Var.S2) != null) {
+            if (!fh2Var.u && !fh2Var.t && yl5Var.Q1.M0() > yl5Var.H1.J - 5) {
+                yl5Var.S2.l(false);
             }
-            if (this == il5Var) {
-                str = "Dispatchers.Main.immediate";
-            } else {
-                str = null;
-            }
+            yl5Var.B1();
+            yl5Var.b.invalidate();
         }
-        if (str == null) {
-            String handler = this.c.toString();
-            if (this.d) {
-                return ho4.o(handler, ".immediate");
-            }
-            return handler;
-        }
-        return str;
     }
 }

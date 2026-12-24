@@ -1,49 +1,16 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class fe4 {
-    public long a;
-    public int b;
-    public final long c;
+    public final ArrayList a;
+    public final k3b b;
+    public final int c;
     public final long d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final ce4 j;
-    public final String k;
-    public int l;
 
-    public fe4(long j, int i, long j2, int i2, int i3, int i4, int i5, ce4 ce4Var, String str) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = ce4Var;
-        this.k = str;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
-        return sb.toString();
+    public fe4(ArrayList arrayList, k3b k3bVar, int i, long j) {
+        this.a = arrayList;
+        this.b = k3bVar;
+        this.c = i;
+        this.d = j;
     }
 }

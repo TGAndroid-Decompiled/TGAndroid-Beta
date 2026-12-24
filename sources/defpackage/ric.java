@@ -1,39 +1,27 @@
 package defpackage;
-public final class ric {
-    public final ajc a;
-    public final djc b;
 
-    public ric(djc djcVar, ajc ajcVar) {
-        this.b = djcVar;
-        this.a = ajcVar;
+import org.telegram.ui.ActionBar.e;
+public final class ric implements Runnable {
+    public final byte a;
+    public final wic b;
+
+    public ric(wic wicVar, byte b) {
+        this.a = b;
+        this.b = wicVar;
     }
 
-    public final int a() {
-        return this.b.s.w;
-    }
-
-    public final void b(boolean z) {
-        djc djcVar = this.b;
-        tic ticVar = djcVar.n;
-        if (z) {
-            gi9 adapter = ticVar.getAdapter();
-            ugb ugbVar = djcVar.w;
-            if (adapter != ugbVar) {
-                ticVar.setAdapter(ugbVar);
-            } else {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wic wicVar = this.b;
+        switch (b) {
+            case 0:
+                new z19((e) wicVar, 11, false).show();
                 return;
-            }
-        } else {
-            gi9 adapter2 = ticVar.getAdapter();
-            cjc cjcVar = djcVar.s;
-            if (adapter2 != cjcVar) {
-                ticVar.setAdapter(cjcVar);
-            } else {
+            default:
+                wicVar.e.requestFocus();
+                cn.I3(wicVar.e);
                 return;
-            }
-        }
-        if (ticVar.getAdapter().b() > 0) {
-            djcVar.r.h1(0, bm.M(58.0f) + (-ticVar.getPaddingTop()) + djcVar.F, false);
         }
     }
 }

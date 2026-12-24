@@ -1,71 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mb4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
+import android.content.SharedPreferences;
+public final class mb4 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
 
-    public mb4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public mb4(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
     }
 
-    public final void a() {
-        ob4 ob4Var = (ob4) this.d;
-        if (ob4Var.h) {
-            ob4Var.d(this.b + this.c, 1.0f);
-            if (ob4Var.h) {
-                ob4Var.h = false;
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = xua.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
             }
-            ob4Var.b.o0(ob4Var.f, ob4Var.a);
         }
+        return this.d;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                oxc oxcVar = (oxc) this.d;
-                oxcVar.P = false;
-                oxcVar.N = true;
-                oxcVar.a0 = this.b;
-                oxcVar.b0 = this.c;
-                oxcVar.requestLayout();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    private final void b(Animator animator) {
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        xua.a.edit().putString(this.a, r3.name()).apply();
     }
 }

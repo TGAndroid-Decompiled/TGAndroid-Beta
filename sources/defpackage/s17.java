@@ -1,57 +1,146 @@
 package defpackage;
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-public final class s17 extends MediaRouter2$RouteCallback {
-    public final byte a;
-    public final u17 b;
+import android.graphics.Matrix;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class s17 extends TLObject {
+    public Matrix B;
+    public boolean C;
+    public float a;
+    public float b;
+    public float d;
+    public int i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public float o;
+    public Matrix r;
+    public int s;
+    public int t;
+    public boolean u;
+    public float v;
+    public int z;
+    public float c = 1.0f;
+    public float e = 1.0f;
+    public float f = 1.0f;
 
-    public s17(u17 u17Var, byte b) {
-        this.a = b;
-        this.b = u17Var;
+    public final s17 clone() {
+        s17 s17Var = new s17();
+        s17Var.a = this.a;
+        s17Var.b = this.b;
+        s17Var.c = this.c;
+        s17Var.d = this.d;
+        s17Var.e = this.e;
+        s17Var.f = this.f;
+        s17Var.i = this.i;
+        s17Var.j = this.j;
+        s17Var.k = this.k;
+        s17Var.l = this.l;
+        s17Var.m = this.m;
+        s17Var.o = this.o;
+        s17Var.r = this.r;
+        s17Var.s = this.s;
+        s17Var.t = this.t;
+        s17Var.u = this.u;
+        s17Var.v = this.v;
+        s17Var.z = this.z;
+        s17Var.C = this.C;
+        s17Var.B = this.B;
+        return s17Var;
     }
 
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesAdded(list);
-                return;
+    public final boolean b() {
+        Matrix matrix = this.r;
+        if (matrix == null || matrix.isIdentity()) {
+            Matrix matrix2 = this.B;
+            if ((matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesChanged(list);
-                return;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readFloat(z);
+        this.b = inputSerializedData.readFloat(z);
+        this.c = inputSerializedData.readFloat(z);
+        this.d = inputSerializedData.readFloat(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readFloat(z);
+        this.i = inputSerializedData.readInt32(z);
+        this.j = inputSerializedData.readInt32(z);
+        this.k = inputSerializedData.readInt32(z);
+        this.l = inputSerializedData.readBool(z);
+        this.m = inputSerializedData.readFloat(z);
+        this.o = inputSerializedData.readFloat(z);
+        float[] fArr = new float[9];
+        for (int i = 0; i < 9; i++) {
+            fArr[i] = inputSerializedData.readFloat(z);
         }
+        Matrix matrix = new Matrix();
+        this.r = matrix;
+        matrix.setValues(fArr);
+        this.s = inputSerializedData.readInt32(z);
+        this.t = inputSerializedData.readInt32(z);
+        this.u = inputSerializedData.readBool(z);
+        this.v = inputSerializedData.readFloat(z);
+        if (inputSerializedData.readInt32(z) == 178403937) {
+            for (int i2 = 0; i2 < 9; i2++) {
+                fArr[i2] = inputSerializedData.readFloat(z);
+            }
+            Matrix matrix2 = new Matrix();
+            this.B = matrix2;
+            matrix2.setValues(fArr);
+        }
+        this.C = inputSerializedData.readBool(z);
+        this.z = inputSerializedData.readInt32(z);
     }
 
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesRemoved(list);
-                return;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151577037);
+        outputSerializedData.writeFloat(this.a);
+        outputSerializedData.writeFloat(this.b);
+        outputSerializedData.writeFloat(this.c);
+        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeFloat(this.f);
+        outputSerializedData.writeInt32(this.i);
+        outputSerializedData.writeInt32(this.j);
+        outputSerializedData.writeInt32(this.k);
+        outputSerializedData.writeBool(this.l);
+        outputSerializedData.writeFloat(this.m);
+        outputSerializedData.writeFloat(this.o);
+        float[] fArr = new float[9];
+        Matrix matrix = this.r;
+        if (matrix != null) {
+            matrix.getValues(fArr);
+        } else {
+            for (int i = 0; i < 9; i++) {
+                fArr[i] = 0.0f;
+            }
         }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesUpdated(list);
-                return;
+        for (int i2 = 0; i2 < 9; i2++) {
+            outputSerializedData.writeFloat(fArr[i2]);
         }
+        outputSerializedData.writeInt32(this.s);
+        outputSerializedData.writeInt32(this.t);
+        outputSerializedData.writeBool(this.u);
+        outputSerializedData.writeFloat(this.v);
+        if (this.B == null) {
+            outputSerializedData.writeInt32(1450380236);
+        } else {
+            outputSerializedData.writeInt32(178403937);
+            this.B.getValues(fArr);
+            for (int i3 = 0; i3 < 9; i3++) {
+                outputSerializedData.writeFloat(fArr[i3]);
+            }
+        }
+        outputSerializedData.writeBool(this.C);
+        outputSerializedData.writeInt32(this.z);
     }
 }

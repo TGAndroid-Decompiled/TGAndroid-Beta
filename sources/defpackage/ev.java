@@ -1,40 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ev extends kc5 {
-    public final jv S;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.o;
+public final class ev implements Runnable {
+    public final byte a;
+    public final float b;
+    public final f38 c;
+    public final Object d;
 
-    public ev(jv jvVar) {
-        super(true);
-        this.S = jvVar;
+    public ev(f38 f38Var, Object obj, float f, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.d = obj;
+        this.b = f;
     }
 
     @Override
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override
-    public final boolean z1(int i) {
-        byte b;
-        jv jvVar = this.S;
-        ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
-        iv ivVar = jvVar.w;
-        xb7 xb7Var = (xb7) ivVar.b.get(arrayList.get((arrayList.size() - i) - 1));
-        if (xb7Var.a != xb7Var.b && (b = xb7Var.c) == xb7Var.d && b != 0) {
-            int size = ivVar.a.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                xb7 xb7Var2 = (xb7) ivVar.a.get(i2);
-                if (xb7Var2 != xb7Var) {
-                    byte b2 = xb7Var2.c;
-                    byte b3 = xb7Var.c;
-                    if (b2 <= b3 && xb7Var2.d >= b3) {
-                        return true;
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.d;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                o oVar = (o) f38Var;
+                g76 g76Var = (g76) obj;
+                oVar.l0.Q.c(true, 0.0f);
+                g76Var.p = new iv(oVar, f, (byte) 0);
+                g76Var.c0();
+                return;
+            default:
+                MediaController mediaController = (MediaController) f38Var;
+                fi7 fi7Var = (fi7) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
+                    if (mediaController.K(fi7Var)) {
+                        mediaController.f0(mediaController.y0, f);
                     }
+                    mediaController.m0.g0();
+                    return;
                 }
-            }
+                return;
         }
-        return false;
     }
 }

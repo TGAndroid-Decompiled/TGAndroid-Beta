@@ -1,45 +1,190 @@
 package defpackage;
-
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class zoe extends c4 {
-    public static final Parcelable.Creator<zoe> CREATOR = new uhe((byte) 19);
-    public final ibf[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
-
-    public zoe(ibf[] ibfVarArr, String str, boolean z, Account account) {
-        this.a = ibfVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof zoe) {
-            zoe zoeVar = (zoe) obj;
-            if (p9f.a(this.b, zoeVar.b) && p9f.a(Boolean.valueOf(this.c), Boolean.valueOf(zoeVar.c)) && p9f.a(this.d, zoeVar.d) && Arrays.equals(this.a, zoeVar.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
+public final class zoe implements y68 {
+    public static final zoe a = new Object();
+    public static final jj4 b = new jj4("systemInfo", y50.o(xyb.n(b0e.class, new azd(1))));
+    public static final jj4 c = new jj4("eventName", y50.o(xyb.n(b0e.class, new azd(2))));
+    public static final jj4 d = new jj4("isThickClient", y50.o(xyb.n(b0e.class, new azd(37))));
+    public static final jj4 e = new jj4("clientType", y50.o(xyb.n(b0e.class, new azd(61))));
+    public static final jj4 f = new jj4("modelDownloadLogEvent", y50.o(xyb.n(b0e.class, new azd(3))));
+    public static final jj4 g = new jj4("customModelLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(20))));
+    public static final jj4 h = new jj4("customModelInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(4))));
+    public static final jj4 i = new jj4("customModelCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(29))));
+    public static final jj4 j = new jj4("onDeviceFaceDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(5))));
+    public static final jj4 k = new jj4("onDeviceFaceLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(59))));
+    public static final jj4 l = new jj4("onDeviceTextDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(6))));
+    public static final jj4 m = new jj4("onDeviceTextDetectionLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(79))));
+    public static final jj4 n = new jj4("onDeviceBarcodeDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(7))));
+    public static final jj4 o = new jj4("onDeviceBarcodeLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(58))));
+    public static final jj4 p = new jj4("onDeviceImageLabelCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(48))));
+    public static final jj4 q = new jj4("onDeviceImageLabelLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(49))));
+    public static final jj4 r = new jj4("onDeviceImageLabelDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(18))));
+    public static final jj4 s = new jj4("onDeviceObjectCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(26))));
+    public static final jj4 t = new jj4("onDeviceObjectLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(27))));
+    public static final jj4 u = new jj4("onDeviceObjectInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(28))));
+    public static final jj4 v = new jj4("onDevicePoseDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(44))));
+    public static final jj4 w = new jj4("onDeviceSegmentationLogEvent", y50.o(xyb.n(b0e.class, new azd(45))));
+    public static final jj4 x = new jj4("onDeviceSmartReplyLogEvent", y50.o(xyb.n(b0e.class, new azd(19))));
+    public static final jj4 y = new jj4("onDeviceLanguageIdentificationLogEvent", y50.o(xyb.n(b0e.class, new azd(21))));
+    public static final jj4 z = new jj4("onDeviceTranslationLogEvent", y50.o(xyb.n(b0e.class, new azd(22))));
+    public static final jj4 A = new jj4("cloudFaceDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(8))));
+    public static final jj4 B = new jj4("cloudCropHintDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(9))));
+    public static final jj4 C = new jj4("cloudDocumentTextDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(10))));
+    public static final jj4 D = new jj4("cloudImagePropertiesDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(11))));
+    public static final jj4 E = new jj4("cloudImageLabelDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(12))));
+    public static final jj4 F = new jj4("cloudLandmarkDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(13))));
+    public static final jj4 G = new jj4("cloudLogoDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(14))));
+    public static final jj4 H = new jj4("cloudSafeSearchDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(15))));
+    public static final jj4 I = new jj4("cloudTextDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(16))));
+    public static final jj4 J = new jj4("cloudWebSearchDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(17))));
+    public static final jj4 K = new jj4("automlImageLabelingCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(23))));
+    public static final jj4 L = new jj4("automlImageLabelingLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(24))));
+    public static final jj4 M = new jj4("automlImageLabelingInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(25))));
+    public static final jj4 N = new jj4("isModelDownloadedLogEvent", y50.o(xyb.n(b0e.class, new azd(39))));
+    public static final jj4 O = new jj4("deleteModelLogEvent", y50.o(xyb.n(b0e.class, new azd(40))));
+    public static final jj4 P = new jj4("aggregatedAutomlImageLabelingInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(30))));
+    public static final jj4 Q = new jj4("aggregatedCustomModelInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(31))));
+    public static final jj4 R = new jj4("aggregatedOnDeviceFaceDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(32))));
+    public static final jj4 S = new jj4("aggregatedOnDeviceBarcodeDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(33))));
+    public static final jj4 T = new jj4("aggregatedOnDeviceImageLabelDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(34))));
+    public static final jj4 U = new jj4("aggregatedOnDeviceObjectInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(35))));
+    public static final jj4 V = new jj4("aggregatedOnDeviceTextDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(36))));
+    public static final jj4 W = new jj4("aggregatedOnDevicePoseDetectionLogEvent", y50.o(xyb.n(b0e.class, new azd(46))));
+    public static final jj4 X = new jj4("aggregatedOnDeviceSegmentationLogEvent", y50.o(xyb.n(b0e.class, new azd(47))));
+    public static final jj4 Y = new jj4("pipelineAccelerationInferenceEvents", y50.o(xyb.n(b0e.class, new azd(69))));
+    public static final jj4 Z = new jj4("remoteConfigLogEvent", y50.o(xyb.n(b0e.class, new azd(42))));
+    public static final jj4 a0 = new jj4("inputImageConstructionLogEvent", y50.o(xyb.n(b0e.class, new azd(50))));
+    public static final jj4 b0 = new jj4("leakedHandleEvent", y50.o(xyb.n(b0e.class, new azd(51))));
+    public static final jj4 c0 = new jj4("cameraSourceLogEvent", y50.o(xyb.n(b0e.class, new azd(52))));
+    public static final jj4 d0 = new jj4("imageLabelOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(53))));
+    public static final jj4 e0 = new jj4("languageIdentificationOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(54))));
+    public static final jj4 f0 = new jj4("faceDetectionOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(60))));
+    public static final jj4 g0 = new jj4("documentDetectionOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(85))));
+    public static final jj4 h0 = new jj4("documentCroppingOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(86))));
+    public static final jj4 i0 = new jj4("documentEnhancementOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(87))));
+    public static final jj4 j0 = new jj4("nlClassifierOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(55))));
+    public static final jj4 k0 = new jj4("nlClassifierClientLibraryLogEvent", y50.o(xyb.n(b0e.class, new azd(56))));
+    public static final jj4 l0 = new jj4("accelerationAllowlistLogEvent", y50.o(xyb.n(b0e.class, new azd(57))));
+    public static final jj4 m0 = new jj4("toxicityDetectionCreateEvent", y50.o(xyb.n(b0e.class, new azd(62))));
+    public static final jj4 n0 = new jj4("toxicityDetectionLoadEvent", y50.o(xyb.n(b0e.class, new azd(63))));
+    public static final jj4 o0 = new jj4("toxicityDetectionInferenceEvent", y50.o(xyb.n(b0e.class, new azd(64))));
+    public static final jj4 p0 = new jj4("barcodeDetectionOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(65))));
+    public static final jj4 q0 = new jj4("customImageLabelOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(66))));
+    public static final jj4 r0 = new jj4("codeScannerScanApiEvent", y50.o(xyb.n(b0e.class, new azd(67))));
+    public static final jj4 s0 = new jj4("codeScannerOptionalModuleEvent", y50.o(xyb.n(b0e.class, new azd(68))));
+    public static final jj4 t0 = new jj4("onDeviceExplicitContentCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(70))));
+    public static final jj4 u0 = new jj4("onDeviceExplicitContentLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(71))));
+    public static final jj4 v0 = new jj4("onDeviceExplicitContentInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(72))));
+    public static final jj4 w0 = new jj4("aggregatedOnDeviceExplicitContentLogEvent", y50.o(xyb.n(b0e.class, new azd(73))));
+    public static final jj4 x0 = new jj4("onDeviceFaceMeshCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(74))));
+    public static final jj4 y0 = new jj4("onDeviceFaceMeshLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(75))));
+    public static final jj4 z0 = new jj4("onDeviceFaceMeshLogEvent", y50.o(xyb.n(b0e.class, new azd(76))));
+    public static final jj4 A0 = new jj4("aggregatedOnDeviceFaceMeshLogEvent", y50.o(xyb.n(b0e.class, new azd(77))));
+    public static final jj4 B0 = new jj4("smartReplyOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(78))));
+    public static final jj4 C0 = new jj4("textDetectionOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(80))));
+    public static final jj4 D0 = new jj4("onDeviceImageQualityAnalysisCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(81))));
+    public static final jj4 E0 = new jj4("onDeviceImageQualityAnalysisLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(82))));
+    public static final jj4 F0 = new jj4("onDeviceImageQualityAnalysisLogEvent", y50.o(xyb.n(b0e.class, new azd(83))));
+    public static final jj4 G0 = new jj4("aggregatedOnDeviceImageQualityAnalysisLogEvent", y50.o(xyb.n(b0e.class, new azd(84))));
+    public static final jj4 H0 = new jj4("imageQualityAnalysisOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(88))));
+    public static final jj4 I0 = new jj4("imageCaptioningOptionalModuleLogEvent", y50.o(xyb.n(b0e.class, new azd(89))));
+    public static final jj4 J0 = new jj4("onDeviceImageCaptioningCreateLogEvent", y50.o(xyb.n(b0e.class, new azd(90))));
+    public static final jj4 K0 = new jj4("onDeviceImageCaptioningLoadLogEvent", y50.o(xyb.n(b0e.class, new azd(91))));
+    public static final jj4 L0 = new jj4("onDeviceImageCaptioningInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(92))));
+    public static final jj4 M0 = new jj4("aggregatedOnDeviceImageCaptioningInferenceLogEvent", y50.o(xyb.n(b0e.class, new azd(93))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.o(parcel, 1, this.a, i);
-        vcf.l(parcel, 2, this.b);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.k(parcel, 4, this.d, i);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        tef tefVar = (tef) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, tefVar.a);
+        z68Var.a(c, tefVar.b);
+        z68Var.a(d, null);
+        z68Var.a(e, null);
+        z68Var.a(f, null);
+        z68Var.a(g, null);
+        z68Var.a(h, null);
+        z68Var.a(i, null);
+        z68Var.a(j, null);
+        z68Var.a(k, null);
+        z68Var.a(l, null);
+        z68Var.a(m, null);
+        z68Var.a(n, null);
+        z68Var.a(o, null);
+        z68Var.a(p, null);
+        z68Var.a(q, null);
+        z68Var.a(r, null);
+        z68Var.a(s, null);
+        z68Var.a(t, null);
+        z68Var.a(u, null);
+        z68Var.a(v, null);
+        z68Var.a(w, null);
+        z68Var.a(x, null);
+        z68Var.a(y, null);
+        z68Var.a(z, null);
+        z68Var.a(A, null);
+        z68Var.a(B, null);
+        z68Var.a(C, null);
+        z68Var.a(D, null);
+        z68Var.a(E, null);
+        z68Var.a(F, null);
+        z68Var.a(G, null);
+        z68Var.a(H, null);
+        z68Var.a(I, null);
+        z68Var.a(J, null);
+        z68Var.a(K, null);
+        z68Var.a(L, null);
+        z68Var.a(M, null);
+        z68Var.a(N, null);
+        z68Var.a(O, null);
+        z68Var.a(P, null);
+        z68Var.a(Q, null);
+        z68Var.a(R, null);
+        z68Var.a(S, null);
+        z68Var.a(T, null);
+        z68Var.a(U, null);
+        z68Var.a(V, null);
+        z68Var.a(W, null);
+        z68Var.a(X, null);
+        z68Var.a(Y, null);
+        z68Var.a(Z, null);
+        z68Var.a(a0, tefVar.c);
+        z68Var.a(b0, null);
+        z68Var.a(c0, null);
+        z68Var.a(d0, null);
+        z68Var.a(e0, null);
+        z68Var.a(f0, null);
+        z68Var.a(g0, null);
+        z68Var.a(h0, null);
+        z68Var.a(i0, null);
+        z68Var.a(j0, null);
+        z68Var.a(k0, null);
+        z68Var.a(l0, null);
+        z68Var.a(m0, null);
+        z68Var.a(n0, null);
+        z68Var.a(o0, null);
+        z68Var.a(p0, null);
+        z68Var.a(q0, null);
+        z68Var.a(r0, null);
+        z68Var.a(s0, null);
+        z68Var.a(t0, null);
+        z68Var.a(u0, null);
+        z68Var.a(v0, null);
+        z68Var.a(w0, null);
+        z68Var.a(x0, null);
+        z68Var.a(y0, null);
+        z68Var.a(z0, null);
+        z68Var.a(A0, null);
+        z68Var.a(B0, null);
+        z68Var.a(C0, null);
+        z68Var.a(D0, null);
+        z68Var.a(E0, null);
+        z68Var.a(F0, null);
+        z68Var.a(G0, null);
+        z68Var.a(H0, null);
+        z68Var.a(I0, null);
+        z68Var.a(J0, null);
+        z68Var.a(K0, null);
+        z68Var.a(L0, null);
+        z68Var.a(M0, null);
     }
 }

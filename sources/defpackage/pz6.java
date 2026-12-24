@@ -1,12 +1,25 @@
 package defpackage;
 public final class pz6 {
-    public String a;
-    public long b;
-    public boolean c;
-    public float d = 0.0f;
-    public float e = 1.0f;
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    public final String toString() {
-        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            zv7 zv7Var = (zv7) this.d;
+            long j2 = j * zv7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return ayc.e0(zv7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
     }
 }

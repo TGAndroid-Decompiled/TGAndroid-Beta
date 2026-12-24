@@ -1,23 +1,57 @@
 package defpackage;
-public final class c7b implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public c7b(a9b a9bVar, boolean[] zArr, vpc vpcVar) {
-        this.a = (byte) 2;
-        this.b = zArr;
-        this.c = vpcVar;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+public class c7b extends ei6 {
+    public final m93 r;
+    public int s;
+    public float t;
+
+    public c7b(Context context) {
+        super(context);
+        this.r = m93.f;
+        this.t = 1.0f;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c7b.run():void");
+    public final void g(View view, qp9 qp9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            qp9Var.b(-j, -k, m, this.r);
+        }
+        cn.h3(new hz6(this, (byte) 29), Math.max(0, m));
     }
 
-    public c7b(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
+    }
+
+    @Override
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), 150) * this.t);
+    }
+
+    @Override
+    public final void q(qp9 qp9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            rp9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            qp9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+            return;
+        }
+        qp9Var.d = this.a;
+        h();
     }
 }

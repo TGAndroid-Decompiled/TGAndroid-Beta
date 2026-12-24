@@ -1,95 +1,96 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class dkd extends hid implements IInterface {
-    public final byte b;
+import java.math.RoundingMode;
+public final class dkd implements ekd {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+    public final vf4 a;
+    public final vmc b;
+    public final sq2 c;
+    public final int d;
+    public final byte[] e;
+    public final ye8 f;
+    public final int g;
+    public final ix4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public dkd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
+    public dkd(vf4 vf4Var, vmc vmcVar, sq2 sq2Var) {
+        int i;
+        this.a = vf4Var;
+        this.b = vmcVar;
+        this.c = sq2Var;
+        int i2 = sq2Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        ye8 ye8Var = new ye8((byte[]) sq2Var.e);
+        ye8Var.t();
+        int t = ye8Var.t();
+        this.d = t;
+        int i3 = sq2Var.a;
+        int i4 = sq2Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (sq2Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = ayc.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new ye8((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
+            hx4 hx4Var = new hx4();
+            hx4Var.s = zt7.n("audio/raw");
+            hx4Var.i = i6;
+            hx4Var.j = i6;
+            hx4Var.t = (max << 1) * i3;
+            hx4Var.M = i3;
+            int i7 = sq2Var.f;
+            if (i7 == 0) {
+                i = -1;
+            } else {
+                i = i7 << 2;
+            }
+            hx4Var.N = i;
+            hx4Var.O = i2;
+            hx4Var.P = 2;
+            this.h = new ix4(hx4Var);
+            return;
         }
-    }
-
-    public void T(Status status, po7 po7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(gmd gmdVar);
-
-    public void V(Status status, ro7 ro7Var) {
-        throw new UnsupportedOperationException();
+        throw bf8.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) ild.a(parcel, Status.CREATOR);
-                                ild.d(parcel);
-                                hed.b();
-                            }
-                        } else {
-                            Status status2 = (Status) ild.a(parcel, Status.CREATOR);
-                            qo7 qo7Var = (qo7) ild.a(parcel, qo7.CREATOR);
-                            ild.d(parcel);
-                            hed.b();
-                        }
-                        return false;
-                    }
-                    ild.d(parcel);
-                    V((Status) ild.a(parcel, Status.CREATOR), (ro7) ild.a(parcel, ro7.CREATOR));
-                    return true;
-                }
-                ild.d(parcel);
-                T((Status) ild.a(parcel, Status.CREATOR), (po7) ild.a(parcel, po7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        kv2 kv2Var = (kv2) ild.a(parcel, kv2.CREATOR);
-                        ekd ekdVar = (ekd) ild.a(parcel, ekd.CREATOR);
-                        ild.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) ild.a(parcel, Status.CREATOR);
-                        ild.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) ild.a(parcel, Status.CREATOR);
-                        ild.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) ild.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ild.a(parcel, GoogleSignInAccount.CREATOR);
-                        ild.d(parcel);
-                        break;
-                    case 8:
-                        ild.d(parcel);
-                        U((gmd) ild.a(parcel, gmd.CREATOR));
-                        break;
-                    case 9:
-                        yld yldVar = (yld) ild.a(parcel, yld.CREATOR);
-                        ild.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
-        }
+    public final boolean a(defpackage.xg3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dkd.a(xg3, long):boolean");
+    }
+
+    @Override
+    public final void b(long j) {
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        ikd ikdVar = new ikd(this.c, this.d, i, j);
+        this.a.A1(ikdVar);
+        ix4 ix4Var = this.h;
+        vmc vmcVar = this.b;
+        vmcVar.g(ix4Var);
+        vmcVar.d(ikdVar.e);
+    }
+
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        sq2 sq2Var = this.c;
+        long j3 = sq2Var.b;
+        String str = ayc.a;
+        long g0 = j + ayc.g0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * sq2Var.a;
+        this.b.a(g0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

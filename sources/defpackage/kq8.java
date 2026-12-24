@@ -1,54 +1,44 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class kq8 {
-    public static final tc q = new tc((byte) 2);
-    public final Context a;
-    public final iq8 b;
-    public final SparseArray c;
-    public final boolean d;
-    public final ig3 e;
-    public final itb f;
-    public final CopyOnWriteArraySet g;
-    public final long h;
-    public final nsc i;
-    public ir j = new ir();
-    public ktb k;
-    public Pair l;
-    public int m;
-    public byte n;
-    public long o;
-    public int p;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class kq8 extends FrameLayout {
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
 
-    public kq8(sp3 sp3Var) {
-        long j;
-        this.a = (Context) sp3Var.d;
-        iq8 iq8Var = (iq8) sp3Var.f;
-        iq8Var.getClass();
-        this.b = iq8Var;
-        this.c = new SparseArray();
-        jv5 jv5Var = lv5.b;
-        gk9 gk9Var = gk9.e;
-        this.d = sp3Var.a;
-        itb itbVar = (itb) sp3Var.g;
-        this.f = itbVar;
-        long j2 = sp3Var.c;
-        if (j2 != -9223372036854775807L) {
-            j = -j2;
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.h = j;
-        nsc nscVar = (nsc) sp3Var.h;
-        this.i = nscVar;
-        this.e = new ig3((msc) sp3Var.e, nscVar, itbVar);
-        this.g = new CopyOnWriteArraySet();
-        new is4(new hs4());
-        this.o = -9223372036854775807L;
-        this.p = -1;
-        this.n = (byte) 0;
+    public kq8(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = cn.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

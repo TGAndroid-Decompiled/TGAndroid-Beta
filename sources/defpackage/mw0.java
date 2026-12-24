@@ -1,81 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class mw0 extends WebViewClient {
-    public final WebView a;
-    public final nw0 b;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class mw0 implements kyc {
+    public final byte a = 1;
+    public final int b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public mw0(nw0 nw0Var, WebView webView) {
-        this.b = nw0Var;
-        this.a = webView;
+    public mw0(int i, long j, kyc kycVar, TLRPC.WallPaper wallPaper) {
+        this.d = kycVar;
+        this.e = wallPaper;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        k0c k0cVar;
-        Integer valueOf;
-        Boolean valueOf2;
-        int i = Build.VERSION.SDK_INT;
-        qw0 qw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            if (renderProcessGoneDetail == null) {
-                valueOf = null;
-            } else {
-                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
-            }
-            sb.append(valueOf);
-            sb.append(" didCrash=");
-            if (renderProcessGoneDetail == null) {
-                valueOf2 = null;
-            } else {
-                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
-            }
-            sb.append(valueOf2);
-            qw0Var.b(sb.toString());
-        } else {
-            qw0Var.b("newWebView.onRenderProcessGone");
-        }
-        try {
-            if (!bm.O1(qw0Var.getContext())) {
-                return true;
-            }
-            Context context = qw0Var.getContext();
-            vw0 vw0Var = qw0Var.R;
-            if (vw0Var == null) {
-                k0cVar = null;
-            } else {
-                k0cVar = vw0Var.e;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = wi6.M0(2131752060, null);
-            deVar.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new ys0(this, (byte) 4), null);
-            alertDialog$Builder.j(wi6.M0(2131747424, null), null);
-            deVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return false;
+    public final void a(Object obj) {
+        String str;
+        TLRPC.User user;
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        long j = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                qkc qkcVar = (qkc) obj3;
+                gq3 gq3Var = (gq3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (qkcVar != null) {
+                    qkcVar.finishFragment();
+                    gq3Var.removeSelfFromStack();
+                } else {
+                    gq3Var.finishFragment();
+                }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (j >= 0) {
+                        TLRPC.User a2 = pq7.v1(i2).a2(Long.valueOf(j));
+                        str = uwc.l(a2);
+                        user = a2;
+                    } else {
+                        TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-j));
+                        if (N0 == null) {
+                            str = "";
+                            user = N0;
+                        } else {
+                            str = N0.title;
+                            user = N0;
+                        }
+                    }
+                    d61 b0 = d61.b0(T);
+                    if (bool.booleanValue()) {
+                        i = 2131752931;
+                    } else {
+                        i = 2131752930;
+                    }
+                    SpannableStringBuilder W2 = cn.W2(xo6.a0(null, null, i, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(user), W2, null, null).k(false);
+                    return;
+                }
+                return;
+            case 1:
+                kyc kycVar = (kyc) obj3;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
+                xid xidVar = (xid) obj;
+                if (xidVar != null) {
+                    kycVar.a(xidVar);
+                    return;
+                }
+                xz5 b2 = xz5.b(wallPaper.document);
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.C1 = false;
+                Point point = cn.q;
+                int min = Math.min(point.x, point.y);
+                int max = Math.max(point.x, point.y);
+                imageReceiver.c0(b2, (min / cn.p) + "_" + (max / cn.p) + "_f", null, ".jpg", wallPaper, 1);
+                imageReceiver.k1 = new gh(kycVar, this.b, this.c, (byte) 3);
+                wz5.z().J(imageReceiver, null);
+                return;
+            default:
+                String str2 = (String) obj3;
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    w51 G = g98.h().G(2131623990, 3, xo6.a0(null, null, 2131749469, str2));
+                    G.u = true;
+                    G.j();
+                    return;
+                }
+                g98.g(j);
+                g98.d.remove(g98.a(i2, j));
+                g98.c();
+                g98.s(2131749429, tL_messageActionStarGiftOnchainOffer.gift);
+                return;
         }
     }
 
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        vw0 vw0Var = this.b.e.R;
-        if (vw0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = vw0.R0;
-            vw0Var.E(parse, null, !vw0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
+    public mw0(qkc qkcVar, gq3 gq3Var, long j, int i) {
+        this.d = qkcVar;
+        this.e = gq3Var;
+        this.c = j;
+        this.b = i;
+    }
+
+    public mw0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        this.d = str;
+        this.c = j;
+        this.b = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

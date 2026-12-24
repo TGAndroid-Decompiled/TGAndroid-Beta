@@ -1,63 +1,78 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class ib4 implements TextView.OnEditorActionListener {
-    public final hb4 a;
-    public final int b;
-    public final fc7 c;
-    public final boolean d;
-    public final de[] e;
-    public final View f;
-    public final lb4 g;
+import android.content.Context;
+import android.graphics.DashPathEffect;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class ib4 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public int d;
+    public final io e;
+    public boolean f;
+    public final jb4 h;
 
-    public ib4(lb4 lb4Var, hb4 hb4Var, int i, fc7 fc7Var, boolean z, de[] deVarArr, View view) {
-        this.g = lb4Var;
-        this.a = hb4Var;
-        this.b = i;
-        this.c = fc7Var;
-        this.d = z;
-        this.e = deVarArr;
-        this.f = view;
+    public ib4(jb4 jb4Var, Context context) {
+        super(context);
+        this.h = jb4Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.e = new io(this, 0L, 250L, m93.h);
+        this.f = true;
+        setWillNotDraw(false);
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setPathEffect(new DashPathEffect(new float[]{cn.M(10.0f), cn.M(10.0f)}, 0.5f));
+        paint.setShadowLayer(cn.O(0.75f), 0.0f, 0.0f, 1342177280);
+        paint2.setColor(-15033089);
+        paint3.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(cn.O(2.66f));
+        paint3.setShadowLayer(cn.O(0.75f), 0.0f, 0.0f, 1342177280);
+    }
+
+    public int a(float f, float f2) {
+        float M = cn.M(19.5f);
+        float M2 = cn.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = ds1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
+        }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
+        }
+        return 0;
+    }
+
+    public final void b() {
+        jb4 jb4Var = this.h;
+        sn9 selectionBounds = jb4Var.getSelectionBounds();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
+        layoutParams.leftMargin = (int) selectionBounds.a;
+        layoutParams.topMargin = (int) selectionBounds.b;
+        layoutParams.width = (int) selectionBounds.c;
+        layoutParams.height = (int) selectionBounds.d;
+        setLayoutParams(layoutParams);
+        setRotation(jb4Var.getRotation());
+    }
+
+    public float getShowAlpha() {
+        return this.e.e(this.f);
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        String charSequence;
-        if (i != 6) {
-            return false;
-        }
-        hb4 hb4Var = this.a;
-        if (hb4Var.getText().toString().length() > this.b) {
-            bm.D3(hb4Var);
-            return true;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {hb4Var.getText()};
-        lb4 lb4Var = this.g;
-        tL_textWithEntities.entities = uz6.e0(lb4Var.a).Z(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
-        } else {
-            charSequence = charSequence2.toString();
-        }
-        tL_textWithEntities.text = charSequence;
-        lb4Var.a(this.c, tL_textWithEntities, this.d);
-        de[] deVarArr = this.e;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == lb4.i) {
-            lb4.i = null;
-        }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ib4.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

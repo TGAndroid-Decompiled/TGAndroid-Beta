@@ -1,50 +1,47 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class iy1 implements bk {
-    public final ChatActivityEnterView a;
+import org.telegram.tgnet.TLRPC;
+public final class iy1 {
+    public vt1 a;
+    public int b;
+    public long c;
+    public TLRPC.Message d;
+    public int e;
+    public boolean f;
 
-    public iy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
-
-    @Override
-    public final void F(int i, int i2, boolean z) {
-        this.a.F1(z, i, i2, 0L, true);
-    }
-
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.V7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
-        }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        fd9 fd9Var = chatActivityEnterView.h1;
-        if (fd9Var != null) {
-            fd9Var.setRotation(0.0f);
-            fd9 fd9Var2 = chatActivityEnterView.h1;
-            fd9Var2.setPivotX(fd9Var2.getWidth() / 2.0f);
-            fd9 fd9Var3 = chatActivityEnterView.h1;
-            fd9Var3.setPivotY(fd9Var3.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
+    public final boolean a(fi7 fi7Var) {
+        if (fi7Var != null) {
+            if (fi7Var.i1() != this.b) {
+                TLRPC.Message message = this.d;
+                if (message == null || fi7Var.k != message) {
+                    if (this.c != 0 && fi7Var.g1() == this.c) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
             }
+            return true;
         }
-        dz1 dz1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (dz1Var != null) {
-            dz1Var.run();
+        return false;
+    }
+
+    public final boolean b(int i, long j) {
+        this.d = null;
+        if (this.b == i && this.c == j) {
+            return false;
         }
+        this.b = i;
+        this.c = j;
+        if (i == 0) {
+            this.f = false;
+            return true;
+        }
+        return true;
+    }
+
+    public final void c(fi7 fi7Var) {
+        b(fi7Var.i1(), fi7Var.g1());
+        this.d = fi7Var.k;
     }
 }

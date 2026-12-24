@@ -1,108 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class sta extends yd2 {
-    public final byte ze = 1;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_searchStickerSets;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class sta implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public sta(Context context, int i) {
-        super(context, i);
+    public sta(meb mebVar, Runnable runnable, l31 l31Var, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.a = (byte) 16;
+        this.c = runnable;
+        this.b = l31Var;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override
-    public final void K3(fc7 fc7Var, ac7 ac7Var, boolean z, boolean z2, boolean z3) {
-        switch (this.ze) {
-            case 1:
-                hqa.y();
-                try {
-                    super.K3(fc7Var, ac7Var, z, z2, z3);
-                    return;
-                } finally {
-                    hqa.x();
-                }
-            default:
-                super.K3(fc7Var, ac7Var, z, z2, z3);
-                return;
+    private final void a() {
+        oob oobVar = (oob) this.c;
+        TLRPC.TL_messages_foundStickerSets tL_messages_foundStickerSets = (TLRPC.TL_messages_foundStickerSets) this.d;
+        String str = ((TLMethod_messages_searchStickerSets) this.b).q;
+        pob pobVar = oobVar.a;
+        String str2 = pobVar.V;
+        xqc xqcVar = pobVar.e;
+        if (str.equals(str2)) {
+            oobVar.a();
+            xqcVar.b.h.getProgressDrawable().e = false;
+            pobVar.R = 0;
+            xqcVar.b(true);
+            pobVar.I.addAll(tL_messages_foundStickerSets.sets);
+            pobVar.f();
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.ze) {
-            case 1:
-                hqa.y();
-                try {
-                    super.draw(canvas);
-                    return;
-                } finally {
-                    hqa.x();
-                }
-            default:
-                super.draw(canvas);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sta.run():void");
     }
 
-    @Override
-    public final int getParentWidth() {
-        int i;
-        int M;
-        switch (this.ze) {
-            case 1:
-                if (getMeasuredWidth() != 0) {
-                    i = getMeasuredWidth();
-                    M = bm.M(24.0f);
-                } else {
-                    i = bm.q.x;
-                    M = bm.M(24.0f);
-                }
-                return i - M;
-            default:
-                return super.getParentWidth();
-        }
+    public sta(byte b, Object obj, Object obj2, String str) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = str;
     }
 
-    @Override
-    public final boolean isPressed() {
-        byte b = this.ze;
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.ze) {
-            case 1:
-                hqa.y();
-                try {
-                    super.onLayout(z, i, i2, i3, i4);
-                    return;
-                } finally {
-                    hqa.x();
-                }
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.ze) {
-            case 1:
-                hqa.y();
-                try {
-                    super.onMeasure(i, i2);
-                    return;
-                } finally {
-                    hqa.x();
-                }
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public sta(Context context, int i, boolean z, b57 b57Var, k0c k0cVar) {
-        super(context, i, z, b57Var, k0cVar);
+    public sta(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
     }
 }

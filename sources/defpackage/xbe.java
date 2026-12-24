@@ -1,28 +1,17 @@
 package defpackage;
+public final class xbe implements y68 {
+    public static final xbe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xbe extends c4 {
-    public static final Parcelable.Creator<xbe> CREATOR = new u8e((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public xbe(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

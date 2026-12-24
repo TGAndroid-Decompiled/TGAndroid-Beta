@@ -1,109 +1,68 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class gi6 extends Drawable {
-    public final Bitmap a;
-    public final Paint b = new Paint(2);
-    public long c;
-    public LinearGradient d;
-    public final Matrix e;
-    public float f;
-    public float g;
-    public final mf0 h;
-    public int i;
-    public int j;
+import java.util.Iterator;
+public final class gi6 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public gi6(mf0 mf0Var, String str, int i, int i2) {
-        Bitmap bitmap;
-        try {
-            Path b = usb.b(str);
-            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            canvas.scale(i / 512.0f, i2 / 512.0f);
-            Paint paint = new Paint();
-            paint.setColor(-1);
-            canvas.drawPath(b, paint);
-        } catch (Exception e) {
-            zf4.g(e, true);
-            bitmap = null;
-        }
-        this.a = bitmap;
-        this.h = mf0Var;
-        this.e = new Matrix();
+    public gi6(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
+    public final boolean hasNext() {
+        int i;
+        byte b = this.b;
+        if (b != 0) {
+            if (b != 1) {
+                return false;
+            }
+            return true;
         }
-        int i = p0c.b5;
-        int i2 = p0c.c5;
-        int v0 = p0c.v0(null, i, false);
-        int v02 = p0c.v0(null, i2, false);
-        int i3 = this.i;
-        Paint paint = this.b;
-        Matrix matrix = this.e;
-        if (i3 != v0 || this.j != v02) {
-            this.i = v0;
-            this.j = v02;
-            int y0 = bm.y0(v02, v0);
-            paint.setColor(v02);
-            float M = bm.M(500.0f);
-            this.g = M;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{v02, y0, v02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
-            this.d = linearGradient;
-            linearGradient.setLocalMatrix(matrix);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        int i2 = 2;
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
         }
-        Rect bounds = getBounds();
-        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.c - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        this.c = elapsedRealtime;
-        this.f = ho4.A((float) abs, this.g, 1800.0f, this.f);
-        while (true) {
-            float f = this.f;
-            float f2 = this.g * 2.0f;
-            if (f >= f2) {
-                this.f = f - f2;
-            } else {
-                matrix.setTranslate(f, 0.0f);
-                this.d.setLocalMatrix(matrix);
-                this.h.invalidate();
-                return;
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i2;
+                this.d = length;
+                return true;
             }
         }
+        i2 = -1;
+        this.b = (byte) 1;
+        this.e = i2;
+        this.d = length;
+        return true;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final Object next() {
+        if (hasNext()) {
+            this.b = (byte) 0;
+            int i = this.d;
+            int i2 = this.c;
+            this.c = this.e + i;
+            return this.a.subSequence(i2, i).toString();
+        }
+        ff5.o();
+        return null;
     }
 
     @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

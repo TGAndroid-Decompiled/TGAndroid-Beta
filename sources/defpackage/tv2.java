@@ -1,47 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-public final class tv2 implements Runnable {
-    public final byte a;
-    public final vpc b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+public final class tv2 extends sv2 {
+    public final ova d;
 
-    public tv2(vpc vpcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public tv2() {
+        super((byte) 0);
+        this.d = new ova(Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = null;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                vpcVar.a(tLObject, tL_error);
-                return;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    obj = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                }
-                vpcVar.a(obj, tL_error);
-                return;
-            case 2:
-                if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
-                    obj = (TL_fragment.TL_collectibleInfo) tLObject;
-                }
-                vpcVar.a(obj, tL_error);
-                return;
-            default:
-                vpcVar.a(tLObject, tL_error);
-                return;
+    public final void u0(Canvas canvas, fjd fjdVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(fjdVar.c(), fjdVar);
+        Bitmap a = fjdVar.a();
+        ova ovaVar = this.d;
+        boolean c = r | ovaVar.c(a);
+        ovaVar.d.setLocalMatrix(fjdVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ovaVar.d, ((ova) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
+        c(canvas, fjdVar);
     }
 }

@@ -1,51 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class ns4 implements Runnable {
-    public final byte a;
-    public final scc b;
+import java.io.Serializable;
+public final class ns4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    public ns4(scc sccVar, byte b) {
-        this.a = b;
-        this.b = sccVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        scc sccVar = this.b;
-        switch (b) {
-            case 0:
-                if (sccVar.getParentLayout() != null) {
-                    sccVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", sccVar.a);
-                    zv1 zv1Var = new zv1(bundle);
-                    zv1Var.Na = true;
-                    sccVar.presentFragment(zv1Var);
-                    return;
-                }
-                return;
-            case 1:
-                sccVar.z0();
-                sccVar.D0();
-                return;
-            case 2:
-                sccVar.z0();
-                return;
-            case 3:
-                sccVar.T0(true);
-                return;
-            case 4:
-                sccVar.B0 = null;
-                sccVar.a1(true, false);
-                return;
-            case 5:
-                sccVar.finishPreviewFragment();
-                return;
-            default:
-                sccVar.O.postOnAnimation(new ns4(sccVar, (byte) 2));
-                return;
+    public final void a(ta6 ta6Var, boolean z) {
+        u46 u46Var = (u46) this.d;
+        if (((ta6) this.c) != ta6Var) {
+            cn.r(u46Var);
+            this.c = ta6Var;
+            if (z) {
+                ((x8d) this.b).a(ta6Var);
+            }
+            if (ta6Var == ta6.b || ta6Var == ta6.c) {
+                cn.h3(u46Var, this.a);
+            }
         }
     }
 }

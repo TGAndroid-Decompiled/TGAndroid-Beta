@@ -1,82 +1,22 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
 public abstract class qhf {
-    public static volatile File a;
-
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
         }
-        if (!file.exists()) {
-            file.mkdirs();
+        if (f > f3) {
+            return f3;
         }
-        return new File(file, str);
+        return f;
     }
 
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            zf4.g(th, true);
+        if (i > i3) {
+            return i3;
         }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = vu8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = w9d.a;
-        Point point = bm.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        boolean compress;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            File a2 = a(str);
-            File parentFile = a2.getParentFile();
-            StringBuilder m = o40.m(str, ".");
-            m.append(Thread.currentThread().getId());
-            m.append(".tmp");
-            File file = new File(parentFile, m.toString());
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file);
-                if (bitmap.hasAlpha()) {
-                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
-                } else {
-                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
-                }
-                if (!compress) {
-                    fileOutputStream.close();
-                } else {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                }
-            } finally {
-                try {
-                } finally {
-                }
-            }
-        }
+        return i;
     }
 }

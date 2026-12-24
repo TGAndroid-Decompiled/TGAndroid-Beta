@@ -1,61 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-public final class maa implements Runnable {
-    public final byte a;
-    public final jca b;
+import java.util.Iterator;
+public final class maa extends naa implements Iterator {
+    public laa a;
+    public boolean b = true;
+    public final oaa c;
 
-    public maa(jca jcaVar, byte b) {
-        this.a = b;
-        this.b = jcaVar;
+    public maa(oaa oaaVar) {
+        this.c = oaaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jca jcaVar = this.b;
-        switch (b) {
-            case 0:
-                jcaVar.getClass();
-                HashSet hashSet = op5.a;
-                gz2 gz2Var = fu5.z().p;
-                if (((CountDownLatch) gz2Var.c) == null) {
-                    gz2Var.c = new CountDownLatch(1);
-                }
-                op5.b = true;
-                op5.e = false;
-                op5.g = false;
-                bm.h3(new maa(jcaVar, (byte) 2), 0L);
-                return;
-            case 1:
-                ArrayList arrayList = jcaVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = jcaVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = jcaVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                jcaVar.r0.E(true);
-                return;
-            case 2:
-                jcaVar.W1.start();
-                return;
-            case 3:
-                jcaVar.A(true, true, true);
-                return;
-            default:
-                xw7 e = xw7.e();
-                maa maaVar = jcaVar.T1;
-                e.e.remove(maaVar);
-                xw7.e().d(maaVar);
-                return;
+    public final void a(laa laaVar) {
+        boolean z;
+        laa laaVar2 = this.a;
+        if (laaVar == laaVar2) {
+            laa laaVar3 = laaVar2.d;
+            this.a = laaVar3;
+            if (laaVar3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
+            return false;
+        }
+        laa laaVar = this.a;
+        if (laaVar != null && laaVar.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        laa laaVar;
+        if (this.b) {
+            this.b = false;
+            laa laaVar2 = this.c.a;
+            this.a = laaVar2;
+            return laaVar2;
+        }
+        laa laaVar3 = this.a;
+        if (laaVar3 != null) {
+            laaVar = laaVar3.c;
+        } else {
+            laaVar = null;
+        }
+        this.a = laaVar;
+        return laaVar;
     }
 }

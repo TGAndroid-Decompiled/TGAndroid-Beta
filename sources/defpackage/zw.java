@@ -1,113 +1,275 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class zw extends FrameLayout {
-    public final LinearLayout a;
-    public boolean b;
-    public final mf0 c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final l61 h;
-    public ValueAnimator n;
-    public boolean r;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.o;
+public final class zw extends ViewGroup implements l6c, dy {
+    public final iv5 a;
+    public final dz b;
+    public ay c;
+    public eo9 d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public boolean w;
+    public xy x;
+    public CheckBoxBase y;
 
-    public zw(Context context) {
-        super(context);
-        this.r = true;
-        setVisibility(8);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setPadding(bm.M(32.0f), bm.M(24.0f), bm.M(32.0f), bm.M(24.0f));
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(3);
-        addView(linearLayout, o6f.e(-2, -2, 17));
-        mf0 mf0Var = new mf0(context);
-        this.c = mf0Var;
-        linearLayout.addView(mf0Var, o6f.o(100, 100));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 19.0f);
-        textView.setTypeface(bm.o());
-        textView.setTextColor(-1);
-        TextView j = nu9.j(linearLayout, textView, o6f.t(-2, -2, 3, 0, 4, 0, 2), context);
-        this.e = j;
-        j.setTextSize(1, 15.0f);
-        j.setTextColor(-1);
-        j.setSingleLine(false);
-        j.setMaxLines(3);
-        TextView j2 = nu9.j(linearLayout, j, o6f.t(-2, -2, 3, 0, 0, 0, 1), context);
-        this.f = j2;
-        j2.setTextSize(1, 12.0f);
-        j2.setTextColor(-1);
-        j2.setAlpha(0.4f);
-        linearLayout.addView(j2, o6f.r(-2, -2, 3));
-        l61 l61Var = new l61(null, context, true);
-        this.h = l61Var;
-        l61Var.setMinWidth(bm.M(140.0f));
-        l61Var.i(wi6.M0(2131745932, null), false, true);
-        linearLayout.addView(l61Var, o6f.t(-2, 40, 3, 0, 12, 0, 0));
+    public zw(Activity activity, iv5 iv5Var, dz dzVar) {
+        super(activity);
+        this.a = iv5Var;
+        this.b = dzVar;
+        setWillNotDraw(false);
     }
 
-    public final void a(String str, String str2) {
-        this.d.setText(wi6.M0(2131742296, null));
-        nu9.r(null, null, 2131742298, new Object[]{str}, this.e);
-        this.f.setText(str2);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        int i;
-        int i2;
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (z2) {
-            float f = 1.0f;
-            float f2 = 0.0f;
-            if (!z) {
-                f2 = 1.0f;
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 8));
-            this.n.start();
-            return;
-        }
-        int i3 = -1;
-        if (!z) {
-            i = -16777216;
+    public final int a() {
+        ay ayVar;
+        xy xyVar = this.x;
+        if (xyVar != null) {
+            ayVar = xyVar.i;
         } else {
-            i = -1;
+            ayVar = null;
         }
-        this.d.setTextColor(i);
-        if (!z) {
-            i2 = -16777216;
-        } else {
-            i2 = -1;
+        if (ayVar == null) {
+            return 0;
         }
-        this.e.setTextColor(i2);
-        if (!z) {
-            i3 = -16777216;
+        iv5 iv5Var = this.a;
+        dz dzVar = this.b;
+        if (dzVar != null && dzVar.K) {
+            int i = j19.i(iv5Var, 18.0f, getMeasuredWidth());
+            yy yyVar = this.x.c;
+            return (i - yyVar.b) - (cn.M(20.0f) * yyVar.e);
         }
-        this.f.setTextColor(i3);
+        iv5Var.getClass();
+        return dg9.y(20.0f, this.x.c.e, (cn.M(18.0f) + this.x.c.b) - ((int) Math.ceil(ayVar.d.getLineWidth(0))));
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0 && !this.b) {
-            this.b = true;
-            uz6.e0(znc.t0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
+    public final void g(ArrayList arrayList) {
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            View view = eo9Var.a;
+            if (view instanceof l6c) {
+                ((l6c) view).g(arrayList);
+            }
         }
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
+        }
+    }
+
+    @Override
+    public int getBoundLeft() {
+        int i;
+        int boundLeft;
+        this.a.getClass();
+        int M = cn.M(18.0f);
+        xy xyVar = this.x;
+        if (xyVar != null && xyVar.i != null) {
+            i = Math.min(Integer.MAX_VALUE, (this.x.i.m() + a()) - M);
+        } else {
+            i = Integer.MAX_VALUE;
+        }
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            i = Math.min(i, (ayVar.m() + ayVar.s) - M);
+        }
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            View view = eo9Var.a;
+            if ((view instanceof dy) && (boundLeft = ((dy) view).getBoundLeft()) != -1) {
+                i = Math.min(i, this.n + boundLeft);
+            }
+        }
+        if (i == Integer.MAX_VALUE) {
+            return -1;
+        }
+        return i;
+    }
+
+    @Override
+    public int getBoundRight() {
+        int i;
+        int boundRight;
+        this.a.getClass();
+        int M = cn.M(18.0f);
+        xy xyVar = this.x;
+        if (xyVar != null && xyVar.i != null) {
+            i = Math.max(Integer.MIN_VALUE, this.x.i.n() + a() + M);
+        } else {
+            i = Integer.MIN_VALUE;
+        }
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            i = Math.max(i, ayVar.n() + ayVar.s + M);
+        }
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            View view = eo9Var.a;
+            if ((view instanceof dy) && (boundRight = ((dy) view).getBoundRight()) != -1) {
+                i = Math.max(i, this.n + boundRight);
+            }
+        }
+        if (i == Integer.MIN_VALUE) {
+            return -1;
+        }
+        return i;
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        int lastLineBoundRight;
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            return j19.D(this.a, 18.0f, ayVar.o() + ayVar.s);
+        }
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            View view = eo9Var.a;
+            if ((view instanceof dy) && (lastLineBoundRight = ((dy) view).getLastLineBoundRight()) != -1) {
+                return this.n + lastLineBoundRight;
+            }
+        }
+        return -1;
+    }
+
+    public int getMinWidth() {
+        return j19.a(this);
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            eo9Var.a.invalidate();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.x != null) {
+            int measuredWidth = getMeasuredWidth();
+            ay ayVar = this.x.i;
+            iv5 iv5Var = this.a;
+            if (ayVar != null) {
+                canvas.save();
+                dz dzVar = this.b;
+                if (dzVar != null && dzVar.K) {
+                    int i = j19.i(iv5Var, 18.0f, measuredWidth);
+                    yy yyVar = this.x.c;
+                    canvas.translate((i - yyVar.b) - (cn.M(20.0f) * yyVar.e), this.f + this.h);
+                } else {
+                    iv5Var.getClass();
+                    int M = cn.M(18.0f);
+                    xy xyVar = this.x;
+                    canvas.translate(dg9.y(20.0f, this.x.c.e, (M + xyVar.c.b) - ((int) Math.ceil(xyVar.i.d.getLineWidth(0)))), this.f + this.h);
+                }
+                this.x.i.d(canvas, this);
+                canvas.restore();
+            }
+            CheckBoxBase checkBoxBase = this.y;
+            if (checkBoxBase != null) {
+                checkBoxBase.e(this.e - cn.M(26.0f), this.f, cn.M(20.0f), cn.M(20.0f));
+                this.y.a(canvas);
+            }
+            if (this.c != null) {
+                canvas.save();
+                canvas.translate(this.e, this.f);
+                o.s(iv5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.g(this.a, this.b, ayVar));
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        eo9 eo9Var = this.d;
+        if (eo9Var != null) {
+            View view = eo9Var.a;
+            int i5 = this.n;
+            view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zw.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(xy xyVar) {
+        xy xyVar2 = this.x;
+        dz dzVar = this.b;
+        if (xyVar2 != xyVar) {
+            this.x = xyVar;
+            eo9 eo9Var = this.d;
+            if (eo9Var != null) {
+                removeView(eo9Var.a);
+                this.d = null;
+            }
+            TL_iv.PageBlock pageBlock = this.x.d;
+            if (pageBlock != null && dzVar != null) {
+                int I = dz.I(pageBlock);
+                this.s = I;
+                vp9 x = dzVar.x(this, I);
+                this.d = (eo9) x;
+                addView(x.a);
+            }
+        }
+        TL_iv.PageBlock pageBlock2 = this.x.d;
+        if (pageBlock2 != null && dzVar != null) {
+            dzVar.H(this.s, this.d, pageBlock2, 0, 0, false);
+        }
+        requestLayout();
     }
 }

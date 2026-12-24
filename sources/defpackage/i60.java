@@ -1,32 +1,9 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class i60 extends c4 {
-    public static final Parcelable.Creator<i60> CREATOR = new u8e((byte) 13);
-    public final boolean a;
+import java.nio.ShortBuffer;
+public interface i60 {
+    public static final vrf m = new vrf((byte) 19);
+    public static final sye o = new Object();
 
-    public i60(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof i60) || this.a != ((i60) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
-    }
+    void L(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
 }

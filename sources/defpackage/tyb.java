@@ -1,15 +1,15 @@
 package defpackage;
+public final class tyb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-import android.graphics.Path;
-public class tyb extends Path {
-    private Path a;
-
-    public tyb(Path path) {
-        this.a = path;
+    public tyb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((tyb) obj).a);
     }
 }

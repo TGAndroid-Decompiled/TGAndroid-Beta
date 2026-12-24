@@ -1,217 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.core.widget.NestedScrollView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_exportChatInvite;
-public final class dh8 extends ry0 {
-    public final TextView h1;
-    public final fd9 i1;
-    public final cd9 j1;
-    public final oc6 k1;
-    public final long l1;
-    public boolean m1;
-    public TLRPC.TL_chatInviteExported n1;
-    public int o1;
-    public int p1;
-    public int q1;
+import org.telegram.tlgen.TLMethod_account_saveSecureValue;
+import org.telegram.ui.ActionBar.e;
+public final class dh8 {
+    public final TLRPC.SecureValueType a;
+    public final boolean b;
+    public final int c;
+    public final wh8 d;
 
-    public dh8(Context context, pj5 pj5Var, TLRPC.ChatFull chatFull, long j, boolean z) {
-        super(context, false);
+    public dh8(wh8 wh8Var, TLRPC.SecureValueType secureValueType, boolean z, int i) {
+        this.d = wh8Var;
+        this.a = secureValueType;
+        this.b = z;
+        this.c = i;
+    }
+
+    public static TLRPC.InputSecureFile a(tga tgaVar) {
+        if (tgaVar.d != null) {
+            TLRPC.TL_inputSecureFileUploaded tL_inputSecureFileUploaded = new TLRPC.TL_inputSecureFileUploaded();
+            TLRPC.TL_inputFile tL_inputFile = tgaVar.d;
+            tL_inputSecureFileUploaded.id = tL_inputFile.id;
+            tL_inputSecureFileUploaded.parts = tL_inputFile.parts;
+            tL_inputSecureFileUploaded.md5_checksum = tL_inputFile.md5_checksum;
+            tL_inputSecureFileUploaded.file_hash = tgaVar.f;
+            tL_inputSecureFileUploaded.secret = tgaVar.e;
+            return tL_inputSecureFileUploaded;
+        }
+        TLRPC.TL_inputSecureFile tL_inputSecureFile = new TLRPC.TL_inputSecureFile();
+        TLRPC.TL_secureFile tL_secureFile = tgaVar.b;
+        tL_inputSecureFile.id = tL_secureFile.id;
+        tL_inputSecureFile.access_hash = tL_secureFile.access_hash;
+        return tL_inputSecureFile;
+    }
+
+    public static void b(tga tgaVar, TLRPC.TL_secureFile tL_secureFile) {
+        ok4.I(hwc.w0);
+        File L = ok4.L(tgaVar);
+        ok4.I(hwc.w0);
+        File L2 = ok4.L(tL_secureFile);
+        L.renameTo(L2);
+        wz5.z().P(tgaVar.b.dc_id + "_" + tgaVar.b.id, tL_secureFile.dc_id + "_" + tL_secureFile.id, null);
+    }
+
+    public final void c(TLRPC.TL_secureRequiredType tL_secureRequiredType, String str, String str2, TLRPC.TL_secureRequiredType tL_secureRequiredType2, String str3, ArrayList arrayList, tga tgaVar, ArrayList arrayList2, tga tgaVar2, tga tgaVar3, Runnable runnable, ct4 ct4Var) {
+        TLRPC.TL_inputSecureValue tL_inputSecureValue;
+        TLRPC.TL_securePlainPhone tL_securePlainPhone;
+        TLRPC.TL_inputSecureValue tL_inputSecureValue2;
         int i;
-        boolean z2;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        this.l1 = j;
-        this.p0 = true;
-        this.u0 = false;
-        this.t0 = false;
-        H(p0c.X5);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(linearLayout);
-        ImageView imageView = new ImageView(context);
-        int i2 = p0c.c6;
-        tx9 d0 = p0c.d0(p0c.u0(i2, this.H0), 1, -1);
-        n1c M = r1c.M(i2);
-        k0c k0cVar = this.H0;
-        imageView.setBackground(d0);
-        r1c.j(imageView, d0, null, M, k0cVar);
-        r1c.s(imageView, p0c.sj, this.H0, PorterDuff.Mode.SRC_ATOP);
-        imageView.setImageResource(2131231317);
-        imageView.setOnClickListener(new v17(this, (byte) 14));
-        int M2 = bm.M(8.0f);
-        imageView.setPadding(M2, M2, M2, M2);
-        frameLayout.addView(imageView, o6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
-        oc6 oc6Var = new oc6(context, pj5Var, this, true, z);
-        this.k1 = oc6Var;
-        oc6Var.setPermanent(true);
-        ?? imageView2 = new ImageView(context);
-        this.i1 = imageView2;
-        cd9 cd9Var = new cd9(2131624191, bm.M(90.0f), bm.M(90.0f), false, null);
-        this.j1 = cd9Var;
-        cd9Var.L(42);
-        imageView2.setAnimation(cd9Var);
-        oc6Var.e(0, null, false);
-        oc6Var.b(true);
-        oc6Var.setDelegate(new e78(this, (byte) 5));
-        TextView textView = new TextView(context);
-        textView.setText(wi6.M0(2131748821, null));
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(1);
-        r1c.X(textView, p0c.A6, null);
-        TextView textView2 = new TextView(context);
-        if (z) {
-            i = 2131748579;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        wh8 wh8Var = this.d;
+        if (!isEmpty) {
+            tL_inputSecureValue = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue.type = tL_secureRequiredType.type;
+            tL_inputSecureValue.flags |= 1;
+            rq2 l1 = wh8Var.l1(cn.k1(str2));
+            TLRPC.TL_secureData tL_secureData = new TLRPC.TL_secureData();
+            tL_inputSecureValue.data = tL_secureData;
+            tL_secureData.data = (byte[]) l1.d;
+            tL_secureData.data_hash = (byte[]) l1.e;
+            tL_secureData.secret = (byte[]) l1.b;
+        } else if (!TextUtils.isEmpty(str)) {
+            TLRPC.SecureValueType secureValueType = this.a;
+            if (secureValueType instanceof TLRPC.TL_secureValueTypeEmail) {
+                TLRPC.TL_securePlainEmail tL_securePlainEmail = new TLRPC.TL_securePlainEmail();
+                tL_securePlainEmail.email = str;
+                tL_securePlainPhone = tL_securePlainEmail;
+            } else if (secureValueType instanceof TLRPC.TL_secureValueTypePhone) {
+                TLRPC.TL_securePlainPhone tL_securePlainPhone2 = new TLRPC.TL_securePlainPhone();
+                tL_securePlainPhone2.phone = str;
+                tL_securePlainPhone = tL_securePlainPhone2;
+            } else {
+                return;
+            }
+            TLRPC.TL_inputSecureValue tL_inputSecureValue3 = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue3.type = tL_secureRequiredType.type;
+            tL_inputSecureValue3.flags |= 32;
+            tL_inputSecureValue3.plain_data = tL_securePlainPhone;
+            tL_inputSecureValue = tL_inputSecureValue3;
         } else {
-            i = 2131748580;
+            tL_inputSecureValue = null;
         }
-        textView2.setText(wi6.M0(i, null));
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        r1c.X(textView2, p0c.d5, null);
-        textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-        TextView textView3 = new TextView(context);
-        this.h1 = textView3;
-        textView3.setText(wi6.M0(2131748364, null));
-        textView3.setGravity(17);
-        textView3.setEllipsize(TextUtils.TruncateAt.END);
-        textView3.setSingleLine(true);
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 14.0f);
-        int i3 = p0c.xi;
-        r1c.X(textView3, i3, null);
-        int M3 = bm.M(8.0f);
-        int p = fp2.p(p0c.v0(null, i3, false), 120);
-        tx9 h0 = p0c.h0(M3, M3, M3, M3, 0, p, p);
-        n1c g = r1c.g(i3, 120);
-        textView3.setBackground(h0);
-        r1c.j(textView3, h0, null, g, null);
-        textView3.setLetterSpacing(0.025f);
-        textView3.setOnClickListener(new p25(this, chatFull, pj5Var, (byte) 15));
-        linearLayout.addView((View) imageView2, o6f.t(90, 90, 1, 0, 33, 0, 0));
-        linearLayout.addView(textView, o6f.t(-1, -2, 1, 60, 10, 60, 0));
-        linearLayout.addView(textView2, o6f.t(-1, -2, 1, 28, 7, 28, 2));
-        linearLayout.addView(oc6Var, o6f.o(-1, -2));
-        linearLayout.addView(textView3, o6f.t(-1, 48, 1, 14, -2, 14, 6));
-        NestedScrollView nestedScrollView = new NestedScrollView(context);
-        nestedScrollView.setVerticalScrollBarEnabled(false);
-        nestedScrollView.addView(frameLayout);
-        this.N = nestedScrollView;
-        TLRPC.Chat M0 = pk7.u1(znc.t0).M0(Long.valueOf(j));
-        if (M0 != null && bf2.t0(M0)) {
-            oc6Var.setLink("https://t.me/" + bf2.K(M0, false));
-            textView3.setVisibility(8);
-        } else if (chatFull != null && (tL_chatInviteExported = chatFull.exported_invite) != null) {
-            oc6Var.setLink(tL_chatInviteExported.link);
-        } else {
-            z2 = false;
-            z0(false);
-            imageView2.setBackground(p0c.I(bm.M(90.0f), p0c.v0(null, i3, z2)));
-            int M4 = bm.M(8.0f);
-            int p2 = fp2.p(p0c.v0(null, i3, z2), 120);
-            textView3.setBackground(p0c.h0(M4, M4, M4, M4, 0, p2, p2));
-            int v0 = p0c.v0(null, p0c.Bi, z2);
-            cd9Var.M(v0, "Top");
-            cd9Var.M(v0, "Bottom");
-            cd9Var.M(v0, "Center");
-            oc6Var.h();
-            int v02 = p0c.v0(null, p0c.b5, z2);
-            this.p1 = v02;
-            p0(v02);
-            this.o1 = v0;
-        }
-        z2 = false;
-        imageView2.setBackground(p0c.I(bm.M(90.0f), p0c.v0(null, i3, z2)));
-        int M42 = bm.M(8.0f);
-        int p22 = fp2.p(p0c.v0(null, i3, z2), 120);
-        textView3.setBackground(p0c.h0(M42, M42, M42, M42, 0, p22, p22));
-        int v03 = p0c.v0(null, p0c.Bi, z2);
-        cd9Var.M(v03, "Top");
-        cd9Var.M(v03, "Bottom");
-        cd9Var.M(v03, "Center");
-        oc6Var.h();
-        int v022 = p0c.v0(null, p0c.b5, z2);
-        this.p1 = v022;
-        p0(v022);
-        this.o1 = v03;
-    }
-
-    public final void A0(TLRPC.ChatFull chatFull, pj5 pj5Var) {
-        or6 or6Var = new or6(chatFull.id, 0, 0L);
-        or6Var.m0(chatFull, chatFull.exported_invite);
-        pj5Var.presentFragment(or6Var);
-        super.dismiss();
-    }
-
-    @Override
-    public final ArrayList P() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            fd9 fd9Var = this.i1;
-            if (fd9Var != null) {
-                p0c.A1(p0c.v0(null, p0c.xi, false), fd9Var.getBackground());
+        boolean z = this.b;
+        if (!z && tL_inputSecureValue == null) {
+            if (ct4Var != null) {
+                ct4Var.g0(null, null);
+                return;
             }
-            int p = fp2.p(p0c.v0(null, p0c.xi, false), 120);
-            TextView textView = this.h1;
-            if (textView != null && p != this.q1) {
-                this.q1 = p;
-                p0c.F1(textView.getBackground(), p, true);
-            }
-            int v0 = p0c.v0(null, p0c.Bi, false);
-            cd9 cd9Var = this.j1;
-            if (cd9Var != null && v0 != this.o1) {
-                this.o1 = v0;
-                cd9Var.M(v0, "Top");
-                cd9Var.M(v0, "Bottom");
-                cd9Var.M(v0, "Center");
-            }
-            int v02 = p0c.v0(null, p0c.b5, false);
-            if (v02 != this.p1) {
-                this.p1 = v02;
-                p0(v02);
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        bm.h3(new a58(this, (byte) 17), 50L);
-    }
-
-    @Override
-    public final void x(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.h6));
-        hashSet.add(Integer.valueOf(p0c.Bi));
-    }
-
-    public final void z0(boolean z) {
-        if (this.m1) {
             return;
         }
-        this.m1 = true;
-        TLMethod_messages_exportChatInvite tLMethod_messages_exportChatInvite = new TLMethod_messages_exportChatInvite();
-        tLMethod_messages_exportChatInvite.legacy_revoke_permanent = true;
-        tLMethod_messages_exportChatInvite.peer = pk7.u1(this.a).l1(-this.l1);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_exportChatInvite, new ca1((byte) 9, this, z));
+        if (tL_secureRequiredType2 != null) {
+            TLRPC.TL_inputSecureValue tL_inputSecureValue4 = new TLRPC.TL_inputSecureValue();
+            tL_inputSecureValue4.type = tL_secureRequiredType2.type;
+            if (!TextUtils.isEmpty(str3)) {
+                tL_inputSecureValue4.flags |= 1;
+                rq2 l12 = wh8Var.l1(cn.k1(str3));
+                TLRPC.TL_secureData tL_secureData2 = new TLRPC.TL_secureData();
+                tL_inputSecureValue4.data = tL_secureData2;
+                tL_secureData2.data = (byte[]) l12.d;
+                tL_secureData2.data_hash = (byte[]) l12.e;
+                tL_secureData2.secret = (byte[]) l12.b;
+            }
+            if (tgaVar2 != null) {
+                tL_inputSecureValue4.front_side = a(tgaVar2);
+                tL_inputSecureValue4.flags |= 2;
+            }
+            if (tgaVar3 != null) {
+                tL_inputSecureValue4.reverse_side = a(tgaVar3);
+                tL_inputSecureValue4.flags |= 4;
+            }
+            if (tgaVar != null) {
+                tL_inputSecureValue4.selfie = a(tgaVar);
+                tL_inputSecureValue4.flags |= 8;
+            }
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                tL_inputSecureValue4.flags |= 64;
+                int size = arrayList2.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tL_inputSecureValue4.translation.add(a((tga) arrayList2.get(i2)));
+                }
+            }
+            if (arrayList != null && !arrayList.isEmpty()) {
+                tL_inputSecureValue4.flags |= 16;
+                int size2 = arrayList.size();
+                for (int i3 = 0; i3 < size2; i3++) {
+                    tL_inputSecureValue4.files.add(a((tga) arrayList.get(i3)));
+                }
+            }
+            if (z) {
+                tL_inputSecureValue = tL_inputSecureValue4;
+            } else {
+                tL_inputSecureValue2 = tL_inputSecureValue4;
+                TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue = new TLMethod_account_saveSecureValue();
+                tLMethod_account_saveSecureValue.value = tL_inputSecureValue;
+                tLMethod_account_saveSecureValue.secure_secret_id = wh8Var.f1;
+                i = ((e) wh8Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_saveSecureValue, new ch8(this, ct4Var, str, tLMethod_account_saveSecureValue, tL_secureRequiredType2, tL_secureRequiredType, arrayList, tgaVar, tgaVar2, tgaVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
+            }
+        }
+        tL_inputSecureValue2 = null;
+        TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue2 = new TLMethod_account_saveSecureValue();
+        tLMethod_account_saveSecureValue2.value = tL_inputSecureValue;
+        tLMethod_account_saveSecureValue2.secure_secret_id = wh8Var.f1;
+        i = ((e) wh8Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_saveSecureValue2, new ch8(this, ct4Var, str, tLMethod_account_saveSecureValue2, tL_secureRequiredType2, tL_secureRequiredType, arrayList, tgaVar, tgaVar2, tgaVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
     }
 }

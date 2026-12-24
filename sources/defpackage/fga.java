@@ -1,46 +1,63 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
-public final class fga implements Runnable {
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class fga extends Fade {
     public final byte a;
-    public final pia b;
-    public final TLMethod c;
-    public final fc7 d;
-    public final String e;
-    public final bia f;
-    public final boolean h;
-    public final bia n;
-    public final Object r;
-    public final HashMap s;
-    public final boolean w;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public fga(pia piaVar, TLMethod tLMethod, fc7 fc7Var, String str, bia biaVar, boolean z, bia biaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+    public fga(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = piaVar;
-        this.c = tLMethod;
-        this.d = fc7Var;
-        this.e = str;
-        this.f = biaVar;
-        this.h = z;
-        this.n = biaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void run() {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         switch (this.a) {
             case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.b0) {
+                    onAppear.addListener(new j59(this, (byte) 15));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new f99(this, (byte) 26));
+                }
+                return onAppear;
             default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.b0) {
+                    onDisappear.addListener(new j59(this, (byte) 16));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new f99(this, (byte) 27));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

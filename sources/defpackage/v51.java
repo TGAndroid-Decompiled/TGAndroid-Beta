@@ -1,106 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class v51 implements RequestDelegate {
-    public final byte a;
-    public final x51 b;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+public final class v51 extends r41 {
+    public final df0 a;
+    public final vj6 b;
+    public final vj6 c;
+    public final LinearLayout d;
 
-    public v51(x51 x51Var, byte b) {
-        this.a = b;
-        this.b = x51Var;
+    public v51(h8c h8cVar, Context context, boolean z) {
+        super(context, h8cVar);
+        c51 c51Var;
+        df0 df0Var = new df0(context, false);
+        this.a = df0Var;
+        df0Var.setStyle(11);
+        df0Var.setAvatarsTextSize(cn.M(18.0f));
+        addView(df0Var, mgf.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (!z) {
+            c51Var = new c51(context, null, (byte) 1);
+            this.b = c51Var;
+            j38.i(c51Var);
+            c51Var.setTypeface(Typeface.SANS_SERIF);
+            c51Var.setTextSize(1, 15.0f);
+            c51Var.setEllipsize(TextUtils.TruncateAt.END);
+            c51Var.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
+            c51Var.setGravity(xo6.a0 ? 5 : 3);
+            addView(c51Var, mgf.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+        } else {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, mgf.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            c51 c51Var2 = new c51(context, null, (byte) 2);
+            this.b = c51Var2;
+            j38.i(c51Var2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            c51Var2.setTypeface(typeface);
+            c51Var2.setTextSize(1, 14.0f);
+            c51Var2.setTypeface(cn.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            c51Var2.setEllipsize(truncateAt);
+            c51Var2.setMaxLines(1);
+            linearLayout.addView(c51Var2);
+            vj6 vj6Var = new vj6(context, null);
+            this.c = vj6Var;
+            vj6Var.setTypeface(typeface);
+            vj6Var.setTextSize(1, 12.0f);
+            vj6Var.setEllipsize(truncateAt);
+            vj6Var.setSingleLine(false);
+            vj6Var.setMaxLines(3);
+            n9c.G(vj6Var, l8c.pj, h8cVar);
+            linearLayout.addView(vj6Var, mgf.t(-2, -2, 0, 0, 0, 0, 0));
+            c51Var = c51Var2;
+        }
+        n9c.G(c51Var, l8c.pj, h8cVar);
+        setTextColor(getThemedColor(l8c.qj));
+        setBackground(getThemedColor(l8c.oj));
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final x51 x51Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        x51 x51Var2 = x51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = x51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    x51Var2.b.add(tL_businessChatLink);
-                                    xw7.f(i).k(128, new Object[0]);
-                                    xw7.f(i).k(129, tL_businessChatLink);
-                                    x51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = x51Var2.b;
-                                int i2 = x51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    pk7.u1(i2).m4(businesschatlinks.users, false);
-                                    pk7.u1(i2).f4(businesschatlinks.chats, false);
-                                    en7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    xw7.f(i2).k(128, new Object[0]);
-                                    x51Var2.f();
-                                } else {
-                                    zf4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                x51Var2.c = false;
-                                x51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        x51 x51Var2 = x51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = x51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    x51Var2.b.add(tL_businessChatLink);
-                                    xw7.f(i).k(128, new Object[0]);
-                                    xw7.f(i).k(129, tL_businessChatLink);
-                                    x51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = x51Var2.b;
-                                int i2 = x51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    pk7.u1(i2).m4(businesschatlinks.users, false);
-                                    pk7.u1(i2).f4(businesschatlinks.chats, false);
-                                    en7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    xw7.f(i2).k(128, new Object[0]);
-                                    x51Var2.f();
-                                } else {
-                                    zf4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                x51Var2.c = false;
-                                x51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
-                return;
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        vj6 vj6Var = this.c;
+        if (vj6Var != null) {
+            vj6Var.setTextColor(i);
         }
     }
 }

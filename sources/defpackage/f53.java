@@ -1,72 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-public final class f53 implements yv4 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.util.Log;
+import java.lang.Thread;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class f53 implements Thread.UncaughtExceptionHandler {
+    public final n4a a;
+    public final lf1 b;
+    public final Thread.UncaughtExceptionHandler c;
+    public final y33 d;
+    public final AtomicBoolean e = new AtomicBoolean(false);
 
-    public f53(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public f53(n4a n4aVar, lf1 lf1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, y33 y33Var) {
+        this.a = n4aVar;
+        this.b = lf1Var;
+        this.c = uncaughtExceptionHandler;
+        this.d = y33Var;
+    }
+
+    public final boolean a(Thread thread, Throwable th) {
+        if (thread == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
+            return false;
+        } else if (th == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
+            return false;
+        } else if (this.d.b()) {
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
+            }
+            return false;
+        } else {
+            return true;
+        }
     }
 
     @Override
-    public final Object invoke() {
-        Object obj;
-        String[] names;
-        String str;
-        byte b = this.a;
-        emc emcVar = emc.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((aw4) obj3).invoke(((mj9) obj2).a);
-                return emcVar;
-            case 1:
-                ((aw4) obj3).invoke(((mj9) obj2).a);
-                return emcVar;
-            default:
-                nja njaVar = (nja) obj3;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                qtd.a((q36) obj2, njaVar);
-                int f = njaVar.f();
-                for (int i = 0; i < f; i++) {
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : njaVar.h(i)) {
-                        if (obj4 instanceof z36) {
-                            arrayList.add(obj4);
-                        }
-                    }
-                    if (arrayList.size() == 1) {
-                        obj = arrayList.get(0);
-                    } else {
-                        obj = null;
-                    }
-                    z36 z36Var = (z36) obj;
-                    if (z36Var != null && (names = z36Var.names()) != null) {
-                        for (String str2 : names) {
-                            if (ry5.a(njaVar.e(), pja.c)) {
-                                str = "enum value";
-                            } else {
-                                str = "property";
-                            }
-                            if (!linkedHashMap.containsKey(str2)) {
-                                linkedHashMap.put(str2, Integer.valueOf(i));
-                            } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + njaVar.g(i) + " is already one of the names for " + str + ' ' + njaVar.g(((Number) ss6.a(linkedHashMap, str2)).intValue()) + " in " + njaVar);
-                            }
-                        }
-                        continue;
-                    }
+    public final void uncaughtException(Thread thread, Throwable th) {
+        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
+        AtomicBoolean atomicBoolean = this.e;
+        atomicBoolean.set(true);
+        try {
+            try {
+                if (a(thread, th)) {
+                    this.a.a0(this.b, thread, th);
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
                 }
-                if (linkedHashMap.isEmpty()) {
-                    return x54.a;
+            } catch (Exception e) {
+                vrf vrfVar = vrf.d;
+                if (vrfVar.D1(6)) {
+                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
                 }
-                return linkedHashMap;
+                if (uncaughtExceptionHandler != null) {
+                    vrfVar.F1("Completed exception processing. Invoking default exception handler.");
+                } else {
+                    vrfVar.F1("Completed exception processing, but no default exception handler.");
+                }
+            }
+        } finally {
+            if (uncaughtExceptionHandler != null) {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
+                }
+                uncaughtExceptionHandler.uncaughtException(thread, th);
+            } else {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
+                }
+                System.exit(1);
+            }
+            atomicBoolean.set(false);
         }
     }
 }

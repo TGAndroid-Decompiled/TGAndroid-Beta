@@ -1,149 +1,112 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.LinearGradient;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public final class n14 extends View {
-    public static final long g0 = System.currentTimeMillis();
-    public static final String[] h0 = new String[100];
-    public float E;
-    public long F;
-    public final RectF G;
-    public float H;
-    public float I;
-    public final mx9 J;
-    private final Path K;
-    public float L;
-    public final RectF M;
-    public final RectF N;
-    public final WeakHashMap O;
-    private final Path P;
-    public final int[] Q;
-    public LinearGradient R;
-    public final Paint S;
-    public final Paint.FontMetrics T;
-    public z99 U;
-    public float V;
-    public float W;
-    public final hm8 a;
-    public float a0;
-    public qa9 b;
-    public long b0;
-    public final Paint c;
-    public long c0;
-    public final Paint d;
-    public boolean d0;
-    public final TextPaint e;
-    public final int[] e0;
-    public final int[] f;
-    public final RectF f0;
-    public final int[] h;
-    public final HashMap n;
-    public final ArrayList r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public float x;
-    public float y;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class n14 extends FrameLayout {
+    public rg0 a;
+    public rg0 b;
+    public Drawable c;
+    public Drawable d;
+    public final Drawable e;
+    public Paint f;
+    public RectF h;
+    public final ViewGroup[] n;
+    public final o14 r;
 
-    public n14(Activity activity, hm8 hm8Var) {
-        super(activity);
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        this.f = new int[2];
-        this.h = new int[2];
-        this.n = new HashMap();
-        this.r = new ArrayList();
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.G = new RectF();
-        this.H = Float.NaN;
-        this.I = -1.0f;
-        this.J = new mx9();
-        this.K = new Path();
-        this.L = Float.NaN;
-        this.M = new RectF();
-        this.N = new RectF();
-        this.O = new WeakHashMap();
-        this.P = new Path();
-        this.Q = new int[2];
-        this.S = new Paint(1);
-        this.T = new Paint.FontMetrics();
-        this.V = Float.NaN;
-        this.a0 = 0.45f;
-        this.e0 = new int[2];
-        this.f0 = new RectF();
-        this.a = hm8Var;
-        textPaint.setTypeface(bm.o());
-        textPaint.setTextSize(bm.M(10.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        paint.setStyle(Paint.Style.STROKE);
+    public n14(o14 o14Var, Context context) {
+        super(context);
+        this.r = o14Var;
+        this.f = new Paint(1);
+        this.h = new RectF();
+        this.n = new ViewGroup[2];
+        int i = 0;
+        setWillNotDraw(false);
+        setPadding(0, cn.M(24.0f), 0, cn.M(24.0f));
+        LinearLayout j = dg9.j(context, 1);
+        addView(j, mgf.e(-2, -2, 17));
+        fo1 fo1Var = new fo1(context);
+        fo1Var.setCustomText(xo6.M0(2131742212, null));
+        j.addView(fo1Var, mgf.t(-2, -2, 17, 0, 0, 0, 4));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setBackgroundResource(2131232901);
+        j.addView(linearLayout, mgf.t(-2, -2, 17, 10, 0, 10, 0));
+        o14Var.d = new ImageView(context);
+        int i2 = o14Var.x;
+        if (i2 == 0) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) o14Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
+                linearLayout.addView(this.n[i], mgf.o(-1, -2));
+                i++;
+            }
+            linearLayout.addView(o14Var.d, mgf.r(218, 160, 17));
+            o14Var.d.setImageResource(2131231009);
+        } else if (i2 == 1) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) o14Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
+                linearLayout.addView(this.n[i], mgf.o(160, -2));
+                i++;
+            }
+            linearLayout.addView(o14Var.d, mgf.r(160, 160, 17));
+            o14Var.d.setImageResource(2131231037);
+        }
+        a();
+        this.e = l8c.Y0(context, 2131231239, l8c.V6);
     }
 
-    public static float b(float[] fArr, long j) {
-        float min = Math.min(1.0f, ((float) (j - fArr[2])) / 180.0f);
-        float f = fArr[1];
-        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, min));
-        return ((1.0f - ((max * max) * max)) * (fArr[0] - f)) + f;
-    }
-
-    public final boolean a(android.graphics.Canvas r38, android.view.ViewGroup r39, java.util.ArrayList r40, long r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n14.a(android.graphics.Canvas, android.view.ViewGroup, java.util.ArrayList, long):boolean");
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n14.a():void");
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r30) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        rg0 rg0Var = this.a;
+        if (rg0Var != null) {
+            rg0Var.dispose();
+            this.a = null;
+        }
+        rg0 rg0Var2 = this.b;
+        if (rg0Var2 != null) {
+            rg0Var2.dispose();
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r13) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.n14.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = 0;
-        if (this.y >= 0.5f) {
-            if (this.G.contains(motionEvent.getX(), motionEvent.getY())) {
-                if (motionEvent.getActionMasked() == 1) {
-                    int i2 = 0;
-                    while (true) {
-                        ArrayList arrayList = this.r;
-                        if (i >= arrayList.size()) {
-                            break;
-                        }
-                        m14 m14Var = (m14) arrayList.get(i);
-                        if (!m14Var.d) {
-                            if (Math.abs(motionEvent.getX() - m14Var.b) < bm.M(34.0f) / 2.0f) {
-                                hb9 hb9Var = ((sa9) this.a.b).d;
-                                ArrayList arrayList2 = hb9Var.J;
-                                if (i2 >= 0 && i2 < arrayList2.size()) {
-                                    arrayList2.remove(i2);
-                                    hb9Var.c();
-                                    hb9Var.i0();
-                                }
-                                invalidate();
-                                return true;
-                            }
-                            i2++;
-                        }
-                        i++;
-                    }
-                }
-                return true;
-            }
-        }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(264.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

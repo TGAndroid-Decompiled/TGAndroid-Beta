@@ -1,115 +1,99 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class a36 extends ai9 {
-    public final Context c;
-    public final b36 d;
+import android.net.Uri;
+import android.os.Handler;
+import android.util.SparseArray;
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.Executor;
+public final class a36 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public a36(b36 b36Var, Context context) {
-        this.d = b36Var;
-        this.c = context;
+    public a36(Context context, tq2 tq2Var, n95 n95Var, a1d a1dVar, Executor executor, sj3 sj3Var, boolean z, boolean z2, boolean z3) {
+        this.b = context;
+        this.c = tq2Var;
+        this.d = n95Var;
+        this.e = a1dVar;
+        this.g = executor;
+        this.f = sj3Var;
+        SparseArray sparseArray = new SparseArray();
+        this.h = sparseArray;
+        this.a = z2;
+        z26 z26Var = new z26(new sf4(n95Var, a1dVar, z, z2));
+        sparseArray.put(1, z26Var);
+        sparseArray.put(4, z26Var);
+        sparseArray.put(2, new z26(new zm0(n95Var, a1dVar, z3)));
+        sparseArray.put(3, new z26(new y4c(n95Var, a1dVar)));
     }
 
-    @Override
-    public final boolean D(cj9 cj9Var) {
-        return true;
+    public static rn6 a(df8 df8Var, long j, long j2) {
+        qn6 qn6Var = new qn6(df8Var.a, df8Var.b, j);
+        qlb qlbVar = df8Var.d;
+        qn6Var.d = qlbVar.c;
+        qn6Var.e = qlbVar.d;
+        qn6Var.f = j2;
+        qn6Var.g = qlbVar.b;
+        return new rn6(qn6Var);
     }
 
-    @Override
-    public final int b() {
-        return this.d.o1.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        TLObject M0;
-        String str;
-        b36 b36Var = this.d;
-        long F1 = fc7.F1((TLRPC.Peer) b36Var.o1.get(i));
-        int i2 = (F1 > 0L ? 1 : (F1 == 0L ? 0 : -1));
-        int i3 = b36Var.a;
-        if (i2 > 0) {
-            M0 = pk7.u1(i3).Z1(Long.valueOf(F1));
-            str = wi6.M0(2131742822, null);
-        } else {
-            M0 = pk7.u1(i3).M0(Long.valueOf(-F1));
-            str = null;
+    public final void b() {
+        alf.q(this.a);
+        Uri uri = (Uri) this.e;
+        uri.getClass();
+        Uri.Builder buildUpon = uri.buildUpon();
+        up4 up4Var = (up4) this.f;
+        up4Var.getClass();
+        ft5 ft5Var = (ft5) up4Var.b;
+        alf.q(ft5Var.k);
+        String str = ft5Var.l;
+        String valueOf = String.valueOf(ft5Var.c.b());
+        ime.a("_HLS_pathway", str);
+        ime.a("_HLS_throughput", valueOf);
+        for (Map.Entry entry : new TreeMap(er9.j(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
+            buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
-        int i4 = b36Var.r1;
-        View view = cj9Var.a;
-        boolean z = false;
-        if (i4 == 0) {
-            wpa wpaVar = (wpa) view;
-            if (F1 == fc7.F1(b36Var.s1)) {
-                z = true;
-            }
-            wpaVar.c(F1, z, null);
-            return;
-        }
-        xj5 xj5Var = (xj5) view;
-        if (i != b() - 1) {
-            z = true;
-        }
-        xj5Var.e(M0, null, str, z);
+        Map map = Collections.EMPTY_MAP;
+        Uri build = buildUpon.build();
+        build.getClass();
+        df8 df8Var = new df8(((g75) this.b).createDataSource(), new sc3(build, 1, null, map, 0L, -1L, null, 0), 8, new vrf((byte) 27));
+        bb7 bb7Var = (bb7) this.j;
+        bb7Var.getClass();
+        bb7Var.C0(df8Var, (zp8) this.c, 0);
     }
 
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        View xj5Var;
-        int i2 = this.d.r1;
-        if (i2 == 0) {
-            xj5Var = new wpa(2, null, this.c);
-            xj5Var.setLayoutParams(new oi9(bm.M(80.0f), bm.M(100.0f)));
-        } else {
-            if (i2 == 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            xj5Var = new xj5(2, 0, null, this.c, false, z);
-        }
-        return new cj9(xj5Var);
-    }
-
-    @Override
-    public final void y(cj9 cj9Var) {
-        long j;
-        cj9Var.b();
-        long F1 = fc7.F1(this.d.s1);
-        View view = cj9Var.a;
-        boolean z = true;
-        if (view instanceof xj5) {
-            xj5 xj5Var = (xj5) view;
-            Object object = xj5Var.getObject();
-            if (object != null) {
-                if (object instanceof TLRPC.Chat) {
-                    j = -((TLRPC.Chat) object).id;
-                } else {
-                    j = ((TLRPC.User) object).id;
+    public final void c() {
+        SparseArray sparseArray = (SparseArray) this.h;
+        for (int i = 0; i < sparseArray.size(); i++) {
+            z26 z26Var = (z26) sparseArray.get(sparseArray.keyAt(i));
+            if (!z26Var.d) {
+                z26Var.d = true;
+                z26Var.a.l();
+                qi3 qi3Var = z26Var.b;
+                if (qi3Var != null) {
+                    qi3Var.release();
                 }
-            } else {
-                j = 0;
             }
-            if (F1 != j) {
-                z = false;
-            }
-            xj5Var.c(z, false);
-            return;
         }
-        wpa wpaVar = (wpa) view;
-        if (F1 != wpaVar.getCurrentDialog()) {
-            z = false;
-        }
-        wpaVar.b(z, false);
+    }
+
+    public final void d(int r19, defpackage.p05 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a36.d(int, p05):void");
+    }
+
+    public a36(g75 g75Var) {
+        this.b = g75Var;
+        this.c = new zp8(this, (byte) 23);
+        this.d = new h1c(new Handler(ayc.B(), null));
     }
 }

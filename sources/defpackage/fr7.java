@@ -1,19 +1,23 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class fr7 extends t43 {
-    public fr7(t43 t43Var) {
-        super((byte) 0);
-        t43Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) t43Var.a);
+import java.util.concurrent.CountDownLatch;
+public final class fr7 implements Runnable {
+    public final byte a;
+    public final et7 b;
+    public final long c;
+    public final boolean[] d;
+    public final CountDownLatch e;
+
+    public fr7(et7 et7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = j;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
     @Override
-    public final Object b(s43 s43Var) {
-        return ((LinkedHashMap) this.a).get(s43Var);
-    }
-
-    public fr7() {
-        this(r43.b);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.run():void");
     }
 }

@@ -1,45 +1,27 @@
 package defpackage;
+public final class vm1 {
+    public static final um1 b = new Object();
+    public final Object a;
 
-import android.animation.ValueAnimator;
-public final class vm1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zv1 b;
-
-    public vm1(zv1 zv1Var, byte b) {
-        this.a = b;
-        this.b = zv1Var;
+    public final boolean equals(Object obj) {
+        if (obj instanceof vm1) {
+            if (!this.a.equals(((vm1) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.y3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Yc();
-                return;
-            case 1:
-                zv1Var.ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.L7();
-                return;
-            case 2:
-                zv1Var.ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.L7();
-                return;
-            case 3:
-                zv1Var.y3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zv1Var.Yc();
-                return;
-            default:
-                zv1Var.e9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nu1 nu1Var = zv1Var.n1;
-                if (nu1Var != null) {
-                    nu1Var.invalidate();
-                    zv1Var.B0.invalidate();
-                    return;
-                }
-                return;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof tm1) {
+            return ((tm1) obj).toString();
         }
+        return "Value(" + obj + ')';
     }
 }

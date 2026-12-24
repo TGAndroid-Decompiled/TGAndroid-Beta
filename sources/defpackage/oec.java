@@ -1,55 +1,108 @@
 package defpackage;
-public final class oec {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final is4 g;
-    public final boolean h;
-    public final nv5 i;
-    public final nv5 j;
-    public final int k;
-    public final int l;
-    public final boolean m;
-    public final qec[] n;
 
-    public oec(nec necVar) {
-        this.a = necVar.a;
-        this.b = necVar.b;
-        this.c = necVar.c;
-        this.d = necVar.d;
-        this.e = necVar.e;
-        this.f = necVar.f;
-        is4 is4Var = necVar.g;
-        is4Var.getClass();
-        this.g = is4Var;
-        this.h = necVar.h;
-        this.n = necVar.i;
-        this.k = necVar.j;
-        this.i = necVar.k;
-        this.j = necVar.l;
-        this.m = necVar.m;
-        this.l = necVar.n;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class oec extends View implements mt4 {
+    public final Drawable a;
+    public final int b;
+    public Bitmap c;
+    public final Paint d;
+    public final Paint e;
+    public float f;
+    public final io h;
+    private final Path n;
+
+    public oec(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(3);
+        this.e = paint2;
+        this.h = new io(this, 0L, 350L, m93.h);
+        this.n = new Path();
+        this.a = activity.getResources().getDrawable(2131231754).mutate();
+        this.b = 2131231753;
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    public final nec a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = this.h;
-        obj.i = this.n;
-        obj.j = this.k;
-        obj.k = this.i;
-        obj.l = this.j;
-        obj.m = this.m;
-        obj.n = this.l;
-        return obj;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.c == null) {
+            this.c = BitmapFactory.decodeResource(getResources(), this.b);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float f = this.h.f(false, this.f);
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        Rect rect = cn.Q;
+        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+        if (f <= 0.0f) {
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+        } else if (f < 1.0f) {
+            canvas.save();
+            this.n.rewind();
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, cn.M(16.0f) * f, Path.Direction.CW);
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, cn.M(16.0f) * f, this.d);
+            canvas.save();
+            Bitmap bitmap = this.c;
+            if (bitmap != null) {
+                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
+            }
+            canvas.restore();
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.setColorFilter(new PorterDuffColorFilter(or2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(or2.f(f, -1, -16777216));
+    }
+
+    public void setValue(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.f = f;
+        invalidate();
     }
 }

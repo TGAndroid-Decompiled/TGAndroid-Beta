@@ -1,36 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class fq {
-    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
-    public static fq c;
-    public po9 a;
+import android.os.Build;
+import java.util.HashSet;
+public abstract class fq {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public static synchronized fq a() {
-        fq fqVar;
-        synchronized (fq.class) {
-            if (c == null) {
-                c();
-            }
-            fqVar = c;
-        }
-        return fqVar;
+    public fq(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    public static synchronized void c() {
-        synchronized (fq.class) {
-            if (c == null) {
-                ?? obj = new Object();
-                c = obj;
-                obj.a = po9.d();
-                c.a.l(new eq((byte) 0));
-            }
+    public boolean a() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return true;
         }
+        return false;
     }
 
-    public final synchronized Drawable b(Context context, int i) {
-        return this.a.g(context, i);
+    public boolean b() {
+        HashSet hashSet = dq.a;
+        String str = this.b;
+        if (!hashSet.contains(str)) {
+            String str2 = Build.TYPE;
+            if ((!"eng".equals(str2) && !"userdebug".equals(str2)) || !hashSet.contains(str.concat(":dev"))) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

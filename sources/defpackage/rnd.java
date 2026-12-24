@@ -1,39 +1,15 @@
 package defpackage;
+public final class rnd implements Comparable {
+    public final int a;
+    public final nnd b;
 
-import android.os.Bundle;
-public abstract class rnd {
-    public Boolean a;
-    public boolean b;
-    public final rh0 c;
-    public final int d;
-    public final Bundle e;
-    public final rh0 f;
-
-    public rnd(rh0 rh0Var, int i, Bundle bundle) {
-        this.f = rh0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = rh0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public rnd(int i, nnd nndVar) {
+        this.a = i;
+        this.b = nndVar;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(kv2 kv2Var);
-
-    public final void c() {
-        d();
-        rh0 rh0Var = this.c;
-        synchronized (rh0Var.q) {
-            rh0Var.q.remove(this);
-        }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
-        }
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((rnd) obj).a);
     }
 }

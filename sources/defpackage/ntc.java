@@ -1,41 +1,41 @@
 package defpackage;
-public final class ntc implements Runnable {
-    public final byte a = 0;
-    public final zob b;
-    public final long c;
-    public final int d;
 
-    public ntc(zob zobVar, int i, long j) {
-        this.b = zobVar;
-        this.d = i;
-        this.c = j;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class ntc extends URLSpan {
+    public final c7c a;
+    public boolean b;
+
+    public ntc(String str, c7c c7cVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = c7cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        zob zobVar = this.b;
-        switch (b) {
-            case 0:
-                String str = spc.a;
-                uc3 uc3Var = ((j94) ((qtc) zobVar.c)).a.s;
-                ok R = uc3Var.R((f77) uc3Var.d.e);
-                uc3Var.V(R, 1018, new qc3(R, i, j));
-                return;
-            default:
-                String str2 = spc.a;
-                uc3 uc3Var2 = ((j94) ((qtc) zobVar.c)).a.s;
-                ok R2 = uc3Var2.R((f77) uc3Var2.d.e);
-                uc3Var2.V(R2, 1021, new qc3(R2, j, i));
-                return;
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).a1 = true;
         }
+        m31.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    public ntc(zob zobVar, long j, int i) {
-        this.b = zobVar;
-        this.c = j;
-        this.d = i;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        c7c c7cVar = this.a;
+        if (c7cVar != null) {
+            c7cVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
+        }
     }
 }

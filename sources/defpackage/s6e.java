@@ -1,16 +1,14 @@
 package defpackage;
-public final class s6e extends hid {
-    public rh0 b;
-    public final int c;
+public abstract class s6e {
+    public static final pg4 a;
+    public static final pg4 b;
+    public static final pg4[] c;
 
-    public s6e(rh0 rh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = rh0Var;
-        this.c = i;
-    }
-
-    @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6e.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    static {
+        pg4 pg4Var = new pg4("CLIENT_TELEMETRY", 1L);
+        a = pg4Var;
+        pg4 pg4Var2 = new pg4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = pg4Var2;
+        c = new pg4[]{pg4Var, pg4Var2};
     }
 }

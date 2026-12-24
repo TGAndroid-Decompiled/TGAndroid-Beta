@@ -1,97 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-public final class dj9 extends r4 {
-    public final byte d = 0;
-    public final Object e;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class dj9 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
 
-    public dj9(ej9 ej9Var) {
-        this.e = ej9Var;
+    public dj9(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = hwc.w0;
+    }
+
+    public static String b(eg2 eg2Var) {
+        fi7 messageObject = eg2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.y0() + "_" + messageObject.i1();
+    }
+
+    public final boolean a() {
+        for (Map.Entry entry : this.a.entrySet()) {
+            if (!((cj9) entry.getValue()).S) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        boolean z;
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
-        switch (b) {
-            case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                ej9 ej9Var = (ej9) obj;
-                boolean e = ej9Var.e();
-                RecyclerView recyclerView = ej9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    return;
-                }
-                return;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(yvc.class.getName());
-                yvc yvcVar = (yvc) obj;
-                y48 y48Var = yvcVar.e;
-                if (y48Var != null && y48Var.b() > 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                accessibilityNodeInfo.setScrollable(z);
-                if (yvcVar.canScrollHorizontally(1)) {
-                    v4Var.a(4096);
-                }
-                if (yvcVar.canScrollHorizontally(-1)) {
-                    v4Var.a(8192);
-                    return;
-                }
-                return;
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof cj9) {
+            invalidate();
         }
     }
 
     @Override
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ej9 ej9Var = (ej9) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((cj9) entry.getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((cj9) entry.getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                cj9 cj9Var = (cj9) hashMap.remove((String) obj);
+                if (cj9Var != null) {
+                    cj9Var.e();
                 }
-                boolean e = ej9Var.e();
-                RecyclerView recyclerView = ej9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    yj2 yj2Var = recyclerView.getLayoutManager().b.b;
-                }
-                return false;
-            default:
-                yvc yvcVar = (yvc) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                if (i != 4096) {
-                    if (i == 8192 && yvcVar.canScrollHorizontally(-1)) {
-                        yvcVar.setCurrentItem(yvcVar.f - 1);
-                        return true;
-                    }
-                } else if (yvcVar.canScrollHorizontally(1)) {
-                    yvcVar.setCurrentItem(yvcVar.f + 1);
-                    return true;
-                }
-                return false;
+            }
+            arrayList.clear();
         }
     }
 
-    public dj9(yvc yvcVar) {
-        this.e = yvcVar;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (Map.Entry entry : this.a.entrySet()) {
+            ((cj9) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
     }
 }

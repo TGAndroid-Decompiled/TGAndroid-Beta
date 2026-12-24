@@ -1,17 +1,10 @@
 package defpackage;
+public final class dx7 {
+    public final v95 a;
+    public final long b;
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class dx7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
-    }
-
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
-    }
-
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    public dx7(v95 v95Var, long j) {
+        this.a = v95Var;
+        this.b = j;
     }
 }

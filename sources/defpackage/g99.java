@@ -1,69 +1,124 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class g99 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class g99 extends View implements la9 {
+    public final float[] H;
+    public boolean I;
+    public float J;
+    public float K;
+    public float[] L;
+    public long M;
+    public float N;
+    public int O;
+    public float P;
+    public int Q;
+    public float R;
+    public int S;
+    public final ProfileActivity T;
+    public final int a;
+    public final Rect b;
+    public final Rect c;
+    public final RectF d;
+    public final GradientDrawable e;
+    public final GradientDrawable f;
+    public final ValueAnimator h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final GradientDrawable[] x;
+    public final boolean[] y;
 
-    public g99() {
-        a();
+    public g99(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
     }
 
+    @Override
     public final void a() {
-        int M = bm.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, bm.O(4.98f));
-        this.a.lineTo(bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(M - bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(f, bm.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.O(1.0f));
-        this.c = bm.p;
+        Arrays.fill(this.y, false);
+        postInvalidateOnAnimation();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != bm.p) {
-            a();
+    public final void b(boolean z) {
+        this.y[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void c() {
+        RectF rectF = ProfileActivity.o7;
+        this.T.B4(false);
+    }
+
+    @Override
+    public final void d() {
+        invalidate();
+    }
+
+    public final void e(boolean z, float f) {
+        int i = (int) (255.0f * f);
+        this.e.setAlpha(i);
+        this.f.setAlpha(i);
+        this.r.setAlpha((int) (66.0f * f));
+        this.s.setAlpha((int) (85.0f * f));
+        this.w.setAlpha(i);
+        this.K = f;
+        if (!z) {
+            this.J = f;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(bm.O(7.56f), bm.O(8.0f), bm.M(18.0f) - bm.O(7.56f), bm.O(11.1f), paint);
-        canvas.restore();
+        invalidate();
+    }
+
+    public final void f(boolean z, float f) {
+        if (z != this.I) {
+            this.I = z;
+            ValueAnimator valueAnimator = this.h;
+            valueAnimator.cancel();
+            float f2 = this.J;
+            float[] fArr = this.n;
+            float W1 = cn.W1(f2, fArr);
+            float f3 = 1.0f;
+            if (z) {
+                valueAnimator.setDuration(((1.0f - W1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * W1) / f);
+            }
+            fArr[0] = W1;
+            if (!z) {
+                f3 = 0.0f;
+            }
+            fArr[1] = f3;
+            valueAnimator.start();
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    public final void onDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
+        Rect rect = this.b;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.c;
+        rect2.set(0, (int) (i2 - (cn.M(72.0f) * 0.5f)), i, i2);
+        this.e.setBounds(0, rect.bottom, i, cn.M(16.0f) + currentActionBarHeight);
+        RectF rectF = ProfileActivity.o7;
+        this.f.setBounds(0, ((i2 - this.T.k2()) - cn.M(72.0f)) - cn.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.x;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

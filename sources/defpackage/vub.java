@@ -1,25 +1,15 @@
 package defpackage;
-public final class vub {
-    public static final vub a;
-    public static final vub b;
-    public static final vub c;
-    public static final vub[] d;
+public final class vub implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new vub[]{r0, r1, r3};
+    public vub(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static vub valueOf(String str) {
-        return (vub) Enum.valueOf(vub.class, str);
-    }
-
-    public static vub[] values() {
-        return (vub[]) d.clone();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vub.run():void");
     }
 }

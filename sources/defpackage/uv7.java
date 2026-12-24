@@ -1,24 +1,47 @@
 package defpackage;
+public final class uv7 implements ot7 {
+    public final int a;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class uv7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public boolean e;
-
-    public uv7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = yv7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
+    public uv7(int i) {
+        boolean z;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        } else {
+            z = true;
         }
+        alf.e("Unsupported orientation", z);
+        this.a = i;
+    }
+
+    @Override
+    public final ix4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof uv7) && this.a == ((uv7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 527 + this.a;
+    }
+
+    public final String toString() {
+        return "Orientation= " + this.a;
+    }
+
+    @Override
+    public final void b(y67 y67Var) {
     }
 }

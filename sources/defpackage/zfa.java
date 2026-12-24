@@ -1,13 +1,15 @@
 package defpackage;
-public final class zfa {
-    public static final zfa d = new zfa(new Object());
-    public final long a;
-    public final String b;
-    public final int c;
 
-    public zfa(cf1 cf1Var) {
-        this.a = cf1Var.b;
-        this.b = (String) cf1Var.c;
-        this.c = cf1Var.a;
+import java.util.Comparator;
+public final class zfa implements Comparator {
+    public final byte a;
+
+    public zfa(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zfa.compare(java.lang.Object, java.lang.Object):int");
     }
 }

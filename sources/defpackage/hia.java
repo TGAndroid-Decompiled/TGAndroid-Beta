@@ -1,19 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLRPC;
-public final class hia implements RequestDelegate {
-    public final Runnable a;
-    public final iia b;
+public final class hia implements kyc {
+    public final byte a;
+    public final LinkedHashSet b;
+    public final Runnable c;
 
-    public hia(iia iiaVar, Runnable runnable) {
-        this.b = iiaVar;
-        this.a = runnable;
+    public hia(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.g3(new za9(this, tLObject, this.a, (byte) 25));
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
+                }
+                runnable.run();
+                return;
+            default:
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                runnable.run();
+                return;
+        }
     }
 }

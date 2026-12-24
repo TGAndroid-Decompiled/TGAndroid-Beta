@@ -1,45 +1,36 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kx9 extends AnimatorListenerAdapter {
+public final class kx9 implements Runnable {
     public final byte a;
-    public final lx9 b;
+    public final px9 b;
 
-    public kx9(lx9 lx9Var, byte b) {
+    public kx9(px9 px9Var, byte b) {
         this.a = b;
-        this.b = lx9Var;
+        this.b = px9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        lx9 lx9Var = this.b;
+        px9 px9Var = this.b;
         switch (b) {
             case 0:
-                if (lx9Var.h != null) {
-                    lx9Var.h = null;
-                    lx9Var.e = 0.0f;
-                    lx9Var.g();
-                    lx9Var.n.e();
-                    ml3 ml3Var = lx9Var.a;
-                    if (ml3Var != null) {
-                        ml3Var.onPause();
-                        lx9Var.a.onFragmentDestroy();
-                        lx9Var.removeAllViews();
-                        lx9Var.a = null;
-                        xw7.e().k(277, new Object[0]);
+                p0a p0aVar = px9Var.P2;
+                if (p0aVar != null && px9Var.j2 != null) {
+                    px9Var.Q2 = true;
+                    p0aVar.b().a.m(false);
+                    try {
+                        px9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
                     }
-                    lx9Var.d(false);
+                    ((bz9) px9Var.j2).a(px9Var, px9Var.P2, true);
                     return;
                 }
                 return;
+            case 1:
+                px9Var.L();
+                return;
             default:
-                if (lx9Var.h != null) {
-                    lx9Var.h = null;
-                    lx9Var.d(true);
-                    return;
-                }
+                px9Var.Q();
                 return;
         }
     }

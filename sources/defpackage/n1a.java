@@ -1,25 +1,12 @@
 package defpackage;
 
-import android.view.Surface;
-public final class n1a implements j2a {
-    public final y1a a;
+import org.telegram.tgnet.tl.TL_iv;
+public final class n1a {
+    public final TL_iv.RichText a;
+    public final int b;
 
-    public n1a(y1a y1aVar) {
-        this.a = y1aVar;
-    }
-
-    @Override
-    public final void a(int i, int i2) {
-        bm.g3(new gu(this, i / i2, (byte) 4));
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.r0;
+    public n1a(TL_iv.RichText richText, int i) {
+        this.a = richText;
+        this.b = i;
     }
 }

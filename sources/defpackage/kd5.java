@@ -1,41 +1,31 @@
 package defpackage;
-public final class kd5 extends yp {
-    public final jg5 c;
 
-    public kd5(jg5 jg5Var) {
-        this.c = jg5Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kd5 implements RequestDelegate {
+    public final byte a;
+    public final dyc b;
+
+    public kd5(dyc dycVar, byte b) {
+        this.a = b;
+        this.b = dycVar;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        eg5 eg5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (jg5.q5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 1));
+                return;
+            case 1:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 2));
+                return;
+            default:
+                cn.g3(new ey2(dycVar, tLObject, tL_error, (byte) 3));
+                return;
         }
-        if (!jg5.r5 && i >= (i3 = (eg5Var = this.c.E1).H) && i < (i4 = eg5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (jg5.q5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (jg5.q5) {
-                if (i6 == 1) {
-                    return 6;
-                }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
-            }
-            return i5;
-        }
-        return i2;
     }
 }

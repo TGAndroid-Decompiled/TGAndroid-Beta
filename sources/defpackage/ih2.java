@@ -1,9 +1,8 @@
 package defpackage;
 
+import android.text.TextPaint;
 import org.telegram.messenger.ImageReceiver;
-public final class ih2 extends ea2 {
-    public q6b E0;
-
+public final class ih2 extends ic2 {
     @Override
     public ImageReceiver getAvatarImage() {
         return null;
@@ -15,13 +14,13 @@ public final class ih2 extends ea2 {
     }
 
     @Override
-    public xb7 getCurrentPosition() {
+    public xh7 getCurrentPosition() {
         return null;
     }
 
     @Override
-    public ac2 getItemType() {
-        return ac2.H;
+    public fe2 getItemType() {
+        return fe2.I;
     }
 
     @Override
@@ -35,22 +34,17 @@ public final class ih2 extends ea2 {
     }
 
     @Override
-    public final q8 j0(fc7 fc7Var, boolean z) {
-        q6b q6bVar = this.E0;
-        if (q6bVar == null) {
-            q6bVar = new q6b(getCurrentAccount(), getResourcesProvider(), this);
-            this.E0 = q6bVar;
+    public TextPaint getTextLayoutPaint() {
+        int i;
+        fi7 messageObject = getMessageObject();
+        if (this.i0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) {
+            return (TextPaint) Q("paintChatActionText3");
         }
-        q6bVar.a(fc7Var, !z);
-        return this.E0;
+        return super.getTextLayoutPaint();
     }
 
     @Override
-    public final void u(fc7 fc7Var, boolean z, boolean z2) {
-        q6b q6bVar;
-        if (!z && (q6bVar = this.E0) != null) {
-            q6bVar.a(null, false);
-        }
-        super.u(fc7Var, z, z2);
+    public final y71 k0() {
+        return new g78(this, getCurrentAccount(), getResourcesProvider());
     }
 }

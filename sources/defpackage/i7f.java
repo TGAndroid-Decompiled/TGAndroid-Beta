@@ -1,44 +1,55 @@
 package defpackage;
-public final class i7f extends gle {
-    private static final i7f zzb;
-    private int zzd;
-    private eme zze = rte.e;
-    private String zzf = "";
-    private boolean zzg;
 
-    static {
-        i7f i7fVar = new i7f();
-        zzb = i7fVar;
-        gle.k(i7f.class, i7fVar);
-    }
+import java.util.Arrays;
+public final class i7f extends g8f {
+    public final long a;
 
-    public static void n(i7f i7fVar, boolean z) {
-        i7fVar.zzd |= 2;
-        i7fVar.zzg = z;
-    }
-
-    public static i7f o() {
-        return zzb;
+    public i7f(long j) {
+        this.a = j;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new ije(zzb);
-                }
-                return new i7f();
-            }
-            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", y6f.class, "zzf", "zzg"});
+    public final int compareTo(Object obj) {
+        g8f g8fVar = (g8f) obj;
+        if (zza() != g8fVar.zza()) {
+            return zza() - g8fVar.zza();
         }
-        return (byte) 1;
+        int i = (Math.abs(this.a) > Math.abs(((i7f) g8fVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((i7f) g8fVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && i7f.class == obj.getClass() && this.a == ((i7f) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return g8f.c(b);
     }
 }

@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ez1 extends View {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ez1 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final h1d b;
+    public final ChatActivityEnterView b;
 
-    public ez1(Context context, h1d h1dVar, byte b) {
-        super(context);
+    public ez1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.b = h1dVar;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
             case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.P0 = null;
                 return;
             default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.P0 = null;
                 return;
         }
     }

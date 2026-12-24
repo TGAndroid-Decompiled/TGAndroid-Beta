@@ -1,6 +1,17 @@
 package defpackage;
-public final class zye extends IllegalArgumentException {
-    public zye(int i, int i2) {
-        super(o40.i(i, i2, "Unpaired surrogate at index ", " of "));
+public final class zye implements y68 {
+    public static final zye a = new Object();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

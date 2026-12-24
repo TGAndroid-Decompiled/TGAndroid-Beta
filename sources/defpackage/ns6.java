@@ -1,19 +1,25 @@
 package defpackage;
 
-import java.util.Map;
-public final class ns6 implements kw4 {
-    public final ps6 a;
+import android.content.Context;
+import android.view.View;
+import android.widget.ViewSwitcher;
+public final class ns6 extends ViewSwitcher {
+    public final byte a;
 
-    public ns6(ps6 ps6Var) {
-        this.a = ps6Var;
+    public ns6(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        ps6 ps6Var = this.a;
-        ps6Var.getClass();
-        entry.getClass();
-        return new ms6(entry, ps6Var);
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), Integer.MIN_VALUE));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), Integer.MIN_VALUE));
+                return;
+        }
     }
 }

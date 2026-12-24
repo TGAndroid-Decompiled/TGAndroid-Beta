@@ -1,25 +1,55 @@
 package defpackage;
-public final class hp9 extends j26 {
-    public final k26 e;
 
-    public hp9(k26 k26Var) {
-        this.e = k26Var;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.AttributeSet;
+import android.view.ViewGroup;
+public class hp9 extends ViewGroup.MarginLayoutParams {
+    public vp9 a;
+    public final Rect b;
+    public boolean c;
+    public boolean d;
+
+    public hp9(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof hs2;
-        k26 k26Var = this.e;
-        if (z) {
-            k26Var.resumeWith(jcf.a(((hs2) v).a));
-        } else {
-            k26Var.resumeWith(ltd.a(v));
+    public final int a() {
+        vp9 vp9Var = this.a;
+        if (vp9Var == null) {
+            return -1;
         }
+        return vp9Var.c();
+    }
+
+    public hp9(int i, int i2) {
+        super(i, i2);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public hp9(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        super(marginLayoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public hp9(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public hp9(hp9 hp9Var) {
+        super((ViewGroup.LayoutParams) hp9Var);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 }

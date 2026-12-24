@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class qw7 implements View.OnAttachStateChangeListener {
-    public final pw7 a;
-    public final int b;
-    public final xw7 c;
+import java.io.FileOutputStream;
+public final class qw7 extends y13 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final nu7 d;
+    public int e;
 
-    public qw7(xw7 xw7Var, pw7 pw7Var, int i) {
-        this.c = xw7Var;
-        this.a = pw7Var;
-        this.b = i;
+    public qw7(nu7 nu7Var, x13 x13Var) {
+        super(x13Var);
+        this.d = nu7Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.i(null, this);
     }
 }

@@ -1,11 +1,6 @@
 package defpackage;
-public final class ve3 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
+public interface ve3 {
+    void a();
 
-    public final synchronized void a() {
-        this.d++;
-    }
+    void c();
 }

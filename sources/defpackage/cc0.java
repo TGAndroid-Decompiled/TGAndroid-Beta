@@ -1,66 +1,44 @@
 package defpackage;
+public final class cc0 extends u43 {
+    public final dc0 a;
+    public final String b;
+    public final String c;
+    public final long d;
 
-import android.util.Base64;
-import java.util.Arrays;
-public final class cc0 {
-    public final String a;
-    public final byte[] b;
-    public final fx8 c;
-
-    public cc0(String str, byte[] bArr, fx8 fx8Var) {
-        this.a = str;
-        this.b = bArr;
-        this.c = fx8Var;
-    }
-
-    public static b57 a() {
-        b57 b57Var = new b57((byte) 8);
-        b57Var.d = fx8.a;
-        return b57Var;
-    }
-
-    public final cc0 b(fx8 fx8Var) {
-        b57 a = a();
-        a.o0(this.a);
-        if (fx8Var != null) {
-            a.d = fx8Var;
-            a.c = this.b;
-            return a.l();
-        }
-        hed.e("Null priority");
-        return null;
+    public cc0(dc0 dc0Var, String str, String str2, long j) {
+        this.a = dc0Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof cc0) {
-            cc0 cc0Var = (cc0) obj;
-            if (this.a.equals(cc0Var.a) && Arrays.equals(this.b, cc0Var.b) && this.c.equals(cc0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof u43) {
+                cc0 cc0Var = (cc0) ((u43) obj);
+                if (this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b) && this.c.equals(cc0Var.c) && this.d == cc0Var.d) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+        long j = this.d;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        String encodeToString;
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            encodeToString = "";
-        } else {
-            encodeToString = Base64.encodeToString(bArr, 2);
-        }
-        StringBuilder sb = new StringBuilder("TransportContext(");
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
         sb.append(this.a);
-        sb.append(", ");
+        sb.append(", parameterKey=");
+        sb.append(this.b);
+        sb.append(", parameterValue=");
         sb.append(this.c);
-        sb.append(", ");
-        return o40.l(sb, encodeToString, ")");
+        sb.append(", templateVersion=");
+        return yz6.p(sb, this.d, "}");
     }
 }

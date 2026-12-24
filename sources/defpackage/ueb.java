@@ -1,51 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-public final class ueb extends mf0 implements tw7 {
-    public final int H;
-    public int I;
-    public String J;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ueb extends ok9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public ueb(Context context, int i) {
-        super(context);
-        this.J = "tg_placeholders_android";
-        this.H = i;
+    static {
+        String str = ayc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == xw7.A0) {
-            if (this.J.equals((String) objArr[0])) {
-                v();
-            }
+    public ueb(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        xw7.f(this.H).b(this, xw7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        xw7.f(this.H).n(this, xw7.A0);
-    }
-
-    public void setStickerNum(int i) {
-        if (this.I != i) {
-            this.I = i;
-            v();
+        alf.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
         }
+        alf.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
     }
 
-    public void setStickerPackName(String str) {
-        this.J = str;
+    @Override
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
+        }
+        return false;
     }
 
-    public final void v() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ueb.v():void");
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ok9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ueb)) {
+            return false;
+        }
+        ueb uebVar = (ueb) obj;
+        if (this.b != uebVar.b || this.c != uebVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public ueb(int i) {
+        alf.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

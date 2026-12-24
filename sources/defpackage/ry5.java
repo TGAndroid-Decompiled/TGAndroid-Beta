@@ -1,58 +1,42 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class ry5 {
-    public static final tc a = new tc((byte) 1);
+import android.graphics.Bitmap;
+import android.os.Build;
+public final class ry5 implements e25 {
+    public final sy5 a;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
+    public ry5(sy5 sy5Var) {
+        this.a = sy5Var;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
+    @Override
+    public final void g(Throwable th) {
+        this.a.d.a(xe4.a(2000, th));
     }
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        tw2 tw2Var = new tw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        tc tcVar = a;
-        task.continueWithTask(tcVar, tw2Var);
-        task2.continueWithTask(tcVar, tw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
+    @Override
+    public final void onSuccess(Object obj) {
+        ix4 ix4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        hx4 hx4Var = new hx4();
+        hx4Var.A = bitmap.getHeight();
+        hx4Var.z = bitmap.getWidth();
+        hx4Var.s = zt7.n("image/raw");
+        hx4Var.K = tq2.i;
+        ix4 ix4Var2 = new ix4(hx4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            hx4 a = ix4Var2.a();
+            a.s = zt7.n("image/jpeg_r");
+            ix4Var = new ix4(a);
+        } else {
+            ix4Var = ix4Var2;
         }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(ho4.x("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, ry5.class.getName());
-        throw runtimeException;
+        try {
+            this.a.d.g(2, ix4Var2);
+            this.a.f.submit(new qn4(this, bitmap, ix4Var, (byte) 25));
+        } catch (RuntimeException e) {
+            this.a.d.a(xe4.a(1000, e));
+        }
     }
 }

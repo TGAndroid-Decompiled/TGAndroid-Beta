@@ -1,8 +1,13 @@
 package defpackage;
+public final class zl extends c2 implements i23 {
+    private volatile Object _preHandler;
 
-import java.util.ArrayList;
-public final class zl {
-    public String a;
-    public ArrayList b;
-    public StringBuilder c;
+    public zl() {
+        super(nu7.a);
+        this._preHandler = this;
+    }
+
+    public final void d(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl.d(java.lang.Throwable):void");
+    }
 }

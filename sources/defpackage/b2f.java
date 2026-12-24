@@ -1,17 +1,12 @@
 package defpackage;
-public final class b2f implements m08 {
-    public static final b2f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class b2f {
+    public static zo6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new zo6(new cp6(gk0.j(configuration)));
         }
-        throw new ClassCastException();
+        return zo6.a(configuration.locale);
     }
 }

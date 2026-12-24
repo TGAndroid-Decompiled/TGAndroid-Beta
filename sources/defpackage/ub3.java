@@ -1,90 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Date;
-public final class ub3 extends FrameLayout {
-    public final xxa a;
-    public long b;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ub3 {
+    public final SharedPreferences a;
+    public final hr4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public ub3(Context context, k0c k0cVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        xxa xxaVar = new xxa(context);
-        xxaVar.setTextSize(16);
-        r1c.W(xxaVar, p0c.d5, k0cVar);
-        if (wi6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        xxaVar.setGravity(i);
-        addView(xxaVar);
-        xxa xxaVar2 = new xxa(context);
-        this.a = xxaVar2;
-        xxaVar2.setTextSize(16);
-        r1c.W(xxaVar2, p0c.F6, k0cVar);
-        if (wi6.a0) {
-            i2 = 3;
-        } else {
-            i2 = 5;
-        }
-        xxaVar2.setGravity(i2);
-        addView(xxaVar2);
-        xxaVar.l(wi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
-        boolean z = wi6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i4 = i3 | 16;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 21.0f;
-        }
-        if (z) {
-            f2 = 21.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        xxaVar.setLayoutParams(o6f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = wi6.a0;
-        int i5 = (z2 ? 3 : 5) | 16;
-        if (z2) {
-            f3 = 21.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        if (z2) {
-            f4 = 0.0f;
-        } else {
-            f4 = 21.0f;
-        }
-        xxaVar2.setLayoutParams(o6f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
-        r1c.h(p0c.b5, k0cVar, this);
+    public ub3(defpackage.hr4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ub3.<init>(hr4):void");
     }
 
-    public long getSelectedTime() {
-        return this.b;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
-    }
-
-    public void setDate(long j) {
-        this.b = j;
-        Date date = new Date(j);
-        this.a.l(wi6.a0("formatDateAtTime", null, 2131742157, wi6.D0().p0().format(date), wi6.D0().o0().format(date)), false);
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
+        }
+        if (z) {
+            str = "ENABLED";
+        } else {
+            str = "DISABLED";
+        }
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
+        } else {
+            str2 = "API";
+        }
+        String j = y50.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

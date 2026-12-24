@@ -1,18 +1,24 @@
 package defpackage;
-public final class ced {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
+public final class ced implements Runnable {
+    public final byte a;
+    public final ded b;
 
-    public final defpackage.b73 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ced.a():b73");
+    public ced(ded dedVar, byte b) {
+        this.a = b;
+        this.b = dedVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ded dedVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new ced(dedVar, (byte) 1));
+                return;
+            default:
+                dedVar.a();
+                return;
+        }
     }
 }

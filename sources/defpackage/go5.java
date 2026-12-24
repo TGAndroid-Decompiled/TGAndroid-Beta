@@ -1,94 +1,211 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-public final class go5 extends ho5 {
-    public static final go5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final is4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final fn4 n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public abstract class go5 extends FrameLayout implements e8c {
+    public p5b a;
+    public p5b b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public Paint r;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new go5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    public final void a(int i, int i2) {
+        p5b p5bVar = this.a;
+        n9c.q(p5bVar);
+        ImageView imageView = this.c;
+        n9c.q(imageView);
+        p5bVar.setTextColor(i2);
+        p5bVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
     }
 
-    public go5(String str, List list, List list2, List list3, List list4, List list5, List list6, is4 is4Var, List list7, boolean z, Map map, List list8, fn4 fn4Var) {
-        super(str, list, z);
-        List list9;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((fo5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = is4Var;
-        if (list7 != null) {
-            list9 = DesugarCollections.unmodifiableList(list7);
-        } else {
-            list9 = null;
-        }
-        this.k = list9;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = fn4Var;
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        p5b p5bVar = this.b;
+        p5bVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        p5bVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, cn.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
     }
 
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((eo5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
+    public p5b getTextView() {
+        return this.a;
     }
 
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    xob xobVar = (xob) list2.get(i3);
-                    if (xobVar.b == i && xobVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-        return arrayList;
+    public ImageView getValueImageView() {
+        return this.d;
+    }
+
+    public p5b getValueTextView() {
+        return this.b;
     }
 
     @Override
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new go5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        int i;
+        ImageView imageView = this.c;
+        if (this.f) {
+            float f2 = 20.0f;
+            if (xo6.a0) {
+                M = 0.0f;
+            } else {
+                if (imageView.getVisibility() == 0) {
+                    f = 68.0f;
+                } else {
+                    f = 20.0f;
+                }
+                M = cn.M(f);
+            }
+            float f3 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (xo6.a0) {
+                if (imageView.getVisibility() == 0) {
+                    f2 = 68.0f;
+                }
+                i = cn.M(f2);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        if (!TextUtils.isEmpty(text)) {
+            CharSequence text2 = this.b.getText();
+            if (!TextUtils.isEmpty(text2)) {
+                accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
+                return;
+            }
+            accessibilityNodeInfo.setText(text);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        float f;
+        int M;
+        int measuredWidth;
+        int measuredWidth2;
+        float f2;
+        byte b = this.n;
+        byte b2 = this.e;
+        p5b p5bVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i6 = i4 - i2;
+        int i7 = i3 - i;
+        p5b p5bVar2 = this.b;
+        int textHeight = (i6 - p5bVar2.getTextHeight()) / 2;
+        if (xo6.a0) {
+            i5 = cn.M(b2);
+        } else {
+            i5 = 0;
+        }
+        p5bVar2.layout(i5, textHeight, p5bVar2.getMeasuredWidth() + i5, p5bVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i6 - p5bVar.getTextHeight()) / 2;
+        if (xo6.a0) {
+            int measuredWidth3 = getMeasuredWidth() - p5bVar.getMeasuredWidth();
+            if (imageView2.getVisibility() == 0) {
+                f2 = this.h;
+            } else {
+                f2 = b2;
+            }
+            M = measuredWidth3 - cn.M(f2);
+        } else {
+            if (imageView2.getVisibility() == 0) {
+                f = this.h;
+            } else {
+                f = b2;
+            }
+            M = cn.M(f);
+        }
+        p5bVar.layout(M, textHeight2, p5bVar.getMeasuredWidth() + M, p5bVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M2 = cn.M(5.0f);
+            if (!xo6.a0) {
+                measuredWidth2 = cn.M(b);
+            } else {
+                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - cn.M(b);
+            }
+            imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
+        }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
+            if (xo6.a0) {
+                measuredWidth = cn.M(23.0f);
+            } else {
+                measuredWidth = (i7 - imageView.getMeasuredWidth()) - cn.M(23.0f);
+            }
+            imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
+        }
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = cn.M(48.0f);
+        p5b p5bVar = this.b;
+        byte b = this.e;
+        p5bVar.measure(j19.g(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(20.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - cn.M(b + 71)) - p5bVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(20.0f), 1073741824));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        }
+        setMeasuredDimension(size, cn.M(50.0f) + (this.f ? 1 : 0));
+    }
+
+    public void setOffsetFromImage(int i) {
+        this.h = i;
+    }
+
+    public void setTextColor(int i) {
+        p5b p5bVar = this.a;
+        n9c.q(p5bVar);
+        p5bVar.setTextColor(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.r.setColor(l8c.v0(null, l8c.Pg, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

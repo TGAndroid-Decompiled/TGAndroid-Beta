@@ -1,68 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class ol extends ClickableSpan {
-    public final byte a;
+import java.util.ArrayList;
+public final class ol {
+    public volatile Object a;
     public final Object b;
-    public final Object c;
-    public final Object d;
+    public volatile Object c;
 
-    public ol(de[] deVarArr, Context context, String str) {
-        this.a = (byte) 2;
-        this.b = deVarArr;
-        this.d = context;
-        this.c = str;
+    public ol(qa8 qa8Var) {
+        Object obj = new Object();
+        ho2 ho2Var = new ho2((byte) 29);
+        this.c = obj;
+        this.b = new ArrayList();
+        this.a = ho2Var;
+        qa8Var.a(new wh(this));
     }
 
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                gj0 gj0Var = (gj0) this.b;
-                if (gj0Var != null) {
-                    gj0Var.run();
-                }
-                s11.u(a.b, (String) this.c);
-                return;
-            case 1:
-                ((up5) this.b).a((ay) this.c, (dyb) this.d);
-                return;
-            default:
-                de deVar = ((de[]) this.b)[0];
-                if (deVar != null) {
-                    deVar.dismiss();
-                }
-                s11.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                return;
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            o9e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
         }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setColor(p0c.u0(p0c.Rc, (k0c) this.d));
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-            default:
-                super.updateDrawState(textPaint);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-        }
-    }
-
-    public ol(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
+    public ol(Object obj) {
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
     }
 }

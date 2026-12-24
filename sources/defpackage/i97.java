@@ -1,15 +1,16 @@
 package defpackage;
+public final class i97 {
+    public final o87 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public interface i97 {
-    void E(int i, int i2, CharSequence charSequence, boolean z);
-
-    void I(String str);
-
-    void k(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    Paint.FontMetricsInt r();
-
-    void z(TLRPC.TL_document tL_document, String str, Object obj);
+    public i97(o87 o87Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = o87Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+    }
 }

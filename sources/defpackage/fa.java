@@ -17,14 +17,14 @@ public final class fa {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final p07[] c;
+    public final s67[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final ga[] g;
 
     static {
-        String str = spc.a;
+        String str = ayc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -39,32 +39,32 @@ public final class fa {
         s = "b";
     }
 
-    public fa(int i2, int[] iArr, p07[] p07VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
+    public fa(int i2, int[] iArr, s67[] s67VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
         boolean z;
         Uri uri;
         int i3 = 0;
-        if (iArr.length == p07VarArr.length) {
+        if (iArr.length == s67VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        vaf.f(z);
-        vaf.f(iArr.length == gaVarArr.length);
+        alf.f(z);
+        alf.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = p07VarArr;
+        this.c = s67VarArr;
         this.e = jArr;
-        this.b = new Uri[p07VarArr.length];
+        this.b = new Uri[s67VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 < uriArr.length) {
-                p07 p07Var = p07VarArr[i3];
-                if (p07Var == null) {
+                s67 s67Var = s67VarArr[i3];
+                if (s67Var == null) {
                     uri = null;
                 } else {
-                    k07 k07Var = p07Var.b;
-                    k07Var.getClass();
-                    uri = k07Var.a;
+                    n67 n67Var = s67Var.b;
+                    n67Var.getClass();
+                    uri = n67Var.a;
                 }
                 uriArr[i3] = uri;
                 i3++;

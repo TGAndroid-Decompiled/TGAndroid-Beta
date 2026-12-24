@@ -1,40 +1,73 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
-public final class rk4 implements lqa {
-    public final sk4 a;
+import java.io.OutputStreamWriter;
+public final class rk4 implements Runnable {
+    public final byte a;
+    public final Throwable b;
 
-    public rk4(sk4 sk4Var) {
-        this.a = sk4Var;
+    public rk4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, fc7 fc7Var) {
-        vk4 vk4Var = this.a.w;
-        SpannableStringBuilder[] spannableStringBuilderArr = vk4.t0;
-        ly3.E0(vk4Var.M, fc7Var, vk4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.w.p0.m();
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        vk4 vk4Var = this.a.w;
-        if (z) {
-            ry0 j = vu8.j(vk4Var.L, false, 1, null);
-            j.O = str;
-            j.P = false;
-            ii iiVar = new ii(this, str, (byte) 5);
-            j.L = new CharSequence[]{wi6.M0(2131747410, null), wi6.M0(2131751723, null)};
-            j.K = iiVar;
-            vk4Var.M.showDialog(j);
-            return;
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    OutputStreamWriter outputStreamWriter = tk4.j().a;
+                    outputStreamWriter.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        OutputStreamWriter outputStreamWriter2 = tk4.j().a;
+                        outputStreamWriter2.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
+                    }
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        OutputStreamWriter outputStreamWriter3 = tk4.j().a;
+                        outputStreamWriter3.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            OutputStreamWriter outputStreamWriter4 = tk4.j().a;
+                            outputStreamWriter4.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
+                    }
+                    tk4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+            default:
+                try {
+                    OutputStreamWriter outputStreamWriter5 = tk4.j().a;
+                    outputStreamWriter5.write(tk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        OutputStreamWriter outputStreamWriter6 = tk4.j().a;
+                        outputStreamWriter6.write(tk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        OutputStreamWriter outputStreamWriter7 = tk4.j().a;
+                        outputStreamWriter7.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            OutputStreamWriter outputStreamWriter8 = tk4.j().a;
+                            outputStreamWriter8.write(tk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    tk4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = g41.a;
+                return;
         }
-        SpannableStringBuilder[] spannableStringBuilderArr = vk4.t0;
-        vk4Var.g(str);
     }
 }

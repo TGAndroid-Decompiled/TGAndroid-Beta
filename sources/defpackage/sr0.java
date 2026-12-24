@@ -1,3 +1,7 @@
 package defpackage;
-public interface sr0 {
+
+import org.telegram.tgnet.TLRPC;
+public final class sr0 {
+    public TLRPC.User a;
+    public boolean b;
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface ff4 {
-    void a();
+public abstract class ff4 extends ni0 {
 }

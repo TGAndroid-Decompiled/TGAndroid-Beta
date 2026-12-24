@@ -1,51 +1,36 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class ev9 extends wu9 {
-    public final Paint Z;
-
-    public ev9(aw9 aw9Var, Rect rect, int i) {
-        super(aw9Var, rect, i);
-        this.Z = new Paint(1);
-    }
-
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return bm.M(12.0f) + rect.top + rect.bottom;
-    }
-
-    @Override
-    public final int L() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        aw9 aw9Var = this.a;
-        int i2 = aw9Var.C;
-        int i3 = aw9Var.S;
-        int i4 = i2 + i3 + aw9Var.T;
-        Rect rect = this.b;
-        int i5 = rect.left;
-        int i6 = (i4 - i5) - rect.right;
-        int i7 = i6 / 2;
-        float f = (((i6 - i7) / 2.0f) - i3) + i5;
-        float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        if (aw9Var.D()) {
-            i = p0c.fl;
-        } else {
-            i = p0c.el;
+public final class ev9 extends b4 {
+    public final boolean m(dl6 dl6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (dl6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(dl6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            y3 y3Var = new y3(this, dl6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    dl6Var.b(y3Var, kv3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
         }
-        int u0 = p0c.u0(i, aw9Var.D);
-        Paint paint = this.Z;
-        paint.setColor(u0);
-        RectF rectF = bm.P;
-        rectF.set(f, M, i7 + f, bm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), paint);
+        if (obj instanceof u3) {
+            dl6Var.cancel(((u3) obj).a);
+        }
+        return false;
     }
 }

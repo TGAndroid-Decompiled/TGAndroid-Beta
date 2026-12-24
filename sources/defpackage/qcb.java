@@ -1,7 +1,24 @@
 package defpackage;
-public final class qcb extends qe3 {
+
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class qcb extends ClickableSpan {
+    public final long a;
+    public final meb b;
+
+    public qcb(meb mebVar, long j) {
+        this.b = mebVar;
+        this.a = j;
+    }
+
     @Override
-    public final long K(long j, long j2, long j3) {
-        return j;
+    public final void onClick(View view) {
+        this.b.Y1(this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

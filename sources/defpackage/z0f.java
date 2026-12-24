@@ -1,5 +1,6 @@
 package defpackage;
+public interface z0f {
+    j3f zzb(Class cls);
 
-import android.os.IInterface;
-public interface z0f extends IInterface {
+    boolean zzc(Class cls);
 }

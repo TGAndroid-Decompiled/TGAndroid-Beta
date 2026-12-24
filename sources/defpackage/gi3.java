@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class gi3 extends ReplacementSpan {
-    public final int a;
+import java.math.BigInteger;
+public final class gi3 implements iha {
+    public final hi3 a;
 
-    public gi3(int i) {
-        this.a = i;
+    public gi3(hi3 hi3Var) {
+        this.a = hi3Var;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
-        }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final hha f(long j) {
+        hi3 hi3Var = this.a;
+        long j2 = hi3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((hi3Var.d.i * j) / 1000000);
+        long j3 = hi3Var.c;
+        kha khaVar = new kha(j, ayc.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(hi3Var.f)).longValue() + j2) - 30000, hi3Var.b, j3 - 1));
+        return new hha(khaVar, khaVar);
+    }
+
+    @Override
+    public final long h() {
+        hi3 hi3Var = this.a;
+        return (hi3Var.f * 1000000) / hi3Var.d.i;
     }
 }

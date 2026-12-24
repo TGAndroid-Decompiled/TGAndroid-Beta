@@ -1,36 +1,17 @@
 package defpackage;
+public final class p8f implements y68 {
+    public static final p8f a = new Object();
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public abstract class p8f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((xec) obj).a.g.t;
-            if (yn7.m(str2)) {
-                return "video/mp4";
-            }
-            if (yn7.i(str2)) {
-                z = true;
-            } else if (yn7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (z) {
-            return "audio/mp4";
-        }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
+        throw new ClassCastException();
     }
 }

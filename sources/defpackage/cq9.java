@@ -1,10 +1,10 @@
 package defpackage;
-public interface cq9 {
-    boolean a(int i, int i2);
 
-    void b();
+import java.io.Serializable;
+public final class cq9 implements Serializable {
+    public boolean a;
 
-    wq9 getCaptionEditText();
-
-    vl0 getRow();
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

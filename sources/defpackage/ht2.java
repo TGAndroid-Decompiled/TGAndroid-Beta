@@ -1,89 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public final class ht2 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public int d;
-    public int e;
-    public final ArrayList c = new ArrayList();
-    public boolean f = false;
-    public final gn g = new gn(new pe2(this, (byte) 14), 420, a73.h);
-    public int h = 255;
+import android.os.Bundle;
+public final class ht2 implements Runnable {
+    public final byte a;
+    public final qt2 b;
 
-    public ht2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
+    public ht2(qt2 qt2Var, byte b) {
+        this.a = b;
+        this.b = qt2Var;
     }
 
-    public final void a(int i, int i2) {
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final void b(boolean z) {
-        if (this.f == z) {
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qt2 qt2Var = this.b;
+        switch (b) {
+            case 0:
+                qt2Var.t1.d.i3.g1(1, qt2Var.N1.b);
+                qt2Var.k1.a(false, true);
+                qt2Var.s0 = true;
+                oz4 oz4Var = qt2Var.w1;
+                cn.x1(oz4Var.r);
+                oz4Var.r.clearFocus();
+                return;
+            case 1:
+                qt2Var.v1.d.i3.g1(1, qt2Var.N1.b);
+                qt2Var.l1.a(false, true);
+                qt2Var.s0 = true;
+                oz4 oz4Var2 = qt2Var.x1;
+                cn.x1(oz4Var2.r);
+                oz4Var2.r.clearFocus();
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", qt2Var.n1);
+                qt2Var.s1.presentFragment(new qs2(bundle));
+                qt2Var.dismiss();
+                return;
         }
-        this.f = z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
-        }
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float e = this.g.e(this.f);
-        int i = this.h;
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        if (e > 0.0f) {
-            Drawable drawable2 = this.b;
-            drawable2.setAlpha((int) (this.h * e));
-            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
-            float V1 = bm.V1(0.5f, 1.0f, e);
-            canvas.save();
-            canvas.scale(V1, V1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            drawable2.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
     }
 }

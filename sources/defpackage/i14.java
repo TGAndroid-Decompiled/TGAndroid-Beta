@@ -1,32 +1,64 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class i14 implements Runnable {
-    public final byte a;
-    public final j14 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class i14 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public i14(j14 j14Var, byte b) {
-        this.a = b;
-        this.b = j14Var;
+    public i14(Context context) {
+        super(context);
+        int i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        n9c.X(editTextBoldCursor, l8c.A6, null);
+        n9c.D(editTextBoldCursor, l8c.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        if (xo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
+        addView(editTextBoldCursor, mgf.d(-1, -1.0f, (xo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
+    }
+
+    public String getText() {
+        return this.a.getText().toString();
+    }
+
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j14 j14Var = this.b;
-        switch (b) {
-            case 0:
-                j14Var.f.dismiss();
-                return;
-            default:
-                l14 l14Var = j14Var.f;
-                l14Var.dismiss();
-                e eVar = l14Var.i1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    m0c.x(null, 2131754428, j41.b0(eVar), null);
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
     }
 }

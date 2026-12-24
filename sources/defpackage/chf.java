@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class chf {
-    public final ne4 a;
-    public final AtomicLong b;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class chf {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        ime.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(oef.e(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
+    }
 
-    public chf(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new n65(context, ne4.o, new xwb("mlkit:vision"), m65.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new n65(context, ne4.o, new xwb("mlkit:natural_language"), m65.c);
-                return;
+    public static AbstractList b(List list, m15 m15Var) {
+        if (list instanceof RandomAccess) {
+            return new ml6(list, m15Var);
         }
+        return new nl6(list, m15Var);
     }
 }

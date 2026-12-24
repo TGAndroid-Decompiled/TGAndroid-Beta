@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class x6b implements Runnable {
-    public final byte a;
-    public final a7b b;
+import j$.util.Objects;
+import java.util.Locale;
+public final class x6b {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public x6b(a7b a7bVar, byte b) {
-        this.a = b;
-        this.b = a7bVar;
+    public x6b(long j, int i, long j2) {
+        boolean z;
+        if (j < j2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.f(z);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        a7b a7bVar = this.b;
-        switch (b) {
-            case 0:
-                a7bVar.invalidate();
-                bm.g3(new x6b(a7bVar, (byte) 1));
-                return;
-            default:
-                z6b z6bVar = a7bVar.e;
-                if (z6bVar != null) {
-                    a7bVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((oz8) z6bVar).b;
-                    RectF rectF = ProfileActivity.g7;
-                    profileActivity.r.setTranslationX(profileActivity.m2(profileActivity.I6, profileActivity.K6));
-                    profileActivity.r.setTranslationY(profileActivity.n2(profileActivity.L6));
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && x6b.class == obj.getClass()) {
+            x6b x6bVar = (x6b) obj;
+            if (this.a == x6bVar.a && this.b == x6bVar.b && this.c == x6bVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        String str = ayc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = j19.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

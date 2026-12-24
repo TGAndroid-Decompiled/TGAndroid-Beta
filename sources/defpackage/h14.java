@@ -1,382 +1,221 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-public final class h14 extends FrameLayout {
-    public final ud6 a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final cv8 e;
-    public final t7 f;
-    public final boolean h;
-    public final vv0 n;
-    public TLRPC.TL_messages_stickerSet r;
-    public boolean s;
-    public float w;
-    public ValueAnimator x;
-    public final l14 y;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.TextPaint;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class h14 extends EditTextBoldCursor {
+    public final Canvas Q1;
+    public final TextPaint R1;
+    public final Paint S1;
+    public Bitmap T1;
+    public boolean U1;
+    public int V1;
+    public float W1;
+    public int X1;
+    public final h23 Y1;
+    public RectF[] Z1;
+    public RectF a2;
+    public boolean b2;
+    public float c2;
+    public boolean d2;
+    public int[] e2;
+    public long f2;
+    public int g2;
+    public Paint h2;
+    private final Path i2;
+    public final RectF j2;
+    public final RectF k2;
 
-    public h14(l14 l14Var, Context context, boolean z) {
+    public h14(Context context) {
         super(context);
-        float f;
-        float f2;
-        float f3;
-        this.y = l14Var;
-        this.n = new vv0(this, (byte) 4);
-        this.s = false;
-        this.w = 0.0f;
-        this.h = z;
-        if (!z) {
-            Pattern pattern = l14.L1;
-            float f4 = 8.0f;
-            if (!znc.h(l14Var.a).p()) {
-                f3 = 16.0f;
-                f2 = 28.0f;
-                cv8 cv8Var = new cv8(bm.M(4.0f), l14Var.H0, context, false);
-                this.e = cv8Var;
-                cv8Var.b(wi6.M0(2131743353, null), new View.OnClickListener(this) {
-                    public final h14 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        h14 h14Var = this.b;
-                        switch (b) {
-                            case 0:
-                                l14 l14Var2 = h14Var.y;
-                                l14Var2.G1 = SystemClock.elapsedRealtime();
-                                l14Var2.D0();
-                                return;
-                            case 1:
-                                l14.A0(h14Var.n, h14Var.r, true, null, null);
-                                h14Var.a(true, true);
-                                return;
-                            case 2:
-                                vv0 vv0Var = h14Var.n;
-                                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = h14Var.r;
-                                nz3 nz3Var = new nz3(h14Var, (byte) 3);
-                                Pattern pattern2 = l14.L1;
-                                if (vv0Var != null && tL_messages_stickerSet != null && vv0Var.getFragmentView() != null) {
-                                    uz6.e0(vv0Var.getCurrentAccount()).k2(vv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, vv0Var, null, true, true, nz3Var, true);
-                                }
-                                h14Var.a(false, true);
-                                return;
-                            default:
-                                h14Var.f.U(null, null);
-                                return;
-                        }
-                    }
-                }, false);
-                cv8Var.setIcon(2131624314);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) cv8Var.getIconView().getLayoutParams();
-                marginLayoutParams.leftMargin = bm.M(1.0f);
-                marginLayoutParams.topMargin = bm.M(1.0f);
-                int M = bm.M(20.0f);
-                marginLayoutParams.height = M;
-                marginLayoutParams.width = M;
-                ((ViewGroup.MarginLayoutParams) cv8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
-                cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                addView(cv8Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-                cv8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824));
-                f4 = (bm.M(16.0f) + cv8Var.getMeasuredWidth()) / bm.p;
-            } else {
-                f2 = 28.0f;
-                f3 = 16.0f;
-            }
-            float f5 = f4;
-            TextView textView = new TextView(context);
-            this.c = textView;
-            textView.setTypeface(bm.o());
-            r1c.X(textView, p0c.Bi, l14Var.H0);
-            int i = p0c.xi;
-            tx9 e = g0c.e(p0c.u0(i, l14Var.H0), 14.0f);
-            n1c M2 = r1c.M(i);
-            n1c e2 = r1c.e(i);
-            k0c k0cVar = l14Var.H0;
-            textView.setBackground(e);
-            r1c.j(textView, e, M2, e2, k0cVar);
-            textView.setText(wi6.M0(2131754479, null));
-            textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-            textView.setGravity(17);
-            textView.setOnClickListener(new View.OnClickListener(this) {
-                public final h14 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    h14 h14Var = this.b;
-                    switch (b) {
-                        case 0:
-                            l14 l14Var2 = h14Var.y;
-                            l14Var2.G1 = SystemClock.elapsedRealtime();
-                            l14Var2.D0();
-                            return;
-                        case 1:
-                            l14.A0(h14Var.n, h14Var.r, true, null, null);
-                            h14Var.a(true, true);
-                            return;
-                        case 2:
-                            vv0 vv0Var = h14Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = h14Var.r;
-                            nz3 nz3Var = new nz3(h14Var, (byte) 3);
-                            Pattern pattern2 = l14.L1;
-                            if (vv0Var != null && tL_messages_stickerSet != null && vv0Var.getFragmentView() != null) {
-                                uz6.e0(vv0Var.getCurrentAccount()).k2(vv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, vv0Var, null, true, true, nz3Var, true);
-                            }
-                            h14Var.a(false, true);
-                            return;
-                        default:
-                            h14Var.f.U(null, null);
-                            return;
-                    }
-                }
-            });
-            addView(textView, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), 1073741824));
-            float max = Math.max(f5, (bm.M(f3) + textView.getMeasuredWidth()) / bm.p);
-            TextView textView2 = new TextView(context);
-            this.d = textView2;
-            textView2.setTypeface(bm.o());
-            r1c.X(textView2, i, l14Var.H0);
-            tx9 W = p0c.W(p0c.u0(i, l14Var.H0) & 268435455, 4, 4);
-            n1c g = r1c.g(i, 15);
-            k0c k0cVar2 = l14Var.H0;
-            textView2.setBackground(W);
-            r1c.j(textView2, W, null, g, k0cVar2);
-            textView2.setText(wi6.M0(2131744336, null));
-            textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-            textView2.setGravity(17);
-            textView2.setOnClickListener(new View.OnClickListener(this) {
-                public final h14 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    h14 h14Var = this.b;
-                    switch (b) {
-                        case 0:
-                            l14 l14Var2 = h14Var.y;
-                            l14Var2.G1 = SystemClock.elapsedRealtime();
-                            l14Var2.D0();
-                            return;
-                        case 1:
-                            l14.A0(h14Var.n, h14Var.r, true, null, null);
-                            h14Var.a(true, true);
-                            return;
-                        case 2:
-                            vv0 vv0Var = h14Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = h14Var.r;
-                            nz3 nz3Var = new nz3(h14Var, (byte) 3);
-                            Pattern pattern2 = l14.L1;
-                            if (vv0Var != null && tL_messages_stickerSet != null && vv0Var.getFragmentView() != null) {
-                                uz6.e0(vv0Var.getCurrentAccount()).k2(vv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, vv0Var, null, true, true, nz3Var, true);
-                            }
-                            h14Var.a(false, true);
-                            return;
-                        default:
-                            h14Var.f.U(null, null);
-                            return;
-                    }
-                }
-            });
-            textView2.setClickable(false);
-            addView(textView2, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView2.setScaleX(0.0f);
-            textView2.setScaleY(0.0f);
-            textView2.setAlpha(0.0f);
-            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), 1073741824));
-            f = Math.max(max, (bm.M(f3) + textView2.getMeasuredWidth()) / bm.p);
-        } else {
-            f = 32.0f;
-        }
-        float f6 = f;
-        Pattern pattern2 = l14.L1;
-        ud6 ud6Var = new ud6(context, l14Var.H0);
-        this.a = ud6Var;
-        ud6Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-        ud6Var.setTypeface(bm.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        ud6Var.setEllipsize(truncateAt);
-        ud6Var.setSingleLine(true);
-        ud6Var.setLines(1);
-        r1c.G(ud6Var, p0c.D6, l14Var.H0);
-        r1c.X(ud6Var, p0c.d5, l14Var.H0);
-        if (z) {
-            ud6Var.setTextSize(1, 20.0f);
-            addView(ud6Var, o6f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
-            t7 t7Var = new t7(context, null, 0, p0c.u0(p0c.sj, l14Var.H0), false, l14Var.H0);
-            this.f = t7Var;
-            t7Var.setLongClickEnabled(false);
-            t7Var.setSubMenuOpenSide(2);
-            t7Var.setIcon(2131231252);
-            int i2 = p0c.wj;
-            tx9 d0 = p0c.d0(p0c.u0(i2, l14Var.H0), 1, -1);
-            n1c M3 = r1c.M(i2);
-            k0c k0cVar3 = l14Var.H0;
-            t7Var.setBackground(d0);
-            r1c.j(t7Var, d0, null, M3, k0cVar3);
-            addView(t7Var, o6f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (l14Var.s0 / bm.p), 0.0f));
-            t7Var.e(1, 2131232377, wi6.M0(2131744327, null));
-            t7Var.e(2, 2131232217, wi6.M0(2131751718, null));
-            t7Var.setOnClickListener(new View.OnClickListener(this) {
-                public final h14 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    h14 h14Var = this.b;
-                    switch (b) {
-                        case 0:
-                            l14 l14Var2 = h14Var.y;
-                            l14Var2.G1 = SystemClock.elapsedRealtime();
-                            l14Var2.D0();
-                            return;
-                        case 1:
-                            l14.A0(h14Var.n, h14Var.r, true, null, null);
-                            h14Var.a(true, true);
-                            return;
-                        case 2:
-                            vv0 vv0Var = h14Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = h14Var.r;
-                            nz3 nz3Var = new nz3(h14Var, (byte) 3);
-                            Pattern pattern22 = l14.L1;
-                            if (vv0Var != null && tL_messages_stickerSet != null && vv0Var.getFragmentView() != null) {
-                                uz6.e0(vv0Var.getCurrentAccount()).k2(vv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, vv0Var, null, true, true, nz3Var, true);
-                            }
-                            h14Var.a(false, true);
-                            return;
-                        default:
-                            h14Var.f.U(null, null);
-                            return;
-                    }
-                }
-            });
-            t7Var.setDelegate(new dx3(l14Var, (byte) 4));
-            t7Var.setContentDescription(wi6.M0(2131754834, null));
-            return;
-        }
-        ud6Var.setTextSize(1, 17.0f);
-        addView(ud6Var, o6f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.b = textView3;
-        textView3.setTextSize(1, 13.0f);
-        r1c.X(textView3, p0c.k5, l14Var.H0);
-        textView3.setEllipsize(truncateAt);
-        textView3.setSingleLine(true);
-        textView3.setLines(1);
-        addView(textView3, o6f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+        this.Q1 = new Canvas();
+        TextPaint textPaint = new TextPaint(1);
+        this.R1 = textPaint;
+        this.S1 = new Paint(1);
+        this.Y1 = new h23();
+        this.g2 = Integer.MIN_VALUE;
+        this.i2 = new Path();
+        this.j2 = new RectF();
+        this.k2 = new RectF();
+        this.V1 = 0;
+        setInputType(getInputType() | 655360);
+        this.U1 = true;
+        this.b2 = true;
+        setFrameRoundRadius(cn.M(16.0f));
+        textPaint.setStyle(Paint.Style.FILL_AND_STROKE);
     }
 
-    public final void a(boolean z, boolean z2) {
-        TextView textView;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        if (this.s != z) {
-            this.s = z;
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.x = null;
+    private void setFrameRoundRadius(float f) {
+        if (Math.abs(this.c2 - f) > 0.1f) {
+            this.c2 = f;
+            this.S1.setPathEffect(new CornerPathEffect(f));
+        }
+    }
+
+    public final boolean B(long j) {
+        this.f2 = j;
+        if (this.e2 == null) {
+            return false;
+        }
+        int C = C(j);
+        if (C < 0) {
+            C = -1;
+        } else if (j - this.e2[(C << 2) + 2] < 240) {
+            C = -2;
+        }
+        if (C == this.g2 && C != -2) {
+            return false;
+        }
+        this.g2 = C;
+        invalidate();
+        return true;
+    }
+
+    public final int C(long j) {
+        int i;
+        int i2 = -1;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3;
+            i = i2;
+            i2 = i4;
+            int i5 = i2 << 2;
+            int i6 = i5 + 3;
+            int[] iArr = this.e2;
+            if (i6 >= iArr.length || iArr[i5 + 2] > j) {
+                break;
             }
-            TextView textView2 = this.c;
-            if (textView2 != null && (textView = this.d) != null) {
-                textView2.setClickable(!z);
-                textView.setClickable(z);
-                float f7 = 0.0f;
-                if (z2) {
-                    float f8 = this.w;
-                    if (z) {
-                        f7 = 1.0f;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f8, f7);
-                    this.x = ofFloat;
-                    ofFloat.addUpdateListener(new a02(this, (byte) 23));
-                    this.x.setInterpolator(a73.h);
-                    this.x.setDuration(250L);
-                    this.x.start();
-                    return;
-                }
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.w = f;
-                if (z) {
-                    f2 = 0.0f;
-                } else {
-                    f2 = 1.0f;
-                }
-                textView2.setScaleX(f2);
-                if (z) {
-                    f3 = 0.0f;
-                } else {
-                    f3 = 1.0f;
-                }
-                textView2.setScaleY(f3);
-                if (z) {
-                    f4 = 0.0f;
-                } else {
-                    f4 = 1.0f;
-                }
-                textView2.setAlpha(f4);
-                if (z) {
-                    f5 = 1.0f;
-                } else {
-                    f5 = 0.0f;
-                }
-                textView.setScaleX(f5);
-                if (z) {
-                    f6 = 1.0f;
-                } else {
-                    f6 = 0.0f;
-                }
-                textView.setScaleY(f6);
-                if (z) {
-                    f7 = 1.0f;
-                }
-                textView.setAlpha(f7);
+            i3 = i2 + 1;
+        }
+        return i;
+    }
+
+    public final boolean D(Layout layout, int i, RectF rectF) {
+        int[] iArr = this.e2;
+        int i2 = i << 2;
+        int i3 = iArr[i2];
+        int i4 = iArr[i2 + 1];
+        if (i3 >= 0 && i3 < i4 && i4 <= layout.getText().length()) {
+            this.i2.rewind();
+            layout.getSelectionPath(i3, i4, this.i2);
+            this.i2.computeBounds(rectF, false);
+            if (!rectF.isEmpty()) {
+                Paint.FontMetrics fontMetrics = getPaint().getFontMetrics();
+                float lineBaseline = layout.getLineBaseline(layout.getLineForOffset(i3));
+                float textSize = getTextSize() * 0.14f;
+                rectF.set(rectF.left - textSize, ((fontMetrics.ascent * 0.86f) + lineBaseline) - textSize, rectF.right + textSize, ax2.i(fontMetrics.descent, 0.9f, lineBaseline, textSize));
+                return true;
             }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h14.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if (i != i3) {
+            this.b2 = true;
+            invalidate();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        if (this.h) {
-            f = 42.0f;
-        } else {
-            f = 56.0f;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i > 0 && i2 > 0) {
+            this.U1 = true;
+            this.b2 = true;
+            Bitmap bitmap = this.T1;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            this.T1 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            return;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
+        this.T1 = null;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.U1 = true;
+        this.b2 = true;
+    }
+
+    public void setFrameColor(int i) {
+        int i2 = this.X1;
+        if (i2 == 0 && i != 0) {
+            setPadding(cn.M(19.0f), cn.M(7.0f), cn.M(19.0f), cn.M(7.0f));
+            setCursorColor(-1);
+        } else if (i2 != 0 && i == 0) {
+            setPadding(cn.M(7.0f), cn.M(7.0f), cn.M(7.0f), cn.M(7.0f));
+            setCursorColor(-1);
+        }
+        this.X1 = i;
+        if (i != 0) {
+            float B = cn.B(i);
+            if (B == 0.0f) {
+                B = Color.red(this.X1) / 255.0f;
+            }
+            if (B > 0.87d) {
+                setTextColor(-16777216);
+            } else {
+                setTextColor(-1);
+            }
+            this.b2 = true;
+        }
+        this.U1 = true;
+        invalidate();
+    }
+
+    @Override
+    public void setGravity(int i) {
+        super.setGravity(i);
+        this.U1 = true;
+        this.b2 = true;
+        invalidate();
+    }
+
+    public void setSpokenWords(int[] iArr) {
+        if (this.e2 == iArr) {
+            return;
+        }
+        this.e2 = iArr;
+        this.g2 = Integer.MIN_VALUE;
+        invalidate();
+    }
+
+    public void setStrokeColor(int i) {
+        this.V1 = i;
+        this.U1 = true;
+        invalidate();
+    }
+
+    public void setStrokeWidth(float f) {
+        this.W1 = f;
+        this.U1 = true;
+        invalidate();
+    }
+
+    public void setTallFrame(boolean z) {
+        if (this.d2 == z) {
+            return;
+        }
+        this.d2 = z;
+        this.b2 = true;
+        invalidate();
     }
 }

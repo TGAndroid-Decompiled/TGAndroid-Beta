@@ -1,62 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class mx2 implements Runnable {
-    public final byte a;
-    public final yx2 b;
-    public final HashMap c;
-    public final ArrayList d;
-    public final HashMap e;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class mx2 extends uw2 {
+    public int d;
+    public gt e;
+    public TimeUnit f;
 
-    public mx2(yx2 yx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = yx2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        yx2 yx2Var = this.b;
-        switch (b) {
-            case 0:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.N();
-                yx2Var.getNotificationCenter().k(25, new Object[0]);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
-            case 1:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.N();
-                yx2Var.getNotificationCenter().k(25, new Object[0]);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
-            case 2:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                return;
-            case 3:
-                yx2Var.E(hashMap2, arrayList, hashMap, true);
-                yx2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
-            default:
-                yx2Var.d0 = arrayList;
-                yx2Var.e0 = hashMap2;
-                yx2Var.c0 = hashMap;
-                return;
+    public final nx2 u(ix2 ix2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
         }
+        if (this.f != null) {
+            String s = s();
+            gt gtVar = this.e;
+            if (gtVar == null) {
+                final long j2 = this.d;
+                gtVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            nx2 nx2Var = new nx2(s, gtVar, this.f, this.a);
+            q(ix2Var, nx2Var);
+            return nx2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    public mx2(yx2 yx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = yx2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

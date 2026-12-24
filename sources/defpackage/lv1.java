@@ -1,96 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class lv1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final zv1 c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class lv1 extends yg0 {
+    public final y8b K;
+    private Path L;
+    public final float[] M;
 
-    public lv1(zv1 zv1Var, Context context) {
-        super(context);
-        this.c = zv1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        zv1 zv1Var = this.c;
-        arrayList.add(zv1Var.a2);
-        arrayList.add(zv1Var.B0);
-        arrayList.add(zv1Var.a0);
-        arrayList.add(zv1Var.a4);
-        arrayList.add(zv1Var.Y1);
-        arrayList.add(zv1Var.n3);
-        arrayList.add(zv1Var.b0);
-        arrayList.add(zv1Var.z1);
-        arrayList.add(zv1Var.V);
-        arrayList.add(zv1Var.h2);
-        arrayList.removeAll(Collections.singleton(null));
+    public lv1(Activity activity) {
+        super(activity);
+        this.K = new y8b();
+        this.L = new Path();
+        this.M = new float[8];
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zv1 zv1Var = this.c;
-        zv1Var.Cd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        zv1Var.Cd = false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        zv1 zv1Var = this.c;
-        zv1Var.Cd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
-        }
-        zv1Var.Cd = false;
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.a1;
+            float f = iArr[0];
+            float[] fArr = this.M;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.L.rewind();
+            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.L);
+            int p = or2.p(-1, 82);
+            y8b y8bVar = this.K;
+            y8bVar.h(p);
+            y8bVar.setBounds(0, 0, getWidth(), getHeight());
+            y8bVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 }

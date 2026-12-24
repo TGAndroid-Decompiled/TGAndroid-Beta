@@ -1,68 +1,113 @@
 package defpackage;
-public final class a3b implements Runnable {
-    public final byte a;
-    public final o6b b;
-    public final long c;
 
-    public a3b(o6b o6bVar, long j, byte b) {
-        this.a = b;
-        this.b = o6bVar;
-        this.c = j;
+import android.content.Context;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import java.util.Arrays;
+public final class a3b {
+    public final b3b a;
+
+    public a3b(Context context, ShortcutInfo shortcutInfo) {
+        wn8[] wn8VarArr;
+        String string;
+        ?? obj = new Object();
+        this.a = obj;
+        obj.a = context;
+        obj.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        obj.d = shortcutInfo.getActivity();
+        obj.e = shortcutInfo.getShortLabel();
+        obj.f = shortcutInfo.getLongLabel();
+        obj.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
+        } else {
+            shortcutInfo.isEnabled();
+        }
+        obj.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        jr6 jr6Var = null;
+        if (extras != null && extras.containsKey("extraPersonCount")) {
+            int i = extras.getInt("extraPersonCount");
+            wn8VarArr = new wn8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ?? obj2 = new Object();
+                obj2.a = string2;
+                obj2.b = null;
+                obj2.c = string3;
+                obj2.d = string4;
+                obj2.e = z;
+                obj2.f = z2;
+                wn8VarArr[i2] = obj2;
+                i2 = i3;
+            }
+        } else {
+            wn8VarArr = 0;
+        }
+        obj.i = wn8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        b3b b3bVar = this.a;
+        if (i4 >= 29) {
+            if (shortcutInfo.getLocusId() != null) {
+                LocusId locusId = shortcutInfo.getLocusId();
+                elf.a(locusId, "locusId cannot be null");
+                String id = locusId.getId();
+                if (!TextUtils.isEmpty(id)) {
+                    jr6Var = new jr6(id);
+                } else {
+                    wo6.j("id cannot be empty");
+                    throw null;
+                }
+            }
+        } else {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                jr6Var = new jr6(string);
+            }
+        }
+        b3bVar.k = jr6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        o6b o6bVar = this.b;
-        switch (b) {
-            case 0:
-                o6bVar.Y1(j);
-                return;
-            case 1:
-                o6bVar.Y1(j);
-                return;
-            case 2:
-                y2b y2bVar = o6bVar.v3;
-                o6bVar.D2(1, true, null);
-                if (j > 0) {
-                    bm.r(y2bVar);
-                    bm.g3(y2bVar);
-                    return;
-                }
-                return;
-            case 3:
-                o6bVar.Y1(j);
-                return;
-            case 4:
-                uab uabVar = new uab(o6bVar.getContext(), o6bVar.H0, this.c, 10, null, new qma(o6bVar, new boolean[]{false}, (byte) 25), 0L);
-                uabVar.setOnDismissListener(new h4b(o6bVar, (byte) 0));
-                uabVar.show();
-                return;
-            case 5:
-                o6bVar.Y1(j);
-                return;
-            case 6:
-                o6bVar.U1(j);
-                return;
-            case 7:
-                o6bVar.Y1(j);
-                return;
-            case 8:
-                o6bVar.U1(j);
-                return;
-            case 9:
-                o6bVar.Y1(j);
-                return;
-            case 10:
-                o6bVar.U1(j);
-                return;
-            case 11:
-                o6bVar.Y1(j);
-                return;
-            default:
-                o6bVar.U1(j);
-                return;
+    public final b3b a() {
+        b3b b3bVar = this.a;
+        if (!TextUtils.isEmpty(b3bVar.e)) {
+            Intent[] intentArr = b3bVar.c;
+            if (intentArr != null && intentArr.length != 0) {
+                return b3bVar;
+            }
+            wo6.j("Shortcut must have an intent");
+            return null;
         }
+        wo6.j("Shortcut must have a non-empty label");
+        return null;
     }
 }

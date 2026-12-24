@@ -1,19 +1,37 @@
 package defpackage;
 
-import android.app.Activity;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class pq1 extends l14 {
-    public final qq1 M1;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ProfileActivity;
+public final class pq1 implements ToIntFunction {
+    public final byte a;
+    public final Object b;
 
-    public pq1(qq1 qq1Var, e eVar, Activity activity, k0c k0cVar, ArrayList arrayList) {
-        super(eVar, activity, k0cVar, arrayList);
-        this.M1 = qq1Var;
+    public pq1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.p.x6(false, true, 0.0f);
+    public final int applyAsInt(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+            case 2:
+                return ((SpannableStringBuilder) obj2).getSpanStart((q2a) obj);
+            default:
+                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+        }
     }
 }

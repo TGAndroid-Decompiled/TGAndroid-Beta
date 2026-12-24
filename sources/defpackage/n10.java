@@ -1,47 +1,29 @@
 package defpackage;
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
-public final class n10 {
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class n10 implements View.OnClickListener {
     public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final z00 d;
-    public final boolean e;
-    public final Object f;
+    public final vz0 b;
 
-    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, z00 z00Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = z00Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new m10(onAudioFocusChangeListener, handler);
-            this.f = null;
-            return;
-        }
-        this.b = onAudioFocusChangeListener;
-        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(z00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
+    public n10(vz0 vz0Var, byte b) {
+        this.a = b;
+        this.b = vz0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof n10) {
-                n10 n10Var = (n10) obj;
-                if (this.a == n10Var.a && this.e == n10Var.e && Objects.equals(this.b, n10Var.b) && this.c.equals(n10Var.c) && Objects.equals(this.d, n10Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        vz0 vz0Var = this.b;
+        switch (b) {
+            case 0:
+                vz0Var.run();
+                return;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                vz0Var.run();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

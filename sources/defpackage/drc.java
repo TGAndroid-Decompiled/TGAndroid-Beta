@@ -1,43 +1,25 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
-public final class drc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+import org.telegram.tgnet.TLRPC;
+public final class drc implements fob {
+    public final jrc a;
 
-    public drc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public drc(jrc jrcVar) {
+        this.a = jrcVar;
     }
 
     @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final boolean b() {
+        return this.a.b.a();
     }
 
     @Override
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public final boolean d() {
+        return this.a.b.c();
     }
 
     @Override
-    public final Drawable newDrawable() {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable();
-        return ercVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return ercVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        erc ercVar = new erc();
-        ercVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return ercVar;
+    public final void e(TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

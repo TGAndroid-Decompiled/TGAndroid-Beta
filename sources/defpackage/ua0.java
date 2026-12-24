@@ -1,31 +1,34 @@
 package defpackage;
-public final class ua0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
+public final class ua0 extends uu2 {
+    public final pc0 a;
 
-    public final va0 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new va0(this.a, str, str2, this.d);
+    public ua0(pc0 pc0Var) {
+        tu2 tu2Var = tu2.a;
+        this.a = pc0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof uu2) {
+                if (this.a.equals(((ua0) ((uu2) obj)).a)) {
+                    Object obj2 = tu2.a;
+                    if (obj2.equals(obj2)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.b == null) {
-            sb.append(" version");
-        }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ tu2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + tu2.a + "}";
     }
 }

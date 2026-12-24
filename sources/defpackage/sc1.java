@@ -1,148 +1,166 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public final class sc1 implements Runnable {
-    public final byte a;
-    public final ad1 b;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class sc1 extends ViewGroup {
+    public final rc1 H;
+    public final FrameLayout a;
+    public final r9d b;
+    public final int c;
+    public final int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public volatile long r;
+    public volatile int s;
+    public volatile int w;
+    public volatile boolean x;
+    public final qc1 y;
 
-    public sc1(ad1 ad1Var, byte b) {
-        this.a = b;
-        this.b = ad1Var;
+    public sc1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = cn.M(6.0f);
+        this.d = cn.M(6.0f);
+        this.h = true;
+        this.y = new qc1(this, (byte) 0);
+        this.H = new rc1(this, (byte) 0);
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        frameLayout.setBackgroundColor(-14999773);
+        frameLayout.setOutlineProvider(new co0(this, (byte) 2));
+        frameLayout.setClipToOutline(true);
+        frameLayout.setElevation(cn.M(2.0f));
+        r9d r9dVar = new r9d(launchActivity, false, true, false, false);
+        this.b = r9dVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        p9d p9dVar = r9dVar.d;
+        p9dVar.setScalingType(scalingType);
+        p9dVar.setEnableHardwareScaler(true);
+        p9dVar.setMirror(true);
+        r9dVar.e0 = (byte) 0;
+        View view = r9dVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        frameLayout.addView(r9dVar);
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setScaleX(0.6f);
+        frameLayout.setScaleY(0.6f);
+        frameLayout.setVisibility(4);
+        addView(frameLayout);
+    }
+
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.addExtraLocalSink(this.H);
+        }
+        c();
+    }
+
+    public final void b() {
+        if (!this.e) {
+            return;
+        }
+        this.e = false;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.removeExtraLocalSink(this.H);
+        }
+        cn.r(this.y);
+        this.x = false;
+        this.b.d.e();
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        float f;
+        boolean z3;
+        if (this.e) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && sharedInstance.getVideoState(false) == 2 && !sharedInstance.isScreencast()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (SystemClock.elapsedRealtime() - this.r < 1000) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
+                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+                this.h = isFrontFaceCamera;
+                this.b.d.setMirror(isFrontFaceCamera);
+            }
+            int i = this.s;
+            int i2 = this.w;
+            if (i > 0 && i2 > 0) {
+                f = i / i2;
+            } else {
+                f = 0.0f;
+            }
+            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
+                this.n = f;
+                requestLayout();
+            }
+            if (z && z2) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            FrameLayout frameLayout = this.a;
+            if (this.f == z3) {
+                return;
+            }
+            this.f = z3;
+            frameLayout.animate().cancel();
+            if (z3) {
+                frameLayout.setVisibility(0);
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(m93.h).withEndAction(null).start();
+                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(m93.g).withEndAction(new qc1(this, (byte) 1)).start();
+        }
     }
 
     @Override
-    public final void run() {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        int i6 = (i3 - i) - i5;
+        FrameLayout frameLayout = this.a;
+        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
+        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
+        frameLayout.setPivotY(0.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         float f;
-        int i;
-        int i2;
-        byte b = this.a;
-        ad1 ad1Var = this.b;
-        switch (b) {
-            case 0:
-                ad1Var.t();
-                return;
-            default:
-                boolean z = ad1Var.m0;
-                FrameLayout frameLayout = ad1Var.K;
-                xc1 xc1Var = ad1Var.r;
-                uc1 uc1Var = ad1Var.f;
-                if (ad1Var.p0 != z) {
-                    ad1Var.p0 = z;
-                    ValueAnimator valueAnimator = ad1Var.q0;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        ad1Var.q0 = null;
-                    }
-                    cqc cqcVar = ad1Var.k0;
-                    if (cqcVar != null) {
-                        cqcVar.a(Boolean.valueOf(z));
-                    }
-                    ad1Var.d(z);
-                    if (z) {
-                        wc1 wc1Var = ad1Var.N;
-                        if (wc1Var != null) {
-                            wc1Var.setVisibility(0);
-                        }
-                        xc1Var.setVisibility(0);
-                    } else {
-                        uc1Var.getEditText().scrollBy(0, -uc1Var.getEditText().getScrollY());
-                    }
-                    float f2 = ad1Var.o0;
-                    if (z) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                    ad1Var.q0 = ofFloat;
-                    ofFloat.addUpdateListener(new g0(ad1Var, (byte) 26));
-                    if (!z) {
-                        uc1Var.getEditText().setAllowDrawCursor(false);
-                    }
-                    ad1Var.q0.addListener(new a8((byte) 10, ad1Var, z));
-                    ValueAnimator valueAnimator2 = ad1Var.q0;
-                    if (z) {
-                        valueAnimator2.setInterpolator(kb.w);
-                        ad1Var.q0.setDuration(250L);
-                    } else {
-                        valueAnimator2.setInterpolator(new sb4((byte) 1));
-                        ad1Var.q0.setDuration(420L);
-                    }
-                    ad1Var.q0.start();
-                    zw3 editText = uc1Var.getEditText();
-                    if (editText != null && editText.getLayout() != null) {
-                        ObjectAnimator objectAnimator = ad1Var.g0;
-                        if (objectAnimator != null) {
-                            objectAnimator.cancel();
-                        }
-                        int scrollY = editText.getScrollY();
-                        if (z) {
-                            i = uc1Var.a.length();
-                        } else {
-                            i = 0;
-                        }
-                        uc1Var.setSelection(i);
-                        uc1Var.getEditText().setForceCursorEnd(false);
-                        int lineTop = editText.getLayout().getLineTop(editText.getLineCount());
-                        int height = (editText.getHeight() - editText.getPaddingTop()) - editText.getPaddingBottom();
-                        if (z) {
-                            i2 = lineTop - height;
-                        } else {
-                            i2 = 0;
-                        }
-                        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, i2);
-                        ad1Var.g0 = ofInt;
-                        ofInt.setDuration(360L);
-                        ad1Var.g0.setInterpolator(a73.h);
-                        ad1Var.g0.start();
-                    }
-                    uc1Var.setSuggestionsEnabled(z);
-                    if (!z) {
-                        uc1Var.getEditText().j(false, true);
-                        return;
-                    } else if (hqa.o() >= 1 && !nf6.f()) {
-                        Bitmap bitmap = ad1Var.r0;
-                        if (bitmap == null) {
-                            bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);
-                            ad1Var.r0 = bitmap;
-                        }
-                        ad1Var.y0 = true;
-                        ad1Var.i(bitmap);
-                        ad1Var.y0 = false;
-                        Bitmap bitmap2 = ad1Var.r0;
-                        if (bitmap2 != null && !bitmap2.isRecycled()) {
-                            Bitmap bitmap3 = ad1Var.r0;
-                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                            ad1Var.s0 = new BitmapShader(bitmap3, tileMode, tileMode);
-                            Matrix matrix = ad1Var.t0;
-                            if (matrix == null) {
-                                ad1Var.t0 = new Matrix();
-                            } else {
-                                matrix.reset();
-                            }
-                            ad1Var.s0.setLocalMatrix(ad1Var.t0);
-                            if (ad1Var.u0 == null) {
-                                Paint paint = new Paint(3);
-                                ad1Var.u0 = paint;
-                                paint.setColor(-1);
-                            }
-                            ad1Var.u0.setShader(ad1Var.s0);
-                            return;
-                        }
-                        ad1Var.r0 = null;
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+        float f2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f3 = this.n;
+        if (f3 <= 0.0f) {
+            f3 = 0.75f;
         }
+        float sqrt = (float) Math.sqrt(((0.1f * f) * f2) / f3);
+        float f4 = f3 * sqrt;
+        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f4), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f4 * min)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), 1073741824));
     }
 }

@@ -1,196 +1,170 @@
 package defpackage;
 
-import android.animation.Animator;
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-public final class vl9 extends Drawable implements Animator.AnimatorListener {
-    public final Context a;
-    public ColorFilter b;
-    public Drawable d;
-    public Drawable e;
-    public ValueAnimator f;
-    public boolean r;
-    public int c = 0;
-    public float h = 1.0f;
-    public final ArrayList n = new ArrayList();
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vl9 extends lp9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final bm9 e;
 
-    public vl9(Context context) {
-        this.a = context;
+    public vl9(bm9 bm9Var) {
+        this.e = bm9Var;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == i) {
-            return;
-        }
-        b(this.a.getDrawable(i).mutate(), z);
-        this.c = i;
+    public static ValueAnimator c(float f, float f2, oy2 oy2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
+        duration.addUpdateListener(new f99(oy2Var, (byte) 12));
+        duration.addListener(new j59(runnable, (byte) 7));
+        duration.start();
+        return duration;
     }
 
-    public final void b(Drawable drawable, boolean z) {
-        if (drawable == null) {
-            this.d = null;
-            this.e = null;
-            invalidateSelf();
-            return;
-        }
-        if (getBounds() == null || getBounds().isEmpty()) {
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        float f;
+        bm9 bm9Var = this.e;
+        dk2 dk2Var = bm9Var.d0;
+        boolean z2 = false;
+        if (dk2Var.K0() != 0) {
+            z = true;
+        } else {
             z = false;
         }
-        Drawable drawable2 = this.d;
-        if (drawable == drawable2) {
-            drawable2.setColorFilter(this.b);
-            return;
-        }
-        this.c = 0;
-        this.e = drawable2;
-        this.d = drawable;
-        drawable.setColorFilter(this.b);
-        c(this.d, getBounds());
-        c(this.e, getBounds());
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.f.cancel();
-        }
-        if (!z) {
-            this.h = 1.0f;
-            this.e = null;
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new s39(this, (byte) 12));
-        this.f.addListener(this);
-        this.f.setDuration(150L);
-        this.f.start();
-    }
-
-    public final void c(Drawable drawable, Rect rect) {
-        int height;
-        int intrinsicHeight;
-        int width;
-        int intrinsicWidth;
-        if (drawable == null) {
-            return;
-        }
-        if (this.r) {
-            drawable.setBounds(rect);
-            return;
-        }
-        if (drawable.getIntrinsicHeight() < 0) {
-            height = rect.top;
-            intrinsicHeight = rect.bottom;
-        } else {
-            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
-            intrinsicHeight = drawable.getIntrinsicHeight() + height;
-        }
-        if (drawable.getIntrinsicWidth() < 0) {
-            width = rect.left;
-            intrinsicWidth = rect.right;
-        } else {
-            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
-            intrinsicWidth = drawable.getIntrinsicWidth() + width;
-        }
-        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        if (this.h != 1.0f && this.d != null) {
-            canvas.save();
-            float f = this.h;
-            canvas.scale(f, f, centerX, centerY);
-            this.d.setAlpha((int) (this.h * 255.0f));
-            this.d.draw(canvas);
-            canvas.restore();
-        } else {
-            Drawable drawable = this.d;
-            if (drawable != null) {
-                drawable.setAlpha(255);
-                this.d.draw(canvas);
+        float f2 = 0.0f;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-        }
-        float f2 = this.h;
-        if (f2 != 1.0f && this.e != null) {
-            float f3 = 1.0f - f2;
-            canvas.save();
-            canvas.scale(f3, f3, centerX, centerY);
-            this.e.setAlpha((int) (f3 * 255.0f));
-            this.e.draw(canvas);
-            canvas.restore();
-            return;
-        }
-        Drawable drawable2 = this.e;
-        if (drawable2 != null) {
-            drawable2.setAlpha(255);
-            this.e.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        ArrayList arrayList = this.n;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((View) arrayList.get(i)).invalidate();
+            float f3 = bm9Var.r;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
+            this.c = c(f3, f, new oy2(this) {
+                public final vl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    vl9 vl9Var = this.b;
+                    Float f4 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            bm9 bm9Var2 = vl9Var.e;
+                            Paint paint = bm9Var2.h;
+                            float floatValue = f4.floatValue();
+                            bm9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            bm9Var2.invalidate();
+                            return;
+                        default:
+                            bm9 bm9Var3 = vl9Var.e;
+                            Paint paint2 = bm9Var3.n;
+                            float floatValue2 = f4.floatValue();
+                            bm9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            bm9Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final vl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    vl9 vl9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            vl9Var.c = null;
+                            return;
+                        default:
+                            vl9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.a = z;
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.e = null;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        c(this.d, rect);
-        c(this.e, rect);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b = colorFilter;
-        Drawable drawable = this.d;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
+        if (dk2Var.M0() != bm9Var.e0.b() - 1) {
+            z2 = true;
         }
-        Drawable drawable2 = this.e;
-        if (drawable2 != null) {
-            drawable2.setColorFilter(colorFilter);
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            float f4 = bm9Var.s;
+            if (z2) {
+                f2 = 1.0f;
+            }
+            this.d = c(f4, f2, new oy2(this) {
+                public final vl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    vl9 vl9Var = this.b;
+                    Float f42 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            bm9 bm9Var2 = vl9Var.e;
+                            Paint paint = bm9Var2.h;
+                            float floatValue = f42.floatValue();
+                            bm9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            bm9Var2.invalidate();
+                            return;
+                        default:
+                            bm9 bm9Var3 = vl9Var.e;
+                            Paint paint2 = bm9Var3.n;
+                            float floatValue2 = f42.floatValue();
+                            bm9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            bm9Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final vl9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    vl9 vl9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            vl9Var.c = null;
+                            return;
+                        default:
+                            vl9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.b = z2;
         }
-        invalidateSelf();
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-    }
-
-    @Override
-    public final void setAlpha(int i) {
     }
 }

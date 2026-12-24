@@ -1,17 +1,35 @@
 package defpackage;
-public final class im7 implements Runnable {
+
+import org.telegram.tgnet.RequestDelegate;
+public final class im7 implements RequestDelegate {
     public final byte a;
     public final Object b;
-    public final Object c;
+    public final long c;
+    public final Object d;
 
-    public im7(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public im7(wgb wgbVar, pq7 pq7Var, long j) {
+        this.a = (byte) 18;
+        this.d = wgbVar;
+        this.b = pq7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.im7.run():void");
+    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.im7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public im7(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+    }
+
+    public im7(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
     }
 }

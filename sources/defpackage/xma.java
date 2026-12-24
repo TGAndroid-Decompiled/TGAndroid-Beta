@@ -1,82 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class xma extends xkc {
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public class xma {
+    public static final AtomicLongFieldUpdater b;
+    public static final AtomicLongFieldUpdater c;
+    public static final AtomicIntegerFieldUpdater d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    private volatile int _availablePermits$volatile;
+    public final yd1 a;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
+    private volatile Object tail$volatile;
+
     static {
-        xkc.h(new xkc());
+        Unsafe unsafe = ez.a;
+        f = unsafe.objectFieldOffset(xma.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(xma.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(xma.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(xma.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(xma.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(xma.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    public static ykc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        ykc M = ykc.M(xma.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
+    public xma() {
+        zma zmaVar = new zma(0L, null, 2);
+        this.head$volatile = zmaVar;
+        this.tail$volatile = zmaVar;
+        this._availablePermits$volatile = 1;
+        this.a = new yd1(this, (byte) 2);
     }
 
-    @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = ykcVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        yma ymaVar = (yma) view;
-        int i4 = ykcVar.k;
-        CharSequence charSequence = ykcVar.m;
-        CharSequence charSequence2 = ykcVar.n;
-        CharSequence charSequence3 = ykcVar.o;
-        TextView textView = ymaVar.e;
-        TextView textView2 = ymaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        ymaVar.n = z2;
-        FrameLayout frameLayout = ymaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = bm.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = bm.M(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        ymaVar.b.b(i2, i3);
-        ymaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        ymaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        ymaVar.setValue(charSequence3);
-        ymaVar.updateColors();
+    public final void a(defpackage.vx7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xma.a(vx7):void");
     }
 
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new yma(context, k0cVar);
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xma.b():void");
     }
 }

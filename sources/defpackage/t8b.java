@@ -1,42 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class t8b {
-    public final long a;
-    public final int b;
+import android.graphics.Path;
+import android.text.Layout;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+public class t8b extends Path {
+    public final View a;
+    public final Layout b;
+    public final Stack c;
+    public final List d;
+    public final int e;
+    public final int f;
+    public final ArrayList g;
 
-    public t8b(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public t8b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
+        this.a = view;
+        this.b = layout;
+        this.c = stack;
+        this.d = list;
+        this.e = i;
+        this.f = i2;
+        this.g = arrayList;
     }
 
-    public static t8b a(int i, long j) {
-        return new t8b(j, i);
-    }
-
-    public static t8b b(fc7 fc7Var) {
-        if (fc7Var == null) {
-            return null;
-        }
-        TLRPC.Message message = fc7Var.k;
-        if (message != null && ((message.isThreadMessage || fc7Var.u3()) && fc7Var.k.fwd_from != null)) {
-            return new t8b(fc7Var.d1(), fc7Var.k.fwd_from.saved_from_msg_id);
-        }
-        return new t8b(fc7.E0(fc7Var.k), fc7Var.i1());
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof t8b) {
-            t8b t8bVar = (t8b) obj;
-            if (t8bVar.a == this.a && t8bVar.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    @Override
+    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t8b.addRect(float, float, float, float, android.graphics.Path$Direction):void");
     }
 }

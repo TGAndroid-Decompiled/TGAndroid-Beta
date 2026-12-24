@@ -1,27 +1,31 @@
 package defpackage;
-public final class dr8 extends vs4 {
-    public final x4c f;
 
-    public dr8(y4c y4cVar) {
-        super(y4cVar);
-        this.f = new x4c();
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
+public final class dr8 implements dyc {
+    public final byte a;
+    public final PhotoViewer b;
+
+    public dr8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final v4c f(int i, v4c v4cVar, boolean z) {
-        y4c y4cVar = this.e;
-        v4c f = y4cVar.f(i, v4cVar, z);
-        if (y4cVar.m(f.c, this.f, 0L).a()) {
-            Object obj = v4cVar.a;
-            Object obj2 = v4cVar.b;
-            int i2 = v4cVar.c;
-            long j = v4cVar.d;
-            long j2 = v4cVar.e;
-            ha haVar = ha.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.c1((ClickableSpan) obj, (TextView) obj2);
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.z(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                return;
         }
-        f.f = true;
-        return f;
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class v4f implements m08 {
-    public static final v4f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class v4f implements IInterface {
+    public final IBinder a;
+
+    public v4f(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

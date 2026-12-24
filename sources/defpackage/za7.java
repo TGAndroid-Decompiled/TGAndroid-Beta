@@ -1,42 +1,61 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class za7 extends CharacterStyle {
-    public final byte a;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class za7 implements Parcelable {
+    public static final Parcelable.Creator<za7> CREATOR = new wa7((byte) 2);
+    public final MediaSession.Token b;
+    public yw5 c;
+    public final Object a = new Object();
+    public yzc d = null;
 
-    public za7(ab7 ab7Var) {
-        this.a = (byte) 0;
+    public za7(MediaSession.Token token, pa7 pa7Var) {
+        this.b = token;
+        this.c = pa7Var;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setTypeface(bm.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(p0c.v0(null, p0c.h6, false));
-                textPaint.setAlpha(alpha);
-                return;
-            case 1:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(p0c.N2.getColor());
-                return;
-            case 2:
-                textPaint.setColor(p0c.i2.linkColor);
-                return;
-            case 3:
-                return;
-            default:
-                textPaint.setAlpha(128);
-                return;
+    public final yw5 a() {
+        yw5 yw5Var;
+        synchronized (this.a) {
+            yw5Var = this.c;
+        }
+        return yw5Var;
+    }
+
+    public final void b(yw5 yw5Var) {
+        synchronized (this.a) {
+            this.c = yw5Var;
         }
     }
 
-    public za7(byte b) {
-        this.a = b;
+    public final void c(yzc yzcVar) {
+        synchronized (this.a) {
+            this.d = yzcVar;
+        }
     }
 
-    private final void a(TextPaint textPaint) {
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof za7)) {
+            return false;
+        }
+        return this.b.equals(((za7) obj).b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeParcelable(this.b, i);
     }
 }

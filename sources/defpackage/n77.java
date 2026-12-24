@@ -1,35 +1,102 @@
 package defpackage;
 
-import android.util.Pair;
-public final class n77 implements Runnable {
-    public final byte a;
-    public final p77 b;
-    public final Pair c;
-    public final qh6 d;
-    public final t07 e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class n77 extends c4 {
+    public static final Parcelable.Creator<n77> CREATOR = new z8e((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    public n77(p77 p77Var, Pair pair, qh6 qh6Var, t07 t07Var, byte b) {
-        this.a = b;
-        this.b = p77Var;
-        this.c = pair;
-        this.d = qh6Var;
-        this.e = t07Var;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i != 0) {
+                if (i == 1) {
+                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+                }
+            } else {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
+            }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((z67) obj).e());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", zxd.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof n77) {
+                n77 n77Var = (n77) obj;
+                if (this.a == n77Var.a && TextUtils.equals(this.b, n77Var.b) && tjf.a(this.c, n77Var.c) && tjf.a(this.d, n77Var.d) && this.e == n77Var.e) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t07 t07Var = this.e;
-        qh6 qh6Var = this.d;
-        Pair pair = this.c;
-        p77 p77Var = this.b;
-        switch (b) {
-            case 0:
-                p77Var.b.i.s(((Integer) pair.first).intValue(), (f77) pair.second, qh6Var, t07Var);
-                return;
-            default:
-                p77Var.b.i.u(((Integer) pair.first).intValue(), (f77) pair.second, qh6Var, t07Var);
-                return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        List unmodifiableList;
+        int r = umf.r(parcel, 20293);
+        int i2 = this.a;
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        umf.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        List list = null;
+        if (arrayList == null) {
+            unmodifiableList = null;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
         }
+        umf.p(parcel, 4, unmodifiableList);
+        ArrayList arrayList2 = this.d;
+        if (arrayList2 != null) {
+            list = DesugarCollections.unmodifiableList(arrayList2);
+        }
+        umf.p(parcel, 5, list);
+        double d = this.e;
+        umf.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        umf.s(parcel, r);
     }
 }

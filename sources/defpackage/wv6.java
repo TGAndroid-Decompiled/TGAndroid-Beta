@@ -1,37 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wv6 implements Runnable {
+import java.util.LinkedHashMap;
+public class wv6 {
     public final byte a;
-    public final xv6 b;
+    public final lo4 b;
+    public final bs5 c;
+    public int d;
+    public int e;
+    public int f;
 
-    public wv6(xv6 xv6Var, byte b) {
-        this.a = b;
-        this.b = xv6Var;
+    public wv6(int i) {
+        this.a = i;
+        if (i > 0) {
+            this.b = new lo4((byte) 15);
+            this.c = new Object();
+            return;
+        }
+        wo6.j("maxSize <= 0");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xv6 xv6Var = this.b;
-        switch (b) {
-            case 0:
-                xv6Var.d();
-                bm.g3(new wv6(xv6Var, (byte) 1));
-                return;
-            default:
-                xv6Var.X = false;
-                xv6Var.Y = false;
-                xv6Var.Z = null;
-                ArrayList arrayList = xv6Var.a0;
-                xv6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    return;
-                }
-                return;
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
         }
+    }
+
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
+    }
+
+    public final void c(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wv6.c(int):void");
+    }
+
+    public final String toString() {
+        int i;
+        String str;
+        synchronized (this.c) {
+            int i2 = this.e;
+            int i3 = this.f + i2;
+            if (i3 != 0) {
+                i = (i2 * 100) / i3;
+            } else {
+                i = 0;
+            }
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+        }
+        return str;
     }
 }

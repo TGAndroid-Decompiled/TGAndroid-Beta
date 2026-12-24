@@ -1,69 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-public final class plc implements Runnable {
-    public final byte a;
-    public final qlc b;
-    public final TLObject c;
-    public final r71 d;
-    public final TLRPC.TL_error e;
+public final class plc implements hg4, iyc, jyc {
+    public final imc a;
 
-    public plc(qlc qlcVar, TLObject tLObject, r71 r71Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = qlcVar;
-        this.c = tLObject;
-        this.d = r71Var;
-        this.e = tL_error;
+    public plc(imc imcVar) {
+        this.a = imcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        r71 r71Var = this.d;
-        qlc qlcVar = this.b;
-        switch (b) {
-            case 0:
-                rlc rlcVar = qlcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    rlcVar.getClass();
-                    z = false;
-                }
-                r71Var.a(Boolean.valueOf(z));
-                rlcVar.getClass();
-                return;
-            case 1:
-                rlc rlcVar2 = qlcVar.i;
-                boolean z2 = tLObject instanceof TLRPC.Updates;
-                if (z2) {
-                    pk7.u1(rlcVar2.a).b4((TLRPC.Updates) tLObject, false);
-                }
-                e51.a(rlcVar2.a).b();
-                if (!z2 || tL_error != null) {
-                    z = false;
-                }
-                r71Var.a(Boolean.valueOf(z));
-                return;
-            default:
-                rlc rlcVar3 = qlcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    rlcVar3.getClass();
-                    z = false;
-                }
-                r71Var.a(Boolean.valueOf(z));
-                rlcVar3.getClass();
-                return;
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        imc imcVar = this.a;
+        boolean z = false;
+        if (!imcVar.N.n3 && !imcVar.y.n3) {
+            Object obj = htcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = imcVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        htc htcVar = (htc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        imc imcVar = this.a;
+        if (imcVar.n) {
+            dyc dycVar = imcVar.m0;
+            if (dycVar != null) {
+                dycVar.a(Long.valueOf(htcVar.C), Boolean.FALSE);
+            }
+        } else if (htcVar.C == -2) {
+            Runnable runnable = imcVar.l0;
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            dyc dycVar2 = imcVar.k0;
+            if (dycVar2 != null) {
+                dycVar2.a(Integer.valueOf(htcVar.d), Boolean.FALSE);
+            }
         }
     }
 
-    public plc(qlc qlcVar, r71 r71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = qlcVar;
-        this.d = r71Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    @Override
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        this.a.e();
+    }
+
+    @Override
+    public final void v0(float f, int i) {
     }
 }

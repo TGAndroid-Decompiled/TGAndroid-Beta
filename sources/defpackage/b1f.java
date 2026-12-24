@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class b1f {
-    public static final java.lang.Object a(defpackage.d4c r4, defpackage.na3 r5, java.lang.Throwable r6, defpackage.nz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b1f.a(d4c, na3, java.lang.Throwable, nz2):java.lang.Object");
+public final class b1f implements y68 {
+    public static final b1f a = new Object();
+
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

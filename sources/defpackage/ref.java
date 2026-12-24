@@ -1,15 +1,15 @@
 package defpackage;
-public final class ref implements m08 {
+public final class ref implements y68 {
     public static final ref a = new Object();
 
     static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(3)), 4)), 5)));
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
+            z68 z68Var = (z68) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -1,30 +1,31 @@
 package defpackage;
-public final class l57 implements y57 {
-    public final byte a;
-    public final z57 b;
-    public final long c;
 
-    public l57(z57 z57Var, long j, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class l57 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final li0 d;
+
+    public l57(li0 li0Var, boolean z, long j, byte b) {
         this.a = b;
-        this.b = z57Var;
+        this.d = li0Var;
+        this.b = z;
         this.c = j;
     }
 
     @Override
-    public final void a(g47 g47Var) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        long j = this.c;
-        z57 z57Var = this.b;
+        li0 li0Var = this.d;
         switch (b) {
             case 0:
-                i57 i57Var = z57Var.j;
-                i57Var.t();
-                i57Var.t.W((int) j);
+                cn.g3(new m91((x57) li0Var, tLObject, this.b, this.c, (byte) 4));
                 return;
             default:
-                i57 i57Var2 = z57Var.j;
-                i57Var2.t();
-                i57Var2.t.d(j);
+                cn.g3(new m91((pq7) li0Var, tLObject, this.b, this.c, (byte) 6));
                 return;
         }
     }

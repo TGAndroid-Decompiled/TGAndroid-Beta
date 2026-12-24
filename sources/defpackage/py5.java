@@ -1,15 +1,37 @@
 package defpackage;
+public final class py5 extends lw6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class py5 extends hid implements IInterface {
-    public final byte b;
-    public final TaskCompletionSource c;
+    public py5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
-    public py5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    @Override
+    public final void a(lee leeVar) {
+        switch (this.g) {
+            case 0:
+                leeVar.i(this);
+                return;
+            default:
+                leeVar.s(this);
+                return;
+        }
+    }
+
+    @Override
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

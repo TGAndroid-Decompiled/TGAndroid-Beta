@@ -1,48 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class bu1 implements Runnable {
-    public final byte a;
-    public final fc7 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class bu1 extends ajc {
+    public final yx1 e;
 
-    public bu1(pia piaVar, fc7 fc7Var) {
-        this.a = (byte) 2;
-        this.b = fc7Var;
+    public bu1(yx1 yx1Var, Context context, int i, h8c h8cVar) {
+        super(i, h8cVar, context);
+        this.e = yx1Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        fc7 fc7Var = this.b;
-        switch (b) {
-            case 0:
-                fc7Var.q = false;
-                return;
-            case 1:
-                tfc.f(fc7Var);
-                return;
-            case 2:
-                if (fc7Var != null && (message = fc7Var.k) != null) {
-                    message.reqId = 0;
-                    return;
-                }
-                return;
-            case 3:
-                x50 x50Var = (x50) p0c.Y4.remove(fc7Var);
-                if (x50Var != null) {
-                    x50Var.i = null;
-                    return;
-                }
-                return;
-            default:
-                xw7.f(fc7Var.K1).k(118, fc7Var);
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            yx1 yx1Var = this.e;
+            aVar = ((e) yx1Var).actionBar;
+            if (!aVar.D() && !yx1Var.i8()) {
+                return super.onTouchEvent(motionEvent);
+            }
+            return false;
         }
+        return false;
     }
 
-    public bu1(fc7 fc7Var, byte b) {
-        this.a = b;
-        this.b = fc7Var;
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

@@ -1,28 +1,12 @@
 package defpackage;
+public final class zud {
+    public final rvd a;
+    public final int b;
+    public final bc5 c;
 
-import java.io.Serializable;
-public final class zud extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public zud(Object obj, m3 m3Var) {
-        super((byte) 1, false);
-        this.b = obj;
-        this.c = m3Var;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public zud(rvd rvdVar, int i, bc5 bc5Var) {
+        this.a = rvdVar;
+        this.b = i;
+        this.c = bc5Var;
     }
 }

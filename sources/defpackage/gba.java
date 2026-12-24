@@ -1,104 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseIntArray;
+import android.os.Bundle;
+import android.view.View;
 import java.util.ArrayList;
-public final class gba extends lba {
-    public final int l3;
-    public final jca m3;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class gba implements jo9, lo9, aq3 {
+    public final SaveToGallerySettingsActivity a;
 
-    public gba(jca jcaVar, Context context, int i) {
-        super(jcaVar, context);
-        this.m3 = jcaVar;
-        this.l3 = i;
+    public gba(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
     @Override
-    public final void p0(int i) {
-        int i2;
-        jca jcaVar = this.m3;
-        aba abaVar = jcaVar.g0;
-        if (i == 0) {
-            jcaVar.y1 = false;
-            if (jcaVar.a != -1 && abaVar.getVisibility() == 0 && abaVar.getTranslationY() > (-bm.M(51.0f))) {
-                if (abaVar.getTranslationY() > (-bm.M(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                jcaVar.t(i2, 0);
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            lba j0 = saveToGallerySettingsActivity.j0();
+            j0.a = !j0.a;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+        } else if (i == saveToGallerySettingsActivity.f) {
+            lba j02 = saveToGallerySettingsActivity.j0();
+            j02.b = !j02.b;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+        } else if (((iba) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putBoolean("onlySelect", true);
+            bundle.putBoolean("checkCanWrite", false);
+            int i2 = saveToGallerySettingsActivity.a;
+            if (i2 == 2) {
+                bundle.putInt("dialogsType", 6);
+            } else if (i2 == 4) {
+                bundle.putInt("dialogsType", 5);
+            } else {
+                bundle.putInt("dialogsType", 4);
             }
+            bundle.putBoolean("allowGlobalSearch", false);
+            gq3 gq3Var = new gq3(bundle);
+            gq3Var.H2 = new gba(saveToGallerySettingsActivity);
+            saveToGallerySettingsActivity.presentFragment(gq3Var);
+        } else if (((iba) arrayList.get(i)).a == 2) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", ((iba) arrayList.get(i)).c.d);
+            bundle2.putInt("type", saveToGallerySettingsActivity.a);
+            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
+        } else if (((iba) arrayList.get(i)).a == 4) {
+            ef efVar = el.L(saveToGallerySettingsActivity.getParentActivity(), xo6.M0(2131747475, null), xo6.M0(2131747476, null), xo6.M0(2131751521, null), new hy9(saveToGallerySettingsActivity, (byte) 16), null).a;
+            efVar.show();
+            efVar.i();
         }
     }
 
     @Override
-    public final void q0(int i) {
-        int i2;
-        b44 b44Var;
-        int min;
-        int i3;
-        int i4;
-        jca jcaVar = this.m3;
-        jcaVar.f();
-        boolean z = false;
-        if (!jcaVar.y1) {
-            int H0 = jcaVar.s0.H0();
-            ArrayList arrayList = jcaVar.E0;
-            SparseIntArray sparseIntArray = jcaVar.x0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || jcaVar.D0) {
-                    i5 = arrayList.size() + (jcaVar.O0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > jcaVar.J0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            b44Var = (b44) jcaVar.N0.get(valueAt);
-                        } else {
-                            b44Var = null;
-                        }
-                        if (b44Var != null) {
-                            boolean z2 = b44Var.h;
-                            ArrayList arrayList2 = b44Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                x14 x14Var = jcaVar.e0;
-                                if (x14Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (x14Var.E != null && x14Var.b0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                x14Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    jcaVar.e0.j(0, true);
-                }
-            }
+    public final boolean t(gq3 gq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, qkc qkcVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((dt7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt("type", saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
+    }
+
+    @Override
+    public final boolean v(gq3 gq3Var) {
+        return false;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void j(float f) {
+    }
+
+    @Override
+    public final void x(View view, float f, float f2) {
+    }
+
+    @Override
+    public final boolean mo4f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((iba) arrayList.get(i)).a == 2) {
+            kba kbaVar = ((iba) arrayList.get(i)).c;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232121, xo6.M0(2131751203, null), false, null);
+            c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232123, xo6.M0(2131751465, null), false, null);
+            int i2 = l8c.j7;
+            c2.d(l8c.v0(null, i2, false), l8c.v0(null, i2, false));
+            o8 N = el.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+            c.setOnClickListener(new wf(saveToGallerySettingsActivity, N, i, (byte) 14));
+            c2.setOnClickListener(new r75(saveToGallerySettingsActivity, N, kbaVar, (byte) 19));
+            return true;
         }
-        jcaVar.B();
-        bba bbaVar = jcaVar.f0;
-        if (jcaVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.l3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
-        }
-        bm.X3(bbaVar, z, 1.0f, true, true);
-        jcaVar.k();
+        return false;
     }
 }

@@ -1,39 +1,35 @@
 package defpackage;
+public final class dyb extends gyb {
+    public final gyb c;
+    public final Object[][] d;
+    public final gyb[] e;
+    public final gyb f;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public class dyb extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public dyb(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
+    public dyb(gyb gybVar, Object[][] objArr, gyb[] gybVarArr, gyb gybVar2) {
+        this.c = gybVar;
+        this.d = objArr;
+        this.e = gybVarArr;
+        this.f = gybVar2;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    public final Object c(s65 s65Var) {
+        Object c = this.c.c(s65Var);
+        if (c != null) {
+            int i = 0;
+            while (true) {
+                Object[][] objArr = this.d;
+                if (i >= objArr.length) {
+                    break;
+                }
+                for (Object obj : objArr[i]) {
+                    if (gyb.b(c, obj)) {
+                        return this.e[i].c(s65Var);
+                    }
+                }
+                i++;
+            }
         }
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+        return this.f.c(s65Var);
     }
 }

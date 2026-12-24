@@ -1,72 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.p;
-public final class bd8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final p c;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class bd8 implements m8, gyc {
+    public final xd8 a;
 
-    public bd8(p pVar, boolean z, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = z;
+    public bd8(xd8 xd8Var) {
+        this.a = xd8Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
-                    return;
-                }
-                return;
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        xd8 xd8Var = this.a;
+        xd8Var.V1 = true;
+        qd8 e0 = xd8Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
         }
+        xd8Var.U(e0);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        pVar.r.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.n.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        pVar.s.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.V.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+    public final void n(KeyEvent keyEvent) {
+        xd8 xd8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (xd8Var = this.a).n1) != null && o8Var.isShowing()) {
+            xd8Var.n1.d(true);
         }
     }
 }

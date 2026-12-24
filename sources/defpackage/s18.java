@@ -1,28 +1,104 @@
 package defpackage;
-public final class s18 implements dc1 {
-    public final zt4 a;
-    public final t18 b;
 
-    public s18(t18 t18Var, zt4 zt4Var) {
-        this.b = t18Var;
-        this.a = zt4Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+public final class s18 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final kyc c;
+
+    public s18(int i, kyc kycVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = kycVar;
     }
 
     @Override
-    public final void cancel() {
-        t18 t18Var = this.b;
-        kt ktVar = t18Var.b;
-        zt4 zt4Var = this.a;
-        ktVar.remove(zt4Var);
-        if (ry5.a(t18Var.c, zt4Var)) {
-            zt4Var.a();
-            t18Var.c = null;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final kyc kycVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        TL_feed.FeedSettings feedSettings;
+                        boolean z;
+                        byte b2 = r4;
+                        kyc kycVar2 = kycVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TL_feed.FeedMessages) {
+                                    feedSettings = u18.p((TL_feed.FeedMessages) tLObject2);
+                                } else {
+                                    feedSettings = null;
+                                }
+                                u18.a(i2, feedSettings);
+                                if (feedSettings != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                kycVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z2) {
+                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (kycVar2 != null) {
+                                    kycVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        TL_feed.FeedSettings feedSettings;
+                        boolean z;
+                        byte b2 = r4;
+                        kyc kycVar2 = kycVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TL_feed.FeedMessages) {
+                                    feedSettings = u18.p((TL_feed.FeedMessages) tLObject2);
+                                } else {
+                                    feedSettings = null;
+                                }
+                                u18.a(i2, feedSettings);
+                                if (feedSettings != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                kycVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z2) {
+                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (kycVar2 != null) {
+                                    kycVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        zt4Var.b.remove(this);
-        yv4 yv4Var = zt4Var.c;
-        if (yv4Var != null) {
-            yv4Var.invoke();
-        }
-        zt4Var.c = null;
     }
 }

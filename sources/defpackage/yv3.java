@@ -1,21 +1,28 @@
 package defpackage;
-public enum yv3 implements ek {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
 
-    yv3(int i) {
-        this.a = i;
+import android.view.DisplayCutout;
+public final class yv3 {
+    public final DisplayCutout a;
+
+    public yv3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yv3.class == obj.getClass()) {
+            return this.a.equals(((yv3) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

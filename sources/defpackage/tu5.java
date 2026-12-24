@@ -1,23 +1,6 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tu5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
-
-    public tu5(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+public final class tu5 extends uu5 {
+    public final String toString() {
+        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
     }
 }

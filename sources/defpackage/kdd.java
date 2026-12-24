@@ -1,44 +1,51 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class kdd {
-    public static final boolean a;
-    public static final WeakHashMap b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class kdd extends oz7 {
+    public final ViewGroup V1;
+    public final View[] W1;
+    public final Context X1;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public kdd(Context context, ViewGroup viewGroup, h8c h8cVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, h8cVar);
+        this.V1 = viewGroup2;
+        this.W1 = viewArr;
+        this.X1 = context2;
     }
 
-    public static void a(WebView webView, String str, Set set, jdd jddVar) {
-        if (ndd.c.b()) {
-            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new tz0(new oq9(jddVar, (byte) 15)));
-            return;
+    @Override
+    public final void K0(float f) {
+        super.K0(f);
+        if (this.V1 instanceof z5d) {
+            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
-        xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
     }
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    @Override
+    public final boolean Q0() {
+        return !(this.V1 instanceof z5d);
     }
 
-    public static pdd c(WebView webView) {
-        if (ndd.e.b() && a) {
-            WeakHashMap weakHashMap = b;
-            pdd pddVar = (pdd) weakHashMap.get(webView);
-            if (pddVar == null) {
-                pdd pddVar2 = new pdd(odd.a.createWebView(webView));
-                weakHashMap.put(webView, pddVar2);
-                return pddVar2;
+    @Override
+    public final int U0() {
+        return l8c.u0(l8c.X5, this.K0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        if (this.V1 instanceof z5d) {
+            View[] viewArr = this.W1;
+            if (viewArr[0] == null) {
+                ana anaVar = new ana(this, this.X1);
+                viewArr[0] = anaVar;
+                this.b.addView(anaVar, 0, mgf.e(-1, 50, 80));
             }
-            return pddVar;
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.m1.setPadding(0, 0, 0, 0);
         }
-        return new pdd(odd.a.createWebView(webView));
     }
 }

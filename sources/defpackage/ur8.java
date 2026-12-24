@@ -1,53 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class ur8 extends mr8 {
-    public final fc7 b;
-    public final RadialProgress2 c;
+import android.net.Uri;
+public final class ur8 implements kyc {
+    public final byte a;
+    public final ds8 b;
 
-    public ur8(fc7 fc7Var) {
-        this.b = fc7Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document I0 = fc7Var.I0();
-        if (fc7.g3(I0)) {
-            TLRPC.PhotoSize y = uf4.y(I0.thumbs, bm.M(22.0f), true, null, false);
-            radialProgress2.i(uf4.y(I0.thumbs, bm.M(44.0f), true, y, true), y, I0, fc7Var);
-        } else {
-            String u0 = fc7.u0(I0, true);
-            if (!TextUtils.isEmpty(u0)) {
-                radialProgress2.g(u0);
-            } else {
-                radialProgress2.h(null, null, null);
-            }
+    public ur8(ds8 ds8Var, byte b) {
+        this.a = b;
+        this.b = ds8Var;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        ds8 ds8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                new d61(ds8Var.b.i0, null).m(c61.r, 1, -115203550, -1, null).j();
+                return;
+            default:
+                new d61(ds8Var.b.i0, null).m(c61.r, 1, -115203550, -1, null).j();
+                return;
         }
-        radialProgress2.f(p0c.Te, p0c.Ue, p0c.fd, p0c.gd);
-    }
-
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.l(view);
-        radialProgress2.d();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.c.e();
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.o(0, 0, i, i2);
-        radialProgress2.draw(canvas);
     }
 }

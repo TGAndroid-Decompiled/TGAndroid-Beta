@@ -1,17 +1,22 @@
 package defpackage;
-public final class yle implements m08 {
-    public static final yle a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class yle {
+    public static final yle b;
+    public static final yle c;
+    public final CancellationException a;
 
     static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
+        if (mxf.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new yle(null);
+        b = new yle(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public yle(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

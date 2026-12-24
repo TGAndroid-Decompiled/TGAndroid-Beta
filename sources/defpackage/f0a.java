@@ -1,107 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class f0a extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+import android.widget.HorizontalScrollView;
+public final class f0a extends HorizontalScrollView {
     public final byte a;
-    public bi9 b;
-    public ai9 c;
+    public final FrameLayout b;
 
-    public f0a(Bundle bundle, byte b) {
-        super(bundle);
+    public f0a(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
         this.a = b;
-    }
-
-    public static String Z(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        } else if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        } else {
-            return (i / 1000) + " kbps";
-        }
-    }
-
-    public final void a0(int i, CharSequence[] charSequenceArr, e0a e0aVar) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = wi6.M0(i, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        alertDialog$Builder.e(charSequenceArr, new ii(this, e0aVar, (byte) 10));
-        showDialog(deVar);
+        this.b = frameLayout;
     }
 
     @Override
-    public final View createView(Context context) {
+    public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(2131231248);
-                this.simpleActionBar.setTitle(wi6.M0(2131745574, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new ey8(this, (byte) 11));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                bi9 bi9Var = new bi9(context, null);
-                this.b = bi9Var;
-                bi9Var.z1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new cc6());
-                this.b.setVerticalScrollBarEnabled(false);
-                bi9 bi9Var2 = this.b;
-                z30 z30Var = new z30(context, (byte) 1);
-                this.c = z30Var;
-                bi9Var2.setAdapter(z30Var);
-                this.b.setOnItemClickListener(new fe9(this, (byte) 4));
-                frameLayout.addView(this.b, o6f.c(-1.0f, -1));
-                return this.fragmentView;
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                int i3 = ((g0a) this.b).O;
+                if (mode == Integer.MIN_VALUE) {
+                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                }
+                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                return;
             default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(2131231248);
-                this.simpleActionBar.setTitle(wi6.M0(2131753904, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                bi9 bi9Var3 = new bi9(context, null);
-                this.b = bi9Var3;
-                bi9Var3.setSectionsDrawBackground(true);
-                this.b.z1();
-                this.b.setLayoutManager(new cc6());
-                this.b.setVerticalScrollBarEnabled(false);
-                bi9 bi9Var4 = this.b;
-                z30 z30Var2 = new z30(context, (byte) 0);
-                this.c = z30Var2;
-                bi9Var4.setAdapter(z30Var2);
-                this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, o6f.c(-1.0f, -1));
-                return this.fragmentView;
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final bi9 getListViewForSimpleGlass() {
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        m6c textSelectionHelper;
         switch (this.a) {
-            case 0:
-                return this.b;
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                jz9 jz9Var = ((j3a) this.b).I;
+                if (jz9Var != null && (textSelectionHelper = jz9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                return;
             default:
-                return this.b;
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
         }
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
     }
 }

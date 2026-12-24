@@ -1,22 +1,46 @@
 package defpackage;
-public final class m40 {
-    public static final m40 a;
-    public static final m40 b;
-    public static final m40[] c;
 
-    static {
-        ?? r0 = new Enum("DISABLED", 0);
-        a = r0;
-        ?? r1 = new Enum("RNNOISE", 1);
-        b = r1;
-        c = new m40[]{r0, r1};
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class m40 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final a50 b;
+
+    public m40(a50 a50Var, byte b) {
+        this.a = b;
+        this.b = a50Var;
     }
 
-    public static m40 valueOf(String str) {
-        return (m40) Enum.valueOf(m40.class, str);
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b.u2 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
     }
 
-    public static m40[] values() {
-        return (m40[]) c.clone();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a50 a50Var = this.b;
+        switch (b) {
+            case 0:
+                a50Var.e2 = false;
+                return;
+            case 1:
+                a50Var.a2.setVisibility(4);
+                a50Var.b2.setImageBitmap(null);
+                a50Var.e2 = false;
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

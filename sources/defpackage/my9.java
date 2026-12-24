@@ -1,13 +1,15 @@
 package defpackage;
-
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
 public final class my9 {
-    public final ByteBuffer a;
-    public final MediaCodec.BufferInfo b;
+    public static final my9 e = new my9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public my9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = byteBuffer;
-        this.b = bufferInfo;
+    public my9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

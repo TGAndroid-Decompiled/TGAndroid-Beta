@@ -1,34 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class iu7 extends View implements e16 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final su7 d;
+import java.util.Arrays;
+public final class iu7 extends iy5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public iu7(su7 su7Var, Context context) {
-        super(context);
-        this.d = su7Var;
-        this.a = new Paint();
+    public iu7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(p0c.X5);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{fp2.p(themedColor, (alpha * 232) / 285), fp2.p(themedColor, (alpha * 176) / 285), fp2.p(themedColor, (alpha * 96) / 285), fp2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && iu7.class == obj.getClass()) {
+                iu7 iu7Var = (iu7) obj;
+                if (this.b == iu7Var.b && this.c == iu7Var.c && this.d == iu7Var.d && Arrays.equals(this.e, iu7Var.e) && Arrays.equals(this.f, iu7Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.e);
+        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

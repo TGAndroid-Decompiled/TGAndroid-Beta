@@ -1,74 +1,115 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class mm0 extends r7e {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final qm0 c;
+import java.util.Arrays;
+public final class mm0 implements Cloneable {
+    public int a;
+    public int b;
+    public int c;
+    public int[] d;
 
-    public mm0(qm0 qm0Var) {
-        this.c = qm0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public mm0(int i, int i2) {
+        if (i >= 1 && i2 >= 1) {
+            this.a = i;
+            this.b = i2;
+            int i3 = (i + 31) / 32;
+            this.c = i3;
+            this.d = new int[i3 * i2];
+            return;
+        }
+        wo6.j("Both dimensions must be greater than 0");
+        throw null;
     }
 
-    @Override
-    public final void b(Canvas canvas, p55 p55Var) {
-        boolean z;
-        qm0 qm0Var = this.c;
-        pm0 pm0Var = qm0Var.S;
-        int i = qm0Var.c;
-        if (i != 0) {
-            int p1 = p0c.p1(i / 255.0f, qm0Var.y);
-            if (Color.alpha(qm0Var.x) > 0 && i == 255) {
-                float f = qm0Var.X;
-                if (f > 0.0f) {
-                    float f2 = qm0Var.V;
-                    float f3 = qm0Var.W;
-                    int p12 = p0c.p1(f, qm0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, p12);
-                    pm0Var.d(canvas, paint, qm0Var.U);
-                }
-            }
-            Rect rect = pm0Var.m;
-            float f4 = rect.left;
-            float f5 = qm0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = qm0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            if (i != 255) {
-                z = true;
-            } else {
-                z = false;
-            }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
-            }
-            canvas.save();
-            canvas.clipPath(pm0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            p55Var.f(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(p1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(p1);
-                pm0Var.c(canvas, paint2);
-            }
-            if (z2) {
-                canvas.restore();
-            }
+    public final void a(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
+    }
+
+    public final boolean b(int i, int i2) {
+        int i3 = i2 * this.c;
+        if (((this.d[(i / 32) + i3] >>> (i & 31)) & 1) != 0) {
+            return true;
         }
+        return false;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    }
+
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = i2;
+        obj.c = i3;
+        obj.d = (int[]) this.d.clone();
+        return obj;
+    }
+
+    public final void d(int i, int i2, int i3, int i4) {
+        if (i2 >= 0 && i >= 0) {
+            if (i4 >= 1 && i3 >= 1) {
+                int i5 = i3 + i;
+                int i6 = i4 + i2;
+                if (i6 <= this.b && i5 <= this.a) {
+                    while (i2 < i6) {
+                        int i7 = this.c * i2;
+                        for (int i8 = i; i8 < i5; i8++) {
+                            int[] iArr = this.d;
+                            int i9 = (i8 / 32) + i7;
+                            iArr[i9] = iArr[i9] | (1 << (i8 & 31));
+                        }
+                        i2++;
+                    }
+                    return;
+                }
+                wo6.j("The region must fit inside the matrix");
+                return;
+            }
+            wo6.j("Height and width must be at least 1");
+            return;
+        }
+        wo6.j("Left and top must be nonnegative");
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mm0)) {
+            return false;
+        }
+        mm0 mm0Var = (mm0) obj;
+        if (this.a != mm0Var.a || this.b != mm0Var.b || this.c != mm0Var.c || !Arrays.equals(this.d, mm0Var.d)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
+    }
+
+    public final String toString() {
+        String str;
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                if (b(i4, i3)) {
+                    str = "X ";
+                } else {
+                    str = "  ";
+                }
+                sb.append(str);
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

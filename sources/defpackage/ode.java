@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-public final class ode extends c4 {
-    public static final Parcelable.Creator<ode> CREATOR = new u8e((byte) 21);
-    public final int a;
-    public final ConnectionConfiguration b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ode extends off {
+    public final TaskCompletionSource b;
+    public final wee c;
 
-    public ode(int i, ConnectionConfiguration connectionConfiguration) {
-        this.a = i;
-        this.b = connectionConfiguration;
+    public ode(TaskCompletionSource taskCompletionSource, wee weeVar) {
+        this.b = taskCompletionSource;
+        this.c = weeVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+    public final void t(mye myeVar) {
+        nof.a(myeVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

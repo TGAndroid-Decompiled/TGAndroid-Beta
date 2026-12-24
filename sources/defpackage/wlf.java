@@ -1,83 +1,45 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class wlf extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final iqf d;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class wlf {
+    public static olf a(Object obj, Object obj2) {
+        olf olfVar = (olf) obj;
+        olf olfVar2 = (olf) obj2;
+        if (!olfVar2.isEmpty()) {
+            if (!olfVar.a) {
+                if (olfVar.isEmpty()) {
+                    olfVar = new olf();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(olfVar);
+                    linkedHashMap.a = true;
+                    olfVar = linkedHashMap;
+                }
+            }
+            olfVar.c();
+            if (!olfVar2.isEmpty()) {
+                olfVar.putAll(olfVar2);
+            }
+        }
+        return olfVar;
+    }
 
-    public wlf(iqf iqfVar, int i) {
-        super((byte) 3);
-        int size = iqfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = iqfVar;
+    public static void b(Object obj, Object obj2) {
+        olf olfVar = (olf) obj;
+        if (obj2 == null) {
+            if (!olfVar.isEmpty()) {
+                Iterator it = olfVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
             return;
         }
-        xu3.e(alf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        w5c.o();
     }
 }

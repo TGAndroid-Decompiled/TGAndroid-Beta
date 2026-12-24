@@ -1,24 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public abstract class vz3 {
-    public byte a;
-    public float b;
-    public float c;
-    public float d = 0.0f;
-    public int e = 0;
-    public final RectF f = new RectF();
-    public final b61 g;
-    public final gn h;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+public final class vz3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    public vz3(zz3 zz3Var) {
-        this.g = new b61(zz3Var);
-        this.h = new gn(350L, zz3Var, a73.h);
+    public vz3(Handler handler) {
+        this.a = handler;
     }
 
-    public abstract void a(Canvas canvas, float f, float f2);
+    @Override
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
 
-    public void b(boolean z) {
+    @Override
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
+        }
     }
 }

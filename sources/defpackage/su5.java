@@ -1,37 +1,59 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class su5 extends kn8 {
-    public final ArrayList a;
-    public final vu5 b;
+import java.util.Map;
+public final class su5 extends uu5 {
+    public final su5 e;
+    public ArrayList f;
 
-    public su5(vu5 vu5Var, ArrayList arrayList) {
-        this.b = vu5Var;
-        this.a = arrayList;
+    public su5(String str, int i, Map map, su5 su5Var) {
+        super(i, str, map);
+        this.e = su5Var;
     }
 
     @Override
-    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((xv6) this.a.get(0));
+    public final Map a() {
+        return this.c;
     }
 
-    @Override
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        uu5 uu5Var = this.b.b;
-        if (uu5Var == null) {
-            return null;
+    public final void b(int i) {
+        if (this.d > -1) {
+            return;
         }
-        return uu5Var.getCloseIntoObject();
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((su5) obj).b(i);
+            }
+        }
     }
 
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        su5 su5Var = this.e;
+        if (su5Var != null) {
+            str = su5Var.a;
+        } else {
+            str = null;
+        }
+        sb.append(str);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

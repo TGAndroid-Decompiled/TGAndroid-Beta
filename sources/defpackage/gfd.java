@@ -1,16 +1,14 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
 public final class gfd {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public ko2 i;
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
+
+    public gfd(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
+    }
 }

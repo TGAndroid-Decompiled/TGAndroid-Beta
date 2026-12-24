@@ -1,8 +1,6 @@
 package defpackage;
-public final class kvb {
-    public int a;
+public interface kvb {
+    ovb b(long j);
 
-    public kvb(int i) {
-        this.a = i;
-    }
+    void f(long j, yx9 yx9Var);
 }

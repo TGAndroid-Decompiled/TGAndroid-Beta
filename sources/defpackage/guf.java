@@ -1,73 +1,60 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class guf {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final byte e;
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+public final class guf implements ctf {
+    public final nf6 a;
+    public final xsf b;
 
-    public guf(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
-    }
-
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
+    public guf(Context context, xsf xsfVar) {
+        this.b = xsfVar;
+        t81 t81Var = t81.e;
+        oqc.b(context);
+        mqc c = oqc.a().c(t81Var);
+        if (t81.d.contains(new ra4("json"))) {
+            new nf6(new xqf(c, (byte) 2));
         }
+        this.a = new nf6(new xqf(c, (byte) 3));
     }
 
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String gufVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(gufVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(gufVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
+    @Override
+    public final void a(s8b s8bVar) {
+        t0e t0eVar;
+        y68 y68Var;
+        xsf xsfVar = this.b;
+        xsfVar.getClass();
+        nqc nqcVar = (nqc) this.a.get();
+        xsfVar.getClass();
+        q6g q6gVar = q6g.n;
+        g5e g5eVar = (g5e) s8bVar.b;
+        ((dlf) s8bVar.c).h = false;
+        dlf dlfVar = (dlf) s8bVar.c;
+        dlfVar.f = Boolean.FALSE;
+        g5eVar.b = new cpf(dlfVar);
+        try {
+            wuf.N1();
+            tef tefVar = new tef(g5eVar);
+            s8b s8bVar2 = new s8b((byte) 16);
+            q6gVar.a(s8bVar2);
+            HashMap hashMap = new HashMap((HashMap) s8bVar2.b);
+            HashMap hashMap2 = new HashMap((HashMap) s8bVar2.c);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                t0eVar = new t0e(byteArrayOutputStream, hashMap, hashMap2);
+                y68Var = (y68) hashMap.get(tef.class);
+            } catch (IOException unused) {
+            }
+            if (y68Var != null) {
+                y68Var.a(tefVar, t0eVar);
+                nqcVar.a(new jc0(null, byteArrayOutputStream.toByteArray(), v39.b, null), new w5c((byte) 12));
+                return;
+            }
+            throw new RuntimeException("No encoder for ".concat(String.valueOf(tef.class)));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
-        this.b.setResult(bundle);
-    }
-
-    public final void c(e50 e50Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String gufVar = toString();
-            String obj = e50Var.toString();
-            StringBuilder sb = new StringBuilder(gufVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(gufVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        this.b.setException(e50Var);
-    }
-
-    public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
     }
 }

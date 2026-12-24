@@ -1,40 +1,14 @@
 package defpackage;
-public abstract class o4e {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
-            }
-            return false;
-        }
-    }
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
+import android.os.Looper;
+public final class o4e {
+    public static final sr6 c = new sr6("MediaRouterOPTListener", null);
+    public final p6e a;
+    public final rq9 b;
 
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    public o4e(p6e p6eVar) {
+        zkf.h(p6eVar);
+        this.a = p6eVar;
+        this.b = new rq9(Looper.getMainLooper(), (byte) 3);
     }
 }

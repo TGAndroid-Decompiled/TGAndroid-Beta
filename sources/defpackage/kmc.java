@@ -1,20 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class kmc implements aqc, bqc {
-    public final lmc a;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class kmc {
+    public static final int a = 0;
 
-    @Override
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(ykcVar, view));
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.b0((ykc) obj, (View) obj2);
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
+        }
     }
 }

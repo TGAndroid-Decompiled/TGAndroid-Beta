@@ -1,12 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class c4d {
-    public final TL_wallet.nftItem a;
-    public final s4d b;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class c4d {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = o4d.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    public c4d(s4d s4dVar, TL_wallet.nftItem nftitem) {
-        this.b = s4dVar;
-        this.a = nftitem;
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

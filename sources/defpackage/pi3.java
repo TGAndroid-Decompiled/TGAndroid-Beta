@@ -1,33 +1,42 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class pi3 {
-    public static final SparseArray a = new SparseArray(6);
+import android.content.Context;
+import android.graphics.Matrix;
+public final class pi3 implements rz6 {
+    @Override
+    public final Matrix a() {
+        Matrix matrix = new Matrix();
+        matrix.setScale(1.0f, -1.0f);
+        return matrix;
+    }
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
-        }
-        SparseArray sparseArray = a;
-        gp2 gp2Var = (gp2) sparseArray.get(i);
-        if (gp2Var == null) {
-            gp2Var = new gp2(i, 0);
-            gp2Var.a(p0c.Rl);
-            sparseArray.put(i, gp2Var);
-        }
-        spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+    @Override
+    public final float[] b(long j) {
+        return rl4.a(this, j);
+    }
+
+    @Override
+    public final int c() {
+        return 9729;
+    }
+
+    @Override
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override
+    public final d6b e(int i, int i2) {
+        return new d6b(i, i2);
+    }
+
+    @Override
+    public final t95 f(Context context, boolean z) {
+        return rl4.c(this, context, z);
+    }
+
+    @Override
+    public final long g(long j) {
+        return j;
     }
 }

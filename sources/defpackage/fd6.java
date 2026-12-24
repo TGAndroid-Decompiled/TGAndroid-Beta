@@ -1,26 +1,32 @@
 package defpackage;
-public final class fd6 implements Runnable {
-    public final byte a;
-    public final jd6 b;
 
-    public fd6(jd6 jd6Var, byte b) {
+import org.telegram.ui.LaunchActivity;
+public final class fd6 implements xj8 {
+    public final byte a;
+    public final ena b;
+
+    public fd6(ena enaVar, byte b) {
         this.a = b;
-        this.b = jd6Var;
+        this.b = enaVar;
     }
 
     @Override
-    public final void run() {
+    public final void c(int i) {
         byte b = this.a;
-        jd6 jd6Var = this.b;
+        ena enaVar = this.b;
         switch (b) {
             case 0:
-                jd6Var.b();
-                return;
-            case 1:
-                jd6Var.v(new s4d(), false);
+                String str = LaunchActivity.J1;
+                if (i == 1) {
+                    enaVar.run();
+                    return;
+                }
                 return;
             default:
-                jd6Var.c();
+                if (i == 1) {
+                    enaVar.run();
+                    return;
+                }
                 return;
         }
     }

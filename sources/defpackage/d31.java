@@ -1,109 +1,91 @@
 package defpackage;
 
-import java.util.LinkedList;
-public final class d31 implements rv3 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
+public final class d31 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public d31(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public d31(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    @Override
-    public final void a(l1b l1bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ys0 ys0Var = (ys0) obj;
-                ((f31) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    ys0Var.run();
-                    return;
+    public static java.lang.String c(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d31.c(java.lang.String):java.lang.String");
+    }
+
+    public final boolean a(long r11, defpackage.v21 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d31.a(long, v21):boolean");
+    }
+
+    public final void b(String str, Throwable th) {
+        if (g41.a) {
+            tk4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
+    }
+
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
+            }
+            jArr2 = jArr3;
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
                 }
-                return;
-            case 1:
-                u22 u22Var = (u22) obj2;
-                cs0 cs0Var = (cs0) obj;
-                if (u22Var.z2 == l1bVar) {
-                    u22Var.H1.E(1.0f);
-                    u22Var.I1.E(1.0f);
-                    u22Var.H1.u();
-                    u22Var.I1.u();
-                    u22Var.d.invalidate();
-                    cs0Var.run();
-                    return;
-                }
-                return;
-            case 2:
-                o32 o32Var = (o32) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (l1bVar == o32Var.H) {
-                    o32Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = o32Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = o32Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = o32Var.s;
-                        o32Var.s = true;
-                        o32Var.setOffsetY(f3);
-                        o32Var.h = -1.0f;
-                        o32Var.s = z2;
-                    }
-                    o32Var.n = -2.1474836E9f;
-                    return;
-                }
-                return;
-            case 3:
-                ((y15) obj2).b(0.0f);
-                ((mn4) obj).run();
-                return;
-            case 4:
-                n98 n98Var = (n98) obj2;
-                cp7 cp7Var = (cp7) obj;
-                LinkedList linkedList = n98Var.V;
-                n98Var.U = null;
-                cp7Var.A = null;
-                cp7Var.A();
-                if (!z) {
-                    cp7Var.f = 1.0f;
-                    cp7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        n98Var.W.poll();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                zia ziaVar = (zia) obj2;
-                l1b l1bVar2 = (l1b) obj;
-                if (!z) {
-                    ziaVar.A.remove(l1bVar2);
-                    l1bVar.d();
-                    return;
-                }
-                return;
-            default:
-                jy1 jy1Var = (jy1) obj2;
-                l1b l1bVar3 = (l1b) obj;
-                if (!z) {
-                    jy1Var.A.remove(l1bVar3);
-                    l1bVar.d();
-                    return;
-                }
-                jy1Var.getClass();
-                return;
+            }
+        }
+    }
+
+    public final void e(String str) {
+        c31 c31Var = (c31) this.b.remove(str);
+        if (c31Var != null) {
+            c31Var.c.post(new a31(c31Var, (byte) 0));
         }
     }
 }

@@ -1,59 +1,24 @@
 package defpackage;
-public enum f8c extends t9c {
-    public f8c() {
-        super("AttributeName", 34);
-    }
+public enum f8c {
+    DEFAULT(l8c.jg, l8c.kg, l8c.lg, l8c.yg, l8c.zg, l8c.Ag),
+    PRIMARY(l8c.mg, l8c.ng, l8c.og, l8c.Bg, l8c.Cg, l8c.Dg),
+    DANGER(l8c.pg, l8c.qg, l8c.rg, l8c.Eg, l8c.Fg, l8c.Gg),
+    SUCCESS(l8c.sg, l8c.tg, l8c.ug, l8c.Hg, l8c.Ig, l8c.Jg),
+    DEFAULT_IN_TEXT(l8c.vg, l8c.wg, l8c.xg, l8c.Kg, l8c.Lg, l8c.Mg);
+    
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        String h = rl1Var.h(t9c.H0);
-        y6c y6cVar = d7cVar.i;
-        String str = y6cVar.g;
-        if (str != null) {
-            h = str.concat(h);
-        }
-        y6cVar.g = h;
-        char d = rl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        o7c o7cVar = t9c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                        break;
-                                    case '=':
-                                        d7cVar.c = t9c.a0;
-                                        return;
-                                    case '>':
-                                        d7cVar.k();
-                                        d7cVar.c = o7cVar;
-                                        return;
-                                    default:
-                                        d7cVar.i.u(d);
-                                        return;
-                                }
-                            }
-                        } else {
-                            d7cVar.l(this);
-                            d7cVar.c = o7cVar;
-                            return;
-                        }
-                    } else {
-                        d7cVar.c = t9c.f0;
-                        return;
-                    }
-                }
-                d7cVar.m(this);
-                d7cVar.i.u(d);
-                return;
-            }
-            d7cVar.c = t9c.Z;
-            return;
-        }
-        d7cVar.m(this);
-        d7cVar.i.u((char) 65533);
+    f8c(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

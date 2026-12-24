@@ -1,34 +1,45 @@
 package defpackage;
-public enum s7c extends t9c {
-    public s7c() {
-        super("ScriptDataEscapedDash", 22);
+
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.view.View;
+import java.util.ArrayList;
+public final class s7c {
+    public final View a;
+    public final ArrayList b;
+    public final Runnable c;
+    public Runnable d;
+    public final Bitmap e;
+    public final Matrix f;
+    public float g;
+
+    public s7c(View view, Runnable runnable) {
+        this.g = 1.0f;
+        this.a = view;
+        this.b = null;
+        this.c = null;
+        this.d = runnable;
+        this.e = null;
+        this.f = null;
     }
 
-    @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        if (rl1Var.j()) {
-            d7cVar.l(this);
-            d7cVar.c = t9c.a;
-            return;
-        }
-        char d = rl1Var.d();
-        r7c r7cVar = t9c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    d7cVar.f(d);
-                    d7cVar.c = r7cVar;
-                    return;
-                }
-                d7cVar.c = t9c.O;
-                return;
-            }
-            d7cVar.f(d);
-            d7cVar.c = t9c.N;
-            return;
-        }
-        d7cVar.m(this);
-        d7cVar.f((char) 65533);
-        d7cVar.c = r7cVar;
+    public s7c(ArrayList arrayList, jr1 jr1Var) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = arrayList;
+        this.c = null;
+        this.d = jr1Var;
+        this.e = null;
+        this.f = null;
+    }
+
+    public s7c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = null;
+        this.c = runnable;
+        this.d = runnable2;
+        this.f = matrix;
+        this.e = bitmap;
     }
 }

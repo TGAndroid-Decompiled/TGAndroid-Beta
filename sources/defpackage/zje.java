@@ -1,30 +1,10 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class zje extends dlf {
-    public final awb b = new awb((byte) 14);
-
-    @Override
-    public final void b(Exception exc) {
-        exc.printStackTrace();
-        awb awbVar = this.b;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) awbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) awbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+public abstract class zje {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new oje(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        jr4.h(j19.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

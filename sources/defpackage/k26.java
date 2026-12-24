@@ -1,27 +1,51 @@
 package defpackage;
-public final class k26 extends gc1 {
-    public final t26 r;
 
-    public k26(nz2 nz2Var, t26 t26Var) {
-        super(1, nz2Var);
-        this.r = t26Var;
+import java.util.regex.Pattern;
+public abstract class k26 {
+    public fz6 a;
+    public lw6 b;
+    public String c;
+    public int d;
+
+    public final String a(Pattern pattern) {
+        fz6 fz6Var = this.a;
+        fz6Var.g = this.d;
+        String c = fz6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    @Override
-    public final Throwable p(t26 t26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof m26) && (c = ((m26) v).c()) != null) {
-            return c;
+    public lw6 b() {
+        String a = a(od0.e);
+        if (a != null) {
+            String n = ax2.n(1, 1, a);
+            py5 py5Var = new py5("mailto:".concat(n), null, (byte) 1);
+            py5Var.b(new a5c(n));
+            return py5Var;
         }
-        if (v instanceof hs2) {
-            return ((hs2) v).a;
+        String a2 = a(od0.f);
+        if (a2 == null) {
+            return null;
         }
-        return t26Var.getCancellationException();
+        String n2 = ax2.n(1, 1, a2);
+        py5 py5Var2 = new py5(n2, null, (byte) 1);
+        py5Var2.b(new a5c(n2));
+        return py5Var2;
     }
 
-    @Override
-    public final String y() {
-        return "AwaitContinuation";
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        fz6 fz6Var = this.a;
+        fz6Var.g = this.d;
+        fz6Var.c(fz6.k);
+        this.d = this.a.g;
+    }
+
+    public final a5c e(String str) {
+        this.a.getClass();
+        return new a5c(str);
     }
 }

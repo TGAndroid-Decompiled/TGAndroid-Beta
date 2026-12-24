@@ -1,14 +1,25 @@
 package defpackage;
+public final class zx0 implements kyc {
+    public final byte a;
+    public final t04 b;
 
-import android.graphics.Point;
-import android.view.View;
-public final class zx0 extends j32 {
+    public zx0(t04 t04Var, byte b) {
+        this.a = b;
+        this.b = t04Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (bm.S1() && !bm.E && !bm.R1()) {
-            Point point = bm.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
+    public final void a(Object obj) {
+        byte b = this.a;
+        t04 t04Var = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(t04Var);
+                cn.h3((Runnable) obj, 80L);
+                return;
+            default:
+                t04Var.I(((Integer) obj).intValue());
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

@@ -1,70 +1,53 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class h54 implements Runnable {
-    public String a;
-    public int b;
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList(0);
-    public final ArrayList s = new ArrayList(0);
-    public final LongSparseArray w = new LongSparseArray(0);
-    public final i54 x;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class h54 extends View {
+    public co a;
+    public ValueAnimator b;
+    public float c;
 
-    public h54(i54 i54Var) {
-        this.x = i54Var;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        String str;
-        String[] H0 = bm.H0();
-        if (H0.length == 0) {
-            str = "";
-        } else {
-            str = H0[0];
+    public TLRPC.Document getDocument() {
+        co coVar = this.a;
+        if (coVar != null) {
+            TLRPC.Document document = coVar.document;
+            if (document == null) {
+                return rn.e(hwc.w0, coVar.getDocumentId());
+            }
+            return document;
         }
-        uz6.e0(this.x.R.d1).d2(false, str, this.a, new o62(this, z, runnable, (byte) 1), z);
+        return null;
     }
 
     @Override
-    public final void run() {
-        i54 i54Var = this.x;
-        n54 n54Var = i54Var.R;
-        if (TextUtils.isEmpty(i54Var.O)) {
-            gi9 adapter = n54Var.E0.getAdapter();
-            f54 f54Var = n54Var.z0;
-            if (adapter != f54Var) {
-                n54Var.E0.setAdapter(f54Var);
+    public final void onMeasure(int i, int i2) {
+        setPadding(cn.M(2.0f), cn.M(2.0f), cn.M(2.0f), cn.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.b) != null) {
+                valueAnimator.removeAllListeners();
+                this.b.cancel();
             }
-            i54Var.f();
-            return;
-        }
-        int i = i54Var.N + 1;
-        i54Var.N = i;
-        this.b = i;
-        this.a = i54Var.O;
-        i54Var.E = false;
-        this.c.clear();
-        this.d.clear();
-        this.e.clear();
-        this.f.clear();
-        this.h.clear();
-        this.r.clear();
-        this.s.clear();
-        this.w.clear();
-        n54Var.H0.d(true);
-        if ("premium".equalsIgnoreCase(this.a)) {
-            Utilities.B(new v24(this, (byte) 1), new g54(this, (byte) 1));
-        } else {
-            Utilities.B(new v24(this, (byte) 1), new g54(this, (byte) 2), new g54(this, (byte) 3), new g54(this, (byte) 4), new g54(this, (byte) 5), new g54(this, (byte) 6), new g54(this, (byte) 7));
+            if (!z) {
+                float f = this.c;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.b = ofFloat;
+                    ofFloat.addUpdateListener(new cv1(this, (byte) 24));
+                    this.b.addListener(new zi2(this, (byte) 21));
+                    y50.p(5.0f, this.b);
+                    this.b.setDuration(350L);
+                    this.b.start();
+                }
+            }
         }
     }
 }

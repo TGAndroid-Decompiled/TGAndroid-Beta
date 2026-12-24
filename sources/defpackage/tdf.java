@@ -1,17 +1,14 @@
 package defpackage;
-public final class tdf implements m08 {
-    public static final tdf a = new Object();
+public abstract class tdf {
+    public static final kdf a = new Object();
+    public static final kdf b;
 
     static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+        kdf kdfVar = null;
+        try {
+            kdfVar = (kdf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = kdfVar;
     }
 }

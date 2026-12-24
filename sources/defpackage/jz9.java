@@ -1,36 +1,17 @@
 package defpackage;
+public final class jz9 {
+    public final b0a a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class jz9 extends CameraView {
-    private final Path a;
-    public final kz9 b;
-
-    public jz9(kz9 kz9Var, Context context) {
-        super(context, true, false);
-        this.b = kz9Var;
-        this.a = new Path();
+    public jz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        ((hd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void a() {
+        b0a b0aVar = this.a;
+        py9 py9Var = b0aVar.U3;
+        if (py9Var != null) {
+            py9Var.g();
+        }
+        b0aVar.s3.onContentChanged();
     }
 }

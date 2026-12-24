@@ -1,103 +1,73 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.ListView;
-public final class eq4 extends ListView {
-    public final gq4 a;
-    public final LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class eq4 extends na {
+    public CharSequence c;
+    public vp7 d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    public eq4(gq4 gq4Var) {
-        super(gq4Var.a);
-        int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = t75.i;
-        t75.a(pathInterpolator, -16777216, iArr);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, bm.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
-        int[] iArr2 = new int[8];
-        t75.a(pathInterpolator, -16777216, iArr2);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), iArr2, (float[]) null, tileMode);
-        this.b = linearGradient2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = gq4Var;
-        setVerticalScrollBarEnabled(false);
-    }
-
-    @Override
-    public final boolean awakenScrollBars() {
-        return super.awakenScrollBars();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.d()) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
+    public final boolean equals(Object obj) {
         boolean z;
         boolean z2;
-        float y = view.getY();
-        float height = y + view.getHeight();
-        if (y < bm.M(16.0f)) {
-            z = true;
-        } else {
-            z = false;
+        boolean z3;
+        boolean z4;
+        if (obj == this) {
+            return true;
         }
-        if (height > getHeight() - bm.M(16.0f)) {
-            z2 = true;
-        } else {
-            z2 = false;
+        if (!(obj instanceof eq4)) {
+            return false;
         }
-        if (!z && !z2) {
-            return super.drawChild(canvas, view, j);
+        eq4 eq4Var = (eq4) obj;
+        int i = eq4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-        canvas.saveLayer(0.0f, y, getWidth(), height, null);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(16.0f), this.c);
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, eq4Var.c)) {
+            return false;
         }
-        if (z2) {
-            canvas.drawRect(0.0f, getHeight() - bm.M(16.0f), getWidth(), getHeight(), this.d);
+        int i3 = this.a;
+        if (i3 == 2) {
+            vp7 vp7Var = this.d;
+            if (vp7Var == null) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            vp7 vp7Var2 = eq4Var.d;
+            if (vp7Var2 == null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (z3 != z4) {
+                return false;
+            }
+            if (vp7Var != null && vp7Var.a != vp7Var2.a) {
+                return false;
+            }
         }
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        gq4 gq4Var = this.a;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gq4Var.I.getHeight() - gq4Var.H.getHeight(), 1073741824));
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        Matrix matrix = this.e;
-        matrix.reset();
-        matrix.postTranslate(0.0f, i2 - bm.M(16.0f));
-        this.b.setLocalMatrix(matrix);
+        if (i3 == 5) {
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
+            if (tL_dialogFilterSuggested == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = eq4Var.e;
+            if (tL_dialogFilterSuggested2 == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z != z2) {
+                return false;
+            }
+            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
+                return false;
+            }
+        }
+        return true;
     }
 }

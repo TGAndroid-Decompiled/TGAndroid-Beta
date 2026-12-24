@@ -1,67 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sh4 implements RequestDelegate {
-    public final byte a;
-    public final hi4 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class sh4 {
+    public final View a;
+    public final Bitmap b;
+    public boolean c;
+    public final Paint d = new Paint(2);
+    public float e;
 
-    public sh4(hi4 hi4Var, byte b) {
-        this.a = b;
-        this.b = hi4Var;
+    public sh4(View view, Bitmap bitmap) {
+        this.a = view;
+        this.b = bitmap;
     }
 
-    @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final hi4 hi4Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hi4 hi4Var2 = hi4Var;
-                        switch (b2) {
-                            case 0:
-                                hi4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    xu2.u(null, 2131750698, j41.b0(hi4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                hi4Var2.g0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                hi4Var.getClass();
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hi4 hi4Var2 = hi4Var;
-                        switch (b2) {
-                            case 0:
-                                hi4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    xu2.u(null, 2131750698, j41.b0(hi4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                hi4Var2.g0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public static sh4 a(View view) {
+        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
+            int width = view.getWidth();
+            int height = view.getHeight();
+            if (width > 0 && height > 0 && width * height <= 4000000) {
+                try {
+                    Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                    Canvas canvas = new Canvas(createBitmap);
+                    float alpha = view.getAlpha();
+                    view.setAlpha(1.0f);
+                    view.draw(canvas);
+                    view.setAlpha(alpha);
+                    return new sh4(view, createBitmap);
+                } catch (Throwable unused) {
+                    return null;
+                }
+            }
+            return null;
         }
+        return null;
     }
 }

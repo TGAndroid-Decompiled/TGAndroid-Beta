@@ -1,6 +1,7 @@
 package defpackage;
 
-import android.view.View;
-public interface o1c {
-    int e(View view);
+import android.content.BroadcastReceiver;
+public abstract class o1c extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

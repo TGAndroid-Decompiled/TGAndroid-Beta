@@ -1,140 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class dja extends wdb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class dja extends FrameLayout {
+    public final TextView a;
+    public final yj9 b;
+    public final ImageView c;
     public float d;
-    public final Paint e;
+    public ValueAnimator e;
+    public final xja f;
 
-    public dja(boolean z) {
+    public dja(xja xjaVar, Context context, boolean z) {
+        super(context);
+        int i;
+        this.f = xjaVar;
+        LinearLayout j = dg9.j(context, 0);
         if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(bm.M(2.0f));
+            i = 3;
+        } else {
+            i = 17;
         }
+        addView(j, mgf.e(-2, -2, i));
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.f(2131624327, 20, 20, null);
+        int i2 = l8c.Ff;
+        h8c h8cVar = xjaVar.d1;
+        n9c.s(imageView, i2, h8cVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView((View) imageView, mgf.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, i2, h8cVar);
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, mgf.r(-2, -2, 17));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232111);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        n9c.s(imageView2, l8c.Hf, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView2, mgf.e(24, 24, 21));
     }
 
-    @Override
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
     }
 
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+    public final void b(boolean z) {
         float f;
-        float f2;
-        float f3;
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = p0c.b2;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
         }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(255);
-            }
-            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
-            if (this.a) {
-                f = 3.0f;
-            } else {
-                f = 4.0f;
-            }
-            float M2 = bm.M(f);
-            float M3 = M + bm.M(4.0f);
-            float f4 = 8.0f;
-            if (this.a) {
-                f2 = 7.0f;
-            } else {
-                f2 = 8.0f;
-            }
-            float M4 = bm.M(f2);
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, M2, M3, M4, paint2);
-            if (this.a) {
-                f3 = 11.0f;
-            } else {
-                f3 = 12.0f;
-            }
-            float M5 = bm.M(f3);
-            float M6 = M + bm.M(4.0f);
-            if (this.a) {
-                f4 = 7.0f;
-            }
-            canvas2.drawLine(M, M5, M6, bm.M(f4), paint2);
-            i++;
-            canvas = canvas2;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            this.d = (((float) j) / 500.0f) + this.d;
-            while (true) {
-                float f5 = this.d;
-                if (f5 > 1.0f) {
-                    this.d = f5 - 1.0f;
-                } else {
-                    a();
-                    return;
-                }
-            }
-        }
+        this.d = f;
+        float M = (1.0f - this.d) * cn.M(-8.0f);
+        yj9 yj9Var = this.b;
+        yj9Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * cn.M(-8.0f));
+        yj9Var.setAlpha(this.d);
     }
 
     @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(14.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), 1073741824));
     }
 }

@@ -1,36 +1,17 @@
 package defpackage;
+public final class vae implements y68 {
+    public static final vae a = new Object();
 
-import java.io.IOException;
-import java.nio.charset.Charset;
-public abstract class vae {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            gle gleVar = (gle) this;
-            int e = gleVar.e();
-            byte[] bArr = new byte[e];
-            ffe ffeVar = new ffe(e, bArr);
-            due a = lte.c.a(gleVar.getClass());
-            yfe yfeVar = ffeVar.a;
-            yfe yfeVar2 = yfeVar;
-            if (yfeVar == null) {
-                ?? obj = new Object();
-                Charset charset = lme.a;
-                obj.a = ffeVar;
-                ffeVar.a = obj;
-                yfeVar2 = obj;
-            }
-            a.b(gleVar, yfeVar2);
-            if (e - ffeVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            xhc.h(ho4.x("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public abstract int b(due dueVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

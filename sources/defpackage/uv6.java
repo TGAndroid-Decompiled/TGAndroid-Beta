@@ -1,88 +1,33 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_reportMusicListen;
-public final class uv6 {
-    public final int a;
-    public TLRPC.TL_inputDocument b;
-    public long c = -9223372036854775807L;
-    public final ArrayList d = new ArrayList();
-    public final v86 e = new v86(this, (byte) 20);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uv6 extends c4 {
+    public static final Parcelable.Creator<uv6> CREATOR = new faf((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
-    public uv6(int i) {
-        this.a = i;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            return;
-        }
-        d();
-        this.b = null;
-    }
-
-    public final long b() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Pair pair = (Pair) obj;
-            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
-        }
-        return j;
-    }
-
-    public final void c(long j, long j2) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
-                break;
-            }
-            i++;
-        }
-        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
-        int max = Math.max(0, i - 1);
-        while (max < arrayList.size() - 1) {
-            Pair pair = (Pair) arrayList.get(max);
-            int i2 = max + 1;
-            Pair pair2 = (Pair) arrayList.get(i2);
-            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
-                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
-                arrayList.remove(i2);
-            } else {
-                max = i2;
-            }
-        }
-    }
-
-    public final void d() {
-        bm.r(this.e);
-        if (this.b == null || b() < 3000) {
-            return;
-        }
-        TLMethod_messages_reportMusicListen tLMethod_messages_reportMusicListen = new TLMethod_messages_reportMusicListen();
-        tLMethod_messages_reportMusicListen.id = this.b;
-        tLMethod_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_reportMusicListen, null);
-        this.c = -9223372036854775807L;
-        this.d.clear();
-    }
-
-    public final void e(TLRPC.TL_inputDocument tL_inputDocument) {
-        bm.r(this.e);
-        if (tL_inputDocument.id == 0) {
-            tL_inputDocument = null;
-        }
-        this.b = tL_inputDocument;
-        this.c = -9223372036854775807L;
-        this.d.clear();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        int i2 = this.a;
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        umf.l(parcel, 3, this.b);
+        double d = this.c;
+        umf.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        umf.l(parcel, 5, this.d);
+        long j = this.e;
+        umf.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        umf.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        umf.s(parcel, r);
     }
 }

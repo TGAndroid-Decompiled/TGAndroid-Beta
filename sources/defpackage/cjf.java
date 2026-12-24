@@ -1,45 +1,37 @@
 package defpackage;
+public final class cjf extends sue {
+    private static final cjf zzb;
+    private int zzd;
+    private int zze;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class cjf extends k65 {
+    static {
+        ?? sueVar = new sue();
+        zzb = sueVar;
+        sue.k(cjf.class, sueVar);
+    }
+
+    public static cjf n() {
+        return zzb;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        if (queryLocalInterface instanceof the) {
-            return (the) queryLocalInterface;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new use(zzb);
+                }
+                return new sue();
+            }
+            return new j3f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", oje.i});
         }
-        return new the(iBinder);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return vxd.c;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return false;
+        return (byte) 1;
     }
 }

@@ -1,127 +1,57 @@
 package defpackage;
+public final class cnc {
+    public static final cnc b;
+    public static final String c;
+    public final b16 a;
 
-import sun.misc.Unsafe;
-public final class cnc extends enc {
-    public final byte b;
-
-    public cnc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        bw4 bw4Var = b16.b;
+        b = new cnc(zq9.e);
+        String str = ayc.a;
+        c = "0";
     }
 
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (fnc.g) {
-                    return fnc.e(j, obj);
-                }
-                if (((byte) ((fnc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
+    public cnc(zq9 zq9Var) {
+        this.a = b16.q(zq9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            b16 b16Var = this.a;
+            if (i2 >= b16Var.size()) {
                 return false;
-            default:
-                if (fnc.g) {
-                    return fnc.e(j, obj);
-                }
-                if (((byte) ((fnc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (fnc.g) {
-                    fnc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+            }
+            bnc bncVar = (bnc) b16Var.get(i2);
+            boolean[] zArr = bncVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                } else if (zArr[i3]) {
+                    if (bncVar.b.c == i) {
+                        return true;
+                    }
                 } else {
-                    fnc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+                    i3++;
                 }
-            default:
-                if (fnc.g) {
-                    fnc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    fnc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+            }
+            i2++;
         }
     }
 
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (fnc.g) {
-                    fnc.k(j, obj, b);
-                    return;
-                } else {
-                    fnc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (fnc.g) {
-                    fnc.k(j, obj, b);
-                    return;
-                } else {
-                    fnc.l(j, obj, b);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+        if (obj != null && cnc.class == obj.getClass()) {
+            return this.a.equals(((cnc) obj).a);
         }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
         return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

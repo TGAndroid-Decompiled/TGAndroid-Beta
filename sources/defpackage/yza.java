@@ -1,39 +1,17 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class yza extends o3 {
-    public static final gm3 f;
-    public static final gm3 h;
-    public float e;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class yza extends ScrollSlidingTextTabStrip {
+    public final a2b u0;
 
-    static {
-        pb4 pb4Var = new pb4(yza.class, "SoundMediaHeaderBox.java");
-        f = pb4Var.e(pb4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public yza(a2b a2bVar, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.u0 = a2bVar;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = q4f.e(byteBuffer);
-        q4f.f(byteBuffer);
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        s4f.c(byteBuffer, this.e);
-        s4f.d(0, byteBuffer);
-    }
-
-    public final String toString() {
-        yja b = pb4.b(h, this, this);
-        ym9.a().getClass();
-        ym9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        xr1.s(pb4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    public final int f(int i) {
+        return this.u0.i1(i);
     }
 }

@@ -12,7 +12,7 @@ public class TLMethod_payments_getPremiumGiftCodeOptions extends TLMethod<Vector
 
     @Override
     public Vector<TLRPC.TL_premiumGiftCodeOption> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new stb((byte) 5));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 10));
     }
 
     @Override

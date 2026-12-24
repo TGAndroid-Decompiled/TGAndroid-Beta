@@ -1,49 +1,55 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class c13 implements ph9 {
-    public final k0c a;
-    public final Context b;
-    public final f13 c;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class c13 implements View.OnClickListener {
+    public final byte a;
+    public final p13 b;
 
-    public c13(f13 f13Var, k0c k0cVar, Context context) {
-        this.c = f13Var;
-        this.a = k0cVar;
-        this.b = context;
+    public c13(p13 p13Var, byte b) {
+        this.a = b;
+        this.b = p13Var;
     }
 
     @Override
-    public final void e(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        f13 f13Var = this.c;
-        su4 su4Var = f13Var.Y1;
-        HashMap hashMap = f13Var.a2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) f13Var.U1.G(i - 1).H) == null) {
-            return;
-        }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            su4Var.c((wj5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = f13Var.d2;
-            if (size >= i2) {
-                o40.w(wi6.a0(null, null, 2131746704, Integer.valueOf(i2)), new j41(f13Var.e2, this.a), 2131624070, 36);
+    public final void onClick(View view) {
+        byte b = this.a;
+        p13 p13Var = this.b;
+        switch (b) {
+            case 0:
+                p13Var.K = false;
+                p13Var.z.invalidate();
+                p13Var.b();
                 return;
-            }
-            wj5 wj5Var = new wj5(this.b, tL_help_country);
-            wj5Var.setOnClickListener(new z03(f13Var, (byte) 4));
-            su4Var.a(wj5Var);
-            hashMap.put(tL_help_country.iso2, wj5Var);
-            z = true;
+            case 1:
+                Activity activity = p13Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
+                        launchActivity.O().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
+                }
+                p13Var.K = false;
+                p13Var.z.invalidate();
+                p13Var.b();
+                return;
+            case 2:
+                n13 n13Var = p13Var.l;
+                if (n13Var != null) {
+                    n13Var.R();
+                }
+                p13Var.d();
+                return;
+            default:
+                n13 n13Var2 = p13Var.l;
+                if (n13Var2 != null) {
+                    n13Var2.u();
+                }
+                p13Var.d();
+                return;
         }
-        if (view instanceof rda) {
-            ((rda) view).c(z, true);
-        }
-        f13Var.U1.O(true);
-        f13Var.V1.c(hashMap.size(), true);
     }
 }

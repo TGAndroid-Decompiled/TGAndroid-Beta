@@ -1,8 +1,6 @@
 package defpackage;
-public final class ns9 {
-    public final ht9 a;
+public interface ns9 {
+    void c();
 
-    public ns9(ht9 ht9Var) {
-        this.a = ht9Var;
-    }
+    void e(os9 os9Var);
 }

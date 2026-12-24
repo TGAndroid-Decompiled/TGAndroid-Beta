@@ -1,162 +1,83 @@
 package defpackage;
-public final class gre implements m08 {
-    public static final gre a = new Object();
-    public static final pe4 b = new pe4("systemInfo", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("eventName", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("isThickClient", o40.o(m0c.q(q3e.class, new i2e(37))));
-    public static final pe4 e = new pe4("clientType", o40.o(m0c.q(q3e.class, new i2e(61))));
-    public static final pe4 f = new pe4("modelDownloadLogEvent", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 g = new pe4("customModelLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(20))));
-    public static final pe4 h = new pe4("customModelInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 i = new pe4("customModelCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(29))));
-    public static final pe4 j = new pe4("onDeviceFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(5))));
-    public static final pe4 k = new pe4("onDeviceFaceLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(59))));
-    public static final pe4 l = new pe4("onDeviceTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(6))));
-    public static final pe4 m = new pe4("onDeviceTextDetectionLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(79))));
-    public static final pe4 n = new pe4("onDeviceBarcodeDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(7))));
-    public static final pe4 o = new pe4("onDeviceBarcodeLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(58))));
-    public static final pe4 p = new pe4("onDeviceImageLabelCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(48))));
-    public static final pe4 q = new pe4("onDeviceImageLabelLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(49))));
-    public static final pe4 r = new pe4("onDeviceImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(18))));
-    public static final pe4 s = new pe4("onDeviceObjectCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(26))));
-    public static final pe4 t = new pe4("onDeviceObjectLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(27))));
-    public static final pe4 u = new pe4("onDeviceObjectInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(28))));
-    public static final pe4 v = new pe4("onDevicePoseDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(44))));
-    public static final pe4 w = new pe4("onDeviceSegmentationLogEvent", o40.o(m0c.q(q3e.class, new i2e(45))));
-    public static final pe4 x = new pe4("onDeviceSmartReplyLogEvent", o40.o(m0c.q(q3e.class, new i2e(19))));
-    public static final pe4 y = new pe4("onDeviceLanguageIdentificationLogEvent", o40.o(m0c.q(q3e.class, new i2e(21))));
-    public static final pe4 z = new pe4("onDeviceTranslationLogEvent", o40.o(m0c.q(q3e.class, new i2e(22))));
-    public static final pe4 A = new pe4("cloudFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(8))));
-    public static final pe4 B = new pe4("cloudCropHintDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(9))));
-    public static final pe4 C = new pe4("cloudDocumentTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(10))));
-    public static final pe4 D = new pe4("cloudImagePropertiesDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(11))));
-    public static final pe4 E = new pe4("cloudImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(12))));
-    public static final pe4 F = new pe4("cloudLandmarkDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(13))));
-    public static final pe4 G = new pe4("cloudLogoDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(14))));
-    public static final pe4 H = new pe4("cloudSafeSearchDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(15))));
-    public static final pe4 I = new pe4("cloudTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(16))));
-    public static final pe4 J = new pe4("cloudWebSearchDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(17))));
-    public static final pe4 K = new pe4("automlImageLabelingCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(23))));
-    public static final pe4 L = new pe4("automlImageLabelingLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(24))));
-    public static final pe4 M = new pe4("automlImageLabelingInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(25))));
-    public static final pe4 N = new pe4("isModelDownloadedLogEvent", o40.o(m0c.q(q3e.class, new i2e(39))));
-    public static final pe4 O = new pe4("deleteModelLogEvent", o40.o(m0c.q(q3e.class, new i2e(40))));
-    public static final pe4 P = new pe4("aggregatedAutomlImageLabelingInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(30))));
-    public static final pe4 Q = new pe4("aggregatedCustomModelInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(31))));
-    public static final pe4 R = new pe4("aggregatedOnDeviceFaceDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(32))));
-    public static final pe4 S = new pe4("aggregatedOnDeviceBarcodeDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(33))));
-    public static final pe4 T = new pe4("aggregatedOnDeviceImageLabelDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(34))));
-    public static final pe4 U = new pe4("aggregatedOnDeviceObjectInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(35))));
-    public static final pe4 V = new pe4("aggregatedOnDeviceTextDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(36))));
-    public static final pe4 W = new pe4("aggregatedOnDevicePoseDetectionLogEvent", o40.o(m0c.q(q3e.class, new i2e(46))));
-    public static final pe4 X = new pe4("aggregatedOnDeviceSegmentationLogEvent", o40.o(m0c.q(q3e.class, new i2e(47))));
-    public static final pe4 Y = new pe4("pipelineAccelerationInferenceEvents", o40.o(m0c.q(q3e.class, new i2e(69))));
-    public static final pe4 Z = new pe4("remoteConfigLogEvent", o40.o(m0c.q(q3e.class, new i2e(42))));
-    public static final pe4 a0 = new pe4("inputImageConstructionLogEvent", o40.o(m0c.q(q3e.class, new i2e(50))));
-    public static final pe4 b0 = new pe4("leakedHandleEvent", o40.o(m0c.q(q3e.class, new i2e(51))));
-    public static final pe4 c0 = new pe4("cameraSourceLogEvent", o40.o(m0c.q(q3e.class, new i2e(52))));
-    public static final pe4 d0 = new pe4("imageLabelOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(53))));
-    public static final pe4 e0 = new pe4("languageIdentificationOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(54))));
-    public static final pe4 f0 = new pe4("faceDetectionOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(60))));
-    public static final pe4 g0 = new pe4("nlClassifierOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(55))));
-    public static final pe4 h0 = new pe4("nlClassifierClientLibraryLogEvent", o40.o(m0c.q(q3e.class, new i2e(56))));
-    public static final pe4 i0 = new pe4("accelerationAllowlistLogEvent", o40.o(m0c.q(q3e.class, new i2e(57))));
-    public static final pe4 j0 = new pe4("toxicityDetectionCreateEvent", o40.o(m0c.q(q3e.class, new i2e(62))));
-    public static final pe4 k0 = new pe4("toxicityDetectionLoadEvent", o40.o(m0c.q(q3e.class, new i2e(63))));
-    public static final pe4 l0 = new pe4("toxicityDetectionInferenceEvent", o40.o(m0c.q(q3e.class, new i2e(64))));
-    public static final pe4 m0 = new pe4("barcodeDetectionOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(65))));
-    public static final pe4 n0 = new pe4("customImageLabelOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(66))));
-    public static final pe4 o0 = new pe4("codeScannerScanApiEvent", o40.o(m0c.q(q3e.class, new i2e(67))));
-    public static final pe4 p0 = new pe4("codeScannerOptionalModuleEvent", o40.o(m0c.q(q3e.class, new i2e(68))));
-    public static final pe4 q0 = new pe4("onDeviceExplicitContentCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(70))));
-    public static final pe4 r0 = new pe4("onDeviceExplicitContentLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(71))));
-    public static final pe4 s0 = new pe4("onDeviceExplicitContentInferenceLogEvent", o40.o(m0c.q(q3e.class, new i2e(72))));
-    public static final pe4 t0 = new pe4("aggregatedOnDeviceExplicitContentLogEvent", o40.o(m0c.q(q3e.class, new i2e(73))));
-    public static final pe4 u0 = new pe4("onDeviceSelfieFaceCreateLogEvent", o40.o(m0c.q(q3e.class, new i2e(74))));
-    public static final pe4 v0 = new pe4("onDeviceSelfieFaceLoadLogEvent", o40.o(m0c.q(q3e.class, new i2e(75))));
-    public static final pe4 w0 = new pe4("onDeviceSelfieFaceLogEvent", o40.o(m0c.q(q3e.class, new i2e(76))));
-    public static final pe4 x0 = new pe4("aggregatedOnDeviceSelfieFaceLogEvent", o40.o(m0c.q(q3e.class, new i2e(77))));
-    public static final pe4 y0 = new pe4("smartReplyOptionalModuleLogEvent", o40.o(m0c.q(q3e.class, new i2e(78))));
+
+import android.os.Parcelable;
+import com.google.android.gms.common.internal.BinderWrapper;
+import com.google.android.gms.maps.model.LatLng;
+public final class gre implements Parcelable.Creator {
+    public final byte a;
+
+    public gre(byte b) {
+        this.a = b;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        scf scfVar = (scf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, scfVar.a);
-        n08Var.a(c, scfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, scfVar.c);
-        n08Var.a(f, null);
-        n08Var.a(g, null);
-        n08Var.a(h, null);
-        n08Var.a(i, null);
-        n08Var.a(j, null);
-        n08Var.a(k, null);
-        n08Var.a(l, null);
-        n08Var.a(m, null);
-        n08Var.a(n, null);
-        n08Var.a(o, null);
-        n08Var.a(p, null);
-        n08Var.a(q, scfVar.d);
-        n08Var.a(r, scfVar.e);
-        n08Var.a(s, null);
-        n08Var.a(t, null);
-        n08Var.a(u, null);
-        n08Var.a(v, null);
-        n08Var.a(w, null);
-        n08Var.a(x, null);
-        n08Var.a(y, null);
-        n08Var.a(z, null);
-        n08Var.a(A, null);
-        n08Var.a(B, null);
-        n08Var.a(C, null);
-        n08Var.a(D, null);
-        n08Var.a(E, null);
-        n08Var.a(F, null);
-        n08Var.a(G, null);
-        n08Var.a(H, null);
-        n08Var.a(I, null);
-        n08Var.a(J, null);
-        n08Var.a(K, null);
-        n08Var.a(L, null);
-        n08Var.a(M, null);
-        n08Var.a(N, null);
-        n08Var.a(O, null);
-        n08Var.a(P, null);
-        n08Var.a(Q, null);
-        n08Var.a(R, null);
-        n08Var.a(S, null);
-        n08Var.a(T, scfVar.f);
-        n08Var.a(U, null);
-        n08Var.a(V, null);
-        n08Var.a(W, null);
-        n08Var.a(X, null);
-        n08Var.a(Y, null);
-        n08Var.a(Z, null);
-        n08Var.a(a0, null);
-        n08Var.a(b0, null);
-        n08Var.a(c0, null);
-        n08Var.a(d0, null);
-        n08Var.a(e0, null);
-        n08Var.a(f0, null);
-        n08Var.a(g0, null);
-        n08Var.a(h0, null);
-        n08Var.a(i0, null);
-        n08Var.a(j0, null);
-        n08Var.a(k0, null);
-        n08Var.a(l0, null);
-        n08Var.a(m0, null);
-        n08Var.a(n0, null);
-        n08Var.a(o0, null);
-        n08Var.a(p0, null);
-        n08Var.a(q0, null);
-        n08Var.a(r0, null);
-        n08Var.a(s0, null);
-        n08Var.a(t0, null);
-        n08Var.a(u0, null);
-        n08Var.a(v0, null);
-        n08Var.a(w0, null);
-        n08Var.a(x0, null);
-        n08Var.a(y0, null);
+    public final java.lang.Object createFromParcel(android.os.Parcel r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gre.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new d26[i];
+            case 1:
+                return new kh0[i];
+            case 2:
+                return new dme[i];
+            case 3:
+                return new cc6[i];
+            case 4:
+                return new nef[i];
+            case 5:
+                return new xxe[i];
+            case 6:
+                return new LatLng[i];
+            case 7:
+                return new e26[i];
+            case 8:
+                return new hre[i];
+            case 9:
+                return new nh0[i];
+            case 10:
+                return new hg1[i];
+            case 11:
+                return new jre[i];
+            case 12:
+                return new mre[i];
+            case 13:
+                return new o1f[i];
+            case 14:
+                return new a2f[i];
+            case 15:
+                return new k2f[i];
+            case 16:
+                return new y2f[i];
+            case 17:
+                return new k3f[i];
+            case 18:
+                return new i4f[i];
+            case 19:
+                return new lye[i];
+            case 20:
+                return new mye[i];
+            case 21:
+                return new vy5[i];
+            case 22:
+                return new ky6[i];
+            case 23:
+                return new pe4[i];
+            case 24:
+                return new mh0[i];
+            case 25:
+                return new BinderWrapper[i];
+            case 26:
+                return new g5f[i];
+            case 27:
+                return new s5f[i];
+            case 28:
+                return new k6f[i];
+            default:
+                return new r4f[i];
+        }
     }
 }

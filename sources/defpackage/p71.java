@@ -1,25 +1,106 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class p71 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class p71 implements RequestDelegate {
     public final byte a;
-    public final i81 b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final m81 f;
+    public final r71 b;
 
-    public p71(i81 i81Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, m81 m81Var, byte b) {
+    public p71(r71 r71Var, byte b) {
         this.a = b;
-        this.b = i81Var;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = m81Var;
+        this.b = r71Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p71.run():void");
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final r71 r71Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        r71 r71Var2 = r71Var;
+                        switch (b2) {
+                            case 0:
+                                int i = r71Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    r71Var2.b.add(tL_businessChatLink);
+                                    j38.f(i).k(128, new Object[0]);
+                                    j38.f(i).k(129, tL_businessChatLink);
+                                    r71Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = r71Var2.b;
+                                int i2 = r71Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    pq7.v1(i2).o4(businesschatlinks.users, false);
+                                    pq7.v1(i2).h4(businesschatlinks.chats, false);
+                                    et7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    j38.f(i2).k(128, new Object[0]);
+                                    r71Var2.f();
+                                } else {
+                                    tk4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                r71Var2.c = false;
+                                r71Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        r71 r71Var2 = r71Var;
+                        switch (b2) {
+                            case 0:
+                                int i = r71Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    r71Var2.b.add(tL_businessChatLink);
+                                    j38.f(i).k(128, new Object[0]);
+                                    j38.f(i).k(129, tL_businessChatLink);
+                                    r71Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = r71Var2.b;
+                                int i2 = r71Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    pq7.v1(i2).o4(businesschatlinks.users, false);
+                                    pq7.v1(i2).h4(businesschatlinks.chats, false);
+                                    et7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    j38.f(i2).k(128, new Object[0]);
+                                    r71Var2.f();
+                                } else {
+                                    tk4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                r71Var2.c = false;
+                                r71Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
+        }
     }
 }

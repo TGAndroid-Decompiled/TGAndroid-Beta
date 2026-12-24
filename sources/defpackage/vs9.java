@@ -1,101 +1,48 @@
 package defpackage;
+public final class vs9 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final kyc c;
 
-import java.util.ArrayList;
-public final class vs9 extends qyb {
-    public final ft9 F0;
-    public final ht9 G0;
-
-    public vs9(ht9 ht9Var, ft9 ft9Var) {
-        this.G0 = ht9Var;
-        this.F0 = ft9Var;
+    public vs9(ygb ygbVar, boolean[] zArr, kyc kycVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = kycVar;
     }
 
     @Override
-    public final boolean B() {
-        ht9 ht9Var = this.G0;
-        CharSequence q = ht9Var.v3.q();
-        if (q != null && q.length() != 0) {
-            ht9Var.n5(q);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void C() {
-        ht9 ht9Var = this.G0;
-        CharSequence q = ht9Var.v3.q();
-        if (q != null && q.length() > 0) {
-            ht9Var.n5(q);
-        }
-        ht9Var.I2();
-    }
-
-    @Override
-    public final void E() {
-        super.E();
-        this.F0.r();
-    }
-
-    @Override
-    public final void G() {
-        this.G0.k4();
-    }
-
-    @Override
-    public final boolean I() {
-        if (Z()) {
-            return true;
-        }
-        return this.G0.d5();
-    }
-
-    @Override
-    public final void J(float f, float f2) {
-        ht9 ht9Var = this.G0;
-        ht9Var.A3 = true;
-        ht9Var.B3 = f;
-        ht9Var.C3 = f2;
-    }
-
-    @Override
-    public final boolean i() {
-        int size;
-        String str;
-        int length;
-        ht9 ht9Var = this.G0;
-        vs9 vs9Var = ht9Var.v3;
-        ArrayList arrayList = ht9Var.t3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && vs9Var.w() && vs9Var.p0 == 0 && vs9Var.q0 == 0 && vs9Var.r0 <= 0 && vs9Var.s0 == (size = arrayList.size() - 1)) {
-            vl0 vl0Var = (vl0) arrayList.get(size);
-            if (dx9.n(vl0Var.b)) {
-                str = fx9.l(dx9.h(vl0Var.b));
-            } else {
-                str = "";
-            }
-            int i = !str.isEmpty();
-            if (vs9Var.t0 == i) {
-                if (i == 1) {
-                    length = str.length();
-                } else {
-                    length = dx9.y(vl0Var.b).length();
+    public final void run() {
+        byte b = this.a;
+        kyc kycVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && kycVar != null) {
+                    zArr[0] = true;
+                    kycVar.a(Boolean.FALSE);
+                    return;
                 }
-                if (vs9Var.u0 >= length) {
-                    z = true;
+                return;
+            case 1:
+                if (!zArr[0] && kycVar != null) {
+                    zArr[0] = true;
+                    kycVar.a(Boolean.TRUE);
                 }
-            }
+                cn.h3(new hz6((byte) 18), 220L);
+                return;
+            default:
+                if (!zArr[0] && kycVar != null) {
+                    kycVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
+                return;
         }
-        return !z;
     }
 
-    @Override
-    public final int n() {
-        return this.G0.getPaddingBottom();
-    }
-
-    @Override
-    public final int o() {
-        return this.G0.getPaddingTop();
+    public vs9(byte b, kyc kycVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = kycVar;
     }
 }

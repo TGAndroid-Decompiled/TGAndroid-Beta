@@ -1,227 +1,217 @@
 package defpackage;
 
-import android.util.LruCache;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.util.zip.GZIPInputStream;
-public final class s48 {
-    public final zr6 a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final r48 f;
-    public final LruCache g = new LruCache(16);
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class s48 extends i01 implements f38 {
+    public final r48 k1;
+    public final yj9 l1;
+    public kyc m1;
 
-    public s48(zr6 zr6Var) {
-        this.a = zr6Var;
-        byte[] g = zr6Var.g((int) Math.min(127L, zr6Var.c), 0L);
-        if (g.length >= 127 && g[0] == 80 && g[1] == 77 && g[2] == 84 && g[7] == 3) {
-            long f = f(8, g);
-            long f2 = f(16, g);
-            this.b = f(40, g);
-            this.c = f(56, g);
-            this.d = g[97] & 255;
-            this.e = g[98] & 255;
-            byte b = g[99];
-            byte b2 = g[100];
-            byte b3 = g[101];
-            c(102, g);
-            c(106, g);
-            c(110, g);
-            c(114, g);
-            this.f = d((int) f2, f);
-            return;
-        }
-        vi6.l("not a PMTiles v3 archive");
-        throw null;
-    }
+    public s48(Context context, boolean z, kyc kycVar) {
+        super(context, false);
+        int i;
+        this.m1 = kycVar;
+        LinearLayout j = dg9.j(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ?? imageView = new ImageView(context);
+        this.l1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.f(2131624206, 46, 46, null);
+        imageView.d();
+        int M = cn.M(72.0f);
+        int i2 = l8c.xi;
+        ShapeDrawable I = l8c.I(M, l8c.v0(null, i2, false));
+        j9c M2 = n9c.M(i2);
+        imageView.setBackground(I);
+        n9c.j(imageView, I, M2, null, null);
+        frameLayout.addView((View) imageView, mgf.e(72, 72, 17));
+        r48 r48Var = new r48(context);
+        this.k1 = r48Var;
+        frameLayout.addView(r48Var, mgf.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        r48Var.a(0);
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final s48 b;
 
-    public static byte[] b(byte[] bArr) {
-        GZIPInputStream gZIPInputStream = new GZIPInputStream(new ByteArrayInputStream(bArr), 8192);
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(bArr.length << 2);
-            byte[] bArr2 = new byte[16384];
-            while (true) {
-                int read = gZIPInputStream.read(bArr2);
-                if (read > 0) {
-                    byteArrayOutputStream.write(bArr2, 0, read);
-                } else {
-                    byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    gZIPInputStream.close();
-                    return byteArray;
-                }
+            {
+                this.b = this;
             }
-        } catch (Throwable th) {
-            try {
-                gZIPInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
 
-    public static void c(int i, byte[] bArr) {
-        byte b = bArr[i];
-        byte b2 = bArr[i + 1];
-        byte b3 = bArr[i + 2];
-        byte b4 = bArr[i + 3];
-    }
-
-    public static long e(int i, int i2, int i3) {
-        long j;
-        long j2;
-        long j3 = 0;
-        for (int i4 = 0; i4 < i; i4++) {
-            j3 += 1 << (i4 << 1);
-        }
-        long j4 = i2;
-        long j5 = i3;
-        long j6 = 0;
-        for (long j7 = (1 << i) / 2; j7 > 0; j7 /= 2) {
-            if ((j4 & j7) > 0) {
-                j = 1;
-            } else {
-                j = 0;
-            }
-            if ((j5 & j7) > 0) {
-                j2 = 1;
-            } else {
-                j2 = 0;
-            }
-            j6 = (j7 * j7 * ((3 * j) ^ j2)) + j6;
-            if (j2 == 0) {
-                if (j == 1) {
-                    long j8 = j7 - 1;
-                    j4 = j8 - j4;
-                    j5 = j8 - j5;
-                }
-                long j9 = j5;
-                j5 = j4;
-                j4 = j9;
-            }
-        }
-        return j3 + j6;
-    }
-
-    public static long f(int i, byte[] bArr) {
-        long j = 0;
-        for (int i2 = 7; i2 >= 0; i2--) {
-            j = (j << 8) | (bArr[i + i2] & 255);
-        }
-        return j;
-    }
-
-    public static long g(byte[] bArr, int[] iArr) {
-        byte b;
-        long j = 0;
-        int i = 0;
-        do {
-            int i2 = iArr[0];
-            if (i2 < bArr.length) {
-                iArr[0] = i2 + 1;
-                j |= (b & Byte.MAX_VALUE) << i;
-                if ((bArr[i2] & 128) == 0) {
-                    return j;
-                }
-                i += 7;
-            } else {
-                vi6.l("truncated varint");
-                return 0L;
-            }
-        } while (i <= 63);
-        vi6.l("bad varint");
-        return 0L;
-    }
-
-    public final byte[] a(int i, int i2, int i3) {
-        r48 r48Var;
-        long e = e(i, i2, i3);
-        r48 r48Var2 = this.f;
-        for (int i4 = 0; i4 < 4; i4++) {
-            int length = r48Var2.a.length - 1;
-            int i5 = -1;
-            int i6 = 0;
-            while (i6 <= length) {
-                int i7 = (i6 + length) >>> 1;
-                if (r48Var2.a[i7] <= e) {
-                    i6 = i7 + 1;
-                    i5 = i7;
-                } else {
-                    length = i7 - 1;
-                }
-            }
-            if (i5 >= 0) {
-                int i8 = r48Var2.b[i5];
-                if (i8 == 0) {
-                    long j = this.b + r48Var2.d[i5];
-                    synchronized (this.g) {
-                        r48Var = (r48) this.g.get(Long.valueOf(j));
-                    }
-                    if (r48Var == null) {
-                        r48Var2 = d(r48Var2.c[i5], j);
-                        synchronized (this.g) {
-                            this.g.put(Long.valueOf(j), r48Var2);
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                s48 s48Var = this.b;
+                switch (b) {
+                    case 0:
+                        yj9 yj9Var = s48Var.l1;
+                        if (!yj9Var.b()) {
+                            yj9Var.setProgress(0.0f);
+                            yj9Var.d();
+                            return;
                         }
-                    } else {
-                        r48Var2 = r48Var;
-                    }
-                } else if (e < r48Var2.a[i5] + i8) {
-                    byte[] g = this.a.g(r48Var2.c[i5], this.c + r48Var2.d[i5]);
-                    if (this.e == 2) {
-                        return b(g);
-                    }
-                    return g;
-                } else {
-                    return null;
+                        return;
+                    default:
+                        kyc kycVar2 = s48Var.m1;
+                        if (kycVar2 != null) {
+                            kycVar2.a(Boolean.TRUE);
+                            s48Var.m1 = null;
+                        }
+                        s48Var.dismiss();
+                        return;
                 }
-            } else {
-                return null;
+            }
+        });
+        j.addView(frameLayout, mgf.o(-1, 110));
+        TextView textView = new TextView(context);
+        int i3 = l8c.d5;
+        n9c.X(textView, i3, null);
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(xo6.M0(2131747448, null));
+        textView.setPadding(cn.M(30.0f), 0, cn.M(30.0f), 0);
+        j.addView(textView, mgf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        n9c.X(textView2, i3, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(xo6.M0(2131747449, null));
+        textView2.setPadding(cn.M(30.0f), cn.M(10.0f), cn.M(30.0f), cn.M(21.0f));
+        j.addView(textView2, mgf.o(-1, -2));
+        j.addView(new b6(2131232240, context, xo6.M0(2131747452, null)), mgf.o(-1, -2));
+        j.addView(new b6(2131232236, context, xo6.M0(2131747451, null)), mgf.o(-1, -2));
+        j.addView(new b6(2131232122, context, xo6.M0(2131747450, null)), mgf.o(-1, -2));
+        this.Q = j;
+        H(l8c.b5);
+        TextView textView3 = new TextView(context);
+        if (z) {
+            i = 2131747446;
+        } else {
+            i = 2131747447;
+        }
+        textView3.setText(xo6.M0(i, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(cn.o());
+        textView3.setTextSize(1, 14.0f);
+        n9c.X(textView3, l8c.Bi, null);
+        l4a e = d8c.e(l8c.v0(null, i2, false), 24.0f);
+        j9c M3 = n9c.M(i2);
+        j9c e2 = n9c.e(i2);
+        textView3.setBackground(e);
+        n9c.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) {
+            public final s48 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                s48 s48Var = this.b;
+                switch (b) {
+                    case 0:
+                        yj9 yj9Var = s48Var.l1;
+                        if (!yj9Var.b()) {
+                            yj9Var.setProgress(0.0f);
+                            yj9Var.d();
+                            return;
+                        }
+                        return;
+                    default:
+                        kyc kycVar2 = s48Var.m1;
+                        if (kycVar2 != null) {
+                            kycVar2.a(Boolean.TRUE);
+                            s48Var.m1 = null;
+                        }
+                        s48Var.dismiss();
+                        return;
+                }
+            }
+        });
+        j.addView(textView3, mgf.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i4 = 0; i4 < 4; i4++) {
+            try {
+                j38.f(i4).b(this, 2);
+            } catch (Exception unused) {
             }
         }
-        return null;
     }
 
-    public final r48 d(int i, long j) {
-        int[] iArr;
-        long j2;
-        int i2;
-        byte[] g = this.a.g(i, j);
-        if (this.d == 2) {
-            g = b(g);
-        }
-        int[] iArr2 = {0};
-        int g2 = (int) g(g, iArr2);
-        r48 r48Var = new r48(g2);
-        long j3 = 0;
-        for (int i3 = 0; i3 < g2; i3++) {
-            j3 += g(g, iArr2);
-            r48Var.a[i3] = j3;
-        }
-        for (int i4 = 0; i4 < g2; i4++) {
-            r48Var.b[i4] = (int) g(g, iArr2);
-        }
-        int i5 = 0;
-        while (true) {
-            iArr = r48Var.c;
-            if (i5 >= g2) {
-                break;
+    public static boolean A0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) {
+            long j = pq7.f1().getLong("askNotificationsAfter", -1L);
+            if (j != -2) {
+                if (j < 0 || System.currentTimeMillis() >= j) {
+                    return true;
+                }
+                return false;
             }
-            iArr[i5] = (int) g(g, iArr2);
-            i5++;
+            return false;
         }
-        for (int i6 = 0; i6 < g2; i6++) {
-            long g3 = g(g, iArr2);
-            int i7 = (g3 > 0L ? 1 : (g3 == 0L ? 0 : -1));
-            long[] jArr = r48Var.d;
-            if (i7 == 0 && i6 > 0) {
-                j2 = jArr[i6 - 1] + iArr[i2];
-            } else {
-                j2 = g3 - 1;
+        return false;
+    }
+
+    public static void z0() {
+        long j = pq7.f1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
             }
-            jArr[i6] = j2;
         }
-        return r48Var;
+        pq7.f1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = pq7.A5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += et7.a0(i5).O;
+                }
+                if (this.k1.a(i4)) {
+                    yj9 yj9Var = this.l1;
+                    if (!yj9Var.b()) {
+                        yj9Var.setProgress(0.0f);
+                        yj9Var.d();
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        kyc kycVar = this.m1;
+        if (kycVar != null) {
+            kycVar.a(Boolean.FALSE);
+            this.m1 = null;
+            z0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                j38.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

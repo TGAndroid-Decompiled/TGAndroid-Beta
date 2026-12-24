@@ -1,26 +1,20 @@
 package defpackage;
 
-import java.util.List;
-public final class nn5 extends ai0 {
-    public final List d;
-    public final long e;
+import org.webrtc.RendererCommon;
+public final class nn5 implements RendererCommon.RendererEvents {
+    public final on5 a;
 
-    public nn5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
+    public nn5(on5 on5Var) {
+        this.a = on5Var;
     }
 
     @Override
-    public final long a() {
-        b();
-        return this.e + ((ao5) this.d.get((int) this.c)).e;
+    public final void onFirstFrameRendered() {
+        cn.g3(new rb5(this.a, (byte) 15));
     }
 
     @Override
-    public final long c() {
-        b();
-        ao5 ao5Var = (ao5) this.d.get((int) this.c);
-        return this.e + ao5Var.e + ao5Var.c;
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        cn.g3(new rb5(this.a, (byte) 15));
     }
 }

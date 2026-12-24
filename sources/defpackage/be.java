@@ -1,23 +1,25 @@
 package defpackage;
-public final class be implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
 
-    public be(int i, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
+import android.content.DialogInterface;
+import android.view.View;
+import android.widget.AdapterView;
+public final class be implements AdapterView.OnItemClickListener {
+    public final fe a;
+    public final ce b;
+
+    public be(ce ceVar, fe feVar) {
+        this.b = ceVar;
+        this.a = feVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.be.run():void");
-    }
-
-    public be(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ce ceVar = this.b;
+        DialogInterface.OnClickListener onClickListener = ceVar.j;
+        fe feVar = this.a;
+        onClickListener.onClick(feVar.b, i);
+        if (!ceVar.l) {
+            feVar.b.dismiss();
+        }
     }
 }

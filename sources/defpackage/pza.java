@@ -1,91 +1,46 @@
 package defpackage;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import javax.net.SocketFactory;
-public final class pza extends Thread {
-    public final xcd a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final qd e;
-    public final qd f;
+import androidx.recyclerview.widget.RecyclerView;
+public final class pza extends lp9 {
+    public final hza a;
+    public final iza b;
+    public final a2b c;
 
-    public pza(xcd xcdVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, qd qdVar, qd qdVar2) {
-        this.a = xcdVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = qdVar;
-        this.f = qdVar2;
-    }
-
-    public final void a(Exception exc) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.s(exc);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    public final void b(Socket socket) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.t(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
-        }
+    public pza(a2b a2bVar, hza hzaVar, iza izaVar) {
+        this.c = a2bVar;
+        this.a = hzaVar;
+        this.b = izaVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(RecyclerView recyclerView, int i) {
         boolean z;
-        Socket socket = null;
-        try {
-            qd qdVar = this.e;
-            if (qdVar != null) {
-                ((CountDownLatch) qdVar.c).await(qdVar.b, TimeUnit.MILLISECONDS);
-            }
-            xcd xcdVar = this.a;
-            synchronized (xcdVar) {
-                if (((Socket) xcdVar.c) != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                socket = this.b.createSocket();
-                int i = t2a.a;
-                socket.connect(this.c, this.d);
-                b(socket);
-            }
-        } catch (Exception e) {
-            a(e);
-            if (socket != null) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
-                }
-            }
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c.U0 = z;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        a2b a2bVar = this.c;
+        p1b[] p1bVarArr = a2bVar.i1;
+        iza izaVar = this.b;
+        hza hzaVar = this.a;
+        a2bVar.A(hzaVar, (uo9) recyclerView, izaVar);
+        if (i2 != 0 && ((i4 = a2bVar.b0[0].y) == 0 || i4 == 5)) {
+            p1bVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = hzaVar.y) == 0 || a2b.m0(i3))) {
+            a2b.s1(hzaVar, p1bVarArr, true);
+        }
+        hzaVar.h.S0(true);
+        if (hzaVar.H != null) {
+            hzaVar.invalidate();
         }
     }
 }

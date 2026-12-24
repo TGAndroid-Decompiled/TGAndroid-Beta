@@ -1,24 +1,35 @@
 package defpackage;
-public final class dt7 implements Runnable {
-    public final byte a;
-    public final jt7 b;
 
-    public dt7(jt7 jt7Var, byte b) {
-        this.a = b;
-        this.b = jt7Var;
+import j$.util.Objects;
+public final class dt7 {
+    public long a;
+    public long b;
+
+    public static dt7 a(long j, long j2) {
+        ?? obj = new Object();
+        obj.a = j;
+        obj.b = j2;
+        return obj;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jt7 jt7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.x1(jt7Var.h1);
-                return;
-            default:
-                bm.I3(jt7Var.i1.getEditText());
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && dt7.class == obj.getClass()) {
+            dt7 dt7Var = (dt7) obj;
+            if (this.a == dt7Var.a && this.b == dt7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

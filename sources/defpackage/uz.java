@@ -1,131 +1,263 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class uz implements vpc {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Trace;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class uz implements k07 {
+    public final MediaCodec a;
+    public final xz b;
+    public final m07 c;
+    public final sv6 d;
+    public boolean e;
+    public byte f = 0;
 
-    public uz(pk7 pk7Var, long j, wq0 wq0Var) {
-        this.a = (byte) 4;
-        this.c = pk7Var;
-        this.b = j;
+    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, m07 m07Var, sv6 sv6Var) {
+        this.a = mediaCodec;
+        this.b = new xz(handlerThread);
+        this.c = m07Var;
+        this.d = sv6Var;
+    }
+
+    public static String a(int i, String str) {
+        StringBuilder sb = new StringBuilder(str);
+        if (i == 1) {
+            sb.append("Audio");
+        } else if (i == 2) {
+            sb.append("Video");
+        } else {
+            sb.append("Unknown(");
+            sb.append(i);
+            sb.append(")");
+        }
+        return sb.toString();
+    }
+
+    public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
+        boolean z;
+        sv6 sv6Var;
+        xz xzVar = this.b;
+        HandlerThread handlerThread = xzVar.b;
+        if (xzVar.c == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.q(z);
+        handlerThread.start();
+        Handler handler = new Handler(handlerThread.getLooper());
+        MediaCodec mediaCodec = this.a;
+        mediaCodec.setCallback(xzVar, handler);
+        xzVar.c = handler;
+        Trace.beginSection("configureCodec");
+        mediaCodec.configure(mediaFormat, surface, mediaCrypto, i);
+        Trace.endSection();
+        this.c.start();
+        Trace.beginSection("startCodec");
+        mediaCodec.start();
+        Trace.endSection();
+        if (Build.VERSION.SDK_INT >= 35 && (sv6Var = this.d) != null) {
+            sv6Var.a(mediaCodec);
+        }
+        this.f = (byte) 1;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void c(int i, i93 i93Var, long j, int i2) {
+        this.c.c(i, i93Var, j, i2);
+    }
+
+    @Override
+    public final void e(int i, int i2, int i3, long j) {
+        this.c.e(i, i2, i3, j);
+    }
+
+    @Override
+    public final void f(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override
+    public final void flush() {
+        this.c.flush();
+        this.a.flush();
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            xzVar.l++;
+            Handler handler = xzVar.c;
+            String str = ayc.a;
+            handler.post(new b1(xzVar, (byte) 29));
+        }
+        this.a.start();
+    }
+
+    @Override
+    public final void g() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override
+    public final MediaFormat getOutputFormat() {
+        MediaFormat mediaFormat;
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            mediaFormat = xzVar.h;
+            if (mediaFormat == null) {
+                throw new IllegalStateException();
+            }
+        }
+        return mediaFormat;
+    }
+
+    @Override
+    public final boolean h(oo4 oo4Var) {
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            xzVar.o = oo4Var;
+        }
+        return true;
+    }
+
+    @Override
+    public final void i(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override
+    public final int j() {
         boolean z;
-        int i;
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                f00 f00Var = (f00) obj3;
-                Boolean bool = (Boolean) obj;
-                String str = (String) obj2;
-                FrameLayout frameLayout = f00Var.b2;
-                f00Var.R1.setLoading(false);
-                f00Var.q2 = false;
-                if (bool != null) {
-                    if (j > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    x31 x31Var = new x31(f00Var.getContext(), f00Var.H0);
-                    x31Var.a.setImageResource(2131231122);
-                    if (z) {
-                        i = 2131750221;
-                    } else {
-                        i = 2131750220;
-                    }
-                    String M0 = wi6.M0(i, null);
-                    TextView textView = x31Var.b;
-                    textView.setText(M0);
-                    textView.setSingleLine(true);
-                    textView.setTextSize(1, 15.0f);
-                    textView.setMaxLines(1);
-                    textView.setTypeface(bm.o());
-                    String a0 = wi6.a0(null, null, 2131750256, Integer.valueOf(f00Var.c2.d.gifts_per_round));
-                    TextView textView2 = x31Var.c;
-                    textView2.setText(a0);
-                    textView2.setSingleLine(false);
-                    textView2.setMaxLines(5);
-                    f00Var.Y0();
-                    b41.f(frameLayout, x31Var, 2750).j();
-                    a9b.v(f00Var.a, false).n(null, false, true);
+        this.c.i1();
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            xzVar.b();
+            boolean z2 = false;
+            if (xzVar.l <= 0 && !xzVar.m) {
+                z = false;
+            } else {
+                z = true;
+            }
+            int i = -1;
+            if (z) {
+                return -1;
+            }
+            rp rpVar = xzVar.d;
+            int i2 = rpVar.c;
+            int i3 = rpVar.d;
+            if (i2 == i3) {
+                z2 = true;
+            }
+            if (!z2) {
+                if (i2 != i3) {
+                    i = rpVar.b[i2];
+                    rpVar.c = (i2 + 1) & rpVar.e;
+                } else {
+                    throw new ArrayIndexOutOfBoundsException();
                 }
-                if (str != null) {
-                    f00Var.Y0();
-                    new j41(frameLayout, f00Var.H0).Q(2131624012, 36, wi6.a0(null, null, 2131743355, str)).j();
-                    return;
-                }
-                return;
-            case 1:
-                e eVar = (e) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    if (TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                        pr2.d(2, -j, eVar);
-                        return;
-                    } else {
-                        j41.b0(eVar).g0(tL_error, false);
-                        return;
-                    }
-                }
-                pr2.d(1, -j, eVar);
-                return;
-            case 2:
-                l05 l05Var = (l05) obj3;
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = l05Var.e;
-                if (tL_StarGiftAuctionState != null) {
-                    l05Var.getMessagesController().m4(tL_StarGiftAuctionState.users, false);
-                    l05Var.getMessagesController().f4(tL_StarGiftAuctionState.chats, false);
-                    Boolean bool3 = Boolean.FALSE;
-                    long j2 = this.b;
-                    if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
-                        longSparseArray.put(j2, Boolean.TRUE);
-                        l05Var.j(j2, new ohc(l05Var, j2, tL_StarGiftAuctionState, (byte) 3));
-                        return;
-                    }
-                    l05Var.f(j2, tL_StarGiftAuctionState);
-                    return;
-                }
-                return;
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj3;
-                Long l = (Long) obj2;
-                String str2 = LaunchActivity.G1;
-                if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    bm.g3(new bh2(launchActivity, l, this.b, (byte) 26));
-                    return;
-                }
-                return;
-            default:
-                pk7 pk7Var = (pk7) obj3;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (((TLRPC.Bool) obj) != null) {
-                    pk7Var.g3(0, j, true);
-                    return;
-                }
-                return;
+            }
+            return i;
         }
     }
 
-    public uz(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override
+    public final int k(MediaCodec.BufferInfo bufferInfo) {
+        boolean z;
+        this.c.i1();
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            xzVar.b();
+            boolean z2 = false;
+            if (xzVar.l <= 0 && !xzVar.m) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (z) {
+                return -1;
+            }
+            rp rpVar = xzVar.e;
+            int i = rpVar.c;
+            int i2 = rpVar.d;
+            if (i == i2) {
+                z2 = true;
+            }
+            if (z2) {
+                return -1;
+            }
+            if (i != i2) {
+                int i3 = rpVar.b[i];
+                rpVar.c = (i + 1) & rpVar.e;
+                if (i3 >= 0) {
+                    xzVar.h.getClass();
+                    MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) xzVar.f.remove();
+                    bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
+                } else if (i3 == -2) {
+                    xzVar.h = (MediaFormat) xzVar.g.remove();
+                }
+                return i3;
+            }
+            throw new ArrayIndexOutOfBoundsException();
+        }
+    }
+
+    @Override
+    public final void l(bcc bccVar) {
+        xz xzVar = this.b;
+        synchronized (xzVar.a) {
+            xzVar.b();
+            this.c.i1();
+            bccVar.run();
+        }
+    }
+
+    @Override
+    public final void m(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override
+    public final void n(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override
+    public final void o(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void p(b17 b17Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new rz(this, b17Var, (byte) 0), handler);
+    }
+
+    @Override
+    public final void q(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void release() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uz.release():void");
+    }
+
+    @Override
+    public final void setParameters(Bundle bundle) {
+        this.c.setParameters(bundle);
     }
 }

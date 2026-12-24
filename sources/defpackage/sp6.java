@@ -1,33 +1,47 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sp6 extends c4 {
-    public static final Parcelable.Creator<sp6> CREATOR = new t0f((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class sp6 extends d6 {
+    public final eq6 a;
+
+    public sp6(eq6 eq6Var) {
+        this.a = eq6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        int i2 = this.a;
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        vcf.l(parcel, 3, this.b);
-        double d = this.c;
-        vcf.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        vcf.l(parcel, 5, this.d);
-        long j = this.e;
-        vcf.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        vcf.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        vcf.s(parcel, r);
+    public final void b(int i) {
+        eq6 eq6Var = this.a;
+        if (i == -1) {
+            eq6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = eq6Var.M0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                eq6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
+        } else if (i == 5) {
+            eq6Var.K0(false);
+        } else if (i == 6) {
+            eq6Var.J0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && eq6Var.I != null) {
+            eq6Var.L0();
+            sc5 sc5Var = eq6Var.I;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
+                }
+            }
+            sc5Var.j(i2);
+        }
     }
 }

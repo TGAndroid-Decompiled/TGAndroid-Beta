@@ -1,84 +1,329 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class lf5 extends LinearLayout {
-    public final byte a = 1;
-    public final LinearLayout b;
-    public final LinearLayout c;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_getStakingInfo;
+import org.telegram.ui.Wallet.c;
+public final class lf5 {
+    public static final long[] r = {4000, 10000, 30000, 60000, 120000};
+    public static final lf5[] s = new lf5[4];
+    public final int a;
+    public TL_wallet.walletStakingInfo b;
+    public long c;
+    public long d;
+    public TL_wallet.walletStakingInfo f;
+    public int j;
+    public int k;
+    public boolean l;
+    public int n;
+    public gm7 p;
+    public int e = -1;
+    public int g = -1;
+    public final df5 h = new Runnable(this) {
+        public final lf5 b;
 
-    public lf5(Context context) {
-        super(context);
-        setOrientation(0);
-        setGravity(17);
-        setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
-        LinearLayout a = a(2131232345, wi6.M0(2131745861, null));
-        this.c = a;
-        addView(a, o6f.o(-2, -1));
-        LinearLayout a2 = a(2131231740, wi6.M0(2131751291, null));
-        this.b = a2;
-        addView(a2, o6f.o(-2, -1));
-    }
+        {
+            this.b = this;
+        }
 
-    public final LinearLayout a(int i, String str) {
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        linearLayout.setPadding(bm.M(25.0f), bm.M(7.0f), bm.M(25.0f), bm.M(7.0f));
-        linearLayout.addView(ho4.k(context, i), o6f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
-        TextView textView = new TextView(context);
-        textView.setGravity(16);
-        textView.setText(str);
-        textView.setTextSize(2, 14.0f);
-        textView.setSingleLine(true);
-        textView.setTextColor(-1);
-        linearLayout.addView(textView, o6f.o(-2, -2));
-        cdf.a(linearLayout);
-        return linearLayout;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        LinearLayout linearLayout2 = this.b;
-        switch (b) {
-            case 0:
-                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
-                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
+        @Override
+        public final void run() {
+            byte b = r2;
+            lf5 lf5Var = this.b;
+            switch (b) {
+                case 0:
+                    if (lf5Var.g >= 0) {
+                        lf5Var.j(true);
+                        int i = lf5Var.g + 1;
+                        lf5Var.g = i;
+                        if (i >= 5) {
+                            lf5Var.p();
+                            return;
+                        } else {
+                            cn.h3(lf5Var.h, lf5.r[i]);
+                            return;
+                        }
+                    }
                     return;
+                default:
+                    lf5Var.j = 0;
+                    lf5Var.j(true);
+                    c.F(lf5Var.a).O();
+                    return;
+            }
+        }
+    };
+    public final df5 i = new Runnable(this) {
+        public final lf5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            lf5 lf5Var = this.b;
+            switch (b) {
+                case 0:
+                    if (lf5Var.g >= 0) {
+                        lf5Var.j(true);
+                        int i = lf5Var.g + 1;
+                        lf5Var.g = i;
+                        if (i >= 5) {
+                            lf5Var.p();
+                            return;
+                        } else {
+                            cn.h3(lf5Var.h, lf5.r[i]);
+                            return;
+                        }
+                    }
+                    return;
+                default:
+                    lf5Var.j = 0;
+                    lf5Var.j(true);
+                    c.F(lf5Var.a).O();
+                    return;
+            }
+        }
+    };
+    public long m = -1;
+    public int o = -1;
+    public final ArrayList q = new ArrayList();
+
+    public lf5(int i) {
+        this.a = i;
+        TL_wallet.walletStakingInfo walletstakinginfo = null;
+        try {
+            long e = hwc.h(i).e();
+            if (l(i).getLong("user_id", 0L) != e) {
+                l(i).edit().clear().putLong("user_id", e).apply();
+            } else {
+                String string = l(i).getString("info", null);
+                if (!TextUtils.isEmpty(string)) {
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    TL_wallet.walletStakingInfo TLdeserialize = TL_wallet.walletStakingInfo.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    serializedData.cleanup();
+                    walletstakinginfo = TLdeserialize;
                 }
-                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
-                return;
-            default:
-                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
-                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                int paddingRight = getPaddingRight() + getPaddingLeft();
-                int paddingTop = getPaddingTop();
-                int max = Math.max(0, size - paddingRight);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
-                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
-                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
-                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
-                layoutParams2.width = min;
-                layoutParams.width = min;
-                super.onMeasure(i, i2);
-                return;
+            }
+        } catch (Exception e2) {
+            tk4.g(e2, true);
+        }
+        this.b = walletstakinginfo;
+        this.k = l(this.a).getInt("no_pending_since", 0);
+    }
+
+    public static String c(int i) {
+        int max = Math.max(0, i);
+        int i2 = max / 3600;
+        int i3 = (max / 60) % 60;
+        int i4 = max % 60;
+        if (i2 > 0) {
+            return String.format(Locale.US, "%d:%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
+        }
+        return String.format(Locale.US, "%d:%02d", Integer.valueOf(i3), Integer.valueOf(i4));
+    }
+
+    public static lf5 e(int i) {
+        lf5 lf5Var;
+        lf5[] lf5VarArr = s;
+        lf5 lf5Var2 = lf5VarArr[i];
+        if (lf5Var2 == null) {
+            synchronized (lf5.class) {
+                lf5Var = lf5VarArr[i];
+                if (lf5Var == null) {
+                    lf5Var = new lf5(i);
+                    lf5VarArr[i] = lf5Var;
+                }
+            }
+            return lf5Var;
+        }
+        return lf5Var2;
+    }
+
+    public static SharedPreferences l(int i) {
+        Context context = a.b;
+        return context.getSharedPreferences("wallet_staking_" + i, 0);
+    }
+
+    public final boolean a() {
+        if (this.o < 0 && this.p == null) {
+            return false;
+        }
+        b();
+        this.l = false;
+        j38.f(this.a).k(j38.k4, new Object[0]);
+        return true;
+    }
+
+    public final void b() {
+        this.n++;
+        if (this.o >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.o, true);
+            this.o = -1;
+        }
+        gm7 gm7Var = this.p;
+        if (gm7Var != null) {
+            cn.r(gm7Var);
+            this.p = null;
         }
     }
 
-    public lf5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
-        super(context);
-        this.b = linearLayout;
-        this.c = linearLayout2;
+    public final TL_wallet.walletStakingInfo d() {
+        if (h()) {
+            return this.b;
+        }
+        return null;
+    }
+
+    public final long f() {
+        long j = 0;
+        if (this.g >= 0 && this.m >= 0 && h()) {
+            return this.m;
+        }
+        long C = c.F(this.a).C();
+        TL_wallet.walletStakingInfo d = d();
+        if (d != null) {
+            j = Math.max(0L, d.staked);
+        }
+        return j + C;
+    }
+
+    public final boolean g(TL_wallet.walletTransaction wallettransaction) {
+        TL_wallet.walletStakingInfo d;
+        if (wallettransaction != null) {
+            TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+            if ((walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) && (((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer).action instanceof TL_wallet.walletStakingActionWithdrawPending) && (d = d()) != null && d.pending_ton > 0 && wallettransaction.date >= this.k) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if (pq7.v1(this.a).r4.F0.f && c.F(this.a).R()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        if (!this.l && this.g < 0 && !c.F(this.a).L()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void j(boolean z) {
+        if (h() && this.e < 0) {
+            if (z || this.b == null || SystemClock.elapsedRealtime() - this.c >= 60000) {
+                if (z || this.d <= 0 || SystemClock.elapsedRealtime() - this.d >= 15000) {
+                    this.e = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod_wallet_getStakingInfo(), new oc((byte) 0), new o35(this, (byte) 6));
+                }
+            }
+        }
+    }
+
+    public final void k(TL_wallet.walletStakingInfo walletstakinginfo) {
+        df5 df5Var = this.h;
+        cn.r(df5Var);
+        if (this.g < 0) {
+            this.m = f();
+        }
+        this.f = walletstakinginfo;
+        this.g = 0;
+        cn.h3(df5Var, r[0]);
+        j38.f(this.a).k(j38.k4, new Object[0]);
+    }
+
+    public final void m(TLMethod tLMethod, boolean z, jf5 jf5Var, hf5 hf5Var, if5 if5Var, hid hidVar) {
+        int i = this.a;
+        if (z) {
+            if (i()) {
+                hidVar.a("WALLET_STAKING_BUSY");
+                return;
+            } else {
+                this.l = true;
+                j38.f(i).k(j38.k4, new Object[0]);
+            }
+        }
+        je5 je5Var = new je5(this, hidVar, (byte) 3);
+        int i2 = 1 + this.n;
+        this.n = i2;
+        this.o = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new oc((byte) 0), new cg(this, i2, z, tLMethod, jf5Var, hf5Var, if5Var, hidVar, je5Var));
+    }
+
+    public final int n() {
+        int i;
+        TL_wallet.walletStakingInfo d = d();
+        if (d == null || (i = d.round_closes_at) <= 0) {
+            return 0;
+        }
+        return Math.max(0, i - ConnectionsManager.getInstance(this.a).getCurrentTime());
+    }
+
+    public final void o(TL_wallet.walletStakingInfo walletstakinginfo) {
+        long j;
+        TL_wallet.walletStakingInfo walletstakinginfo2;
+        int i;
+        TL_wallet.walletStakingInfo walletstakinginfo3 = this.b;
+        if (walletstakinginfo3 != null) {
+            j = walletstakinginfo3.pending_ton;
+        } else {
+            j = 0;
+        }
+        this.b = walletstakinginfo;
+        this.c = SystemClock.elapsedRealtime();
+        int i2 = this.a;
+        if (walletstakinginfo == null) {
+            l(i2).edit().remove("info").apply();
+        } else {
+            SerializedData serializedData = new SerializedData(walletstakinginfo.getObjectSize());
+            walletstakinginfo.serializeToStream(serializedData);
+            l(i2).edit().putString("info", Utilities.f(serializedData.toByteArray())).putLong("user_id", hwc.h(i2).e()).apply();
+            serializedData.cleanup();
+            if (walletstakinginfo.pending_ton <= 0 && this.g < 0) {
+                this.k = Math.max(this.k, ConnectionsManager.getInstance(i2).getCurrentTime() - 150);
+                l(i2).edit().putInt("no_pending_since", this.k).apply();
+            }
+        }
+        if (walletstakinginfo != null && j > 0 && walletstakinginfo.pending_ton < j) {
+            c.F(i2).O();
+        }
+        TL_wallet.walletStakingInfo walletstakinginfo4 = this.b;
+        df5 df5Var = this.i;
+        if (walletstakinginfo4 != null && walletstakinginfo4.pending_ton > 0 && (i = walletstakinginfo4.round_closes_at) > 0) {
+            if (this.j != i) {
+                this.j = i;
+                cn.r(df5Var);
+                cn.h3(df5Var, (n() * 1000) + 30000);
+            }
+        } else {
+            cn.r(df5Var);
+            this.j = 0;
+        }
+        if (this.g >= 0 && ((walletstakinginfo2 = this.f) == null || walletstakinginfo == null ? walletstakinginfo2 != walletstakinginfo : !(Math.abs(walletstakinginfo2.staked - walletstakinginfo.staked) < 10000000 && walletstakinginfo2.pending_ton == walletstakinginfo.pending_ton && Math.abs(walletstakinginfo2.available - walletstakinginfo.available) < 10000000))) {
+            p();
+        }
+        j38.f(i2).k(j38.k4, new Object[0]);
+    }
+
+    public final void p() {
+        cn.r(this.h);
+        this.g = -1;
+        this.f = null;
+        this.m = -1L;
+        j38.f(this.a).k(j38.k4, new Object[0]);
     }
 }

@@ -1,114 +1,67 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class dbb extends gwc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final k0c e;
-    public final long f;
-    public ei9 g;
-    public x45 h;
-    public final ArrayList i = new ArrayList();
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class dbb implements kyc {
+    public final meb a;
+    public final m75 b;
+    public final kl c;
+    public final TL_stars.TL_starGiftUnique d;
+    public final long e;
+    public final TLRPC.TL_textWithEntities f;
+    public final boolean g;
 
-    public dbb(Context context, int i, boolean z, long j, int i2, k0c k0cVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = k0cVar;
-        this.f = j;
-        i();
+    public dbb(meb mebVar, m75 m75Var, kl klVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = mebVar;
+        this.b = m75Var;
+        this.c = klVar;
+        this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        ei9 ei9Var = this.g;
-        if (ei9Var != null) {
-            ei9Var.L(view);
+    public final void a(Object obj) {
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        final meb mebVar = this.a;
+        mebVar.e2.setLoading(false);
+        final m75 m75Var = this.b;
+        if (m75Var != null) {
+            m75Var.A0(false);
         }
-    }
-
-    @Override
-    public final View d(int i) {
-        cbb cbbVar = new cbb(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            cbbVar.setClipChildren(false);
-            cbbVar.setClipToPadding(false);
-            pmc pmcVar = cbbVar.a;
-            pmcVar.setClipToPadding(false);
-            pmcVar.A1(bm.M(12.0f), bm.M(16.0f), false);
-            pmcVar.g3.r = false;
-            pmcVar.setCaptureSectionsDecoratorAllowed(true);
-            pmcVar.setOverScrollMode(0);
-            x45 x45Var = this.h;
-            if (x45Var != null) {
-                x45Var.b(pmcVar);
-            }
-        }
-        return cbbVar;
-    }
-
-    @Override
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                if (h != 2) {
-                    return "";
-                }
-                return wi6.M0(2131744399, null);
-            }
-            return wi6.M0(2131744400, null);
-        }
-        return wi6.M0(2131744401, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return ((ykc) arrayList.get(i)).A;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        if (i == 0) {
-            a9b v = a9b.v(i2, this.c);
-            arrayList.add(ykc.F(0));
-            if (v.K(1)) {
-                arrayList.add(ykc.F(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(ykc.F(2));
-                return;
-            }
+        if (tL_payments_paymentFormStarGift == null) {
             return;
         }
-        pu0 g = pu0.g(i2);
-        arrayList.add(ykc.F(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(ykc.F(1));
+        pdb pdbVar = new pdb(this.c, tL_payments_paymentFormStarGift);
+        Context context = mebVar.getContext();
+        h8c h8cVar = mebVar.K0;
+        int i = mebVar.a;
+        String r1 = mebVar.r1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        rdb rdbVar = new rdb(context, h8cVar, tL_starGiftUnique, pdbVar, i, j, r1, false, new dyc() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                pdb pdbVar2 = (pdb) obj2;
+                l31 l31Var = (l31) obj3;
+                l31Var.d();
+                meb mebVar2 = meb.this;
+                ygb u = ygb.u(mebVar2.a, pdbVar2.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = pdbVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new ek8(mebVar2, l31Var, tL_starGiftUnique2, j2, m75Var, (byte) 1));
+            }
+        });
+        rdbVar.p = tL_textWithEntities;
+        rdbVar.q = z;
+        if (z98.g(mebVar.a, tL_starGiftUnique, j)) {
+            rdbVar.k = new rv0(mebVar, tL_starGiftUnique, j, tL_textWithEntities, z, m75Var, (byte) 7);
         }
-        if (!g.k(j).a[2].isEmpty()) {
-            arrayList.add(ykc.F(2));
-        }
+        rdbVar.b();
     }
 }

@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class zv6 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public int n;
-    public float o;
-    public xy4 p = new xy4();
-    public float q;
-    public PointF r;
-    public float s;
-    public float t;
+import java.io.File;
+import java.io.FileInputStream;
+public final class zv6 extends FileInputStream {
+    public final long a;
 
-    public final boolean a() {
-        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
-            return true;
+    public zv6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            jr4.h("BoundedInputStream failed to skip");
+            throw null;
         }
-        return false;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
+        }
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

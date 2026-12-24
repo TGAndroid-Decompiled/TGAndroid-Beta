@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.webkit.WebChromeClient;
-public final class zbd extends WebChromeClient {
+public interface zbd {
+    void a(rha rhaVar, int i);
 }

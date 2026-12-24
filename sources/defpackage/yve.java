@@ -1,20 +1,79 @@
 package defpackage;
-public final class yve implements m08 {
-    public static final yve a = new Object();
-    public static final pe4 b = new pe4("detectorOptions", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("errorCodes", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("totalInitializationMs", o40.o(m0c.q(q3e.class, new i2e(3))));
-    public static final pe4 e = new pe4("loggingInitializationMs", o40.o(m0c.q(q3e.class, new i2e(4))));
-    public static final pe4 f = new pe4("otherErrors", o40.o(m0c.q(q3e.class, new i2e(5))));
+
+import java.util.ListIterator;
+public final class yve extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kwe d;
+
+    public yve(kwe kweVar, int i) {
+        super((byte) 12);
+        int size = kweVar.size();
+        xuf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = kweVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        egf egfVar = (egf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, egfVar.a);
-        n08Var.a(c, egfVar.b);
-        n08Var.a(d, null);
-        n08Var.a(e, null);
-        n08Var.a(f, null);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

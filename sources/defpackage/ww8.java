@@ -1,33 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-public final class ww8 extends ImageView {
-    public final byte a;
-    public final yw8 b;
-
-    public ww8(yw8 yw8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = yw8Var;
-        this.a = i;
-        setBackground(p0c.d0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new lb(this, i, (byte) 5));
-    }
+public final class ww8 implements c1d {
+    public static final vzb a = eof.a(new f70((byte) 6));
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(40.0f), bm.M(40.0f));
+    public final e1d a(Context context, tq2 tq2Var, boolean z, pl2 pl2Var) {
+        try {
+            Class cls = (Class) a.get();
+            Object newInstance = cls.getConstructor(null).newInstance(null);
+            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
+            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
+            invoke.getClass();
+            return ((c1d) invoke).a(context, tq2Var, z, pl2Var);
+        } catch (Exception e) {
+            throw new v0d(e);
+        }
     }
 }

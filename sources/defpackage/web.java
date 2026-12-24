@@ -1,42 +1,39 @@
 package defpackage;
+public final class web {
+    public fq7 a;
+    public h8c b;
+    public int c;
+    public int d;
+    public float e;
 
-import org.telegram.messenger.MediaController;
-public final class web implements Runnable {
-    public final byte a;
-    public final gfb b;
-
-    public web(gfb gfbVar, byte b) {
-        this.a = b;
-        this.b = gfbVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        gfb gfbVar = this.b;
-        switch (b) {
-            case 0:
-                wzb wzbVar = gfbVar.T;
-                if (wzbVar != null) {
-                    gfbVar.T = null;
-                    gfbVar.removeView(wzbVar);
-                    return;
-                }
-                return;
-            default:
-                efb efbVar = gfbVar.a0;
-                if (efbVar != null) {
-                    if (efbVar.r != null) {
-                        MediaController.y().c(gfbVar.a0.r);
-                        uf4.I(gfbVar.a).b(gfbVar.a0.b, false);
-                        gfbVar.a0.getClass();
-                    }
-                    gfbVar.a0.a();
-                    gfbVar.a0 = null;
-                }
-                gfbVar.e0.a();
-                gfbVar.e0 = null;
-                return;
+    public final void a(fq7 fq7Var) {
+        int a;
+        int i;
+        this.a = fq7Var;
+        if (fq7Var == null) {
+            this.c = l8c.u0(l8c.u8, this.b);
+            this.d = l8c.u0(l8c.m8, this.b);
+            this.c = or2.f(this.e, this.c, 603979776);
+            this.d = or2.f(this.e, this.d, -1);
+            return;
         }
+        int c = fq7Var.c(l8c.I.o());
+        int d = fq7Var.d(l8c.I.o());
+        h8c h8cVar = this.b;
+        int f = or2.f(0.75f, d, c);
+        if (cn.B(f) > 0.721f) {
+            a = l8c.u0(l8c.p6, h8cVar);
+        } else {
+            a = l8c.a(0.08f, -0.08f, f);
+        }
+        this.c = a;
+        if (cn.B(a) > 0.721f) {
+            i = -16777216;
+        } else {
+            i = -1;
+        }
+        this.d = i;
+        this.c = or2.f(this.e, this.c, 603979776);
+        this.d = or2.f(this.e, this.d, -1);
     }
 }

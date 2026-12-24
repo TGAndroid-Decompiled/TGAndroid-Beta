@@ -1,3 +1,5 @@
 package defpackage;
-public final class r8f extends ije {
+
+import java.util.RandomAccess;
+public abstract class r8f extends c7f implements lof, RandomAccess {
 }

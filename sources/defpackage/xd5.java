@@ -1,24 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class xd5 extends TextView {
-    public final RectF a;
-    public final jg5 b;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class xd5 {
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    public xd5(jg5 jg5Var, Context context) {
-        super(context);
-        this.b = jg5Var;
-        this.a = new RectF();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    public xd5(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

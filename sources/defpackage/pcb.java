@@ -1,22 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class pcb extends bi9 {
-    public int f3;
-    public final pdb g3;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class pcb extends ClickableSpan {
+    public final long a;
+    public final meb b;
 
-    public pcb(pdb pdbVar, Context context) {
-        super(context, null);
-        this.g3 = pdbVar;
+    public pcb(meb mebVar, long j) {
+        this.b = mebVar;
+        this.a = j;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ucb ucbVar;
-        super.onMeasure(i, i2);
-        if (this.f3 != getMeasuredHeight() && (ucbVar = this.g3.X) != null) {
-            ucbVar.f();
-        }
-        this.f3 = getMeasuredHeight();
+    public final void onClick(View view) {
+        this.b.Y1(this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

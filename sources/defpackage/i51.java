@@ -1,46 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class i51 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final gn c;
-    public final m51 d;
+import android.graphics.Typeface;
+import android.widget.TextView;
+public class i51 extends r41 {
+    public final yg0 a;
+    public final TextView b;
 
-    public i51(m51 m51Var, Context context) {
-        super(context);
-        this.d = m51Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new gn(220L, this, a73.h);
+    public i51(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        yg0 yg0Var = new yg0(getContext());
+        this.a = yg0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(yg0Var, mgf.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
+        n9c.X(textView, l8c.qj, h8cVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, mgf.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        m51 m51Var = this.d;
-        float f = this.c.f(false, m51Var.n.getWidth()) / 2.0f;
-        float y = m51Var.n.getY();
-        float scaleY = 1.0f - m51Var.n.getScaleY();
-        Rect rect = this.b;
-        rect.set((int) (width - (m51Var.n.getScaleX() * f)), (int) ((scaleY * m51Var.n.getHeight()) + y), (int) ((m51Var.n.getScaleX() * f) + width), (int) (m51Var.n.getY() + m51Var.n.getHeight()));
-        m51Var.r.setBounds(rect);
-        m51Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        m51 m51Var = this.d;
-        m51Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, bm.M(36.0f) + m51Var.n.getMeasuredHeight()), 1073741824));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
-        }
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

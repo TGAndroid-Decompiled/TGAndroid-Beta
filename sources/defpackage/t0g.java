@@ -1,3 +1,3 @@
 package defpackage;
-public final class t0g extends iid implements nod {
+public abstract class t0g {
 }

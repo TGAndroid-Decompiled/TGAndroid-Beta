@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class x13 {
+public interface x13 {
+    k23 getContext();
+
+    void resumeWith(Object obj);
 }

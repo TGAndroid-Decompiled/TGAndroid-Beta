@@ -1,136 +1,80 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-public final class q1c implements dw2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_communities;
+public final class q1c implements Vector.TLDeserializer {
+    public final byte a;
 
-    public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+    public q1c(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void accept(Object obj) {
-        b((View) obj);
-    }
-
-    public final void b(View view) {
-        ui9 recycledViewPool;
-        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
-            int i = 0;
-            if (!this.c) {
-                if (view instanceof h0c) {
-                    try {
-                        ((h0c) view).updateColors();
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                    }
-                }
-                try {
-                    r1c.a0(view);
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                }
-                Drawable background = view.getBackground();
-                if (background instanceof h0c) {
-                    try {
-                        ((h0c) background).updateColors();
-                    } catch (Exception e3) {
-                        zf4.g(e3, true);
-                    }
-                    background.invalidateSelf();
-                }
-                Drawable foreground = view.getForeground();
-                if (foreground instanceof h0c) {
-                    try {
-                        ((h0c) foreground).updateColors();
-                    } catch (Exception e4) {
-                        zf4.g(e4, true);
-                    }
-                    foreground.invalidateSelf();
-                }
-                view.invalidate();
-            } else {
-                HashSet hashSet = this.d;
-                if (view instanceof h0c) {
-                    ((h0c) view).addColorKeys(hashSet);
-                }
-                m1c o = r1c.o(view, false);
-                if (o != null) {
-                    for (int i2 = 0; i2 < 6; i2++) {
-                        l1c l1cVar = o.a[i2];
-                        if (l1cVar != null) {
-                            r1c.f(l1cVar, hashSet);
-                        }
-                    }
-                    if (o.b != null) {
-                        for (int i3 = 0; i3 < o.b.size(); i3++) {
-                            r1c.f((l1c) o.b.get(i3), hashSet);
-                        }
-                    }
-                    if (o.c != null) {
-                        for (int i4 = 0; i4 < o.c.size(); i4++) {
-                            r1c.f((l1c) o.c.get(i4), hashSet);
-                        }
-                    }
-                    l1c l1cVar2 = o.e;
-                    if (l1cVar2 != null) {
-                        r1c.f(l1cVar2, hashSet);
-                    }
-                    l1c l1cVar3 = o.f;
-                    if (l1cVar3 != null) {
-                        r1c.f(l1cVar3, hashSet);
-                    }
-                }
-            }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
-                boolean z = this.b;
-                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-                    b(recyclerView.getChildAt(i5));
-                }
-                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-                    b(recyclerView.Z(i6));
-                }
-                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-                    b(recyclerView.R(i7));
-                }
-                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-                    b(recyclerView.S(i8));
-                }
-                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
-                    ArrayList arrayList = new ArrayList();
-                    SparseArray sparseArray = recycledViewPool.a;
-                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((ti9) sparseArray.valueAt(i9)).a;
-                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((cj9) arrayList2.get(i10)).a);
-                        }
-                    }
-                    while (i < arrayList.size()) {
-                        b((View) arrayList.get(i));
-                        i++;
-                    }
-                }
-            } else if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-            }
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.EmojiKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_groupCallParticipantVideoSourceGroup.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.TL_help_countryCode.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_help_peerColorOption.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.TL_premiumSubscriptionOption.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.RecentMeUrl.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.TL_timezone.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.InputMedia.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.InputDocument.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.InputUser.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.InputSecureFile.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.TL_labeledPrice.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

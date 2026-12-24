@@ -1,42 +1,29 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class y92 extends AnimatorListenerAdapter {
+public final class y92 implements Runnable {
     public final byte a;
-    public final z92 b;
+    public final va2 b;
+    public final int c;
 
-    public y92(z92 z92Var, byte b) {
+    public y92(va2 va2Var, int i, byte b) {
         this.a = b;
-        this.b = z92Var;
+        this.b = va2Var;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.R = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        z92 z92Var = this.b;
+        int i = this.c;
+        va2 va2Var = this.b;
         switch (b) {
             case 0:
-                if (z92Var.R == animator) {
-                    z92Var.getSubtitleTextView().setVisibility(4);
-                    z92Var.R = null;
-                    return;
-                }
+                va2Var.w0(i, null);
+                return;
+            case 1:
+                va2Var.r0(i);
                 return;
             default:
-                z92Var.R = null;
+                va2Var.w0(i, null);
                 return;
         }
     }

@@ -1,17 +1,4 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-public final class l55 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-
-    public l55(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-    }
+public interface l55 {
+    void q(i55 i55Var);
 }

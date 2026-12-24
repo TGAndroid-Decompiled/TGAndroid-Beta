@@ -1,28 +1,63 @@
 package defpackage;
-public abstract class sr6 {
-    public static volatile xr3 a;
-    public static volatile xr3 b;
-    public static final eyf c = new eyf((byte) 16);
 
-    public static xr3 a() {
-        if (b == null) {
-            synchronized (sr6.class) {
-                if (b == null) {
-                    b = new xr3("mapIO", true);
-                }
-            }
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public final class sr6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
+
+    public sr6(String str, String str2) {
+        boolean z;
+        String m;
+        zkf.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
         }
-        return b;
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            m = null;
+        } else {
+            m = yz6.m("[", str2, "] ");
+        }
+        this.c = m;
     }
 
-    public static xr3 b() {
-        if (a == null) {
-            synchronized (sr6.class) {
-                if (a == null) {
-                    a = new xr3("mapNetwork", true);
-                }
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
             }
         }
-        return a;
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

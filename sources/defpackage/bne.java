@@ -1,17 +1,24 @@
 package defpackage;
-public final class bne implements m08 {
-    public static final bne a = new Object();
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class bne extends c4 {
+    public static final Parcelable.Creator<bne> CREATOR = new hie((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
+
+    public bne(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.s(parcel, r);
     }
 }

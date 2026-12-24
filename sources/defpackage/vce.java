@@ -1,24 +1,15 @@
 package defpackage;
+public final class vce {
+    public static final vce a;
+    public static final vce[] b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vce extends c4 {
-    public static final Parcelable.Creator<vce> CREATOR = new u8e((byte) 12);
-    public final int a;
-    public final boolean b;
-
-    public vce(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new vce[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.s(parcel, r);
+    public static vce[] values() {
+        return (vce[]) b.clone();
     }
 }

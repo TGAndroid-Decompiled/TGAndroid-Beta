@@ -1,10 +1,16 @@
 package defpackage;
+public final class wu2 implements mv2 {
+    public final byte a;
+    public final Object b;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class wu2 {
-    public final HashMap a = new HashMap();
-    public final HashSet b = new HashSet();
-    public final ArrayList c = new ArrayList();
+    public wu2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final Object w(rq2 rq2Var) {
+        byte b = this.a;
+        return this.b;
+    }
 }

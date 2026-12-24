@@ -1,50 +1,103 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-public final class ff7 implements Runnable {
-    public final byte a;
-    public final pk7 b;
-    public final j74 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+import org.telegram.tgnet.TLRPC;
+public final class ff7 extends df4 {
+    public final c6b X;
+    public final mf7 Y;
 
-    public ff7(pk7 pk7Var, j74 j74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = j74Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    public ff7(mf7 mf7Var) {
+        super(100, false);
+        this.Y = mf7Var;
+        this.X = new Object();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        j74 j74Var = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                j74Var.b(pk7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.g3(new hg7(pk7Var, j74Var, (byte) 0));
-                return;
-            case 1:
-                j74Var.b(pk7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.g3(new hg7(pk7Var, j74Var, (byte) 2));
-                return;
-            default:
-                pk7 pk7Var2 = this.b;
-                en7 messagesStorage = pk7Var2.getMessagesStorage();
-                j74 j74Var2 = this.c;
-                ArrayList arrayList = j74Var2.a;
-                ff7 ff7Var = new ff7(pk7Var2, j74Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new lz6(messagesStorage, arrayList, ff7Var, (byte) 3));
-                    return;
-                }
-                return;
+    public final c6b B1(int i) {
+        mf7 mf7Var;
+        TLRPC.PhotoSize y;
+        float f;
+        cf7 cf7Var = this.Y.f;
+        c6b c6bVar = this.X;
+        int i2 = 0;
+        c6bVar.c = false;
+        if (i == 0) {
+            c6bVar.a = this.m;
+            c6bVar.b = mf7Var.e.h;
+            c6bVar.c = true;
+            return c6bVar;
         }
+        int i3 = i - 1;
+        if (cf7Var.I() == null && cf7Var.Y == null) {
+            i = i3;
+        }
+        c6bVar.a = 0.0f;
+        c6bVar.b = 0.0f;
+        Object J = cf7Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize y2 = ok4.y(document.thumbs, 90, false, null, false);
+                float f2 = 100.0f;
+                if (y2 != null) {
+                    f = y2.w;
+                } else {
+                    f = 100.0f;
+                }
+                c6bVar.a = f;
+                if (y2 != null) {
+                    f2 = y2.h;
+                }
+                c6bVar.b = f2;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        c6bVar.a = documentAttribute.w;
+                        c6bVar.b = documentAttribute.h;
+                        return c6bVar;
+                    }
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        c6bVar.a = documentAttribute2.w;
+                        c6bVar.b = documentAttribute2.h;
+                        return c6bVar;
+                    }
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        c6bVar.a = documentAttribute3.w;
+                        c6bVar.b = documentAttribute3.h;
+                        return c6bVar;
+                    }
+                }
+            } else {
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (y = ok4.y(photo.sizes, cn.b1(false), false, null, false)) != null) {
+                    c6bVar.a = y.w;
+                    c6bVar.b = y.h;
+                }
+            }
+        }
+        return c6bVar;
+    }
+
+    @Override
+    public final int z() {
+        cf7 cf7Var = this.Y.f;
+        if (cf7Var.I() == null && cf7Var.Y == null) {
+            return A();
+        }
+        return A() - 1;
     }
 }

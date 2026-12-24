@@ -1,83 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class ncb extends owc {
-    public boolean W;
-    public final pdb a0;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
+public final class ncb extends ClickableSpan {
+    public final boolean[] a;
+    public final int b;
+    public final Context c;
+    public final h8c d;
+    public final long e;
+    public final String f;
+    public final String h;
 
-    public ncb(pdb pdbVar, Activity activity) {
-        super(activity, null);
-        this.a0 = pdbVar;
+    public ncb(boolean[] zArr, int i, Context context, h8c h8cVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = h8cVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            pdb pdbVar = this.a0;
-            if (pdbVar.k0 != null) {
-                View currentView = getCurrentView();
-                sk1 sk1Var = pdbVar.k0;
-                if (currentView == sk1Var) {
-                    boolean H = sk1Var.H(motionEvent.getX() - pdbVar.k0.getX(), motionEvent.getY() - pdbVar.k0.getY());
-                    sk1Var.Q0 = H;
-                    if (H && sk1Var.a1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.W = z;
-                    }
-                }
-            }
-            z = false;
-            this.W = z;
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.W = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.W = false;
-            }
-            throw th;
+        zArr[0] = true;
+        int i = this.b;
+        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        String str = this.f;
+        if (i2 != 0) {
+            eVar.a(Long.valueOf(j), str);
+            return;
         }
+        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
+        tLMethod_payments_getUniqueStarGift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new f4b(eVar, str, (byte) 5));
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.W && B(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void u() {
-        pdb pdbVar = this.a0;
-        pdbVar.q0(pdbVar.i0.getCurrentPosition(), true);
-        pdbVar.r0(false, 0.0f);
-    }
-
-    @Override
-    public final void w(boolean z) {
-        pdb pdbVar = this.a0;
-        float positionAnimated = pdbVar.i0.getPositionAnimated();
-        pdbVar.r0(!z, positionAnimated);
-        if (!z) {
-            pdbVar.q0(Math.round(positionAnimated), true);
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

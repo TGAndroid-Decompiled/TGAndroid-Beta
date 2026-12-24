@@ -1,16 +1,25 @@
 package defpackage;
-public final class sad {
-    public final int a;
-    public final long b;
 
-    public sad(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class sad extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
-    public static sad a(sd3 sd3Var, m88 m88Var) {
-        sd3Var.d(m88Var.a, 0, 8, false);
-        m88Var.N(0);
-        return new sad(m88Var.m(), m88Var.r());
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(vad.S3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(hbd.e2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
+        }
     }
 }

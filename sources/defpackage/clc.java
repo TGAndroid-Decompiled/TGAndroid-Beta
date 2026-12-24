@@ -1,56 +1,46 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class clc extends URLSpan {
-    public final boolean a;
-    public final gzb b;
-    public TLObject c;
-    public String d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class clc extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final jlc d;
 
-    public clc(String str, gzb gzbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = gzbVar;
+    public clc(jlc jlcVar, int i) {
+        this.d = jlcVar;
+        this.c = i;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            s11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        s11.u(view.getContext(), url);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int u0 = l8c.u0(l8c.I5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        gzb gzbVar = this.b;
-        if (gzbVar != null) {
-            gzbVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
+    public final int getOpacity() {
+        return -3;
     }
 
-    public clc(String str, int i) {
-        this(str, (gzb) null);
-        this.a = true;
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public clc(String str) {
-        this(str, (gzb) null);
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

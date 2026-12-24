@@ -1,3 +1,9 @@
 package defpackage;
-public interface iw4 extends pw4 {
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class iw4 extends AnimatorListenerAdapter {
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+    }
 }

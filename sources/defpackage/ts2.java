@@ -1,133 +1,105 @@
 package defpackage;
 
-import android.os.Build;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.Window;
-import android.view.inputmethod.InputMethodManager;
-import android.window.OnBackInvokedDispatcher;
-import java.lang.reflect.Field;
-public final class ts2 implements ja6 {
-    public static byte c = 0;
-    public static Field d;
-    public static Field e;
-    public static Field f;
-    public final byte a;
-    public ys2 b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class ts2 extends FrameLayout implements e8c {
+    public final h8c a;
+    public final yg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public ts2(ys2 ys2Var, byte b) {
-        this.a = b;
-        this.b = ys2Var;
+    public ts2(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(9.0f));
+        addView(yg0Var, mgf.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, mgf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, mgf.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, mgf.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(2131232204);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, mgf.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
+    }
+
+    public final void a(int i, TLRPC.Chat chat) {
+        int i2;
+        if (chat == null) {
+            return;
+        }
+        TLRPC.ChatFull O0 = pq7.v1(i).O0(chat.id);
+        setTitle(km3.t(chat));
+        if (O0 != null) {
+            i2 = O0.linked_peers.size();
+        } else {
+            i2 = 0;
+        }
+        setSubtitle(xo6.G(i2, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new le0(chat));
     }
 
     @Override
-    public final void b(ma6 ma6Var, ca6 ca6Var) {
-        View view = null;
-        switch (this.a) {
-            case 0:
-                if (ca6Var == ca6.ON_STOP) {
-                    Window window = this.b.getWindow();
-                    if (window != null) {
-                        view = window.peekDecorView();
-                    }
-                    if (view != null) {
-                        view.cancelPendingInputEvents();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                if (ca6Var == ca6.ON_DESTROY) {
-                    this.b.b.c = null;
-                    if (!this.b.isChangingConfigurations()) {
-                        this.b.f().a();
-                    }
-                    ws2 ws2Var = this.b.r;
-                    ys2 ys2Var = ws2Var.d;
-                    ys2Var.getWindow().getDecorView().removeCallbacks(ws2Var);
-                    ys2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(ws2Var);
-                    return;
-                }
-                return;
-            case 2:
-                ys2 ys2Var2 = this.b;
-                if (ys2Var2.f == null) {
-                    vs2 vs2Var = (vs2) ys2Var2.getLastNonConfigurationInstance();
-                    if (vs2Var != null) {
-                        ys2Var2.f = vs2Var.a;
-                    }
-                    if (ys2Var2.f == null) {
-                        ys2Var2.f = new lvc();
-                    }
-                }
-                ys2Var2.d.b(this);
-                return;
-            case 3:
-                if (ca6Var == ca6.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
-                    t18 t18Var = this.b.n;
-                    OnBackInvokedDispatcher a = us2.a((ys2) ma6Var);
-                    t18Var.getClass();
-                    a.getClass();
-                    t18Var.e = a;
-                    t18Var.b(t18Var.g);
-                    return;
-                }
-                return;
-            default:
-                if (ca6Var == ca6.ON_DESTROY) {
-                    if (c == 0) {
-                        try {
-                            c = (byte) 2;
-                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
-                            e = declaredField;
-                            declaredField.setAccessible(true);
-                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
-                            f = declaredField2;
-                            declaredField2.setAccessible(true);
-                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
-                            d = declaredField3;
-                            declaredField3.setAccessible(true);
-                            c = (byte) 1;
-                        } catch (NoSuchFieldException unused) {
-                        }
-                    }
-                    if (c == 1) {
-                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
-                        try {
-                            Object obj = d.get(inputMethodManager);
-                            if (obj != null) {
-                                synchronized (obj) {
-                                    try {
-                                        try {
-                                            View view2 = (View) e.get(inputMethodManager);
-                                            if (view2 != null) {
-                                                if (!view2.isAttachedToWindow()) {
-                                                    try {
-                                                        f.set(inputMethodManager, null);
-                                                        inputMethodManager.isActive();
-                                                    } catch (IllegalAccessException unused2) {
-                                                    }
-                                                }
-                                            }
-                                        } catch (IllegalAccessException unused3) {
-                                        }
-                                    } catch (ClassCastException unused4) {
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        } catch (IllegalAccessException unused5) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.t6));
+        hashSet.add(Integer.valueOf(l8c.A6));
     }
 
-    public ts2() {
-        this.a = (byte) 4;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = l8c.P0;
+        yg0 yg0Var = this.b;
+        yx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(60.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = l8c.t6;
+        h8c h8cVar = this.a;
+        this.e.setColorFilter(l8c.u0(i, h8cVar));
+        this.c.setTextColor(l8c.u0(l8c.A6, h8cVar));
+        this.d.setTextColor(l8c.u0(i, h8cVar));
     }
 }

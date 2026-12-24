@@ -1,24 +1,64 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-public final class xde extends c4 {
-    public static final Parcelable.Creator<xde> CREATOR = new u8e((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
-
-    public xde(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+public abstract class xde {
+    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.b == k2Var) {
+                t2Var.b = k2Var2;
+                return true;
+            }
+            return false;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.o(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+    public boolean b(t2 t2Var, Object obj, Object obj2) {
+        synchronized (t2Var) {
+            if (t2Var.a == obj) {
+                t2Var.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.c == s2Var) {
+                t2Var.c = s2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public k2 d(t2 t2Var) {
+        k2 k2Var;
+        k2 k2Var2 = k2.d;
+        synchronized (t2Var) {
+            k2Var = t2Var.b;
+            if (k2Var != k2Var2) {
+                t2Var.b = k2Var2;
+            }
+        }
+        return k2Var;
+    }
+
+    public s2 e(t2 t2Var) {
+        s2 s2Var;
+        s2 s2Var2 = s2.c;
+        synchronized (t2Var) {
+            s2Var = t2Var.c;
+            if (s2Var != s2Var2) {
+                t2Var.c = s2Var2;
+            }
+        }
+        return s2Var;
+    }
+
+    public void f(s2 s2Var, s2 s2Var2) {
+        s2Var.b = s2Var2;
+    }
+
+    public void g(s2 s2Var, Thread thread) {
+        s2Var.a = thread;
     }
 }

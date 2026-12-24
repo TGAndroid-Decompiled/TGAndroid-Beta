@@ -1,386 +1,419 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class esd {
-    public static final String v;
-    public final ql6 a;
-    public final String b;
-    public on9 c;
-    public final List d;
-    public long e;
-    public t77 f;
-    public Long g;
-    public k59 h;
-    public int i;
-    public final atd j;
-    public final atd k;
-    public final atd l;
-    public final atd m;
-    public final atd n;
-    public final atd o;
-    public final atd p;
-    public final atd q;
-    public final atd r;
-    public final atd s;
-    public final atd t;
-    public final atd u;
+import j$.lang.Iterable$CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
+import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+public abstract class esd extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] b = new Object[0];
+    public static final Object[] c = new Object[0];
+    public static final Object[] d = new Object[0];
+    public static final Object[] e = new Object[0];
+    public static final Object[] f = new Object[0];
+    public static final Object[] h = new Object[0];
+    public final byte a;
 
-    static {
-        Pattern pattern = af1.a;
-        v = "urn:x-cast:com.google.cast.media";
+    public esd(byte b2) {
+        this.a = b2;
     }
 
-    public esd() {
-        String str = v;
-        af1.b(str);
-        this.b = str;
-        this.a = new ql6("MediaControlChannel", null);
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.i = -1;
-        atd atdVar = new atd(86400000L, "load");
-        this.j = atdVar;
-        atd atdVar2 = new atd(86400000L, "pause");
-        this.k = atdVar2;
-        atd atdVar3 = new atd(86400000L, "play");
-        this.l = atdVar3;
-        atd atdVar4 = new atd(86400000L, "stop");
-        atd atdVar5 = new atd(10000L, "seek");
-        this.m = atdVar5;
-        atd atdVar6 = new atd(86400000L, "volume");
-        this.n = atdVar6;
-        atd atdVar7 = new atd(86400000L, "mute");
-        this.o = atdVar7;
-        atd atdVar8 = new atd(86400000L, "status");
-        this.p = atdVar8;
-        atd atdVar9 = new atd(86400000L, "activeTracks");
-        atd atdVar10 = new atd(86400000L, "trackStyle");
-        atd atdVar11 = new atd(86400000L, "queueInsert");
-        atd atdVar12 = new atd(86400000L, "queueUpdate");
-        this.q = atdVar12;
-        atd atdVar13 = new atd(86400000L, "queueRemove");
-        atd atdVar14 = new atd(86400000L, "queueReorder");
-        atd atdVar15 = new atd(86400000L, "queueFetchItemIds");
-        this.r = atdVar15;
-        atd atdVar16 = new atd(86400000L, "queueFetchItemRange");
-        this.t = atdVar16;
-        this.s = new atd(86400000L, "queueFetchItems");
-        atd atdVar17 = new atd(86400000L, "setPlaybackRate");
-        this.u = atdVar17;
-        atd atdVar18 = new atd(86400000L, "skipAd");
-        k(atdVar);
-        k(atdVar2);
-        k(atdVar3);
-        k(atdVar4);
-        k(atdVar5);
-        k(atdVar6);
-        k(atdVar7);
-        k(atdVar8);
-        k(atdVar9);
-        k(atdVar10);
-        k(atdVar11);
-        k(atdVar12);
-        k(atdVar13);
-        k(atdVar14);
-        k(atdVar15);
-        k(atdVar16);
-        k(atdVar16);
-        k(atdVar17);
-        k(atdVar18);
-        d();
-    }
-
-    public static wrd c(JSONObject jSONObject) {
-        MediaError.b(jSONObject);
-        ?? obj = new Object();
-        Pattern pattern = af1.a;
-        if (jSONObject.has("customData")) {
-            jSONObject.optJSONObject("customData");
-        }
-        return obj;
-    }
-
-    public static int[] j(JSONArray jSONArray) {
-        if (jSONArray == null) {
-            return null;
-        }
-        int[] iArr = new int[jSONArray.length()];
-        for (int i = 0; i < jSONArray.length(); i++) {
-            iArr[i] = jSONArray.getInt(i);
-        }
-        return iArr;
-    }
-
-    public final void a(lsd lsdVar, int i, Integer num) {
-        JSONObject jSONObject = new JSONObject();
-        long l = l();
-        try {
-            jSONObject.put("requestId", l);
-            jSONObject.put("type", "QUEUE_UPDATE");
-            jSONObject.put("mediaSessionId", p());
-            if (i != 0) {
-                jSONObject.put("jump", i);
-            }
-            String b = z7f.b(num);
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            int i2 = this.i;
-            if (i2 != -1) {
-                jSONObject.put("sequenceNumber", i2);
-            }
-        } catch (JSONException unused) {
-        }
-        n(l, jSONObject.toString());
-        this.q.a(l, new awb(this, lsdVar, (byte) 11));
-    }
-
-    public final long b(double d, long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.e;
-        if (elapsedRealtime < 0) {
-            elapsedRealtime = 0;
-        }
-        if (elapsedRealtime == 0) {
-            return j;
-        }
-        long j3 = j + ((long) (elapsedRealtime * d));
-        if (j2 > 0 && j3 > j2) {
-            return j2;
-        }
-        if (j3 < 0) {
-            return 0L;
-        }
-        return j3;
-    }
-
-    public final void d() {
-        this.e = 0L;
-        this.f = null;
-        for (atd atdVar : this.d) {
-            atdVar.f(2002);
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
-    public final void e(String str, JSONObject jSONObject) {
-        if (jSONObject.has("sequenceNumber")) {
-            this.i = jSONObject.optInt("sequenceNumber", -1);
-            return;
-        }
-        ql6 ql6Var = this.a;
-        Log.w(ql6Var.a, ql6Var.d(str.concat(" message is missing a sequence number."), new Object[0]));
-    }
-
-    public final void f() {
-        k59 k59Var = this.h;
-        if (k59Var != null) {
-            sk9 sk9Var = (sk9) k59Var.b;
-            Iterator it = sk9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = sk9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((rk9) it2.next()).c();
-                }
-                return;
-            }
-            throw j47.l(it);
+    @Override
+    public final boolean addAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
-    public final void g() {
-        k59 k59Var = this.h;
-        if (k59Var != null) {
-            sk9 sk9Var = (sk9) k59Var.b;
-            Iterator it = sk9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = sk9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((rk9) it2.next()).d();
-                }
-                return;
-            }
-            throw j47.l(it);
+    public abstract int c(Object[] objArr);
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
     }
 
-    public final void h() {
-        k59 k59Var = this.h;
-        if (k59Var != null) {
-            sk9 sk9Var = (sk9) k59Var.b;
-            Iterator it = sk9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = sk9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((rk9) it2.next()).e();
-                }
-                return;
-            }
-            throw j47.l(it);
+    @Override
+    public final void forEach(Consumer consumer) {
+        byte b2 = this.a;
+        Iterable$CC.$default$forEach(this, consumer);
+    }
+
+    public int g() {
+        return 0;
+    }
+
+    public int h() {
+        return 0;
+    }
+
+    public abstract Object[] k();
+
+    public abstract int l(Object[] objArr);
+
+    public abstract int m();
+
+    public int n() {
+        return 0;
+    }
+
+    public abstract Object[] o();
+
+    public int p(Object[] objArr) {
+        fvc u = u();
+        int i = 0;
+        while (u.hasNext()) {
+            objArr[i] = u.next();
+            i++;
+        }
+        return i;
+    }
+
+    @Override
+    public final Stream parallelStream() {
+        byte b2 = this.a;
+        return Stream.Wrapper.convert(parallelStream());
+    }
+
+    public int q() {
+        switch (this.a) {
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+            default:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
         }
     }
 
-    public final void i() {
-        k59 k59Var = this.h;
-        if (k59Var != null) {
-            sk9 sk9Var = (sk9) k59Var.b;
-            Iterator it = sk9Var.j.values().iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!sk9Var.h()) {
-                        if (!sk9Var.h()) {
-                            throw null;
+    public Object[] r() {
+        return null;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final boolean removeAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final boolean removeIf(Predicate predicate) {
+        byte b2 = this.a;
+        return Collection.CC.$default$removeIf(this, predicate);
+    }
+
+    @Override
+    public final boolean retainAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public int s() {
+        switch (this.a) {
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final Spliterator spliterator() {
+        switch (this.a) {
+            case 0:
+                return Spliterators.spliterator(this, 1296);
+            case 1:
+                return Spliterators.spliterator(this, 1296);
+            case 2:
+                return Spliterators.spliterator(this, 1296);
+            case 3:
+                return Spliterators.spliterator(this, 1296);
+            case 4:
+                return Spliterators.spliterator(this, 1296);
+            default:
+                return Spliterators.spliterator(this, 1296);
+        }
+    }
+
+    @Override
+    public final java.util.stream.Stream stream() {
+        byte b2 = this.a;
+        return Stream.Wrapper.convert(stream());
+    }
+
+    public int t() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                int size = size();
+                int length = objArr.length;
+                if (length < size) {
+                    Object[] k = k();
+                    if (k == null) {
+                        if (length != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
                         }
-                        throw null;
-                    }
-                    throw null;
-                }
-                xhc.e();
-                return;
-            }
-            Iterator it2 = sk9Var.h.iterator();
-            if (!it2.hasNext()) {
-                Iterator it3 = sk9Var.i.iterator();
-                while (it3.hasNext()) {
-                    ((rk9) it3.next()).g();
-                }
-                return;
-            }
-            throw j47.l(it2);
-        }
-    }
-
-    public final void k(atd atdVar) {
-        this.d.add(atdVar);
-    }
-
-    public final long l() {
-        on9 on9Var = this.c;
-        if (on9Var == null) {
-            ql6 ql6Var = this.a;
-            Log.e(ql6Var.a, ql6Var.d("Attempt to generate requestId without a sink", new Object[0]));
-            return 0L;
-        }
-        return ((AtomicLong) on9Var.c).getAndIncrement();
-    }
-
-    public final void m() {
-        synchronized (this.d) {
-            for (atd atdVar : this.d) {
-                atdVar.f(2002);
-            }
-        }
-        d();
-    }
-
-    public final void n(long j, String str) {
-        on9 on9Var = this.c;
-        if (on9Var == null) {
-            ql6 ql6Var = this.a;
-            Log.e(ql6Var.a, ql6Var.d("Attempt to send text message without a sink", new Object[0]));
-            return;
-        }
-        fyd fydVar = (fyd) on9Var.b;
-        if (fydVar != null) {
-            String str2 = this.b;
-            af1.b(str2);
-            if (!TextUtils.isEmpty(str)) {
-                if (str.length() <= 524288) {
-                    kwb b = lwb.b();
-                    b.a = new lvd(fydVar, str2, str, (byte) 1);
-                    b.d = (char) 8405;
-                    fydVar.e(1, b.a()).addOnFailureListener(new jj2(on9Var, j, (byte) 10));
-                    return;
-                }
-                ql6 ql6Var2 = fyd.H;
-                Log.w(ql6Var2.a, ql6Var2.d("Message send failed. Message exceeds maximum size", new Object[0]));
-                vi6.i("Message exceeds maximum size524288");
-                return;
-            }
-            vi6.i("The message payload cannot be null or empty");
-            return;
-        }
-        cub.b("Device is not connected");
-    }
-
-    public final long o() {
-        MediaInfo mediaInfo;
-        MediaInfo mediaInfo2;
-        long j;
-        s07 s07Var;
-        t77 t77Var = this.f;
-        MediaInfo mediaInfo3 = null;
-        if (t77Var == null) {
-            mediaInfo = null;
-        } else {
-            mediaInfo = t77Var.a;
-        }
-        long j2 = 0;
-        if (mediaInfo != null && t77Var != null) {
-            Long l = this.g;
-            if (l != null) {
-                if (l.equals(4294967296000L)) {
-                    t77 t77Var2 = this.f;
-                    if (t77Var2.L != null) {
-                        long longValue = l.longValue();
-                        t77 t77Var3 = this.f;
-                        if (t77Var3 != null && (s07Var = t77Var3.L) != null) {
-                            long j3 = s07Var.b;
-                            j2 = !s07Var.d ? b(1.0d, j3, -1L) : j3;
-                        }
-                        return Math.min(longValue, j2);
-                    }
-                    if (t77Var2 == null) {
-                        mediaInfo2 = null;
+                        objArr = Arrays.copyOf(objArr, size);
                     } else {
-                        mediaInfo2 = t77Var2.a;
+                        return Arrays.copyOfRange(k, h(), g(), objArr.getClass());
                     }
-                    if (mediaInfo2 != null) {
-                        j = mediaInfo2.e;
+                } else if (length > size) {
+                    objArr[size] = null;
+                }
+                c(objArr);
+                return objArr;
+            case 1:
+                objArr.getClass();
+                int size2 = size();
+                int length2 = objArr.length;
+                if (length2 < size2) {
+                    Object[] o = o();
+                    if (o == null) {
+                        if (length2 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size2);
                     } else {
-                        j = 0;
+                        return Arrays.copyOfRange(o, n(), m(), objArr.getClass());
                     }
-                    if (j >= 0) {
-                        long longValue2 = l.longValue();
-                        t77 t77Var4 = this.f;
-                        if (t77Var4 != null) {
-                            mediaInfo3 = t77Var4.a;
+                } else if (length2 > size2) {
+                    objArr[size2] = null;
+                }
+                l(objArr);
+                return objArr;
+            case 2:
+                objArr.getClass();
+                int size3 = size();
+                int length3 = objArr.length;
+                if (length3 < size3) {
+                    Object[] v = v();
+                    if (v == null) {
+                        if (length3 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
                         }
-                        if (mediaInfo3 != null) {
-                            j2 = mediaInfo3.e;
-                        }
-                        return Math.min(longValue2, j2);
+                        objArr = Arrays.copyOf(objArr, size3);
+                    } else {
+                        return Arrays.copyOfRange(v, s(), q(), objArr.getClass());
                     }
+                } else if (length3 > size3) {
+                    objArr[size3] = null;
                 }
-                return l.longValue();
-            } else if (this.e != 0) {
-                double d = t77Var.d;
-                long j4 = t77Var.h;
-                int i = t77Var.e;
-                if (d != 0.0d && i == 2) {
-                    return b(d, j4, mediaInfo.e);
+                p(objArr);
+                return objArr;
+            case 3:
+                objArr.getClass();
+                int size4 = size();
+                int length4 = objArr.length;
+                if (length4 < size4) {
+                    Object[] r = r();
+                    if (r == null) {
+                        if (length4 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size4);
+                    } else {
+                        return Arrays.copyOfRange(r, s(), t(), objArr.getClass());
+                    }
+                } else if (length4 > size4) {
+                    objArr[size4] = null;
                 }
-                return j4;
-            }
+                w(objArr);
+                return objArr;
+            case 4:
+                objArr.getClass();
+                int size5 = size();
+                int length5 = objArr.length;
+                if (length5 < size5) {
+                    Object[] v2 = v();
+                    if (v2 == null) {
+                        if (length5 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size5);
+                    } else {
+                        return Arrays.copyOfRange(v2, s(), q(), objArr.getClass());
+                    }
+                } else if (length5 > size5) {
+                    objArr[size5] = null;
+                }
+                p(objArr);
+                return objArr;
+            default:
+                objArr.getClass();
+                int size6 = size();
+                int length6 = objArr.length;
+                if (length6 < size6) {
+                    Object[] x = x();
+                    if (x == null) {
+                        if (length6 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size6);
+                    } else {
+                        return Arrays.copyOfRange(x, s(), q(), objArr.getClass());
+                    }
+                } else if (length6 > size6) {
+                    objArr[size6] = null;
+                }
+                p(objArr);
+                return objArr;
         }
-        return 0L;
     }
 
-    public final long p() {
-        t77 t77Var = this.f;
-        if (t77Var != null) {
-            return t77Var.b;
+    public abstract fvc u();
+
+    public Object[] v() {
+        byte b2 = this.a;
+        return null;
+    }
+
+    public abstract int w(Object[] objArr);
+
+    public Object[] x() {
+        return null;
+    }
+
+    @Override
+    public final j$.util.stream.Stream parallelStream() {
+        byte b2 = this.a;
+        return Collection.CC.$default$parallelStream(this);
+    }
+
+    @Override
+    public final j$.util.stream.Stream stream() {
+        byte b2 = this.a;
+        return Collection.CC.$default$stream(this);
+    }
+
+    @Override
+    public final java.util.Spliterator spliterator() {
+        byte b2 = this.a;
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override
+    public final Object[] toArray() {
+        switch (this.a) {
+            case 0:
+                return toArray(b);
+            case 1:
+                return toArray(c);
+            case 2:
+                return toArray(d);
+            case 3:
+                return toArray(e);
+            case 4:
+                return toArray(f);
+            default:
+                return toArray(h);
         }
-        throw new Exception();
+    }
+
+    @Override
+    public final Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        byte b2 = this.a;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

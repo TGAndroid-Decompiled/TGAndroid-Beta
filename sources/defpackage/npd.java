@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class npd extends k65 {
+import android.content.Context;
+public final class npd implements mv2, qz3 {
+    public npd(Context context) {
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final lf0 a(Context context, String str, pz3 pz3Var) {
+        lf0 lf0Var = new lf0();
+        int a = pz3Var.a(context, str, true);
+        lf0Var.b = a;
+        if (a != 0) {
+            lf0Var.c = 1;
+            return lf0Var;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof mod) {
-            return (mod) queryLocalInterface;
+        int b = pz3Var.b(context, str);
+        lf0Var.a = b;
+        if (b != 0) {
+            lf0Var.c = -1;
         }
-        return new mod(iBinder);
+        return lf0Var;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final Object w(rq2 rq2Var) {
+        return new sc4(rq2Var.c(hu7.class));
     }
 }

@@ -1,28 +1,3 @@
 package defpackage;
-public final class v2c implements c3c {
-    public boolean a;
-    public final zv1 b;
-
-    public v2c(zv1 zv1Var, boolean z) {
-        this.b = zv1Var;
-        this.a = z;
-    }
-
-    @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final void n(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        xv1 xv1Var = this.b.Ia;
-        xv1Var.q(xv1Var.f, xv1Var.g, z, Boolean.valueOf(z2), false);
-    }
+public final class v2c extends ia3 {
 }

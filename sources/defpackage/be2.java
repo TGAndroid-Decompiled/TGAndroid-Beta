@@ -1,41 +1,41 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.GradientDrawable;
-import android.text.StaticLayout;
-public final class be2 {
-    public final yd2 a;
-    public GradientDrawable b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public StaticLayout h;
-    public StaticLayout i;
-    public int j;
-    public float k;
-    public int l;
-    public int m;
-    public int n;
-    public int o = 45;
-    public LinearGradient p;
-    public cp7 q;
-    public int r;
-    public ci6 s;
-    private Path t;
-    public Paint u;
-    public boolean v;
-    public b61 w;
-    public tx9 x;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class be2 implements b06 {
+    public boolean a;
+    public final z61 b;
+    public final b71 c;
 
-    public be2(yd2 yd2Var) {
-        this.a = yd2Var;
+    public be2(b71 b71Var, z61 z61Var) {
+        this.c = b71Var;
+        this.b = z61Var;
     }
 
-    public final void a(android.graphics.Canvas r60, float r61) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.be2.a(android.graphics.Canvas, float):void");
+    @Override
+    public final void A(int i, Drawable drawable) {
+        vj9 vj9Var;
+        fn0 fn0Var;
+        if (!this.a) {
+            if ((i == 0 || i == 3) && drawable != null) {
+                this.a = true;
+                boolean z = drawable instanceof vj9;
+                z61 z61Var = this.b;
+                if (z && (fn0Var = (vj9Var = (vj9) drawable).D0) != null && fn0Var.h()) {
+                    vj9Var.C0 = new c12(this, z61Var, (byte) 28);
+                    return;
+                }
+                this.c.d();
+                z61Var.run();
+            }
+        }
+    }
+
+    @Override
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

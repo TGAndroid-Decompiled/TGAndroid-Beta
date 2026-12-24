@@ -1,45 +1,62 @@
 package defpackage;
-public final class ir8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
 
-    public ir8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class ir8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
+    public final Bitmap c;
+
+    public ir8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
     }
 
-    public final float a(ir8 ir8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - ir8Var.c, 2.0d) + Math.pow(this.b - ir8Var.b, 2.0d) + Math.pow(this.a - ir8Var.a, 2.0d));
-    }
-
-    public final ir8 b(ir8 ir8Var) {
-        return new ir8((this.a + ir8Var.a) * 0.5d, (this.b + ir8Var.b) * 0.5d, (this.c + ir8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.g(bitmap);
+                cn.g3(new ir8(photoViewer, bitmap, (byte) 5));
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.g(bitmap);
+                cn.g3(new ir8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.g(bitmap);
+                cn.g3(new ir8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.g(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ir8)) {
-            return false;
-        }
-        ir8 ir8Var = (ir8) obj;
-        if (this.a != ir8Var.a || this.b != ir8Var.b || this.c != ir8Var.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public ir8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
     }
 }

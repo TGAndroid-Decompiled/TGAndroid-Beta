@@ -1,79 +1,20 @@
 package defpackage;
+public final class gpd {
+    public final fod a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-import java.util.ListIterator;
-public final class gpd extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final wpd d;
-
-    public gpd(wpd wpdVar, int i) {
-        super((byte) 6);
-        int size = wpdVar.size();
-        xof.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = wpdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public gpd(fod fodVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = fodVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

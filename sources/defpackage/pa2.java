@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class pa2 extends bn {
-    public final Bitmap a;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import java.util.ArrayList;
+public final class pa2 extends az8 {
+    public final int J;
+    public final ta2 K;
 
-    public pa2(qa2 qa2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(bm.M(24.0f), bm.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = qa2Var.getParentActivity().getResources().getDrawable(2131232790).mutate();
-        mutate.setBounds(0, 0, bm.M(24.0f), bm.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    public pa2(ta2 ta2Var, Context context, int i, h8c h8cVar, int i2) {
+        super(context, i, null, h8cVar);
+        this.K = ta2Var;
+        this.J = i2;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - bm.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + bm.M(12.0f), bm.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    public final void h(g10 g10Var, ActionMode actionMode) {
+        va2 va2Var = (va2) this.K.e;
+        if (!va2Var.M && this.J == 11 && g10Var.isFocused() && g10Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                yx1.L6(menu, ((yx1) va2Var.d.n1).h, false, true, true, true);
+            }
+        }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final void j(boolean z) {
+        m93 m93Var = va2.H1;
+        ((va2) this.K.e).p0(this, z);
+    }
+
+    @Override
+    public final void k(az8 az8Var) {
+        m93 m93Var = va2.H1;
+        ((va2) this.K.e).q0(az8Var);
+    }
+
+    @Override
+    public final void l(g10 g10Var) {
+        ((va2) this.K.e).d.A0(g10Var, true);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        va2 va2Var = (va2) this.K.e;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        g10 g10Var = this.d;
+        g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < va2Var.b0) {
+            for (int length = va2Var.c0.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = va2Var.c0;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            va2Var.c0[i] = (CharSequence) arrayList.remove(0);
+            va2Var.e0++;
+            i++;
+        }
+        m93 m93Var = va2.H1;
+        va2Var.C0();
+        va2Var.z0 = (va2Var.I0 + i) - 1;
+        va2Var.O.setItemAnimator(va2Var.P);
+        va2Var.N.f();
+        return true;
     }
 }

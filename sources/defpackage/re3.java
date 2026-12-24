@@ -1,37 +1,35 @@
 package defpackage;
+
+import android.os.SystemClock;
+import java.util.LinkedHashMap;
 public abstract class re3 {
-    public static final int[] a;
+    public static final LinkedHashMap a = new LinkedHashMap();
 
     static {
-        int[] iArr = new int[ca6.values().length];
-        try {
-            iArr[ca6.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        SystemClock.elapsedRealtime();
+    }
+
+    public static synchronized void a(boolean z, boolean z2) {
+        synchronized (re3.class) {
+            b();
         }
-        try {
-            iArr[ca6.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    }
+
+    public static synchronized void b() {
+        synchronized (re3.class) {
         }
-        try {
-            iArr[ca6.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+    }
+
+    public static synchronized void c() {
+        synchronized (re3.class) {
+            b();
         }
-        try {
-            iArr[ca6.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+    }
+
+    public static synchronized void d() {
+        synchronized (re3.class) {
+            a.clear();
+            SystemClock.elapsedRealtime();
         }
-        try {
-            iArr[ca6.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[ca6.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[ca6.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

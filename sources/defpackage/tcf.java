@@ -1,17 +1,16 @@
 package defpackage;
-public final class tcf implements m08 {
-    public static final tcf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+public abstract class tcf {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static int b(Object obj) {
+        int hashCode;
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        throw new ClassCastException();
+        return a(hashCode);
     }
 }

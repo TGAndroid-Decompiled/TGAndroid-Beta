@@ -1,48 +1,289 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class oy0 extends AnimatorListenerAdapter {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oy0 implements RequestDelegate {
     public final byte a;
-    public final py0 b;
+    public final sz0 b;
 
-    public oy0(py0 py0Var, byte b) {
+    public oy0(sz0 sz0Var, byte b) {
         this.a = b;
-        this.b = py0Var;
+        this.b = sz0Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        py0 py0Var = this.b;
+        final sz0 sz0Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = py0Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    py0Var.h = null;
-                }
-                xw7.e().k(102, 512);
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ind indVar;
+                        ind indVar2;
+                        ind indVar3;
+                        ind indVar4;
+                        ind indVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sz0 sz0Var2 = sz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (indVar = sz0Var2.A0) != null) {
+                                    indVar.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (indVar2 = sz0Var2.A0) != null) {
+                                    indVar2.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (indVar3 = sz0Var2.A0) != null) {
+                                    indVar3.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (indVar4 = sz0Var2.A0) != null) {
+                                    indVar4.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (indVar5 = sz0Var2.A0) != null) {
+                                    indVar5.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             case 1:
-                py0Var.E = 0.0f;
-                ry0 ry0Var = py0Var.H;
-                ry0Var.b.setTranslationX(0.0f);
-                ry0Var.c.invalidate();
+                cn.g3(new a30(sz0Var, tL_error, (byte) 24));
                 return;
             case 2:
-                ry0 ry0Var2 = py0Var.H;
-                ry0Var2.M0 = true;
-                ry0Var2.b.setTranslationX(py0Var.getMeasuredWidth());
-                ry0Var2.dismiss();
-                ry0Var2.c.invalidate();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ind indVar;
+                        ind indVar2;
+                        ind indVar3;
+                        ind indVar4;
+                        ind indVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sz0 sz0Var2 = sz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (indVar = sz0Var2.A0) != null) {
+                                    indVar.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (indVar2 = sz0Var2.A0) != null) {
+                                    indVar2.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (indVar3 = sz0Var2.A0) != null) {
+                                    indVar3.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (indVar4 = sz0Var2.A0) != null) {
+                                    indVar4.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (indVar5 = sz0Var2.A0) != null) {
+                                    indVar5.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ind indVar;
+                        ind indVar2;
+                        ind indVar3;
+                        ind indVar4;
+                        ind indVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sz0 sz0Var2 = sz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (indVar = sz0Var2.A0) != null) {
+                                    indVar.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (indVar2 = sz0Var2.A0) != null) {
+                                    indVar2.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (indVar3 = sz0Var2.A0) != null) {
+                                    indVar3.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (indVar4 = sz0Var2.A0) != null) {
+                                    indVar4.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (indVar5 = sz0Var2.A0) != null) {
+                                    indVar5.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ind indVar;
+                        ind indVar2;
+                        ind indVar3;
+                        ind indVar4;
+                        ind indVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sz0 sz0Var2 = sz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (indVar = sz0Var2.A0) != null) {
+                                    indVar.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (indVar2 = sz0Var2.A0) != null) {
+                                    indVar2.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (indVar3 = sz0Var2.A0) != null) {
+                                    indVar3.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (indVar4 = sz0Var2.A0) != null) {
+                                    indVar4.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (indVar5 = sz0Var2.A0) != null) {
+                                    indVar5.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                ry0 ry0Var3 = py0Var.H;
-                ry0Var3.b.setTranslationY(0.0f);
-                ry0Var3.b0();
-                ry0Var3.j0(ry0Var3.b.getTranslationY());
-                py0Var.invalidate();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ind indVar;
+                        ind indVar2;
+                        ind indVar3;
+                        ind indVar4;
+                        ind indVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sz0 sz0Var2 = sz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (indVar = sz0Var2.A0) != null) {
+                                    indVar.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (indVar2 = sz0Var2.A0) != null) {
+                                    indVar2.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (indVar3 = sz0Var2.A0) != null) {
+                                    indVar3.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (indVar4 = sz0Var2.A0) != null) {
+                                    indVar4.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (indVar5 = sz0Var2.A0) != null) {
+                                    indVar5.a(tLObject2);
+                                    sz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

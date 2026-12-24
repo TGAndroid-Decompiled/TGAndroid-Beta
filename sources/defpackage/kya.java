@@ -1,48 +1,30 @@
 package defpackage;
-public final class kya {
-    public static final kya c = new kya(-1, -1);
-    public final int a;
-    public final int b;
+public final class kya implements Runnable {
+    public final byte a;
+    public final w0b b;
+    public final int c;
 
-    static {
-        new kya(0, 0);
-        String str = spc.a;
+    public kya(w0b w0bVar, int i, byte b) {
+        this.a = b;
+        this.b = w0bVar;
+        this.c = i;
     }
 
-    public kya(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        w0b w0bVar = this.b;
+        switch (b) {
+            case 0:
+                w0bVar.h.scrollBy(0, i);
+                return;
+            case 1:
+                w0bVar.h.scrollBy(0, i);
+                return;
+            default:
+                w0bVar.h.scrollBy(0, i);
+                return;
         }
-        vaf.f(z);
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof kya) {
-            kya kyaVar = (kya) obj;
-            if (this.a == kyaVar.a && this.b == kyaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
     }
 }

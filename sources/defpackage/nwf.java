@@ -1,104 +1,69 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class nwf extends AbstractList implements fyf {
-    public boolean a;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class nwf {
+    public static y7e k;
+    public static final x8e l;
+    public final String a;
+    public final String b;
+    public final bwf c;
+    public final f2b d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public nwf(boolean z) {
-        this.a = z;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new x8e(objArr);
     }
 
-    @Override
-    public boolean add(Object obj) {
-        c();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
+    public nwf(Context context, f2b f2bVar, bwf bwfVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = as2.a(context);
+        this.d = f2bVar;
+        this.c = bwfVar;
+        cyf.V3();
+        this.g = "play-services-mlkit-image-labeling";
+        ew6.b0();
+        this.e = ew6.g0(new ou7(this, (byte) 7));
+        ew6.b0();
+        f2bVar.getClass();
+        this.f = ew6.g0(new vpf(f2bVar, (byte) 2));
+        x8e x8eVar = l;
+        if (x8eVar.containsKey("play-services-mlkit-image-labeling")) {
+            i = rz3.d(context, (String) x8eVar.get("play-services-mlkit-image-labeling"), false);
+        } else {
+            i = -1;
         }
-        hed.b();
+        this.h = i;
     }
 
-    @Override
-    public void clear() {
-        c();
-        super.clear();
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public final String b() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
+        }
+        return ag6.c.a(this.g);
+    }
+
+    public final boolean c(slf slfVar, long j) {
+        HashMap hashMap = this.i;
+        if (hashMap.get(slfVar) == null || j - ((Long) hashMap.get(slfVar)).longValue() > 30000) {
             return true;
         }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+        return false;
     }
 }

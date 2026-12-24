@@ -1,15 +1,14 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLRPC;
 public final class bt7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final ly2 c;
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    public bt7(ly2 ly2Var, ad3 ad3Var, Executor executor) {
-        this.c = ly2Var;
-        this.a = new WeakReference(ad3Var);
-        this.b = executor;
+    public bt7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = fi7.X1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

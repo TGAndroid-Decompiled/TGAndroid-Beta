@@ -1,55 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
-public class oi9 extends ViewGroup.MarginLayoutParams {
-    public cj9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class oi9 implements TextView.OnEditorActionListener {
+    public final r72 a;
+    public final int b;
+    public final ui9 c;
+    public final TextView d;
+    public final gx0 e;
+    public final kyc f;
+    public final ef[] g;
+    public final View h;
 
-    public oi9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public oi9(r72 r72Var, int i, ui9 ui9Var, TextView textView, gx0 gx0Var, kyc kycVar, ef[] efVarArr, View view) {
+        this.a = r72Var;
+        this.b = i;
+        this.c = ui9Var;
+        this.d = textView;
+        this.e = gx0Var;
+        this.f = kycVar;
+        this.g = efVarArr;
+        this.h = view;
     }
 
-    public final int a() {
-        cj9 cj9Var = this.a;
-        if (cj9Var == null) {
-            return -1;
+    @Override
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 6) {
+            return false;
         }
-        return cj9Var.c();
-    }
-
-    public oi9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public oi9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public oi9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public oi9(oi9 oi9Var) {
-        super((ViewGroup.LayoutParams) oi9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+        r72 r72Var = this.a;
+        String obj = r72Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            vi9 f = vi9.f(this.b);
+            ui9 ui9Var = this.c;
+            if (ui9Var == null) {
+                i2 = -1;
+            } else {
+                i2 = ui9Var.a;
+            }
+            ui9 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                cn.D3(r72Var);
+                this.d.setText(xo6.M0(2131752605, null));
+                this.e.a(Boolean.TRUE);
+                return true;
+            }
+            this.f.a(obj);
+            ef[] efVarArr = this.g;
+            ef efVar = efVarArr[0];
+            if (efVar != null) {
+                efVar.dismiss();
+            }
+            if (efVarArr[0] == ri9.f) {
+                ri9.f = null;
+            }
+            View view = this.h;
+            if (view != null) {
+                view.requestFocus();
+            }
+            return true;
+        }
+        cn.D3(r72Var);
+        return true;
     }
 }

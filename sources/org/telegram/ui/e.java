@@ -13,41 +13,41 @@ public final class e extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
-        if (oVar.g0.f) {
-            oVar.v0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.v0;
+        if (oVar.j0.f) {
+            oVar.y0[0].setBackgroundDrawable(null);
+            m[] mVarArr = oVar.y0;
             m mVar = mVarArr[1];
             mVarArr[1] = mVarArr[0];
             mVarArr[0] = mVar;
-            oVar.i0.i();
-            oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
-            oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            px pxVar = oVar.L;
-            if (pxVar != null) {
-                pxVar.z();
+            oVar.l0.i();
+            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
+            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
+            sy syVar = oVar.O;
+            if (syVar != null) {
+                syVar.z();
             }
-            Object l = ho4.l(1, oVar.e0);
-            oVar.Q0.Q(oVar.v0[0].b);
-            qyb qybVar = oVar.Q0;
-            qybVar.z0 = oVar.v0[0].d;
-            qybVar.e(true);
+            Object n = rl4.n(1, oVar.h0);
+            oVar.T0.Q(oVar.y0[0].b);
+            m6c m6cVar = oVar.T0;
+            m6cVar.z0 = oVar.y0[0].d;
+            m6cVar.e(true);
             oVar.g0(false);
             oVar.d0();
-            oVar.v0[1].a();
-            oVar.v0[1].setVisibility(8);
-            if (l instanceof ww) {
-                ((ww) l).a();
+            oVar.y0[1].a();
+            oVar.y0[1].setVisibility(8);
+            if (n instanceof yx) {
+                ((yx) n).a();
             }
-            if (l instanceof TLRPC.WebPage) {
-                dcd.o((TLRPC.WebPage) l);
+            if (n instanceof TLRPC.WebPage) {
+                sld.o((TLRPC.WebPage) n);
             }
         } else {
             oVar.S();
             oVar.K();
         }
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
+        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
         articleViewer$WindowView.f = false;
         articleViewer$WindowView.d = false;
-        oVar.V0 = false;
+        oVar.Y0 = false;
     }
 }

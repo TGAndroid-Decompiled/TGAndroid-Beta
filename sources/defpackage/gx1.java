@@ -1,208 +1,238 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gx1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class gx1 implements n13 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.PollAnswer b;
+    public final eg2 c;
+    public final ix1 d;
 
-    public gx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public gx1(ix1 ix1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, eg2 eg2Var) {
+        this.d = ix1Var;
+        this.a = tL_messageMediaPoll;
+        this.b = pollAnswer;
+        this.c = eg2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.V7;
-                xz1 xz1Var = chatActivityEnterView.O3;
-                if (xz1Var != null) {
-                    xz1Var.m(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
-                return;
-            case 1:
-            case 23:
-                chatActivityEnterView.p2();
-                return;
-            case 2:
-                int i2 = ChatActivityEnterView.V7;
-                bm.F2(chatActivityEnterView.O);
-                return;
-            case 3:
-                int i3 = ChatActivityEnterView.V7;
-                if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
-                    chatActivityEnterView.E0().v();
-                    return;
-                }
-                return;
-            case 4:
-                int i4 = ChatActivityEnterView.V7;
-                chatActivityEnterView.a4 = false;
-                chatActivityEnterView.p1();
-                return;
-            case 5:
-                int i5 = ChatActivityEnterView.V7;
-                j41.b0(chatActivityEnterView.E3).T(wi6.M0(2131752686, null)).j();
-                return;
-            case 6:
-                int i6 = ChatActivityEnterView.V7;
-                if (chatActivityEnterView.h7 != 0 && !chatActivityEnterView.v1()) {
-                    chatActivityEnterView.Q(true);
-                    return;
-                }
-                return;
-            case 7:
-                int i7 = ChatActivityEnterView.V7;
-                ty1 ty1Var = chatActivityEnterView.F0;
-                if (ty1Var != null) {
-                    ty1Var.setText("");
-                    return;
-                }
-                return;
-            case 8:
-                int i8 = ChatActivityEnterView.V7;
-                ty1 ty1Var2 = chatActivityEnterView.F0;
-                if (ty1Var2 != null) {
-                    ty1Var2.setText("");
-                }
-                chatActivityEnterView.Q(true);
-                return;
-            case 9:
-                int i9 = ChatActivityEnterView.V7;
-                zv1 zv1Var = chatActivityEnterView.E3;
-                if (zv1Var == null || zv1Var.isLastFragment()) {
-                    chatActivityEnterView.V();
-                }
-                chatActivityEnterView.f7 = null;
-                return;
-            case 10:
-                int i10 = ChatActivityEnterView.V7;
-                fe7 fe7Var = chatActivityEnterView.M0;
-                if (fe7Var != null) {
-                    fe7Var.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                bm.h3(new ow1(chatActivityEnterView, (byte) 1), 120L);
-                return;
-            case 11:
-                int i11 = ChatActivityEnterView.V7;
-                dk.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new gy1(chatActivityEnterView), chatActivityEnterView.K4);
-                return;
-            case 12:
-                int i12 = ChatActivityEnterView.V7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F1(true, 2147483646, 0, 0L, true);
-                fe7 fe7Var2 = chatActivityEnterView2.M0;
-                if (fe7Var2 != null) {
-                    fe7Var2.f(false);
-                    chatActivityEnterView2.M0 = null;
-                    return;
-                }
-                return;
-            case 13:
-                int i13 = ChatActivityEnterView.V7;
-                fe7 fe7Var3 = chatActivityEnterView.M0;
-                if (fe7Var3 != null) {
-                    fe7Var3.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                bm.h3(new ow1(chatActivityEnterView, (byte) 6), 600L);
-                return;
-            case 14:
-                int i14 = ChatActivityEnterView.V7;
-                fe7 fe7Var4 = chatActivityEnterView.M0;
-                if (fe7Var4 != null) {
-                    fe7Var4.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                qc.e(chatActivityEnterView.R, chatActivityEnterView.m(), null);
-                chatActivityEnterView.p2();
-                bm.h3(new ow1(chatActivityEnterView, (byte) 2), 320L);
-                return;
-            case 15:
-                int i15 = ChatActivityEnterView.V7;
-                zv1 zv1Var2 = chatActivityEnterView.E3;
-                TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
-                if (richMessage != null && chatActivityEnterView.F0 != null && zv1Var2 != null) {
-                    pk7.u1(chatActivityEnterView.R);
-                    boolean z = l21.a;
-                    sr9 sr9Var = new sr9(richMessage);
-                    sr9Var.e = true;
-                    sr9Var.setResourceProvider(chatActivityEnterView.K4);
-                    sr9Var.K = zv1Var2;
-                    sr9Var.s = zv1Var2.V;
-                    sr9Var.w = zv1Var2.b0;
-                    sr9Var.M = new gx1(chatActivityEnterView, (byte) 21);
-                    sr9Var.L = new gx1(chatActivityEnterView, (byte) 22);
-                    zv1Var2.presentFragment(sr9Var);
-                    return;
-                }
-                return;
-            case 16:
-                int i16 = ChatActivityEnterView.V7;
-                zv1 zv1Var3 = chatActivityEnterView.E3;
-                if (zv1Var3 != null) {
-                    zv1Var3.showDialog(new lv8((e) zv1Var3, 43, true));
-                    return;
-                }
-                return;
-            case 17:
-                int i17 = ChatActivityEnterView.V7;
-                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
-                    chatActivityEnterView.Q(true);
-                    return;
-                }
-                return;
-            case 18:
-                int i18 = ChatActivityEnterView.V7;
-                chatActivityEnterView.m2(true, true);
-                chatActivityEnterView.W = null;
-                return;
-            case 19:
-                int i19 = ChatActivityEnterView.V7;
-                chatActivityEnterView.s1();
-                return;
-            case 20:
-                int i20 = ChatActivityEnterView.V7;
-                chatActivityEnterView.A0(false);
-                return;
-            case 21:
-                int i21 = ChatActivityEnterView.V7;
-                ty1 ty1Var3 = chatActivityEnterView.F0;
-                if (ty1Var3 != null) {
-                    ty1Var3.setText("");
-                    return;
-                }
-                return;
-            case 22:
-                int i22 = ChatActivityEnterView.V7;
-                ty1 ty1Var4 = chatActivityEnterView.F0;
-                if (ty1Var4 != null) {
-                    ty1Var4.setText("");
-                }
-                chatActivityEnterView.Q(true);
-                return;
-            case 24:
-                int i23 = ChatActivityEnterView.V7;
-                chatActivityEnterView.removeView(chatActivityEnterView.M);
-                return;
-            case 25:
-                int i24 = ChatActivityEnterView.V7;
-                chatActivityEnterView.I();
-                return;
-            case 26:
-                int i25 = ChatActivityEnterView.V7;
-                chatActivityEnterView.n();
-                return;
-            default:
-                int i26 = ChatActivityEnterView.V7;
-                chatActivityEnterView.t0();
-                return;
+    public final fi7 B() {
+        return this.c.getMessageObject();
+    }
+
+    @Override
+    public final boolean D() {
+        return false;
+    }
+
+    @Override
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String I(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final g76 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final void R() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        eqa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        eg2 eg2Var = this.c;
+        sendMessagesHelper.v0(eg2Var.getMessageObject(), arrayList, null);
+        eg2Var.X(true);
+    }
+
+    @Override
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        yx1 yx1Var = this.d.a;
+        if (inputStickerSet != null && yx1Var.getParentActivity() != null) {
+            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+            tL_inputStickerSetID.id = inputStickerSet.id;
+            iob iobVar = new iob(yx1Var.getParentActivity(), yx1Var, tL_inputStickerSetID, null, yx1Var.e0, yx1Var.Ma);
+            boolean c8 = yx1Var.c8();
+            iobVar.j0 = c8;
+            iobVar.h = c8;
+            iobVar.b2 = z;
+            yx1Var.showDialog(iobVar);
         }
+    }
+
+    @Override
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean Y() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return this.d.a.p6;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.d.a.k4 == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer j() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final boolean o(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void u() {
+        eqa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        eg2 eg2Var = this.c;
+        sendMessagesHelper.v0(eg2Var.getMessageObject(), null, null);
+        eg2Var.X(true);
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void A(String str) {
+    }
+
+    @Override
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void O(xpa xpaVar) {
+    }
+
+    @Override
+    public final void V(String str) {
+    }
+
+    @Override
+    public final void q(String str) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void m(CharSequence charSequence, String str, ww1 ww1Var) {
+    }
+
+    @Override
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

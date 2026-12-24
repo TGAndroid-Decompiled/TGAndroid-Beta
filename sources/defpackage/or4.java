@@ -1,9 +1,15 @@
 package defpackage;
+public final class or4 implements Runnable {
+    public final byte a;
+    public final pr4 b;
 
-import android.database.Cursor;
-import android.net.Uri;
-public interface or4 {
-    Cursor C(Uri uri, String[] strArr, String[] strArr2);
+    public or4(pr4 pr4Var, byte b) {
+        this.a = b;
+        this.b = pr4Var;
+    }
 
-    void close();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.or4.run():void");
+    }
 }

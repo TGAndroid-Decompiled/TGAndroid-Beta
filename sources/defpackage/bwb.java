@@ -1,11 +1,11 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class bwb extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
+import android.content.Context;
+public final class bwb extends ev5 {
+    public final lwb V0;
+
+    public bwb(lwb lwbVar, int i, Context context, lwb lwbVar2, cb3 cb3Var) {
+        super(i, context, lwbVar2, cb3Var);
+        this.V0 = lwbVar;
     }
 }

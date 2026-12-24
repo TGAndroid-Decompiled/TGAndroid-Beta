@@ -1,109 +1,279 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class jh2 extends FrameLayout implements h0c {
-    public final TextView a;
-    public final ImageView b;
-    public final FrameLayout c;
-    public final k0c d;
-    public int e;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class jh2 extends fo1 implements gx3 {
+    public final ImageReceiver B0;
+    public final le0 C0;
+    public final int D0;
+    public xz5 E0;
+    public boolean F0;
+    public boolean G0;
 
-    public jh2(Context context, k0c k0cVar) {
-        super(context);
-        int i;
-        this.d = k0cVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setBackgroundResource(2131232458);
-        Drawable background = frameLayout.getBackground();
-        int i2 = p0c.rf;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        r1c.x(frameLayout, background, i2, k0cVar, mode);
-        addView(frameLayout, o6f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setImageResource(2131231251);
-        imageView.setColorFilter(new PorterDuffColorFilter(a(p0c.pf), mode));
-        imageView.setPadding(0, bm.M(2.0f), 0, 0);
-        frameLayout.addView(imageView, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setPadding(0, 0, 0, bm.M(1.0f));
-        textView.setTextSize(1, 14.0f);
-        if (p0c.g1(k0cVar)) {
-            i = p0c.Bi;
-        } else {
-            i = p0c.qf;
-        }
-        r1c.X(textView, i, k0cVar);
-        textView.setTypeface(bm.o());
-        addView(textView, o6f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
-        if (p0c.g1(k0cVar)) {
-            int i3 = p0c.xi;
-            r1c.B(frameLayout, p0c.Z(0, a(i3)), r1c.M(i3), k0cVar);
-            imageView.setVisibility(8);
-        }
-    }
-
-    public final int a(int i) {
-        Integer num;
-        k0c k0cVar = this.d;
-        if (k0cVar != null) {
-            num = Integer.valueOf(k0cVar.h(i));
-        } else {
-            num = null;
-        }
-        if (num != null) {
-            return num.intValue();
-        }
-        return p0c.v0(null, i, false);
-    }
-
-    public FrameLayout getBackgroundLayout() {
-        return this.c;
-    }
-
-    public ImageView getImageView() {
-        return this.b;
-    }
-
-    public TextView getTextView() {
-        return this.a;
+    public jh2(h8c h8cVar, Context context, boolean z) {
+        super(h8cVar, context, z);
+        this.B0 = new ImageReceiver(this);
+        this.C0 = new le0((h8c) null);
+        this.D0 = ix3.q(getCurrentAccount()).k();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
-    }
-
-    public void setText(String str) {
-        this.a.setText(str);
+    public final void E(Canvas canvas) {
+        if (this.F0) {
+            this.B0.g(canvas);
+        }
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            int a = a(p0c.pf);
-            ImageView imageView = this.b;
-            if (imageView != null && a != this.e) {
-                this.e = a;
-                imageView.setColorFilter(new PorterDuffColorFilter(a, PorterDuff.Mode.MULTIPLY));
+    public final void S(String str) {
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
+        fi7 messageObject = getMessageObject();
+        if (messageObject != null && this.F0 && this.E0 != null) {
+            int size = messageObject.p0.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) messageObject.p0.get(i);
+                    if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                        tL_photoStrippedSize = (TLRPC.TL_photoStrippedSize) photoSize;
+                        break;
+                    }
+                    i++;
+                } else {
+                    tL_photoStrippedSize = null;
+                    break;
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+            this.B0.Y(this.E0, "g", xz5.f(tL_photoStrippedSize, messageObject.n0), "50_50_b", this.C0, 0L, null, messageObject, 1);
+            ix3.q(getCurrentAccount()).v(this);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean X(MotionEvent motionEvent, boolean z) {
+        if (z && this.F0) {
+            float x = motionEvent.getX() - (this.M / 2.0f);
+            float y = motionEvent.getY() - getPaddingTop();
+            int action = motionEvent.getAction();
+            ImageReceiver imageReceiver = this.B0;
+            if (action == 0) {
+                if (getDelegate() != null && imageReceiver.G(x, y)) {
+                    this.G0 = true;
+                    q();
+                    return true;
+                }
+            } else if (this.G0) {
+                int action2 = motionEvent.getAction();
+                if (action2 != 1) {
+                    if (action2 != 2) {
+                        if (action2 == 3) {
+                            k();
+                            this.G0 = false;
+                            return true;
+                        }
+                    } else if (!imageReceiver.G(x, y)) {
+                        this.G0 = false;
+                        return true;
+                    }
+                } else {
+                    k();
+                    this.G0 = false;
+                    if (getDelegate() != null) {
+                        getDelegate().r(this);
+                        playSoundEffect(0);
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override
+    public int getBoundsLeft() {
+        int boundsLeft = super.getBoundsLeft();
+        if (this.F0) {
+            ImageReceiver imageReceiver = this.B0;
+            if (imageReceiver.U0) {
+                return Math.min((this.M / 2) + ((int) imageReceiver.O0), boundsLeft);
+            }
+        }
+        return boundsLeft;
+    }
+
+    @Override
+    public int getBoundsRight() {
+        int boundsRight = super.getBoundsRight();
+        if (this.F0) {
+            ImageReceiver imageReceiver = this.B0;
+            if (imageReceiver.U0) {
+                return Math.max((this.M / 2) + ((int) imageReceiver.v()), boundsRight);
+            }
+        }
+        return boundsRight;
+    }
+
+    @Override
+    public int getCardExtraHeight() {
+        if (this.F0) {
+            return cn.M(10.0f) + cn.u;
+        }
+        return 0;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public xh7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public fe2 getItemType() {
+        return fe2.N;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.D0;
+    }
+
+    @Override
+    public ImageReceiver getPhotoImage() {
+        return this.B0;
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ix3.q(getCurrentAccount()).v(this);
+        this.B0.J();
+    }
+
+    @Override
+    public final void t(fi7 fi7Var, boolean z, boolean z2) {
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
+        ImageReceiver imageReceiver;
+        ix3 q = ix3.q(getCurrentAccount());
+        q.v(this);
+        TLRPC.VideoSize videoSize = null;
+        this.E0 = null;
+        this.G0 = false;
+        this.F0 = z;
+        ImageReceiver imageReceiver2 = this.B0;
+        imageReceiver2.e();
+        imageReceiver2.y0 = true;
+        imageReceiver2.k1 = null;
+        if (!z) {
+            imageReceiver2.M(0);
+            imageReceiver2.f0(null);
+            return;
+        }
+        imageReceiver2.p0(cn.u / 2);
+        imageReceiver2.M(1);
+        long E0 = fi7.E0(fi7Var.k);
+        le0 le0Var = this.C0;
+        le0Var.j(E0, null, null, null);
+        if (fi7Var.k.action instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
+            imageReceiver = imageReceiver2;
+            imageReceiver.c0(null, null, le0Var, null, fi7Var, 0);
+        } else {
+            if (fi7Var.I1 == null) {
+                int size = fi7Var.p0.size();
+                int i = 0;
+                while (true) {
+                    if (i < size) {
+                        TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) fi7Var.p0.get(i);
+                        if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                            tL_photoStrippedSize = (TLRPC.TL_photoStrippedSize) photoSize;
+                            break;
+                        }
+                        i++;
+                    } else {
+                        tL_photoStrippedSize = null;
+                        break;
+                    }
+                }
+            } else {
+                tL_photoStrippedSize = null;
+            }
+            TLRPC.PhotoSize y = ok4.y(fi7Var.p0, 640, false, null, false);
+            if (y != null) {
+                TLRPC.Photo photo = fi7Var.k.action.photo;
+                if (!photo.video_sizes.isEmpty()) {
+                    boolean z3 = yxa.a;
+                    if (ol6.e(2048)) {
+                        TLRPC.VideoSize z4 = ok4.z(1000, photo.video_sizes);
+                        if (!fi7Var.z0 && !q.c(4, z4.size)) {
+                            this.E0 = xz5.j(z4, photo);
+                            q.a(ok4.t(null, z4), fi7Var, this);
+                        } else {
+                            videoSize = z4;
+                        }
+                    }
+                }
+                if (videoSize != null) {
+                    imageReceiver = imageReceiver2;
+                    imageReceiver.Y(xz5.j(videoSize, photo), "g", xz5.f(tL_photoStrippedSize, fi7Var.n0), "50_50_b", fi7Var.I1, 0L, null, fi7Var, 1);
+                } else {
+                    imageReceiver = imageReceiver2;
+                    imageReceiver.Y(xz5.f(y, fi7Var.n0), "150_150", xz5.f(tL_photoStrippedSize, fi7Var.n0), "50_50_b", fi7Var.I1, 0L, null, fi7Var, 1);
+                }
+            } else {
+                imageReceiver = imageReceiver2;
+                imageReceiver.f0(le0Var);
+            }
+        }
+        imageReceiver.u0(!PhotoViewer.Q0(fi7Var), false);
+    }
+
+    @Override
+    public final void u(CharSequence charSequence) {
+        if (this.F0) {
+            int i = cn.u;
+            int textHeight = getTextHeight();
+            float f = i;
+            this.B0.h0((getLayoutWidth() - i) / 2.0f, cn.M(19.0f) + textHeight, f, f);
+        }
+    }
+
+    @Override
+    public final void G(boolean z) {
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+    }
+
+    @Override
+    public final void n(long j, long j2) {
     }
 }

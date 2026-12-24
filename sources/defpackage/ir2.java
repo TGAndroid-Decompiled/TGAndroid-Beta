@@ -1,271 +1,227 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class ir2 implements cqc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.util.LongSparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashMap;
+import java.util.Map;
+public final class ir2 extends View {
+    public final Paint a;
+    public final int[] b;
+    public final Paint c;
+    public final LongSparseArray d;
+    public long e;
+    private Path f;
+    public final float[] h;
+    public final HashMap n;
+    public final mr2 r;
 
-    public ir2(cqc cqcVar, e eVar, int i, z28 z28Var) {
-        this.a = (byte) 2;
-        this.d = cqcVar;
-        this.c = eVar;
-        this.b = i;
-        this.e = z28Var;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                e eVar = (e) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                long j = ((TLRPC.Chat) obj2).id;
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                boolean T = bf2.T(chat);
-                int i2 = this.b;
-                if (!T) {
-                    de deVar = new de(3, null, eVar.getContext());
-                    deVar.r(250L);
-                    pk7.u1(i2).R(eVar.getParentActivity(), chat.id, eVar, new jr2(deVar, eVar, i2, j, booleanValue), null);
-                    return;
-                }
-                long j2 = chat.id;
-                pk7.u1(i2).a3(-j2, j, false, booleanValue, new uz(eVar, j2, (byte) 1));
-                return;
-            case 1:
-                l14 l14Var = (l14) obj4;
-                int[] iArr = (int[]) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                e eVar2 = l14Var.i1;
-                iArr[0] = iArr[0] + 1;
-                if (((Boolean) obj).booleanValue()) {
-                    iArr[1] = iArr[1] + 1;
-                }
-                if (iArr[0] == i && iArr[1] > 0) {
-                    l14Var.dismiss();
-                    b41.g(eVar2, new hfb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
-                    return;
-                }
-                return;
-            case 2:
-                e eVar3 = (e) obj4;
-                z28 z28Var = (z28) obj2;
-                ((cqc) obj3).a(Boolean.FALSE);
-                if (!((Boolean) obj).booleanValue()) {
-                    b41 Q = j41.Y().Q(2131624012, 36, wi6.M0(2131749198, null));
-                    Q.j = 5000;
-                    Q.j();
-                    return;
-                } else if (LaunchActivity.T() == eVar3 && znc.t0 == i) {
-                    z28Var.run();
-                    return;
+    public ir2(mr2 mr2Var, Context context) {
+        super(context);
+        int f;
+        this.r = mr2Var;
+        this.a = new Paint(1);
+        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new LongSparseArray();
+        this.e = Long.MIN_VALUE;
+        this.f = new Path();
+        this.h = new float[8];
+        this.n = new HashMap();
+        setPadding(cn.M(14.0f), cn.M(3.0f), cn.M(14.0f), cn.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        for (int i = 0; i < 12; i++) {
+            for (int i2 = 0; i2 < 10; i2++) {
+                if (i2 == 0) {
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(or2.f(i / 11.0f, -1, -16777216)));
                 } else {
-                    b41 Q2 = j41.Y().Q(2131623990, 36, wi6.M0(2131749199, null));
-                    Q2.j = 5000;
-                    Q2.j();
-                    return;
-                }
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                n86 n86Var = (n86) obj3;
-                Long l = (Long) obj2;
-                TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
-                String str = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                }
-                LaunchActivity.R();
-                if (tL_storyAlbum == null) {
-                    j41 Y = j41.Y();
-                    if (Y != null) {
-                        xu2.u(null, 2131744211, Y, 2131624235, 36);
-                        return;
+                    int[] iArr = this.b;
+                    if (i2 < 6) {
+                        f = or2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
+                    } else {
+                        f = or2.f(xyb.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
                     }
-                    return;
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
                 }
-                Bundle bundle = new Bundle();
-                if (l.longValue() > 0) {
-                    bundle.putLong("user_id", l.longValue());
-                    if (l.longValue() == znc.h(launchActivity.P).e()) {
-                        z = true;
-                    }
-                    bundle.putBoolean("my_profile", z);
-                } else {
-                    bundle.putLong("chat_id", -l.longValue());
-                }
-                bundle.putInt("open_story_album_id", i);
-                launchActivity.u0(new ProfileActivity(bundle, null));
-                return;
-            case 4:
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
-                String str2 = (String) obj3;
-                n3b n3bVar = (n3b) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    l38.q(i, tL_starGiftUnique.slug, false);
-                    l38.x(tL_starGiftUnique, wi6.a0(null, null, 2131749514, str2), null);
-                    return;
-                }
-                a9b.v(i, false).O(tL_starGiftUnique.slug);
-                n3bVar.run();
-                l38.x(tL_starGiftUnique, wi6.a0(null, null, 2131749314, str2), null);
-                return;
-            case 5:
-                PhotoViewer photoViewer = (PhotoViewer) obj4;
-                bic bicVar = (bic) obj3;
-                fc7 fc7Var = (fc7) obj2;
-                String str3 = (String) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                if (i == photoViewer.P4) {
-                    photoViewer.n5 = str3;
-                    if (bicVar.s() && bicVar.b(fc7Var, photoViewer.n5)) {
-                        boolean z2 = photoViewer.m5;
-                        t7 t7Var = photoViewer.p0;
-                        if (z2) {
-                            t7Var.S(20);
-                            photoViewer.p0.u(19);
-                            return;
-                        }
-                        t7Var.S(19);
-                        photoViewer.p0.u(20);
-                        return;
-                    }
-                    photoViewer.p0.u(19);
-                    photoViewer.p0.u(20);
-                    return;
-                }
-                return;
-            case 6:
-                dx9 dx9Var = (dx9) obj4;
-                vl0 vl0Var = (vl0) obj3;
-                String str4 = (String) obj2;
-                SpannableString spannableString = (SpannableString) obj;
-                if (i == dx9Var.J && dx9Var.y == vl0Var) {
-                    Editable text = dx9Var.f.getText();
-                    if (TextUtils.equals(str4, text)) {
-                        for (pm2 pm2Var : (pm2[]) text.getSpans(0, text.length(), pm2.class)) {
-                            text.removeSpan(pm2Var);
-                        }
-                        pm2[] pm2VarArr = (pm2[]) spannableString.getSpans(0, spannableString.length(), pm2.class);
-                        int length = text.length();
-                        for (int i3 = 0; i3 < pm2VarArr.length; i3++) {
-                            int spanStart = spannableString.getSpanStart(pm2VarArr[i3]);
-                            int spanEnd = spannableString.getSpanEnd(pm2VarArr[i3]);
-                            if (spanStart >= 0 && spanEnd <= length && spanStart < spanEnd) {
-                                text.setSpan(pm2VarArr[i3], spanStart, spanEnd, 33);
-                            }
-                        }
-                        dx9Var.I = str4;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 7:
-                o6b o6bVar = (o6b) obj4;
-                dv7 dv7Var = (dv7) obj3;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    o6bVar.u2();
-                    dv7Var.a(Boolean.FALSE);
-                    return;
-                }
-                bm.h3(new cr1(tL_starGiftUnique2.slug, this.b, new co9(o6bVar, dv7Var, (byte) 17), 0, (byte) 12), o6b.B3[0]);
-                return;
-            case 8:
-                o6b o6bVar2 = (o6b) obj4;
-                ArrayList arrayList2 = (ArrayList) obj3;
-                dv7 dv7Var2 = (dv7) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    o6bVar2.g2(arrayList2, i + 1, dv7Var2);
-                    return;
-                }
-                return;
-            case 9:
-                h61 h61Var = (h61) obj4;
-                Context context = (Context) obj3;
-                k0c k0cVar = (k0c) obj2;
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                if (savedStarGift != null) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(h61Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) i61.b(wi6.M0(2131744700, null), new aqa(this.b, context, k0cVar, savedStarGift, (byte) 6), k0cVar, null));
-                    h61Var.setText(spannableStringBuilder);
-                    return;
-                }
-                return;
-            case 10:
-                k28 k28Var = (k28) obj3;
-                h95 h95Var = (h95) obj2;
-                cqc cqcVar = (cqc) obj;
-                if (fpc.c(i, (String) obj4)) {
-                    k28Var.dismiss();
-                    cqcVar.a(null);
-                    return;
-                }
-                cqcVar.a(h95Var);
-                return;
-            default:
-                DictationAsr.F0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((cqc) obj2).a(Integer.valueOf(i));
-                return;
+            }
         }
     }
 
-    public ir2(ry0 ry0Var, Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = ry0Var;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
+    public final void a(int i) {
+        for (Map.Entry entry : this.n.entrySet()) {
+            if (((Integer) entry.getValue()).intValue() == i) {
+                long longValue = ((Long) entry.getKey()).longValue();
+                int i2 = (int) (longValue >> 16);
+                b(i2, (int) (longValue - (i2 << 16)));
+                return;
+            }
+        }
+        this.e = Long.MIN_VALUE;
+        invalidate();
     }
 
-    public ir2(int i, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
+    public final void b(int i, int i2) {
+        long j = (i << 16) + i2;
+        this.e = j;
+        LongSparseArray longSparseArray = this.d;
+        if (longSparseArray.get(j) == null) {
+            longSparseArray.put(this.e, Float.valueOf(0.0f));
+        }
+        invalidate();
     }
 
-    public ir2(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
+    public final void c(MotionEvent motionEvent) {
+        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / (((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12));
+        int y = (int) (motionEvent.getY() / (((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10));
+        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
+        if (num != null) {
+            int intValue = num.intValue();
+            int i = mr2.s1;
+            this.r.A0(intValue, 3);
+            b(x, y);
+        }
     }
 
-    public ir2(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        HashMap hashMap;
+        float max;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.save();
+        mr2 mr2Var = this.r;
+        path = mr2Var.n1;
+        path.rewind();
+        path2 = mr2Var.n1;
+        float f5 = 10.0f;
+        path2.addRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), Path.Direction.CW);
+        path3 = mr2Var.n1;
+        canvas.clipPath(path3);
+        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
+        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
+        int i2 = 0;
+        while (true) {
+            hashMap = this.n;
+            if (i2 >= 12) {
+                break;
+            }
+            for (int i3 = 0; i3 < 10; i3++) {
+                Integer num = (Integer) hashMap.get(Long.valueOf((i2 << 16) + i3));
+                if (num != null) {
+                    int intValue = num.intValue();
+                    Paint paint = this.a;
+                    paint.setColor(intValue);
+                    RectF rectF2 = cn.P;
+                    rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
+                    canvas.drawRect(rectF2, paint);
+                }
+            }
+            i2++;
+        }
+        canvas.restore();
+        int i4 = 0;
+        while (true) {
+            LongSparseArray longSparseArray = this.d;
+            if (i4 < longSparseArray.size()) {
+                long keyAt = longSparseArray.keyAt(i4);
+                float floatValue = ((Float) longSparseArray.valueAt(i4)).floatValue();
+                if (this.e == keyAt) {
+                    max = Math.min(1.0f, floatValue + 0.045714285f);
+                } else {
+                    max = Math.max(0.0f, floatValue - 0.10666667f);
+                }
+                float f6 = f5;
+                int i5 = (int) (keyAt >> 16);
+                int i6 = (int) (keyAt - (i5 << 16));
+                Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
+                Paint paint2 = this.c;
+                if (num2 != null) {
+                    if (cn.B(num2.intValue()) > 0.721f) {
+                        i = -15658735;
+                    } else {
+                        i = -1;
+                    }
+                    paint2.setColor(i);
+                }
+                paint2.setStrokeWidth(m93.h.getInterpolation(max) * cn.M(3.0f));
+                this.f.rewind();
+                RectF rectF3 = cn.P;
+                float f7 = width;
+                float f8 = height;
+                HashMap hashMap2 = hashMap;
+                rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
+                if (i5 == 0 && i6 == 0) {
+                    f = cn.M(f6);
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = this.h;
+                fArr[1] = f;
+                fArr[0] = f;
+                if (i5 == 11 && i6 == 0) {
+                    f2 = cn.M(f6);
+                } else {
+                    f2 = 0.0f;
+                }
+                fArr[3] = f2;
+                fArr[2] = f2;
+                if (i5 == 11 && i6 == 9) {
+                    f3 = cn.M(f6);
+                } else {
+                    f3 = 0.0f;
+                }
+                fArr[5] = f3;
+                fArr[4] = f3;
+                if (i5 == 0 && i6 == 9) {
+                    f4 = cn.M(f6);
+                } else {
+                    f4 = 0.0f;
+                }
+                fArr[7] = f4;
+                fArr[6] = f4;
+                this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
+                canvas.drawPath(this.f, paint2);
+                if (max <= 0.0f && this.e != keyAt) {
+                    longSparseArray.removeAt(i4);
+                    i4--;
+                    invalidate();
+                } else {
+                    if (max < 1.0f) {
+                        invalidate();
+                    }
+                    longSparseArray.setValueAt(i4, Float.valueOf(max));
+                }
+                i4++;
+                f5 = f6;
+                width = f7;
+                height = f8;
+                hashMap = hashMap2;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ir2.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

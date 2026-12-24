@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.content.DialogInterface;
-public final class ge extends AnimatorListenerAdapter {
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ge implements Runnable {
     public final byte a;
-    public final je b;
+    public final ef b;
 
-    public ge(je jeVar, byte b) {
+    public ge(ef efVar, byte b) {
         this.a = b;
-        this.b = jeVar;
+        this.b = efVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        je jeVar = this.b;
+        ef efVar = this.b;
         switch (b) {
             case 0:
-                DialogInterface.OnShowListener onShowListener = jeVar.q1;
-                if (onShowListener != null) {
-                    onShowListener.onShow(jeVar);
-                    return;
+                efVar.dismiss();
+                return;
+            case 1:
+                if (!efVar.isShowing()) {
+                    try {
+                        efVar.show();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
                 }
                 return;
+            case 2:
+                int i = ef.n1;
+                efVar.c();
+                return;
+            case 3:
+                try {
+                    efVar.dismiss();
+                    return;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return;
+                }
+            case 4:
+                efVar.dismiss();
+                return;
+            case 5:
+                efVar.dismiss();
+                return;
+            case 6:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                try {
+                    efVar.dismiss();
+                    return;
+                } catch (Exception e2) {
+                    tk4.g(e2, true);
+                    return;
+                }
             default:
-                jeVar.u().removeView(jeVar.n1);
-                DialogInterface.OnDismissListener onDismissListener = jeVar.r1;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(jeVar);
+                efVar.dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    w51 Q = d61.b0(T).Q(2131624012, 36, xo6.M0(2131748188, null));
+                    Q.u = true;
+                    Q.j();
                     return;
                 }
                 return;

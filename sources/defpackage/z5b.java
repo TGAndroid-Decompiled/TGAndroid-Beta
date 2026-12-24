@@ -1,12 +1,23 @@
 package defpackage;
+public final class z5b implements iha {
+    @Override
+    public final boolean c() {
+        return true;
+    }
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class z5b extends v5b {
-    public final TL_stars.starGiftAttributePattern c;
+    @Override
+    public final boolean e() {
+        return false;
+    }
 
-    public z5b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    @Override
+    public final hha f(long j) {
+        kha khaVar = new kha(j, 0L);
+        return new hha(khaVar, khaVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

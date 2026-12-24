@@ -1,35 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.ContactsActivity;
-public final class rw2 implements xm7 {
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rw2 implements RequestDelegate {
     public final byte a;
-    public final ContactsActivity b;
+    public final ConferenceCall b;
+    public final long c;
 
-    public rw2(ContactsActivity contactsActivity, byte b) {
+    public rw2(ConferenceCall conferenceCall, long j, byte b) {
         this.a = b;
-        this.b = contactsActivity;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
         switch (b) {
             case 0:
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                contactsActivity.Y = z;
-                if (i != 0) {
-                    contactsActivity.b0(false);
-                    return;
-                }
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
                 return;
             default:
-                contactsActivity.i0(i);
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
                 return;
         }
     }

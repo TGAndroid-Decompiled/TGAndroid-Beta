@@ -1,18 +1,17 @@
 package defpackage;
-public enum tke implements e7f {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
+public final class tke implements y68 {
+    public static final tke a = new Object();
 
-    tke(int i) {
-        this.a = i;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + tke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

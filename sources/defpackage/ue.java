@@ -1,421 +1,323 @@
 package defpackage;
 
-import android.app.Dialog;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.RemoteInput;
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.net.Uri;
-import android.os.Bundle;
+import android.content.IntentFilter;
+import android.content.LocusId;
+import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaFormat;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Process;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_messages_requestUrlAuth;
-import org.telegram.tlgen.TLMethod_payments_toggleChatStarGiftNotifications;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ue implements View.OnClickListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-
-    public ue(int i, View view, AtomicReference atomicReference) {
-        this.a = (byte) 24;
-        this.b = i;
-        this.c = view;
-        this.d = atomicReference;
+import java.nio.ByteBuffer;
+import java.util.List;
+import java.util.concurrent.Executor;
+public abstract class ue {
+    public static void A(Notification.Action.Builder builder) {
+        builder.setContextual(false);
     }
 
-    @Override
-    public final void onClick(View view) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        am amVar;
-        int i;
-        int i2;
-        Integer num;
-        View view2;
-        int U;
-        byte b = this.a;
-        boolean z4 = false;
-        int i3 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((uz7) obj2).setValue(i3);
-                ((se) obj).run();
-                return;
-            case 1:
-                sk1 sk1Var = (sk1) obj2;
-                pdb pdbVar = (pdb) obj;
-                hk1 hk1Var = sk1Var.G0;
-                if (view.isEnabled() && !hk1Var.R && !sk1Var.A0.R) {
-                    int currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
-                    if (sk1Var.B0 > currentTime) {
-                        sk1Var.P0 = j41.b0(pdbVar).Q(2131624291, 36, bm.W2(wi6.a0(null, null, 2131752927, fu0.y0(sk1Var.B0 - currentTime)))).j();
-                        return;
-                    } else if (sk1Var.N0 < pk7.u1(i3).n4.F2.f()) {
-                        j41.b0(pdbVar).M(sk1Var.getContext().getResources().getDrawable(2131232790).mutate(), bm.R2(wi6.G((int) pk7.u1(i3).n4.F2.f(), "BotStarsWithdrawMinLimit", new Object[0]), -1, 0, new xj1(sk1Var, i3, (byte) 1), null)).j();
-                        return;
-                    } else {
-                        TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                        yj1 yj1Var = new yj1(sk1Var, twoStepVerificationActivity, (byte) 2);
-                        twoStepVerificationActivity.Z = (byte) 1;
-                        twoStepVerificationActivity.b0 = yj1Var;
-                        hk1Var.setLoading(true);
-                        twoStepVerificationActivity.y0(new zj1(sk1Var, pdbVar, twoStepVerificationActivity, (byte) 2));
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                zv1 zv1Var = (zv1) obj2;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
-                if (zv1Var.n1 != null && zv1Var.getParentActivity() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i3);
-                    return;
-                }
-                return;
-            case 3:
-                zv1 zv1Var2 = (zv1) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                if (zv1Var2.w5 != null && i3 < arrayList.size()) {
-                    zv1Var2.Sa(((Integer) arrayList.get(i3)).intValue());
-                    return;
-                }
-                return;
-            case 4:
-                ((y15) obj2).c(new be((k1d) obj, i3, (byte) 24));
-                return;
-            case 5:
-                o52 o52Var = (o52) obj2;
-                k0c k0cVar = (k0c) obj;
-                g16 I = g16.I(o52Var, k0cVar, o52Var.O);
-                I.h0 = true;
-                I.b(2131232058, wi6.M0(2131742608, null), new um7(o52Var, i3, k0cVar, (byte) 15), false);
-                I.b(2131231790, wi6.M0(2131742677, null), new d52(o52Var, (byte) 1), false);
-                I.s = (short) 0;
-                I.d0(0.0f, -bm.M(48.0f));
-                I.c0();
-                return;
-            case 6:
-                eh3 eh3Var = (eh3) obj2;
-                jmc jmcVar = (jmc) obj;
-                if (eh3Var.U0()) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eh3Var.getContext());
-                    String M0 = wi6.M0(2131743196, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.S = M0;
-                    deVar.U = wi6.M0(2131743195, null);
-                    alertDialog$Builder.j(wi6.M0(2131747424, null), null);
-                    deVar.show();
-                    return;
-                }
-                if (i3 <= 0) {
-                    z4 = true;
-                }
-                TLRPC.TL_chatBannedRights tL_chatBannedRights = eh3Var.n2;
-                boolean z5 = !z4;
-                tL_chatBannedRights.send_media = z5;
-                tL_chatBannedRights.send_photos = z5;
-                tL_chatBannedRights.send_videos = z5;
-                tL_chatBannedRights.send_stickers = z5;
-                tL_chatBannedRights.send_gifs = z5;
-                tL_chatBannedRights.send_inline = z5;
-                tL_chatBannedRights.send_games = z5;
-                tL_chatBannedRights.send_audios = z5;
-                tL_chatBannedRights.send_docs = z5;
-                tL_chatBannedRights.send_voices = z5;
-                tL_chatBannedRights.send_roundvideos = z5;
-                tL_chatBannedRights.embed_links = z5;
-                tL_chatBannedRights.send_polls = z5;
-                tL_chatBannedRights.send_reactions = z5;
-                eh3Var.Y0();
-                jmcVar.O(true);
-                return;
-            case 7:
-                ((om3) obj2).W3(i3, (g16) obj);
-                return;
-            case 8:
-                wo5 wo5Var = (wo5) obj2;
-                wo5Var.n = i3;
-                wo5Var.b.f(false, view.getLeft());
-                wo5Var.c.f(false, view.getRight());
-                ((xm7) obj).a(i3);
-                wo5Var.invalidate();
-                return;
-            case 9:
-                ((qq6) obj2).p0(i3, (g16) obj);
-                return;
-            case 10:
-                boolean[] zArr = (boolean[]) obj2;
-                kd9[] kd9VarArr = (kd9[]) obj;
-                if (i3 == 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                zArr[0] = z;
-                for (int i4 = 0; i4 < 2; i4++) {
-                    kd9 kd9Var = kd9VarArr[i4];
-                    boolean z6 = zArr[0];
-                    if (i4 == 1) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z6 == z2) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    kd9Var.c.a(z3, true);
-                }
-                return;
-            case 11:
-                v58 v58Var = (v58) obj2;
-                v58Var.a(i3);
-                v58Var.b.w().i(i3 - 1, true);
-                v58Var.b.s((b21) obj);
-                return;
-            case 12:
-                zh8 zh8Var = (zh8) obj2;
-                ViewGroup viewGroup = (ViewGroup) obj;
-                ArrayList arrayList2 = zh8Var.C1;
-                e eVar = zh8Var.o1;
-                int i5 = zh8Var.v1;
-                if (i3 >= i5 && i3 < zh8Var.w1) {
-                    amVar = (am) arrayList2.get(i3 - i5);
-                } else {
-                    int i6 = zh8Var.x1;
-                    if (i3 >= i6 && i3 < zh8Var.y1) {
-                        amVar = (am) zh8Var.B1.get(i3 - i6);
-                    } else {
-                        amVar = null;
-                    }
-                }
-                if (amVar != null) {
-                    if (zh8Var.z1) {
-                        int i7 = amVar.c;
-                        if (i7 == 0) {
-                            try {
-                                Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:" + amVar.c(false)));
-                                intent.addFlags(268435456);
-                                eVar.getParentActivity().startActivityForResult(intent, 500);
-                                return;
-                            } catch (Exception e) {
-                                zf4.g(e, true);
-                                return;
-                            }
-                        } else if (i7 == 1) {
-                            s11.u(eVar.getParentActivity(), "mailto:" + amVar.c(false));
-                            return;
-                        } else if (i7 == 3) {
-                            String c = amVar.c(false);
-                            if (!c.startsWith("http")) {
-                                c = "http://".concat(c);
-                            }
-                            s11.u(eVar.getParentActivity(), c);
-                            return;
-                        } else {
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(eVar.getParentActivity());
-                            alertDialog$Builder2.e(new CharSequence[]{wi6.M0(2131751723, null)}, new ii(zh8Var, amVar, (byte) 8));
-                            alertDialog$Builder2.o();
-                            return;
-                        }
-                    }
-                    amVar.d = !amVar.d;
-                    if (i3 >= zh8Var.v1 && i3 < zh8Var.w1) {
-                        int i8 = 0;
-                        while (true) {
-                            if (i8 < arrayList2.size()) {
-                                if (((am) arrayList2.get(i8)).d) {
-                                    z4 = true;
-                                } else {
-                                    i8++;
-                                }
-                            }
-                        }
-                        zh8Var.n1.setEnabled(z4);
-                        zh8Var.z0();
-                    }
-                    ((xh8) viewGroup).setChecked(amVar.d);
-                    return;
-                }
-                return;
-            case 13:
-                mra mraVar = (mra) obj2;
-                e eVar2 = (e) obj;
-                yi2 yi2Var = mraVar.H;
-                yi2Var.a(!yi2Var.a.q, true);
-                boolean z7 = yi2Var.a.q;
-                j41 b0 = j41.b0(eVar2);
-                if (z7) {
-                    i = 2131624193;
-                    i2 = 2131750168;
-                } else {
-                    i = 2131624192;
-                    i2 = 2131750167;
-                }
-                b0.P(i, wi6.M0(i2, null)).j();
-                mraVar.d.h = Boolean.valueOf(z7);
-                if (mraVar.J >= 0) {
-                    ConnectionsManager.getInstance(i3).cancelRequest(mraVar.J, true);
-                    mraVar.J = -1;
-                }
-                TLMethod_payments_toggleChatStarGiftNotifications tLMethod_payments_toggleChatStarGiftNotifications = new TLMethod_payments_toggleChatStarGiftNotifications();
-                tLMethod_payments_toggleChatStarGiftNotifications.peer = pk7.u1(i3).l1(mraVar.c);
-                tLMethod_payments_toggleChatStarGiftNotifications.enabled = z7;
-                ConnectionsManager.getInstance(i3).sendRequest(tLMethod_payments_toggleChatStarGiftNotifications, new ze7(mraVar, eVar2, (byte) 19));
-                return;
-            case 14:
-                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj2;
-                ((o8) obj).d(true);
-                Bundle bundle = new Bundle();
-                bundle.putLong("dialog_id", ((z3a) saveToGallerySettingsActivity.s.get(i3)).c.d);
-                bundle.putInt("type", saveToGallerySettingsActivity.a);
-                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
-                return;
-            case 15:
-                b44 b44Var = (b44) obj;
-                jca jcaVar = ((iba) obj2).c;
-                if (!b44Var.e && !znc.h(jcaVar.W).p()) {
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        R.showDialog(new lv8(jcaVar.d1, jcaVar.getContext(), jcaVar.W, 11, false));
-                        return;
-                    }
-                    return;
-                }
-                int i9 = 0;
-                while (true) {
-                    gba gbaVar = jcaVar.i0;
-                    if (i9 < gbaVar.getChildCount()) {
-                        if ((gbaVar.getChildAt(i9) instanceof nba) && (U = RecyclerView.U((view2 = gbaVar.getChildAt(i9)))) >= 0 && jcaVar.z0.get(U) == i3) {
-                            num = Integer.valueOf(U);
-                        } else {
-                            i9++;
-                        }
-                    } else {
-                        num = null;
-                        view2 = null;
-                    }
-                }
-                if (num != null) {
-                    jcaVar.g(num.intValue(), view2);
-                }
-                l14.A0(null, b44Var.b, false, null, null);
-                jcaVar.C0.add(Long.valueOf(b44Var.b.id));
-                jcaVar.A(true, true, true);
-                return;
-            case 16:
-                xsa xsaVar = (xsa) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                kua kuaVar = xsaVar.f;
-                e eVar3 = kuaVar.h1;
-                eVar3.finishPreviewFragment();
-                chat.left = false;
-                xsaVar.E(false);
-                xsaVar.s(i3);
-                if (xsaVar.d.isEmpty()) {
-                    kuaVar.S1(true);
-                    kuaVar.z();
-                }
-                eVar3.getNotificationCenter().k(208, Long.valueOf(-kuaVar.Z0));
-                eVar3.getMessagesController().k(chat.id, eVar3.getUserConfig().f(), null, eVar3, false, new qma(xsaVar, chat, (byte) 5), null);
-                return;
-            case 17:
-                kxa kxaVar = (kxa) obj;
-                dxa dxaVar = ((jxa) obj2).a;
-                if (kxaVar.t()) {
-                    d6 d6Var = dxaVar.k0;
-                    if (d6Var == null || d6Var.a()) {
-                        kxaVar.U(null, null);
-                        return;
-                    }
-                    return;
-                } else if (kxaVar.D0) {
-                    dxaVar.setSearchItem(kxaVar);
-                    dxaVar.T(true, true);
-                    return;
-                } else {
-                    d6 d6Var2 = dxaVar.k0;
-                    if (d6Var2 != null) {
-                        d6Var2.b(i3);
-                        return;
-                    }
-                    return;
-                }
-            case 18:
-                s11.u((Context) obj2, "https://" + pk7.u1(i3).P2 + "/nft/" + ((TL_stars.TL_starGiftUnique) obj).slug);
-                return;
-            case 19:
-                ((la5) obj2).run();
-                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) obj).getSwipeBack().e(i3);
-                return;
-            case 20:
-                ulc ulcVar = (ulc) obj2;
-                ulcVar.e.a(true, true);
-                pk7.u1(i3).T1().f(false, (ArrayList) obj, new qr0(ulcVar, i3, (byte) 5));
-                return;
-            case 21:
-                ((wxc) obj).a(Integer.valueOf(i3));
-                ((n4d) obj2).setSelected(i3);
-                return;
-            case 22:
-                ((m9d) obj2).a(i3, ((l9d) obj).h);
-                return;
-            case 23:
-                l61 l61Var = (l61) obj2;
-                ry0 ry0Var = (ry0) obj;
-                if (!l61Var.R) {
-                    ko2 ko2Var = xad.d;
-                    if (ko2Var != null && ((byte[]) ko2Var.f) != null) {
-                        l61Var.setLoading(true);
-                        TLMethod_messages_requestUrlAuth tLMethod_messages_requestUrlAuth = new TLMethod_messages_requestUrlAuth();
-                        tLMethod_messages_requestUrlAuth.flags |= 4;
-                        tLMethod_messages_requestUrlAuth.url = "https://web.telegram.org/";
-                        int i10 = this.b;
-                        ConnectionsManager.getInstance(i10).sendRequestTyped(tLMethod_messages_requestUrlAuth, new tc((byte) 0), new ua5(l61Var, ry0Var, i10, view, ko2Var));
-                        return;
-                    }
-                    zf4.b("wear-auth: login pressed with no session/key");
-                    return;
-                }
-                return;
-            default:
-                hqa.k0 = i3;
-                SharedPreferences.Editor edit = pk7.e1().edit();
-                edit.putInt("searchEngineType", hqa.k0);
-                edit.apply();
-                ((gxb) ((View) obj2)).w(x6a.a().a, true);
-                ((Dialog) ((AtomicReference) obj).get()).dismiss();
-                return;
+    public static void B(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(dg9.m(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
     }
 
-    public ue(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public static void C(RemoteInput.Builder builder) {
+        builder.setEditChoicesBeforeSending(0);
     }
 
-    public ue(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public static void D(AudioAttributes.Builder builder, boolean z) {
+        builder.setHapticChannelsMuted(z);
+    }
+
+    public static void E(Notification.Builder builder, Object obj) {
+        builder.setLocusId((LocusId) obj);
+    }
+
+    public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
+        boolean z;
+        int i3;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
+        if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
+            ay1.n();
+            MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
+            int i4 = 0;
+            while (true) {
+                z = true;
+                if (i4 < supportedPerformancePoints.size()) {
+                    if (wo6.d(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                        i3 = 2;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    i3 = 1;
+                    break;
+                }
+            }
+            if (i3 == 1 && rhf.a == null) {
+                int i5 = Build.VERSION.SDK_INT;
+                if (i5 < 37) {
+                    int e = e(true);
+                    if (i5 < 35) {
+                        rhf.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    } else {
+                        rhf.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    }
+                }
+                z = false;
+                rhf.a = Boolean.valueOf(z);
+                if (!z) {
+                }
+            }
+            return i3;
+        }
+        return 0;
+    }
+
+    public static int b(Context context, String str) {
+        if (str != null) {
+            if (Build.VERSION.SDK_INT < 33 && TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) {
+                if (new o48(context).a()) {
+                    return 0;
+                }
+                return -1;
+            }
+            return context.checkPermission(str, Process.myPid(), Process.myUid());
+        }
+        uod.j("permission must be non-null");
+        return 0;
+    }
+
+    public static LocusId c(String str) {
+        return new LocusId(str);
+    }
+
+    public static android.media.MediaFormat d(defpackage.ix4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ue.d(ix4):android.media.MediaFormat");
+    }
+
+    public static int e(boolean z) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
+        try {
+            hx4 hx4Var = new hx4();
+            hx4Var.s = zt7.n("video/avc");
+            ix4 ix4Var = new ix4(hx4Var);
+            if (ix4Var.t != null) {
+                zq9 g = x07.g(ix4Var, z, false);
+                for (int i = 0; i < g.d; i++) {
+                    if (((o07) g.get(i)).d != null && (videoCapabilities = ((o07) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                        ay1.n();
+                        MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
+                        for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
+                            if (wo6.d(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                                return 2;
+                            }
+                        }
+                        return 1;
+                    }
+                }
+            }
+        } catch (u07 unused) {
+        }
+        return 0;
+    }
+
+    public static String f(MediaCodec mediaCodec) {
+        return mediaCodec.getCanonicalName();
+    }
+
+    public static android.content.res.ColorStateList g(android.content.Context r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ue.g(android.content.Context, int):android.content.res.ColorStateList");
+    }
+
+    public static zq9 h(e20 e20Var) {
+        z06 p = b16.p();
+        fvc n = h20.h.keySet().n();
+        while (n.hasNext()) {
+            Integer num = (Integer) n.next();
+            int intValue = num.intValue();
+            if (Build.VERSION.SDK_INT >= ayc.u(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), e20Var.b())) {
+                p.c(num);
+            }
+        }
+        p.c(2);
+        return p.g();
+    }
+
+    public static float i(MediaFormat mediaFormat) {
+        int integer;
+        if (!mediaFormat.containsKey("frame-rate")) {
+            return -1.0f;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            if (mediaFormat.getValueTypeForKey("frame-rate") == 3) {
+                return mediaFormat.getFloat("frame-rate");
+            }
+            integer = mediaFormat.getInteger("frame-rate");
+        } else {
+            try {
+                return mediaFormat.getFloat("frame-rate");
+            } catch (ClassCastException unused) {
+                integer = mediaFormat.getInteger("frame-rate");
+            }
+        }
+        return integer;
+    }
+
+    public static int j(MediaFormat mediaFormat, String str, int i) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaFormat.getInteger(str, i);
+        }
+        if (mediaFormat.containsKey(str)) {
+            return mediaFormat.getInteger(str);
+        }
+        return i;
+    }
+
+    public static Executor k(Context context) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return hq.i(context);
+        }
+        return new ul0(new Handler(context.getMainLooper()), (byte) 2);
+    }
+
+    public static int l(int i, int i2, e20 e20Var) {
+        for (int i3 = 10; i3 > 0; i3--) {
+            int v = ayc.v(i3);
+            if (v != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(v).build(), e20Var.b())) {
+                return i3;
+            }
+        }
+        return 0;
+    }
+
+    public static String m(Context context) {
+        return context.getOpPackageName();
+    }
+
+    public static void n(android.content.Context r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ue.n(android.content.Context):void");
+    }
+
+    public static boolean o(MediaCodecInfo mediaCodecInfo) {
+        return mediaCodecInfo.isHardwareAccelerated();
+    }
+
+    public static boolean p(Context context) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
+                if ("com.google.android.gms".equals(((NotificationManager) context.getSystemService(NotificationManager.class)).getNotificationDelegate())) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "GMS core is set for proxying");
+                        return true;
+                    }
+                    return true;
+                }
+            } else {
+                Log.e("FirebaseMessaging", "error retrieving notification delegate for package " + context.getPackageName());
+                return false;
+            }
+        } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Platform doesn't support proxying.");
+        }
+        return false;
+    }
+
+    public static boolean q(MediaCodecInfo mediaCodecInfo) {
+        return mediaCodecInfo.isSoftwareOnly();
+    }
+
+    public static void r(MediaFormat mediaFormat, tq2 tq2Var) {
+        if (tq2Var != null) {
+            s(mediaFormat, "color-transfer", tq2Var.c);
+            s(mediaFormat, "color-standard", tq2Var.a);
+            s(mediaFormat, "color-range", tq2Var.b);
+            byte[] bArr = tq2Var.d;
+            if (bArr != null) {
+                mediaFormat.setByteBuffer("hdr-static-info", ByteBuffer.wrap(bArr));
+            }
+        }
+    }
+
+    public static void s(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
+    }
+
+    public static String t(Context context) {
+        String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+        if (gkf.b(context, str) != 0) {
+            if (Build.VERSION.SDK_INT >= 29) {
+                str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+                if (gkf.b(context, str) == 0) {
+                    return str;
+                }
+            }
+            jr4.h(yz6.m("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+            return null;
+        }
+        return str;
+    }
+
+    public static Insets u(int i, int i2, int i3, int i4) {
+        return Insets.of(i, i2, i3, i4);
+    }
+
+    public static void v(View view, jj2 jj2Var) {
+        view.getViewTreeObserver().registerFrameCommitCallback(jj2Var);
+    }
+
+    public static void w(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        if ((i & 2) == 0) {
+            if ((i & 4) == 0) {
+                wo6.j("One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required");
+                return;
+            }
+        } else if ((i & 4) != 0) {
+            wo6.j("Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED");
+            return;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 33) {
+            f36.g(context, broadcastReceiver, intentFilter, i);
+        } else if (i2 >= 26) {
+            b30.h(context, broadcastReceiver, intentFilter, i);
+        } else if ((i & 4) != 0) {
+            context.registerReceiver(broadcastReceiver, intentFilter, t(context), null);
+        } else {
+            context.registerReceiver(broadcastReceiver, intentFilter, null, null);
+        }
+    }
+
+    public static void x(Notification.Builder builder, boolean z) {
+        builder.setAllowSystemGeneratedContextualActions(z);
+    }
+
+    public static void y(AudioAttributes.Builder builder, int i) {
+        builder.setAllowedCapturePolicy(i);
+    }
+
+    public static void z(Notification.Builder builder, Notification.BubbleMetadata bubbleMetadata) {
+        builder.setBubbleMetadata(bubbleMetadata);
     }
 }

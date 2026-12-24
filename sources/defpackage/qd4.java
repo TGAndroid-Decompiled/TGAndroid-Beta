@@ -1,24 +1,25 @@
 package defpackage;
+public final class qd4 implements hl6 {
+    public final byte a;
+    public final ae4 b;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class qd4 {
-    public final String a;
-    public final String b;
-    public String c;
-    public boolean d;
-    public eu7 e;
-    public Boolean f;
-    public String g;
-    public qt7 h;
-    public cqc k;
-    public Runnable m;
-    public final ArrayList i = new ArrayList();
-    public final HashSet j = new HashSet();
-    public final ArrayList l = new ArrayList();
+    public qd4(ae4 ae4Var, byte b) {
+        this.a = b;
+        this.b = ae4Var;
+    }
 
-    public qd4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        ae4 ae4Var = this.b;
+        cx8 cx8Var = (cx8) obj;
+        switch (b) {
+            case 2:
+                cx8Var.L(ae4Var.P);
+                return;
+            default:
+                cx8Var.D(ae4Var.R);
+                return;
+        }
     }
 }

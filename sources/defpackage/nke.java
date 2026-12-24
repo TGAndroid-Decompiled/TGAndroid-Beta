@@ -1,18 +1,24 @@
 package defpackage;
-public enum nke implements e7f {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
-    
-    public final byte a;
 
-    nke(int i) {
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class nke extends c4 {
+    public static final Parcelable.Creator<nke> CREATOR = new hie((byte) 8);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public nke(int i, ParcelFileDescriptor parcelFileDescriptor) {
         this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final String toString() {
-        return "<" + nke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.s(parcel, r);
     }
 }

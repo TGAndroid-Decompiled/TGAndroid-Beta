@@ -1,24 +1,24 @@
 package defpackage;
-public final class pz7 extends o9a {
-    public final uz7 d;
+public final class pz7 implements Runnable {
+    public final byte a;
+    public final vz7 b;
 
-    public pz7(uz7 uz7Var) {
-        this.d = uz7Var;
+    public pz7(vz7 vz7Var, byte b) {
+        this.a = b;
+        this.b = vz7Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override
-    public final CharSequence d() {
-        uz7 uz7Var = this.d;
-        dqc dqcVar = uz7Var.v0;
-        int i = uz7Var.I;
-        if (dqcVar != null) {
-            return (CharSequence) dqcVar.a(Integer.valueOf(i));
+    public final void run() {
+        byte b = this.a;
+        vz7 vz7Var = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(vz7Var.k1);
+                return;
+            default:
+                cn.I3(vz7Var.l1.getEditText());
+                return;
         }
-        return uz7Var.d(i);
     }
 }

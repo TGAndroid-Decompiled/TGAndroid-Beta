@@ -1,17 +1,23 @@
 package defpackage;
-public final class a2f implements m08 {
-    public static final a2f a = new Object();
 
-    static {
-        m0c.y(m0c.q(q3e.class, new i2e(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class a2f extends c4 {
+    public static final Parcelable.Creator<a2f> CREATOR = new gre((byte) 14);
+    public final int a;
+    public final f7e b;
+
+    public a2f(int i, f7e f7eVar) {
+        this.a = i;
+        this.b = f7eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 3, this.b, i);
+        umf.s(parcel, r);
     }
 }

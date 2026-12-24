@@ -1,65 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class s20 extends FrameLayout {
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Handler;
+import j$.util.Objects;
+public final class s20 {
     public final byte a;
-    public final p30 b;
+    public final AudioManager.OnAudioFocusChangeListener b;
+    public final Handler c;
+    public final e20 d;
+    public final boolean e;
+    public final Object f;
 
-    public s20(p30 p30Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = p30Var;
+    public s20(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, e20 e20Var, boolean z, boolean z2) {
+        this.a = i;
+        this.c = handler;
+        this.d = e20Var;
+        this.e = z;
+        if (Build.VERSION.SDK_INT < 26) {
+            this.b = new r20(onAudioFocusChangeListener, handler);
+            this.f = null;
+            return;
+        }
+        this.b = onAudioFocusChangeListener;
+        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(e20Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
-        byte b = this.a;
-        p30 p30Var = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = p30Var.c2;
-                int E = vu8.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + bm.M((i5 * 48) + 4);
-                    int M2 = bm.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof s20) {
+                s20 s20Var = (s20) obj;
+                if (this.a == s20Var.a && this.e == s20Var.e && Objects.equals(this.b, s20Var.b) && this.c.equals(s20Var.c) && Objects.equals(this.d, s20Var.d)) {
+                    return true;
                 }
-                return;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = p30Var.K1;
-                if (t7Var != null && (textView = p30Var.P1) != null) {
-                    int left = (textView.getLeft() - bm.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                p30 p30Var = this.b;
-                if (p30Var.X1.getTag() != null) {
-                    p30Var.M0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

@@ -1,167 +1,165 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class ca4 extends c4 {
-    public static final Parcelable.Creator<ca4> CREATOR = new uhe((byte) 23);
-    public final String a;
-    public final byte[] b;
-    public final byte[][] c;
-    public final byte[][] d;
-    public final byte[][] e;
-    public final byte[][] f;
-    public final int[] h;
-    public final byte[][] n;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ca4 extends FrameLayout {
+    public final h8c a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public final yj9 d;
+    public boolean e;
+    public int f;
 
-    public ca4(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
-        this.a = str;
-        this.b = bArr;
-        this.c = bArr2;
-        this.d = bArr3;
-        this.e = bArr4;
-        this.f = bArr5;
-        this.h = iArr;
-        this.n = bArr6;
+    public ca4(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        addView(radialProgressView, mgf.c(-2.0f, -2));
+        this.c = radialProgressView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setPadding(cn.M(20.0f), 0, cn.M(20.0f), 0);
+        linearLayout.setGravity(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(1);
+        ?? imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        imageView.setImportantForAccessibility(2);
+        imageView.setVisibility(8);
+        linearLayout.addView((View) imageView, mgf.t(150, 150, 17, 0, 0, 0, 20));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 20.0f);
+        n9c.X(textView, l8c.W6, h8cVar);
+        dg9.q(textView, 1, null, 2131747733);
+        linearLayout.addView(textView, mgf.r(-2, -2, 17));
+        addView(linearLayout, mgf.c(-2.0f, -2));
+        cn.X3(textView, false, 2.0f, true, false);
+        cn.X3(radialProgressView, false, 1.0f, true, false);
+        setOnTouchListener(new x72((byte) 7));
     }
 
-    public static List b(int[] iArr) {
-        if (iArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(iArr.length);
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = ho4.g(iArr[i], i, 1, arrayList);
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static List d(byte[][] bArr) {
-        if (bArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            arrayList.add(Base64.encodeToString(bArr2, 3));
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static void e(StringBuilder sb, String str, byte[][] bArr) {
-        String str2;
-        sb.append(str);
-        sb.append("=");
-        if (bArr == null) {
-            str2 = "null";
+    public final void a(int i, int i2, int i3) {
+        int i4;
+        if (i != 0) {
+            i4 = 0;
         } else {
-            sb.append("(");
-            int length = bArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                byte[] bArr2 = bArr[i];
-                if (!z) {
-                    sb.append(", ");
-                }
-                sb.append("'");
-                sb.append(Base64.encodeToString(bArr2, 3));
-                sb.append("'");
-                i++;
-                z = false;
-            }
-            str2 = ")";
+            i4 = 8;
         }
-        sb.append(str2);
+        yj9 yj9Var = this.d;
+        yj9Var.setVisibility(i4);
+        if (i != 0) {
+            yj9Var.f(i, i2, i3, null);
+            yj9Var.d();
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ca4) {
-            ca4 ca4Var = (ca4) obj;
-            if (jnf.a(this.a, ca4Var.a) && Arrays.equals(this.b, ca4Var.b) && jnf.a(d(this.c), d(ca4Var.c)) && jnf.a(d(this.d), d(ca4Var.d)) && jnf.a(d(this.e), d(ca4Var.e)) && jnf.a(d(this.f), d(ca4Var.f)) && jnf.a(b(this.h), b(ca4Var.h)) && jnf.a(d(this.n), d(ca4Var.n))) {
-                return true;
-            }
-        }
-        return false;
+    public final void b() {
+        cn.X3(this.b, false, 0.9f, true, true);
+        cn.X3(this.c, true, 1.0f, true, true);
     }
 
-    public final String toString() {
-        String sb;
-        StringBuilder m = o40.m("ExperimentTokens", "(");
-        String str = this.a;
-        if (str == null) {
-            sb = "null";
-        } else {
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
-            sb2.append("'");
-            sb2.append(str);
-            sb2.append("'");
-            sb = sb2.toString();
-        }
-        m.append(sb);
-        m.append(", direct=");
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            m.append("null");
-        } else {
-            m.append("'");
-            m.append(Base64.encodeToString(bArr, 3));
-            m.append("'");
-        }
-        m.append(", ");
-        e(m, "GAIA", this.c);
-        m.append(", ");
-        e(m, "PSEUDO", this.d);
-        m.append(", ");
-        e(m, "ALWAYS", this.e);
-        m.append(", ");
-        e(m, "OTHER", this.f);
-        m.append(", ");
-        m.append("weak");
-        m.append("=");
-        int[] iArr = this.h;
-        if (iArr == null) {
-            m.append("null");
-        } else {
-            m.append("(");
-            int length = iArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                int i2 = iArr[i];
-                if (!z) {
-                    m.append(", ");
-                }
-                m.append(i2);
-                i++;
-                z = false;
-            }
-            m.append(")");
-        }
-        m.append(", ");
-        e(m, "directs", this.n);
-        m.append(")");
-        return m.toString();
+    public final void c() {
+        cn.X3(this.b, true, 0.9f, true, true);
+        cn.X3(this.c, false, 1.0f, true, true);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.c(parcel, 3, this.b);
-        vcf.d(parcel, 4, this.c);
-        vcf.d(parcel, 5, this.d);
-        vcf.d(parcel, 6, this.e);
-        vcf.d(parcel, 7, this.f);
-        vcf.g(parcel, 8, this.h);
-        vcf.d(parcel, 9, this.n);
-        vcf.s(parcel, r);
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        int paddingTop;
+        this.e = true;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        int childCount = getChildCount();
+        for (int i7 = 0; i7 < childCount; i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt.getVisibility() != 8) {
+                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
+                int i8 = this.f;
+                if (i8 == 2) {
+                    measuredHeight = (cn.M(100.0f) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                } else if (i8 == 1) {
+                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                } else {
+                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                }
+                int i9 = paddingTop + measuredHeight;
+                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
+            }
+        }
+        this.e = false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.e) {
+            super.requestLayout();
+        }
+    }
+
+    public void setProgressBarColor(int i) {
+        RadialProgressView radialProgressView = this.c;
+        if (j19.B(radialProgressView)) {
+            radialProgressView.setProgressColor(i);
+        }
+    }
+
+    public void setShowAtCenter(boolean z) {
+        this.f = z ? 1 : 0;
+    }
+
+    public void setShowAtTop(boolean z) {
+        int i;
+        if (z) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        this.f = i;
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        n9c.q(textView);
+        textView.setTextColor(i);
+    }
+
+    public void setTextSize(int i) {
+        this.b.setTextSize(1, i);
+    }
+
+    public void setTopImage(int i) {
+        TextView textView = this.b;
+        if (i == 0) {
+            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+            return;
+        }
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        if (mutate != null) {
+            n9c.x(this, mutate, l8c.W6, this.a, PorterDuff.Mode.MULTIPLY);
+        }
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
+        textView.setCompoundDrawablePadding(cn.M(1.0f));
     }
 }

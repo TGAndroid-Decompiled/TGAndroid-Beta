@@ -1,19 +1,10 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.Layout;
 public interface azb {
-    Layout a();
+    pyb j(int i, int i2, byte[] bArr);
 
-    Rect c();
+    void reset();
 
-    CharSequence getPrefix();
+    void s(byte[] bArr, int i, int i2, zyb zybVar, ny2 ny2Var);
 
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    int t();
 }

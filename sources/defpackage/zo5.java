@@ -1,3 +1,6 @@
 package defpackage;
-public final class zo5 extends ddd {
+
+import java.util.ArrayList;
+public interface zo5 {
+    void a(ArrayList arrayList, boolean z, boolean z2);
 }

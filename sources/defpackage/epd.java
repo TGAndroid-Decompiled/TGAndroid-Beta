@@ -1,32 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class epd extends c4 {
-    public static final Parcelable.Creator<epd> CREATOR = new ynd((byte) 14);
-    public final boolean a;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class epd implements gx4 {
+    public final Context a;
 
-    public epd(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof epd) || this.a != ((epd) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public epd(Context context) {
+        this.a = context;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override
+    public final void b() {
+        Utilities.e.b(new bj1(this.a, (byte) 29));
     }
 }

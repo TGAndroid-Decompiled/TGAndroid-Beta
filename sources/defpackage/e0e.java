@@ -1,18 +1,7 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class e0e {
-    public static final int a = 0;
-
-    static {
-        e0e.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
+import java.io.Serializable;
+public final class e0e extends c0e implements Serializable, i7e {
+    public transient eu2 c;
+    public transient int d;
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class twf {
+public final class twf extends g7g {
 }

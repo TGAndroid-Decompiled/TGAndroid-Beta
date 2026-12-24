@@ -1,16 +1,16 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class j55 {
-    public final i55 a;
-    public final i55 b;
-    public float c;
-    public float d;
+    public final long a;
+    public i55 b;
+    public ArrayList c;
+    public ij2 d;
+    public boolean e;
+    public boolean f;
+    public ArrayList g;
 
-    static {
-        i55 i55Var = i55.c;
-    }
-
-    public j55(i55 i55Var, i55 i55Var2) {
-        this.a = i55Var;
-        this.b = i55Var2;
+    public j55(long j) {
+        this.a = j;
     }
 }

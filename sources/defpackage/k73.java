@@ -1,78 +1,56 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
-public final class k73 extends DataSetObserver {
-    public final byte a;
-    public final Object b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k73 extends c4 {
+    public static final Parcelable.Creator<k73> CREATOR = new g61((byte) 13);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public k73(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                trb trbVar = (trb) obj;
-                trbVar.a = true;
-                trbVar.notifyDataSetChanged();
-                return;
-            case 1:
-                xe6 xe6Var = (xe6) obj;
-                if (xe6Var.P.isShowing()) {
-                    xe6Var.f();
-                    return;
-                }
-                return;
-            case 2:
-                q29 q29Var = (q29) obj;
-                ProfileActivity profileActivity = q29Var.n;
-                int realCount = profileActivity.o0.getRealCount();
-                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
-                    profileActivity.B0 = (byte) 1;
-                }
-                q29Var.a(false);
-                q29Var.b(1.0f);
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        bm.h3(new zm8(q29Var, (byte) 23), 500L);
-                        return;
-                    } else {
-                        q29Var.c();
-                        return;
-                    }
-                }
-                return;
-            default:
-                ((yvc) obj).f();
-                return;
+    public k73(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
+        boolean z;
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        boolean z2 = true;
+        if (!dxb.h(str3) && !dxb.h(str4)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        z2 = (!dxb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
+        if (!z && !z2) {
+            StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
+            yz6.v(sb, "Either type: ", str, ", or requestType: ", str3);
+            wo6.j(yz6.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+            throw null;
         }
     }
 
     @Override
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                trb trbVar = (trb) obj;
-                trbVar.a = false;
-                trbVar.notifyDataSetInvalidated();
-                return;
-            case 1:
-                ((xe6) obj).dismiss();
-                return;
-            case 2:
-            default:
-                super.onInvalidated();
-                return;
-            case 3:
-                ((yvc) obj).f();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.b(parcel, 2, this.b);
+        umf.b(parcel, 3, this.c);
+        umf.l(parcel, 4, this.d);
+        umf.l(parcel, 5, this.e);
+        umf.l(parcel, 6, this.f);
+        umf.s(parcel, r);
     }
 }

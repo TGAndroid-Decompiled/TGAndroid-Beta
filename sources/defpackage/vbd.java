@@ -1,71 +1,170 @@
 package defpackage;
+public final class vbd implements ot7 {
+    public final String a;
+    public final String b;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vbd extends TLObject {
-    public static final int i = 0;
-    public String a;
-    public TLRPC.InputWebFileLocation b;
-    public ArrayList c;
-    public int d;
-    public String e;
-    public boolean f;
-
-    public static vbd a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
-        ?? tLObject = new TLObject();
-        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
-        tLObject.b = tL_inputWebFileGeoPointLocation;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
-        tL_inputWebFileGeoPointLocation.access_hash = j;
-        tL_inputGeoPoint.lat = d;
-        tL_inputGeoPoint._long = d2;
-        tL_inputWebFileGeoPointLocation.w = i2;
-        tL_inputWebFileGeoPointLocation.h = i3;
-        tL_inputWebFileGeoPointLocation.zoom = i4;
-        tL_inputWebFileGeoPointLocation.scale = i5;
-        tLObject.e = "image/png";
-        tLObject.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-        tLObject.c = new ArrayList();
-        return tLObject;
+    public vbd(String str, String str2) {
+        this.a = mge.d(str);
+        this.b = str2;
     }
 
-    public static vbd b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
-        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    @Override
+    public final ix4 a() {
+        return null;
     }
 
-    public static vbd c(TLRPC.WebDocument webDocument) {
-        if (webDocument instanceof TLRPC.TL_webDocument) {
-            ?? tLObject = new TLObject();
-            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
-            tLObject.b = tL_inputWebFileLocation;
-            String str = webDocument.url;
-            tLObject.a = str;
-            tL_inputWebFileLocation.url = str;
-            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
-            tLObject.d = tL_webDocument.size;
-            tLObject.e = tL_webDocument.mime_type;
-            tLObject.c = tL_webDocument.attributes;
-            return tLObject;
-        } else if (webDocument instanceof TLRPC.TL_webDocumentNoProxy) {
-            ?? tLObject2 = new TLObject();
-            TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
-            tLObject2.b = tL_inputWebFileLocation2;
-            String str2 = webDocument.url;
-            tLObject2.a = str2;
-            tL_inputWebFileLocation2.url = str2;
-            tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
-            tLObject2.d = tL_webDocumentNoProxy.size;
-            tLObject2.e = tL_webDocumentNoProxy.mime_type;
-            tLObject2.c = tL_webDocumentNoProxy.attributes;
-            tLObject2.f = true;
-            return tLObject2;
-        } else {
-            return null;
+    @Override
+    public final void b(y67 y67Var) {
+        String str = this.a;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1935137620:
+                if (str.equals("TOTALTRACKS")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case -215998278:
+                if (str.equals("TOTALDISCS")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case -113312716:
+                if (str.equals("TRACKNUMBER")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 62359119:
+                if (str.equals("ALBUM")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 67703139:
+                if (str.equals("GENRE")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 79833656:
+                if (str.equals("TITLE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 428414940:
+                if (str.equals("DESCRIPTION")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 905239725:
+                if (str.equals("DISCSUBTITLE")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 993300766:
+                if (str.equals("DISCNUMBER")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 1746739798:
+                if (str.equals("ALBUMARTIST")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 1939198791:
+                if (str.equals("ARTIST")) {
+                    c = '\n';
+                    break;
+                }
+                break;
         }
+        String str2 = this.b;
+        switch (c) {
+            case 0:
+                Integer g = oef.g(str2);
+                if (g != null) {
+                    y67Var.p = g;
+                    return;
+                }
+                return;
+            case 1:
+                Integer g2 = oef.g(str2);
+                if (g2 != null) {
+                    y67Var.E = g2;
+                    return;
+                }
+                return;
+            case 2:
+                Integer g3 = oef.g(str2);
+                if (g3 != null) {
+                    y67Var.o = g3;
+                    return;
+                }
+                return;
+            case 3:
+                y67Var.c = str2;
+                return;
+            case 4:
+                y67Var.F = str2;
+                return;
+            case 5:
+                y67Var.a = str2;
+                return;
+            case 6:
+                y67Var.g = str2;
+                return;
+            case 7:
+                y67Var.C = str2;
+                return;
+            case '\b':
+                Integer g4 = oef.g(str2);
+                if (g4 != null) {
+                    y67Var.D = g4;
+                    return;
+                }
+                return;
+            case '\t':
+                y67Var.d = str2;
+                return;
+            case '\n':
+                y67Var.b = str2;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && vbd.class == obj.getClass()) {
+            vbd vbdVar = (vbd) obj;
+            if (this.a.equals(vbdVar.a) && this.b.equals(vbdVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ax2.k(527, 31, this.a);
+    }
+
+    public final String toString() {
+        return "VC: " + this.a + "=" + this.b;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface o6c {
+public final class o6c {
 }

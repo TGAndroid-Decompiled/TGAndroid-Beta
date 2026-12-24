@@ -1,38 +1,34 @@
 package defpackage;
-public final class otc implements Runnable {
-    public final byte a;
-    public final zob b;
-    public final fc3 c;
 
-    public otc(zob zobVar, fc3 fc3Var, byte b) {
-        this.a = b;
-        this.b = zobVar;
-        this.c = fc3Var;
+import android.text.TextPaint;
+public final class otc extends ltc {
+    public final int e;
+    public final c7c f;
+
+    public otc(String str, int i, c7c c7cVar) {
+        super(str, (c7c) null);
+        this.e = i;
+        this.f = c7cVar;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zob zobVar = this.b;
-                fc3 fc3Var = this.c;
-                String str = spc.a;
-                uc3 uc3Var = ((j94) ((qtc) zobVar.c)).a.s;
-                ok U = uc3Var.U();
-                uc3Var.V(U, 1015, new qc3(U, fc3Var, (byte) 24));
-                return;
-            default:
-                zob zobVar2 = this.b;
-                fc3 fc3Var2 = this.c;
-                synchronized (fc3Var2) {
-                }
-                String str2 = spc.a;
-                o94 o94Var = ((j94) ((qtc) zobVar2.c)).a;
-                uc3 uc3Var2 = o94Var.s;
-                ok R = uc3Var2.R((f77) uc3Var2.d.e);
-                uc3Var2.V(R, 1020, new uv2(R, fc3Var2, (byte) 17));
-                o94Var.S = null;
-                return;
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(l8c.v0(null, l8c.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(l8c.v0(null, l8c.Sc, false));
+        } else {
+            textPaint.setColor(l8c.v0(null, l8c.Rc, false));
+        }
+        c7c c7cVar = this.f;
+        if (c7cVar != null) {
+            c7cVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
     }
 }

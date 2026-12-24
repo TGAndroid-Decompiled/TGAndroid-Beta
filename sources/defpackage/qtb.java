@@ -1,7 +1,5 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class qtb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.view.View;
+public final class qtb extends View {
 }

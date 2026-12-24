@@ -1,63 +1,63 @@
 package defpackage;
-public final class np6 extends vs4 {
-    public final byte f;
+public final class np6 implements Runnable {
+    public final byte a;
+    public final eq6 b;
 
-    public np6(y4c y4cVar, byte b) {
-        super(y4cVar);
-        this.f = b;
+    public np6(eq6 eq6Var, byte b) {
+        this.a = b;
+        this.b = eq6Var;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    public final void run() {
+        byte b = this.a;
+        eq6 eq6Var = this.b;
+        switch (b) {
             case 0:
-                y4c y4cVar = this.e;
-                int e = y4cVar.e(i, i2, z);
-                if (e == -1) {
-                    return y4cVar.a(z);
-                }
-                return e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override
-    public final v4c f(int i, v4c v4cVar, boolean z) {
-        switch (this.f) {
+                eq6Var.C0();
+                return;
             case 1:
-                super.f(i, v4cVar, z);
-                v4cVar.f = true;
-                return v4cVar;
-            default:
-                return super.f(i, v4cVar, z);
-        }
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                y4c y4cVar = this.e;
-                int k = y4cVar.k(i, i2, z);
-                if (k == -1) {
-                    return y4cVar.c(z);
+                dw5 dw5Var = eq6Var.J;
+                if (dw5Var != null) {
+                    eq6Var.I.h(dw5Var);
+                    eq6Var.J = null;
+                    return;
                 }
-                return k;
+                return;
+            case 2:
+                eq6Var.F0();
+                return;
+            case 3:
+                eq6Var.getLocationController().o(0, eq6Var.p0, true);
+                eq6Var.y = false;
+                return;
+            case 4:
+                sc5 sc5Var = eq6Var.I;
+                if (sc5Var != null) {
+                    sc5Var.n(cn.M(70.0f), 0, cn.M(70.0f), eq6Var.w0());
+                }
+                if (!eq6Var.R.getRadiusSet()) {
+                    double d = eq6Var.P;
+                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
+                    aj4 aj4Var = eq6Var.O;
+                    if (i > 0) {
+                        aj4Var.C(d);
+                    } else if (aj4Var != null) {
+                        aj4Var.z();
+                        eq6Var.O = null;
+                    }
+                }
+                eq6Var.R = null;
+                return;
+            case 5:
+                eq6Var.L0();
+                return;
+            case 6:
+                eq6Var.L0();
+                return;
             default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override
-    public final x4c m(int i, x4c x4cVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, x4cVar, j);
-                x4cVar.j = true;
-                return x4cVar;
-            default:
-                return super.m(i, x4cVar, j);
+                cn.g3(new np6(eq6Var, (byte) 1));
+                return;
         }
     }
 }

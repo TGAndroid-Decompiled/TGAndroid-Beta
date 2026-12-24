@@ -1,45 +1,85 @@
 package defpackage;
-public abstract class w13 {
-    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
-    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
-    public static final float[] c = {95.047f, 100.0f, 108.883f};
-    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
 
-    public static int a(float f) {
-        float f2;
-        if (f < 1.0f) {
-            return -16777216;
-        }
-        if (f > 99.0f) {
-            return -1;
-        }
-        float f3 = (f + 16.0f) / 116.0f;
-        if (f > 8.0f) {
-            f2 = f3 * f3 * f3;
-        } else {
-            f2 = f / 903.2963f;
-        }
-        float f4 = f3 * f3 * f3;
-        if (f4 <= 0.008856452f) {
-            f4 = ((f3 * 116.0f) - 16.0f) / 903.2963f;
-        }
-        float f5 = f4;
-        float[] fArr = c;
-        return fp2.e(f5 * fArr[0], f2 * fArr[1], f4 * fArr[2]);
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+public final class w13 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
+
+    public w13(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public static float b(int i) {
-        float pow;
-        float f = i / 255.0f;
-        if (f <= 0.04045f) {
-            pow = f / 12.92f;
-        } else {
-            pow = (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d);
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
+            }
         }
-        return pow * 100.0f;
+        this.b.applyStyle(this.a, true);
     }
 
-    public static float c() {
-        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
+    @Override
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+    }
+
+    @Override
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
+    }
+
+    @Override
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources == null) {
+            Resources resources2 = super.getResources();
+            this.d = resources2;
+            return resources2;
+        }
+        return resources;
+    }
+
+    @Override
+    public final Object getSystemService(String str) {
+        if ("layout_inflater".equals(str)) {
+            LayoutInflater layoutInflater = this.c;
+            if (layoutInflater == null) {
+                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+                this.c = cloneInContext;
+                return cloneInContext;
+            }
+            return layoutInflater;
+        }
+        return getBaseContext().getSystemService(str);
+    }
+
+    @Override
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = 2131755303;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

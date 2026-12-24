@@ -1,20 +1,20 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class qmc extends bh0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(qmc.class.getName());
-    }
-
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
-    }
+public final class qmc {
+    public li3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public pmc m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final ye8 n = new ye8();
 }

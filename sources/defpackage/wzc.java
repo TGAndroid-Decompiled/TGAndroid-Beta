@@ -1,130 +1,149 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestTimeDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_phone_checkGroupCall;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class wzc implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public abstract class wzc {
+    public final ru a;
+    public final ru b;
+    public final ru c;
 
-    public wzc(u9d u9dVar, TLObject tLObject, t9d t9dVar, TLRPC.TL_error tL_error) {
-        this.a = (byte) 8;
-        this.b = u9dVar;
-        this.d = tLObject;
-        this.e = t9dVar;
-        this.c = tL_error;
+    public wzc(ru ruVar, ru ruVar2, ru ruVar3) {
+        this.a = ruVar;
+        this.b = ruVar2;
+        this.c = ruVar3;
     }
 
-    @Override
-    public final void run() {
-        i9d g;
-        Object putIfAbsent;
-        String str;
-        TLRPC.TL_wallPaper tL_wallPaper;
-        TLRPC.Document document;
-        switch (this.a) {
-            case 0:
-                ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.c, (TLObject) this.d, (TLMethod_phone_checkGroupCall) this.e);
-                return;
-            case 1:
-                ((s4d) this.b).H0((LinearLayout) this.c, (c) this.d, (g16) this.e);
-                return;
-            case 2:
-                boolean[] zArr = (boolean[]) this.c;
-                c8 c8Var = (c8) this.d;
-                wzc wzcVar = (wzc) this.e;
-                i73 i73Var = ((c) this.b).h;
-                if (i73Var.f() != null && !zArr[0]) {
-                    c8Var.setSubtext(i73Var.i());
-                    wzcVar.run();
-                    zArr[0] = true;
-                    return;
-                }
-                return;
-            case 3:
-                ((WalletEngine2) this.b).lambda$signMessage$13((vpc) this.c, (String) this.d, (String) this.e);
-                return;
-            case 4:
-                ((WalletEngine2) this.b).lambda$decryptTransactionComment$48((String) this.c, (byte[]) this.d, (vpc) this.e);
-                return;
-            case 5:
-                ((WalletEngine2) this.b).lambda$prepareRotateKey$38((byte[]) this.c, (String) this.d, (zpc) this.e);
-                return;
-            case 6:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.b, (vpc) this.c, (TL_wallet.walletTransaction) this.d, (String) this.e);
-                return;
-            case 7:
-                u9d u9dVar = (u9d) this.b;
-                mp5 mp5Var = (mp5) this.d;
-                t9d t9dVar = (t9d) this.e;
-                ConcurrentHashMap concurrentHashMap = w9d.a;
-                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals((String) this.c)) {
-                    g = w9d.c();
-                } else {
-                    String a = mp5Var.a();
-                    ConcurrentHashMap concurrentHashMap2 = w9d.a;
-                    Object obj = concurrentHashMap2.get(a);
-                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
-                        obj = putIfAbsent;
-                    }
-                    synchronized (obj) {
-                        g = w9d.g(w9d.b(mp5Var));
-                    }
-                }
-                bm.g3(new s9d(u9dVar, g, t9dVar));
-                return;
-            case 8:
-                u9d u9dVar2 = (u9d) this.b;
-                TLObject tLObject = (TLObject) this.d;
-                t9d t9dVar2 = (t9d) this.e;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
-                    t9dVar2.e = document;
-                    t9dVar2.f = tL_wallPaper;
-                    u9dVar2.c(t9dVar2);
-                    return;
-                }
-                if (tL_error != null) {
-                    String str2 = t9dVar2.b;
-                    boolean isTestBackend = ConnectionsManager.getInstance(u9dVar2.a).isTestBackend();
-                    Context context = a.b;
-                    if (isTestBackend) {
-                        str = "wallpaper_patterns_test";
-                    } else {
-                        str = "wallpaper_patterns";
-                    }
-                    context.getSharedPreferences(str, 0).edit().putLong(o40.j("rejected_", str2), System.currentTimeMillis()).apply();
-                }
-                u9dVar2.a(t9dVar2, null);
-                return;
-            default:
-                xcd xcdVar = (xcd) this.b;
-                ((ArrayDeque) xcdVar.a).addLast(new wcd((uv2) this.c, (l89) this.d, (RequestTimeDelegate) this.e));
-                xcdVar.r();
-                return;
+    public abstract xzc a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        ru ruVar = this.c;
+        Class cls2 = (Class) ruVar.get(name);
+        if (cls2 == null) {
+            String name2 = cls.getPackage().getName();
+            String simpleName = cls.getSimpleName();
+            Class<?> cls3 = Class.forName(name2 + "." + simpleName + "Parcelizer", false, cls.getClassLoader());
+            ruVar.put(cls.getName(), cls3);
+            return cls3;
+        }
+        return cls2;
+    }
+
+    public final Method c(String str) {
+        ru ruVar = this.a;
+        Method method = (Method) ruVar.get(str);
+        if (method == null) {
+            System.currentTimeMillis();
+            Method declaredMethod = Class.forName(str, true, wzc.class.getClassLoader()).getDeclaredMethod("read", wzc.class);
+            ruVar.put(str, declaredMethod);
+            return declaredMethod;
+        }
+        return method;
+    }
+
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        ru ruVar = this.b;
+        Method method = (Method) ruVar.get(name);
+        if (method == null) {
+            Class b = b(cls);
+            System.currentTimeMillis();
+            Method declaredMethod = b.getDeclaredMethod("write", cls, wzc.class);
+            ruVar.put(cls.getName(), declaredMethod);
+            return declaredMethod;
+        }
+        return method;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        if (!e(i2)) {
+            return i;
+        }
+        return ((xzc) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((xzc) this).e.readParcelable(xzc.class.getClassLoader());
+    }
+
+    public final yzc h() {
+        String readString = ((xzc) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
+        try {
+            return (yzc) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            w5c.i("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            w5c.i("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            w5c.i("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (!(e4.getCause() instanceof RuntimeException)) {
+                w5c.i("VersionedParcel encountered InvocationTargetException", e4);
+                return null;
+            }
+            throw ((RuntimeException) e4.getCause());
         }
     }
 
-    public wzc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((xzc) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((xzc) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(yzc yzcVar) {
+        if (yzcVar == null) {
+            ((xzc) this).e.writeString(null);
+            return;
+        }
+        try {
+            ((xzc) this).e.writeString(b(yzcVar.getClass()).getName());
+            xzc a = a();
+            try {
+                d(yzcVar.getClass()).invoke(null, yzcVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
+                }
+            } catch (ClassNotFoundException e) {
+                w5c.i("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                w5c.i("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                w5c.i("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (!(e4.getCause() instanceof RuntimeException)) {
+                    w5c.i("VersionedParcel encountered InvocationTargetException", e4);
+                    return;
+                }
+                throw ((RuntimeException) e4.getCause());
+            }
+        } catch (ClassNotFoundException e5) {
+            w5c.i(yzcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
+        }
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public final class w0f extends hid {
-    public final dve b;
+public final class w0f implements y68 {
+    public static final w0f a = new Object();
 
-    public w0f(dve dveVar) {
-        super((byte) 5, false);
-        this.b = dveVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,81 +1,124 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class s3a extends h2 {
-    public static final gm3 n;
-    public static final gm3 r;
-    public static final gm3 s;
-    public static final gm3 w;
-    public long e;
-    public long[] f;
-    public int h;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
+public final class s3a implements ox9 {
+    public final w3a a;
 
-    static {
-        pb4 pb4Var = new pb4(s3a.class, "SampleSizeBox.java");
-        n = pb4Var.e(pb4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        pb4Var.e(pb4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        pb4Var.e(pb4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = pb4Var.e(pb4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        pb4Var.e(pb4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = pb4Var.e(pb4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public s3a(w3a w3aVar) {
+        this.a = w3aVar;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = q4f.g(byteBuffer);
-        int a = v9e.a(q4f.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = q4f.g(byteBuffer);
+    public final void F1(px9 px9Var) {
+        nn0 nn0Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && (nn0Var = w3aVar.y) != null) {
+            ((lz9) t3aVar).a.b4(nn0Var);
+        }
+    }
+
+    @Override
+    public final boolean L(px9 px9Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean N1(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final void Y0(CharSequence charSequence) {
+        t3a t3aVar = this.a.H;
+        if (t3aVar != null) {
+            lz9 lz9Var = (lz9) t3aVar;
+            if (charSequence != null && charSequence.length() > 0) {
+                lz9Var.a.C4(charSequence.toString());
             }
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e == 0) {
-            byteBuffer.putInt(this.f.length);
-            long[] jArr = this.f;
-            for (long j : jArr) {
-                byteBuffer.putInt((int) j);
-            }
-            return;
+    public final void a(px9 px9Var) {
+        t3a t3aVar = this.a.H;
+        if (t3aVar != null) {
+            b0a b0aVar = ((lz9) t3aVar).a;
+            b0aVar.q4(px9Var);
+            b0aVar.s3.B(px9Var, true);
         }
-        byteBuffer.putInt(this.h);
     }
 
     @Override
-    public final long getContentSize() {
-        int i;
-        if (this.e == 0) {
-            i = this.f.length << 2;
-        } else {
-            i = 0;
+    public final boolean g() {
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && w3aVar.y != null) {
+            return ((lz9) t3aVar).a.d5();
         }
-        return i + 12;
+        return false;
     }
 
-    public final String toString() {
-        int length;
-        yja b = pb4.b(w, this, this);
-        ym9.a().getClass();
-        ym9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        xr1.s(pb4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        xr1.s(pb4.b(r, this, this));
-        if (this.e > 0) {
-            length = this.h;
-        } else {
-            length = this.f.length;
+    @Override
+    public final void t(int i, int i2) {
+        py9 py9Var;
+        w3a w3aVar = this.a;
+        t3a t3aVar = w3aVar.H;
+        if (t3aVar != null && w3aVar.y != null && (py9Var = ((lz9) t3aVar).a.U3) != null) {
+            py9Var.f(i, i2);
         }
-        return j47.p(sb, length, "]");
+    }
+
+    @Override
+    public final boolean v0(px9 px9Var) {
+        px9 px9Var2 = this.a.f;
+        px9Var2.P();
+        px9Var2.setSelection(px9Var2.length());
+        return true;
+    }
+
+    @Override
+    public final void v1(Editable editable) {
+        w3a w3aVar = this.a;
+        if (w3aVar.y != null) {
+            w3aVar.v();
+            t3a t3aVar = w3aVar.H;
+            if (t3aVar != null) {
+                b0a b0aVar = ((lz9) t3aVar).a;
+                py9 py9Var = b0aVar.U3;
+                if (py9Var != null) {
+                    py9Var.g();
+                }
+                b0aVar.s3.onContentChanged();
+            }
+            TL_iv.PageBlock pageBlock = w3aVar.y.b;
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                w3aVar.invalidate();
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                w3aVar.invalidate();
+                int measuredWidth = w3aVar.getMeasuredWidth();
+                if (measuredWidth > 0) {
+                    if (w3aVar.e(measuredWidth, w3aVar.getPaddingBottom() + w3aVar.h.getMeasuredHeight() + w3aVar.b.getMeasuredHeight() + w3aVar.getPaddingTop()) == w3aVar.S) {
+                        return;
+                    }
+                }
+                w3aVar.requestLayout();
+            }
+        }
+    }
+
+    @Override
+    public final void x(px9 px9Var, int i, int i2) {
+        t3a t3aVar;
+        m6c textSelectionHelper;
+        w3a w3aVar = this.a;
+        if (!w3aVar.n && i != i2 && (t3aVar = w3aVar.H) != null && (textSelectionHelper = ((lz9) t3aVar).a.getTextSelectionHelper()) != null) {
+            px9Var.post(new g21(this, px9Var, i2, textSelectionHelper, i, (byte) 7));
+        }
+    }
+
+    @Override
+    public final void w0() {
     }
 }

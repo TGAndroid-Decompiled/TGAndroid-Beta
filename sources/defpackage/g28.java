@@ -1,52 +1,57 @@
 package defpackage;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 public final class g28 implements Runnable {
     public final byte a;
-    public final k28 b;
+    public final h28 b;
 
-    public g28(k28 k28Var, byte b) {
+    public g28(h28 h28Var, byte b) {
         this.a = b;
-        this.b = k28Var;
+        this.b = h28Var;
     }
 
     @Override
     public final void run() {
+        int i;
         byte b = this.a;
-        k28 k28Var = this.b;
+        h28 h28Var = this.b;
         switch (b) {
             case 0:
-                if (k28Var.g2) {
-                    k28Var.g2 = false;
-                    k28Var.Y1.setLoading(false);
-                    k28Var.W0();
-                    return;
-                }
-                return;
-            case 1:
-                if (!k28Var.e2) {
-                    k28Var.e2 = true;
-                    k28Var.d2 = false;
-                    k28Var.c2 = false;
-                    k28Var.dismiss();
-                    Runnable runnable = k28Var.n2;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                }
-                if (!k28Var.f2) {
-                    k28Var.f2 = true;
-                    Runnable runnable2 = k28Var.p2;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                k28Var.V0();
+                h28Var.f = null;
+                Utilities.e.b(new d28(h28Var, new ArrayList(h28Var.b.entrySet()), (byte) 1));
                 return;
             default:
-                k28Var.dismiss();
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                try {
+                    File a = h28Var.a();
+                    if (a.exists()) {
+                        SerializedData serializedData = new SerializedData(a);
+                        if (serializedData.readInt32(false) == 1) {
+                            i = serializedData.readInt32(false);
+                        } else {
+                            i = 0;
+                        }
+                        for (int i2 = 0; i2 < i; i2++) {
+                            String readString = serializedData.readString(false);
+                            ?? obj = new Object();
+                            obj.a = serializedData.readString(false);
+                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                            obj.b = TLdeserialize;
+                            if (readString != null && TLdeserialize != null) {
+                                linkedHashMap.put(readString, obj);
+                            }
+                        }
+                        serializedData.cleanup();
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                }
+                cn.g3(new d28(h28Var, linkedHashMap, (byte) 2));
                 return;
         }
     }

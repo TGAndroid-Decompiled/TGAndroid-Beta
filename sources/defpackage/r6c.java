@@ -1,7 +1,8 @@
 package defpackage;
-public final class r6c extends s6c {
-    @Override
-    public final String toString() {
-        return o40.l(new StringBuilder("<![CDATA["), this.e, "]]>");
+public final class r6c {
+    public final String a;
+
+    public r6c(String str) {
+        this.a = str;
     }
 }

@@ -1,53 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
 public final class v24 implements Runnable {
-    public final byte a;
-    public final h54 b;
+    public final int a;
+    public final int b;
+    public final y24 c;
 
-    public v24(h54 h54Var, byte b) {
-        this.a = b;
-        this.b = h54Var;
+    public v24(y24 y24Var, int i, int i2) {
+        this.c = y24Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        h54 h54Var = this.b;
-        switch (b) {
-            case 0:
-                a34 a34Var = h54Var.x.R.H0;
-                if (!a34Var.G) {
-                    a34Var.d(true);
-                    Utilities.B(new v24(h54Var, (byte) 1), new g54(h54Var, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = h54Var.r;
-                ArrayList arrayList2 = h54Var.h;
-                i54 i54Var = h54Var.x;
-                n54 n54Var = i54Var.R;
-                if (i54Var.N == h54Var.b) {
-                    arrayList2.remove(arrayList);
-                    i54Var.F = h54Var.c;
-                    i54Var.G = h54Var.d;
-                    i54Var.H = h54Var.e;
-                    i54Var.I = h54Var.f;
-                    i54Var.J = arrayList2;
-                    i54Var.K = h54Var.n;
-                    i54Var.L = new ArrayList(arrayList);
-                    n54Var.H0.d(false);
-                    gi9 adapter = n54Var.E0.getAdapter();
-                    i54 i54Var2 = n54Var.A0;
-                    if (adapter != i54Var2) {
-                        n54Var.E0.setAdapter(i54Var2);
+        eg2 eg2Var;
+        yx1 yx1Var;
+        y24 y24Var = this.c;
+        vt1 vt1Var = y24Var.L;
+        if (y24Var.n) {
+            int i = 0;
+            while (true) {
+                if (i < vt1Var.getChildCount()) {
+                    View childAt = vt1Var.getChildAt(i);
+                    if (childAt instanceof eg2) {
+                        eg2Var = (eg2) childAt;
+                        String c2 = eg2Var.getMessageObject().c2();
+                        if (c2 == null) {
+                            c2 = eg2Var.getMessageObject().k.message;
+                        }
+                        if (eg2Var.getPhotoImage().D() && c2 != null && eg2Var.getMessageObject().i1() == this.a) {
+                            break;
+                        }
                     }
-                    i54Var.f();
-                    return;
+                    i++;
+                } else {
+                    eg2Var = null;
+                    break;
                 }
-                return;
+            }
+            if (eg2Var != null && (yx1Var = y24Var.a) != null) {
+                yx1Var.pb(eg2Var);
+                String c22 = eg2Var.getMessageObject().c2();
+                if (!n44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !eg2Var.getMessageObject().h4() && !eg2Var.getMessageObject().P2()) {
+                    try {
+                        eg2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                }
+                y24Var.n(eg2Var, this.b, false, true);
+            }
         }
     }
 }

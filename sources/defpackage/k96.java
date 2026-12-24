@@ -1,38 +1,56 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum k96 {
-    DEFAULT("DefaultIcon", 2131231498, 2131558426, 2131754222, false),
-    VINTAGE("VintageIcon", 2131231493, 2131558419, 2131754218, false),
-    AQUA("AquaIcon", 2131231487, 2131558426, 2131754224, false),
-    PREMIUM("PremiumIcon", 2131231484, 2131558407, 2131754220, true),
-    TURBO("TurboIcon", 2131231490, 2131558414, 2131754219, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import android.app.Activity;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class k96 extends yx1 {
+    public boolean ie;
+    public final boolean je;
+    public final long ke;
+    public final l96 le;
 
-    k96(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public k96(l96 l96Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.le = l96Var;
+        this.je = z;
+        this.ke = j;
+        this.ie = false;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    public final void Vd(long j, TLRPC.Chat chat) {
+        boolean z;
+        if (!cn.G1(getParentActivity())) {
+            return;
         }
-        return componentName;
+        Activity parentActivity = getParentActivity();
+        int i = this.currentAccount;
+        long j2 = -j;
+        TLRPC.User f = getUserConfig().f();
+        if (chat.admin_rights != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b4c.c(parentActivity, i, j2, f, null, z, chat.creator, this.le.K0);
+    }
+
+    @Override
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.ie && this.je) {
+            this.ie = true;
+            pq7 messagesController = getMessagesController();
+            long j = this.ke;
+            TLRPC.Chat N0 = messagesController.N0(Long.valueOf(j));
+            if (hh2.h(N0)) {
+                w51 K = d61.b0(this).K(2131623990, xo6.M0(2131748710, null), xo6.M0(2131748709, null), new ij2(this, j, N0, (byte) 27));
+                K.s = false;
+                K.k(true);
+                return;
+            }
+            w51 Q = d61.b0(this).Q(2131623990, 36, xo6.M0(2131748710, null));
+            Q.s = false;
+            Q.k(true);
+        }
     }
 }

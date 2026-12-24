@@ -1,19 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-public final class t24 extends b54 {
-    public final n54 I;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class t24 extends q24 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public p24 c;
+    public boolean d;
 
-    public t24(n54 n54Var, Context context) {
-        super(n54Var, context, 2);
-        this.I = n54Var;
+    @Override
+    public final boolean a() {
+        Bitmap[][] bitmapArr = u24.f;
+        p24 p24Var = this.c;
+        if (bitmapArr[p24Var.a][p24Var.b] != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.I.h0.invalidate();
+    public final void b() {
+        if (!a()) {
+            p24 p24Var = this.c;
+            u24.i(p24Var.a, p24Var.b);
         }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z = this.d;
+        p24 p24Var = this.c;
+        if (!a()) {
+            u24.i(p24Var.a, p24Var.b);
+            Paint paint = u24.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            if (z2) {
+                i = u24.c;
+            } else {
+                i = u24.b;
+            }
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            if (z2) {
+                i2 = u24.c;
+            } else {
+                i2 = u24.b;
+            }
+            bounds.right = (i2 / 2) + centerX;
+            if (z2) {
+                i3 = u24.c;
+            } else {
+                i3 = u24.b;
+            }
+            bounds.top = centerY - (i3 / 2);
+            if (z2) {
+                i4 = u24.c;
+            } else {
+                i4 = u24.b;
+            }
+            bounds.bottom = (i4 / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            if (z) {
+                canvas.save();
+                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+            }
+            canvas.drawBitmap(u24.f[p24Var.a][p24Var.b], (Rect) null, bounds, e);
+            if (z) {
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

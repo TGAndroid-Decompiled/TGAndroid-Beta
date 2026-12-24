@@ -1,73 +1,72 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
-import j$.util.Objects;
-public final class hld {
-    public final byte a;
-    public final gt2 b;
+import android.widget.ImageView;
+public final class hld extends gtc {
+    public static final int b = 0;
 
-    public hld(gt2 gt2Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(gt2Var);
-                this.b = gt2Var;
-                return;
-            default:
-                Objects.requireNonNull(gt2Var);
-                this.b = gt2Var;
-                return;
-        }
+    static {
+        gtc.h(new gtc());
     }
 
-    public final int a() {
-        switch (this.a) {
-            case 0:
-                return 1;
-            default:
-                return 5;
+    @Override
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        ild ildVar = (ild) view;
+        CharSequence charSequence = htcVar.o;
+        String str = (String) htcVar.m;
+        long j = htcVar.C;
+        ImageView imageView = ildVar.a;
+        ildVar.b.setText(charSequence);
+        a01 a01Var = ildVar.c;
+        a01Var.setText(str);
+        if (TextUtils.isEmpty(charSequence)) {
+            a01Var.setTranslationY(-cn.M(14.0f));
+            a01Var.setScaleX(1.3f);
+            a01Var.setScaleY(1.3f);
+        } else {
+            a01Var.setTranslationY(0.0f);
+            a01Var.setScaleX(1.0f);
+            a01Var.setScaleY(1.0f);
         }
+        ildVar.e = str;
+        if (TextUtils.isEmpty(charSequence)) {
+            if (!str.isEmpty() && !TextUtils.isEmpty(str)) {
+                charSequence = str;
+            } else {
+                charSequence = "";
+            }
+        }
+        String charSequence2 = charSequence.toString();
+        rn rnVar = ildVar.d;
+        if (rnVar != null) {
+            rnVar.o(imageView);
+            ildVar.d = null;
+        }
+        ildVar.h = null;
+        if (j != 0) {
+            rn m = rn.m(hwc.w0, j, null, 1);
+            ildVar.d = m;
+            m.b(imageView);
+            imageView.setImageDrawable(ildVar.d);
+        } else {
+            ShapeDrawable Z = l8c.Z(cn.M(6.0f), l8c.q1(0.1f, l8c.v0(null, l8c.A6, false)));
+            ildVar.h = Z;
+            sr2 sr2Var = new sr2(Z, new vs5(charSequence2));
+            int M = cn.M(28.0f);
+            int M2 = cn.M(28.0f);
+            sr2Var.h = M;
+            sr2Var.n = M2;
+            imageView.setImageDrawable(sr2Var);
+        }
+        ildVar.f = z;
+        ildVar.invalidate();
     }
 
-    public final void b() {
-        byte b = this.a;
-        gt2 gt2Var = this.b;
-        switch (b) {
-            case 0:
-                on9 on9Var = (on9) gt2Var.a;
-                k9a k9aVar = (k9a) on9Var.b;
-                nff nffVar = (nff) on9Var.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = nffVar.R();
-                    xzd.b(R, bundle);
-                    nffVar.V(R, 2);
-                    u0e.b(bundle, null);
-                    Parcel Q = nffVar.Q(nffVar.R(), 8);
-                    xr5 T = o08.T(Q.readStrongBinder());
-                    Q.recycle();
-                    on9Var.d = (View) o08.U(T);
-                    k9aVar.removeAllViews();
-                    k9aVar.addView((View) on9Var.d);
-                    return;
-                } catch (RemoteException e) {
-                    hed.f(e);
-                    return;
-                }
-            default:
-                on9 on9Var2 = (on9) gt2Var.a;
-                on9Var2.getClass();
-                try {
-                    nff nffVar2 = (nff) on9Var2.c;
-                    nffVar2.V(nffVar2.R(), 3);
-                    return;
-                } catch (RemoteException e2) {
-                    hed.f(e2);
-                    return;
-                }
-        }
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new ild(context);
     }
 }

@@ -1,100 +1,60 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class dm3 extends Drawable {
-    public final byte a;
-    public Paint b;
-    public RectF c;
+import android.text.SpannableStringBuilder;
+public final class dm3 {
+    public int a;
+    public int b;
+    public z4c c;
+    public int d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public dm3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                return;
-            default:
-                return;
+    public static dm3 b(cm3 cm3Var, vp7 vp7Var) {
+        ?? obj = new Object();
+        obj.a = vp7Var.a;
+        obj.b = vp7Var.m;
+        String str = vp7Var.b;
+        if (str == null) {
+            str = "";
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
+        z4c z4cVar = new z4c(spannableStringBuilder, 10.0f, cn.o());
+        z4cVar.q(cm3Var);
+        obj.c = z4cVar;
+        obj.c.p(fi7.O5(u24.m(spannableStringBuilder, z4cVar.a.getFontMetricsInt(), false, null, 0), vp7Var.c, obj.c.a.getFontMetricsInt(), false));
+        obj.c.n(26);
+        int M = cn.M(9.32f);
+        z4c z4cVar2 = obj.c;
+        obj.g = M + ((int) z4cVar2.c);
+        z4cVar2.h();
+        int[] iArr = l8c.l8;
+        int i = iArr[vp7Var.m % iArr.length];
+        obj.f = i;
+        obj.e = true;
+        obj.d = l8c.v0(null, i, false);
+        return obj;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - bm.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.b);
-                return;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, bm.M(30.0f), bm.M(30.0f));
-                canvas.drawRoundRect(rectF2, bm.O(8.0f), bm.O(8.0f), this.b);
-                return;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                return;
+    public final void a(Canvas canvas) {
+        float f;
+        if (this.e) {
+            this.d = l8c.v0(null, this.f, false);
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
+        Paint paint = l8c.x0;
+        int i = this.d;
+        if (l8c.I.o()) {
+            f = 0.2f;
+        } else {
+            f = 0.1f;
         }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            case 1:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                this.b.setColorFilter(colorFilter);
-                return;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public dm3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+        paint.setColor(l8c.q1(f, i));
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, this.g, cn.M(14.66f));
+        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), l8c.x0);
+        this.c.c(cn.M(4.66f), cn.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

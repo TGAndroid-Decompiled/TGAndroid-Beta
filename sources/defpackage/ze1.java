@@ -1,23 +1,33 @@
 package defpackage;
-
-import android.database.ContentObserver;
-import android.os.Handler;
-public final class ze1 extends ContentObserver {
+public final class ze1 implements kyc {
     public final byte a;
+    public final jvb b;
 
-    public ze1(Handler handler, byte b) {
-        super(handler);
+    public ze1(jvb jvbVar, byte b) {
         this.a = b;
+        this.b = jvbVar;
     }
 
     @Override
-    public final void onChange(boolean z) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        jvb jvbVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
             case 0:
-                gp.C(gp.g());
+                jvbVar.setPeriod(num.intValue());
+                kyc kycVar = jvbVar.E1;
+                if (kycVar != null) {
+                    kycVar.a(num);
+                    return;
+                }
                 return;
             default:
-                s0g.e.set(true);
+                kyc kycVar2 = jvbVar.F1;
+                if (kycVar2 != null) {
+                    kycVar2.a(num);
+                    return;
+                }
                 return;
         }
     }

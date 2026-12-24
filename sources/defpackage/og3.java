@@ -1,6 +1,10 @@
 package defpackage;
-public interface og3 {
-    hs3 a(long j, p5c p5cVar, a03 a03Var);
 
-    void b(long j, gc1 gc1Var);
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+public final class og3 extends bs5 {
+    @Override
+    public final Signature[] j(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
+    }
 }

@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class boa {
-    public final gd a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class boa implements Runnable {
+    public final TL_stories.StoryItem H;
+    public final pna I;
+    public final long J;
+    public final boolean K;
+    public final long L;
+    public final hoa M;
+    public final lz8 a;
+    public final ArrayList b;
+    public final long c;
+    public final k5 d;
+    public final CharSequence e;
+    public final boolean f;
+    public final ArrayList h;
+    public final fi7 n;
+    public final fi7 r;
+    public final fi7 s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public boa(View view) {
-        gd gdVar = new gd(view, (byte) 5);
-        this.b = System.currentTimeMillis();
-        this.a = gdVar;
-        cid cidVar = Utilities.c;
-        this.c = bm.V1(5.0f, 9.0f, Utilities.l(cidVar.nextFloat()));
-        this.d = bm.V1(2.5f, 5.0f, Utilities.l(cidVar.nextFloat()));
-        this.e = bm.V1(2.5f, 5.2f, Utilities.l(cidVar.nextFloat()));
+    public boa(lz8 lz8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, fi7 fi7Var, fi7 fi7Var2, fi7 fi7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, pna pnaVar, long j2, boolean z3, long j3, hoa hoaVar) {
+        this.a = lz8Var;
+        this.b = arrayList;
+        this.c = j;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = fi7Var;
+        this.r = fi7Var2;
+        this.s = fi7Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.H = storyItem;
+        this.I = pnaVar;
+        this.J = j2;
+        this.K = z3;
+        this.L = j3;
+        this.M = hoaVar;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.boa.run():void");
     }
 }

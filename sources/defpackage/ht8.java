@@ -1,36 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ht8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.PhotoViewer;
+public final class ht8 extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final PhotoViewer d;
 
-    public ht8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    public ht8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    @Override
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.U1) {
+                    onAppear.addListener(new o58(this, (byte) 18));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new bm6(this, (byte) 16));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
-        if (this.e) {
-            return 1;
-        }
-        return 2;
     }
 
-    public final int b() {
-        if (this.e) {
-            return Math.min(this.f, this.b.size());
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.U1) {
+                    onDisappear.addListener(new o58(this, (byte) 19));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new bm6(this, (byte) 17));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
-        return this.b.size();
     }
 }

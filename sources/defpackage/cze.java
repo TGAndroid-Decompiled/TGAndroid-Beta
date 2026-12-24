@@ -1,17 +1,36 @@
 package defpackage;
-public final class cze implements m08 {
-    public static final cze a = new Object();
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+import java.util.Iterator;
+public final class cze extends gxe {
+    public final transient oze s;
+    public final transient ize w;
+
+    public cze(oze ozeVar, ize izeVar) {
+        super((byte) 5);
+        this.s = ozeVar;
+        this.w = izeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.h;
     }
 }

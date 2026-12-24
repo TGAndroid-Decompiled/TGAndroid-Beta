@@ -1,46 +1,23 @@
 package defpackage;
-public final class qvd extends tvd {
-    public final transient int h;
-    public final transient int n;
-    public final tvd r;
 
-    public qvd(tvd tvdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = tvdVar;
-        this.h = i;
-        this.n = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qvd extends c4 {
+    public static final Parcelable.Creator<qvd> CREATOR = new vtd((byte) 11);
+    public final int a;
+    public final fwd b;
+
+    public qvd(int i, fwd fwdVar) {
+        this.a = i;
+        this.b = fwdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        oof.b(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final tvd subList(int i, int i2) {
-        oof.d(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 2, this.b, i);
+        umf.s(parcel, r);
     }
 }

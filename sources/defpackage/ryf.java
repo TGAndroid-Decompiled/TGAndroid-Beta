@@ -1,5 +1,12 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface ryf extends IInterface {
+public abstract class ryf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
+    }
 }

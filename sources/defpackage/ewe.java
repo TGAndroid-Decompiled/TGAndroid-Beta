@@ -1,15 +1,46 @@
 package defpackage;
-public final class ewe implements m08 {
-    public static final ewe a = new Object();
-    public static final pe4 b = new pe4("maxLabels", o40.o(m0c.q(q3e.class, new i2e(1))));
-    public static final pe4 c = new pe4("confidenceThreshold", o40.o(m0c.q(q3e.class, new i2e(2))));
-    public static final pe4 d = new pe4("customLocalModelOptions", o40.o(m0c.q(q3e.class, new i2e(3))));
+public final class ewe extends kwe {
+    public final transient int r;
+    public final transient int s;
+    public final kwe w;
+
+    public ewe(kwe kweVar, int i, int i2) {
+        super((byte) 5);
+        this.w = kweVar;
+        this.r = i;
+        this.s = i2;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, null);
-        n08Var.a(c, ((ngf) obj).a);
-        n08Var.a(d, null);
+    public final Object get(int i) {
+        xuf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final kwe subList(int i, int i2) {
+        xuf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

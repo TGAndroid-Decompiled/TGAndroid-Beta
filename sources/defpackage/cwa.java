@@ -1,98 +1,32 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class cwa extends k65 {
-    public final boolean F;
-    public final eh4 G;
-    public final Bundle H;
-    public final Integer I;
+import android.view.View;
+public final class cwa implements mz3 {
+    public final byte a;
+    public final int[] b;
+    public final f38 c;
+    public final View d;
 
-    public cwa(Context context, Looper looper, eh4 eh4Var, Bundle bundle, q65 q65Var, r65 r65Var) {
-        super(44, eh4Var, q65Var, r65Var, context, looper);
-        this.F = true;
-        this.G = eh4Var;
-        this.H = bundle;
-        this.I = (Integer) eh4Var.h;
+    public cwa(f38 f38Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    public final void B(dkd dkdVar) {
-        GoogleSignInAccount googleSignInAccount;
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            if ("<<default account>>".equals(account.name)) {
-                googleSignInAccount = vgb.a(this.h).b();
-            } else {
-                googleSignInAccount = null;
-            }
-            Integer num = this.I;
-            saf.h(num);
-            nmd nmdVar = new nmd(2, account, num.intValue(), googleSignInAccount);
-            vld vldVar = (vld) k();
-            amd amdVar = new amd(1, nmdVar);
-            Parcel c = vldVar.c();
-            ild.b(c, amdVar);
-            ild.c(c, dkdVar);
-            vldVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                dkdVar.U(new gmd(1, new kv2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
-            }
+    @Override
+    public final void a(g9b g9bVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                ((jxa) f38Var).G0((mxa) view, iArr, f / 1000.0f);
+                return;
+            default:
+                ((rwa) f38Var).d.G0(view, iArr, f / 1000.0f);
+                return;
         }
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof vld) {
-            return (vld) queryLocalInterface;
-        }
-        return new iid(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
-    }
-
-    @Override
-    public final Bundle h() {
-        eh4 eh4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) eh4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) eh4Var.a);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
-    }
-
-    @Override
-    public final boolean w() {
-        return this.F;
     }
 }

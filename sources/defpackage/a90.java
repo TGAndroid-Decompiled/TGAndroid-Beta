@@ -1,24 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public final class a90 implements m08 {
+public final class a90 implements y68 {
     public static final a90 a = new Object();
-    public static final pe4 b = pe4.c("appId");
-    public static final pe4 c = pe4.c("deviceModel");
-    public static final pe4 d = pe4.c("sessionSdkVersion");
-    public static final pe4 e = pe4.c("osVersion");
-    public static final pe4 f = pe4.c("logEnvironment");
-    public static final pe4 g = pe4.c("androidAppInfo");
+    public static final jj4 b = jj4.c("name");
+    public static final jj4 c = jj4.c("code");
+    public static final jj4 d = jj4.c("address");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        rs rsVar = (rs) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, rsVar.a);
-        n08Var.a(c, Build.MODEL);
-        n08Var.a(d, "3.0.8");
-        n08Var.a(e, Build.VERSION.RELEASE);
-        n08Var.a(f, il6.LOG_ENVIRONMENT_PROD);
-        n08Var.a(g, rsVar.b);
+        l43 l43Var = (l43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((tb0) l43Var).a);
+        tb0 tb0Var = (tb0) l43Var;
+        z68Var.a(c, tb0Var.b);
+        z68Var.g(d, tb0Var.c);
     }
 }

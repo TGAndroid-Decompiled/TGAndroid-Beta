@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class cqf {
+public interface cqf {
+    void a(tz tzVar);
 }

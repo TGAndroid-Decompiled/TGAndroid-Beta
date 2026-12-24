@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public abstract class ax7 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
-    }
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.Set;
+import java.util.SortedMap;
+public final class ax7 extends z2 {
+    public transient zw7 h;
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
+    @Override
+    public final Map d() {
+        Map map = this.e;
+        if (map instanceof NavigableMap) {
+            return new g3(this, (NavigableMap) map);
         }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        if (map instanceof SortedMap) {
+            return new j3(this, (SortedMap) map);
         }
-        return mediaStyle;
+        return new e3(this, map, (byte) 0);
     }
 
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
+    @Override
+    public final Set f() {
+        Map map = this.e;
+        if (map instanceof NavigableMap) {
+            return new h3(this, (NavigableMap) map);
+        }
+        if (map instanceof SortedMap) {
+            return new k3(this, (SortedMap) map);
+        }
+        return new f3(this, map);
     }
 
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
+    @Override
+    public final Collection m() {
+        return (List) this.h.get();
     }
 }

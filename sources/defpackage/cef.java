@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class cef {
-    public static String a(String str) {
-        if (!"null".equals(str) && !"".equals(str)) {
-            return str;
+public final class cef implements y68 {
+    public static final cef a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

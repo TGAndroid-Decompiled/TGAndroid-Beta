@@ -1,32 +1,36 @@
 package defpackage;
 
-import java.util.Set;
-public final class xdd {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class xdd extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final gc d;
+    public final ied e;
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
-            }
-            return i + i2;
-        }
-        return i;
+    public xdd(ied iedVar, Context context) {
+        super(context);
+        this.e = iedVar;
+        this.d = new gc(this, (byte) 13);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.j1();
     }
 }

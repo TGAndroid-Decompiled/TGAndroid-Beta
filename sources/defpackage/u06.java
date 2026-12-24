@@ -1,34 +1,48 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class u06 implements m8 {
-    public final byte a;
-    public final g16 b;
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class u06 extends v06 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public u06(g16 g16Var, byte b) {
-        this.a = b;
-        this.b = g16Var;
+    public u06(int i) {
+        ime.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override
-    public final void m(KeyEvent keyEvent) {
-        z06 z06Var;
-        z06 z06Var2;
-        byte b = this.a;
-        g16 g16Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var = g16Var.m) != null && z06Var.isShowing()) {
-                    g16Var.v();
-                    return;
-                }
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof w06) {
+                this.b = ((w06) collection).g(this.b, this.a);
                 return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var2 = g16Var.m) != null && z06Var2.isShowing()) {
-                    g16Var.v();
-                    return;
-                }
-                return;
+            }
         }
+        for (Object obj : iterable) {
+            a(obj);
+        }
+    }
+
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = v06.b(objArr.length, this.b + i);
+        if (b <= objArr.length && !this.c) {
+            return;
+        }
+        this.a = Arrays.copyOf(this.a, b);
+        this.c = false;
     }
 }

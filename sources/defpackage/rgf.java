@@ -1,17 +1,22 @@
 package defpackage;
-public final class rgf implements m08 {
-    public static final rgf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class rgf {
+    public static final void a(r4d r4dVar, pq pqVar, fg6 fg6Var) {
+        AutoCloseable autoCloseable;
+        pqVar.getClass();
+        fg6Var.getClass();
+        s4d s4dVar = r4dVar.a;
+        synchronized (s4dVar.a) {
+            autoCloseable = (AutoCloseable) s4dVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        throw new ClassCastException();
+        sba sbaVar = (sba) autoCloseable;
+        if (sbaVar != null && !sbaVar.c) {
+            sbaVar.a(pqVar, fg6Var);
+            eg6 eg6Var = ((pg6) fg6Var).b;
+            if (eg6Var != eg6.b && eg6Var.compareTo(eg6.d) < 0) {
+                fg6Var.a(new vh3(fg6Var, pqVar, (byte) 1));
+            } else {
+                pqVar.g();
+            }
+        }
     }
 }

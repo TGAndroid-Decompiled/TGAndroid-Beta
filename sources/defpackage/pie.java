@@ -1,3 +1,17 @@
 package defpackage;
-public final class pie extends iid {
+public final class pie implements y68 {
+    public static final pie a = new Object();
+
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

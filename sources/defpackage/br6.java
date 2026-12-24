@@ -1,0 +1,34 @@
+package defpackage;
+
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
+public final class br6 implements Runnable {
+    public final byte a;
+    public final LocationSharingService b;
+
+    public br6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
+            case 0:
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.b(new xs3((byte) 26));
+                return;
+            default:
+                if (LocationSharingService.a().isEmpty()) {
+                    locationSharingService.stopSelf();
+                    return;
+                } else {
+                    locationSharingService.c(true);
+                    return;
+                }
+        }
+    }
+}

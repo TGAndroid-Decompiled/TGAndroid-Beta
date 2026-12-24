@@ -1,33 +1,19 @@
 package defpackage;
-public abstract class rd3 {
-    public static final og3 a;
+public final class rd3 extends y13 {
+    public dq9 a;
+    public Object b;
+    public final td3 c;
+    public int d;
 
-    static {
-        String str;
-        boolean z;
-        og3 og3Var;
-        int i = ptb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str != null) {
-            z = Boolean.parseBoolean(str);
-        } else {
-            z = false;
-        }
-        if (!z) {
-            og3Var = qd3.w;
-        } else {
-            if3 if3Var = es3.a;
-            il5 il5Var = kq6.a;
-            il5 il5Var2 = il5Var.e;
-            og3Var = il5Var;
-            if (il5Var == null) {
-                og3Var = qd3.w;
-            }
-        }
-        a = og3Var;
+    public rd3(td3 td3Var, y13 y13Var) {
+        super(y13Var);
+        this.c = td3Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.i(null, false, this);
     }
 }

@@ -1,84 +1,48 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public final class nwd {
-    public final std a;
-    public boolean b;
-    public long c;
-    public long d;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class nwd extends bc5 {
+    public static final bq m = new bq("Auth.Api.Identity.SignIn.API", new n46((byte) 8), new Object());
+    public final String l;
 
-    public nwd(std stdVar) {
-        if (stdVar != null) {
-            this.a = stdVar;
-        } else {
-            hed.e("ticker");
-            throw null;
-        }
+    public nwd(Context context, hxd hxdVar) {
+        super(context, m, hxdVar, ac5.c);
+        this.l = pwd.a();
     }
 
-    public final void a() {
-        if (!this.b) {
-            this.b = true;
-            this.d = this.a.a();
-            return;
+    public static u3b f(Intent intent) {
+        qaa a;
+        Status status = Status.h;
+        if (intent != null) {
+            Parcelable.Creator<Status> creator = Status.CREATOR;
+            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+            qaa qaaVar = null;
+            if (byteArrayExtra == null) {
+                a = null;
+            } else {
+                a = wmf.a(byteArrayExtra, creator);
+            }
+            Status status2 = (Status) a;
+            if (status2 != null) {
+                if (status2.b()) {
+                    Parcelable.Creator<u3b> creator2 = u3b.CREATOR;
+                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+                    if (byteArrayExtra2 != null) {
+                        qaaVar = wmf.a(byteArrayExtra2, creator2);
+                    }
+                    u3b u3bVar = (u3b) qaaVar;
+                    if (u3bVar != null) {
+                        return u3bVar;
+                    }
+                    throw new cq(status);
+                }
+                throw new cq(status2);
+            }
+            throw new cq(Status.r);
         }
-        cub.b("This stopwatch is already running.");
-    }
-
-    public final String toString() {
-        long j;
-        TimeUnit timeUnit;
-        String str;
-        if (this.b) {
-            j = (this.a.a() - this.d) + this.c;
-        } else {
-            j = this.c;
-        }
-        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        if (i > 0) {
-            timeUnit = TimeUnit.DAYS;
-        } else if (j / 3600000000000L > 0) {
-            timeUnit = TimeUnit.HOURS;
-        } else if (j / 60000000000L > 0) {
-            timeUnit = TimeUnit.MINUTES;
-        } else if (j / 1000000000 > 0) {
-            timeUnit = TimeUnit.SECONDS;
-        } else if (j / 1000000 > 0) {
-            timeUnit = TimeUnit.MILLISECONDS;
-        } else if (j / 1000 > 0) {
-            timeUnit = TimeUnit.MICROSECONDS;
-        } else {
-            timeUnit = timeUnit2;
-        }
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
-        switch (iwd.a[timeUnit.ordinal()]) {
-            case 1:
-                str = "ns";
-                break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
-            default:
-                ad5.h();
-                return null;
-        }
-        return ho4.x(format, " ", str);
+        throw new cq(status);
     }
 }

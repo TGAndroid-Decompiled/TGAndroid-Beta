@@ -1,161 +1,85 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.util.Log;
-import android.view.View;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public final class xe3 implements eu6 {
-    public static xe3 h;
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
-
-    public xe3() {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new ltb(this);
-    }
-
-    public static xe3 c() {
-        xe3 xe3Var = h;
-        if (xe3Var == null) {
-            xe3 xe3Var2 = new xe3();
-            h = xe3Var2;
-            return xe3Var2;
-        }
-        return xe3Var;
-    }
-
-    public static void e(String str) {
-        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
-    }
-
-    public final zo8 a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        for (int i = 0; i < arrayList.size(); i++) {
-            zo8 zo8Var = (zo8) arrayList.get(i);
-            if (zo8Var.g()) {
-                return zo8Var;
-            }
-        }
-        return null;
-    }
+import java.util.Arrays;
+import java.util.logging.Logger;
+public final class xe3 extends ni0 {
+    public static final Logger m = Logger.getLogger(xe3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public long h;
+    public long i;
+    public s60 j;
+    public ArrayList k;
+    public byte[] l;
 
     @Override
-    public final void b(bq8 bq8Var) {
-        eu6 eu6Var = (eu6) this.f;
-        if (eu6Var != null) {
-            eu6Var.b(bq8Var);
-            bq8Var = ((eu6) this.f).f();
-        }
-        ((gh2) this.c).b(bq8Var);
-    }
-
-    public final void d() {
-        ((ltb) this.e).j();
-    }
-
-    @Override
-    public final bq8 f() {
-        eu6 eu6Var = (eu6) this.f;
-        if (eu6Var != null) {
-            return eu6Var.f();
-        }
-        return (bq8) ((gh2) this.c).e;
-    }
-
-    @Override
-    public final long g() {
-        if (this.a) {
-            return ((gh2) this.c).g();
-        }
-        eu6 eu6Var = (eu6) this.f;
-        eu6Var.getClass();
-        return eu6Var.g();
-    }
-
-    @Override
-    public final boolean h() {
-        if (this.a) {
-            return false;
-        }
-        eu6 eu6Var = (eu6) this.f;
-        eu6Var.getClass();
-        return eu6Var.h();
-    }
-
-    public final void i(ei0 ei0Var) {
-        eu6 eu6Var;
-        eu6 k = ei0Var.k();
-        if (k != null && k != (eu6Var = (eu6) this.f)) {
-            if (eu6Var == null) {
-                this.f = k;
-                this.e = ei0Var;
-                k.b((bq8) ((gh2) this.c).e);
-                return;
+    public final void b(ByteBuffer byteBuffer) {
+        ni0 a;
+        this.d = qef.a(byteBuffer.get());
+        int a2 = qef.a(byteBuffer.get());
+        this.e = a2 >>> 2;
+        this.f = (a2 >> 1) & 1;
+        this.g = qef.a(byteBuffer.get()) + (qef.f(byteBuffer) << 8);
+        this.h = qef.g(byteBuffer);
+        this.i = qef.g(byteBuffer);
+        int remaining = byteBuffer.remaining();
+        Logger logger = m;
+        if (remaining > 2) {
+            int position = byteBuffer.position();
+            ni0 a3 = x68.a(this.d, byteBuffer);
+            int position2 = byteBuffer.position() - position;
+            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
+            int a4 = a3.a();
+            if (position2 < a4) {
+                byte[] bArr = new byte[a4 - position2];
+                this.l = bArr;
+                byteBuffer.get(bArr);
             }
-            throw new a94(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
-        }
-    }
-
-    public final void j(zo8 zo8Var, int i) {
-        e("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(zo8Var);
-        ltb ltbVar = (ltb) this.e;
-        if (zo8Var == ltbVar.e) {
-            ltbVar.e = null;
-        }
-        if (zo8Var == ltbVar.f) {
-            ap8 ap8Var = ltbVar.g;
-            View view = ltbVar.h;
-            ltbVar.f = null;
-            ltbVar.g = null;
-            ltbVar.h = null;
-            otb otbVar = ltbVar.c;
-            if (otbVar != null) {
-                otbVar.a(null, null);
-            }
-            if (ap8Var != null) {
-                SurfaceTexture surfaceTexture = ap8Var.a;
-                ap8Var.a = null;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                }
-            }
-            if (view != null) {
-                zo8Var.a.L(view);
-            }
-            LaunchActivity launchActivity = ltbVar.b;
-            if (launchActivity != null && ltbVar.i && bm.J1(launchActivity)) {
-                ltbVar.b.moveTaskToBack(false);
-            }
-            ltbVar.i = false;
-            i96 i96Var = ltbVar.d;
-            if (i96Var != null) {
-                i96Var.b(false);
+            if (a3 instanceof s60) {
+                this.j = (s60) a3;
             }
         }
-        d();
+        while (byteBuffer.remaining() > 2) {
+            long position3 = byteBuffer.position();
+            logger.finer(x68.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+        }
     }
 
-    public final zo8 k(wo8 wo8Var) {
-        zo8 zo8Var = new zo8(this, wo8Var);
-        ((ArrayList) this.c).add(zo8Var);
-        e("register " + wo8Var);
-        d();
-        return zo8Var;
-    }
-
-    public xe3(y94 y94Var, itb itbVar) {
-        this.d = y94Var;
-        ?? obj = new Object();
-        obj.d = itbVar;
-        obj.e = bq8.d;
-        this.c = obj;
-        this.a = true;
+    public final String toString() {
+        String obj;
+        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
+        sb.append(this.d);
+        sb.append(", streamType=");
+        sb.append(this.e);
+        sb.append(", upStream=");
+        sb.append(this.f);
+        sb.append(", bufferSizeDB=");
+        sb.append(this.g);
+        sb.append(", maxBitRate=");
+        sb.append(this.h);
+        sb.append(", avgBitRate=");
+        sb.append(this.i);
+        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
+        sb.append(this.j);
+        sb.append(", configDescriptorDeadBytes=");
+        byte[] bArr = this.l;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        sb.append(z2e.a(0, bArr));
+        sb.append(", profileLevelIndicationDescriptors=");
+        ArrayList arrayList = this.k;
+        if (arrayList == null) {
+            obj = "null";
+        } else {
+            obj = Arrays.asList(arrayList).toString();
+        }
+        sb.append(obj);
+        sb.append('}');
+        return sb.toString();
     }
 }

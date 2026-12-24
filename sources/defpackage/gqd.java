@@ -1,48 +1,24 @@
 package defpackage;
-public final class gqd implements nrd {
-    public final byte a;
-
-    public gqd(int i) {
-        this.a = i;
+public final class gqd extends fqd {
+    public gqd() {
     }
 
     @Override
-    public final Class annotationType() {
-        return nrd.class;
+    public void c(int i, b36 b36Var) {
+        this.c.setInsets(qqd.a(i), b36Var.d());
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof nrd) {
-                nrd nrdVar = (nrd) obj;
-                if (this.a == nrdVar.zza() && hrd.a.equals(nrdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public void d(int i, b36 b36Var) {
+        this.c.setInsetsIgnoringVisibility(qqd.a(i), b36Var.d());
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (hrd.a.hashCode() ^ 2041407134);
+    public void j(int i, boolean z) {
+        this.c.setVisible(qqd.a(i), z);
     }
 
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hrd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final hrd zzb() {
-        return hrd.a;
+    public gqd(rqd rqdVar) {
+        super(rqdVar);
     }
 }

@@ -1,128 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class v27 extends dq {
-    public s37 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final u37 f;
-    public final w17 h;
-    public final Context n;
-    public m37 r;
-    public ArrayList s;
-    public u27 w;
-    public RecyclerView x;
-    public boolean y;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class v27 implements RequestDelegate {
+    public final byte a;
+    public final x57 b;
+    public final SharedPreferences c;
 
-    public v27(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v27.<init>(android.content.Context):void");
+    public v27(x57 x57Var, SharedPreferences sharedPreferences, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = sharedPreferences;
     }
 
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            u37.b();
-            ArrayList arrayList = new ArrayList(u37.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                s37 s37Var = (s37) arrayList.get(i);
-                if (s37Var.d() || !s37Var.g || !s37Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, y17.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis >= j) {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
+    @Override
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new xi5(this.b, tL_error, tLObject, this.c, (byte) 25));
                 return;
-            }
-            d1 d1Var = this.H;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
-        }
-    }
-
-    public final void f(m37 m37Var) {
-        if (m37Var != null) {
-            if (!this.r.equals(m37Var)) {
-                this.r = m37Var;
-                if (this.y) {
-                    u37 u37Var = this.f;
-                    w17 w17Var = this.h;
-                    u37Var.h(w17Var);
-                    u37Var.a(m37Var, w17Var, 1);
-                }
-                e();
+            case 1:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        x57 x57Var2 = x57Var;
+                        switch (b2) {
+                            case 0:
+                                x57Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    x57Var2.R1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    x57Var2.S1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
-            return;
+            default:
+                x57Var.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        x57 x57Var2 = x57Var;
+                        switch (b2) {
+                            case 0:
+                                x57Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    x57Var2.R1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    x57Var2.S1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        vi6.i("selector must not be null");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        int i;
-        int a;
-        super.onCreate(bundle);
-        setContentView(2131492932);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        if (e8f.h(context)) {
-            i = 2131099761;
-        } else {
-            i = 2131099760;
-        }
-        decorView.setBackgroundColor(context.getColor(i));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(2131296567)).setOnClickListener(new h6(this, (byte) 9));
-        this.w = new u27(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(2131296569);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new cc6());
-        int i2 = -1;
-        if (!context.getResources().getBoolean(2131034115)) {
-            a = -1;
-        } else {
-            a = d8f.a(context);
-        }
-        if (context.getResources().getBoolean(2131034115)) {
-            i2 = -2;
-        }
-        getWindow().setLayout(a, i2);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
     }
 }

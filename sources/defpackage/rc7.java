@@ -1,33 +1,26 @@
 package defpackage;
-
-import android.content.Context;
-public final class rc7 implements Runnable {
+public final class rc7 implements zc7 {
     public final byte a;
-    public final bd7 b;
-    public final Context c;
+    public final zc7 b;
 
-    public rc7(bd7 bd7Var, Context context, byte b) {
+    public rc7(zc7 zc7Var, byte b) {
         this.a = b;
-        this.b = bd7Var;
-        this.c = context;
+        this.b = zc7Var;
     }
 
     @Override
-    public final void run() {
+    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
         byte b = this.a;
-        Context context = this.c;
-        bd7 bd7Var = this.b;
+        zc7 zc7Var = this.b;
         switch (b) {
             case 0:
-                bd7Var.d0.a(false);
-                bm.g3(new rc7(bd7Var, context, (byte) 1));
-                return;
-            default:
-                if (bm.G1(context)) {
-                    new lv8(43, bd7Var.d0.G, context).show();
-                    return;
+                if (ib7Var == null) {
+                    cd7.e(null, ha7Var, i, zc7Var, new ri(ha7Var, i, (byte) 14));
+                    throw null;
                 }
-                return;
+                throw new ClassCastException();
+            default:
+                return cd7.e(ib7Var, ha7Var, i, zc7Var, new xg(ib7Var, ha7Var, i, (byte) 9));
         }
     }
 }

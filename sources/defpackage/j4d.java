@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class j4d extends CharacterStyle implements UpdateAppearance {
-    public int a;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class j4d {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
     }
 }

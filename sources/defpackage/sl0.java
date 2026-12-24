@@ -1,7 +1,12 @@
 package defpackage;
-public final class sl0 extends ql0 {
-    @Override
-    public final void a(t4e t4eVar) {
-        t4eVar.a(this);
+
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class sl0 {
+    public static void a(BiometricPrompt.Builder builder, boolean z) {
+        builder.setConfirmationRequired(z);
+    }
+
+    public static void b(BiometricPrompt.Builder builder, boolean z) {
+        builder.setDeviceCredentialAllowed(z);
     }
 }

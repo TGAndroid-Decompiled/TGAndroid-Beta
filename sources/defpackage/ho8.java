@@ -1,21 +1,15 @@
 package defpackage;
+public final class ho8 extends d6 {
+    public final mo8 a;
 
-import android.widget.TextView;
-public final class ho8 extends u96 {
-    public TextView N;
-    public TextView O;
-
-    @Override
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        r1c.X(textView, p0c.d5, null);
+    public ho8(mo8 mo8Var) {
+        this.a = mo8Var;
     }
 
     @Override
-    public void setSize(int i) {
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.dismiss();
+        }
     }
 }

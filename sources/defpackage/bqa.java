@@ -1,3 +1,9 @@
 package defpackage;
-public interface bqa {
+
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class bqa {
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

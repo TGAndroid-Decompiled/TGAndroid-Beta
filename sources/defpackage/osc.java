@@ -1,27 +1,33 @@
 package defpackage;
+public final class osc implements Runnable {
+    public final byte a;
+    public final usc b;
+    public final byte[] c;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class osc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
-
-    public osc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override
-    public final void onDisplayAdded(int i) {
+    public osc(usc uscVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = uscVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        usc uscVar = this.b;
+        switch (b) {
+            case 0:
+                uscVar.t0(bArr);
+                return;
+            default:
+                uscVar.E0();
+                uscVar.Y = bArr;
+                uscVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
+                usc uscVar2 = new usc(9, uscVar.X);
+                uscVar2.N = uscVar.N;
+                uscVar2.M = uscVar.M;
+                uscVar.presentFragment(uscVar2, true);
+                return;
+        }
     }
 }

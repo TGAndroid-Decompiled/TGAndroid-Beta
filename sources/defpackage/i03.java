@@ -1,4 +1,7 @@
 package defpackage;
-public interface i03 {
-    a03 c();
+public final class i03 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

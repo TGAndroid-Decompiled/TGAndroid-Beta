@@ -1,79 +1,83 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class cea {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public cfa e;
-    public final dea f;
+public final class cea extends k7f {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final ArrayList f;
+    public final int g;
+    public final int h;
+    public final ArrayList i;
+    public final gea j;
 
-    public cea(dea deaVar) {
-        this.f = deaVar;
-        ImageReceiver imageReceiver = new ImageReceiver(deaVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.z1 = true;
-        imageReceiver.o0(bm.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(bm.M(13.0f));
+    public cea(gea geaVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
+        this.j = geaVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = arrayList;
+        this.g = i6;
+        this.h = i7;
+        this.i = arrayList2;
     }
 
-    public final void a(int i) {
-        dea deaVar = this.f;
-        ArrayList arrayList = deaVar.F;
-        if (i >= 0 && i < arrayList.size()) {
-            this.e = (cfa) arrayList.get(i);
-            boolean z = deaVar.w;
-            ImageReceiver imageReceiver = this.a;
-            if (z) {
-                imageReceiver.H();
-            }
-            cfa cfaVar = this.e;
-            TL_stories.StoryItem storyItem = cfaVar.a;
-            if (storyItem != null) {
-                oib.x(imageReceiver, storyItem);
-            } else {
-                xhb xhbVar = cfaVar.b;
-                u75[] u75VarArr = oib.a;
-                if (xhbVar.c.K) {
-                    imageReceiver.X(gu5.g(xhbVar.f), "320_180", null, null, null, 0L, null, null, 0);
-                } else {
-                    imageReceiver.X(gu5.g(xhbVar.e), "320_180", null, null, null, 0L, null, null, 0);
+    @Override
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        fi7 fi7Var;
+        gea geaVar = this.j;
+        if (i >= 0 && i2 >= 0) {
+            if (i != this.b || i2 != geaVar.s) {
+                if (i == this.c && i2 == geaVar.y) {
+                    return true;
                 }
+            } else {
+                return true;
             }
-            b();
         }
+        fi7 fi7Var2 = null;
+        int i3 = this.d;
+        if (i >= i3 && i < this.e) {
+            fi7Var = (fi7) this.f.get(i - i3);
+        } else {
+            int i4 = this.g;
+            if (i >= i4 && i < this.h) {
+                fi7Var = (fi7) this.i.get(i - i4);
+            } else {
+                fi7Var = null;
+            }
+        }
+        int i5 = geaVar.w;
+        if (i2 >= i5 && i2 < geaVar.x) {
+            fi7Var2 = (fi7) geaVar.e.get(i2 - i5);
+        } else {
+            int i6 = geaVar.H;
+            if (i2 >= i6 && i2 < geaVar.I) {
+                fi7Var2 = (fi7) geaVar.f.get(i2 - i6);
+            }
+        }
+        if (fi7Var2 != null && fi7Var != null && fi7Var2.I0() != null && fi7Var.I0() != null && fi7Var2.I0().id == fi7Var.I0().id) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            dea.a(spannableStringBuilder, storyItem.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        dea deaVar = this.f;
-        int i = (int) (deaVar.K + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = gcb.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            dea.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = gcb.c(spannableStringBuilder2, textPaint, (int) (deaVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
-        }
+    @Override
+    public final int c() {
+        return this.j.r;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
     }
 }

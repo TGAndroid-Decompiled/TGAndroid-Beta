@@ -1,357 +1,152 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.ImageView;
 public final class lnb extends FrameLayout {
+    public static int K;
+    public float H;
+    public boolean I;
+    public float J;
     public final byte a;
-    public final Object b;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public final yg0 e;
+    public final ImageView f;
+    public final wi9 h;
+    public final View n;
+    public boolean r;
+    public final int s;
+    public q0c w;
+    public boolean x;
+    public ValueAnimator y;
 
-    public lnb(Activity activity) {
-        super(activity);
-        this.a = (byte) 4;
-        this.b = new b61(this);
+    public lnb(Context context, int i) {
+        super(context);
+        this.a = i;
+        int i2 = K;
+        K = i2 + 1;
+        this.s = i2;
+        if (i == 2) {
+            yg0 yg0Var = new yg0(getContext());
+            this.e = yg0Var;
+            yg0Var.setLayerNum(1);
+            yg0Var.setAspectFit(false);
+            yg0Var.setRoundRadius(cn.M(6.0f));
+            addView(yg0Var, mgf.e(26, 26, 17));
+            this.n = yg0Var;
+        } else if (i == 1) {
+            ImageView imageView = new ImageView(context);
+            this.f = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            addView(imageView, mgf.e(24, 24, 17));
+            this.n = imageView;
+        } else {
+            yg0 yg0Var2 = new yg0(getContext());
+            this.e = yg0Var2;
+            yg0Var2.setLayerNum(1);
+            yg0Var2.setAspectFit(true);
+            yg0Var2.setRoundRadius(cn.M(6.0f));
+            addView(yg0Var2, mgf.e(26, 26, 17));
+            this.n = yg0Var2;
+        }
+        wi9 wi9Var = new wi9(context, (byte) 5);
+        this.h = wi9Var;
+        wi9Var.addOnLayoutChangeListener(new vn1(this, (byte) 12));
+        wi9Var.setLines(1);
+        wi9Var.setEllipsize(TextUtils.TruncateAt.END);
+        wi9Var.setTextSize(1, 11.0f);
+        wi9Var.setGravity(1);
+        n9c.X(wi9Var, l8c.A6, null);
+        addView(wi9Var, mgf.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        wi9Var.setVisibility(8);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void a(float f) {
+        float f2;
+        float f3;
+        byte b = this.a;
+        if (b == 2) {
+            return;
+        }
+        boolean z = this.r;
+        View view = this.n;
+        if (z) {
+            if (b == 1) {
+                f2 = 24.0f;
+                f3 = 38.0f;
+            } else {
+                f2 = 26.0f;
+                f3 = 44.0f;
+            }
+            int i = bda.x0;
+            float f4 = 1.0f - f;
+            view.setTranslationY((((cn.M(36.0f - f2) / 2.0f) - (cn.M(86.0f - f3) / 2.0f)) * f4) - (cn.M(8.0f) * f));
+            view.setTranslationX(((cn.M(33.0f - f2) / 2.0f) - (cn.M(64.0f - f3) / 2.0f)) * f4);
+            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
+            wi9 wi9Var = this.h;
+            wi9Var.setAlpha(max);
+            wi9Var.setTranslationY((-cn.M(40.0f)) * f4);
+            wi9Var.setTranslationX((-cn.M(12.0f)) * f4);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
+            float f5 = ((f2 / f3) * f4) + f;
+            view.setScaleX(f5);
+            view.setScaleY(f5);
+            return;
+        }
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
+    }
+
+    public float getTextWidth() {
+        return this.J;
+    }
+
+    public void setExpanded(boolean z) {
         float f;
         float f2;
-        switch (this.a) {
-            case 1:
-                nrb nrbVar = (nrb) this.b;
-                nrbVar.c(canvas);
-                super.dispatchDraw(canvas);
-                float f3 = nrbVar.g0.c;
-                float f4 = nrbVar.f0.c;
-                float f5 = f3 / 2.0f;
-                float translationX = nrbVar.e.getTranslationX() + (f4 - f5) + nrbVar.e.getPaddingLeft();
-                float paddingTop = nrbVar.e.getPaddingTop() + nrbVar.e.getTop();
-                float min = Math.min(nrbVar.e.getTranslationX() + f4 + f5 + nrbVar.e.getPaddingLeft(), nrbVar.getWidth() - nrbVar.d.getPaddingRight());
-                float bottom = nrbVar.e.getBottom();
-                gn gnVar = nrbVar.U;
-                if (nrbVar.e.canScrollHorizontally(-1)) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float f6 = gnVar.f(false, f);
-                if (f6 > 0.0f) {
-                    int i = (int) translationX;
-                    p0c.z4.setBounds(i, (int) paddingTop, bm.M(32.0f) + i, (int) bottom);
-                    p0c.z4.setAlpha((int) (f6 * 255.0f));
-                    p0c.z4.draw(canvas);
-                }
-                gn gnVar2 = nrbVar.V;
-                if (nrbVar.e.canScrollHorizontally(1)) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
-                }
-                float f7 = gnVar2.f(false, f2);
-                if (f7 > 0.0f) {
-                    int i2 = (int) min;
-                    p0c.y4.setBounds(i2 - bm.M(32.0f), (int) paddingTop, i2, (int) bottom);
-                    p0c.y4.setAlpha((int) (f7 * 255.0f));
-                    p0c.y4.draw(canvas);
-                }
-                canvas.restore();
-                if (nrbVar.S.c < 1.0f) {
-                    canvas.restore();
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                float a = ((b61) this.b).a(0.03f);
-                canvas.save();
-                canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-                super.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a aVar;
-        tr5 tr5Var;
-        tr5 tr5Var2;
-        a aVar2;
-        a aVar3;
+        float f3;
+        int i;
         byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                boolean drawChild = super.drawChild(canvas, view, j);
-                k3c k3cVar = (k3c) obj;
-                aVar = ((e) k3cVar).actionBar;
-                if (view == aVar) {
-                    tr5Var = ((e) k3cVar).parentLayout;
-                    if (tr5Var != null) {
-                        tr5Var2 = ((e) k3cVar).parentLayout;
-                        aVar2 = ((e) k3cVar).actionBar;
-                        if (aVar2.getVisibility() == 0) {
-                            aVar3 = ((e) k3cVar).actionBar;
-                            i = aVar3.getMeasuredHeight();
-                        }
-                        ((ActionBarLayout) tr5Var2).n(canvas, 255, i);
-                    }
-                }
-                return drawChild;
-            case 3:
-                scc sccVar = (scc) obj;
-                if (view == sccVar.b1 && sccVar.isInPreviewMode()) {
-                    tr5 parentLayout = sccVar.getParentLayout();
-                    ActionBarLayout actionBarLayout = (ActionBarLayout) parentLayout;
-                    actionBarLayout.n(canvas, (int) (sccVar.X * 255.0f), (int) (sccVar.b1.getY() + sccVar.b1.getMeasuredHeight()));
-                }
-                return super.drawChild(canvas, view, j);
-            case 7:
-                if (((y4d) obj).a && view.getTag() != y4d.o0) {
-                    return false;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
+        if (b != 2) {
+            this.r = z;
+            if (b == 1) {
+                f = 24.0f;
+                f2 = 38.0f;
+            } else {
+                f = 26.0f;
+                f2 = 44.0f;
+            }
+            View view = this.n;
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (z) {
+                f3 = f2;
+            } else {
+                f3 = f;
+            }
+            layoutParams.width = cn.M(f3);
+            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
+            if (z) {
+                f = f2;
+            }
+            layoutParams2.height = cn.M(f);
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            this.h.setVisibility(i);
+            if (b != 1 && this.x) {
+                this.e.setRoundRadius(cn.M(view.getLayoutParams().width / 2.0f));
+            }
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 6:
-                lnc lncVar = (lnc) this.b;
-                Drawable drawable = lncVar.h1;
-                drawable.setBounds(0, (int) ((lncVar.m1 - lncVar.r0) - getTranslationY()), getMeasuredWidth(), getMeasuredHeight());
-                drawable.draw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                lnc lncVar = (lnc) obj;
-                if (motionEvent.getAction() == 0 && lncVar.m1 != 0 && motionEvent.getY() < lncVar.m1) {
-                    lncVar.dismiss();
-                    return true;
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 7:
-                if (((y4d) obj).a || super.onInterceptTouchEvent(motionEvent)) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int M2;
-        a aVar;
-        a aVar2;
-        a aVar3;
-        hx5 hx5Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                nrb nrbVar = (nrb) obj;
-                int i3 = nrbVar.n;
-                if (nrbVar.h == 0) {
-                    M = bm.M(8.0f);
-                } else {
-                    M = bm.M(6.66f);
-                }
-                int i4 = nrbVar.n;
-                if (nrbVar.h == 0) {
-                    M2 = bm.M(6.66f);
-                } else {
-                    M2 = bm.M(8.0f);
-                }
-                setPadding(i3, M, i4, M2);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                k3c k3cVar = (k3c) obj;
-                aVar = ((e) k3cVar).actionBar;
-                measureChildWithMargins(aVar, i, 0, i2, 0);
-                aVar2 = ((e) k3cVar).actionBar;
-                int measuredHeight = aVar2.getMeasuredHeight();
-                aVar3 = ((e) k3cVar).actionBar;
-                if (aVar3.getVisibility() == 0) {
-                    size2 -= measuredHeight;
-                }
-                ((FrameLayout.LayoutParams) k3cVar.p0.getLayoutParams()).topMargin = measuredHeight;
-                k3cVar.p0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-                measureChildWithMargins(k3cVar.r0, i, 0, i2, 0);
-                return;
-            case 3:
-            case 4:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 5:
-                lkc lkcVar = (lkc) obj;
-                int M3 = bm.M(16.0f);
-                hx5Var = ((e) lkcVar).mSystemInsets;
-                ((ViewGroup.MarginLayoutParams) lkcVar.b.getLayoutParams()).bottomMargin = M3 + hx5Var.d;
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 6:
-                if (!((lnc) this.b).I && super.onTouchEvent(motionEvent)) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onWindowFocusChanged(boolean z) {
-        switch (this.a) {
-            case 8:
-                super.onWindowFocusChanged(z);
-                if (z) {
-                    ((m8d) this.b).k0(true);
-                    return;
-                }
-                return;
-            default:
-                super.onWindowFocusChanged(z);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        switch (this.a) {
-            case 4:
-                super.setPressed(z);
-                ((b61) this.b).c(z);
-                return;
-            default:
-                super.setPressed(z);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                xnb xnbVar = (xnb) obj;
-                if (getTranslationY() != f && xnbVar.d1 != null) {
-                    super.setTranslationY(f);
-                    xnbVar.d1.y();
-                    return;
-                }
-                return;
-            case 6:
-                super.setTranslationY(f);
-                ((lnc) obj).A0();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 1:
-                nrb nrbVar = (nrb) this.b;
-                if (getVisibility() == i) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                super.setVisibility(i);
-                if (!z) {
-                    if (i == 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (nrbVar.e != null) {
-                        for (int i2 = 0; i2 < nrbVar.e.getChildCount(); i2++) {
-                            krb krbVar = nrbVar.e;
-                            if (z2) {
-                                mrb mrbVar = (mrb) krbVar.getChildAt(i2);
-                                Drawable drawable = mrbVar.b;
-                                if (drawable instanceof qm) {
-                                    ((qm) drawable).b(mrbVar);
-                                }
-                                mrbVar.c = true;
-                            } else {
-                                mrb mrbVar2 = (mrb) krbVar.getChildAt(i2);
-                                Drawable drawable2 = mrbVar2.b;
-                                if (drawable2 instanceof qm) {
-                                    ((qm) drawable2).o(mrbVar2);
-                                }
-                                mrbVar2.c = false;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
-        }
-    }
-
-    public lnb(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
     }
 }

@@ -1,34 +1,24 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class vec {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-
-    public vec(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+public final class vec extends wec {
+    @Override
+    public final wec B() {
+        super.s();
+        this.m = new w00();
+        return this;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && vec.class == obj.getClass()) {
-                vec vecVar = (vec) obj;
-                if (this.a == vecVar.a && this.c == vecVar.c && this.d == vecVar.d && Arrays.equals(this.b, vecVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final j76 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        w00 w00Var = this.m;
+        if (w00Var != null && w00Var.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+        return "<" + z() + ">";
     }
 }

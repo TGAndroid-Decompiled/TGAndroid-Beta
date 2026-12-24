@@ -1,161 +1,368 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getWebPage;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class tu extends pbd {
-    public final o C0;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class tu implements Collection, Set {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public tu(o oVar, Activity activity) {
-        super(activity);
-        this.C0 = oVar;
+    public tu(int i) {
+        this.a = mx3.c;
+        this.b = mx3.e;
+        if (i > 0) {
+            this.a = new int[i];
+            this.b = new Object[i];
+        }
     }
 
     @Override
-    public final bcd getInstantViewLoader() {
-        m mVar = this.C0.v0[0];
-        if (!mVar.e()) {
-            bcd bcdVar = mVar.F;
-            if (bcdVar != null) {
-                bcdVar.a();
-                bcd bcdVar2 = mVar.F;
-                TLRPC.TL_webPage tL_webPage = bcdVar2.j;
-                if (tL_webPage != null) {
-                    dcd.o(tL_webPage);
-                    bcdVar2.j = null;
+    public final boolean add(Object obj) {
+        int i;
+        int a;
+        int i2 = this.c;
+        if (obj == null) {
+            a = pfe.a(this, null, 0);
+            i = 0;
+        } else {
+            int hashCode = obj.hashCode();
+            i = hashCode;
+            a = pfe.a(this, obj, hashCode);
+        }
+        if (a >= 0) {
+            return false;
+        }
+        int i3 = ~a;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i4 = 8;
+            if (i2 >= 8) {
+                i4 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i4 = 4;
+            }
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[i4];
+            this.a = iArr2;
+            this.b = new Object[i4];
+            if (i2 == this.c) {
+                if (iArr2.length != 0) {
+                    uu.b(0, 0, iArr.length, iArr, iArr2);
+                    uu.d(0, objArr.length, 6, objArr, this.b);
                 }
-                mVar.F = null;
-                return null;
+            } else {
+                wh.b();
+                return false;
+            }
+        }
+        if (i3 < i2) {
+            int[] iArr3 = this.a;
+            int i5 = i3 + 1;
+            uu.b(i5, i3, i2, iArr3, iArr3);
+            Object[] objArr2 = this.b;
+            uu.c(i5, i3, i2, objArr2, objArr2);
+        }
+        int i6 = this.c;
+        if (i2 == i6) {
+            int[] iArr4 = this.a;
+            if (i3 < iArr4.length) {
+                iArr4[i3] = i;
+                this.b[i3] = obj;
+                this.c = i6 + 1;
+                return true;
+            }
+        }
+        wh.b();
+        return false;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        collection.getClass();
+        int size = collection.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        boolean z = false;
+        if (iArr.length < size) {
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[size];
+            this.a = iArr2;
+            this.b = new Object[size];
+            if (i > 0) {
+                uu.b(0, 0, i, iArr, iArr2);
+                uu.d(0, this.c, 6, objArr, this.b);
+            }
+        }
+        if (this.c == i) {
+            for (Object obj : collection) {
+                z |= add(obj);
+            }
+            return z;
+        }
+        wh.b();
+        return false;
+    }
+
+    public final void c(int i) {
+        int i2 = this.c;
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i2 <= 1) {
+            clear();
+            return;
+        }
+        int i3 = i2 - 1;
+        int[] iArr = this.a;
+        int i4 = 8;
+        if (iArr.length > 8 && i2 < iArr.length / 3) {
+            if (i2 > 8) {
+                i4 = i2 + (i2 >> 1);
+            }
+            int[] iArr2 = new int[i4];
+            this.a = iArr2;
+            this.b = new Object[i4];
+            if (i > 0) {
+                uu.b(0, 0, i, iArr, iArr2);
+                uu.d(0, i, 6, objArr, this.b);
+            }
+            if (i < i3) {
+                int i5 = i + 1;
+                uu.b(i, i5, i2, iArr, this.a);
+                uu.c(i, i5, i2, objArr, this.b);
             }
         } else {
-            qw0 webView = mVar.getWebView();
-            bcd bcdVar3 = mVar.F;
-            if (webView == null) {
-                if (bcdVar3 != null) {
-                    bcdVar3.a();
-                    bcd bcdVar4 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage2 = bcdVar4.j;
-                    if (tL_webPage2 != null) {
-                        dcd.o(tL_webPage2);
-                        bcdVar4.j = null;
-                    }
-                    mVar.F = null;
-                }
-            } else if (bcdVar3 != null && (bcdVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
-                mVar.F.d(mVar.getWebView());
-                return mVar.F;
-            } else if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
-                return mVar.F;
-            } else {
-                bcd bcdVar5 = mVar.F;
-                if (bcdVar5 != null) {
-                    bcdVar5.a();
-                    bcd bcdVar6 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage3 = bcdVar6.j;
-                    if (tL_webPage3 != null) {
-                        dcd.o(tL_webPage3);
-                        bcdVar6.j = null;
-                    }
-                    mVar.F = null;
-                }
-                bcd bcdVar7 = new bcd(mVar.M.Y);
-                mVar.F = bcdVar7;
-                qw0 webView2 = mVar.getWebView();
-                if (!bcdVar7.b) {
-                    bcdVar7.b = true;
-                    bcdVar7.d = webView2.getUrl();
-                    bcdVar7.e = webView2.getProgress();
-                    bcdVar7.f = webView2.b;
-                    bcdVar7.l = dcd.e(webView2, new acd(bcdVar7, (byte) 0));
-                    TLMethod_messages_getWebPage tLMethod_messages_getWebPage = new TLMethod_messages_getWebPage();
-                    tLMethod_messages_getWebPage.url = bcdVar7.d;
-                    tLMethod_messages_getWebPage.hash = 0;
-                    bcdVar7.k = ConnectionsManager.getInstance(bcdVar7.a).sendRequest(tLMethod_messages_getWebPage, new mca(bcdVar7, (byte) 28));
-                }
-                return mVar.F;
+            if (i < i3) {
+                int i6 = i + 1;
+                uu.b(i, i6, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                uu.c(i, i6, i2, objArr2, objArr2);
             }
+            this.b[i3] = null;
         }
-        return null;
-    }
-
-    public final void j(float f) {
-        int f2 = fp2.f(this.b0, this.x, this.E);
-        pe0 pe0Var = this.N;
-        pe0Var.a(f2);
-        pe0Var.b(fp2.f(this.b0, this.x, this.E));
-        this.M.invalidate();
-        o oVar = this.C0;
-        ib ibVar = oVar.j0;
-        if (ibVar != null) {
-            ibVar.setOpenProgress(f);
-        }
-        px pxVar = oVar.L;
-        if (pxVar != null) {
-            pxVar.u();
-        }
-    }
-
-    public final void k(boolean z) {
-        float f;
-        long j;
-        if (this.a0 != z) {
-            ValueAnimator valueAnimator = this.x0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.a0 = z;
-            cu0 cu0Var = this.c0;
-            if (z) {
-                int i = this.d0;
-                int i2 = hqa.k0;
-                if (i != i2) {
-                    this.d0 = i2;
-                    cu0Var.setHint(wi6.a0(null, null, 2131754344, x6a.a().a));
-                }
-            }
-            cu0Var.setVisibility(0);
-            float f2 = 0.0f;
-            if (!this.v0 && !z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.N.c(true, f);
-            float f3 = this.b0;
-            if (z) {
-                f2 = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-            this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new p7d(this, (byte) 4));
-            this.x0.addListener(new uma((byte) 16, this, z));
-            this.x0.setInterpolator(a73.h);
-            this.x0.setDuration(360L);
-            this.x0.start();
-            bm.r(new jbd(this, (byte) 0));
-            jbd jbdVar = new jbd(this, (byte) 0);
-            if (this.a0) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            bm.h3(jbdVar, j);
-        }
-        ib ibVar = this.C0.j0;
-        if (ibVar != null) {
-            ibVar.setOpened(z);
+        if (i2 == this.c) {
+            this.c = i3;
+        } else {
+            wh.b();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
+    public final void clear() {
+        int i = this.c;
+        if (i != 0) {
+            this.a = mx3.c;
+            this.b = mx3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i == 0) {
+            return;
+        }
+        wh.b();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        int a;
+        if (obj == null) {
+            a = pfe.a(this, null, 0);
+        } else {
+            a = pfe.a(this, obj, obj.hashCode());
+        }
+        if (a < 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Set) || this.c != ((Set) obj).size()) {
+            return false;
+        }
+        try {
+            int i = this.c;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (!((Set) obj).contains(this.b[i2])) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.c;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3];
+        }
+        return i2;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        if (this.c <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ou(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        int a;
+        if (obj == null) {
+            a = pfe.a(this, null, 0);
+        } else {
+            a = pfe.a(this, obj, obj.hashCode());
+        }
+        if (a < 0) {
+            return false;
+        }
+        c(a);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        collection.getClass();
+        boolean z = false;
+        for (Object obj : collection) {
+            z |= remove(obj);
+        }
+        return z;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        boolean z;
+        collection.getClass();
+        int i = this.c - 1;
+        boolean z2 = false;
+        while (true) {
+            int i2 = -1;
+            if (-1 < i) {
+                Object obj = this.b[i];
+                Collection collection2 = collection;
+                if (collection2 instanceof Collection) {
+                    z = collection2.contains(obj);
+                } else {
+                    if (collection2 instanceof List) {
+                        i2 = ((List) collection2).indexOf(obj);
+                    } else {
+                        Iterator it = collection2.iterator();
+                        int i3 = 0;
+                        while (true) {
+                            if (!it.hasNext()) {
+                                break;
+                            }
+                            Object next = it.next();
+                            if (i3 >= 0) {
+                                if (q46.a(obj, next)) {
+                                    i2 = i3;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                throw new ArithmeticException("Index overflow has happened.");
+                            }
+                        }
+                    }
+                    if (i2 >= 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    c(i);
+                    z2 = true;
+                }
+                i--;
+            } else {
+                return z2;
+            }
+        }
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        Object[] objArr = this.b;
+        int i = this.c;
+        objArr.getClass();
+        int length = objArr.length;
+        if (i <= length) {
+            Object[] copyOfRange = Arrays.copyOfRange(objArr, 0, i);
+            copyOfRange.getClass();
+            return copyOfRange;
+        }
+        throw new IndexOutOfBoundsException("toIndex (" + i + ") is greater than size (" + length + ").");
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 14);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object obj = this.b[i2];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Set)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int i = this.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        } else if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        uu.c(0, 0, this.c, this.b, objArr);
+        return objArr;
     }
 }

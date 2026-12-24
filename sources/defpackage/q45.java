@@ -1,28 +1,49 @@
 package defpackage;
-public final class q45 implements wvc {
-    public int a;
-    public final d34 b;
-    public final x45 c;
 
-    public q45(x45 x45Var, d34 d34Var) {
-        this.c = x45Var;
-        this.b = d34Var;
-        this.a = d34Var.getScrollX();
-    }
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+public final class q45 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final r45 f;
+    public final r45 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final c1 e = new c1(this, (byte) 5);
 
-    @Override
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
-    }
-
-    @Override
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override
-    public final void a(int i) {
+    public q45(Context context, r45 r45Var) {
+        this.f = r45Var;
+        this.g = r45Var;
+        if (context != null) {
+            this.t = true;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+            this.a = scaledTouchSlop * scaledTouchSlop;
+            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+            return;
+        }
+        wo6.j("Context must not be null");
+        throw null;
     }
 }

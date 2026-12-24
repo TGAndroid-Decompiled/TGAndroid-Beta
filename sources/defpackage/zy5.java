@@ -1,26 +1,35 @@
 package defpackage;
 
-import java.io.IOException;
-public class zy5 extends IOException {
-    public boolean a;
+import java.util.Arrays;
+public final class zy5 {
+    public static final zy5 b;
+    public final float a;
 
-    public static zy5 a() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    static {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new zy5(obj);
     }
 
-    public static yy5 b() {
-        return new IOException("Protocol message tag had invalid wire type.");
+    public zy5(tt4 tt4Var) {
+        this.a = tt4Var.a;
     }
 
-    public static zy5 c() {
-        return new IOException("CodedInputStream encountered a malformed varint.");
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof zy5)) {
+            return false;
+        }
+        zy5 zy5Var = (zy5) obj;
+        if (zy5.class.equals(zy5.class) && Float.compare(this.a, zy5Var.a) == 0 && tjf.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    public static zy5 d() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static zy5 e() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{zy5.class, Float.valueOf(this.a), null});
     }
 }

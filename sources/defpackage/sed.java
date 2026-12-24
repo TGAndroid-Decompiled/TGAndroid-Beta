@@ -1,112 +1,56 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
-public final class sed {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+public final class sed extends kp {
+    public final byte s;
+    public final ved w;
 
-    public sed(JSONObject jSONObject) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4 = false;
-        if (jSONObject != null && jSONObject.optBoolean("preview")) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject != null && !z && jSONObject.optBoolean("canQuery")) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.a = z2;
-        if (z2 && jSONObject.optBoolean("backgroundQuery")) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.b = z3;
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z4 = true;
-        }
-        this.c = z4;
+    public sed(ved vedVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = vedVar;
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
-            }
-        }
-        return false;
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    public final boolean b(long j) {
-        if (this.e < this.d && j - this.f <= 10000) {
-            return true;
-        }
-        return false;
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z && b(elapsedRealtime)) {
-            this.e = this.d;
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        ved vedVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = vedVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, vedVar.c0 / c);
+                } else {
+                    f = 1.0f;
+                }
+                float f2 = ((f - a) * vedVar.b0) + a;
+                vedVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float f3 = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
+                jp drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                vedVar.c(f3, new red(drawable, (byte) 0), new a9d(this, canvas, (byte) 15));
+                canvas.restoreToCount(save);
+                return;
+            default:
+                float f4 = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
+                jp drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                vedVar.c(f4, new red(drawable2, (byte) 0), new a9d(this, canvas, (byte) 16));
+                return;
         }
-        return false;
-    }
-
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
-        } else if (!this.b || z || elapsedRealtime - this.g < 1000) {
-            return false;
-        } else {
-            this.g = elapsedRealtime;
-        }
-        this.i = true;
-        return true;
-    }
-
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
-        }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
     }
 }

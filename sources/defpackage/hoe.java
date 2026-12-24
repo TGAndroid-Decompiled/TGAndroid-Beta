@@ -1,15 +1,15 @@
 package defpackage;
-public final class hoe implements m08 {
+public final class hoe implements y68 {
     public static final hoe a = new Object();
 
     static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
+            z68 z68Var = (z68) obj2;
             throw null;
         }
         throw new ClassCastException();

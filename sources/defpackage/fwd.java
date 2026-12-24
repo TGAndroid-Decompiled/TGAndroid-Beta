@@ -1,8 +1,32 @@
 package defpackage;
-public abstract class fwd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.lza a(defpackage.ab4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fwd.a(ab4, boolean):lza");
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class fwd extends c4 {
+    public static final Parcelable.Creator<fwd> CREATOR = new vtd((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
+
+    public fwd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.k(parcel, 2, this.b, i);
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        umf.k(parcel, 4, this.d, i);
+        umf.s(parcel, r);
     }
 }

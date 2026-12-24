@@ -1,274 +1,194 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_search;
-import org.telegram.tlgen.TLMethod_photos_getUserPhotos;
-public final class yj7 {
-    public final long a;
-    public boolean e;
-    public final pk7 h;
-    public final ArrayList b = new ArrayList();
-    public boolean c = true;
-    public boolean d = false;
-    public int f = -1;
-    public int g = -1;
+import org.telegram.ui.ActionBar.e;
+public final class yj7 implements am9 {
+    public final e a;
+    public final fk7 b;
 
-    public yj7(pk7 pk7Var, long j) {
-        this.h = pk7Var;
-        this.a = j;
+    public yj7(fk7 fk7Var, e eVar) {
+        this.b = fk7Var;
+        this.a = eVar;
     }
 
-    public final void a(final int i, final int i2) {
-        if (!this.e && i2 > 0 && i >= 0) {
-            if (i2 != this.g || i != this.f) {
-                this.e = true;
-                this.f = i;
-                this.g = i2;
-                long j = this.a;
-                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                pk7 pk7Var = this.h;
-                if (i3 >= 0) {
-                    TLRPC.User Z1 = pk7Var.Z1(Long.valueOf(j));
-                    if (Z1 == null) {
-                        this.e = false;
-                        return;
-                    }
-                    TLMethod_photos_getUserPhotos tLMethod_photos_getUserPhotos = new TLMethod_photos_getUserPhotos();
-                    tLMethod_photos_getUserPhotos.offset = i;
-                    tLMethod_photos_getUserPhotos.limit = i2;
-                    tLMethod_photos_getUserPhotos.max_id = 0L;
-                    tLMethod_photos_getUserPhotos.user_id = pk7Var.s1(Z1);
-                    pk7Var.getConnectionsManager().sendRequest(tLMethod_photos_getUserPhotos, new RequestDelegate(this) {
-                        public final yj7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            switch (r4) {
-                                case 0:
-                                    if (tL_error == null) {
-                                        TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                        yj7 yj7Var = this.b;
-                                        yj7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
-                                        bm.g3(new cr1(yj7Var, photos_photos, i, i2, (byte) 8));
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (tL_error == null) {
-                                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                        yj7 yj7Var2 = this.b;
-                                        yj7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
-                                        bm.g3(new cr1(yj7Var2, messages_messages, i, i2, (byte) 9));
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
-                tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
-                tLMethod_messages_search.add_offset = i;
-                tLMethod_messages_search.limit = i2;
-                tLMethod_messages_search.offset_id = 0;
-                tLMethod_messages_search.q = "";
-                tLMethod_messages_search.peer = pk7Var.l1(j);
-                pk7Var.getConnectionsManager().sendRequest(tLMethod_messages_search, new RequestDelegate(this) {
-                    public final yj7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        switch (r4) {
-                            case 0:
-                                if (tL_error == null) {
-                                    TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                    yj7 yj7Var = this.b;
-                                    yj7Var.h.getMessagesStorage().q1(photos_photos.users, null, true, true);
-                                    bm.g3(new cr1(yj7Var, photos_photos, i, i2, (byte) 8));
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tL_error == null) {
-                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                    yj7 yj7Var2 = this.b;
-                                    yj7Var2.h.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
-                                    bm.g3(new cr1(yj7Var2, messages_messages, i, i2, (byte) 9));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        }
+    @Override
+    public final boolean A() {
+        return false;
     }
 
-    public final void b(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        int i2 = 0;
-        if (arrayList.isEmpty()) {
-            a(0, 80);
-            return;
-        }
-        if (i < 0) {
-            i += arrayList.size();
-        }
-        if (i >= arrayList.size()) {
-            i -= arrayList.size();
-        }
-        if (i >= 0 && i < arrayList.size()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (arrayList.get(i3) == null) {
-                    if (z) {
-                        while (arrayList.get(i) != null) {
-                            i++;
-                            if (i >= arrayList.size()) {
-                                i = 0;
-                            }
-                        }
-                        while (i2 <= 80) {
-                            int i4 = i + i2;
-                            if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
-                                break;
-                            }
-                            i2++;
-                        }
-                        if (i2 > 0) {
-                            a(i, i2);
-                            return;
-                        }
-                        return;
-                    }
-                    while (arrayList.get(i) != null) {
-                        i--;
-                        if (i < 0) {
-                            i = arrayList.size() - 1;
-                        }
-                    }
-                    while (i2 <= 80) {
-                        int i5 = i - i2;
-                        if (i5 < 0 || arrayList.get(i5) != null) {
-                            break;
-                        }
-                        i2++;
-                    }
-                    if (i2 > 0) {
-                        a(i - i2, i2);
-                        return;
-                    }
-                    return;
-                }
-            }
-        }
+    @Override
+    public final boolean Q() {
+        return false;
     }
 
-    public final void c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
-                g();
-                this.h.getNotificationCenter().k(xw7.k3, this);
-            }
-        }
-    }
-
-    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
-        boolean z;
-        TLRPC.Photo photo;
-        boolean z2 = this.d;
-        this.e = false;
-        this.d = true;
-        this.c = false;
-        int max = Math.max(photos_photos.count, photos_photos.photos.size());
-        photos_photos.count = max;
-        ArrayList arrayList = this.b;
-        if (max == arrayList.size() && i + i2 <= arrayList.size()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= photos_photos.photos.size()) {
-                    break;
-                }
-                int i4 = i + i3;
-                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
-                    z = true;
-                    break;
-                }
-                i3++;
-            }
-        }
-        if (z) {
-            arrayList.clear();
-            for (int i5 = 0; i5 < photos_photos.count; i5++) {
-                int i6 = i5 - i;
-                if (i6 >= 0 && i6 < photos_photos.photos.size()) {
-                    photo = photos_photos.photos.get(i6);
+    @Override
+    public final void y(View view, pm9 pm9Var, boolean z, boolean z2) {
+        boolean z3;
+        byte b;
+        long j;
+        boolean z4;
+        TLRPC.TL_availableEffect a1;
+        pm9 pm9Var2;
+        e eVar;
+        boolean z5;
+        boolean z6;
+        pm9 pm9Var3;
+        pm9 pm9Var4 = pm9Var;
+        if (pm9Var4 != null) {
+            fk7 fk7Var = this.b;
+            xj7 xj7Var = fk7Var.h0;
+            vj7 vj7Var = fk7Var.d0;
+            int i = fk7Var.c;
+            if (xj7Var != null) {
+                if (!hwc.h(i).p() && pm9Var4.d) {
+                    z3 = true;
                 } else {
-                    photo = null;
+                    z3 = false;
                 }
-                arrayList.add(photo);
+                eg2 eg2Var = fk7Var.T;
+                if (eg2Var != null) {
+                    fi7 messageObject = eg2Var.getMessageObject();
+                    if (messageObject != null) {
+                        TLRPC.Message message = messageObject.k;
+                        long j2 = message.effect;
+                        long j3 = pm9Var4.c;
+                        int i2 = (j3 > j2 ? 1 : (j3 == j2 ? 0 : -1));
+                        b = 4;
+                        int i3 = message.flags2;
+                        if (i2 == 0) {
+                            message.flags2 = i3 & (-5);
+                            message.effect = 0L;
+                            z5 = true;
+                        } else {
+                            message.flags2 = i3 | 4;
+                            message.effect = j3;
+                            z5 = false;
+                        }
+                        if (!z3) {
+                            eg2 eg2Var2 = fk7Var.T;
+                            ai7 j4 = fk7Var.j(messageObject);
+                            if (fk7Var.Q.size() > 1) {
+                                z6 = true;
+                            } else {
+                                z6 = false;
+                            }
+                            eg2Var2.L3(messageObject, j4, z6, false, false);
+                            xj7 xj7Var2 = fk7Var.h0;
+                            if (z5) {
+                                pm9Var3 = null;
+                            } else {
+                                pm9Var3 = pm9Var4;
+                            }
+                            xj7Var2.setSelectedReactionAnimated(pm9Var3);
+                            if (fk7Var.h0.getReactionsWindow() != null && fk7Var.h0.getReactionsWindow().m != null) {
+                                ca3 ca3Var = fk7Var.h0.getReactionsWindow().m;
+                                if (z5) {
+                                    pm9Var4 = null;
+                                }
+                                ca3Var.setSelectedReaction(pm9Var4);
+                                fk7Var.h0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        vj7Var.c();
+                        if (!z5) {
+                            vj7Var.n(fk7Var.T, 0, false, false);
+                        }
+                        if (z3) {
+                            TLRPC.Message message2 = messageObject.k;
+                            message2.effect = j2;
+                            if (j2 == 0) {
+                                message2.flags2 &= -5;
+                            }
+                        }
+                        wj7 wj7Var = fk7Var.a0;
+                        if (wj7Var != null) {
+                            wj7Var.setEffect(messageObject.k.effect);
+                        }
+                        fk7Var.m(messageObject.k.effect);
+                    } else {
+                        return;
+                    }
+                } else {
+                    b = 4;
+                    if (fk7Var.o0 != null) {
+                        long j5 = pm9Var4.c;
+                        if (j5 == fk7Var.L) {
+                            fk7Var.L = 0L;
+                            z4 = true;
+                            j = 0;
+                        } else {
+                            fk7Var.L = j5;
+                            j = j5;
+                            z4 = false;
+                        }
+                        wj7 wj7Var2 = fk7Var.a0;
+                        if (wj7Var2 != null) {
+                            wj7Var2.setEffect(j);
+                        }
+                        fk7Var.m(fk7Var.L);
+                        if (!z3) {
+                            if (fk7Var.L == 0) {
+                                a1 = null;
+                            } else {
+                                a1 = pq7.v1(i).a1(fk7Var.L);
+                            }
+                            pn pnVar = fk7Var.M;
+                            if (pnVar != null) {
+                                if (fk7Var.L != 0 && a1 != null) {
+                                    pnVar.g(u24.g(a1.emoticon), true);
+                                } else {
+                                    pnVar.g(null, true);
+                                }
+                            }
+                            xj7 xj7Var3 = fk7Var.h0;
+                            if (z4) {
+                                pm9Var2 = null;
+                            } else {
+                                pm9Var2 = pm9Var4;
+                            }
+                            xj7Var3.setSelectedReactionAnimated(pm9Var2);
+                            if (fk7Var.h0.getReactionsWindow() != null && fk7Var.h0.getReactionsWindow().m != null) {
+                                ca3 ca3Var2 = fk7Var.h0.getReactionsWindow().m;
+                                if (z4) {
+                                    pm9Var4 = null;
+                                }
+                                ca3Var2.setSelectedReaction(pm9Var4);
+                                fk7Var.h0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        vj7Var.c();
+                        if (!z4) {
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            long j6 = fk7Var.L;
+                            tL_message.effect = j6;
+                            if (j6 != 0) {
+                                tL_message.flags2 |= 4;
+                            }
+                            fk7Var.d0.d(null, 0, null, new fi7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
+                        }
+                    }
+                }
+                if (z3 && (eVar = this.a) != null) {
+                    new d61(fk7Var.J, fk7Var.b).Q(2131624228, 36, cn.R2(xo6.M0(2131754206, null), -1, 2, new ti0(eVar, b), null)).j();
+                }
+                fk7Var.K.invalidate();
             }
-        } else {
-            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
-                arrayList.set(i + i7, photos_photos.photos.get(i7));
-            }
-        }
-        g();
-        this.h.getNotificationCenter().k(xw7.k3, this);
-        if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
-            a(arrayList.size() - 80, 80);
         }
     }
 
-    public final void e(long j) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
-            if (photo != null && photo.id == j) {
-                arrayList.remove(i);
-                i--;
-                z = true;
-            }
-            i++;
-        }
-        if (z) {
-            g();
-            this.h.getNotificationCenter().k(xw7.k3, this);
-        }
+    @Override
+    public final boolean z() {
+        return true;
     }
 
-    public final void f() {
-        this.b.clear();
-        this.f = -1;
-        this.g = -1;
-        this.c = true;
-        g();
+    @Override
+    public final void M() {
     }
 
-    public final void g() {
-        this.h.getMessagesStorage().a.b(new wj7(this, (byte) 1));
+    @Override
+    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

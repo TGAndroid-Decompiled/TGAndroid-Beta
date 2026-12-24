@@ -1,43 +1,33 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.View;
-public final class o51 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final View b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+public class o51 extends r41 {
+    public final ImageView a;
+    public final vj6 b;
 
-    public o51(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public o51(Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        int i = l8c.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        n9c.s(imageView, i, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, mgf.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        vj6 vj6Var = new vj6(context, null);
+        this.b = vj6Var;
+        vj6Var.setDisablePaddingsOffsetY(true);
+        vj6Var.setSingleLine();
+        n9c.X(vj6Var, i, h8cVar);
+        vj6Var.setTypeface(Typeface.SANS_SERIF);
+        vj6Var.setTextSize(1, 15.0f);
+        addView(vj6Var, mgf.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                t51.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            case 1:
-                lb4.i = null;
-                view.requestFocus();
-                return;
-            case 2:
-                xb9.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            default:
-                k7a.I = null;
-                view.requestFocus();
-                return;
-        }
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

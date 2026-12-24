@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-public class rq extends SeekBar {
-    public final sq a;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+public final class rq implements Runnable {
+    public final byte a;
+    public final cr b;
 
-    public rq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968924);
-        x3c.a(getContext(), this);
-        sq sqVar = new sq(this);
-        this.a = sqVar;
-        sqVar.O(attributeSet, 2130968924);
+    public rq(cr crVar, byte b) {
+        this.a = b;
+        this.b = crVar;
     }
 
     @Override
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        sq sqVar = this.a;
-        rq rqVar = sqVar.r;
-        Drawable drawable = sqVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(rqVar.getDrawableState())) {
-            rqVar.invalidateDrawable(drawable);
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        cr crVar = this.b;
+        switch (b) {
+            case 0:
+                if ((crVar.m0 & 1) != 0) {
+                    crVar.j(0);
+                }
+                if ((crVar.m0 & 4096) != 0) {
+                    crVar.j(108);
+                }
+                crVar.l0 = false;
+                crVar.m0 = 0;
+                return;
+            default:
+                crVar.I.showAtLocation(crVar.H, 55, 0, 0);
+                d6d d6dVar = crVar.K;
+                if (d6dVar != null) {
+                    d6dVar.b();
+                }
+                if (crVar.M && (viewGroup = crVar.N) != null) {
+                    WeakHashMap weakHashMap = m4d.a;
+                    if (viewGroup.isLaidOut()) {
+                        crVar.H.setAlpha(0.0f);
+                        d6d a = m4d.a(crVar.H);
+                        a.a(1.0f);
+                        crVar.K = a;
+                        a.d(new sq(this, (byte) 0));
+                        return;
+                    }
+                }
+                crVar.H.setAlpha(1.0f);
+                crVar.H.setVisibility(0);
+                return;
         }
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.h0(canvas);
     }
 }

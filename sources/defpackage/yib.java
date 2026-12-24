@@ -1,40 +1,27 @@
 package defpackage;
 public final class yib implements Runnable {
-    public final byte a;
-    public final zib b;
+    public final long a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public yib(zib zibVar, byte b) {
-        this.a = b;
-        this.b = zibVar;
+    public yib(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        zib zibVar = this.b;
-        switch (b) {
-            case 0:
-                ajb ajbVar = zibVar.v;
-                ajbVar.s = 0;
-                ajbVar.requestLayout();
-                bjb bjbVar = ajbVar.L;
-                bjbVar.L(bjbVar.getWidth(), bjbVar.getHeight());
-                bjbVar.requestLayout();
-                return;
-            case 1:
-                ajb ajbVar2 = zibVar.v;
-                ajbVar2.s = 0;
-                ajbVar2.requestLayout();
-                bjb bjbVar2 = ajbVar2.L;
-                bjbVar2.L(bjbVar2.getWidth(), bjbVar2.getHeight());
-                bjbVar2.requestLayout();
-                return;
-            case 2:
-                zibVar.v.post(new yib(zibVar, (byte) 3));
-                return;
-            default:
-                zibVar.v.y = true;
-                return;
+        long j = this.a;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i != 0) {
+            gw0.g(i2).p(i3, j);
+        } else {
+            ygb.v(i2, this.d).W(i3);
         }
     }
 }

@@ -1,12 +1,16 @@
 package defpackage;
-public abstract class rkf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+
+import java.util.Arrays;
+public final class rkf extends kff {
+    public final byte[] c;
+
+    public rkf(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override
+    public final byte[] T() {
+        return this.c;
     }
 }

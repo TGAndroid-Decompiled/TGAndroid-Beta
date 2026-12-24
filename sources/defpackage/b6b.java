@@ -1,41 +1,12 @@
 package defpackage;
+public final class b6b {
+    public static final b6b b;
+    public final lo4 a = new lo4((byte) 2);
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class b6b extends Drawable {
-    public final float a;
-    public final Paint b;
-
-    public b6b(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        bm.Q(canvas, rectF, f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    static {
+        b6b b6bVar = new b6b();
+        synchronized (b6b.class) {
+            b = b6bVar;
+        }
     }
 }

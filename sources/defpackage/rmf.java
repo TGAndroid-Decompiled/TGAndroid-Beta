@@ -1,26 +1,17 @@
 package defpackage;
+public final class rmf implements y68 {
+    public static final rmf a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class rmf implements bnf {
-    public final ArrayList a;
-
-    public rmf(Context context, kmf kmfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        kmfVar.getClass();
-        arrayList.add(new tnf(context, kmfVar));
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((bnf) obj).a(oyVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

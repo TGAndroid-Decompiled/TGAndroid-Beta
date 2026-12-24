@@ -1,24 +1,27 @@
 package defpackage;
-public final class khc implements g66, f66 {
-    public final bic a;
-    public final fc7 b;
-    public final long c;
-    public final int d;
-
-    public khc(bic bicVar, fc7 fc7Var, long j, int i) {
-        this.a = bicVar;
-        this.b = fc7Var;
-        this.c = j;
-        this.d = i;
+public enum khc extends rhc {
+    public khc() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
     @Override
-    public final void a(String str) {
-        bm.g3(new ghc(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        bm.g3(new kf7(this.a, this.b, this.c, this.d, (byte) 20));
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char d = on1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            mfc mfcVar = rhc.a;
+            if (d != '>') {
+                if (d != 65535) {
+                    bfcVar.m(this);
+                    bfcVar.c = rhc.G0;
+                    return;
+                }
+                bfcVar.l(this);
+                bfcVar.j();
+                bfcVar.c = mfcVar;
+                return;
+            }
+            bfcVar.j();
+            bfcVar.c = mfcVar;
+        }
     }
 }

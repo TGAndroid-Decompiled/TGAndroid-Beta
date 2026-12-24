@@ -1,100 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class eda extends FrameLayout {
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class eda extends bo {
+    public final io d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public eda(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new ad0((k0c) null);
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, o6f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, o6f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(p0c.p1(0.85f, -1));
-        addView(textView2, o6f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(bm.J2(wi6.M0(2131748476, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, 2131232255));
-        set(null);
+    public eda(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new io(360L, this, m93.h);
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.d.e(this.f.s0);
+        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (cn.V1(1.0f, 0.5f, e) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
-        float f = 0.0f;
-        int i = 0;
-        if (z2) {
-            setVisibility(0);
-            ViewPropertyAnimator animate = animate();
-            if (z) {
-                f = 1.0f;
-            }
-            ViewPropertyAnimator duration = animate.alpha(f).setInterpolator(a73.h).withEndAction(new n68((byte) 11, this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-            return;
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
         }
-        if (!z) {
-            i = 8;
-        }
-        setVisibility(i);
-        if (z) {
-            f = 1.0f;
-        }
-        setAlpha(f);
     }
 
-    public void set(TLRPC.InputPeer inputPeer) {
-        long m;
-        String str;
-        int i = this.a;
-        if (inputPeer == null) {
-            m = znc.h(i).e();
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
         } else {
-            m = qi3.m(inputPeer);
+            z = false;
         }
-        int i2 = (m > 0L ? 1 : (m == 0L ? 0 : -1));
-        TextView textView = this.d;
-        mf0 mf0Var = this.c;
-        ad0 ad0Var = this.b;
-        if (i2 >= 0) {
-            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(m));
-            ad0Var.q(Z1);
-            mf0Var.g(Z1, ad0Var);
-            textView.setText(moc.r(Z1));
-            return;
-        }
-        TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-m));
-        ad0Var.p(M0);
-        mf0Var.g(M0, ad0Var);
-        if (M0 == null) {
-            str = "";
-        } else {
-            str = M0.title;
-        }
-        textView.setText(str);
+        accessibilityNodeInfo.setSelected(z);
     }
 }

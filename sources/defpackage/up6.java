@@ -1,67 +1,50 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class up6 {
-    public final byte a;
-    public final gm3 b;
-    public final mo7 c;
-    public int d;
-    public int e;
-    public int f;
+import android.content.Context;
+import java.util.ArrayList;
+public final class up6 extends fq6 {
+    public boolean h0;
+    public final eq6 i0;
 
-    public up6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new gm3((byte) 17);
-            this.c = new mo7((byte) 21);
-            return;
-        }
-        vi6.i("maxSize <= 0");
-        throw null;
+    public up6(eq6 eq6Var, Context context, int i, long j, h8c h8cVar, boolean z, boolean z2) {
+        super(context, i, j, false, h8cVar, false, z, z2);
+        this.i0 = eq6Var;
+        this.h0 = true;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
+    @Override
+    public final void J() {
+        this.i0.J0(null);
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.up6.c(int):void");
-    }
-
-    public final String toString() {
+    @Override
+    public final void N(ArrayList arrayList) {
         int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
+        eq6 eq6Var = this.i0;
+        fi7 fi7Var = eq6Var.M0;
+        if (fi7Var != null && fi7Var.O3()) {
+            int i2 = 0;
+            if (arrayList != null) {
+                i = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    zp6 zp6Var = (zp6) arrayList.get(i3);
+                    if (zp6Var != null && !uwc.D(zp6Var.c)) {
+                        i++;
+                    }
+                }
             } else {
                 i = 0;
             }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+            if (this.h0 && i == 1) {
+                eq6Var.t0 = ((zp6) arrayList.get(0)).a;
+            }
+            this.h0 = false;
+            c5b c5bVar = eq6Var.Z;
+            if (i != 1) {
+                i2 = 8;
+            }
+            c5bVar.setVisibility(i2);
         }
-        return str;
+        super.N(arrayList);
     }
 }

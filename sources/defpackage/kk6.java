@@ -1,30 +1,42 @@
 package defpackage;
-public final class kk6 implements Runnable {
-    public final byte a;
-    public final qk6 b;
-    public final Integer c;
+public final class kk6 extends x1 {
+    public final ik6 a;
+    public boolean b;
+    public int c;
 
-    public kk6(qk6 qk6Var, Integer num, byte b) {
-        this.a = b;
-        this.b = qk6Var;
-        this.c = num;
+    public kk6(ik6 ik6Var) {
+        this.a = ik6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Integer num = this.c;
-        qk6 qk6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!qk6Var.b.isEmpty()) {
-                    bm.g3(new kk6(qk6Var, num, (byte) 1));
-                    return;
-                }
-                return;
-            default:
-                qk6Var.getNotificationCenter().k(79, num);
-                return;
+    public final boolean b(in0 in0Var) {
+        if (!(in0Var instanceof pk6)) {
+            return false;
         }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override
+    public final in0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final hp2 h(iw3 iw3Var) {
+        if (iw3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return hp2.a(iw3Var.b);
     }
 }

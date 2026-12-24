@@ -1,22 +1,17 @@
 package defpackage;
+public final class pef implements y68 {
+    public static final pef a = new Object();
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class pef {
-    public static final Object a(Task task, ix5 ix5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        gc1 gc1Var = new gc1(1, m4f.a(ix5Var));
-        gc1Var.s();
-        task.addOnCompleteListener(qr3.b, new oq9(gc1Var, (byte) 10));
-        return gc1Var.q();
+        throw new ClassCastException();
     }
 }

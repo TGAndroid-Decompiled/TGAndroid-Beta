@@ -1,22 +1,27 @@
 package defpackage;
-public final class s26 extends ax4 implements qw4 {
-    public static final s26 a = new ax4(3, t26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
+public final class s26 extends InputConnectionWrapper {
+    public final u26 a;
+
+    public s26(InputConnection inputConnection, u26 u26Var) {
+        super(inputConnection, false);
+        this.a = u26Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        t26 t26Var = (t26) obj;
-        if (obj2 == null) {
-            int i = t26.c;
-            do {
-                v = t26Var.v();
-                if (!(v instanceof dw5)) {
-                    throw null;
-                }
-            } while (t26Var.K(v) < 0);
-            y4f.c(t26Var, true, new dl6());
-            throw null;
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        oo4 oo4Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            oo4Var = new oo4(new v26(inputContentInfo), (byte) 10);
         }
-        throw new ClassCastException();
+        if (this.a.b(oo4Var, i, bundle)) {
+            return true;
+        }
+        return super.commitContent(inputContentInfo, i, bundle);
     }
 }

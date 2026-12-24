@@ -1,105 +1,247 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class gyb extends d74 {
-    public final Paint n;
-    private Path r;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public abstract class gyb {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b;
 
-    public gyb(hyb hybVar, Context context) {
-        super(hybVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    static {
+        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
+        for (int i = 0; i < 38; i++) {
+            a.put(strArr[i], 0);
+        }
+        b = new HashMap();
     }
 
-    @Override
-    public final int a(float f, float f2) {
-        float M = bm.M(19.5f);
-        float M2 = bm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = xr1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
+    public static gyb a(Object obj) {
+        ayb d;
+        int length;
+        double d2 = 1.0d;
+        int i = 0;
+        if (obj instanceof JSONArray) {
+            JSONArray jSONArray = (JSONArray) obj;
+            if (jSONArray.length() > 0 && (jSONArray.opt(0) instanceof String) && a.containsKey(jSONArray.optString(0))) {
+                String optString = jSONArray.optString(0);
+                optString.getClass();
+                char c = 65535;
+                switch (optString.hashCode()) {
+                    case -2010588927:
+                        if (optString.equals("interpolate")) {
+                            c = 0;
+                            break;
+                        }
+                        break;
+                    case 3540684:
+                        if (optString.equals("step")) {
+                            c = 1;
+                            break;
+                        }
+                        break;
+                    case 3744723:
+                        if (optString.equals("zoom")) {
+                            c = 2;
+                            break;
+                        }
+                        break;
+                    case 103668165:
+                        if (optString.equals("match")) {
+                            c = 3;
+                            break;
+                        }
+                        break;
+                    case 182460591:
+                        if (optString.equals("literal")) {
+                            c = 4;
+                            break;
+                        }
+                        break;
+                }
+                switch (c) {
+                    case 0:
+                        JSONArray optJSONArray = jSONArray.optJSONArray(1);
+                        if (optJSONArray != null && "exponential".equals(optJSONArray.optString(0))) {
+                            d2 = optJSONArray.optDouble(1, 1.0d);
+                        }
+                        double d3 = d2;
+                        gyb a2 = a(jSONArray.opt(2));
+                        int length2 = (jSONArray.length() - 3) / 2;
+                        double[] dArr = new double[length2];
+                        gyb[] gybVarArr = new gyb[length2];
+                        while (i < length2) {
+                            int i2 = i << 1;
+                            dArr[i] = jSONArray.optDouble(i2 + 3);
+                            gybVarArr[i] = a(jSONArray.opt(i2 + 4));
+                            i++;
+                        }
+                        return new byb(a2, d3, dArr, gybVarArr);
+                    case 1:
+                        gyb a3 = a(jSONArray.opt(1));
+                        gyb a4 = a(jSONArray.opt(2));
+                        int length3 = (jSONArray.length() - 3) / 2;
+                        double[] dArr2 = new double[length3];
+                        gyb[] gybVarArr2 = new gyb[length3];
+                        while (i < length3) {
+                            int i3 = i << 1;
+                            dArr2[i] = jSONArray.optDouble(i3 + 3);
+                            gybVarArr2[i] = a(jSONArray.opt(i3 + 4));
+                            i++;
+                        }
+                        return new eyb(a3, a4, dArr2, gybVarArr2);
+                    case 2:
+                        return new Object();
+                    case 3:
+                        gyb a5 = a(jSONArray.opt(1));
+                        int length4 = (jSONArray.length() - 3) / 2;
+                        Object[][] objArr = new Object[length4];
+                        gyb[] gybVarArr3 = new gyb[length4];
+                        for (int i4 = 0; i4 < length4; i4++) {
+                            int i5 = i4 << 1;
+                            Object opt = jSONArray.opt(i5 + 2);
+                            if (opt instanceof JSONArray) {
+                                JSONArray jSONArray2 = (JSONArray) opt;
+                                objArr[i4] = new Object[jSONArray2.length()];
+                                for (int i6 = 0; i6 < jSONArray2.length(); i6++) {
+                                    objArr[i4][i6] = e(jSONArray2.opt(i6));
+                                }
+                            } else {
+                                Object[] objArr2 = new Object[1];
+                                objArr2[0] = e(opt);
+                                objArr[i4] = objArr2;
+                            }
+                            gybVarArr3[i4] = a(jSONArray.opt(i5 + 3));
+                        }
+                        return new dyb(a5, objArr, gybVarArr3, a(jSONArray.opt(jSONArray.length() - 1)));
+                    case 4:
+                        return new cyb(e(jSONArray.opt(1)));
+                    default:
+                        gyb[] gybVarArr4 = new gyb[jSONArray.length() - 1];
+                        for (int i7 = 1; i7 < jSONArray.length(); i7++) {
+                            gybVarArr4[i7 - 1] = a(jSONArray.opt(i7));
+                        }
+                        return new zxb(optString, gybVarArr4);
+                }
+            }
+            return new cyb(e(jSONArray));
         }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
+        if (obj instanceof JSONObject) {
+            JSONObject jSONObject = (JSONObject) obj;
+            if (jSONObject.has("stops")) {
+                JSONArray optJSONArray2 = jSONObject.optJSONArray("stops");
+                if (optJSONArray2 == null) {
+                    length = 0;
+                } else {
+                    length = optJSONArray2.length();
+                }
+                double[] dArr3 = new double[length];
+                gyb[] gybVarArr5 = new gyb[length];
+                for (int i8 = 0; i8 < length; i8++) {
+                    JSONArray optJSONArray3 = optJSONArray2.optJSONArray(i8);
+                    dArr3[i8] = optJSONArray3.optDouble(0);
+                    gybVarArr5[i8] = a(optJSONArray3.opt(1));
+                }
+                return new byb(new Object(), jSONObject.optDouble("base", 1.0d), dArr3, gybVarArr5);
+            }
         }
-        return 0;
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (!str.startsWith("#") && !str.startsWith("rgb") && !str.startsWith("hsl")) {
+                d = null;
+            } else {
+                d = d(str);
+            }
+            if (d != null) {
+                obj = d;
+            }
+            return new cyb(obj);
+        }
+        return new cyb(e(obj));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+    public static boolean b(Object obj, Object obj2) {
+        if (obj != null && obj2 != null) {
+            if ((obj instanceof Double) && (obj2 instanceof Double)) {
+                if (((Double) obj).doubleValue() != ((Double) obj2).doubleValue()) {
+                    return false;
+                }
+                return true;
+            }
+            return obj.equals(obj2);
+        } else if (obj != obj2) {
+            return false;
         } else {
-            canvas2 = canvas;
+            return true;
         }
-        float O = bm.O(5.66f);
-        float M = bm.M(2.0f) + O + bm.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = bm.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = bm.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    }
+
+    public static defpackage.ayb d(java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gyb.d(java.lang.String):ayb");
+    }
+
+    public static Object e(Object obj) {
+        if (obj != null && obj != JSONObject.NULL) {
+            if (obj instanceof Number) {
+                return Double.valueOf(((Number) obj).doubleValue());
+            }
+            if (obj instanceof JSONArray) {
+                JSONArray jSONArray = (JSONArray) obj;
+                ArrayList arrayList = new ArrayList(jSONArray.length());
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    arrayList.add(e(jSONArray.opt(i)));
+                }
+                return arrayList;
+            }
+            return obj;
+        }
+        return null;
+    }
+
+    public static float f(Object obj, float f) {
+        if (obj instanceof Double) {
+            return ((Double) obj).floatValue();
+        }
+        if (obj instanceof Boolean) {
+            if (((Boolean) obj).booleanValue()) {
+                return 1.0f;
+            }
+            return 0.0f;
+        }
+        return f;
+    }
+
+    public static String g(Object obj) {
+        if (obj instanceof Double) {
+            double doubleValue = ((Double) obj).doubleValue();
+            if (doubleValue == Math.rint(doubleValue) && Math.abs(doubleValue) < 1.0E15d) {
+                return Long.toString((long) doubleValue);
+            }
+            return Double.toString(doubleValue);
+        }
+        return String.valueOf(obj);
+    }
+
+    public static boolean h(Object obj) {
+        if (obj instanceof Boolean) {
+            return ((Boolean) obj).booleanValue();
+        }
+        if (obj instanceof Double) {
+            if (((Double) obj).doubleValue() == 0.0d) {
+                return false;
+            }
+            return true;
+        } else if (obj instanceof String) {
+            return !((String) obj).isEmpty();
+        } else {
+            if (obj == null) {
+                return false;
+            }
+            return true;
+        }
+    }
+
+    public Object c(s65 s65Var) {
+        return Double.valueOf(s65Var.a);
     }
 }

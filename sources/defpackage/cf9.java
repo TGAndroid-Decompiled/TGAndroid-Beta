@@ -1,32 +1,26 @@
 package defpackage;
-public final class cf9 implements Runnable {
-    public final byte a;
-    public final ff9 b;
 
-    public cf9(ff9 ff9Var, byte b) {
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
+public final class cf9 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final byte a;
+    public final e b;
+
+    public cf9(e eVar, byte b) {
         this.a = b;
-        this.b = ff9Var;
+        this.b = eVar;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onPrimaryClipChanged() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
             case 0:
-                if (this.b.a.getImageReceiver().x() != null && !this.b.a.getImageReceiver().x().j0 && !this.b.a.getImageReceiver().x().u()) {
-                    this.b.a.getImageReceiver().x().start();
-                }
-                this.b.F = false;
+                ((gf9) eVar).j0();
                 return;
             default:
-                ff9 ff9Var = this.b;
-                hf9 hf9Var = ff9Var.Q;
-                try {
-                    ff9Var.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                hf9Var.n0 = hf9Var.U.indexOf(ff9Var.e);
-                hf9Var.m0 = ff9Var.e;
-                hf9Var.invalidate();
+                ((cid) eVar).r0(true);
                 return;
         }
     }

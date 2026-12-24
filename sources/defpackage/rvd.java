@@ -1,4 +1,23 @@
 package defpackage;
-public abstract class rvd implements l64 {
-    public static final s36 a = new s36((byte) 2);
+
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class rvd {
+    public final byte a;
+
+    public rvd(int i) {
+        this.a = i;
+    }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(s8b s8bVar, boolean z);
+
+    public abstract void d(oud oudVar);
 }

@@ -1,55 +1,48 @@
 package defpackage;
+public final class s8e implements xae {
+    public final short a;
 
-import java.util.concurrent.locks.LockSupport;
-public abstract class s8e {
-    public static Object a(ow4 ow4Var) {
-        long j;
-        hs2 hs2Var;
-        Thread currentThread = Thread.currentThread();
-        bm2 bm2Var = bm2.b;
-        v74 a = y3c.a();
-        a03 a2 = ese.a(t54.a, a, true);
-        if3 if3Var = es3.a;
-        if (a2 != if3Var && a2.get(bm2Var) == null) {
-            a2 = a2.plus(if3Var);
-        }
-        yl0 yl0Var = new yl0(a2, currentThread, a);
-        yl0Var.R(l03.a, yl0Var, ow4Var);
-        v74 v74Var = yl0Var.f;
-        if (v74Var != null) {
-            int i = v74.f;
-            v74Var.h(false);
-        }
-        while (!Thread.interrupted()) {
-            try {
-                if (v74Var != null) {
-                    j = v74Var.i();
-                } else {
-                    j = Long.MAX_VALUE;
+    public s8e(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final Class annotationType() {
+        return xae.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof xae) {
+                xae xaeVar = (xae) obj;
+                if (this.a == xaeVar.zza() && rae.a.equals(xaeVar.zzb())) {
+                    return true;
                 }
-                if (yl0Var.v() instanceof dw5) {
-                    LockSupport.parkNanos(yl0Var, j);
-                } else {
-                    Object a3 = ltd.a(yl0Var.v());
-                    if (a3 instanceof hs2) {
-                        hs2Var = (hs2) a3;
-                    } else {
-                        hs2Var = null;
-                    }
-                    if (hs2Var == null) {
-                        return a3;
-                    }
-                    throw hs2Var.a;
-                }
-            } finally {
-                if (v74Var != null) {
-                    int i2 = v74.f;
-                    v74Var.g(false);
-                }
+                return false;
             }
+            return false;
         }
-        InterruptedException interruptedException = new InterruptedException();
-        yl0Var.i(interruptedException);
-        throw interruptedException;
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (rae.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + rae.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final rae zzb() {
+        return rae.a;
     }
 }

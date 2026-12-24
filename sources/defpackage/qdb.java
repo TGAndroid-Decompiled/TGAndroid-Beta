@@ -1,36 +1,43 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stats;
-public final class qdb extends mf0 {
-    public final k0c H;
-    public final sdb I;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class qdb extends FrameLayout {
+    public final rdb a;
 
-    public qdb(sdb sdbVar, Context context, k0c k0cVar) {
+    public qdb(rdb rdbVar, Context context) {
         super(context);
-        this.I = sdbVar;
-        this.H = k0cVar;
+        this.a = rdbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        sdb sdbVar = this.I;
-        lib libVar = sdbVar.r;
-        mdb mdbVar = sdbVar.w;
-        if (mdbVar != null && (mdbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
-            float M2 = bm.M(1.0f);
-            libVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            libVar.a = false;
-            libVar.b = false;
-            libVar.v = true;
-            libVar.o = false;
-            libVar.z = 1;
-            libVar.J = this.H;
-            oib.h(0L, canvas, this.a, libVar);
-            return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        View childAt;
+        super.onLayout(z, i, i2, i3, i4);
+        rdb rdbVar = this.a;
+        ku5 ku5Var = rdbVar.i;
+        if (ku5Var != null && ku5Var.d.getChildCount() >= 2 && rdbVar.u != null && rdbVar.n != null) {
+            View childAt2 = ku5Var.d.getChildAt(1);
+            float f = 0.0f;
+            float f2 = 0.0f;
+            while (childAt2 != null) {
+                if (childAt2 != rdbVar.n) {
+                    f += childAt2.getLeft() - childAt2.getScrollX();
+                    f2 += childAt2.getTop() - childAt2.getScrollY();
+                    if (childAt2.getParent() instanceof View) {
+                        childAt2 = (View) childAt2.getParent();
+                    } else {
+                        childAt2 = null;
+                    }
+                } else {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) rdbVar.u.getLayoutParams();
+                    rdbVar.u.setTranslationY(((f2 - rdbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - rdbVar.u.getMeasuredHeight());
+                    rdbVar.u.q(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((f - rdbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - cn.M(12.0f));
+                    return;
+                }
+            }
         }
-        super.onDraw(canvas);
     }
 }

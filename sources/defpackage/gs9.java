@@ -1,26 +1,29 @@
 package defpackage;
-public final class gs9 implements Runnable {
+public final class gs9 {
+    public static final gs9 c = new gs9(0, false);
     public final byte a;
-    public final ht9 b;
-    public final int c;
-    public final int d;
+    public final boolean b;
 
-    public gs9(ht9 ht9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = ht9Var;
-        this.c = i;
-        this.d = i2;
+    public gs9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.c2(this.c, this.d);
-                return;
-            default:
-                this.b.o4(this.c, this.d);
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && gs9.class == obj.getClass()) {
+                gs9 gs9Var = (gs9) obj;
+                if (this.a == gs9Var.a && this.b == gs9Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

@@ -1,53 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
-public final class vh3 extends xgb {
-    public final vj2 J;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.List;
+public final class vh3 implements kg6 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public vh3(Context context, long j, vj2 vj2Var) {
-        super(context);
-        this.J = vj2Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        io ioVar = new io(false, true, true);
-        this.r = ioVar;
-        io ioVar2 = new io(false, true, false);
-        this.s = ioVar2;
-        ioVar.setCallback(this);
-        ioVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        ad0 ad0Var = new ad0((k0c) null);
-        ad0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.n0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = wi6.M0(2131752622, null);
-            ad0Var.f(14);
-            imageReceiver.S(null, ad0Var, null);
-            return;
-        }
-        String G = qi3.G(imageReceiver, ad0Var, pk7.u1(znc.t0).d2(j));
-        this.w = G;
-        this.w = sy3.m(G, null, false, null, 0);
+    public vh3(Object obj) {
+        this.a = (byte) 2;
+        this.b = obj;
+        dn2 dn2Var = dn2.c;
+        Class<?> cls = obj.getClass();
+        bn2 bn2Var = (bn2) dn2Var.a.get(cls);
+        this.c = bn2Var == null ? dn2Var.a(cls, null) : bn2Var;
     }
 
     @Override
-    public final void b() {
-        vj2 vj2Var = this.J;
-        i81 i81Var = (i81) vj2Var.c;
-        i81Var.a0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((c81) vj2Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    public final void b(ng6 ng6Var, dg6 dg6Var) {
+        Handler handler;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                l44 l44Var = (l44) obj;
+                int i = uh3.a[dg6Var.ordinal()];
+                if (i != 3) {
+                    if (i == 7) {
+                        wo6.j("ON_ANY must not been send by anybody");
+                        return;
+                    }
+                } else {
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        handler = lw2.a(Looper.getMainLooper());
+                    } else {
+                        handler = new Handler(Looper.getMainLooper());
+                    }
+                    handler.postDelayed(new rx((byte) 7), 500L);
+                    l44Var.a.b(l44Var);
+                }
+                kg6 kg6Var = (kg6) obj2;
+                if (kg6Var != null) {
+                    kg6Var.b(ng6Var, dg6Var);
+                    return;
+                }
+                return;
+            case 1:
+                if (dg6Var == dg6.ON_START) {
+                    ((fg6) obj).b(this);
+                    ((pq) obj2).g();
+                    return;
+                }
+                return;
+            default:
+                HashMap hashMap = ((bn2) obj2).a;
+                bn2.a((List) hashMap.get(dg6Var), ng6Var, dg6Var, obj);
+                bn2.a((List) hashMap.get(dg6.ON_ANY), ng6Var, dg6Var, obj);
+                return;
         }
-        i81Var.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    public vh3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

@@ -1,141 +1,421 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.os.Bundle;
-import org.telegram.tgnet.SerializedData;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.TLMethod_messages_getPreparedInlineMessage;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class iv0 implements vpc {
-    public final byte a;
-    public final vw0 b;
-    public final sw0 c;
-    public final String d;
+public final class iv0 extends k11 {
+    public final int R1;
+    public final String S1;
+    public suc T1;
+    public final fv0 U1;
+    public boolean V1;
+    public boolean W1;
+    public final o X1;
+    public int Y1;
 
-    public iv0(vw0 vw0Var, sw0 sw0Var, String str, byte b) {
-        this.a = b;
-        this.b = vw0Var;
-        this.c = sw0Var;
-        this.d = str;
+    public iv0(Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File file, TLRPC.WebPage webPage, h8c h8cVar, xw0 xw0Var, o oVar) {
+        super(context, (e) null, false, false, h8cVar);
+        ?? r11;
+        int i2;
+        hv0 U0;
+        char c;
+        char c2;
+        TLRPC.TL_document tL_document;
+        TLRPC.TL_photo tL_photo;
+        int i3;
+        TLRPC.TL_photo tL_photo2;
+        this.V1 = false;
+        this.W1 = false;
+        this.R1 = i;
+        this.S1 = uwc.r(pq7.v1(i).a2(Long.valueOf(j)));
+        this.X1 = oVar;
+        P0();
+        this.B1 = cn.M(4.0f);
+        this.C1 = cn.M(-10.0f);
+        TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
+        if (file != null && file.exists() && webPage == null) {
+            String str = botInlineResult.type;
+            String absolutePath = file.getAbsolutePath();
+            str.getClass();
+            boolean z = true;
+            switch (str.hashCode()) {
+                case -1890252483:
+                    if (str.equals("sticker")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 102340:
+                    if (str.equals("gif")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3143036:
+                    if (str.equals("file")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 93166550:
+                    if (str.equals("audio")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 106642994:
+                    if (str.equals("photo")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 112202875:
+                    if (str.equals("video")) {
+                        c = 5;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 112386354:
+                    if (str.equals("voice")) {
+                        c = 6;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 5:
+                case 6:
+                    TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
+                    tL_document2.id = 0L;
+                    tL_document2.size = 0L;
+                    tL_document2.dc_id = 0;
+                    tL_document2.mime_type = botInlineResult.content.mime_type;
+                    tL_document2.file_reference = new byte[0];
+                    tL_document2.date = ConnectionsManager.getInstance(i).getCurrentTime();
+                    TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+                    tL_document2.attributes.add(tL_documentAttributeFilename);
+                    switch (str.hashCode()) {
+                        case -1890252483:
+                            if (str.equals("sticker")) {
+                                c2 = 0;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        case 102340:
+                            if (str.equals("gif")) {
+                                c2 = 1;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        case 3143036:
+                            if (str.equals("file")) {
+                                c2 = 2;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        case 93166550:
+                            if (str.equals("audio")) {
+                                c2 = 3;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        case 112202875:
+                            if (str.equals("video")) {
+                                c2 = 4;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        case 112386354:
+                            if (str.equals("voice")) {
+                                c2 = 5;
+                                break;
+                            }
+                            c2 = 65535;
+                            break;
+                        default:
+                            c2 = 65535;
+                            break;
+                    }
+                    switch (c2) {
+                        case 0:
+                            TLRPC.TL_documentAttributeSticker tL_documentAttributeSticker = new TLRPC.TL_documentAttributeSticker();
+                            tL_documentAttributeSticker.alt = "";
+                            tL_documentAttributeSticker.stickerset = new TLRPC.TL_inputStickerSetEmpty();
+                            tL_document2.attributes.add(tL_documentAttributeSticker);
+                            TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
+                            int[] k1 = fi7.k1(botInlineResult);
+                            tL_documentAttributeImageSize.w = k1[0];
+                            tL_documentAttributeImageSize.h = k1[1];
+                            tL_document2.attributes.add(tL_documentAttributeImageSize);
+                            tL_documentAttributeFilename.file_name = "sticker.webp";
+                            try {
+                                if (botInlineResult.thumb != null) {
+                                    Bitmap H = wz5.H(new File(ok4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + wz5.x(botInlineResult.thumb.url, "webp")).getAbsolutePath(), null, 90.0f, 90.0f, true);
+                                    if (H != null) {
+                                        TLRPC.PhotoSize V = wz5.V(H, 90.0f, 90.0f, 55, false);
+                                        if (V != null) {
+                                            tL_document2.thumbs.add(V);
+                                            tL_document2.flags |= 1;
+                                        }
+                                        H.recycle();
+                                        break;
+                                    }
+                                }
+                            } catch (Throwable th) {
+                                tk4.g(th, true);
+                                break;
+                            }
+                            break;
+                        case 1:
+                            tL_documentAttributeFilename.file_name = "animation.gif";
+                            if (absolutePath.endsWith("mp4")) {
+                                tL_document2.mime_type = "video/mp4";
+                                tL_document2.attributes.add(new TLRPC.TL_documentAttributeAnimated());
+                                break;
+                            } else {
+                                tL_document2.mime_type = "image/gif";
+                                break;
+                            }
+                        case 2:
+                            int lastIndexOf = botInlineResult.content.mime_type.lastIndexOf(47);
+                            if (lastIndexOf != -1) {
+                                tL_documentAttributeFilename.file_name = "file.".concat(botInlineResult.content.mime_type.substring(lastIndexOf + 1));
+                                break;
+                            } else {
+                                tL_documentAttributeFilename.file_name = "file";
+                                break;
+                            }
+                        case 3:
+                            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+                            tL_documentAttributeAudio.duration = fi7.j1(botInlineResult);
+                            tL_documentAttributeAudio.title = botInlineResult.title;
+                            int i4 = tL_documentAttributeAudio.flags;
+                            tL_documentAttributeAudio.flags = i4 | 1;
+                            String str2 = botInlineResult.description;
+                            if (str2 != null) {
+                                tL_documentAttributeAudio.performer = str2;
+                                tL_documentAttributeAudio.flags = i4 | 3;
+                            }
+                            tL_documentAttributeFilename.file_name = "audio.mp3";
+                            tL_document2.attributes.add(tL_documentAttributeAudio);
+                            break;
+                        case 4:
+                            tL_documentAttributeFilename.file_name = "video.mp4";
+                            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+                            int[] k12 = fi7.k1(botInlineResult);
+                            tL_documentAttributeVideo.w = k12[0];
+                            tL_documentAttributeVideo.h = k12[1];
+                            tL_documentAttributeVideo.duration = fi7.j1(botInlineResult);
+                            tL_documentAttributeVideo.supports_streaming = true;
+                            tL_document2.attributes.add(tL_documentAttributeVideo);
+                            try {
+                                if (botInlineResult.thumb != null) {
+                                    Bitmap H2 = wz5.H(new File(ok4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + wz5.x(botInlineResult.thumb.url, "jpg")).getAbsolutePath(), null, 90.0f, 90.0f, true);
+                                    if (H2 != null) {
+                                        TLRPC.PhotoSize V2 = wz5.V(H2, 90.0f, 90.0f, 55, false);
+                                        if (V2 != null) {
+                                            tL_document2.thumbs.add(V2);
+                                            tL_document2.flags |= 1;
+                                        }
+                                        H2.recycle();
+                                        break;
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                tk4.g(th2, true);
+                                break;
+                            }
+                            break;
+                        case 5:
+                            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
+                            tL_documentAttributeAudio2.duration = fi7.j1(botInlineResult);
+                            tL_documentAttributeAudio2.voice = true;
+                            tL_documentAttributeFilename.file_name = "audio.ogg";
+                            tL_document2.attributes.add(tL_documentAttributeAudio2);
+                            break;
+                    }
+                    if (tL_documentAttributeFilename.file_name == null) {
+                        tL_documentAttributeFilename.file_name = "file";
+                    }
+                    if (tL_document2.mime_type == null) {
+                        tL_document2.mime_type = "application/octet-stream";
+                    }
+                    if (tL_document2.thumbs.isEmpty()) {
+                        TLRPC.TL_photoSize tL_photoSize = new TLRPC.TL_photoSize();
+                        int[] k13 = fi7.k1(botInlineResult);
+                        tL_photoSize.w = k13[0];
+                        z = true;
+                        tL_photoSize.h = k13[1];
+                        tL_photoSize.size = 0;
+                        tL_photoSize.location = new TLRPC.TL_fileLocationUnavailable();
+                        tL_photoSize.type = "x";
+                        tL_document2.thumbs.add(tL_photoSize);
+                        tL_document2.flags |= 1;
+                    } else {
+                        z = true;
+                    }
+                    tL_document = tL_document2;
+                    tL_photo = null;
+                    break;
+                case 4:
+                    if (file.exists()) {
+                        i3 = 0;
+                        tL_photo2 = eqa.B(i).z(absolutePath, null, false);
+                    } else {
+                        i3 = 0;
+                        tL_photo2 = null;
+                    }
+                    if (tL_photo2 == null) {
+                        tL_photo2 = new TLRPC.TL_photo();
+                        tL_photo2.date = ConnectionsManager.getInstance(i).getCurrentTime();
+                        tL_photo2.file_reference = new byte[i3];
+                        TLRPC.TL_photoSize tL_photoSize2 = new TLRPC.TL_photoSize();
+                        int[] k14 = fi7.k1(botInlineResult);
+                        tL_photoSize2.w = k14[i3];
+                        tL_photoSize2.h = k14[1];
+                        tL_photoSize2.size = 1;
+                        tL_photoSize2.location = new TLRPC.TL_fileLocationUnavailable();
+                        tL_photoSize2.type = "x";
+                        tL_photo2.sizes.add(tL_photoSize2);
+                    }
+                    tL_photo = tL_photo2;
+                    tL_document = null;
+                    z = true;
+                    break;
+                default:
+                    tL_photo = null;
+                    tL_document = null;
+                    break;
+            }
+            i2 = i;
+            r11 = z;
+            U0 = U0(i2, j, botInlineResult, tL_photo, tL_document, null);
+        } else {
+            r11 = 1;
+            i2 = i;
+            U0 = U0(i2, j, botInlineResult, null, null, webPage);
+        }
+        hv0 hv0Var = U0;
+        fo1 fo1Var = new fo1(h8cVar, context, false);
+        fo1Var.setDelegate(new Object());
+        fo1Var.setCustomText(xo6.M0(2131752922, null));
+        eg2 eg2Var = new eg2(context, i2);
+        eg2Var.setDelegate(new Object());
+        eg2Var.M3(hv0Var, null, false, false, false, false);
+        LinearLayout j2 = dg9.j(context, r11);
+        j2.addView(fo1Var, mgf.o(-1, -2));
+        j2.addView(eg2Var, mgf.o(-1, -2));
+        ?? i6bVar = new i6b(context, null);
+        this.U1 = i6bVar;
+        i6bVar.O(s39.d(null, i2, j, l8c.I.o()));
+        i6bVar.addView(j2, mgf.d(-1, -1.0f, 119, 4.0f, 8.0f, 4.0f, 8.0f));
+        FrameLayout frameLayout = new FrameLayout(context);
+        f81 g = xyb.g(24, h8cVar, context, r11);
+        g.i(xo6.M0(2131752921, null), false, r11);
+        g.setOnClickListener(new vu0(this, tL_messages_preparedInlineMessage, oVar, i2, j, xw0Var));
+        frameLayout.addView(g, mgf.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
+        ViewGroup viewGroup = this.b;
+        int i5 = this.v0;
+        viewGroup.addView(frameLayout, mgf.f(-2.0f, -1, 87, i5, 0, i5, 0));
+        uo9 uo9Var = this.m1;
+        int i6 = this.v0;
+        uo9Var.setPadding(i6, 0, i6, cn.M(68.0f) + r11);
+        this.m1.z1();
+        int i7 = l8c.U6;
+        o0(l8c.u0(i7, this.K0));
+        H(i7);
+        this.T1.O(false);
+    }
+
+    public static defpackage.hv0 U0(int r4, long r5, org.telegram.tgnet.TLRPC.BotInlineResult r7, org.telegram.tgnet.TLRPC.TL_photo r8, org.telegram.tgnet.TLRPC.TL_document r9, org.telegram.tgnet.TLRPC.WebPage r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv0.U0(int, long, org.telegram.tgnet.TLRPC$BotInlineResult, org.telegram.tgnet.TLRPC$TL_photo, org.telegram.tgnet.TLRPC$TL_document, org.telegram.tgnet.TLRPC$WebPage):hv0");
+    }
+
+    public static void V0(Context context, int i, long j, String str, h8c h8cVar, xw0 xw0Var, o oVar) {
+        ef efVar = new ef(3, null, context);
+        efVar.r(500L);
+        TLMethod_messages_getPreparedInlineMessage tLMethod_messages_getPreparedInlineMessage = new TLMethod_messages_getPreparedInlineMessage();
+        tLMethod_messages_getPreparedInlineMessage.bot = pq7.v1(i).r1(j);
+        tLMethod_messages_getPreparedInlineMessage.id = str;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getPreparedInlineMessage, new uu0(i, efVar, context, j, h8cVar, xw0Var, oVar));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        gq7 gq7Var;
-        byte b = this.a;
-        String str = this.d;
-        sw0 sw0Var = this.c;
-        vw0 vw0Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) rtb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
-                vw0 vw0Var2 = this.b;
-                sw0 sw0Var2 = this.c;
-                String str2 = this.d;
-                if (tL_buttonTypeRequestPeer != null) {
-                    TLRPC.RequestPeerType requestPeerType = tL_buttonTypeRequestPeer.peer_type;
-                    if (requestPeerType instanceof TLRPC.TL_requestPeerTypeCreateBot) {
-                        Context context = vw0Var2.getContext();
-                        int i2 = vw0Var2.N;
-                        TLRPC.User user = vw0Var2.V;
-                        pv0 pv0Var = new pv0(vw0Var2, sw0Var2, str2, tL_buttonTypeRequestPeer, (byte) 0);
-                        k0c k0cVar = vw0Var2.e;
-                        i33.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, pv0Var, k0cVar, new j41(vw0Var2, k0cVar));
-                        return;
-                    } else if ((requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) && (i = tL_buttonTypeRequestPeer.max_quantity) > 1) {
-                        TLRPC.TL_requestPeerTypeUser tL_requestPeerTypeUser = (TLRPC.TL_requestPeerTypeUser) requestPeerType;
-                        boolean[] zArr = new boolean[1];
-                        Boolean bool = tL_requestPeerTypeUser.bot;
-                        Boolean bool2 = tL_requestPeerTypeUser.premium;
-                        qv0 qv0Var = new qv0(vw0Var2, zArr, str2, tL_buttonTypeRequestPeer, sw0Var2);
-                        gq7 gq7Var2 = gq7.l2;
-                        e R = LaunchActivity.R();
-                        if (R == null) {
-                            gq7Var = null;
-                        } else {
-                            gq7Var = gq7.l2;
-                            if (gq7Var == null) {
-                                gq7 gq7Var3 = new gq7(R, i, bool, bool2, qv0Var);
-                                gq7Var3.show();
-                                gq7.l2 = gq7Var3;
-                                gq7Var = gq7Var3;
-                            }
-                        }
-                        if (gq7Var != null) {
-                            gq7Var.setOnDismissListener(new rv0(vw0Var2, zArr, sw0Var2, str2));
-                            return;
-                        }
-                        return;
-                    } else {
-                        Bundle j = ho4.j(15, "onlySelect", "dialogsType", true);
-                        j.putLong("requestPeerBotId", vw0Var2.V.id);
-                        try {
-                            SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
-                            tL_buttonTypeRequestPeer.peer_type.serializeToStream(serializedData);
-                            j.putByteArray("requestPeerType", serializedData.toByteArray());
-                            serializedData.cleanup();
-                        } catch (Exception e) {
-                            zf4.g(e, true);
-                        }
-                        boolean[] zArr2 = new boolean[1];
-                        xv0 xv0Var = new xv0(vw0Var2, j, zArr2, sw0Var2);
-                        xv0Var.E2 = new qv0(vw0Var2, zArr2, str2, tL_buttonTypeRequestPeer, sw0Var2);
-                        e T = LaunchActivity.T();
-                        if (T != 0) {
-                            ?? obj3 = new Object();
-                            obj3.a = true;
-                            T.showAsSheet(xv0Var, obj3);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                k0c k0cVar2 = vw0Var2.e;
-                if (tL_error != null) {
-                    new j41(vw0Var2, k0cVar2).g0(tL_error, false);
-                    vw0Var2.u(sw0Var2, "requested_chat_failed", vw0.x(str2, "req_id"));
-                    return;
-                }
-                new j41(vw0Var2, k0cVar2).f0("UNKNOWN_BUTTON", false);
-                vw0Var2.u(sw0Var2, "requested_chat_failed", vw0.x(str2, "req_id"));
-                return;
-            case 1:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (updates != null) {
-                    pk7.u1(vw0Var.N).b4(updates, false);
-                    vw0Var.u(sw0Var, "requested_chat_sent", vw0.x(str, "req_id"));
-                    return;
-                }
-                k0c k0cVar3 = vw0Var.e;
-                if (tL_error2 != null) {
-                    new j41(vw0Var, k0cVar3).g0(tL_error2, false);
-                    vw0Var.u(sw0Var, "requested_chat_failed", vw0.x(str, "req_id"));
-                    return;
-                }
-                new j41(vw0Var, k0cVar3).f0("UNKNOWN_BUTTON", false);
-                vw0Var.u(sw0Var, "requested_chat_failed", vw0.x(str, "req_id"));
-                return;
-            default:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (updates2 != null) {
-                    pk7.u1(vw0Var.N).b4(updates2, false);
-                    vw0Var.u(sw0Var, "requested_chat_sent", vw0.x(str, "req_id"));
-                    return;
-                }
-                k0c k0cVar4 = vw0Var.e;
-                if (tL_error3 != null) {
-                    new j41(vw0Var, k0cVar4).g0(tL_error3, false);
-                    vw0Var.u(sw0Var, "requested_chat_failed", vw0.x(str, "req_id"));
-                    return;
-                }
-                new j41(vw0Var, k0cVar4).f0("UNKNOWN_BUTTON", false);
-                vw0Var.u(sw0Var, "requested_chat_failed", vw0.x(str, "req_id"));
-                return;
+    public final to9 C0(uo9 uo9Var) {
+        suc sucVar = new suc(uo9Var, getContext(), this.R1, 0, true, new c(this, (byte) 17), this.K0);
+        this.T1 = sucVar;
+        return sucVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return xo6.M0(2131752924, null);
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        if (!this.V1 && !this.W1) {
+            this.W1 = true;
+            o oVar = this.X1;
+            if (oVar != null) {
+                oVar.a("USER_DECLINED", null);
+            }
         }
+    }
+
+    @Override
+    public final void l0() {
+        try {
+            super.l0();
+            int u0 = l8c.u0(l8c.U6, this.K0);
+            if (u0 != this.Y1) {
+                this.Y1 = u0;
+                o0(u0);
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        int b;
+        super.onCreate(bundle);
+        uo9 uo9Var = this.m1;
+        if (uo9Var.getAdapter() == null) {
+            b = 0;
+        } else {
+            b = uo9Var.getAdapter().b();
+        }
+        uo9Var.B0(Math.max(b - 1, 0));
     }
 }

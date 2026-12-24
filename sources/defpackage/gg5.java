@@ -1,83 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-public final class gg5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class gg5 implements Predicate {
+    public final byte a;
+    public final TL_wallet.tonConnectSession b;
 
-    public gg5(View view) {
-        this.e = view;
+    public gg5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
+        this.a = b;
+        this.b = tonconnectsession;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof xxa) {
-            M = bm.M(1.0f) + centerY;
-            centerX -= bm.M(3.0f);
-        } else {
-            M = bm.M(2.0f) + centerY;
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+        switch (this.a) {
+            case 0:
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
+                }
+                return false;
+            default:
+                if (tonconnectsession.id == this.b.id) {
+                    return true;
+                }
+                return false;
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
-        }
-        view.invalidate();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

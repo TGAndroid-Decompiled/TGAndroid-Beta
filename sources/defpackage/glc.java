@@ -1,3 +1,5 @@
 package defpackage;
-public final class glc extends aa3 {
+public final class glc {
+    public long a;
+    public Boolean b;
 }

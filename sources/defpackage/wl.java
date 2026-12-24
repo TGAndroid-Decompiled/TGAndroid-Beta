@@ -1,24 +1,45 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class wl extends CharacterStyle {
-    public final boolean a;
-    public final int b;
-    public final k0c c;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class wl {
+    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
+    public final Context a;
+    public final jb7 b;
+    public final Executor c;
+    public final vl d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
 
-    public wl(boolean z, int i, k0c k0cVar) {
-        this.a = z;
-        this.b = i;
-        this.c = k0cVar;
+    public wl(Context context, jb7 jb7Var) {
+        this.a = context.getApplicationContext();
+        this.b = jb7Var;
+        Executor a = lg0.a();
+        this.c = a;
+        this.d = new vl(this, (byte) 0);
+        this.e = new AtomicBoolean();
+        this.f = new AtomicBoolean();
+        a.execute(new ul(this, (byte) 1));
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(bm.o());
+    public final void a() {
+        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
+        int i = Build.VERSION.SDK_INT;
+        vl vlVar = this.d;
+        Context context = this.a;
+        if (i >= 33) {
+            context.registerReceiver(vlVar, intentFilter, 2);
+        } else {
+            ue.w(context, vlVar, intentFilter, 2);
         }
-        textPaint.setColor(p0c.u0(this.b, this.c));
+        b();
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl.b():void");
     }
 }

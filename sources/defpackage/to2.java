@@ -1,36 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-public final class to2 extends ScrollView {
-    public final LinearLayout a;
-    public final dp2 b;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class to2 implements AutoCloseable {
+    public final PrismaHighlighter a;
 
-    public to2(dp2 dp2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = dp2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    public to2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + bm.M(1.0f);
-        int M = bm.M(36.0f);
-        RectF rectF = bm.P;
-        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
-        p0c.q0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - bm.M(24.0f)) * 0.8333333f) + bm.M(88.0f));
+    public final void close() {
+        this.a.close();
     }
 }

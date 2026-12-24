@@ -1,40 +1,46 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class sf8 implements i97 {
-    public final vg8 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class sf8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final tf8 b;
 
-    public sf8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public sf8(tf8 tf8Var, byte b) {
+        this.a = b;
+        this.b = tf8Var;
     }
 
     @Override
-    public final void E(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.C1.y1(i, i2, charSequence, z);
-    }
-
-    @Override
-    public final void I(String str) {
-        pf8 pf8Var = this.a.C1;
-        pf8Var.a0();
-        pf8Var.V0.d(str);
-    }
-
-    @Override
-    public final void k(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        vg8 vg8Var = this.a;
-        dk.X(vg8Var.d2, vg8Var.c1, 1, new n42(this, botInlineResult, z, i, (byte) 1));
-    }
-
-    @Override
-    public final Paint.FontMetricsInt r() {
-        return this.a.C1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override
-    public final void z(TLRPC.TL_document tL_document, String str, Object obj) {
-        vg8 vg8Var = this.a;
-        dk.X(vg8Var.d2, vg8Var.c1, 1, new pv0(this, tL_document, str, obj, (byte) 14));
+    public final void onAnimationEnd(Animator animator) {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        tf8 tf8Var = this.b;
+        switch (b) {
+            case 0:
+                ag8 ag8Var = tf8Var.d;
+                if (!ag8Var.T) {
+                    ag8Var.e0 = 1.0f;
+                    ag8Var.h(1.0f);
+                    return;
+                }
+                return;
+            default:
+                ag8 ag8Var2 = tf8Var.d;
+                if (!ag8Var2.T) {
+                    pc6 pc6Var = tf8Var.c;
+                    if (pc6Var != null) {
+                        pc6Var.run();
+                    }
+                    if (yxa.p == 1 && ag8Var2.y.getVisibility() != 0 && (editTextBoldCursor = ag8Var2.r) != null) {
+                        editTextBoldCursor.requestFocus();
+                        cn.I3(ag8Var2.r);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

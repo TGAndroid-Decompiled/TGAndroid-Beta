@@ -1,6 +1,38 @@
 package defpackage;
+public final class x0g extends h7g {
+    private static final x0g zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
 
-import java.io.Serializable;
-public final class x0g extends q0g implements Serializable, mwd {
-    public transient ur2 c;
+    static {
+        ?? h7gVar = new h7g();
+        zzb = h7gVar;
+        h7g.e(x0g.class, h7gVar);
+    }
+
+    @Override
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new g7g(zzb);
+                }
+                return new h7g();
+            }
+            return new e9g(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", wuf.w, "zzg", "zzh", "zzi", o7g.r, "zzj"});
+        }
+        return (byte) 1;
+    }
 }

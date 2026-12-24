@@ -1,60 +1,67 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-public final class l82 implements TextWatcher {
-    public final k82 a;
-    public final int b;
-    public final o82 c;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class l82 implements cl, ko9, trd {
+    public final byte a;
+    public final ChatAttachAlertPhotoLayout b;
 
-    public l82(o82 o82Var, k82 k82Var, int i) {
-        this.c = o82Var;
-        this.a = k82Var;
-        this.b = i;
+    public l82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        q82 q82Var = (q82) this.c.e;
-        k82 k82Var = this.a;
-        if (k82Var.getTag() != null) {
-            return;
+    public final void B(int i, int i2, boolean z) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
+            case 0:
+                boolean z2 = ChatAttachAlertPhotoLayout.T1;
+                a52 a52Var = chatAttachAlertPhotoLayout.d;
+                a52Var.C();
+                a52Var.g3.J0(7, false, z, i, 0, 0L, a52Var.w0(), false, 0L);
+                return;
+            default:
+                boolean z3 = ChatAttachAlertPhotoLayout.T1;
+                a52 a52Var2 = chatAttachAlertPhotoLayout.d;
+                a52Var2.C();
+                a52Var2.g3.J0(4, true, z, i, 0, 0L, a52Var2.w0(), false, 0L);
+                return;
         }
-        int i2 = this.b;
-        if (i2 == 11) {
-            i = q82Var.z0;
-        } else {
-            i = q82Var.y0;
+    }
+
+    @Override
+    public final void b(float f) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        i92 i92Var = chatAttachAlertPhotoLayout.h0;
+        if (i92Var != null) {
+            chatAttachAlertPhotoLayout.Q0 = f;
+            i92Var.setZoom(f);
         }
-        cj9 N = q82Var.L.N(i);
-        if (N != null && q82Var.O != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
+        chatAttachAlertPhotoLayout.S0(true);
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        a52 a52Var = chatAttachAlertPhotoLayout.d;
+        if (!a52Var.f2) {
+            if (i == 0 && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+                u42 u42Var = a52Var.g3;
+                if (u42Var != null) {
+                    u42Var.J0(0, false, true, 0, 0, 0L, a52Var.w0(), false, 0L);
+                }
+                return true;
+            } else if (view instanceof yo8) {
+                zp9 zp9Var = chatAttachAlertPhotoLayout.a0;
+                boolean z2 = !((yo8) view).d();
+                chatAttachAlertPhotoLayout.c0 = z2;
+                zp9Var.d(i, view, z2);
             }
-            sy3.l(editable, k82Var.getEditField().getPaint().getFontMetricsInt(), false);
-            q82Var.O.setDirection(1);
-            q82Var.O.setDelegate(k82Var);
-            q82Var.O.setTranslationY(N.a.getY());
-            q82Var.O.e();
         }
-        if (i2 == 11) {
-            q82Var.d0 = editable;
-        } else {
-            q82Var.c0 = editable;
-        }
-        if (N != null) {
-            q82Var.x0(i, N.a);
-        }
-        q82Var.h0();
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return false;
     }
 }

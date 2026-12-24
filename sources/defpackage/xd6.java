@@ -1,115 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class xd6 extends e74 {
-    public final md6 s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public ld6 w0;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class xd6 implements aq3 {
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final String c;
+    public final int d;
+    public final TLRPC.User e;
 
-    public xd6(Context context, PointF pointF, int i, ld6 ld6Var, float f, int i2) {
-        super(context, pointF);
-        md6 md6Var = new md6(context, f);
-        this.s0 = md6Var;
-        md6Var.setMaxWidth(i2);
-        this.w0 = ld6Var;
-        md6Var.b(i, ld6Var, false);
-        m();
-        this.u0 = 3;
-        md6Var.c(3, this.t0);
-        addView(md6Var, o6f.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public xd6(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.c = str;
+        this.d = i;
+        this.e = user;
     }
 
     @Override
-    public final d74 a() {
-        return new wd6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.t0;
+    public final boolean J() {
+        byte b = this.a;
+        return false;
     }
 
     @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    public int getNextType() {
-        int i = this.u0 + 1;
-        if (i == 4) {
-            return !this.v0 ? 1 : 0;
+    public final boolean t(gq3 gq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, qkc qkcVar) {
+        byte b = this.a;
+        TLRPC.User user = this.e;
+        int i3 = this.d;
+        String str = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.J1;
+                long j = ((dt7) arrayList.get(0)).a;
+                Bundle m = ax2.m("scrollToTopOnResume", true);
+                if (km3.B(j)) {
+                    m.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (km3.D(j)) {
+                    m.putLong("user_id", j);
+                } else {
+                    m.putLong("chat_id", -j);
+                }
+                m.putString("attach_bot", uwc.p(user));
+                if (str != null) {
+                    m.putString("attach_bot_start_command", str);
+                }
+                if (pq7.v1(i3).C(m, gq3Var, null, null)) {
+                    j38.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.O()).U(new yx1(m), true, false);
+                }
+                return true;
+            default:
+                String str3 = LaunchActivity.J1;
+                long j2 = ((dt7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = pq7.v1(i3).t1(user);
+                eqa.B(i3).o0(pq7.v1(i3).m1(j2), tL_inputMediaGame, 0L, 0L);
+                Bundle m2 = ax2.m("scrollToTopOnResume", true);
+                if (km3.B(j2)) {
+                    m2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (km3.D(j2)) {
+                    m2.putLong("user_id", j2);
+                } else {
+                    m2.putLong("chat_id", -j2);
+                }
+                if (pq7.v1(i3).C(m2, gq3Var, null, null)) {
+                    j38.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.O()).U(new yx1(m2), true, false);
+                }
+                return true;
         }
-        return i;
     }
 
     @Override
-    public yg9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (bm.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (bm.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = nu9.e(M, 2.0f, getPositionX(), scaleX);
-        return new yg9(e, nu9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    public final boolean v(gq3 gq3Var) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.h;
-    }
-
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.f;
-    }
-
-    @Override
-    public float getStickyPaddingRight() {
-        return this.s0.f;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.s0.h;
-    }
-
-    public int getType() {
-        return this.u0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.v0 = true;
-        this.t0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.u0 = i;
-        this.s0.c(i, this.t0);
+    public xd6(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+        this.b = launchActivity;
+        this.e = user;
+        this.c = str;
+        this.d = i;
     }
 }

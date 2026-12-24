@@ -1,117 +1,231 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_messages_deletePhoneCallHistory;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.ui.p;
-public final class ca1 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ca1 extends FrameLayout implements f38 {
+    public w91 a;
+    public final h8c b;
+    public final TextView c;
+    public final kp d;
+    public final yg0 e;
+    public boolean f;
+    public boolean h;
+    public fl2 n;
 
-    public ca1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public ca1(Context context, h8c h8cVar) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = h8cVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (xo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        n9c.X(textView, l8c.A6, h8cVar);
+        boolean z = xo6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, mgf.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        kp kpVar = new kp(context, true, true, !xo6.a0);
+        this.d = kpVar;
+        kpVar.b(0.55f, 320L, m93.h);
+        kpVar.setTextSize(cn.M(16.0f));
+        if (xo6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        kpVar.setGravity(i3 | 16);
+        n9c.U(kpVar, l8c.C6, h8cVar);
+        boolean z2 = xo6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(kpVar, mgf.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        yg0 yg0Var = new yg0(context);
+        this.e = yg0Var;
+        yg0Var.getAvatarDrawable().p = 0.8f;
+        addView(yg0Var, mgf.d(38, 38.0f, (xo6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.Poll poll;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ta1 ta1Var = (ta1) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
-                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
-                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
-                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
-                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
-                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
-                    tL_updates.updates.add(tL_updateDeleteMessages);
-                    ta1Var.getMessagesController().b4(tL_updates, false);
-                    if (tL_messages_affectedFoundMessages.offset != 0) {
-                        TLMethod_messages_deletePhoneCallHistory tLMethod_messages_deletePhoneCallHistory = new TLMethod_messages_deletePhoneCallHistory();
-                        tLMethod_messages_deletePhoneCallHistory.revoke = z;
-                        ta1Var.getConnectionsManager().sendRequest(tLMethod_messages_deletePhoneCallHistory, new ca1((byte) 0, ta1Var, z));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                bm.g3(new vh7((jv1) obj, tLObject, z, (byte) 10));
-                return;
-            case 2:
-                eb2 eb2Var = (eb2) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    eb2Var.getMessagesController().b4((TLRPC.Updates) tLObject, false);
-                    bm.g3(new ync((byte) 11, eb2Var, z));
-                    return;
-                }
-                bm.g3(new ya2(eb2Var, (byte) 4));
-                return;
-            case 3:
-                bm.g3(new fh((tb2) obj, tL_error, tLObject, this.b, (byte) 9));
-                return;
-            case 4:
-                bm.g3(new vh7((gy4) obj, tLObject, z, (byte) 21));
-                return;
-            case 5:
-                bm.g3(new fh((zj5) obj, tL_error, tLObject, this.b, (byte) 21));
-                return;
-            case 6:
-                pk7 pk7Var = (pk7) obj;
-                if (tL_error == null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (z) {
-                        for (int i = 0; i < updates.updates.size(); i++) {
-                            TLRPC.Update update = updates.updates.get(i);
-                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                pk7Var.F0 = System.currentTimeMillis() - 4000;
-                            }
-                        }
-                    }
-                    pk7Var.b4(updates, false);
-                    return;
-                }
-                return;
-            case 7:
-                bm.g3(new sj7((Object) ((za8) obj), (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
-                return;
-            case 8:
-                p pVar = (p) obj;
-                pVar.getClass();
-                bm.g3(new sj7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
-                return;
-            case 9:
-                bm.g3(new w38((dh8) obj, tL_error, tLObject, z));
-                return;
-            case 10:
-                rj8 rj8Var = (rj8) obj;
-                if (tLObject != null) {
-                    bm.g3(new kz6(rj8Var, tLObject, z, (byte) 11));
-                    return;
-                }
-                return;
-            case 11:
-                lkc lkcVar = (lkc) obj;
-                lkcVar.getClass();
-                bm.g3(new sj7((Object) lkcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
-                return;
-            case 12:
-                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
-                return;
-            default:
-                bm.g3(new xrc((WallpapersListActivity) obj, tLObject, z, (byte) 4));
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == j38.r4 && (textView = this.c) != null) {
+            textView.invalidate();
         }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (xo6.a0) {
+                M = 0.0f;
+            } else {
+                M = cn.M(72.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (xo6.a0) {
+                i = cn.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
+        }
+    }
+
+    public yg0 getImageView() {
+        return this.e;
+    }
+
+    public TextView getTextView() {
+        return this.c;
+    }
+
+    public kp getValueTextView() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        j38.e().b(this, j38.r4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        j38.e().n(this, j38.r4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        kp kpVar = this.d;
+        if (kpVar != null && kpVar.getVisibility() == 0) {
+            str = "\n" + ((Object) kpVar.getText());
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(34.0f);
+        int i3 = measuredWidth / 2;
+        yg0 yg0Var = this.e;
+        if (yg0Var.getVisibility() == 0) {
+            yg0Var.measure(View.MeasureSpec.makeMeasureSpec(cn.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(38.0f), 1073741824));
+        }
+        kp kpVar = this.d;
+        if (kpVar.getVisibility() == 0) {
+            kpVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - kpVar.getMeasuredWidth()) - cn.M(8.0f);
+        }
+        int M = cn.M(12.0f) + kpVar.getMeasuredWidth();
+        boolean z = xo6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        fl2 fl2Var = this.n;
+        if (fl2Var != null) {
+            fl2Var.measure(View.MeasureSpec.makeMeasureSpec(cn.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(24.0f), 1073741824));
+        }
+    }
+
+    public void setCanDisable(boolean z) {
+        this.h = z;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        kp kpVar = this.d;
+        if (kpVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
+            }
+            kpVar.setAlpha(f2);
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

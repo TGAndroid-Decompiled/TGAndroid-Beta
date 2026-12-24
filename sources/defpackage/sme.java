@@ -1,46 +1,17 @@
 package defpackage;
-public final class sme extends yme {
-    public final transient int r;
-    public final transient int s;
-    public final yme w;
+public final class sme implements y68 {
+    public static final sme a = new Object();
 
-    public sme(yme ymeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = ymeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final Object get(int i) {
-        zkf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final yme subList(int i, int i2) {
-        zkf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

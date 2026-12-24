@@ -1,28 +1,156 @@
 package defpackage;
+public final class oje {
+    public static final oje b = new oje((byte) 0);
+    public static final oje c = new oje((byte) 1);
+    public static final oje d = new oje((byte) 2);
+    public static final oje e = new oje((byte) 3);
+    public static final oje f = new oje((byte) 4);
+    public static final oje g = new oje((byte) 5);
+    public static final oje h = new oje((byte) 6);
+    public static final oje i = new oje((byte) 7);
+    public final byte a;
 
-import java.lang.ref.WeakReference;
-public final class oje extends WeakReference {
-    public final int a;
-
-    public oje(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    public oje(byte b2) {
+        this.a = b2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == oje.class) {
-            if (this == obj) {
+    public final boolean a(int i2) {
+        rcf rcfVar;
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        return true;
+                    default:
+                        return false;
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                            case 22:
+                            case 23:
+                            case 24:
+                            case 25:
+                            case 26:
+                            case 27:
+                            case 28:
+                            case 29:
+                            case 30:
+                            case 31:
+                            case 32:
+                            case 33:
+                            case 34:
+                            case 35:
+                            case 36:
+                                break;
+                            default:
+                                return false;
+                        }
+                }
                 return true;
-            }
-            oje ojeVar = (oje) obj;
-            if (this.a == ojeVar.a && get() == ojeVar.get()) {
+            case 2:
+                if (ide.b(i2) == 0) {
+                    return false;
+                }
                 return true;
-            }
+            case 3:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 != 3) {
+                                rcfVar = null;
+                            } else {
+                                rcfVar = rcf.ALTERNATIVE_BILLING_ACTION;
+                            }
+                        } else {
+                            rcfVar = rcf.LOCAL_PURCHASES_UPDATED_ACTION;
+                        }
+                    } else {
+                        rcfVar = rcf.PURCHASES_UPDATED_ACTION;
+                    }
+                } else {
+                    rcfVar = rcf.BROADCAST_ACTION_UNSPECIFIED;
+                }
+                if (rcfVar == null) {
+                    return false;
+                }
+                return true;
+            case 4:
+                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
+                    return false;
+                }
+                return true;
+            case 5:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 17:
+                    case 18:
+                    case 19:
+                    case 20:
+                        return true;
+                    case 14:
+                    case 15:
+                    case 16:
+                    default:
+                        return false;
+                }
+            case 6:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        return true;
+                    default:
+                        return false;
+                }
+            default:
+                if (i2 != 0 && i2 != 1) {
+                    return false;
+                }
+                return true;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
     }
 }

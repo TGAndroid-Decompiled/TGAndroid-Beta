@@ -1,37 +1,186 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class j4a implements ja6, Closeable {
-    public final String a;
-    public final i4a b;
-    public boolean c;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_getSavedRingtones;
+public final class j4a {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public j4a(String str, i4a i4aVar) {
-        this.a = str;
-        this.b = i4aVar;
+    public j4a(int i2) {
+        this.c = i2;
+        this.a = hwc.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+        cn.g3(new h4a(this, (byte) 0));
     }
 
-    public final void a(op opVar, ea6 ea6Var) {
-        opVar.getClass();
-        ea6Var.getClass();
-        if (!this.c) {
-            this.c = true;
-            ea6Var.a(this);
-            opVar.f(this.a, this.b.e);
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
             return;
         }
-        cub.b("Already attached to lifecycleOwner");
+        ?? obj = new Object();
+        obj.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        obj.c = i2;
+        obj.d = false;
+        this.e.add(obj);
+        h();
     }
 
-    @Override
-    public final void b(ma6 ma6Var, ca6 ca6Var) {
-        if (ca6Var == ca6.ON_DESTROY) {
-            this.c = false;
-            ma6Var.m().b(this);
+    public final void b() {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        Utilities.e.b(new hw9(this, new ArrayList(this.e), (byte) 9));
+    }
+
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((i4a) arrayList.get(i2)).a != null && ((i4a) arrayList.get(i2)).a.id == j) {
+                    return ((i4a) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                tk4.g(e, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
+    }
+
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (((i4a) arrayList.get(i2)).a != null && ((i4a) arrayList.get(i2)).a.id == j) {
+                    if (!TextUtils.isEmpty(((i4a) arrayList.get(i2)).b)) {
+                        return ((i4a) arrayList.get(i2)).b;
+                    }
+                    ok4.I(this.c);
+                    return ok4.L(((i4a) arrayList.get(i2)).a).toString();
+                }
+                i2++;
+            } else {
+                return "NoSound";
+            }
         }
     }
 
-    @Override
-    public final void close() {
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                ?? obj = new Object();
+                obj.a = TLdeserialize;
+                obj.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                obj.c = i4;
+                arrayList.add(obj);
+            } catch (Throwable th) {
+                boolean z2 = g41.a;
+                tk4.g(th, true);
+            }
+        }
+        if (z) {
+            cn.g3(new h4a(this, (byte) 1));
+        }
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        if (!z && System.currentTimeMillis() - h <= 86400000) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        TLMethod_account_getSavedRingtones tLMethod_account_getSavedRingtones = new TLMethod_account_getSavedRingtones();
+        tLMethod_account_getSavedRingtones.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(tLMethod_account_getSavedRingtones, new uk5(this, (byte) 27));
+            return;
+        }
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        b();
+    }
+
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (!((i4a) arrayList.get(i2)).d) {
+                    i3++;
+                    TLRPC.Document document = ((i4a) arrayList.get(i2)).a;
+                    String str = ((i4a) arrayList.get(i2)).b;
+                    SerializedData serializedData = new SerializedData(document.getObjectSize());
+                    document.serializeToStream(serializedData);
+                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                    if (str != null) {
+                        edit.putString("tone_local_path" + i2, str);
+                    }
+                }
+                i2++;
+            } else {
+                edit.putInt("count", i3);
+                edit.apply();
+                j38.f(this.c).k(j38.n5, new Object[0]);
+                return;
+            }
+        }
     }
 }

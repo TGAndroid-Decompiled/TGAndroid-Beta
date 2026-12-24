@@ -1,13 +1,19 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class in9 extends c8 {
+public final class in9 extends gtc {
+    public static final int b = 0;
+
+    static {
+        gtc.h(new gtc());
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        pt4 pt4Var = new pt4(context, null);
+        pt4Var.setViewType(16);
+        pt4Var.setMinimumHeight(cn.M(48.0f));
+        return pt4Var;
     }
 }

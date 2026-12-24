@@ -1,44 +1,52 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-public abstract class zm9 {
-    public static final long[] a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class zm9 extends FrameLayout implements e8c {
+    public final yg0 a;
+    public final jx b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final le0 e;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 == 0) {
-                    int i = available / 8;
-                    long[] jArr = new long[i];
-                    SerializedData serializedData = new SerializedData(bufferedInputStream);
-                    for (int i2 = 0; i2 < i; i2++) {
-                        jArr[i2] = serializedData.readInt64(true);
-                    }
-                    bufferedInputStream.close();
-                    a = jArr;
-                    return;
-                }
-                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            xhc.h("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (l21.a) {
-                zf4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
-        }
+    public zm9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new le0((h8c) null);
+        yg0 yg0Var = new yg0(getContext());
+        this.a = yg0Var;
+        yg0Var.setRoundRadius(cn.M(30.0f));
+        jx jxVar = new jx(context);
+        Paint paint2 = new Paint(1);
+        jxVar.b = paint2;
+        jxVar.c = jxVar.getContext().getDrawable(2131231945);
+        int i = l8c.b5;
+        paint2.setColor(l8c.v0(null, i, false));
+        this.b = jxVar;
+        jxVar.setAlpha(0.0f);
+        addView(yg0Var, mgf.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(jxVar, mgf.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(l8c.v0(null, i, false));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - cn.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.c.setColor(l8c.v0(null, l8c.b5, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

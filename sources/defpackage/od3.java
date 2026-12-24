@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class od3 {
-    public final byte[] a = new byte[8];
-    public final ArrayDeque b = new ArrayDeque();
-    public final pqc c = new pqc();
-    public en4 d;
-    public byte e;
+import java.io.Serializable;
+public final class od3 extends y13 {
+    public Object a;
+    public Object b;
+    public Serializable c;
+    public fq9 d;
+    public boolean e;
     public int f;
-    public long g;
+    public Object h;
+    public final td3 n;
+    public int r;
 
-    public final boolean a(defpackage.sd3 r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.od3.a(sd3):boolean");
+    public od3(td3 td3Var, y13 y13Var) {
+        super(y13Var);
+        this.n = td3Var;
     }
 
-    public final long b(sd3 sd3Var, int i) {
-        byte[] bArr = this.a;
-        sd3Var.c(bArr, 0, i, false);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.h = obj;
+        this.r |= Integer.MIN_VALUE;
+        return this.n.h(false, this);
     }
 }

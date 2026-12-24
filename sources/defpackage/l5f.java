@@ -1,38 +1,17 @@
 package defpackage;
-public abstract class l5f {
-    public static final int[] a;
-    public static final int[] b;
+public final class l5f implements y68 {
+    public static final l5f a = new Object();
 
     static {
-        int[] iArr = new int[s8f.values().length];
-        b = iArr;
-        try {
-            iArr[s8f.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        try {
-            b[s8f.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            s8f s8fVar = s8f.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[vu8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw new ClassCastException();
     }
 }

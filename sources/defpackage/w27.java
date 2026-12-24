@@ -1,30 +1,15 @@
 package defpackage;
-
-import android.view.View;
-public final class w27 implements View.OnClickListener {
+public final class w27 implements Runnable {
     public final byte a;
-    public final g37 b;
+    public final x57 b;
 
-    public w27(g37 g37Var, byte b) {
+    public w27(x57 x57Var, byte b) {
         this.a = b;
-        this.b = g37Var;
+        this.b = x57Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        g37 g37Var = this.b;
-        switch (b) {
-            case 0:
-                g37Var.dismiss();
-                return;
-            default:
-                if (g37Var.r.g()) {
-                    g37Var.f.getClass();
-                    u37.j(2);
-                }
-                g37Var.dismiss();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w27.run():void");
     }
 }

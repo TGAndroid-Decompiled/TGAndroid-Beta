@@ -1,280 +1,572 @@
 package defpackage;
 
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.os.Build;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
 import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class x04 implements dz2 {
-    public final l14 a;
+import android.text.Spanned;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Stack;
+public abstract class x04 extends EditText {
+    public static Boolean d0;
+    public int H;
+    public yn I;
+    public PorterDuffColorFilter J;
+    public boolean K;
+    public Layout L;
+    public int M;
+    public final w04 N;
+    public final Rect O;
+    public boolean P;
+    public int Q;
+    public Integer R;
+    public float S;
+    public final boolean T;
+    public l28 U;
+    public int V;
+    public int W;
+    public final ArrayList a;
+    public boolean[] a0;
+    public final Stack b;
+    public boolean b0;
+    public ArrayList c;
+    public boolean c0;
+    public boolean d;
+    public boolean e;
+    public final on0 f;
+    public boolean h;
+    private Path n;
+    public int r;
+    public int s;
+    public float w;
+    public float x;
+    public boolean y;
 
-    public x04(l14 l14Var) {
-        this.a = l14Var;
-    }
-
-    @Override
-    public final void A(TLRPC.Document document) {
-        l14 l14Var = this.a;
-        e eVar = l14Var.i1;
-        if (eVar instanceof zv1) {
-            ((zv1) eVar).xb(document);
+    public x04(Context context) {
+        super(context, null, 0, 2131755179);
+        String str;
+        boolean z = false;
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        this.b = new Stack();
+        this.c = new ArrayList();
+        this.e = true;
+        this.n = new Path();
+        this.K = true;
+        this.L = null;
+        this.N = new w04(this, (byte) 2);
+        this.O = new Rect();
+        Boolean bool = d0;
+        if (bool == null) {
+            String str2 = Build.MANUFACTURER;
+            if ((str2 == null || (!str2.toLowerCase().contains("honor") && !str2.toLowerCase().contains("huawei") && !str2.toLowerCase().contains("alps") && !str2.toLowerCase().contains("vivo") && !str2.toLowerCase().contains("oppo") && !str2.toLowerCase().contains("oneplus") && !str2.toLowerCase().contains("realme"))) && ((str = Build.MODEL) == null || !str.toLowerCase().contains("mediapad"))) {
+                z = true;
+            }
+            bool = Boolean.valueOf(z);
+            d0 = bool;
         }
-        l14Var.C0();
-        l14Var.dismiss();
-    }
-
-    @Override
-    public final boolean B() {
-        return false;
-    }
-
-    @Override
-    public final boolean C(TLRPC.Document document) {
-        if (znc.h(znc.t0).p() && fc7.N2(document)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(fc7.V(document));
-        valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (bm.g(valueOf)) {
-            l14 l14Var = this.a;
-            new j41((FrameLayout) l14Var.b, l14Var.H0).i(wi6.M0(2131751140, null)).j();
+        this.T = bool.booleanValue();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            this.f = new on0(this, arrayList, new ay3(this, (byte) 1));
         }
     }
 
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final g16 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        boolean z;
-        if (!znc.h(znc.t0).p() || !fc7.N2(document) || (f = znc.h(znc.t0).f()) == null) {
-            return null;
-        }
-        Long i = moc.i(f);
-        if (document != null && (i == null || i.longValue() != document.id)) {
-            z = true;
+    public final void d() {
+        CharSequence charSequence;
+        d7c[] d7cVarArr;
+        int i;
+        int i2;
+        if (getLayout() != null) {
+            charSequence = getLayout().getText();
         } else {
-            z = false;
+            charSequence = null;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        e eVar = this.a.i1;
-        if (eVar instanceof zv1) {
-            return ((zv1) eVar).U7();
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final boolean k(int i) {
-        e eVar = this.a.i1;
-        if ((eVar instanceof zv1) && ((zv1) eVar).M4()) {
-            if (!znc.h(znc.t0).p()) {
-                if (((zv1) eVar).i() != null && moc.D(((zv1) eVar).i())) {
-                    return true;
+        boolean z = charSequence instanceof Spannable;
+        w04 w04Var = this.N;
+        boolean z2 = false;
+        if (z) {
+            Spannable spannable = (Spannable) charSequence;
+            for (d7c d7cVar : (d7c[]) spannable.getSpans(0, spannable.length(), d7c.class)) {
+                int spanStart = spannable.getSpanStart(d7cVar);
+                int spanEnd = spannable.getSpanEnd(d7cVar);
+                if (d7cVar.b() && ((spanStart > (i = this.r) && spanEnd < this.s) || ((i > spanStart && i < spanEnd) || ((i2 = this.s) > spanStart && i2 < spanEnd)))) {
+                    removeCallbacks(w04Var);
+                    this.y = false;
+                    z2 = true;
+                    break;
                 }
+            }
+        }
+        if (this.d && !z2 && !this.y) {
+            this.y = true;
+            postDelayed(w04Var, 10000L);
+        }
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        lj9 lj9Var;
+        boolean z3;
+        on0 on0Var;
+        int paddingTop = getPaddingTop() - getScrollY();
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            z = false;
+        } else {
+            int size = arrayList.size();
+            z = false;
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                hj9 hj9Var = (hj9) obj;
+                qk4 qk4Var = hj9Var.e.N;
+                if (hj9Var.b() && hj9Var.g.contains(motionEvent.getX(), motionEvent.getY() - paddingTop)) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (motionEvent.getAction() == 0) {
+                    if (qk4Var != null) {
+                        qk4Var.d(z2);
+                    }
+                } else if (motionEvent.getAction() == 1) {
+                    if (qk4Var != null && qk4Var.c && z2) {
+                        hj9Var.e.e = !lj9Var.e;
+                        g(true);
+                        z = true;
+                    }
+                    if (qk4Var != null) {
+                        qk4Var.d(false);
+                    }
+                } else if (motionEvent.getAction() == 3 && qk4Var != null) {
+                    qk4Var.d(false);
+                }
+                if ((qk4Var != null && qk4Var.c) || z) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+        }
+        if (!z) {
+            if (this.e && (on0Var = this.f) != null && ((GestureDetector) ((lo4) on0Var.d).b).onTouchEvent(motionEvent)) {
+                if (motionEvent.getActionMasked() == 1) {
+                    MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    super.dispatchTouchEvent(obtain);
+                    obtain.recycle();
+                }
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (!super.dispatchTouchEvent(motionEvent) && !z3) {
                 return false;
             }
-            return true;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final void s(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        Object obj;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = znc.h(znc.t0).f();
-        if (f == null) {
-            obj = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            obj = f.emoji_status;
-        }
-        l14 l14Var = this.a;
-        pk7.u1(l14Var.a).y5(emojiStatus, null);
-        uj3 uj3Var = new uj3(this, obj, (byte) 28);
-        if (document == null) {
-            t31 t31Var = new t31(l14Var.getContext(), l14Var.H0);
-            t31Var.b.setText(wi6.M0(2131745879, null));
-            t31Var.a.setImageResource(2131232376);
-            z31 z31Var = new z31(l14Var.H0, l14Var.getContext(), true);
-            z31Var.b = uj3Var;
-            t31Var.setButton(z31Var);
-            b41.f((FrameLayout) l14Var.b, t31Var, 1500).j();
-            return;
-        }
-        new j41((FrameLayout) l14Var.b, l14Var.H0).r(document, wi6.M0(2131745129, null), wi6.M0(2131743362, null), uj3Var).j();
-    }
-
-    @Override
-    public final boolean u() {
         return true;
     }
 
-    @Override
-    public final fc7 y() {
-        return null;
+    public int e() {
+        return rn.f();
+    }
+
+    public final void f() {
+        d7c[] d7cVarArr;
+        Editable text = getText();
+        if (text != null) {
+            for (d7c d7cVar : (d7c[]) text.getSpans(0, text.length(), d7c.class)) {
+                if (d7cVar.b()) {
+                    boolean z = this.d;
+                    c7c c7cVar = d7cVar.b;
+                    if (z) {
+                        c7cVar.a |= 512;
+                    } else {
+                        c7cVar.a &= -513;
+                    }
+                }
+            }
+        }
+        h();
+    }
+
+    public final void g(boolean z) {
+        int i;
+        if (this.b0) {
+            this.c0 = true;
+            return;
+        }
+        int i2 = 0;
+        if (getLayout() != null && getLayout().getText() != null) {
+            i = getLayout().getText().length();
+        } else {
+            i = 0;
+        }
+        if (z || this.V != i) {
+            this.W = 2;
+            this.V = i;
+        }
+        if (this.W > 0) {
+            boolean[] zArr = this.a0;
+            if (zArr == null) {
+                zArr = new boolean[1];
+                this.a0 = zArr;
+            }
+            zArr[0] = false;
+            this.c0 = false;
+            this.b0 = true;
+            this.c = lj9.f(this, getLayout(), this.c, this.a0);
+            if (this.c0) {
+                this.c = lj9.f(this, getLayout(), this.c, this.a0);
+            }
+            this.b0 = false;
+            this.c0 = false;
+            if (this.a0[0]) {
+                float textSize = getTextSize();
+                setTextSize(0, 1.0f + textSize);
+                setTextSize(0, textSize);
+            }
+            this.W--;
+            if (getLayout() != null && getLayout().getText() != null) {
+                i2 = getLayout().getText().length();
+            }
+            this.V = i2;
+        }
+    }
+
+    public float getOffsetY() {
+        return this.S;
+    }
+
+    public CharSequence getTextToUse() {
+        Editable text = getText();
+        if (text == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(text);
+        jj9[] jj9VarArr = (jj9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), jj9.class);
+        for (int length = jj9VarArr.length - 1; length >= 0; length--) {
+            jj9 jj9Var = jj9VarArr[length];
+            int spanStart = spannableStringBuilder.getSpanStart(jj9Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(jj9Var);
+            spannableStringBuilder.removeSpan(jj9Var);
+            spannableStringBuilder.delete(spanStart, spanEnd);
+        }
+        return spannableStringBuilder;
+    }
+
+    public final void h() {
+        x04 x04Var;
+        yn ynVar;
+        yn ynVar2;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            return;
+        }
+        Stack stack = this.b;
+        stack.addAll(arrayList);
+        arrayList.clear();
+        if (this.d) {
+            invalidate();
+            return;
+        }
+        Layout layout = getLayout();
+        if (layout != null && (layout.getText() instanceof Spannable)) {
+            if (this.K && (ynVar2 = this.I) != null) {
+                ArrayList arrayList2 = ynVar2.a;
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    ((xn) arrayList2.get(i)).d.recordPositions = false;
+                }
+            }
+            ArrayList arrayList3 = this.c;
+            short s = y8b.A;
+            int measuredWidth = getMeasuredWidth();
+            Layout layout2 = getLayout();
+            if (measuredWidth <= 0) {
+                measuredWidth = -2;
+            }
+            int i2 = measuredWidth;
+            x04Var = this;
+            y8b.a(x04Var, layout2, 0, i2, (Spanned) getText(), stack, arrayList, arrayList3);
+            if (x04Var.K && (ynVar = x04Var.I) != null) {
+                ArrayList arrayList4 = ynVar.a;
+                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                    ((xn) arrayList4.get(i3)).d.recordPositions = true;
+                }
+            }
+        } else {
+            x04Var = this;
+        }
+        x04Var.invalidate();
+    }
+
+    public final void i(y8b y8bVar, float f, float f2) {
+        if (!this.d) {
+            this.w = f;
+            this.x = f2;
+            this.y = false;
+            removeCallbacks(this.N);
+            j(true, false);
+            y8bVar.q = new w04(this, (byte) 0);
+            float sqrt = (float) Math.sqrt(Math.pow(getHeight(), 2.0d) + Math.pow(getWidth(), 2.0d));
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((y8b) obj).j(f, f2, sqrt, false);
+            }
+        }
+    }
+
+    public final void j(boolean z, boolean z2) {
+        d7c[] d7cVarArr;
+        this.d = z;
+        Editable text = getText();
+        if (text != null) {
+            for (d7c d7cVar : (d7c[]) text.getSpans(0, text.length(), d7c.class)) {
+                if (d7cVar.b()) {
+                    c7c c7cVar = d7cVar.b;
+                    if (z) {
+                        c7cVar.a |= 512;
+                    } else {
+                        c7cVar.a &= -513;
+                    }
+                }
+            }
+        }
+        this.h = true;
+        setText(text, TextView.BufferType.EDITABLE);
+        setSelection(this.r, this.s);
+        this.h = false;
+        if (z2) {
+            h();
+        }
+    }
+
+    public final void k(boolean z) {
+        int i;
+        if (this.K) {
+            if (getLayout() != null && getLayout().getText() != null) {
+                i = getLayout().getText().length();
+            } else {
+                i = 0;
+            }
+            if (!z && this.L == getLayout() && this.M == i) {
+                return;
+            }
+            this.I = co.update(e(), this, this.I, getLayout());
+            this.L = getLayout();
+            this.M = i;
+        }
     }
 
     @Override
-    public final boolean z() {
-        return false;
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        k(true);
+        g(false);
     }
 
     @Override
-    public final void N() {
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.N);
+        co.release(this, this.I);
     }
 
     @Override
-    public final void P() {
+    public void onDraw(Canvas canvas) {
+        int color;
+        canvas.save();
+        if (this.P && getScrollY() != 0) {
+            canvas.clipRect(-cn.M(3.0f), (getScrollY() - super.getExtendedPaddingTop()) - this.S, getMeasuredWidth(), ((getScrollY() + getMeasuredHeight()) + super.getExtendedPaddingBottom()) - this.S);
+        }
+        int paddingLeft = getPaddingLeft();
+        ArrayList arrayList = this.a;
+        int i = 0;
+        if (!arrayList.isEmpty()) {
+            this.n.rewind();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                Rect bounds = ((y8b) obj).getBounds();
+                this.n.addRect(bounds.left + paddingLeft, bounds.top, bounds.right + paddingLeft, bounds.bottom, Path.Direction.CW);
+            }
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+        }
+        g(false);
+        for (int i3 = 0; i3 < this.c.size(); i3++) {
+            int width = getWidth();
+            int i4 = this.H;
+            getPaint();
+            ((hj9) this.c.get(i3)).a(canvas, width, i4);
+        }
+        k(false);
+        boolean z = this.T;
+        if (z) {
+            l28 l28Var = this.U;
+            l28 l28Var2 = l28Var;
+            if (l28Var == null) {
+                ?? canvas2 = new Canvas();
+                this.U = canvas2;
+                l28Var2 = canvas2;
+            }
+            l28Var2.a = canvas;
+            super.onDraw(l28Var2);
+        } else {
+            super.onDraw(canvas);
+        }
+        if (this.K && this.I != null) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), 0.0f);
+            co.drawAnimatedEmojis(canvas, getLayout(), this.I, 0.0f, arrayList, computeVerticalScrollOffset() - cn.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, this.J);
+            canvas.restore();
+        }
+        canvas.restore();
+        if (!arrayList.isEmpty()) {
+            if (((y8b) arrayList.get(0)).f()) {
+                canvas.save();
+                canvas.clipPath(this.n);
+                this.n.rewind();
+                ((y8b) arrayList.get(0)).e(this.n);
+                canvas.clipPath(this.n);
+                canvas.translate(0.0f, -getPaddingTop());
+                if (z) {
+                    l28 l28Var3 = this.U;
+                    l28 l28Var4 = l28Var3;
+                    if (l28Var3 == null) {
+                        ?? canvas3 = new Canvas();
+                        this.U = canvas3;
+                        l28Var4 = canvas3;
+                    }
+                    l28Var4.a = canvas;
+                    super.onDraw(l28Var4);
+                } else {
+                    super.onDraw(canvas);
+                }
+                canvas.restore();
+            }
+            int width2 = getWidth();
+            int measuredHeight = getMeasuredHeight();
+            Rect rect = this.O;
+            rect.set(0, (int) ((getScrollY() - super.getExtendedPaddingTop()) - this.S), width2, (int) (((getScrollY() + measuredHeight) + super.getExtendedPaddingBottom()) - this.S));
+            canvas.save();
+            canvas.clipRect(rect);
+            canvas.translate(paddingLeft, 0.0f);
+            int size2 = arrayList.size();
+            while (i < size2) {
+                Object obj2 = arrayList.get(i);
+                i++;
+                y8b y8bVar = (y8b) obj2;
+                Rect bounds2 = y8bVar.getBounds();
+                int i5 = rect.top;
+                int i6 = bounds2.bottom;
+                if ((i5 <= i6 && rect.bottom >= bounds2.top) || (bounds2.top <= rect.bottom && i6 >= i5)) {
+                    if (y8bVar.y) {
+                        color = this.H;
+                    } else {
+                        color = getPaint().getColor();
+                    }
+                    y8bVar.h(color);
+                    y8bVar.draw(canvas);
+                }
+            }
+            canvas.restore();
+        }
     }
 
     @Override
-    public final void q() {
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        g(false);
     }
 
     @Override
-    public final void r() {
+    public void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (this.h) {
+            return;
+        }
+        this.r = i;
+        this.s = i2;
+        d();
     }
 
     @Override
-    public final void D(TLRPC.Document document) {
+    public void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        f();
     }
 
     @Override
-    public final void K(iia iiaVar) {
+    public void onTextChanged(java.lang.CharSequence r7, int r8, int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x04.onTextChanged(java.lang.CharSequence, int, int, int):void");
+    }
+
+    public void setClipToPadding(boolean z) {
+        this.P = z;
+    }
+
+    public void setEmojiColor(Integer num) {
+        int intValue;
+        this.R = num;
+        if (num == null) {
+            intValue = this.Q;
+        } else {
+            intValue = num.intValue();
+        }
+        this.J = new PorterDuffColorFilter(intValue, PorterDuff.Mode.SRC_IN);
+        invalidate();
+    }
+
+    public void setOffsetY(float f) {
+        this.S = f;
+        invalidate();
+    }
+
+    public void setShouldRevealSpoilersByTouch(boolean z) {
+        this.e = z;
     }
 
     @Override
-    public final void S(String str) {
+    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        if (!this.h) {
+            this.d = false;
+            Stack stack = this.b;
+            if (stack != null) {
+                stack.clear();
+            }
+        }
+        super.setText(charSequence, bufferType);
     }
 
     @Override
-    public final void m(String str) {
-    }
-
-    @Override
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void w(String str) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
-    }
-
-    @Override
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public void setTextColor(int i) {
+        this.Q = i;
+        super.setTextColor(i);
+        Integer num = this.R;
+        if (num != null) {
+            i = num.intValue();
+        }
+        this.J = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
     }
 }

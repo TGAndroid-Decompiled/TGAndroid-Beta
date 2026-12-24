@@ -1,36 +1,58 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class q46 implements View.OnAttachStateChangeListener {
-    public final boolean a;
-    public final View b;
-    public final r46 c;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class q46 {
+    public static final oc a = new oc((byte) 1);
 
-    public q46(r46 r46Var, boolean z, View view) {
-        this.c = r46Var;
-        this.a = z;
-        this.b = view;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        r46 r46Var = this.c;
-        if (z) {
-            r46Var.b = view.getRootView();
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(r46Var.j);
-        view2.addOnLayoutChangeListener(r46Var.i);
+        return obj.equals(obj2);
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        r46 r46Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(r46Var.j);
-        view2.removeOnLayoutChangeListener(r46Var.i);
+    public static int b(int i, int i2) {
+        if (i < i2) {
+            return -1;
+        }
+        if (i == i2) {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static Task c(Task task, Task task2) {
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        ez2 ez2Var = new ez2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
+        oc ocVar = a;
+        task.continueWithTask(ocVar, ez2Var);
+        task2.continueWithTask(ocVar, ez2Var);
+        return taskCompletionSource.getTask();
+    }
+
+    public static void d(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void e(String str) {
+        RuntimeException runtimeException = new RuntimeException(yz6.m("lateinit property ", str, " has not been initialized"));
+        d(runtimeException, q46.class.getName());
+        throw runtimeException;
     }
 }

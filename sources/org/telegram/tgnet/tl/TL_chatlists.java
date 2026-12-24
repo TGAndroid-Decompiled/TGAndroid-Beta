@@ -27,9 +27,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -66,10 +66,10 @@ public class TL_chatlists {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.filter_id = inputSerializedData.readInt32(z);
-            this.missing_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.already_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.missing_peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.already_peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -95,9 +95,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -132,9 +132,9 @@ public class TL_chatlists {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.missing_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.missing_peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -193,9 +193,9 @@ public class TL_chatlists {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.invites = Vector.deserialize(inputSerializedData, new aub((byte) 13), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.invites = Vector.deserialize(inputSerializedData, new w1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -232,7 +232,7 @@ public class TL_chatlists {
             this.revoked = TLObject.hasFlag(readInt32, 1);
             this.title = inputSerializedData.readString(z);
             this.url = inputSerializedData.readString(z);
-            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
         }
 
         @Override

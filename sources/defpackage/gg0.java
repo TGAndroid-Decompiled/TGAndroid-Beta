@@ -2,16 +2,25 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class gg0 extends c4 {
-    public static final Parcelable.Creator<gg0> CREATOR = new fjf((byte) 5);
-    public String a;
-    public String b;
+import java.util.ArrayList;
+public final class gg0 implements Parcelable {
+    public static final Parcelable.Creator<gg0> CREATOR = new g61((byte) 5);
+    public final ArrayList a;
+    public final ArrayList b;
+
+    public gg0(Parcel parcel) {
+        this.a = parcel.createStringArrayList();
+        this.b = parcel.createTypedArrayList(fg0.CREATOR);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.l(parcel, 3, this.b);
-        vcf.s(parcel, r);
+        parcel.writeStringList(this.a);
+        parcel.writeTypedList(this.b);
     }
 }

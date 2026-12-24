@@ -1,45 +1,33 @@
 package defpackage;
-public final class ljc {
-    public final String a;
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ljc implements RequestDelegate {
+    public final long a;
     public final int b;
-    public final short c;
-    public int d;
-    public String e;
+    public final qjc c;
 
-    public ljc(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
-        } else {
-            str = xr1.q(i, "/");
-        }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
+    public ljc(qjc qjcVar, long j, int i) {
+        this.c = qjcVar;
+        this.a = j;
+        this.b = i;
     }
 
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            qjc qjcVar = this.c;
+            pq7 messagesController = qjcVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.a4(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                qjcVar.d(this.b, i3, j);
+            }
         }
-        this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
-        }
-        cub.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public ljc(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
     }
 }

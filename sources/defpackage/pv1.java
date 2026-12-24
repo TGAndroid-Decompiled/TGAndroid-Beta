@@ -1,45 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class pv1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qv1 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+public final class pv1 extends a7c {
+    public final yx1 O;
 
-    public pv1(qv1 qv1Var, byte b) {
-        this.a = b;
-        this.b = qv1Var;
+    public pv1(yx1 yx1Var, h8c h8cVar, Activity activity) {
+        super(activity, h8cVar);
+        this.O = yx1Var;
+    }
+
+    public final void d() {
+        int i = -(cn.M(16.0f) + getMeasuredHeight());
+        yx1 yx1Var = this.O;
+        int top = yx1Var.e0.getTop() - yx1Var.q1.getMeasuredHeight();
+        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qv1 qv1Var = this.b;
-        switch (b) {
-            case 0:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = qv1Var.b.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = qv1Var.b.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                qv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view3 = qv1Var.b.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

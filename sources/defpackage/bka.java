@@ -1,19 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class bka implements View.OnClickListener {
-    public final jka a;
+import android.os.Build;
+public final class bka implements ha5, ga5 {
+    public final cka a;
 
-    public bka(jka jkaVar) {
-        this.a = jkaVar;
+    public bka(cka ckaVar) {
+        this.a = ckaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        fd9 fd9Var = this.a.j1;
-        if (!fd9Var.b() && fd9Var.getAnimatedDrawable() != null) {
-            fd9Var.getAnimatedDrawable().I(40);
-            fd9Var.d();
+    public final int i() {
+        return l8c.u0(l8c.X5, this.a.K0);
+    }
+
+    @Override
+    public final void l(int i) {
+        cka ckaVar = this.a;
+        qx3 qx3Var = ckaVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && qx3Var != null) {
+            if (the.a(i, 4)) {
+                qx3Var.h(ckaVar.Y0.e());
+            }
+            qx3Var.e(ckaVar.h2, ckaVar.b.getWidth(), ckaVar.b.getHeight());
         }
     }
 }

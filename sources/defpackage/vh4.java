@@ -1,16 +1,12 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class vh4 extends FrameLayout {
-    public j1b a;
+import org.telegram.tgnet.TLRPC;
+public final class vh4 {
+    public final xz5 a;
+    public final TLRPC.PhotoSize b;
 
-    public j1b getSubtitleTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public vh4(xz5 xz5Var, TLRPC.PhotoSize photoSize) {
+        this.a = xz5Var;
+        this.b = photoSize;
     }
 }

@@ -1,53 +1,234 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import java.util.ArrayList;
-public final class mgb implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class mgb implements RequestDelegate {
     public final byte a;
-    public final eq b;
-    public final int c;
+    public final ogb b;
 
-    public mgb(eq eqVar, int i, byte b) {
+    public mgb(ogb ogbVar, byte b) {
         this.a = b;
-        this.b = eqVar;
-        this.c = i;
+        this.b = ogbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i = this.c;
-        eq eqVar = this.b;
+        final ogb ogbVar = this.b;
         switch (b) {
             case 0:
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                ((ArrayList) eqVar.d).set(i, f);
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        ogb ogbVar2 = ogbVar;
+                        switch (b2) {
+                            case 0:
+                                long j = ogbVar2.b;
+                                int i = ogbVar2.a;
+                                ArrayList arrayList = ogbVar2.e;
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
+                                    arrayList.clear();
+                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
+                                    ogbVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                                        if (ogbVar2.e(tL_starGiftCollection.collection_id) == null) {
+                                            pgb pgbVar = new pgb(i, j, false);
+                                            int i3 = tL_starGiftCollection.collection_id;
+                                            pgbVar.c = true;
+                                            pgbVar.d = i3;
+                                            ogbVar2.h.put(Integer.valueOf(i3), pgbVar);
+                                        }
+                                    }
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
+                                    ogbVar2.j();
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f = ogbVar2.f(tL_starGiftCollection2.collection_id);
+                                    if (f >= 0) {
+                                        ogbVar2.e.set(f, tL_starGiftCollection2);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f2 = ogbVar2.f(tL_starGiftCollection3.collection_id);
+                                    if (f2 >= 0) {
+                                        ogbVar2.e.set(f2, tL_starGiftCollection3);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                ogbVar2.getClass();
+                                return;
+                        }
+                    }
+                });
                 return;
             case 1:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                ((ArrayList) eqVar.e).set(i, f2);
-                return;
-            case 2:
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                ((ArrayList) eqVar.f).set(i, f3);
-                return;
-            case 3:
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                ((ArrayList) eqVar.d).set(i, f4);
-                return;
-            case 4:
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                ((ArrayList) eqVar.e).set(i, f5);
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        ogb ogbVar2 = ogbVar;
+                        switch (b2) {
+                            case 0:
+                                long j = ogbVar2.b;
+                                int i = ogbVar2.a;
+                                ArrayList arrayList = ogbVar2.e;
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
+                                    arrayList.clear();
+                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
+                                    ogbVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                                        if (ogbVar2.e(tL_starGiftCollection.collection_id) == null) {
+                                            pgb pgbVar = new pgb(i, j, false);
+                                            int i3 = tL_starGiftCollection.collection_id;
+                                            pgbVar.c = true;
+                                            pgbVar.d = i3;
+                                            ogbVar2.h.put(Integer.valueOf(i3), pgbVar);
+                                        }
+                                    }
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
+                                    ogbVar2.j();
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f = ogbVar2.f(tL_starGiftCollection2.collection_id);
+                                    if (f >= 0) {
+                                        ogbVar2.e.set(f, tL_starGiftCollection2);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f2 = ogbVar2.f(tL_starGiftCollection3.collection_id);
+                                    if (f2 >= 0) {
+                                        ogbVar2.e.set(f2, tL_starGiftCollection3);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                ogbVar2.getClass();
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                ((ArrayList) eqVar.f).set(i, f6);
+                ogbVar.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        ogb ogbVar2 = ogbVar;
+                        switch (b2) {
+                            case 0:
+                                long j = ogbVar2.b;
+                                int i = ogbVar2.a;
+                                ArrayList arrayList = ogbVar2.e;
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollections) {
+                                    arrayList.clear();
+                                    arrayList.addAll(((TL_stars.TL_starGiftCollections) tLObject2).collections);
+                                    ogbVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                                        if (ogbVar2.e(tL_starGiftCollection.collection_id) == null) {
+                                            pgb pgbVar = new pgb(i, j, false);
+                                            int i3 = tL_starGiftCollection.collection_id;
+                                            pgbVar.c = true;
+                                            pgbVar.d = i3;
+                                            ogbVar2.h.put(Integer.valueOf(i3), pgbVar);
+                                        }
+                                    }
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else if (tLObject2 instanceof TL_stars.TL_starGiftCollectionsNotModified) {
+                                    ogbVar2.j();
+                                    ogbVar2.d = true;
+                                    ogbVar2.c = false;
+                                    j38.f(i).k(238, Long.valueOf(j), ogbVar2);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f = ogbVar2.f(tL_starGiftCollection2.collection_id);
+                                    if (f >= 0) {
+                                        ogbVar2.e.set(f, tL_starGiftCollection2);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TL_stars.TL_starGiftCollection) {
+                                    TL_stars.TL_starGiftCollection tL_starGiftCollection3 = (TL_stars.TL_starGiftCollection) tLObject2;
+                                    int f2 = ogbVar2.f(tL_starGiftCollection3.collection_id);
+                                    if (f2 >= 0) {
+                                        ogbVar2.e.set(f2, tL_starGiftCollection3);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                ogbVar2.getClass();
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

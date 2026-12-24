@@ -1,176 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class g41 extends ClickableSpan {
-    public final byte a;
-    public final Object b;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public abstract class g41 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public g41(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        fc7 fc7Var;
-        GroupCallMessage groupCallMessage;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((j41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 1:
-                dg1 dg1Var = (dg1) obj;
-                Context context = dg1Var.getContext();
-                s11.u(context, "https://fragment.com/username/" + ((eg1) dg1Var.N).e.r);
-                return;
-            case 2:
-                ((fh1) obj).finishFragment();
-                return;
-            case 3:
-                ((tw0) obj).run();
-                return;
-            case 4:
-                o52 o52Var = (o52) obj;
-                s4d.P0(o52Var.J, o52Var.c, o52Var.getContext());
-                return;
-            case 5:
-                cd4 cd4Var = (cd4) obj;
-                yc4 yc4Var = cd4Var.Q;
-                if (yc4Var != null && (fc7Var = cd4Var.R) != null) {
-                    nu7 nu7Var = (nu7) yc4Var;
-                    if (nu7Var.n3 == 0) {
-                        yv7 yv7Var = nu7Var.C3.q0;
-                        TLRPC.Message message = fc7Var.k;
-                        yv7Var.getClass();
-                        String g = yv7.g(message);
-                        HashSet hashSet = yv7Var.h;
-                        if (!hashSet.remove(g)) {
-                            hashSet.add(g);
-                        }
-                        yv7Var.b.a(message);
-                        return;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        c = "13.5.0";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    tk4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
                     }
-                    return;
                 }
-                return;
-            case 6:
-                vg5 vg5Var = (vg5) obj;
-                sg5 sg5Var = vg5Var.J;
-                if (sg5Var != null && (groupCallMessage = vg5Var.I) != null) {
-                    ((le5) sg5Var).a(groupCallMessage);
-                    return;
-                }
-                return;
-            case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).O()).R(new PremiumPreviewFragment(0, "gift"));
-                return;
-            case 8:
-                qb6 qb6Var = ((ib6) obj).c;
-                ko0.z0(qb6Var.n1, qb6Var.H0, qb6Var.R1, null);
-                return;
-            case 9:
-                ((nn6) obj).p(false);
-                return;
-            case 10:
-                return;
-            case 11:
-                ((onb) obj).S1.T();
-                return;
-            case 12:
-                e8d e8dVar = (e8d) obj;
-                s4d.P0(e8d.e0(e8dVar), e8dVar.getResourceProvider(), e8dVar.getParentActivity());
-                return;
-            default:
-                u8d u8dVar = (u8d) obj;
-                s4d.P0(u8d.d0(u8dVar), u8dVar.getResourceProvider(), u8dVar.getParentActivity());
-                return;
+            });
         }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 4:
-                textPaint.setColor(p0c.u0(p0c.xi, ((o52) obj).c));
-                textPaint.setUnderlineText(false);
-                return;
-            case 5:
-                textPaint.setColor(p0c.u0(p0c.D6, ((cd4) obj).b));
-                textPaint.setUnderlineText(false);
-                return;
-            case 6:
-                return;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = p0c.Rc;
-                qb6 qb6Var = ((ib6) obj).c;
-                int i2 = qb6.N2;
-                textPaint.setColor(p0c.u0(i, qb6Var.H0));
-                return;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 10:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((yv8) obj).l2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
-                    return;
-                }
-                return;
-            case 11:
-                textPaint.setUnderlineText(false);
-                return;
-            case 12:
-                textPaint.setColor(((e8d) obj).getThemedColor(p0c.xi));
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setColor(((u8d) obj).getThemedColor(p0c.xi));
-                textPaint.setUnderlineText(false);
-                return;
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            k = bool;
         }
+        return bool.booleanValue();
     }
 
-    private final void a(View view) {
-    }
-
-    private final void b(TextPaint textPaint) {
+    public static boolean b() {
+        b69 b69Var;
+        if (!yk0.n) {
+            a.t();
+            a();
+            a.q();
+            if (yk0.h().j() && (b69Var = yk0.l) != null) {
+                ArrayList arrayList = b69Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = (ArrayList) ((a69) obj).b.b;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        z59 z59Var = (z59) obj2;
+                        for (String str : pq7.v1(hwc.w0).r4.P3.f) {
+                            if (Objects.equals(z59Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

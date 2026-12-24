@@ -1,30 +1,34 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class wq3 implements Runnable {
     public final byte a;
-    public final fr3 b;
+    public final xq3 b;
 
-    public wq3(fr3 fr3Var, byte b) {
+    public wq3(xq3 xq3Var, byte b) {
         this.a = b;
-        this.b = fr3Var;
+        this.b = xq3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        fr3 fr3Var = this.b;
+        xq3 xq3Var = this.b;
         switch (b) {
             case 0:
-                fr3Var.h = true;
-                fr3Var.d(null);
-                return;
-            case 1:
-                fr3Var.d(null);
-                return;
-            case 2:
-                fr3Var.d(null);
+                xq3Var.c = false;
+                xq3Var.b.run();
+                ArrayList arrayList = xq3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - xq3Var.f > 3600000) {
+                    arrayList.clear();
+                    xq3Var.e = false;
+                    xq3Var.g = null;
+                    xq3Var.a();
+                    return;
+                }
                 return;
             default:
-                fr3Var.f(2, "I recorded it this morning on my way to the office.");
+                xq3Var.i = false;
                 return;
         }
     }

@@ -1,32 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class qi7 implements xm7 {
-    public final pk7 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
-    public final TLRPC.InputPeer e;
-    public final long f;
+import android.content.Context;
+public final class qi7 implements Runnable {
+    public final byte a;
+    public final aj7 b;
+    public final Context c;
 
-    public qi7(pk7 pk7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.a = pk7Var;
-        this.b = j;
-        this.c = i;
-        this.d = z;
-        this.e = inputPeer;
-        this.f = j2;
+    public qi7(aj7 aj7Var, Context context, byte b) {
+        this.a = b;
+        this.b = aj7Var;
+        this.c = context;
     }
 
     @Override
-    public final void a(int i) {
-        pk7 pk7Var = this.a;
-        long e = pk7Var.getUserConfig().e();
-        long j = this.b;
-        if (j == e) {
-            pk7Var.H1().b();
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        aj7 aj7Var = this.b;
+        switch (b) {
+            case 0:
+                aj7Var.g0.a(false);
+                cn.g3(new qi7(aj7Var, context, (byte) 1));
+                return;
+            default:
+                if (cn.G1(context)) {
+                    new z19(43, aj7Var.g0.J, context).show();
+                    return;
+                }
+                return;
         }
-        pk7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
-        pk7Var.H(1);
     }
 }

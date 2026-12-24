@@ -1,45 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class c9a extends FrameLayout {
-    private final Path a;
-    public final e9a b;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class c9a implements cb5, jo0 {
+    public final RenderNode a;
+    public final jk9 b;
+    public boolean c;
 
-    public c9a(e9a e9aVar, Activity activity) {
-        super(activity);
-        this.b = e9aVar;
-        this.a = new Path();
+    public c9a(jk9 jk9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = jk9Var;
+        float max = Math.max(0.0f, ((((cn.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
+    }
+
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && ka5.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.b(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
+            }
+        }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        e9a e9aVar = this.b;
-        RectF rectF = e9aVar.S;
-        if (view != e9aVar.O && view != e9aVar.y) {
-            if (view == e9aVar.Q) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(rectF.centerX() + e9aVar.O.getX(), rectF.centerY() + e9aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                canvas.clipRect(0.0f, bm.V1(e9aVar.U, 0.0f, e9aVar.s), getWidth(), bm.V1(e9aVar.V, getHeight(), e9aVar.s));
-                canvas.translate(-e9aVar.Q.getX(), -e9aVar.Q.getY());
-                canvas.translate(e9aVar.O.getX() + rectF.left, e9aVar.O.getY() + rectF.top);
-                canvas.scale(rectF.width() / e9aVar.Q.getMeasuredWidth(), rectF.height() / e9aVar.Q.getMeasuredHeight(), e9aVar.Q.getX(), e9aVar.Q.getY());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            return super.drawChild(canvas, view, j);
-        }
+    public final io0 b() {
+        return new b9a(this);
+    }
+
+    @Override
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
         canvas.save();
-        canvas.clipRect(0.0f, bm.V1(e9aVar.U, 0.0f, e9aVar.s), getWidth(), bm.V1(e9aVar.V, getHeight(), e9aVar.s));
-        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.clipRect(f, f2, f3, f4);
+        if (ka5.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
+        }
         canvas.restore();
-        return drawChild2;
+    }
+
+    @Override
+    public final void c(io0 io0Var) {
     }
 }

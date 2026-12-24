@@ -1,42 +1,20 @@
 package defpackage;
+public final class a4d {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class a4d extends TextView {
-    public final hsc a;
-    public final u95 b;
-
-    public a4d(Context context, u95 u95Var) {
-        super(context);
-        this.b = u95Var;
-        this.a = new hsc(this, (byte) 25);
+    public a4d(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    public final void a() {
-        String M0;
-        hsc hscVar = this.a;
-        removeCallbacks(hscVar);
-        int n = this.b.n();
-        if (n > 0) {
-            M0 = wi6.a0(null, null, 2131742407, u95.c(n));
-        } else {
-            M0 = wi6.M0(2131742406, null);
-        }
-        setText(M0);
-        if (n > 0 && isAttachedToWindow()) {
-            postDelayed(hscVar, 1000L);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a4d.a(android.view.View, java.lang.Object):void");
     }
 }

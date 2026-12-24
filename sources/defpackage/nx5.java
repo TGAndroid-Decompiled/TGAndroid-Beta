@@ -1,35 +1,6 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
-public final class nx5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final r b;
-
-    public nx5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                c0a c0aVar = rVar.Q;
-                if (c0aVar != null) {
-                    c0aVar.y(floatValue2);
-                    return;
-                }
-                return;
-        }
-    }
+import android.os.IInterface;
+public interface nx5 extends IInterface {
+    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
 }

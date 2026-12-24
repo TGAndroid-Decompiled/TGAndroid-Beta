@@ -1,55 +1,68 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.BackupAgent;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class wg7 implements Runnable {
-    public final byte a;
-    public final TLObject b;
+public abstract class wg7 extends FrameLayout implements e8c {
+    public TLRPC.User a;
+    public vj6 b;
+    public pt4 c;
+    public boolean d;
+    public int e;
 
-    public wg7(TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = tLObject;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        vj6 vj6Var = this.b;
+        pt4 pt4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cn.M(36.0f), 1073741824);
+        boolean z = true;
+        this.d = true;
+        if (pt4Var.getVisibility() != 0) {
+            z = false;
+        }
+        vj6Var.setVisibility(8);
+        if (z) {
+            pt4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            pt4Var.getLayoutParams().width = getMeasuredWidth();
+            pt4Var.setVisibility(0);
+        }
+        vj6Var.setVisibility(0);
+        vj6Var.getLayoutParams().width = getMeasuredWidth() - cn.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
-                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
-                    if (tL_auth_loggedOut.future_auth_token != null) {
-                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                        int i = sharedPreferences.getInt("count", 0);
-                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
-                        tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(nu9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
-                        BackupAgent.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
-                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
-                    String str = tL_help_passportConfig.countries_langs.data;
-                    int i2 = tL_help_passportConfig.hash;
-                    hqa.e0 = null;
-                    hqa.d0 = str;
-                    hqa.f0 = i2;
-                    hqa.z();
-                    hqa.n();
-                    return;
-                }
-                hqa.n();
-                return;
+    public final void requestLayout() {
+        if (this.d) {
+            return;
         }
+        super.requestLayout();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int v0 = l8c.v0(null, l8c.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                l8c.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

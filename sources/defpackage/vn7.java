@@ -1,26 +1,27 @@
 package defpackage;
+public final class vn7 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.util.SparseArray;
-public final class vn7 {
-    public final SparseArray a;
-    public r04 b;
-
-    public vn7(int i) {
-        this.a = new SparseArray(i);
+    public vn7(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public final void a(r04 r04Var, int i, int i2) {
-        int a = r04Var.a(i);
-        SparseArray sparseArray = this.a;
-        vn7 vn7Var = (vn7) sparseArray.get(a);
-        if (vn7Var == null) {
-            vn7Var = new vn7(1);
-            sparseArray.put(r04Var.a(i), vn7Var);
-        }
-        if (i2 > i) {
-            vn7Var.a(r04Var, i + 1, i2);
-        } else {
-            vn7Var.b = r04Var;
-        }
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.a():void");
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.b():void");
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.run():void");
     }
 }

@@ -1,27 +1,9 @@
 package defpackage;
-public final class haa {
-    public final long a;
-    public final long b;
+public final class haa extends c25 implements s15 {
+    public static final haa a = new c25(3, jv4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    public haa(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && haa.class == obj.getClass()) {
-            haa haaVar = (haa) obj;
-            if (this.a == haaVar.a && this.b == haaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((jv4) obj).c(obj2, (x13) obj3);
     }
 }

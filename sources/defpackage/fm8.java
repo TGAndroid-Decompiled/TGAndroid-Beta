@@ -1,50 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class fm8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final View b;
-    public final PhotoViewer c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class fm8 extends mf7 {
+    public final jn8 c0;
 
-    public fm8(PhotoViewer photoViewer, View view, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+    public fm8(jn8 jn8Var, Context context, long j, e eVar, cb3 cb3Var) {
+        super(context, j, 0L, eVar, cb3Var);
+        this.c0 = jn8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                bm.h3(new vk8(this, view, (byte) 2), 100L);
-                return;
-            default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                ln8 ln8Var = photoViewer.F2;
-                if (ln8Var != null) {
-                    ln8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
-                return;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        jn8 jn8Var = this.c0;
+        fr frVar = jn8Var.t1;
+        frVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = cn.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) frVar.a);
+        canvas.drawRoundRect(rectF, f, f, jn8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, jn8Var.f0.c("paintDivider"));
         }
     }
 }

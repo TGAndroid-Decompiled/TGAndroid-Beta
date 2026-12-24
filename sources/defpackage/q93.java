@@ -1,97 +1,14 @@
 package defpackage;
+public interface q93 {
+    long a(long j);
 
-import android.net.Uri;
-import android.util.Base64;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-public final class q93 extends ah0 {
-    public da3 a;
-    public byte[] b;
-    public int c;
-    public int d;
+    boolean b(r93 r93Var, long j);
 
-    @Override
-    public final void close() {
-        if (this.b != null) {
-            this.b = null;
-            transferEnded();
-        }
-        this.a = null;
-    }
+    b16 c(long j);
 
-    @Override
-    public final Uri getUri() {
-        da3 da3Var = this.a;
-        if (da3Var != null) {
-            return da3Var.a;
-        }
-        return null;
-    }
+    void clear();
 
-    @Override
-    public final long open(da3 da3Var) {
-        byte[] decode;
-        transferInitializing(da3Var);
-        this.a = da3Var;
-        Uri uri = da3Var.a;
-        long j = da3Var.f;
-        Uri normalizeScheme = uri.normalizeScheme();
-        String scheme = normalizeScheme.getScheme();
-        vaf.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
-        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = spc.a;
-        String[] split = schemeSpecificPart.split(",", -1);
-        if (split.length == 2) {
-            String str2 = split[1];
-            if (split[0].contains(";base64")) {
-                try {
-                    decode = Base64.decode(str2, 0);
-                    this.b = decode;
-                } catch (IllegalArgumentException e) {
-                    throw new p88(o40.j("Error while parsing Base64 encoded string: ", str2), e, true, 0);
-                }
-            } else {
-                decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
-                this.b = decode;
-            }
-            long j2 = da3Var.e;
-            if (j2 <= decode.length) {
-                int i = (int) j2;
-                this.c = i;
-                int length = decode.length - i;
-                this.d = length;
-                int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-                if (i2 != 0) {
-                    this.d = (int) Math.min(length, j);
-                }
-                transferStarted(da3Var);
-                if (i2 != 0) {
-                    return j;
-                }
-                return this.d;
-            }
-            this.b = null;
-            throw new aa3(2008);
-        }
-        throw new p88("Unexpected URI format: " + normalizeScheme, null, true, 0);
-    }
+    long d(long j);
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.d;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.b;
-        String str = spc.a;
-        System.arraycopy(bArr2, this.c, bArr, i, min);
-        this.c += min;
-        this.d -= min;
-        bytesTransferred(min);
-        return min;
-    }
+    void e(long j);
 }

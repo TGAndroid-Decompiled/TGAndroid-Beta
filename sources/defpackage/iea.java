@@ -1,287 +1,99 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class iea implements rh9 {
-    public final qob a;
-    public final wea b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class iea extends FrameLayout implements e8c {
+    public final View a;
+    public final ImageView b;
+    public final f7 c;
+    public final ad d;
+    public final h8c e;
 
-    public iea(wea weaVar, qob qobVar) {
-        this.b = weaVar;
-        this.a = qobVar;
+    public iea(Context context, float f, h8c h8cVar) {
+        super(context);
+        this.e = h8cVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(l8c.Z(cn.M(18.0f), l8c.u0(l8c.I5, h8cVar)));
+        addView(view, mgf.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131232769);
+        n9c.s(imageView, l8c.K5, h8cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, mgf.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        f7 f7Var = new f7(this, (byte) 4);
+        this.c = f7Var;
+        imageView2.setImageDrawable(f7Var);
+        f7Var.f = cn.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, mgf.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new h29(this, (byte) 21));
+        ad adVar = new ad(this, context);
+        this.d = adVar;
+        adVar.setTextSize(1, 16.0f);
+        n9c.D(adVar, l8c.J5, h8cVar);
+        n9c.X(adVar, l8c.L5, h8cVar);
+        adVar.setBackgroundDrawable(null);
+        adVar.setPadding(0, 0, 0, 0);
+        adVar.setMaxLines(1);
+        adVar.setLines(1);
+        adVar.setSingleLine(true);
+        adVar.setGravity(mgf.y() | 16);
+        adVar.setImeOptions(268435459);
+        n9c.l(adVar, 30, l8c.vi, h8cVar);
+        adVar.setCursorSize(cn.M(20.0f));
+        adVar.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(adVar, mgf.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        adVar.addTextChangedListener(new os6(this, (byte) 11));
+        adVar.setOnEditorActionListener(new t6(this, (byte) 24));
+    }
+
+    public abstract void a(String str);
+
+    public io2 getProgressDrawable() {
+        return this.c;
+    }
+
+    public View getSearchBackground() {
+        return this.a;
+    }
+
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
     }
 
     @Override
-    public final boolean e(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final pk7 u1;
-        final TLRPC.User Z1;
-        boolean z;
-        boolean z2;
-        String str;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        TLRPC.InputStickerSet c;
-        wea weaVar = this.b;
-        n83 n83Var = weaVar.s;
-        int i2 = weaVar.w;
-        if (view instanceof ee9) {
-            final ee9 ee9Var = (ee9) view;
-            qob qobVar = this.a;
-            if (qobVar.w != null && (storyView = ((pea) weaVar.x.c.get(i)).b) != null && (Z1 = (u1 = pk7.u1(i2)).Z1(Long.valueOf(storyView.user_id))) != null) {
-                if (u1.z0.indexOfKey(Z1.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!Z1.contact && yx2.r(i2).g0.get(Long.valueOf(Z1.id)) == null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                boolean b = weaVar.b(storyView);
-                boolean M = u1.Q1().M(storyView);
-                boolean D = moc.D(Z1);
-                if (TextUtils.isEmpty(Z1.first_name)) {
-                    if (TextUtils.isEmpty(Z1.last_name)) {
-                        str = "";
-                    } else {
-                        str = Z1.last_name;
-                    }
-                } else {
-                    str = Z1.first_name;
-                }
-                int indexOf = str.indexOf(" ");
-                if (indexOf > 2) {
-                    str = str.substring(0, indexOf);
-                }
-                if (!D) {
-                    g16 I = g16.I(qobVar.w, n83Var, view);
-                    I.i = (byte) 3;
-                    I.j = true;
-                    I.Z(new ColorDrawable(p0c.u0(p0c.b5, n83Var)));
-                    I.s = (short) 133;
-                    if (b && !M && !z && !D) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    final String str2 = str;
-                    I.l(2131232402, wi6.a0(null, null, 2131744140, str), new Runnable(this) {
-                        public final iea b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            ee9 ee9Var2 = ee9Var;
-                            String str3 = str2;
-                            TLRPC.User user = Z1;
-                            pk7 pk7Var = u1;
-                            iea ieaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    pk7Var.Q1().m0(user.id, true, true);
-                                    wea weaVar2 = ieaVar.b;
-                                    new j41(weaVar2, weaVar2.s).Q(2131624052, 36, wi6.a0(null, null, 2131744141, str3)).j();
-                                    if (weaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                                default:
-                                    pk7Var.Q1().m0(user.id, false, true);
-                                    wea weaVar3 = ieaVar.b;
-                                    new j41(weaVar3, weaVar3.s).Q(2131623990, 36, wi6.a0(null, null, 2131743939, str3)).j();
-                                    if (weaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z3);
-                    I.H();
-                    I.u();
-                    if (M && !z && !D) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    I.l(2131232237, wi6.a0(null, null, 2131743940, str2), new Runnable(this) {
-                        public final iea b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            ee9 ee9Var2 = ee9Var;
-                            String str3 = str2;
-                            TLRPC.User user = Z1;
-                            pk7 pk7Var = u1;
-                            iea ieaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    pk7Var.Q1().m0(user.id, true, true);
-                                    wea weaVar2 = ieaVar.b;
-                                    new j41(weaVar2, weaVar2.s).Q(2131624052, 36, wi6.a0(null, null, 2131744141, str3)).j();
-                                    if (weaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                                default:
-                                    pk7Var.Q1().m0(user.id, false, true);
-                                    wea weaVar3 = ieaVar.b;
-                                    new j41(weaVar3, weaVar3.s).Q(2131623990, 36, wi6.a0(null, null, 2131743939, str3)).j();
-                                    if (weaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z4);
-                    I.H();
-                    I.u();
-                    if (!z2 && !z && !D) {
-                        z5 = true;
-                    } else {
-                        z5 = false;
-                    }
-                    I.m(2131232429, new Runnable(this) {
-                        public final iea b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            ee9 ee9Var2 = ee9Var;
-                            TLRPC.User user = Z1;
-                            pk7 pk7Var = u1;
-                            iea ieaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    pk7Var.u(user.id);
-                                    wea weaVar2 = ieaVar.b;
-                                    new j41(weaVar2, weaVar2.s).e(true).j();
-                                    if (weaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                                default:
-                                    pk7Var.Q1().m0(user.id, false, true);
-                                    pk7Var.w5(null, user.id);
-                                    wea weaVar3 = ieaVar.b;
-                                    new j41(weaVar3, weaVar3.s).e(false).j();
-                                    if (weaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, wi6.M0(2131753678, null), z5, true);
-                    if (!z2 && z && !D) {
-                        z6 = true;
-                    } else {
-                        z6 = false;
-                    }
-                    I.l(2131232081, wi6.M0(2131743388, null), new Runnable(this) {
-                        public final iea b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            ee9 ee9Var2 = ee9Var;
-                            TLRPC.User user = Z1;
-                            pk7 pk7Var = u1;
-                            iea ieaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    pk7Var.u(user.id);
-                                    wea weaVar2 = ieaVar.b;
-                                    new j41(weaVar2, weaVar2.s).e(true).j();
-                                    if (weaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                                default:
-                                    pk7Var.Q1().m0(user.id, false, true);
-                                    pk7Var.w5(null, user.id);
-                                    wea weaVar3 = ieaVar.b;
-                                    new j41(weaVar3, weaVar3.s).e(false).j();
-                                    if (weaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    ee9Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z6);
-                    if (z2 && !D) {
-                        z7 = true;
-                    } else {
-                        z7 = false;
-                    }
-                    I.m(2131232429, new ht7(this, Z1, str2, ee9Var, storyView, (byte) 22), wi6.M0(2131744165, null), z7, true);
-                    TLRPC.Reaction reaction = storyView.reaction;
-                    if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (c = qm.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) != null) {
-                        I.k();
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.add(c);
-                        ab7 ab7Var = new ab7(weaVar.w, 3, n83Var, weaVar.getContext(), arrayList);
-                        ab7Var.setOnClickListener(new p25(this, arrayList, I, (byte) 21));
-                        I.q(ab7Var);
-                        z8 = true;
-                    } else {
-                        z8 = false;
-                    }
-                    if (I.A() <= 0 && !z8) {
-                        return false;
-                    }
-                    I.c0();
-                    try {
-                        weaVar.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    return true;
-                }
-                return false;
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                l8c.B1(l8c.u0(l8c.I5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                tk4.g(e, true);
+                return;
             }
-            return false;
         }
-        return false;
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

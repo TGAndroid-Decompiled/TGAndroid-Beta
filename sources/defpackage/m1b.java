@@ -1,110 +1,302 @@
 package defpackage;
-public final class m1b {
-    public double a;
-    public double b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public double g;
-    public double h;
-    public double i;
-    public final s1 j;
 
-    public m1b() {
-        this.a = 38.72983346207417d;
-        this.b = 0.5d;
-        this.c = false;
-        this.i = Double.MAX_VALUE;
-        this.j = new Object();
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_search;
+public final class m1b extends to9 {
+    public int I;
+    public final a2b K;
+    public final Context c;
+    public final int d;
+    public boolean r;
+    public String x;
+    public pm9 y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public boolean s = false;
+    public int w = 0;
+    public int H = -1;
+    public final fka J = new fka(this, (byte) 21);
+
+    public m1b(a2b a2bVar, Context context) {
+        this.K = a2bVar;
+        this.c = context;
+        this.d = a2bVar.k1.getCurrentAccount();
+        C(true);
     }
 
-    public final void a(float f) {
-        if (f >= 0.0f) {
-            this.b = f;
-            this.c = false;
-            return;
-        }
-        vi6.i("Damping ratio must be non-negative");
+    @Override
+    public final boolean D(vp9 vp9Var) {
+        return true;
     }
 
-    public final void b(float f) {
-        if (f > 0.0f) {
-            this.a = Math.sqrt(f);
-            this.c = false;
-            return;
-        }
-        vi6.i("Spring stiffness constant must be positive.");
-    }
-
-    public final s1 c(double d, double d2, long j) {
-        double sin;
-        double cos;
-        if (!this.c) {
-            if (this.i != Double.MAX_VALUE) {
-                double d3 = this.b;
-                if (d3 > 1.0d) {
-                    double d4 = this.a;
-                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
-                    double d5 = this.b;
-                    double d6 = this.a;
-                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
-                } else if (d3 >= 0.0d && d3 < 1.0d) {
-                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+    public final void E(pm9 pm9Var, String str) {
+        long j;
+        String str2;
+        if (TextUtils.equals(str, this.x)) {
+            pm9 pm9Var2 = this.y;
+            if (pm9Var2 == null) {
+                if (pm9Var == null) {
+                    return;
                 }
-                this.c = true;
-            } else {
-                cub.b("Error: Final position of the spring must be set before the animation starts");
-                return null;
+            } else if (pm9Var2.equals(pm9Var)) {
+                return;
             }
         }
-        double d7 = j / 1000.0d;
-        double d8 = d - this.i;
-        double d9 = this.b;
-        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
-        if (i > 0) {
-            double d10 = this.g;
-            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
-            double d12 = d8 - d11;
-            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
-            double d13 = this.g;
-            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
-            double d14 = this.f;
-            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
-        } else if (i == 0) {
-            double d15 = this.a;
-            double d16 = (d15 * d8) + d2;
-            double d17 = (d16 * d7) + d8;
-            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
-            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
-            double d18 = -this.a;
-            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
-            sin = pow2;
-        } else {
-            double d19 = 1.0d / this.h;
-            double d20 = this.a;
-            double d21 = ((d9 * d20 * d8) + d2) * d19;
-            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
-            double d22 = this.a;
-            double d23 = this.b;
-            double d24 = (-d22) * sin * d23;
-            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
-            double d25 = this.h;
-            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
-            double d26 = this.h;
-            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        this.x = str;
+        this.y = pm9Var;
+        int i = this.H;
+        int i2 = this.d;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.H, true);
+            this.H = -1;
         }
-        s1 s1Var = this.j;
-        s1Var.a = (float) (sin + this.i);
-        s1Var.b = (float) cos;
-        return s1Var;
+        this.n.clear();
+        this.h.clear();
+        this.f.clear();
+        int i3 = 0;
+        this.w = 0;
+        this.s = false;
+        this.r = true;
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        if (this.y == null) {
+            qba I1 = pq7.v1(i2).I1();
+            int i4 = I1.a;
+            ArrayList arrayList2 = I1.j;
+            ArrayList arrayList3 = new ArrayList();
+            if (!TextUtils.isEmpty(str)) {
+                String M3 = cn.M3(str.toLowerCase());
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    pba pbaVar = (pba) arrayList2.get(i5);
+                    long j2 = pbaVar.a;
+                    String str3 = null;
+                    if (j2 == 2666000) {
+                        str2 = xo6.M0(2131754205, null);
+                    } else if (j2 == hwc.h(i4).e()) {
+                        str2 = xo6.M0(2131747934, null);
+                        str3 = xo6.M0(2131745460, null);
+                    } else if (pbaVar.a >= 0) {
+                        str2 = uwc.r(pq7.v1(i4).a2(Long.valueOf(pbaVar.a)));
+                    } else {
+                        TLRPC.Chat N0 = pq7.v1(i4).N0(Long.valueOf(-pbaVar.a));
+                        if (N0 != null) {
+                            str2 = N0.title;
+                        } else {
+                            str2 = "";
+                        }
+                    }
+                    if (str2 != null) {
+                        String M32 = cn.M3(str2.toLowerCase());
+                        if (!M32.startsWith(M3) && !M32.contains(" ".concat(M3))) {
+                            if (str3 != null) {
+                                String M33 = cn.M3(str3.toLowerCase());
+                                if (M33.startsWith(M3) || M33.contains(" ".concat(M3))) {
+                                    arrayList3.add(pbaVar);
+                                }
+                            }
+                        } else {
+                            arrayList3.add(pbaVar);
+                        }
+                    }
+                }
+            }
+            arrayList.addAll(arrayList3);
+        }
+        while (true) {
+            w0b[] w0bVarArr = this.K.b0;
+            if (i3 >= w0bVarArr.length) {
+                break;
+            }
+            w0b w0bVar = w0bVarArr[i3];
+            if (w0bVar.y == 11) {
+                w0bVar.r.e(true, true);
+            }
+            i3++;
+        }
+        if (this.y == null) {
+            f();
+        }
+        fka fkaVar = this.J;
+        cn.r(fkaVar);
+        if (this.y != null) {
+            j = 60;
+        } else {
+            j = 600;
+        }
+        cn.h3(fkaVar, j);
     }
 
-    public m1b(float f) {
-        this.a = 38.72983346207417d;
-        this.b = 0.5d;
-        this.c = false;
-        this.j = new Object();
-        this.i = f;
+    public final void F() {
+        if (TextUtils.isEmpty(this.x) && this.y == null) {
+            this.r = false;
+            return;
+        }
+        TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
+        int i = this.d;
+        tLMethod_messages_search.peer = pq7.v1(i).m1(hwc.h(i).e());
+        tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        tLMethod_messages_search.q = this.x;
+        pm9 pm9Var = this.y;
+        if (pm9Var != null) {
+            tLMethod_messages_search.flags |= 8;
+            tLMethod_messages_search.saved_reaction.add(pm9Var.g());
+        }
+        ArrayList arrayList = this.h;
+        if (arrayList.size() > 0) {
+            tLMethod_messages_search.offset_id = ((fi7) y50.g(1, arrayList)).i1();
+        }
+        tLMethod_messages_search.limit = 10;
+        this.s = false;
+        int i2 = this.I + 1;
+        this.I = i2;
+        s89 s89Var = new s89(this, i2, tLMethod_messages_search, (byte) 12);
+        if (this.y != null) {
+            et7 a0 = et7.a0(i);
+            a0.a.b(new qs7(a0, this.x, 0L, this.y.g(), 100, this.n.size(), false, new he5(this, s89Var, (byte) 2)));
+            return;
+        }
+        s89Var.run();
+    }
+
+    public final void G(boolean z) {
+        ArrayList arrayList;
+        CharSequence a0;
+        CharSequence charSequence;
+        w0b[] w0bVarArr = this.K.b0;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            fi7 fi7Var = (fi7) arrayList3.get(i);
+            if (fi7Var != null && !hashSet.contains(Integer.valueOf(fi7Var.i1()))) {
+                hashSet.add(Integer.valueOf(fi7Var.i1()));
+                arrayList2.add(fi7Var);
+            }
+            i++;
+        }
+        int i2 = 0;
+        while (true) {
+            arrayList = this.n;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            fi7 fi7Var2 = (fi7) arrayList.get(i2);
+            if (fi7Var2 != null && !hashSet.contains(Integer.valueOf(fi7Var2.i1()))) {
+                hashSet.add(Integer.valueOf(fi7Var2.i1()));
+                arrayList2.add(fi7Var2);
+            }
+            i2++;
+        }
+        if (!z || !arrayList.isEmpty()) {
+            for (int i3 = 0; i3 < w0bVarArr.length; i3++) {
+                if (w0bVarArr[i3].y == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
+                    e9b e9bVar = w0bVarArr[i3].r.d;
+                    if (this.y != null && TextUtils.isEmpty(this.x)) {
+                        String M0 = xo6.M0(2131747730, null);
+                        pm9 pm9Var = this.y;
+                        Paint.FontMetricsInt fontMetricsInt = w0bVarArr[i3].r.d.getPaint().getFontMetricsInt();
+                        if (!TextUtils.isEmpty(pm9Var.f)) {
+                            charSequence = pm9Var.f;
+                        } else {
+                            SpannableString spannableString = new SpannableString("😀");
+                            spannableString.setSpan(new co(pm9Var.g, fontMetricsInt), 0, spannableString.length(), 17);
+                            charSequence = spannableString;
+                        }
+                        a0 = cn.K2(M0, charSequence, "%s");
+                    } else {
+                        a0 = xo6.a0(null, null, 2131747732, this.x);
+                    }
+                    e9bVar.setText(a0);
+                    w0bVarArr[i3].r.f.setVisibility(8);
+                    w0bVarArr[i3].r.e(false, true);
+                }
+            }
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        int hash;
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                hash = Objects.hash(1, Long.valueOf(((pba) arrayList.get(i)).a));
+            } else {
+                i -= arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (i < arrayList2.size()) {
+                    hash = Objects.hash(2, Long.valueOf(((fi7) arrayList2.get(i)).W1()), Integer.valueOf(((fi7) arrayList2.get(i)).i1()));
+                }
+            }
+            return hash;
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 23;
+    }
+
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        boolean z;
+        if (i >= 0) {
+            View view = vp9Var.a;
+            if (view instanceof cm3) {
+                cm3 cm3Var = (cm3) view;
+                if (i + 1 < b()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                cm3Var.v2 = z;
+                ArrayList arrayList = this.e;
+                if (i < arrayList.size()) {
+                    pba pbaVar = (pba) arrayList.get(i);
+                    cm3Var.b0(pbaVar.a, pbaVar.d, pbaVar.c(), false, false);
+                    return;
+                }
+                int size = i - arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (size < arrayList2.size()) {
+                    fi7 fi7Var = (fi7) arrayList2.get(size);
+                    cm3Var.b0(fi7Var.W1(), fi7Var, fi7Var.k.date, false, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        a2b a2bVar = this.K;
+        yr3 yr3Var = new yr3(null, this.c, true, a2bVar.k1.getCurrentAccount(), a2bVar.u1);
+        yr3Var.setDialogCellDelegate(a2bVar);
+        yr3Var.u0 = true;
+        n9c.h(l8c.X5, a2bVar.u1, yr3Var);
+        return new vp9(yr3Var);
     }
 }

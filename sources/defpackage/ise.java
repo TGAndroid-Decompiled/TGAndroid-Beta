@@ -1,187 +1,119 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-public abstract class ise {
-    public static final char[] a;
+import sun.misc.Unsafe;
+public final class ise extends mvc {
+    public final byte b;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public ise(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                cee ceeVar = cee.c;
-                sb.append(rlf.a(new cee(((String) obj).getBytes(lme.a))));
-                sb.append('\"');
-            } else if (obj instanceof cee) {
-                sb.append(": \"");
-                sb.append(rlf.a((cee) obj));
-                sb.append('\"');
-            } else if (obj instanceof gle) {
-                sb.append(" {");
-                c((gle) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+    @Override
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
         }
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    @Override
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (kse.h) {
+                    return kse.m(j, obj);
+                }
+                return kse.n(j, obj);
+            default:
+                if (kse.h) {
+                    return kse.m(j, obj);
+                }
+                return kse.n(j, obj);
         }
     }
 
-    public static void c(gle gleVar, StringBuilder sb, int i) {
-        int i2;
-        int i3;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = gleVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i4 = 0;
-        while (true) {
-            i2 = 3;
-            if (i4 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i4];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i4++;
+    @Override
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null) {
-                i3 = i2;
-                if (method2.getReturnType().equals(List.class)) {
-                    a(sb, i, substring.substring(0, substring.length() - 4), gle.i(method2, gleVar, new Object[0]));
-                    i2 = i3;
-                }
-            } else {
-                i3 = i2;
-            }
-            if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), gle.i(method, gleVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object i5 = gle.i(method4, gleVar, new Object[0]);
-                    if (method5 == null) {
-                        if (i5 instanceof Boolean) {
-                            if (!((Boolean) i5).booleanValue()) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Integer) {
-                            if (((Integer) i5).intValue() == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else {
-                            if (i5 instanceof String) {
-                                equals = i5.equals("");
-                            } else if (i5 instanceof cee) {
-                                equals = i5.equals(cee.c);
-                            } else if (i5 instanceof vae) {
-                                if (i5 == ((gle) ((gle) ((vae) i5)).d(6))) {
-                                }
-                                a(sb, i, substring, i5);
-                            } else {
-                                if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, i5);
-                            }
-                            if (equals) {
-                            }
-                            a(sb, i, substring, i5);
-                        }
-                    } else {
-                        if (!((Boolean) gle.i(method5, gleVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    }
-                }
-            }
-            i2 = i3;
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
         }
-        kxe kxeVar = gleVar.zzc;
-        if (kxeVar != null) {
-            for (int i6 = 0; i6 < kxeVar.a; i6++) {
-                a(sb, i, String.valueOf(kxeVar.b[i6] >>> 3), kxeVar.c[i6]);
-            }
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (kse.h) {
+                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (kse.h) {
+                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (kse.h) {
+                    if (kse.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (kse.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (kse.h) {
+                    if (kse.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (kse.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
         }
     }
 }

@@ -1,24 +1,24 @@
 package defpackage;
+public final class in4 implements Runnable {
+    public final byte a;
+    public final go4 b;
 
-import j$.util.DesugarCollections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class in4 {
-    public static final in4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
-
-    public static gn4 a(ola olaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(olaVar);
-        if (obj != null) {
-            return (gn4) obj;
-        }
-        nm4.g(olaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public in4(go4 go4Var, byte b) {
+        this.a = b;
+        this.b = go4Var;
     }
 
-    public final java.lang.Object b(defpackage.nz2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.in4.b(nz2):java.lang.Object");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        go4 go4Var = this.b;
+        switch (b) {
+            case 0:
+                go4Var.x0();
+                return;
+            default:
+                go4Var.w0();
+                return;
+        }
     }
 }

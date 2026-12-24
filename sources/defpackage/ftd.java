@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface ftd extends IInterface {
+public abstract class ftd extends nsd implements gtd {
+    public static final int i = 0;
 }

@@ -1,143 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
-public abstract class k58 extends bi9 {
-    public static final Paint k3;
-    public static final Paint l3;
-    private static Path m3;
-    public static final Paint n3;
-    public final Paint f3;
-    public final Paint g3;
-    public int h3;
-    public hh8 i3;
-    public dw2 j3;
+import java.util.ArrayList;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class k58 implements Runnable {
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final View c;
+    public final int d;
 
-    static {
-        Paint paint = new Paint(1);
-        k3 = paint;
-        Paint paint2 = new Paint(1);
-        l3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        m3 = new Path();
-        n3 = new Paint(1);
+    public k58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = view;
+        this.d = i;
     }
 
-    public k58(Context context) {
-        super(context, null);
-        this.f3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        setLayoutManager(new jc5(7));
-        setAdapter(new i58(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new wk4(this, (byte) 15));
-    }
-
-    public static void H1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = k3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = l3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
-        }
-    }
-
-    public static void I1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = n3;
-        paint.setColor(i);
-        if (paint.getAlpha() != 255) {
-            RectF rectF = bm.P;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            paint.setAlpha(255);
-            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-            m3.rewind();
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.addArc(rectF, -45.0f, 180.0f);
-            canvas.save();
-            canvas.clipPath(m3);
-            H1(canvas, rectF, bm.M(4.0f));
-            canvas.restore();
-            paint.setColor(i);
-            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-            return;
-        }
-        canvas.drawCircle(f, f2, f3, paint);
-    }
-
-    public final void J1(boolean z, float f) {
-        float interpolation;
-        float f2;
-        if (z) {
-            interpolation = a73.g.getInterpolation(f);
-        } else {
-            interpolation = a73.i.getInterpolation(f);
-        }
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                if (interpolation == 1.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        View view = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = notificationsCustomSettingsActivity.M;
+                if (view instanceof i5c) {
+                    if (i >= 0 && i < arrayList.size()) {
+                        ((q58) arrayList.get(i)).h = notificationsCustomSettingsActivity.n0();
+                    }
+                    ((i5c) view).b(notificationsCustomSettingsActivity.n0(), xo6.M0(2131748625, "LedColor"), true);
+                    return;
                 }
-                childAt.setAlpha(f2);
-            } else {
-                float f3 = i * childCount;
-                float min = Math.min(interpolation, f3) / f3;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
+                notificationsCustomSettingsActivity.y0(true);
+                return;
+            case 1:
+                ArrayList arrayList2 = notificationsCustomSettingsActivity.M;
+                if (view instanceof b7c) {
+                    if (i >= 0 && i < arrayList2.size()) {
+                        ((q58) arrayList2.get(i)).f = notificationsCustomSettingsActivity.o0();
+                    }
+                    b7c b7cVar = (b7c) view;
+                    b7cVar.c(xo6.M0(2131746659, "PopupNotification"), notificationsCustomSettingsActivity.o0(), true, b7cVar.h);
+                    return;
+                }
+                notificationsCustomSettingsActivity.y0(true);
+                return;
+            default:
+                ArrayList arrayList3 = notificationsCustomSettingsActivity.M;
+                if (view instanceof b7c) {
+                    if (i >= 0 && i < arrayList3.size()) {
+                        ((q58) arrayList3.get(i)).f = notificationsCustomSettingsActivity.p0();
+                    }
+                    b7c b7cVar2 = (b7c) view;
+                    b7cVar2.c(xo6.M0(2131747468, "NotificationsImportance"), notificationsCustomSettingsActivity.p0(), true, b7cVar2.h);
+                    return;
+                }
+                notificationsCustomSettingsActivity.y0(true);
+                return;
         }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.h3;
-    }
-
-    public void setColorListener(dw2 dw2Var) {
-        this.j3 = dw2Var;
-    }
-
-    public void setColorPalette(hh8 hh8Var) {
-        this.i3 = hh8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.h3 = i;
-        getAdapter().f();
     }
 }

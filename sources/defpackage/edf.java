@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class edf {
-    public static final daa a(Object obj) {
-        if (obj != mg3.a) {
-            return (daa) obj;
-        }
-        cub.b("Does not contain segment");
-        return null;
+public final class edf implements y68 {
+    public static final edf a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == mg3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,78 +1,140 @@
 package defpackage;
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sqa implements Runnable {
-    public final byte a;
-    public final kua b;
-    public final TLRPC.TL_error c;
-    public final int d;
-    public final int e;
-    public final TLObject f;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class sqa extends slb {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public sqa(kua kuaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = kuaVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
+    public sqa(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(cn.M(2.0f));
+        }
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                kua kuaVar = this.b;
-                xw7.f(kuaVar.h1.getCurrentAccount()).d(new sqa(kuaVar, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                kua kuaVar2 = this.b;
-                zta[] ztaVarArr = kuaVar2.f1;
-                if (this.c == null) {
-                    int i = this.e;
-                    zta ztaVar = ztaVarArr[i];
-                    if (this.d == ztaVar.p) {
-                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
-                        ztaVar.e.clear();
-                        int size = tL_messages_searchResultsPositions.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
-                            int i4 = tL_searchResultPosition.date;
-                            if (i4 != 0) {
-                                ?? obj = new Object();
-                                obj.c = i4;
-                                obj.d = tL_searchResultPosition.msg_id;
-                                obj.b = tL_searchResultPosition.offset;
-                                obj.a = wi6.e0(i4, true);
-                                ztaVarArr[i].e.add(obj);
-                            }
-                        }
-                        Collections.sort(ztaVarArr[i].e, new jla((byte) 4));
-                        zta ztaVar2 = ztaVarArr[i];
-                        ztaVar2.f[0] = tL_messages_searchResultsPositions.count;
-                        ztaVar2.h = true;
-                        if (!ztaVar2.e.isEmpty()) {
-                            while (true) {
-                                gta[] gtaVarArr = kuaVar2.V;
-                                if (i2 < gtaVarArr.length) {
-                                    gta gtaVar = gtaVarArr[i2];
-                                    if (gtaVar.y == i) {
-                                        gtaVar.b = true;
-                                        kuaVar2.H1(gtaVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        kuaVar2.n.f();
-                        return;
-                    }
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = l8c.b2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(255);
+            }
+            float M = (cn.M(5.0f) * i) + (cn.M(5.0f) * this.d);
+            if (this.a) {
+                f = 3.0f;
+            } else {
+                f = 4.0f;
+            }
+            float M2 = cn.M(f);
+            float M3 = M + cn.M(4.0f);
+            float f4 = 8.0f;
+            if (this.a) {
+                f2 = 7.0f;
+            } else {
+                f2 = 8.0f;
+            }
+            float M4 = cn.M(f2);
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, M2, M3, M4, paint2);
+            if (this.a) {
+                f3 = 11.0f;
+            } else {
+                f3 = 12.0f;
+            }
+            float M5 = cn.M(f3);
+            float M6 = M + cn.M(4.0f);
+            if (this.a) {
+                f4 = 7.0f;
+            }
+            canvas2.drawLine(M, M5, M6, cn.M(f4), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            this.d = (((float) j) / 500.0f) + this.d;
+            while (true) {
+                float f5 = this.d;
+                if (f5 > 1.0f) {
+                    this.d = f5 - 1.0f;
+                } else {
+                    a();
                     return;
                 }
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(14.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

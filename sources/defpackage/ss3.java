@@ -1,39 +1,48 @@
 package defpackage;
-public final class ss3 implements v79 {
-    public static final Object c = new Object();
-    public volatile v79 a;
-    public volatile Object b;
 
-    public static v79 a(v79 v79Var) {
-        if (v79Var instanceof ss3) {
-            return v79Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = v79Var;
-        return obj;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class ss3 implements Comparator {
+    public final byte a;
+    public final float[] b;
+
+    public ss3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
     @Override
-    public final Object mo8get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo8get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
+    public final int compare(Object obj, Object obj2) {
+        float f;
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
+            case 0:
+                ft3[] ft3VarArr = DictationAsr.a;
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 1:
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 2:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            case 3:
+                float f2 = fArr[num.intValue()];
+                float f3 = 0.0f;
+                if (f2 > 0.0f) {
+                    f = (float) Math.log(f2);
+                } else {
+                    f = 0.0f;
                 }
-            }
-            return obj;
+                float f4 = fArr[num2.intValue()];
+                if (f4 > 0.0f) {
+                    f3 = (float) Math.log(f4);
+                }
+                return Float.compare(f, f3);
+            case 4:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            default:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
         }
-        return obj2;
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
+public final class h3f implements y68 {
+    public static final h3f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class h3f {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
+    static {
+        xyb.w(ide.h(bde.class, new tbe(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

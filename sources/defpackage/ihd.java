@@ -1,48 +1,80 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class ihd implements Runnable {
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ihd implements dyc {
     public final byte a;
-    public final jhd b;
+    public final thd b;
 
-    public ihd(jhd jhdVar, byte b) {
+    public ihd(thd thdVar, byte b) {
         this.a = b;
-        this.b = jhdVar;
+        this.b = thdVar;
     }
 
     @Override
-    public final void run() {
-        bhd a;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        jhd jhdVar = this.b;
+        int i = 8;
+        thd thdVar = this.b;
         switch (b) {
             case 0:
-                if (jhdVar.w != 0) {
-                    jhdVar.i(false);
+                String str = (String) obj2;
+                thdVar.y0((TL_wallet.walletUserAddress) obj);
+                return;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (wallettransaction != null) {
+                    thdVar.i0 = wallettransaction.fee;
+                    thdVar.L0();
                     return;
                 }
                 return;
-            default:
-                int i = jhdVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    jhdVar.H = i2;
-                    if (i2 == 0) {
-                        if (jhdVar.I) {
-                            a = jhdVar.r;
-                        } else {
-                            View view = jhdVar.F;
-                            RectF rectF = yfd.e;
-                            WeakHashMap weakHashMap = cvc.a;
-                            a = yfd.a(vuc.a(view), view, view.getRootView());
-                        }
-                        jhdVar.k(a, false);
-                        return;
-                    }
+            case 2:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                thdVar.r = false;
+                if (TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    thdVar.finishFragment();
                     return;
                 }
+                thdVar.e = walletuseraddress;
+                if (walletuseraddress != null) {
+                    thdVar.h = walletuseraddress.address;
+                }
+                za zaVar = thdVar.a;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                }
+                thdVar.K0();
+                thdVar.A0();
+                bhd bhdVar = thdVar.w;
+                if (bhdVar != null) {
+                    bhdVar.a(thdVar.h, thdVar.f);
+                    return;
+                }
+                return;
+            case 3:
+                thdVar.k0 = (String) obj;
+                thdVar.l0 = ((Boolean) obj2).booleanValue();
+                thdVar.T.setText(thdVar.k0);
+                TextView textView = thdVar.T;
+                if (!TextUtils.isEmpty(thdVar.k0)) {
+                    i = 0;
+                }
+                textView.setVisibility(i);
+                thdVar.M0();
+                return;
+            default:
+                thdVar.k0 = (String) obj;
+                thdVar.l0 = ((Boolean) obj2).booleanValue();
+                thdVar.T.setText(thdVar.k0);
+                TextView textView2 = thdVar.T;
+                if (!TextUtils.isEmpty(thdVar.k0)) {
+                    i = 0;
+                }
+                textView2.setVisibility(i);
+                thdVar.M0();
                 return;
         }
     }

@@ -1,118 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
 import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class je extends de {
-    public static final int[] v1 = {16842932, 16842933};
-    public int l1;
-    public int m1;
-    public FrameLayout n1;
-    public View o1;
-    public View p1;
-    public DialogInterface.OnShowListener q1;
-    public DialogInterface.OnDismissListener r1;
-    public boolean s1;
-    public short t1;
-    public final c1 u1;
+public final class je implements mo0, we {
+    public final ef a;
 
-    public je(int i, k0c k0cVar, Context context) {
-        super(i, k0cVar, context);
-        this.s1 = false;
-        this.t1 = (short) 0;
-        this.u1 = new c1(this, (byte) 11);
-    }
-
-    public static Activity t(Context context) {
-        if (context instanceof Activity) {
-            return (Activity) context;
-        }
-        if (context instanceof ContextThemeWrapper) {
-            return t(((ContextThemeWrapper) context).getBaseContext());
-        }
-        return null;
+    public je(ef efVar) {
+        this.a = efVar;
     }
 
     @Override
-    public final void dismiss() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.je.dismiss():void");
-    }
-
-    @Override
-    public final boolean isShowing() {
-        if (u().indexOfChild(this.n1) != -1 && !this.s1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(long j) {
-        if (isShowing()) {
-            return;
-        }
-        this.t1 = (int) j;
-        show();
-    }
-
-    @Override
-    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
-        this.r1 = onDismissListener;
-    }
-
-    @Override
-    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
-        this.q1 = onShowListener;
-    }
-
-    @Override
-    public final void show() {
-        TypedValue typedValue = new TypedValue();
-        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, v1);
-        this.l1 = obtainStyledAttributes.getResourceId(0, -1);
-        this.m1 = obtainStyledAttributes.getResourceId(1, -1);
-        obtainStyledAttributes.recycle();
-        this.k0 = true;
-        View g = g(false);
-        this.o1 = g;
-        g.setClickable(true);
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.setOnClickListener(new k1(this, (byte) 8));
-        View view = new View(getContext());
-        this.p1 = view;
-        view.setBackgroundColor(p0c.p1(attributes.dimAmount, -16777216));
-        frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
-        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
-        this.n1 = frameLayout;
-        u().addView(this.n1);
-        FrameLayout frameLayout3 = this.n1;
-        WeakHashMap weakHashMap = cvc.a;
-        suc.c(frameLayout3);
-        uuc.i(this.n1, new fe(frameLayout2, (byte) 0));
-        this.n1.setVisibility(4);
-        long j = this.t1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        c1 c1Var = this.u1;
-        if (i == 0) {
-            c1Var.run();
+    public final int n(h8c h8cVar, boolean z) {
+        float f;
+        ef efVar = this.a;
+        df dfVar = efVar.j1;
+        if (dfVar != null) {
+            f = dfVar.h();
         } else {
-            bm.h3(c1Var, j);
+            f = efVar.R0;
         }
+        return or2.l(l8c.q1(efVar.E0, efVar.V0), or2.p(-16777216, (int) (f * 255.0f)));
     }
 
-    public final ViewGroup u() {
-        return (ViewGroup) t(getContext()).getWindow().getDecorView();
+    @Override
+    public final void y(ef efVar, int i) {
+        ef efVar2 = this.a;
+        DialogInterface.OnCancelListener onCancelListener = efVar2.N;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(efVar2);
+        }
+        efVar2.dismiss();
     }
 }

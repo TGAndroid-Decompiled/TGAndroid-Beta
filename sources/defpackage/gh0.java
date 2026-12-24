@@ -1,36 +1,43 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.ProfileActivity;
-public final class gh0 implements upc {
-    public final byte a;
-    public final Object b;
-
-    public gh0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.graphics.Canvas;
+import java.util.ArrayList;
+public final class gh0 extends ji0 {
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
     }
 
     @Override
-    public final Object run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((e) obj).getSimpleMenuOverlay();
-            case 1:
-                return ((u22) obj).m0();
-            case 2:
-                return Boolean.valueOf(((EditTextBoldCursor) obj).x());
-            case 3:
-                return ((uu5) obj).getCloseIntoObject();
-            case 4:
-                return Boolean.valueOf(((zw3) obj).x());
-            case 5:
-                return ((ProfileActivity) obj).getSimpleMenuOverlay();
-            default:
-                return ((y1a) obj).K;
+    public final void k(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh0.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 < this.q0) {
+                l(canvas, (xn1) arrayList.get(i2));
+                p(canvas, (xn1) arrayList.get(this.r0));
+                i = this.r0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            }
         }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
     }
 }

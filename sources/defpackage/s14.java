@@ -1,18 +1,8 @@
 package defpackage;
-public final class s14 extends qv8 {
-    @Override
-    public final void invalidate() {
-        if (op5.b(this)) {
-            return;
-        }
-        super.invalidate();
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (op5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+import android.media.metrics.MediaItemInfo;
+public abstract class s14 {
+    public static MediaItemInfo.Builder a() {
+        return new MediaItemInfo.Builder();
     }
 }

@@ -1,31 +1,73 @@
 package defpackage;
 
-import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-public final class e4d extends View {
-    public final byte a;
-    public final s4d b;
-
-    public e4d(s4d s4dVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = s4dVar;
+import android.view.WindowInsets;
+public abstract class e4d {
+    public static void a(WindowInsets windowInsets, View view) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
+        if (onApplyWindowInsetsListener != null) {
+            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        s4d s4dVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                s4dVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(24.0f)), 1073741824), 0);
-                setMeasuredDimension(size, bm.M(36.0f) + s4dVar.f0.getMeasuredHeight());
-                return;
-            default:
-                s4dVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), s4dVar.e.getMeasuredHeight());
-                return;
+    public static rqd b(View view, rqd rqdVar, Rect rect) {
+        WindowInsets g = rqdVar.g();
+        if (g != null) {
+            return rqd.h(view, view.computeSystemWindowInsets(g, rect));
         }
+        rect.setEmpty();
+        return rqdVar;
+    }
+
+    public static ColorStateList c(View view) {
+        return view.getBackgroundTintList();
+    }
+
+    public static PorterDuff.Mode d(View view) {
+        return view.getBackgroundTintMode();
+    }
+
+    public static float e(View view) {
+        return view.getElevation();
+    }
+
+    public static void f(View view, ColorStateList colorStateList) {
+        view.setBackgroundTintList(colorStateList);
+    }
+
+    public static void g(View view, PorterDuff.Mode mode) {
+        view.setBackgroundTintMode(mode);
+    }
+
+    public static void h(View view, float f) {
+        view.setElevation(f);
+    }
+
+    public static void i(View view, x78 x78Var) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
+        if (x78Var != null) {
+            onApplyWindowInsetsListener = new d4d(view, x78Var);
+        } else {
+            onApplyWindowInsetsListener = null;
+        }
+        if (Build.VERSION.SDK_INT < 30) {
+            view.setTag(2131296689, onApplyWindowInsetsListener);
+        }
+        if (view.getTag(2131296688) != null) {
+            return;
+        }
+        if (onApplyWindowInsetsListener != null) {
+            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
+        } else {
+            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
+        }
+    }
+
+    public static void j(View view) {
+        view.stopNestedScroll();
     }
 }

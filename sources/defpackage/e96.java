@@ -1,23 +1,18 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class e96 implements View.OnAttachStateChangeListener {
-    public final LaunchActivity a;
-
-    public e96(LaunchActivity launchActivity) {
-        this.a = launchActivity;
-    }
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class e96 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

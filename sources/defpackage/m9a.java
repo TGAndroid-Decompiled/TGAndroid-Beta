@@ -1,6 +1,8 @@
 package defpackage;
-public interface m9a {
-    void c(float f);
 
-    void g(float f);
+import java.util.ArrayList;
+public interface m9a {
+    void onRejoinRequested();
+
+    void onStreamChannels(ArrayList arrayList);
 }

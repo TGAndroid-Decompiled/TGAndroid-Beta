@@ -1,15 +1,5 @@
 package defpackage;
-public final class a2e {
-    static {
-        int i = gyd.a;
-        Class cls = zxd.a;
-        if (cls != null) {
-            try {
-                gyd gydVar = (gyd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        int i2 = gyd.a;
-    }
+public abstract class a2e {
+    private static boolean zzey = false;
+    protected int zzex;
 }

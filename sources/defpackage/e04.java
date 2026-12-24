@@ -1,35 +1,38 @@
 package defpackage;
 
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class e04 extends mye {
-    public final nk a;
-
-    public e04(nk nkVar) {
-        this.a = nkVar;
-    }
+public final class e04 extends dp9 {
+    public final d04[] a = new d04[4];
+    public final ArrayList b = new ArrayList();
 
     @Override
-    public final void a(Throwable th) {
-        ((i04) this.a.b).d(th);
-    }
-
-    @Override
-    public final void b(xcd xcdVar) {
-        nk nkVar = this.a;
-        nkVar.c = xcdVar;
-        nkVar.a = new vj2((xcd) nkVar.c, new bm2((byte) 19), ((i04) nkVar.b).h);
-        i04 i04Var = (i04) nkVar.b;
-        ArrayList arrayList = new ArrayList();
-        i04Var.a.writeLock().lock();
-        try {
-            i04Var.c = (byte) 1;
-            arrayList.addAll(i04Var.b);
-            i04Var.b.clear();
-            i04Var.a.writeLock().unlock();
-            i04Var.d.post(new g04(arrayList, i04Var.c, null));
-        } catch (Throwable th) {
-            i04Var.a.writeLock().unlock();
-            throw th;
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        d04[] d04VarArr = this.a;
+        d04 d04Var = d04VarArr[i];
+        if (d04Var != null) {
+            d04Var.c.removeCallbacks(d04Var.d);
+            if (d04Var.e) {
+                d04Var.e = false;
+                c04 c04Var = d04Var.b;
+                if (c04Var != null) {
+                    c04Var.a(d04Var.a, false);
+                }
+            }
+            d04Var.f = true;
         }
+        d04 d04Var2 = new d04(recyclerView, i, new c04(this, (byte) 0));
+        d04VarArr[i] = d04Var2;
+        return d04Var2;
+    }
+
+    public final float b(int i) {
+        d04 d04Var = this.a[i];
+        if (Build.VERSION.SDK_INT >= 31 && d04Var != null && !d04Var.isFinished()) {
+            return d04Var.getDistance();
+        }
+        return 0.0f;
     }
 }

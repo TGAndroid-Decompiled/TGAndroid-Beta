@@ -1,66 +1,24 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-public final class o04 extends f04 {
-    public final WeakReference a;
-    public final WeakReference b;
+import android.text.Editable;
+public final class o04 implements kyc {
+    public final t04 a;
+    public final int b;
+    public final int c;
 
-    public o04(TextView textView, p04 p04Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(p04Var);
+    public o04(t04 t04Var, int i, int i2) {
+        this.a = t04Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
-            for (InputFilter inputFilter2 : filters) {
-                if (inputFilter2 == inputFilter) {
-                    if (textView.isAttachedToWindow()) {
-                        CharSequence text = textView.getText();
-                        i04 a = i04.a();
-                        if (text == null) {
-                            length = 0;
-                        } else {
-                            a.getClass();
-                            length = text.length();
-                        }
-                        CharSequence e = a.e(0, length, text);
-                        if (text != e) {
-                            int selectionStart = Selection.getSelectionStart(e);
-                            int selectionEnd = Selection.getSelectionEnd(e);
-                            textView.setText(e);
-                            if (e instanceof Spannable) {
-                                Spannable spannable = (Spannable) e;
-                                if (selectionStart >= 0) {
-                                    if (selectionEnd >= 0) {
-                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                        return;
-                                    } else {
-                                        Selection.setSelection(spannable, selectionStart);
-                                        return;
-                                    }
-                                } else if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-            }
-        }
+    public final void a(Object obj) {
+        CharSequence charSequence = (CharSequence) obj;
+        t04 t04Var = this.a;
+        Editable text = t04Var.getText();
+        int i = this.b;
+        text.replace(i, this.c, charSequence);
+        t04Var.setSelection(i, charSequence.length() + i);
     }
 }

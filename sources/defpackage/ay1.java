@@ -1,53 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ay1 extends i02 {
-    public final Rect G;
-    public final ChatActivityEnterView H;
-
-    public ay1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.H = chatActivityEnterView;
-        this.G = new Rect();
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class ay1 {
+    public static void a(zyb zybVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            zybVar.a(view.getUniqueDrawingId());
+        } else {
+            zybVar.b = true;
+        }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable;
-        int i = ChatActivityEnterView.V7;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.k0()) {
-            if (chatActivityEnterView.p1 == null) {
-                Drawable mutate = getResources().getDrawable(2131231509).mutate();
-                chatActivityEnterView.p1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = bm.M(12.0f);
-            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.p1.draw(canvas);
-        } else if (chatActivityEnterView.b1) {
-            int measuredWidth2 = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            Rect rect = this.G;
-            rect.set(0, 0, measuredWidth2, measuredHeight2);
-            rect.inset(bm.M(7.5f), bm.M(7.5f));
-            if (getCurrentState() == g02.b) {
-                drawable = chatActivityEnterView.C4;
-            } else {
-                drawable = chatActivityEnterView.B4;
-            }
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else {
-            super.draw(canvas);
-        }
+    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static void j() {
+    }
+
+    public static RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static void l() {
+    }
+
+    public static RenderNode m() {
+        return new RenderNode("giftLens");
+    }
+
+    public static void n() {
+    }
+
+    public static RenderNode o() {
+        return new RenderNode("giftLensBackdrop");
+    }
+
+    public static void p() {
+    }
+
+    public static RenderNode q() {
+        return new RenderNode("debug");
+    }
+
+    public static RenderNode r() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static RenderNode s() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static RenderNode t() {
+        return new RenderNode("styleMorph");
     }
 }

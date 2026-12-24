@@ -1,23 +1,70 @@
 package defpackage;
-public final class dg4 implements Runnable {
-    public final gg4 a;
-    public final long b;
-    public final int c;
-    public final byte d;
-    public final String e;
-    public final boolean f;
 
-    public dg4(gg4 gg4Var, long j, int i, int i2, String str, int i3) {
-        this.a = gg4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class dg4 implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final bg4 c;
+    public final TextView[] d;
+    public final TLRPC.TL_factCheck e;
+
+    public dg4(int i, bg4 bg4Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
+        this.b = i;
+        this.c = bg4Var;
+        this.d = textViewArr;
+        this.e = tL_factCheck;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dg4.run():void");
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        if (!this.a) {
+            int length = editable.length();
+            boolean z = true;
+            int i3 = this.b;
+            if (length > i3) {
+                this.a = true;
+                editable.delete(i3, editable.length());
+                bg4 bg4Var = this.c;
+                cn.D3(bg4Var);
+                try {
+                    bg4Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                this.a = false;
+            }
+            TextView[] textViewArr = this.d;
+            if (textViewArr[0] != null) {
+                if (editable.length() <= 0 && this.e != null) {
+                    z = false;
+                }
+                TextView textView = textViewArr[0];
+                if (z) {
+                    i = 2131751277;
+                } else {
+                    i = 2131745882;
+                }
+                textView.setText(xo6.M0(i, null));
+                TextView textView2 = textViewArr[0];
+                if (z) {
+                    i2 = l8c.B5;
+                } else {
+                    i2 = l8c.k7;
+                }
+                textView2.setTextColor(l8c.v0(null, i2, false));
+            }
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

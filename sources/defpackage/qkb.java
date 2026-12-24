@@ -1,26 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public final class qkb implements View.OnClickListener {
-    public final byte a;
-    public final vkb b;
-
-    public qkb(vkb vkbVar, byte b) {
-        this.a = b;
-        this.b = vkbVar;
-    }
-
+import android.graphics.Canvas;
+public final class qkb extends wn1 {
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        vkb vkbVar = this.b;
-        switch (b) {
-            case 0:
-                vkbVar.V0();
-                return;
-            default:
-                vkbVar.Y0();
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(l8c.v0(null, l8c.X5, false));
         }
+        super.onDraw(canvas);
     }
 }

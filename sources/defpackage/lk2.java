@@ -1,48 +1,56 @@
 package defpackage;
+public final class lk2 implements xw6, k6b {
+    public final byte a;
+    public final mk2 b;
 
-import android.animation.Animator;
-public final class lk2 implements Animator.AnimatorListener {
-    public final mk2 a;
-    public final ok2 b;
-
-    public lk2(ok2 ok2Var, mk2 mk2Var) {
-        this.b = ok2Var;
-        this.a = mk2Var;
+    public lk2(mk2 mk2Var, byte b) {
+        this.a = b;
+        this.b = mk2Var;
     }
 
     @Override
-    public final void onAnimationRepeat(Animator animator) {
-        ok2 ok2Var = this.b;
-        mk2 mk2Var = this.a;
-        ok2Var.a(1.0f, mk2Var, true);
-        mk2Var.k = mk2Var.e;
-        mk2Var.l = mk2Var.f;
-        mk2Var.m = mk2Var.g;
-        mk2Var.a((mk2Var.j + 1) % mk2Var.i.length);
-        if (ok2Var.f) {
-            ok2Var.f = false;
-            animator.cancel();
-            animator.setDuration(1332L);
-            animator.start();
-            if (mk2Var.n) {
-                mk2Var.n = false;
+    public final boolean c(yw6 yw6Var, boolean z) {
+        qk2 qk2Var = this.b.d;
+        return qk2Var.p0(qk2Var.a.E(((Integer) yw6Var.getTag()).intValue()), !z, yw6Var);
+    }
+
+    @Override
+    public final void j(int i) {
+        byte b = this.a;
+        boolean z = true;
+        mk2 mk2Var = this.b;
+        switch (b) {
+            case 1:
+                qk2 qk2Var = mk2Var.d;
+                if (qk2Var.r != null) {
+                    int i2 = qk2Var.s1;
+                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
+                        z = false;
+                    }
+                    qk2Var.s1 = i;
+                    if (z) {
+                        kk2 I0 = qk2Var.I0();
+                        qk2Var.N0();
+                        qk2Var.L0(I0);
+                    }
+                    qk2Var.a.g(qk2Var.S0);
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                mk2Var.d.v1 = i + 1;
+                return;
         }
-        ok2Var.e += 1.0f;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
+    public final void o() {
+        byte b = this.a;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
+    private final void a() {
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    private final void b() {
     }
 }

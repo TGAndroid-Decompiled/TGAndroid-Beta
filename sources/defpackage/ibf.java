@@ -1,32 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ibf extends c4 {
-    public static final Parcelable.Creator<ibf> CREATOR = new t0f((byte) 26);
-    public final String a;
-    public final tvf b;
-    public final int c;
-    public final byte[] d;
+public final class ibf implements y68 {
+    public static final ibf a = new Object();
 
     static {
-        ArrayList arrayList = new ArrayList();
-        zif[] zifVarArr = (zif[]) arrayList.toArray(new zif[arrayList.size()]);
-    }
-
-    public ibf(java.lang.String r8, defpackage.tvf r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ibf.<init>(java.lang.String, tvf, int, byte[]):void");
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        vcf.c(parcel, 5, this.d);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,104 +1,34 @@
 package defpackage;
+public final class r0g extends h7g {
+    private static final r0g zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.Parcelable;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Matcher;
-public final class r0g extends yj9 {
-    public final p0a a;
-
-    public r0g(p0a p0aVar, Looper looper) {
-        super(looper);
-        this.a = p0aVar;
-        Looper.getMainLooper();
+    static {
+        r0g r0gVar = new r0g();
+        zzb = r0gVar;
+        h7g.e(r0g.class, r0gVar);
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        p0a p0aVar = this.a;
-        p0aVar.getClass();
-        if (message != null) {
-            Object obj = message.obj;
-            if (obj instanceof Intent) {
-                Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new i0e());
-                if (intent.hasExtra("google.messenger")) {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
-                    if (parcelableExtra instanceof m6e) {
-                        p0aVar.g = (m6e) parcelableExtra;
-                    }
-                    if (parcelableExtra instanceof Messenger) {
-                        p0aVar.f = (Messenger) parcelableExtra;
-                    }
-                }
-                Intent intent2 = (Intent) message.obj;
-                String action = intent2.getAction();
-                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
-                        return;
-                    }
-                    return;
-                }
-                String stringExtra = intent2.getStringExtra("registration_id");
-                if (stringExtra == null) {
-                    stringExtra = intent2.getStringExtra("unregistered");
-                }
-                if (stringExtra == null) {
-                    String stringExtra2 = intent2.getStringExtra("error");
-                    if (stringExtra2 == null) {
-                        Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
-                        return;
-                    }
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
-                    }
-                    if (stringExtra2.startsWith("|")) {
-                        String[] split = stringExtra2.split("\\|");
-                        if (split.length > 2 && Objects.equals(split[1], "ID")) {
-                            String str = split[2];
-                            String str2 = split[3];
-                            if (str2.startsWith(":")) {
-                                str2 = str2.substring(1);
-                            }
-                            p0aVar.b(str, intent2.putExtra("error", str2).getExtras());
-                            return;
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                        Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
-                        return;
+                        return zzb;
                     }
-                    nxa nxaVar = p0aVar.a;
-                    synchronized (nxaVar) {
-                        for (int i = 0; i < nxaVar.c; i++) {
-                            p0aVar.b((String) nxaVar.f(i), intent2.getExtras());
-                        }
-                    }
-                    return;
+                    return new g7g(zzb);
                 }
-                Matcher matcher = p0a.j.matcher(stringExtra);
-                if (!matcher.matches()) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
-                        return;
-                    }
-                    return;
-                }
-                String group = matcher.group(1);
-                String group2 = matcher.group(2);
-                if (group != null) {
-                    Bundle extras = intent2.getExtras();
-                    extras.putString("registration_id", group2);
-                    p0aVar.b(group, extras);
-                    return;
-                }
-                return;
+                return new r0g();
             }
+            return new e9g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        Log.w("Rpc", "Dropping invalid message");
+        return (byte) 1;
     }
 }

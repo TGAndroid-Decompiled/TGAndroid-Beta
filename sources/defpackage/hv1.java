@@ -1,238 +1,90 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.content.Context;
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-public final class hv1 implements dz2 {
-    public final TLRPC.TL_messageMediaPoll a;
-    public final TLRPC.PollAnswer b;
-    public final yd2 c;
-    public final jv1 d;
+public final class hv1 extends gj7 {
+    public final yx1 L;
 
-    public hv1(jv1 jv1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, yd2 yd2Var) {
-        this.d = jv1Var;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = yd2Var;
+    public hv1(yx1 yx1Var, Context context, yx1 yx1Var2, ko0 ko0Var, ji7 ji7Var, TLRPC.User user, TLRPC.Chat chat, int i, cj7 cj7Var, int i2, boolean z) {
+        super(context, yx1Var2, ko0Var, ji7Var, user, chat, i, cj7Var, i2, z);
+        this.L = yx1Var;
     }
 
     @Override
-    public final boolean B() {
-        return false;
-    }
-
-    @Override
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final g16 I(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final void N() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        pia sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        yd2 yd2Var = this.c;
-        sendMessagesHelper.v0(yd2Var.getMessageObject(), arrayList, null);
-        yd2Var.Z(true);
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        zv1 zv1Var = this.d.a;
-        if (inputStickerSet != null && zv1Var.getParentActivity() != null) {
-            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-            tL_inputStickerSetID.id = inputStickerSet.id;
-            ngb ngbVar = new ngb(zv1Var.getParentActivity(), zv1Var, tL_inputStickerSetID, null, zv1Var.b0, zv1Var.Ia);
-            boolean V7 = zv1Var.V7();
-            ngbVar.g0 = V7;
-            ngbVar.h = V7;
-            ngbVar.Y1 = z;
-            zv1Var.showDialog(ngbVar);
+    public final void b() {
+        fi7 fi7Var;
+        nx1 nx1Var;
+        yx1 yx1Var = this.L;
+        nx1 nx1Var2 = yx1Var.H5;
+        if (nx1Var2 != null && (fi7Var = nx1Var2.a) != null && ((nx1Var = yx1Var.B5.d) == null || nx1Var.a == null || fi7Var.i1() == yx1Var.B5.d.a.i1())) {
+            return;
         }
+        yx1Var.H5 = yx1Var.B5.d;
     }
 
     @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return this.d.a.m6;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.d.a.h4 == 1) {
-            return true;
+    public final void c(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        hi7 hi7Var;
+        int i2 = 0;
+        a(false);
+        yx1 yx1Var = this.L;
+        ji7 ji7Var = yx1Var.B5;
+        if (ji7Var != null) {
+            if (!z) {
+                yx1Var.I5 = true;
+            }
+            hi7 hi7Var2 = ji7Var.b;
+            if (hi7Var2 != null) {
+                int size = hi7Var2.e.size();
+                i = 0;
+                z2 = false;
+                for (int i3 = 0; i3 < size; i3++) {
+                    fi7 fi7Var = (fi7) yx1Var.B5.b.e.get(i3);
+                    if (fi7Var.O4()) {
+                        i = 3;
+                    } else if (fi7Var.e4()) {
+                        if (i != 2) {
+                            if (fi7Var.k4()) {
+                                i = 2;
+                            } else {
+                                i = 1;
+                            }
+                        }
+                    } else if (fi7Var.L3()) {
+                        z2 = true;
+                    }
+                    yx1Var.s6[0].put(fi7Var.i1(), fi7Var);
+                }
+            } else {
+                i = 0;
+                z2 = false;
+            }
+            Bundle k = rl4.k(3, "onlySelect", "dialogsType", true);
+            k.putBoolean("quote", !z);
+            if (!z && (hi7Var = yx1Var.B5.a) != null && !hi7Var.e.isEmpty() && yx1Var.B5.d == null) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            k.putBoolean("reply_to", z3);
+            if (z3) {
+                yx1Var.db(k, (fi7) yx1Var.B5.a.e.get(0));
+            }
+            k.putInt("hasPoll", i);
+            k.putBoolean("hasInvoice", z2);
+            hi7 hi7Var3 = yx1Var.B5.b;
+            if (hi7Var3 != null) {
+                i2 = hi7Var3.e.size();
+            }
+            k.putInt("messagesCount", i2);
+            k.putBoolean("canSelectTopics", true);
+            gq3 gq3Var = new gq3(k);
+            gq3Var.H2 = yx1Var;
+            yx1Var.presentFragment(gq3Var);
         }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final boolean k(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean o() {
-        return false;
-    }
-
-    @Override
-    public final void q() {
-        pia sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        yd2 yd2Var = this.c;
-        sendMessagesHelper.v0(yd2Var.getMessageObject(), null, null);
-        yd2Var.Z(true);
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final fc7 y() {
-        return this.c.getMessageObject();
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void P() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(iia iiaVar) {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void m(String str) {
-    }
-
-    @Override
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void s(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void w(String str) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
-    }
-
-    @Override
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

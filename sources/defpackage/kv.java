@@ -1,16 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
+import android.content.DialogInterface;
 import org.telegram.ui.o;
-public final class kv extends View {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.t1);
+public final class kv implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final o b;
+
+    public kv(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(4.0f) + 1);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                oVar.o0 = null;
+                return;
+            default:
+                oVar.c.e(true);
+                return;
+        }
     }
 }

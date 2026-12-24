@@ -1,4 +1,5 @@
 package defpackage;
-public interface z0e {
-    int zza();
+
+import android.os.IInterface;
+public interface z0e extends IInterface {
 }

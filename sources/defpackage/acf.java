@@ -1,15 +1,12 @@
 package defpackage;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class acf {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+import java.io.IOException;
+public final class acf extends IOException {
+    public acf(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.acf.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    }
+
+    public acf(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

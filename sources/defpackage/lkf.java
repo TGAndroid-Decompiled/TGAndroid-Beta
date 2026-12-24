@@ -1,13 +1,25 @@
 package defpackage;
-
-import sun.misc.Unsafe;
-public abstract class lkf {
-    public static boolean a(Unsafe unsafe, g3e g3eVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(g3eVar, j, obj, obj2)) {
-            if (unsafe.getObject(g3eVar, j) != obj && unsafe.getObject(g3eVar, j) != obj) {
-                return false;
+public final class lkf extends njf {
+    @Override
+    public final void a(bgf bgfVar, bgf bgfVar2, long j) {
+        yhf yhfVar = (yhf) wsf.l(bgfVar, j);
+        yhf yhfVar2 = (yhf) wsf.l(bgfVar2, j);
+        int size = yhfVar.size();
+        int size2 = yhfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!yhfVar.zza()) {
+                yhfVar = yhfVar.zza(size2 + size);
             }
+            yhfVar.addAll(yhfVar2);
         }
-        return true;
+        if (size > 0) {
+            yhfVar2 = yhfVar;
+        }
+        wsf.d(j, bgfVar, yhfVar2);
+    }
+
+    @Override
+    public final void b(long j, Object obj) {
+        ((yhf) wsf.l(obj, j)).zzb();
     }
 }

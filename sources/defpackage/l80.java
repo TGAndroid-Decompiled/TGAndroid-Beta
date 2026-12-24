@@ -1,63 +1,29 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class l80 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final Object f;
-
-    public l80(int i, int i2, long j, en7 en7Var, ArrayList arrayList) {
-        this.a = (byte) 5;
-        this.b = en7Var;
-        this.d = j;
-        this.f = arrayList;
-        this.c = i;
-        this.e = i2;
-    }
+public final class l80 implements y68 {
+    public static final l80 a = new Object();
+    public static final jj4 b = jj4.c("pid");
+    public static final jj4 c = jj4.c("processName");
+    public static final jj4 d = jj4.c("reasonCode");
+    public static final jj4 e = jj4.c("importance");
+    public static final jj4 f = jj4.c("pss");
+    public static final jj4 g = jj4.c("rss");
+    public static final jj4 h = jj4.c("timestamp");
+    public static final jj4 i = jj4.c("traceFile");
+    public static final jj4 j = jj4.c("buildIdMappingForArch");
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l80.run():void");
-    }
-
-    public l80(k5 k5Var, TLObject tLObject, int i, long j, int i2, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.f = tLObject;
-        this.c = i;
-        this.d = j;
-        this.e = i2;
-    }
-
-    public l80(yf6 yf6Var, int i, float[] fArr, int i2, long j) {
-        this.a = (byte) 2;
-        this.b = yf6Var;
-        this.c = i;
-        this.f = fArr;
-        this.e = i2;
-        this.d = j;
-    }
-
-    public l80(uz6 uz6Var, ArrayList arrayList, int i, int i2, long j) {
-        this.a = (byte) 3;
-        this.b = uz6Var;
-        this.f = arrayList;
-        this.c = i;
-        this.e = i2;
-        this.d = j;
-    }
-
-    public l80(en7 en7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
-        this.a = (byte) 4;
-        this.b = en7Var;
-        this.c = i;
-        this.f = tL_forumTopic;
-        this.d = j;
-        this.e = i2;
+    public final void a(Object obj, Object obj2) {
+        a43 a43Var = (a43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.e(b, ((za0) a43Var).a);
+        za0 za0Var = (za0) a43Var;
+        z68Var.a(c, za0Var.b);
+        z68Var.e(d, za0Var.c);
+        z68Var.e(e, za0Var.d);
+        z68Var.g(f, za0Var.e);
+        z68Var.g(g, za0Var.f);
+        z68Var.g(h, za0Var.g);
+        z68Var.a(i, za0Var.h);
+        z68Var.a(j, za0Var.i);
     }
 }

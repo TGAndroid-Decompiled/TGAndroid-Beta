@@ -1,118 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public class u31 extends View {
-    public final Paint a;
-    public long b;
-    public int c;
-    public String d;
-    public int e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public int n;
-    public float r;
-    public final TextPaint s;
-    public long w;
-    public final RectF x;
+import java.util.Arrays;
+import java.util.List;
+public final class u31 extends v31 {
+    public static final List c = Arrays.asList(new u31((byte) 2), new u31((byte) 3), new u31((byte) 4), new u31((byte) 1), new u31((byte) 0));
+    public final byte b;
 
-    public u31(Context context, k0c k0cVar) {
-        super(context);
-        this.r = 1.0f;
-        this.x = new RectF();
-        TextPaint textPaint = new TextPaint(1);
-        this.s = textPaint;
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint.setTypeface(bm.r1("fonts/num.otf"));
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(p0c.u0(p0c.qj, k0cVar));
+    public u31(byte b) {
+        this.b = b;
+    }
+
+    public static u31 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (u31) list.get(i);
+        }
+        ff5.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        long j;
-        int i;
-        String valueOf;
-        super.onDraw(canvas);
-        if (this.b > 0) {
-            i = (int) Math.ceil(((float) j) / 1000.0f);
-        } else {
-            i = 0;
-        }
-        RectF rectF = this.x;
-        rectF.set(bm.M(1.0f), bm.M(1.0f), getMeasuredWidth() - bm.M(1.0f), getMeasuredHeight() - bm.M(1.0f));
-        int i2 = this.c;
-        TextPaint textPaint = this.s;
-        if (i2 != i) {
-            this.c = i;
-            this.d = String.valueOf(Math.max(0, i));
-            StaticLayout staticLayout = this.f;
-            if (staticLayout != null) {
-                this.h = staticLayout;
-                this.r = 0.0f;
-                this.n = this.e;
-            }
-            this.e = (int) Math.ceil(textPaint.measureText(valueOf));
-            this.f = new StaticLayout(this.d, textPaint, Integer.MAX_VALUE, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        float f = this.r;
-        if (f < 1.0f) {
-            float f2 = f + 0.10666667f;
-            this.r = f2;
-            if (f2 > 1.0f) {
-                this.r = 1.0f;
-            } else {
-                invalidate();
-            }
-        }
-        int alpha = textPaint.getAlpha();
-        if (this.h != null) {
-            float f3 = this.r;
-            if (f3 < 1.0f) {
-                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
-                canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((bm.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - bm.M(0.5f));
-                this.h.draw(canvas);
-                textPaint.setAlpha(alpha);
-                canvas.restore();
-            }
-        }
-        if (this.f != null) {
-            float f4 = this.r;
-            if (f4 != 1.0f) {
-                textPaint.setAlpha((int) (alpha * f4));
-            }
-            canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), j47.z(1.0f, this.r, bm.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - bm.M(0.5f));
-            this.f.draw(canvas);
-            if (this.r != 1.0f) {
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        }
-        canvas.drawArc(rectF, -90.0f, (((float) Math.max(0L, this.b)) / 5000.0f) * (-360.0f), false, this.a);
-        if (this.w != 0) {
-            long currentTimeMillis = System.currentTimeMillis();
-            this.b -= currentTimeMillis - this.w;
-            this.w = currentTimeMillis;
-        } else {
-            this.w = System.currentTimeMillis();
-        }
-        invalidate();
+    public final float a() {
+        return 1.0f;
     }
 
-    public void setColor(int i) {
-        this.s.setColor(i);
-        this.a.setColor(i);
+    @Override
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232268;
+            case 2:
+                return 2131232551;
+            case 3:
+                return 2131232556;
+            default:
+                return 2131232558;
+        }
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
+            }
+            return "brush";
+        }
+        return "shape";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232269;
+            case 2:
+                return 2131232552;
+            case 3:
+                return 2131232557;
+            default:
+                return 2131232559;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return xo6.M0(2131747238, null);
+            case 1:
+                return xo6.M0(2131747236, null);
+            case 2:
+                return xo6.M0(2131747235, null);
+            case 3:
+                return xo6.M0(2131747224, null);
+            default:
+                return xo6.M0(2131747223, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

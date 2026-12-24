@@ -1,16 +1,21 @@
 package defpackage;
-public interface yde {
-    Object a();
 
-    void b(Object obj);
+import java.io.Serializable;
+public enum yde {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(v5e.class, v5e.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
-
-    void d(b2e b2eVar, b2e b2eVar2);
-
-    int e(b2e b2eVar);
-
-    boolean f(b2e b2eVar, b2e b2eVar2);
-
-    boolean g(Object obj);
+    yde(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

@@ -1,16 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class iva extends c4 {
-    public static final Parcelable.Creator<iva> CREATOR = new ynd((byte) 22);
-    public ArrayList a;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class iva extends e {
+    @Override
+    public final Context getContext() {
+        return cn.X(LaunchActivity.O1);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.n(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = cn.X(a.b);
+        if (X == null) {
+            return LaunchActivity.O1;
+        }
+        return X;
     }
 }

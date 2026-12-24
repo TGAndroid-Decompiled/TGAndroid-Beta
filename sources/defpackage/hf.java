@@ -1,32 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class hf implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
+public final class hf extends AnimatorListenerAdapter {
     public final byte a;
-    public final int b;
-    public final TLRPC.Updates c;
+    public final lf b;
 
-    public hf(int i, TLRPC.Updates updates, byte b) {
+    public hf(lf lfVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = updates;
+        this.b = lfVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        int i = this.b;
+        lf lfVar = this.b;
         switch (b) {
             case 0:
-                pk7.u1(i).b4(updates, false);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
+                DialogInterface.OnShowListener onShowListener = lfVar.t1;
+                if (onShowListener != null) {
+                    onShowListener.onShow(lfVar);
+                    return;
+                }
                 return;
             default:
-                pk7.u1(i).b4(updates, false);
+                lfVar.u().removeView(lfVar.q1);
+                DialogInterface.OnDismissListener onDismissListener = lfVar.u1;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(lfVar);
+                    return;
+                }
                 return;
         }
     }

@@ -1,42 +1,30 @@
 package defpackage;
+public final class mi3 extends qc4 {
+    public static final mi3 d;
+    public r23 c;
 
-import android.app.Dialog;
-import android.view.View;
-public final class mi3 extends r1f {
-    public final byte a = 1;
-    public final et4 b;
-
-    public mi3(ni3 ni3Var, mi3 mi3Var) {
-        this.b = ni3Var;
+    static {
+        int i = i4c.c;
+        int i2 = i4c.d;
+        long j = i4c.e;
+        String str = i4c.a;
+        ?? n23Var = new n23();
+        n23Var.c = new r23(i, j, str, i2);
+        d = n23Var;
     }
 
     @Override
-    public final View b(int i) {
-        byte b = this.a;
-        et4 et4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((ni3) et4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + et4Var + " does not have a view");
-        }
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
     }
 
     @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((ni3) this.b).A0;
-            default:
-                return false;
-        }
+    public final void d(k23 k23Var, Runnable runnable) {
+        this.c.b(runnable, false);
     }
 
-    public mi3(et4 et4Var) {
-        this.b = et4Var;
+    @Override
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

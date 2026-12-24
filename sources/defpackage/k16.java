@@ -1,51 +1,77 @@
 package defpackage;
+public final class k16 extends n16 {
+    public final byte d;
+    public final l16 e;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-public final class k16 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final m16 b;
-
-    public k16(m16 m16Var) {
-        this.b = m16Var;
+    public k16(l16 l16Var, byte b) {
+        this.d = b;
+        this.e = l16Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        cj9 W;
-        if (this.a) {
-            m16 m16Var = this.b;
-            View m = m16Var.m(motionEvent);
-            j16 j16Var = m16Var.y;
-            if (m != null && (W = m16Var.I.W(m)) != null) {
-                RecyclerView recyclerView = m16Var.I;
-                int f = j16Var.f(recyclerView, W);
-                WeakHashMap weakHashMap = cvc.a;
-                if ((j16Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                    int pointerId = motionEvent.getPointerId(0);
-                    int i = m16Var.x;
-                    if (pointerId == i) {
-                        int findPointerIndex = motionEvent.findPointerIndex(i);
-                        float x = motionEvent.getX(findPointerIndex);
-                        float y = motionEvent.getY(findPointerIndex);
-                        m16Var.d = x;
-                        m16Var.e = y;
-                        m16Var.r = 0.0f;
-                        m16Var.n = 0.0f;
-                        if (j16Var.l()) {
-                            m16Var.q(W, 2);
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        l16 l16Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof u68) {
+                    u68 u68Var = (u68) obj;
+                    if (u68Var.a() > 0) {
+                        if (((fr9) l16Var).e.b(u68Var.a) == u68Var.a()) {
+                            return true;
                         }
                     }
                 }
-            }
+                return false;
+            default:
+                return ((fr9) l16Var).contains(obj);
+        }
+    }
+
+    @Override
+    public final int g(int i, Object[] objArr) {
+        return c().g(i, objArr);
+    }
+
+    @Override
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final fvc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override
+    public final b16 r() {
+        return new b26(this);
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.d;
+        l16 l16Var = this.e;
+        switch (b) {
+            case 0:
+                return l16Var.o().size();
+            default:
+                return ((fr9) l16Var).e.c;
         }
     }
 }

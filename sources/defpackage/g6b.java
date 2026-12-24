@@ -1,40 +1,51 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class g6b implements View.OnClickListener {
-    public final byte a;
-    public final k6b b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class g6b extends FrameLayout {
+    public final f6b a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final i6b e;
 
-    public g6b(k6b k6bVar, byte b) {
-        this.a = b;
-        this.b = k6bVar;
+    public g6b(i6b i6bVar, Context context) {
+        super(context);
+        this.e = i6bVar;
+        setVisibility(4);
+        f6b f6bVar = new f6b(i6bVar, context, (byte) 1);
+        this.a = f6bVar;
+        addView(f6bVar, new FrameLayout.LayoutParams(0, 0, 51));
+    }
+
+    public final void a() {
+        i6b i6bVar = this.e;
+        f6b f6bVar = i6bVar.P;
+        if (f6bVar == null) {
+            return;
+        }
+        setTranslationX((f6bVar.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((i6bVar.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        int i;
+        f6b f6bVar;
+        int i2 = 4;
+        if (this.d && (f6bVar = this.e.P) != null) {
+            i = f6bVar.getVisibility();
+        } else {
+            i = 4;
+        }
+        if (i == 0) {
+            i2 = 0;
+        }
+        setVisibility(i2);
     }
 
     @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        k6b k6bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = k6bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (k6bVar.Q.getVisibility() == 0 && (onClickListener = k6bVar.b0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

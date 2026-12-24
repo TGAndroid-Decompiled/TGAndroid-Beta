@@ -1,88 +1,78 @@
 package defpackage;
+public final class ska extends d6 {
+    public final t7 a;
+    public final long b;
+    public final tka c;
 
-import java.util.Map;
-public final class ska {
-    public static final rka Companion = new Object();
-    public static final l96[] d = {null, null, r6f.a(new gr8())};
-    public final wka a;
-    public final m4c b;
-    public final Map c;
+    public ska(tka tkaVar, t7 t7Var, long j) {
+        this.c = tkaVar;
+        this.a = t7Var;
+        this.b = j;
+    }
 
-    public ska(int i, wka wkaVar, m4c m4cVar, Map map) {
-        if (1 == (i & 1)) {
-            this.a = wkaVar;
-            if ((i & 2) == 0) {
-                this.b = null;
-            } else {
-                this.b = m4cVar;
+    @Override
+    public final void b(int i) {
+        boolean w;
+        c8 c8Var;
+        c8 c8Var2;
+        tka tkaVar = this.c;
+        pgb pgbVar = tkaVar.S1;
+        if (i == 1) {
+            g76 g76Var = tkaVar.X1;
+            if (g76Var != null) {
+                g76Var.v();
             }
-            if ((i & 4) == 0) {
-                this.c = null;
-                return;
+            g76 I = g76.I(tkaVar.c, tkaVar.K0, this.a);
+            tkaVar.X1 = I;
+            long e = hwc.h(tkaVar.a).e();
+            long j = this.b;
+            if (j == e) {
+                w = true;
+            } else if (j >= 0) {
+                w = false;
             } else {
-                this.c = map;
-                return;
+                w = hh2.w(5, pq7.v1(tkaVar.a).N0(Long.valueOf(-j)));
             }
+            c8 c8Var3 = new c8(0, I.d, I.e, false, false);
+            I.c(c8Var3);
+            I.k();
+            c8 g = I.g();
+            g.setText(xo6.M0(2131750074, null));
+            c8 g2 = I.g();
+            g2.setText(xo6.M0(2131750078, null));
+            c8 g3 = I.g();
+            g3.setText(xo6.M0(2131750073, null));
+            c8 g4 = I.g();
+            g4.setText(xo6.M0(2131750075, null));
+            if (w) {
+                I.k();
+                c8 g5 = I.g();
+                g5.setText(xo6.M0(2131750080, null));
+                c8 g6 = I.g();
+                g6.setText(xo6.M0(2131750079, null));
+                c8Var2 = g6;
+                c8Var = g5;
+            } else {
+                c8Var = null;
+                c8Var2 = null;
+            }
+            rka rkaVar = new rka(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
+            rkaVar.run();
+            c8Var3.setOnClickListener(new s69(this, rkaVar, (byte) 11));
+            sb9.l(g, pgbVar, rkaVar, 1);
+            sb9.l(g2, pgbVar, rkaVar, 2);
+            sb9.l(g3, pgbVar, rkaVar, 4);
+            sb9.l(g4, pgbVar, rkaVar, 8);
+            if (w) {
+                sb9.l(c8Var, pgbVar, rkaVar, 256);
+                sb9.l(c8Var2, pgbVar, rkaVar, 512);
+            }
+            I.q0 = true;
+            I.Q = false;
+            I.s = (short) 0;
+            I.c0();
+        } else if (i == -1) {
+            tkaVar.dismiss();
         }
-        qaf.a(i, 1, qka.a.d());
-        throw null;
-    }
-
-    public static ska a(ska skaVar, wka wkaVar, m4c m4cVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            wkaVar = skaVar.a;
-        }
-        if ((i & 2) != 0) {
-            m4cVar = skaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = skaVar.c;
-        }
-        skaVar.getClass();
-        wkaVar.getClass();
-        return new ska(wkaVar, m4cVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ska)) {
-            return false;
-        }
-        ska skaVar = (ska) obj;
-        if (ry5.a(this.a, skaVar.a) && ry5.a(this.b, skaVar.b) && ry5.a(this.c, skaVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
-        int i = 0;
-        m4c m4cVar = this.b;
-        if (m4cVar == null) {
-            hashCode = 0;
-        } else {
-            hashCode = m4cVar.hashCode();
-        }
-        int i2 = (hashCode2 + hashCode) * 31;
-        Map map = this.c;
-        if (map != null) {
-            i = map.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public ska(wka wkaVar, m4c m4cVar, Map map) {
-        wkaVar.getClass();
-        this.a = wkaVar;
-        this.b = m4cVar;
-        this.c = map;
     }
 }

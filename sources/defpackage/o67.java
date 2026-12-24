@@ -1,156 +1,79 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.webrtc.MediaSource;
-import org.webrtc.MediaStream;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-public final class o67 implements z67, cw2, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, xfc, rs5, CallAudioDevice.SamplesCallback {
-    public final byte a;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class o67 {
+    public static final o67 d = new o67(new b73((byte) 22, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
-    public static void b(Object obj) {
-        throw new AssertionError(obj);
+    static {
+        String str = ayc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    @Override
-    public final boolean a(int i, int i2, int i3, int i4, int i5) {
-        if (i2 != 67 || i3 != 79 || i4 != 77 || (i5 != 77 && i != 2)) {
-            if (i2 == 77 && i3 == 76 && i4 == 76) {
-                if (i5 == 84 || i == 2) {
-                    return true;
-                }
-                return false;
-            }
+    public o67(b73 b73Var) {
+        this.a = (Uri) b73Var.b;
+        this.b = (String) b73Var.c;
+        this.c = (Bundle) b73Var.d;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof o67)) {
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        br8 br8Var = (br8) obj;
-        switch (this.a) {
-            case 1:
-                br8Var.a0();
-                return;
-            case 2:
-            case 5:
-            case 7:
-            case 11:
-            default:
-                br8Var.stop();
-                return;
-            case 3:
-                br8Var.E();
-                return;
-            case 4:
-                br8Var.a();
-                return;
-            case 6:
-                br8Var.t();
-                return;
-            case 8:
-                br8Var.c();
-                return;
-            case 9:
-                br8Var.L0();
-                return;
-            case 10:
-                br8Var.S();
-                return;
-            case 12:
-                br8Var.K0();
-                return;
-            case 13:
-                br8Var.J0();
-                return;
+        o67 o67Var = (o67) obj;
+        if (Objects.equals(this.a, o67Var.a) && Objects.equals(this.b, o67Var.b)) {
+            if (this.c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (o67Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override
-    public final Object apply(Object obj) {
-        jn7 jn7Var = (jn7) obj;
-        jn7Var.getClass();
-        t79 t79Var = l79.a;
-        t79Var.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            t79Var.b(jn7Var, byteArrayOutputStream);
-        } catch (IOException unused) {
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
+            hashCode = 0;
+        } else {
+            hashCode = uri.hashCode();
         }
-        return byteArrayOutputStream.toByteArray();
-    }
-
-    @Override
-    public final Object call(long j) {
-        switch (this.a) {
-            case 16:
-                return MediaSource.c(j);
-            case 17:
-                return MediaStream.h(j);
-            case 18:
-                return MediaStreamTrack.c(j);
-            case 19:
-                return MediaStreamTrack.d(j);
-            case 20:
-                return MediaStreamTrack.b(j);
-            default:
-                return MediaStreamTrack.a(j);
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str.hashCode();
         }
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 22:
-                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
         }
-    }
-
-    @Override
-    public final Object m(i57 i57Var, g47 g47Var, int i) {
-        switch (this.a) {
-            case 0:
-                i57Var.getClass();
-                throw new ClassCastException();
-            case 2:
-                i57Var.getClass();
-                throw new ClassCastException();
-            case 5:
-                i57Var.getClass();
-                throw new ClassCastException();
-            case 7:
-                i57Var.getClass();
-                throw new ClassCastException();
-            default:
-                eyf eyfVar = i57Var.e;
-                i57Var.q(g47Var);
-                eyfVar.getClass();
-                return v1f.c(new mla(-6));
-        }
-    }
-
-    @Override
-    public final void onSamples(byte[] bArr, int i, int i2) {
-        NativeInstance.b(i, i2, bArr);
-    }
-
-    public o67(byte b) {
-        this.a = b;
+        return i3 + i;
     }
 }

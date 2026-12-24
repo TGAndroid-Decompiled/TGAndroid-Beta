@@ -1,31 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class gf8 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.PasscodeActivity;
+public final class gf8 implements Runnable {
     public final byte a;
-    public final vg8 b;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public gf8(vg8 vg8Var, byte b) {
+    public gf8(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = vg8Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        vg8 vg8Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                vg8Var.i2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vg8Var.invalidate();
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vg8Var.U2 = floatValue;
-                vg8Var.S2.setTransitionProgress(floatValue);
+                passcodeActivity.getMediaDataController().p();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    dj6 dj6Var = passcodeActivity.Y;
+                    if (dj6Var != null) {
+                        cn.g3(dj6Var);
+                        passcodeActivity.Y = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                j38.e().k(53, new Object[0]);
                 return;
             default:
-                vg8Var.x0(valueAnimator);
+                passcodeActivity.x.e(true, z);
+                cn.r(passcodeActivity.X);
                 return;
         }
     }

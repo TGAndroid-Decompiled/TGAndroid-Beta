@@ -1,131 +1,76 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ip2 implements a03, Serializable {
-    public final a03 a;
-    public final yz2 b;
+import android.util.Pair;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.regex.Pattern;
+public abstract class ip2 {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final String[] b = {"", "A", "B", "C"};
+    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
+    public static final byte[] d = {-75, 0, -112, 0, 1};
 
-    public ip2(yz2 yz2Var, a03 a03Var) {
-        a03Var.getClass();
-        this.a = a03Var;
-        this.b = yz2Var;
+    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        char c2;
+        String str = b[i];
+        Integer valueOf = Integer.valueOf(i2);
+        Integer valueOf2 = Integer.valueOf(i3);
+        if (z) {
+            c2 = 'H';
+        } else {
+            c2 = 'L';
+        }
+        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
+        String str2 = ayc.a;
+        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
+        int length = iArr.length;
+        while (length > 0 && iArr[length - 1] == 0) {
+            length--;
+        }
+        for (int i5 = 0; i5 < length; i5++) {
+            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
+        }
+        return sb.toString();
     }
 
-    public final boolean equals(Object obj) {
+    public static byte[] b(java.nio.ByteBuffer r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.b(java.nio.ByteBuffer):byte[]");
+    }
+
+    public static Pair c(ix4 ix4Var) {
         boolean z;
-        if (this != obj) {
-            if (obj instanceof ip2) {
-                ip2 ip2Var = (ip2) obj;
-                int i = 2;
-                ip2 ip2Var2 = ip2Var;
-                int i2 = 2;
-                while (true) {
-                    a03 a03Var = ip2Var2.a;
-                    if (a03Var instanceof ip2) {
-                        ip2Var2 = (ip2) a03Var;
-                    } else {
-                        ip2Var2 = null;
-                    }
-                    if (ip2Var2 == null) {
-                        break;
-                    }
-                    i2++;
-                }
-                ip2 ip2Var3 = this;
-                while (true) {
-                    a03 a03Var2 = ip2Var3.a;
-                    if (a03Var2 instanceof ip2) {
-                        ip2Var3 = (ip2) a03Var2;
-                    } else {
-                        ip2Var3 = null;
-                    }
-                    if (ip2Var3 == null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (i2 == i) {
-                    while (true) {
-                        yz2 yz2Var = this.b;
-                        if (!ry5.a(ip2Var.get(yz2Var.getKey()), yz2Var)) {
-                            z = false;
-                            break;
-                        }
-                        a03 a03Var3 = this.a;
-                        if (a03Var3 instanceof ip2) {
-                            this = (ip2) a03Var3;
-                        } else {
-                            a03Var3.getClass();
-                            yz2 yz2Var2 = (yz2) a03Var3;
-                            z = ry5.a(ip2Var.get(yz2Var2.getKey()), yz2Var2);
-                            break;
+        hp2 e = e(ix4Var);
+        if (e != null && (z = e.c)) {
+            alf.q(z);
+            Integer valueOf = Integer.valueOf(e.a);
+            alf.q(z);
+            return new Pair(valueOf, Integer.valueOf(e.b));
+        }
+        return null;
+    }
+
+    public static defpackage.hp2 d(java.lang.String r12, java.lang.String[] r13, defpackage.tq2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.d(java.lang.String, java.lang.String[], tq2):hp2");
+    }
+
+    public static defpackage.hp2 e(defpackage.ix4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.e(ix4):hp2");
+    }
+
+    public static boolean f(ix4 ix4Var) {
+        if (Objects.equals(ix4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : ix4Var.w) {
+                int length = bArr.length;
+                byte[] bArr2 = d;
+                if (length >= bArr2.length) {
+                    for (int i = 0; i < bArr2.length; i++) {
+                        if (bArr[i] == bArr2[i]) {
                         }
                     }
-                    if (z) {
-                        return true;
-                    }
+                    return true;
                 }
             }
-            return false;
         }
-        return true;
-    }
-
-    @Override
-    public final Object fold(Object obj, ow4 ow4Var) {
-        return ow4Var.invoke(this.a.fold(obj, ow4Var), this.b);
-    }
-
-    @Override
-    public final yz2 get(zz2 zz2Var) {
-        zz2Var.getClass();
-        while (true) {
-            yz2 yz2Var = this.b.get(zz2Var);
-            if (yz2Var != null) {
-                return yz2Var;
-            }
-            a03 a03Var = this.a;
-            if (a03Var instanceof ip2) {
-                this = (ip2) a03Var;
-            } else {
-                return a03Var.get(zz2Var);
-            }
-        }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override
-    public final a03 minusKey(zz2 zz2Var) {
-        zz2Var.getClass();
-        yz2 yz2Var = this.b;
-        yz2 yz2Var2 = yz2Var.get(zz2Var);
-        a03 a03Var = this.a;
-        if (yz2Var2 != null) {
-            return a03Var;
-        }
-        a03 minusKey = a03Var.minusKey(zz2Var);
-        if (minusKey == a03Var) {
-            return this;
-        }
-        if (minusKey == t54.a) {
-            return yz2Var;
-        }
-        return new ip2(yz2Var, minusKey);
-    }
-
-    @Override
-    public final a03 plus(a03 a03Var) {
-        a03Var.getClass();
-        if (a03Var == t54.a) {
-            return this;
-        }
-        return (a03) a03Var.fold(this, new hp2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new hp2((byte) 0))) + ']';
+        return false;
     }
 }

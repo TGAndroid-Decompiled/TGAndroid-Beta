@@ -1,78 +1,55 @@
 package defpackage;
+public final class ew8 extends xv6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ew8 extends bi9 {
-    public final Paint f3;
-    private Path g3;
-    public final hw8 h3;
-
-    public ew8(hw8 hw8Var, Context context) {
-        super(context, null);
-        this.h3 = hw8Var;
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        paint.setColor(p0c.v0(null, p0c.b5, false));
-        this.g3 = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        this.g3.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.g3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-        int v0 = p0c.v0(null, p0c.b5, false);
-        Paint paint = this.f3;
-        paint.setColor(v0);
-        canvas.drawPath(this.g3, paint);
-        canvas.save();
-        canvas.clipPath(this.g3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public ew8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 <= i && i6 + i4 <= i2) {
+            this.c = i;
+            this.d = i2;
+            this.e = i3;
+            this.f = i4;
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        wo6.j("Crop rectangle does not fit within image data.");
+        throw null;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 < arrayList.size()) {
-                premiumPreviewFragment.N.a((jw8) arrayList.get(i5), false);
-                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-                ((jw8) arrayList.get(i5)).h = i6;
-                i6 += premiumPreviewFragment.N.getMeasuredHeight();
-                i5++;
-            } else {
-                premiumPreviewFragment.P = i6;
-                return;
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i != i3) {
+            if (i2 <= 0) {
+                return bArr;
             }
+            System.arraycopy(null, i5, bArr, 0, i);
+            throw null;
         }
+        System.arraycopy(null, i5, bArr, 0, i4);
+        throw null;
+    }
+
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+            throw null;
+        }
+        throw new IllegalArgumentException(dg9.m(i, "Requested row is outside the image: "));
     }
 }

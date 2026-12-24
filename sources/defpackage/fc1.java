@@ -1,42 +1,39 @@
 package defpackage;
-public final class fc1 implements qw4 {
-    public final byte a;
-    public final Object b;
 
-    public fc1(or7 or7Var, nr7 nr7Var) {
-        this.a = (byte) 1;
-        this.b = or7Var;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class fc1 extends jxa {
+    public final i01 T2;
+
+    public fc1(Context context, String str, String str2, h8c h8cVar, i01 i01Var) {
+        super(context, null, str, false, str2, false, h8cVar);
+        this.T2 = i01Var;
     }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                a03 a03Var = (a03) obj3;
-                ((a2) obj4).invoke((Throwable) obj);
-                return emcVar;
-            case 1:
-                or7 or7Var = (or7) obj4;
-                Throwable th = (Throwable) obj;
-                emc emcVar2 = (emc) obj2;
-                a03 a03Var2 = (a03) obj3;
-                or7.h.set(or7Var, null);
-                or7Var.f(null);
-                return emcVar;
-            default:
-                Throwable th2 = (Throwable) obj;
-                emc emcVar3 = (emc) obj2;
-                a03 a03Var3 = (a03) obj3;
-                ((hfa) obj4).b();
-                return emcVar;
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int m;
+        String a0;
+        if (!z) {
+            return;
         }
-    }
-
-    public fc1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        if (mv6Var != null && mv6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) mv6Var.n(0)).id;
+            if (j != 0 && j != hwc.h(this.a).e()) {
+                a0 = xo6.a0(null, null, 2131748823, pq7.v1(this.a).D1(j, true));
+            } else {
+                a0 = xo6.M0(2131748824, null);
+            }
+        } else {
+            if (mv6Var == null) {
+                m = 1;
+            } else {
+                m = mv6Var.m();
+            }
+            a0 = xo6.a0(null, null, 2131748826, xo6.G(m, "Chats", new Object[0]));
+        }
+        w51 Q = new d61(this.T2.H, this.K0).Q(2131624029, 36, cn.W2(a0));
+        Q.s = false;
+        Q.j();
     }
 }

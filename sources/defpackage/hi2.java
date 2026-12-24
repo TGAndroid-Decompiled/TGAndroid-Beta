@@ -1,66 +1,71 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 public final class hi2 implements Runnable {
     public final byte a;
-    public final ii2 b;
-    public final String c;
+    public final ji2 b;
 
-    public hi2(ii2 ii2Var, String str, byte b) {
+    public hi2(ji2 ji2Var, byte b) {
         this.a = b;
-        this.b = ii2Var;
-        this.c = str;
+        this.b = ji2Var;
     }
 
     @Override
     public final void run() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        hp1 hp1Var;
         boolean z;
-        long j;
-        switch (this.a) {
+        int i;
+        byte b;
+        byte b2 = this.a;
+        ji2 ji2Var = this.b;
+        switch (b2) {
             case 0:
-                ii2 ii2Var = this.b;
-                ii2Var.getClass();
-                bm.g3(new hi2(ii2Var, this.c, (byte) 1));
+                ji2Var.c(true);
                 return;
             default:
-                ii2 ii2Var2 = this.b;
-                ii2Var2.n = null;
-                ji2 ji2Var = ii2Var2.E;
-                TLRPC.Chat chat = ji2Var.n;
-                int i = ji2Var.e1;
-                if (!bf2.T(chat) && ji2Var.r != null) {
-                    arrayList = new ArrayList(ji2Var.r.participants.participants);
-                } else {
-                    arrayList = null;
+                ji2Var.e = ji2Var.b();
+                byte b3 = ji2Var.f;
+                byte b4 = ji2Var.h;
+                yx1 yx1Var = ji2Var.a;
+                if (ji2Var.b == null) {
+                    if (yx1Var.getUserConfig().e() == yx1Var.a()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        i = 3;
+                    } else {
+                        i = 0;
+                    }
+                    ?? bm9Var = new bm9(i, yx1Var.getCurrentAccount(), yx1Var.getResourceProvider(), ji2Var.getContext(), ji2Var.a);
+                    bm9Var.q1 = 1.0f;
+                    bm9Var.setWillNotDraw(false);
+                    ji2Var.b = bm9Var;
+                    int M = cn.M(4.0f);
+                    if (xo6.a0) {
+                        b = 0;
+                    } else {
+                        b = b4;
+                    }
+                    int i2 = M + b;
+                    int M2 = cn.M(4.0f);
+                    int M3 = cn.M(4.0f);
+                    if (!xo6.a0) {
+                        b4 = 0;
+                    }
+                    bm9Var.setPadding(i2, M2, M3 + b4, cn.M(b3));
+                    ji2Var.b.setDelegate(new ew6(ji2Var));
+                    ji2Var.b.setClipChildren(false);
+                    ji2Var.b.setClipToPadding(false);
+                    ji2Var.addView(ji2Var.b, mgf.e(-2, b3 + 70, 5));
                 }
-                if (i == 1) {
-                    arrayList2 = new ArrayList(ji2Var.getContactsController().f0);
-                } else {
-                    arrayList2 = null;
+                ji2Var.c(false);
+                if (ji2Var.b.isEnabled()) {
+                    ji2Var.y = true;
+                    ji2Var.b.m(ji2Var.e, yx1Var.x8, true);
+                    ji2Var.b.p(false);
+                    return;
                 }
-                String str = this.c;
-                if (arrayList == null && arrayList2 == null) {
-                    ii2Var2.s = false;
-                    hp1Var = null;
-                } else {
-                    hp1Var = new hp1(ii2Var2, str, arrayList, arrayList2, (byte) 11);
-                }
-                m6a m6aVar = ii2Var2.h;
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (bf2.T(ji2Var.n)) {
-                    j = ji2Var.N;
-                } else {
-                    j = 0;
-                }
-                m6aVar.h(str, z, false, true, false, false, j, false, ji2Var.O, 1, 0L, hp1Var);
+                ji2Var.y = false;
+                ji2Var.b.setTransitionProgress(1.0f);
                 return;
         }
     }

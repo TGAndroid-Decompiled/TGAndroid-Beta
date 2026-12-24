@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.text.Layout;
-import java.util.ArrayList;
 public final class zm {
-    public Layout a;
-    public ArrayList b;
+    public String a;
+    public int b;
+    public int c;
 }

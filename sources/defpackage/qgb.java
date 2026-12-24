@@ -1,10 +1,16 @@
 package defpackage;
+public interface qgb {
+    void a();
 
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qgb extends EditTextBoldCursor {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
-    }
+    int b(int i);
+
+    int c();
+
+    void d();
+
+    int e();
+
+    Object get(int i);
+
+    int indexOf(Object obj);
 }

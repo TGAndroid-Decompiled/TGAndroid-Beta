@@ -1,26 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.UUID;
-public final class qe1 implements xo {
-    public final CastDevice a;
-    public final w0g b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
+public final class qe1 extends ImageView {
+    public final float a;
+    public final v71 b;
 
-    public qe1(b57 b57Var) {
-        this.a = (CastDevice) b57Var.b;
-        this.b = (w0g) b57Var.c;
-        this.c = (Bundle) b57Var.d;
+    public qe1(Context context) {
+        super(context);
+        this.b = new v71(this);
+        this.a = 0.2f;
     }
 
-    public final boolean equals(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe1.equals(java.lang.Object):boolean");
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

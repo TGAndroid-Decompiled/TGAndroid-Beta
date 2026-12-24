@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class fs1 extends cbc {
-    public final zv1 e;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class fs1 implements Runnable {
+    public final byte a;
+    public final yx1 b;
 
-    public fs1(zv1 zv1Var, Context context, int i, k0c k0cVar) {
-        super(i, k0cVar, context);
-        this.e = zv1Var;
+    public fs1(yx1 yx1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            zv1 zv1Var = this.e;
-            aVar = ((e) zv1Var).actionBar;
-            if (!aVar.C() && !zv1Var.a8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
+    public final void run() {
+        c32 c32Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        yx1 yx1Var = this.b;
+        switch (b) {
+            case 0:
+                if (yx1Var.h3 == this && (c32Var = yx1Var.f1) != null && (frameLayout = yx1Var.g3) != null) {
+                    c32Var.j(frameLayout, false, true);
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet = yx1Var.Da;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    yx1Var.Da.start();
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
     }
 }

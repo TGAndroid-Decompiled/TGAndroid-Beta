@@ -1,74 +1,113 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class d86 implements ym7 {
-    public final LaunchActivity a;
-    public final int b;
-    public final om3 c;
-    public final boolean d;
-    public final ArrayList e;
-    public final Uri f;
-    public final de h;
+import android.content.Context;
+import android.os.Process;
+import android.util.Log;
+import java.util.LinkedHashSet;
+import java.util.List;
+public final class d86 {
+    public static final ha6[] d;
+    public final String a;
+    public final ThreadLocal b;
+    public final y09 c;
 
-    public d86(LaunchActivity launchActivity, int i, om3 om3Var, boolean z, ArrayList arrayList, Uri uri, de deVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = om3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = deVar;
+    static {
+        ae9 ae9Var = new ae9(wc1.NO_RECEIVER, d86.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
+        iq9.a.getClass();
+        d = new ha6[]{ae9Var};
     }
 
-    @Override
-    public final void run(long j) {
-        boolean z;
-        de deVar = this.h;
-        String str = LaunchActivity.G1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        LaunchActivity launchActivity = this.a;
-        boolean z2 = false;
-        if (i != 0) {
-            Bundle j2 = xu2.j("scrollToTopOnResume", true);
-            if (!bm.S1()) {
-                xw7.f(this.b).k(xw7.s, new Object[0]);
+    public d86(Context context, String str) {
+        y09 y09Var;
+        context.getClass();
+        this.a = str;
+        this.b = new ThreadLocal();
+        eg9 eg9Var = new eg9(new c15(this) {
+            public final d86 b;
+
+            {
+                this.b = this;
             }
-            if (qi3.D(j)) {
-                j2.putLong("user_id", j);
-            } else {
-                j2.putLong("chat_id", -j);
+
+            @Override
+            public final Object invoke(Object obj) {
+                byte b = r2;
+                d86 d86Var = this.b;
+                switch (b) {
+                    case 0:
+                        x23 x23Var = (x23) obj;
+                        x23Var.getClass();
+                        String b2 = iq9.a(d86.class).b();
+                        Log.w(b2, "CorruptionException in " + d86Var.a + " DataStore running in process " + Process.myPid(), x23Var);
+                        return new qx7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = d86Var.a;
+                        LinkedHashSet linkedHashSet = k2b.a;
+                        linkedHashSet.getClass();
+                        return kq2.a(new i2b(context2, str2, l2b.a, new bd3(linkedHashSet, null, (byte) 3), new i0c(3, null)));
+                }
             }
-            zv1 zv1Var = new zv1(j2);
-            zv1Var.S9 = true;
-            tr5 O = launchActivity.O();
-            om3 om3Var = this.c;
-            if (om3Var == null && !this.d) {
-                z = false;
-            } else {
-                z = true;
+        }, (byte) 4);
+        c15 c15Var = new c15(this) {
+            public final d86 b;
+
+            {
+                this.b = this;
             }
-            if (om3Var == null) {
-                z2 = true;
+
+            @Override
+            public final Object invoke(Object obj) {
+                byte b = r2;
+                d86 d86Var = this.b;
+                switch (b) {
+                    case 0:
+                        x23 x23Var = (x23) obj;
+                        x23Var.getClass();
+                        String b2 = iq9.a(d86.class).b();
+                        Log.w(b2, "CorruptionException in " + d86Var.a + " DataStore running in process " + Process.myPid(), x23Var);
+                        return new qx7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = d86Var.a;
+                        LinkedHashSet linkedHashSet = k2b.a;
+                        linkedHashSet.getClass();
+                        return kq2.a(new i2b(context2, str2, l2b.a, new bd3(linkedHashSet, null, (byte) 3), new i0c(3, null)));
+                }
             }
-            ((ActionBarLayout) O).T(zv1Var, z, z2);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.X = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.X = arrayList;
+        };
+        mi3 mi3Var = xv3.a;
+        kh3 kh3Var = kh3.c;
+        j86 j86Var = new j86();
+        kh3Var.getClass();
+        v13 a = v3f.a(t2f.c(kh3Var, j86Var));
+        of6 of6Var = new of6(str, eg9Var, c15Var, a);
+        d[0].getClass();
+        y09 y09Var2 = (y09) of6Var.c;
+        if (y09Var2 == null) {
+            synchronized (of6Var.b) {
+                if (((y09) of6Var.c) == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    applicationContext.getClass();
+                    z09 z09Var = new z09((byte) 0, applicationContext, of6Var);
+                    of6Var.c = new y09(new y09(new td3(new vl4(o7g.d, tl4.c, new ul4(z09Var, (byte) 2)), kq2.a(new nl1((List) c15Var.invoke(applicationContext), null, (byte) 3)), eg9Var, a)));
+                }
+                y09Var = (y09) of6Var.c;
+                y09Var.getClass();
             }
-            arrayList.add(0, this.f);
-            launchActivity.k0(true);
+            y09Var2 = y09Var;
         }
-        try {
-            deVar.dismiss();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+        this.c = y09Var2;
+    }
+
+    public final void a(c15 c15Var) {
+        qx7 qx7Var = (qx7) yie.a(new nl1(this, c15Var, null, (byte) 6));
+    }
+
+    public final Object b(a19 a19Var, Long l) {
+        a19Var.getClass();
+        return yie.a(new b86(this, a19Var, l, null, (byte) 0));
     }
 }

@@ -2,7 +2,7 @@ package org.telegram.utils.code.highlight;
 public final class PrismaHighlighter implements AutoCloseable {
     public long a;
     public final String[] b;
-    public final nx8 c;
+    public final d49 c;
 
     public PrismaHighlighter(byte[] bArr) {
         if (bArr != null) {
@@ -13,7 +13,7 @@ public final class PrismaHighlighter implements AutoCloseable {
                     String[] nativeGetTokenNames = nativeGetTokenNames(nativeCreate);
                     this.b = nativeGetTokenNames;
                     if (nativeGetTokenNames != null && nativeGetTokenNames.length != 0 && "".equals(nativeGetTokenNames[0])) {
-                        this.c = new nx8(nativeGetTokenNames);
+                        this.c = new d49(nativeGetTokenNames);
                         return;
                     }
                     throw new IllegalStateException("Invalid native token name table");
@@ -22,10 +22,10 @@ public final class PrismaHighlighter implements AutoCloseable {
                     throw e;
                 }
             }
-            cub.b("Native highlighter was not created");
+            w5c.h("Native highlighter was not created");
             throw null;
         }
-        hed.e("grammars");
+        uod.j("grammars");
         throw null;
     }
 
@@ -50,20 +50,20 @@ public final class PrismaHighlighter implements AutoCloseable {
                     if (i8 >= 0) {
                         int i9 = i8 * 5;
                         if (i4 < iArr[i9] || i5 > iArr[i9 + 1]) {
-                            cub.b("Native token is outside its parent");
+                            w5c.h("Native token is outside its parent");
                             return;
                         }
                     }
                     i2 += 5;
                     i3 = i4;
                 } else {
-                    cub.b("Invalid native token range");
+                    w5c.h("Invalid native token range");
                     return;
                 }
             }
             return;
         }
-        cub.b("Invalid native token array");
+        w5c.h("Invalid native token array");
     }
 
     private static native long nativeCreate(byte[] bArr);
@@ -95,7 +95,7 @@ public final class PrismaHighlighter implements AutoCloseable {
         }
     }
 
-    public final synchronized n96 d(String str, String str2) {
+    public final synchronized of6 d(String str, String str2) {
         int[] nativeHighlight;
         long j = this.a;
         if (j != 0) {
@@ -108,6 +108,6 @@ public final class PrismaHighlighter implements AutoCloseable {
         } else {
             throw new IllegalStateException("Highlighter is closed");
         }
-        return new n96(nativeHighlight, this.c);
+        return new of6(nativeHighlight, this.c);
     }
 }

@@ -1,69 +1,31 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
-public final class pi2 implements Runnable {
-    public final byte a;
-    public final wi2 b;
+import android.animation.ValueAnimator;
+public final class pi2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final nbc b;
+    public final float c;
+    public final boolean d;
+    public final cj2 e;
 
-    public pi2(wi2 wi2Var, byte b) {
-        this.a = b;
-        this.b = wi2Var;
+    public pi2(cj2 cj2Var, nbc nbcVar, float f, boolean z) {
+        this.e = cj2Var;
+        this.b = nbcVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wi2 wi2Var = this.b;
-        switch (b) {
-            case 0:
-                TL_account.TL_businessBotRights tL_businessBotRights = wi2Var.K;
-                tL_businessBotRights.manage_stories = !tL_businessBotRights.manage_stories;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                return;
-            case 1:
-                TL_account.TL_businessBotRights tL_businessBotRights2 = wi2Var.K;
-                tL_businessBotRights2.transfer_stars = true;
-                tL_businessBotRights2.transfer_and_upgrade_gifts = true;
-                tL_businessBotRights2.change_gift_settings = true;
-                tL_businessBotRights2.sell_gifts = true;
-                tL_businessBotRights2.view_gifts = true;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                return;
-            case 2:
-                TL_account.TL_businessBotRights tL_businessBotRights3 = wi2Var.K;
-                tL_businessBotRights3.edit_username = true;
-                tL_businessBotRights3.edit_profile_photo = true;
-                tL_businessBotRights3.edit_bio = true;
-                tL_businessBotRights3.edit_name = true;
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                return;
-            case 3:
-                wi2Var.c.g3.O(true);
-                wi2Var.a0(true);
-                return;
-            default:
-                String obj = wi2Var.f.getText().toString();
-                String str = wi2Var.E;
-                if (str == null || !TextUtils.equals(str, obj)) {
-                    wi2Var.y = false;
-                    if (TextUtils.isEmpty(obj)) {
-                        wi2Var.E = null;
-                        wi2Var.d.b();
-                        wi2Var.c.g3.O(true);
-                        return;
-                    }
-                    m6a m6aVar = wi2Var.d;
-                    wi2Var.E = obj;
-                    int i = wi2Var.F;
-                    wi2Var.F = i + 1;
-                    m6aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
-                    return;
-                }
-                return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        cj2 cj2Var = this.e;
+        cj2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && cj2Var.K1 > 0.5f) {
+            this.a = true;
         }
     }
 }

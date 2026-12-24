@@ -1,21 +1,44 @@
 package defpackage;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class ugf {
-    public static final Object a(d5a d5aVar, d5a d5aVar2, ow4 ow4Var) {
-        Object hs2Var;
-        Object C;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
         try {
-            nkc.a(2, ow4Var);
-            hs2Var = ow4Var.invoke(d5aVar2, d5aVar);
-        } catch (Throwable th) {
-            hs2Var = new hs2(th, false);
-        }
-        j03 j03Var = j03.a;
-        if (hs2Var != j03Var && (C = d5aVar.C(hs2Var)) != ltd.b) {
-            if (!(C instanceof hs2)) {
-                return ltd.a(C);
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw thf.a();
             }
-            throw ((hs2) C).a;
+            throw thf.b();
+        } catch (thf e) {
+            throw new IllegalArgumentException(e);
         }
-        return j03Var;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static bgf b(Object obj, Object obj2) {
+        bgf bgfVar = (bgf) ((e6f) obj);
+        xff xffVar = (xff) bgfVar.d(5);
+        xffVar.a(bgfVar);
+        e6f e6fVar = (e6f) obj2;
+        if (xffVar.a.getClass().isInstance(e6fVar)) {
+            xffVar.a((bgf) e6fVar);
+            return xffVar.e();
+        }
+        wo6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

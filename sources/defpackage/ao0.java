@@ -1,26 +1,20 @@
 package defpackage;
+public interface ao0 {
+    int B1();
 
-import android.view.View;
-public final class ao0 implements vd, l18, u45 {
-    public final ry0 a;
+    int F0();
 
-    public ao0(ry0 ry0Var) {
-        this.a = ry0Var;
-    }
+    float J0();
 
-    @Override
-    public final bhd N1(View view, bhd bhdVar) {
-        return this.a.V(bhdVar);
-    }
+    float K0();
 
-    @Override
-    public final int i() {
-        return p0c.u0(p0c.b5, this.a.H0);
-    }
+    int i();
 
-    @Override
-    public final void u(de deVar, int i) {
-        this.a.dismiss();
-        e35.c1(false, null);
-    }
+    int k0();
+
+    float l1();
+
+    int m1();
+
+    int y0();
 }

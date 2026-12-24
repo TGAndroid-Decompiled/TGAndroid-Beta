@@ -1,66 +1,41 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
-public class qm2 extends SpannableString {
-    public static final int b = 0;
-    public volatile boolean a;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class qm2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public qm2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
-    }
-
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(int i, int i2, Class cls) {
-        return super.getSpans(i, i2, cls);
+    public qm2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public int getSpanEnd(Object obj) {
-        if (!this.a) {
-            return -1;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                um2 um2Var = (um2) obj2;
+                sm2 sm2Var = (sm2) obj;
+                um2.b(floatValue, sm2Var);
+                um2Var.a(floatValue, sm2Var, false);
+                um2Var.invalidateSelf();
+                return;
+            case 1:
+                lnb lnbVar = (lnb) obj2;
+                lnbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lnbVar.invalidate();
+                ((bda) obj).invalidate();
+                return;
+            default:
+                ((z5d) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override
-    public int getSpanFlags(Object obj) {
-        if (!this.a) {
-            return 0;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public int getSpanStart(Object obj) {
-        if (!this.a) {
-            return -1;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public Object[] getSpans(int i, int i2, Class cls) {
-        if (!this.a) {
-            return (Object[]) Array.newInstance(cls, 0);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        if (!this.a) {
-            return i2;
-        }
-        return super.nextSpanTransition(i, i2, cls);
     }
 }

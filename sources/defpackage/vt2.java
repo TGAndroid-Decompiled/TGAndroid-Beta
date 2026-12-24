@@ -1,162 +1,68 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.util.SparseArray;
-public final class vt2 extends oy3 {
-    public static final Paint i = new Paint(2);
-    public static final Rect j = new Rect();
-    public wt2 c;
-    public wt2 d;
-    public gn e;
-    public gn f;
-    public wt2 g;
-    public wt2 h;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+public final class vt2 implements dyc {
+    public final byte a;
+    public final yt2 b;
 
-    public static void c(Canvas canvas, wt2 wt2Var, Rect rect, float f) {
-        Paint paint;
-        int i2;
-        Bitmap bitmap = (Bitmap) wt2.e.get(wt2Var.c);
-        if (bitmap != null) {
-            if (wt2Var.d) {
-                paint = xt2.b;
-            } else {
-                paint = i;
-            }
-            int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            if (i3 < 0) {
-                i2 = paint.getAlpha();
-                paint.setAlpha((int) (i2 * f));
-            } else {
-                i2 = 255;
-            }
-            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
-            if (i3 < 0) {
-                paint.setAlpha(i2);
-            }
-        }
+    public vt2(yt2 yt2Var, byte b) {
+        this.a = b;
+        this.b = yt2Var;
     }
 
     @Override
-    public final boolean a() {
-        wt2 wt2Var = this.c;
-        SparseArray sparseArray = wt2.e;
-        if (sparseArray.indexOfKey(wt2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void b() {
-        if (!a()) {
-            this.c.a();
-            this.d.a();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (!a()) {
-            b();
-            Paint paint = sy3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z = this.a;
-            if (z) {
-                i2 = sy3.c;
-            } else {
-                i2 = sy3.b;
-            }
-            bounds = j;
-            bounds.left = centerX - (i2 / 2);
-            if (z) {
-                i3 = sy3.c;
-            } else {
-                i3 = sy3.b;
-            }
-            bounds.right = (i3 / 2) + centerX;
-            if (z) {
-                i4 = sy3.c;
-            } else {
-                i4 = sy3.b;
-            }
-            bounds.top = centerY - (i4 / 2);
-            if (z) {
-                i5 = sy3.c;
-            } else {
-                i5 = sy3.b;
-            }
-            bounds.bottom = (i5 / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        Rect rect = bounds;
-        if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
-            if (this.g != null) {
-                gn gnVar = this.e;
-                if (gnVar == null) {
-                    gn gnVar2 = new gn(0.0f, new pe2(this, (byte) 15), 0L, 320L, a73.g);
-                    this.e = gnVar2;
-                    gnVar = gnVar2;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        yt2 yt2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                yt2Var.q.dismiss();
+                yt2Var.q = null;
+                yt2Var.r = 0;
+                if (tL_error != null) {
+                    yt2Var.c.g0(tL_error, false);
+                    return;
                 }
-                float f = gnVar.f(false, 1.0f);
-                c(canvas, this.g, rect, Math.min(1.0f, f * 1.5f));
-                c(canvas, this.c, rect, 1.0f - f);
-                if (f >= 1.0f) {
-                    this.c = this.g;
-                    this.g = null;
-                }
-            } else {
-                c(canvas, this.c, rect, 1.0f);
-            }
-            if (this.h != null) {
-                gn gnVar3 = this.f;
-                if (gnVar3 == null) {
-                    gn gnVar4 = new gn(0.0f, new pe2(this, (byte) 15), 0L, 320L, a73.g);
-                    this.f = gnVar4;
-                    gnVar3 = gnVar4;
-                }
-                float f2 = gnVar3.f(false, 1.0f);
-                c(canvas, this.h, rect, Math.min(1.0f, 1.5f * f2));
-                c(canvas, this.d, rect, 1.0f - f2);
-                if (f2 >= 1.0f) {
-                    this.d = this.h;
-                    this.h = null;
+                xt2 xt2Var = yt2Var.h;
+                if (xt2Var != null) {
+                    xt2Var.close();
                     return;
                 }
                 return;
-            }
-            c(canvas, this.d, rect, 1.0f);
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                yt2Var.m = false;
+                if (peerLinkRequests != null) {
+                    yt2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    yt2Var.k = str;
+                    yt2Var.l = peerLinkRequests.total_count;
+                    if (str == null) {
+                        z = true;
+                    }
+                    yt2Var.n = z;
+                    yt2Var.a();
+                    xt2 xt2Var2 = yt2Var.h;
+                    if (xt2Var2 != null) {
+                        xt2Var2.y();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tL_error3 != null) {
+                    yt2Var.c.g0(tL_error3, false);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i2) {
-        i.setAlpha(i2);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

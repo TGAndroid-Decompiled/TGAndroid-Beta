@@ -1,17 +1,11 @@
 package defpackage;
-public final class c3e implements m08 {
-    public static final c3e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
+import java.util.LinkedHashSet;
+public final class c3e {
+    public final LinkedHashSet a = new LinkedHashSet();
+    public final n97 b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public c3e(n97 n97Var) {
+        this.b = n97Var;
     }
 }

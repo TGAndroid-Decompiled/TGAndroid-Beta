@@ -1,34 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fod extends c4 {
-    public static final Parcelable.Creator<fod> CREATOR = new psd((byte) 16);
-    public final String a;
+import android.graphics.Canvas;
+public abstract class fod {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public fod(String str) {
-        this.a = str;
+    public fod(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof fod)) {
-            return false;
-        }
-        return af1.d(this.a, ((fod) obj).a);
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.s(parcel, r);
+    public void f() {
     }
 }

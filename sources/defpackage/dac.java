@@ -1,11 +1,13 @@
 package defpackage;
+public final class dac extends th3 {
+    public final hbc F;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class dac extends FrameLayout {
-    public TextView a;
+    public dac(hbc hbcVar) {
+        this.F = hbcVar;
+    }
 
-    public void setMessageText(String str) {
-        this.a.setText(str);
+    @Override
+    public final void P(vp9 vp9Var) {
+        this.F.z0.n1();
     }
 }

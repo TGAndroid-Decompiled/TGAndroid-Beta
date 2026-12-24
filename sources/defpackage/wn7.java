@@ -1,50 +1,81 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wn7 extends c4 {
-    public static final Parcelable.Creator<wn7> CREATOR = new fkd((byte) 13);
-    public final int a;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.WearReplyReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class wn7 implements Runnable {
+    public final byte a = 2;
     public final int b;
-    public final int c;
+    public final long c;
     public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public wn7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public wn7(g76 g76Var, int i, long j, long j2, g76 g76Var2, yx1 yx1Var, h8c h8cVar) {
+        this.e = g76Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = g76Var2;
+        this.h = yx1Var;
+        this.n = h8cVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        vcf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        vcf.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        vcf.l(parcel, 6, this.f);
-        vcf.l(parcel, 7, this.h);
-        vcf.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        vcf.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        vcf.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn7.run():void");
+    }
+
+    public wn7(pq7 pq7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, mv6 mv6Var, int i, long j2) {
+        this.e = pq7Var;
+        this.f = updates_channeldifference;
+        this.c = j;
+        this.h = chat;
+        this.n = mv6Var;
+        this.b = i;
+        this.d = j2;
+    }
+
+    public wn7(eqa eqaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, fi7 fi7Var) {
+        this.e = eqaVar;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.f = message;
+        this.h = arrayList;
+        this.n = fi7Var;
+    }
+
+    public wn7(qrb qrbVar, jrb jrbVar, dy2 dy2Var, long j, long j2, AtomicBoolean atomicBoolean, int i) {
+        this.e = qrbVar;
+        this.f = jrbVar;
+        this.h = dy2Var;
+        this.c = j;
+        this.d = j2;
+        this.n = atomicBoolean;
+        this.b = i;
+    }
+
+    public wn7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.h = chat;
+        this.f = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
+    }
+
+    public wn7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.f = user;
+        this.h = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
     }
 }

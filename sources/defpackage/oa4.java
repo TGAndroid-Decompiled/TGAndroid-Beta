@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class oa4 extends bh0 {
+public interface oa4 {
+    oa4 c(Class cls, y68 y68Var);
 }

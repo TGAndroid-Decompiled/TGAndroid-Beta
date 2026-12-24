@@ -1,53 +1,37 @@
 package defpackage;
+public final class qj4 implements Runnable {
+    public final byte a;
+    public final yj4 b;
+    public final int c;
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-public interface qj4 {
-    boolean G();
+    public qj4(yj4 yj4Var, int i, byte b) {
+        this.a = b;
+        this.b = yj4Var;
+        this.c = i;
+    }
 
-    boolean H();
-
-    float getBlurAngle();
-
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
-
-    ByteBuffer q();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        yj4 yj4Var = this.b;
+        switch (b) {
+            case 0:
+                mk4 mk4Var = yj4Var.h0;
+                if (mk4Var != null) {
+                    mk4Var.b(yj4Var, i);
+                }
+                yj4Var.g();
+                return;
+            case 1:
+                yj4Var.G0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                yj4Var.G0.remove(Integer.valueOf(i));
+                return;
+            default:
+                yj4Var.G0.remove(Integer.valueOf(i));
+                return;
+        }
+    }
 }

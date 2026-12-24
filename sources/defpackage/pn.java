@@ -1,175 +1,496 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.Components.PollVotesAlert$UserCell;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class pn extends so {
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLRPC;
+public class pn extends Drawable implements zn {
+    public boolean H;
+    public ojb I;
+    public Integer J;
+    public int K;
+    public PorterDuffColorFilter L;
+    public int M;
+    public int N;
+    public final Rect O;
+    public final b1 P;
+    public boolean a;
     public final byte b;
+    public final OvershootInterpolator c;
+    public final io d;
+    public final io e;
+    public final Drawable[] f;
+    public View h;
+    public xja n;
+    public final boolean r;
+    public final int s;
+    public int w;
+    public boolean x;
+    public Integer y;
 
-    public pn(String str, byte b) {
-        super(str, (byte) 0);
-        this.b = b;
+    public pn(int i, int i2, View view, boolean z) {
+        this.a = false;
+        this.c = new OvershootInterpolator(2.0f);
+        m93 m93Var = m93.g;
+        io ioVar = new io(300L, (View) null, m93Var);
+        this.d = ioVar;
+        io ioVar2 = new io(300L, (View) null, m93Var);
+        this.e = ioVar2;
+        this.f = new Drawable[2];
+        this.w = 255;
+        this.O = new Rect();
+        this.P = new b1(this, (byte) 19);
+        ioVar.a = view;
+        this.h = view;
+        ioVar2.a = view;
+        this.s = i;
+        this.b = i2;
+        this.r = z;
     }
 
-    @Override
-    public final void c(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                qn qnVar = (qn) obj;
-                if (qnVar.e != f) {
-                    qnVar.e = f;
-                    qnVar.g.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((ImageReceiver) obj).i1 = f;
-                return;
-            case 2:
-                ((ClippingImageView) obj).setAnimationProgress(f);
-                return;
-            case 3:
-                ((PhotoViewer) obj).setAnimationValue(f);
-                return;
-            case 4:
-                ((ii3) obj).setClipProgress(f);
-                return;
-            case 5:
-                ((f31) obj).setInOutOffset(f);
-                return;
-            case 6:
-                zv1.Sd = (int) f;
-                return;
-            case 7:
-                ((yd2) obj).setTimeAlpha(f);
-                return;
-            case 8:
-                ((bc7) obj).d = f;
-                return;
-            case 9:
-                ((p52) obj).b(f);
-                return;
-            case 10:
-                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
-                return;
-            case 11:
-                ((x19) obj).setCrossfadeProgress(f);
-                return;
-            case 12:
-                ic9 ic9Var = (ic9) obj;
-                ic9Var.H = f;
-                ic9Var.c();
-                ic9Var.invalidateSelf();
-                return;
-            case 13:
-                ic9 ic9Var2 = (ic9) obj;
-                ic9Var2.I = f;
-                ic9Var2.invalidateSelf();
-                return;
-            case 14:
-                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
-                return;
-            case 15:
-                ((SecretMediaViewer) obj).setAnimationValue(f);
-                return;
-            case 16:
-                y8a y8aVar = (y8a) obj;
-                if (y8aVar.a != f) {
-                    y8aVar.a = f;
-                    SecretMediaViewer secretMediaViewer = y8aVar.r;
-                    secretMediaViewer.R.setAlpha(f);
-                    if (y8aVar.b) {
-                        xxa xxaVar = secretMediaViewer.R;
-                        xxaVar.setPivotX(xxaVar.getWidth());
-                        xxa xxaVar2 = secretMediaViewer.R;
-                        xxaVar2.setPivotY(xxaVar2.getHeight());
-                        float f2 = 1.0f - f;
-                        float f3 = 1.0f - (0.1f * f2);
-                        secretMediaViewer.R.setScaleX(f3);
-                        secretMediaViewer.R.setScaleY(f3);
-                        mtc mtcVar = secretMediaViewer.P;
-                        if (mtcVar.y != f2) {
-                            mtcVar.y = f2;
-                            mtcVar.v.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    if (y8aVar.c) {
-                        y8aVar.setTranslationY((1.0f - f) * bm.O(24.0f));
-                    }
-                    secretMediaViewer.Q.setAlpha(f);
-                    return;
-                }
-                return;
-            case 17:
-                kxb kxbVar = (kxb) obj;
-                kxbVar.setAnimationProgress(f);
-                kxbVar.invalidate();
-                return;
-            case 18:
-                lxb lxbVar = (lxb) obj;
-                lxb.a(lxbVar, f);
-                lxbVar.invalidate();
-                return;
-            case 19:
-                kyb kybVar = (kyb) obj;
-                kyb.a(kybVar, f);
-                kybVar.invalidate();
-                return;
-            default:
-                ((jpc) obj).D0(f);
-                return;
+    public final void a() {
+        if (!this.x) {
+            this.x = true;
+            Drawable[] drawableArr = this.f;
+            Drawable drawable = drawableArr[0];
+            if (drawable instanceof rn) {
+                ((rn) drawable).a(this);
+            }
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 instanceof rn) {
+                ((rn) drawable2).a(this);
+            }
         }
     }
 
-    @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((qn) obj).e);
-            case 1:
-                return Float.valueOf(((ImageReceiver) obj).i1);
-            case 2:
-                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
-            case 3:
-                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
-            case 4:
-                return Float.valueOf(((ii3) obj).getClipProgress());
-            case 5:
-                return Float.valueOf(((f31) obj).inOutOffset);
-            case 6:
-                return Float.valueOf(zv1.Sd);
-            case 7:
-                return Float.valueOf(((yd2) obj).getTimeAlpha());
-            case 8:
-                return Float.valueOf(((bc7) obj).d);
-            case 9:
-                return Float.valueOf(((p52) obj).d);
-            case 10:
-                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
-            case 11:
-                return Float.valueOf(((x19) obj).T);
-            case 12:
-                return Float.valueOf(((ic9) obj).H);
-            case 13:
-                return Float.valueOf(((ic9) obj).I);
-            case 14:
-                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
-            case 15:
-                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
-            case 16:
-                return Float.valueOf(((y8a) obj).a);
-            case 17:
-                return Float.valueOf(((kxb) obj).s);
-            case 18:
-                return Float.valueOf(((lxb) obj).h);
-            case 19:
-                return Float.valueOf(((kyb) obj).f);
-            default:
-                return Float.valueOf(((jpc) obj).u1);
+    public final void b() {
+        if (this.x) {
+            this.x = false;
+            Drawable[] drawableArr = this.f;
+            Drawable drawable = drawableArr[0];
+            if (drawable instanceof rn) {
+                ((rn) drawable).n(this);
+            }
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 instanceof rn) {
+                ((rn) drawable2).n(this);
+            }
         }
+    }
+
+    public final Drawable c() {
+        return this.f[0];
+    }
+
+    public final boolean d() {
+        if (this.f[0] != null) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int intrinsicWidth;
+        int intrinsicWidth2;
+        int intrinsicHeight;
+        int intValue;
+        float f = this.d.f(false, 1.0f);
+        Rect bounds = getBounds();
+        Rect rect = this.O;
+        rect.set(bounds);
+        rect.offset(this.M, this.N);
+        float e = this.e.e(this.H);
+        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
+        b1 b1Var = this.P;
+        if (i > 0) {
+            ojb ojbVar = this.I;
+            ojbVar.c.set(rect);
+            ojbVar.e();
+            this.I.d();
+            ojb ojbVar2 = this.I;
+            Integer num = this.J;
+            if (num == null) {
+                intValue = -1;
+            } else {
+                intValue = num.intValue();
+            }
+            ojbVar2.a(canvas, l8c.q1(e, intValue));
+            zl2.e().a(15, b1Var);
+        } else {
+            zl2.e().h(b1Var);
+        }
+        Drawable[] drawableArr = this.f;
+        Drawable drawable = drawableArr[1];
+        int i2 = this.s;
+        if (drawable != null && f < 1.0f) {
+            drawable.setAlpha((int) ((1.0f - f) * this.w));
+            if (drawableArr[1].getIntrinsicWidth() < 0) {
+                intrinsicWidth2 = i2;
+            } else {
+                intrinsicWidth2 = drawableArr[1].getIntrinsicWidth();
+            }
+            if (drawableArr[1].getIntrinsicHeight() < 0) {
+                intrinsicHeight = i2;
+            } else {
+                intrinsicHeight = drawableArr[1].getIntrinsicHeight();
+            }
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 instanceof rn) {
+                drawable2.setBounds(rect);
+            } else if (this.a) {
+                int i3 = intrinsicWidth2 / 2;
+                int i4 = intrinsicHeight / 2;
+                drawable2.setBounds(rect.centerX() - i3, rect.centerY() - i4, rect.centerX() + i3, rect.centerY() + i4);
+            } else {
+                int i5 = intrinsicHeight / 2;
+                drawable2.setBounds(rect.left, rect.centerY() - i5, rect.left + intrinsicWidth2, rect.centerY() + i5);
+            }
+            drawableArr[1].setColorFilter(this.L);
+            drawableArr[1].draw(canvas);
+            drawableArr[1].setColorFilter(null);
+        }
+        if (drawableArr[0] != null) {
+            canvas.save();
+            if (drawableArr[0].getIntrinsicWidth() < 0) {
+                intrinsicWidth = i2;
+            } else {
+                intrinsicWidth = drawableArr[0].getIntrinsicWidth();
+            }
+            if (drawableArr[0].getIntrinsicHeight() >= 0) {
+                i2 = drawableArr[0].getIntrinsicHeight();
+            }
+            Drawable drawable3 = drawableArr[0];
+            boolean z = drawable3 instanceof rn;
+            OvershootInterpolator overshootInterpolator = this.c;
+            if (z) {
+                in inVar = ((rn) drawable3).k;
+                if (inVar != null) {
+                    inVar.p0(cn.M(4.0f));
+                }
+                if (f < 1.0f) {
+                    float interpolation = overshootInterpolator.getInterpolation(f);
+                    canvas.scale(interpolation, interpolation, rect.centerX(), rect.centerY());
+                }
+                drawableArr[0].setBounds(rect);
+            } else {
+                int i6 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+                if (this.a) {
+                    if (i6 < 0) {
+                        float interpolation2 = overshootInterpolator.getInterpolation(f);
+                        canvas.scale(interpolation2, interpolation2, rect.centerX(), rect.centerY());
+                    }
+                    int i7 = intrinsicWidth / 2;
+                    int i8 = i2 / 2;
+                    drawableArr[0].setBounds(rect.centerX() - i7, rect.centerY() - i8, rect.centerX() + i7, rect.centerY() + i8);
+                } else {
+                    if (i6 < 0) {
+                        float interpolation3 = overshootInterpolator.getInterpolation(f);
+                        canvas.scale(interpolation3, interpolation3, (intrinsicWidth / 2.0f) + rect.left, rect.centerY());
+                    }
+                    int i9 = i2 / 2;
+                    drawableArr[0].setBounds(rect.left, rect.centerY() - i9, rect.left + intrinsicWidth, rect.centerY() + i9);
+                }
+            }
+            drawableArr[0].setAlpha(this.w);
+            drawableArr[0].setColorFilter(this.L);
+            drawableArr[0].draw(canvas);
+            drawableArr[0].setColorFilter(null);
+            canvas.restore();
+        }
+    }
+
+    public final float e() {
+        float f;
+        Drawable[] drawableArr = this.f;
+        Drawable drawable = drawableArr[1];
+        float f2 = 0.0f;
+        io ioVar = this.d;
+        if (drawable != null) {
+            f = 1.0f - ioVar.c;
+        } else {
+            f = 0.0f;
+        }
+        if (drawableArr[0] != null) {
+            f2 = ioVar.c;
+        }
+        return f + f2;
+    }
+
+    public final void f() {
+        rn rnVar;
+        in inVar;
+        Drawable drawable = this.f[0];
+        if ((drawable instanceof rn) && (inVar = (rnVar = (rn) drawable).k) != null) {
+            rnVar.u(inVar);
+            inVar.v0(false);
+        }
+    }
+
+    public final void g(Drawable drawable, boolean z) {
+        Drawable[] drawableArr = this.f;
+        if (drawableArr[0] == drawable) {
+            return;
+        }
+        io ioVar = this.d;
+        if (z) {
+            ioVar.f(true, 0.0f);
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 != null) {
+                if (this.x && (drawable2 instanceof rn)) {
+                    ((rn) drawable2).n(this);
+                }
+                drawableArr[1] = null;
+            }
+            drawableArr[1] = drawableArr[0];
+            drawableArr[0] = drawable;
+        } else {
+            ioVar.f(true, 1.0f);
+            boolean z2 = this.x;
+            if (z2) {
+                b();
+            }
+            drawableArr[0] = drawable;
+            if (z2) {
+                a();
+            }
+        }
+        this.J = null;
+        this.L = null;
+        this.K = 0;
+        f();
+        invalidate();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.s;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.s;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(TLRPC.Document document, int i, boolean z) {
+        int i2;
+        int i3;
+        Drawable[] drawableArr = this.f;
+        Drawable drawable = drawableArr[0];
+        if ((drawable instanceof rn) && document != null && ((rn) drawable).h() == document.id) {
+            return;
+        }
+        io ioVar = this.d;
+        if (z) {
+            ioVar.f(true, 0.0f);
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 != null) {
+                if (drawable2 instanceof rn) {
+                    ((rn) drawable2).n(this);
+                }
+                drawableArr[1] = null;
+            }
+            drawableArr[1] = drawableArr[0];
+            if (document != null) {
+                Integer num = this.y;
+                if (num != null) {
+                    i3 = num.intValue();
+                } else {
+                    i3 = hwc.w0;
+                }
+                rn l = rn.l(i3, i, document);
+                drawableArr[0] = l;
+                if (this.x) {
+                    l.a(this);
+                }
+            } else {
+                drawableArr[0] = null;
+            }
+        } else {
+            ioVar.f(true, 1.0f);
+            boolean z2 = this.x;
+            if (z2) {
+                b();
+            }
+            if (document != null) {
+                Integer num2 = this.y;
+                if (num2 != null) {
+                    i2 = num2.intValue();
+                } else {
+                    i2 = hwc.w0;
+                }
+                drawableArr[0] = rn.l(i2, i, document);
+            } else {
+                drawableArr[0] = null;
+            }
+            if (z2) {
+                a();
+            }
+        }
+        this.J = null;
+        this.L = null;
+        this.K = 0;
+        f();
+        invalidate();
+    }
+
+    public final void i(TLRPC.Document document, boolean z) {
+        h(document, this.b, z);
+    }
+
+    @Override
+    public void invalidate() {
+        View view = this.h;
+        if (view != null) {
+            if (this.r && (view.getParent() instanceof View)) {
+                ((View) this.h.getParent()).invalidate();
+            } else {
+                this.h.invalidate();
+            }
+        }
+        xja xjaVar = this.n;
+        if (xjaVar != null) {
+            xjaVar.invalidate();
+        }
+        invalidateSelf();
+    }
+
+    public final boolean j(long j, boolean z) {
+        int i;
+        int i2;
+        Drawable[] drawableArr = this.f;
+        Drawable drawable = drawableArr[0];
+        if ((drawable instanceof rn) && ((rn) drawable).h() == j) {
+            return false;
+        }
+        byte b = this.b;
+        io ioVar = this.d;
+        if (z) {
+            ioVar.f(true, 0.0f);
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 != null) {
+                if (this.x && (drawable2 instanceof rn)) {
+                    ((rn) drawable2).n(this);
+                }
+                drawableArr[1] = null;
+            }
+            drawableArr[1] = drawableArr[0];
+            Integer num = this.y;
+            if (num != null) {
+                i2 = num.intValue();
+            } else {
+                i2 = hwc.w0;
+            }
+            rn m = rn.m(i2, j, null, b);
+            drawableArr[0] = m;
+            if (this.x) {
+                m.a(this);
+            }
+        } else {
+            ioVar.f(true, 1.0f);
+            boolean z2 = this.x;
+            if (z2) {
+                b();
+            }
+            Integer num2 = this.y;
+            if (num2 != null) {
+                i = num2.intValue();
+            } else {
+                i = hwc.w0;
+            }
+            drawableArr[0] = rn.m(i, j, null, b);
+            if (z2) {
+                a();
+            }
+        }
+        this.J = null;
+        this.L = null;
+        this.K = 0;
+        f();
+        invalidate();
+        return true;
+    }
+
+    public final void k(Integer num) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        Integer num2 = this.J;
+        if (num2 == null) {
+            if (num == null) {
+                return;
+            }
+        } else if (num2.equals(num)) {
+            return;
+        }
+        this.J = num;
+        if (num != null) {
+            if (this.K != num.intValue()) {
+                int intValue = num.intValue();
+                this.K = intValue;
+                porterDuffColorFilter = new PorterDuffColorFilter(intValue, PorterDuff.Mode.SRC_IN);
+            } else {
+                return;
+            }
+        } else {
+            porterDuffColorFilter = null;
+        }
+        this.L = porterDuffColorFilter;
+    }
+
+    public final void l(View view) {
+        this.d.a = view;
+        this.e.a = view;
+        this.h = view;
+    }
+
+    public final void m(boolean z, boolean z2) {
+        if (this.H == z) {
+            return;
+        }
+        if (z2) {
+            if (this.I == null) {
+                this.I = new ojb(1, 8);
+            }
+            this.H = z;
+            invalidate();
+            return;
+        }
+        this.H = z;
+        ojb ojbVar = this.I;
+        if (z) {
+            if (ojbVar == null) {
+                this.I = new ojb(1, 8);
+            }
+        } else if (ojbVar != null) {
+            this.I = null;
+        }
+        this.e.g(z, true);
+        invalidate();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.w = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public pn(int i, View view, boolean z) {
+        this(i, 7, view, z);
+    }
+
+    public pn(int i, View view) {
+        this(i, 7, view, false);
     }
 }

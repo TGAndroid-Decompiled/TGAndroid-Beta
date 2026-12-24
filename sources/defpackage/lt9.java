@@ -1,57 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-public final class lt9 extends HorizontalScrollView {
-    public final byte a;
-    public final FrameLayout b;
+import java.util.ArrayList;
+public final class lt9 extends nt9 implements ob3 {
+    public final sha f;
 
-    public lt9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public lt9(ix4 ix4Var, b16 b16Var, sha shaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(ix4Var, b16Var, shaVar, arrayList, arrayList2, arrayList3);
+        this.f = shaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode == 1073741824) {
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                int measuredWidth = getMeasuredWidth();
-                int i3 = ((mt9) this.b).L;
-                if (mode == Integer.MIN_VALUE) {
-                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                }
-                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final long B0(long j, long j2) {
+        return this.f.g(j, j2);
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        qyb textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                ps9 ps9Var = ((qw9) this.b).F;
-                if (ps9Var != null && (textSelectionHelper = ps9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                return;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                return;
+    public final long K(long j, long j2) {
+        sha shaVar = this.f;
+        if (shaVar.f != null) {
+            return -9223372036854775807L;
         }
+        long c = shaVar.c(j, j2) + shaVar.d(j, j2);
+        return (shaVar.f(c, j) + shaVar.h(c)) - shaVar.i;
+    }
+
+    @Override
+    public final ik9 M(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override
+    public final long O1() {
+        return this.f.d;
+    }
+
+    @Override
+    public final long W1(long j) {
+        return this.f.e(j);
+    }
+
+    @Override
+    public final long Y1(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override
+    public final long d(long j) {
+        return this.f.h(j);
+    }
+
+    @Override
+    public final long l(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override
+    public final long u(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override
+    public final boolean w1() {
+        return this.f.j();
+    }
+
+    @Override
+    public final ob3 b() {
+        return this;
     }
 }

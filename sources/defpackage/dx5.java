@@ -1,46 +1,19 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-public final class dx5 implements ex5 {
-    public final InputContentInfo a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface dx5 {
+    void a(float f);
 
-    public dx5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    @Override
-    public final Uri f() {
-        return this.a.getContentUri();
-    }
+    void e(int[] iArr);
 
-    @Override
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
 
-    @Override
-    public final void h() {
-        this.a.requestPermission();
-    }
+    boolean j();
 
-    @Override
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
+    boolean k(ActionBarLayout actionBarLayout);
 
-    @Override
-    public final Object k() {
-        return this.a;
-    }
-
-    @Override
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public dx5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+    boolean l(ActionBarLayout actionBarLayout, ex5 ex5Var);
 }

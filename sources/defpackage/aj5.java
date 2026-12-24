@@ -1,22 +1,41 @@
 package defpackage;
+public final class aj5 extends zq {
+    public final yl5 c;
 
-import android.app.Activity;
-public final class aj5 extends qb6 {
-    public final bj5 O2;
-
-    public aj5(bj5 bj5Var, bj5 bj5Var2, Activity activity, int i, int i2, k0c k0cVar) {
-        super(i, i2, k0cVar, activity, bj5Var2);
-        this.O2 = bj5Var;
+    public aj5(yl5 yl5Var) {
+        this.c = yl5Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.O2.C0 = false;
-    }
-
-    @Override
-    public final void i0() {
-        this.O2.C0 = false;
+    public final int i(int i) {
+        int i2;
+        tl5 tl5Var;
+        int i3;
+        int i4;
+        int i5;
+        if (yl5.t5) {
+            i2 = 6;
+        } else {
+            i2 = 2;
+        }
+        if (!yl5.u5 && i >= (i3 = (tl5Var = this.c.H1).K) && i < (i4 = tl5Var.L)) {
+            int i6 = i4 - i3;
+            if (i == i4 - 1 && (yl5.t5 || i6 % 2 != 0)) {
+                i5 = 2;
+            } else {
+                i5 = 1;
+            }
+            if (yl5.t5) {
+                if (i6 == 1) {
+                    return 6;
+                }
+                if (i6 != 2) {
+                    return 2;
+                }
+                return 3;
+            }
+            return i5;
+        }
+        return i2;
     }
 }

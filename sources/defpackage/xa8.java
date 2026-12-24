@@ -1,80 +1,78 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class xa8 implements Runnable {
-    public final byte a;
-    public final za8 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
+public final class xa8 extends y20 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    public xa8(za8 za8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = za8Var;
-        this.d = tLObject;
-        this.c = tL_error;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                za8 za8Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                jb8 jb8Var = za8Var.e;
-                if (tLObject instanceof Vector) {
-                    jb8Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        jb8Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    za8Var.a();
-                    return;
-                }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    dk.u0(jb8Var.getParentActivity(), wi6.M0(2131743297, null), true);
+    public xa8(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
+            }
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
+            }
+            Bitmap bitmap = this.o;
+            if (bitmap != null) {
+                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
+                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
+                Bitmap bitmap2 = this.o;
+                if (i > 0) {
+                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
                 } else {
-                    jb8Var.Q1(wi6.M0(2131689472, null), tL_error.text);
+                    this.p = bitmap2;
                 }
-                jb8Var.R1(true, false);
-                return;
-            case 1:
-                za8 za8Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    za8Var2.e.K = password;
-                    TwoStepVerificationActivity.f0(password);
-                    za8Var2.b();
-                    return;
-                }
-                return;
-            default:
-                za8 za8Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    za8Var3.e.K = password2;
-                    TwoStepVerificationActivity.f0(password2);
-                    Utilities.e.b(new w38(za8Var3, za8Var3.b, za8Var3.d, (byte) 3));
-                    return;
-                }
-                return;
+            }
+        } catch (Exception e) {
+            this.s = true;
+            tk4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                yz6.s(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            tk4.g(e2, true);
         }
     }
 
-    public xa8(za8 za8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = za8Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
+    }
+
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

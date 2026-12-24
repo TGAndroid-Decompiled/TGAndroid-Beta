@@ -1,85 +1,20 @@
 package defpackage;
+public abstract class jm2 extends g2 {
+    public static final up4 e;
 
-import android.content.Context;
-import android.view.KeyEvent;
-public final class jm2 extends ym2 {
-    public final int i2;
-    public final int j2;
-    public final lm2 k2;
-
-    public jm2(lm2 lm2Var, Context context, int i, int i2) {
-        super(context);
-        this.k2 = lm2Var;
-        this.i2 = i;
-        this.j2 = i2;
-        this.Q1 = 1.0f;
-        this.R1 = new l1b(this, ym2.e2);
-        this.S1 = new l1b(this, ym2.f2);
-        this.T1 = new l1b(this, ym2.g2);
-        this.U1 = new l1b(this, ym2.h2);
-        this.V1 = true;
-        this.W1 = 1.0f;
-        this.X1 = 1.0f;
-        this.d2 = false;
-        setBackground(null);
-        r1c.X(this, p0c.A6, null);
-        setMovementMethod(null);
-        addTextChangedListener(new d7(this, (byte) 13));
+    static {
+        jg4 jg4Var = new jg4(jm2.class, "ChunkOffsetBox.java");
+        e = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() != 4) {
-            int keyCode = keyEvent.getKeyCode();
-            lm2 lm2Var = this.k2;
-            int length = lm2Var.f.length;
-            int i = this.i2;
-            if (i < length) {
-                if (keyEvent.getAction() == 1) {
-                    if (keyCode == 67) {
-                        int length2 = lm2Var.f[i].length();
-                        ym2[] ym2VarArr = lm2Var.f;
-                        if (length2 == 1) {
-                            ym2VarArr[i].F();
-                            lm2Var.f[i].setText("");
-                            return true;
-                        } else if (ym2VarArr[i].length() == 0 && i > 0) {
-                            int i2 = i - 1;
-                            ym2 ym2Var = lm2Var.f[i2];
-                            ym2Var.setSelection(ym2Var.length());
-                            for (int i3 = 0; i3 < i; i3++) {
-                                ym2[] ym2VarArr2 = lm2Var.f;
-                                if (i3 == i2) {
-                                    ym2VarArr2[i2].requestFocus();
-                                } else {
-                                    ym2VarArr2[i3].clearFocus();
-                                }
-                            }
-                            lm2Var.f[i2].F();
-                            lm2Var.f[i2].setText("");
-                            return true;
-                        }
-                    }
-                    if (keyCode >= 7 && keyCode <= 16) {
-                        String num = Integer.toString(keyCode - 7);
-                        if (lm2Var.f[i].getText() != null && num.equals(lm2Var.f[i].getText().toString())) {
-                            if (i >= this.j2 - 1) {
-                                lm2Var.a();
-                                return true;
-                            }
-                            lm2Var.f[i + 1].requestFocus();
-                            return true;
-                        }
-                        if (lm2Var.f[i].length() > 0) {
-                            lm2Var.f[i].F();
-                        }
-                        lm2Var.f[i].setText(num);
-                    }
-                    return true;
-                }
-                return isFocused();
-            }
-        }
-        return false;
+    public final String toString() {
+        qra b = jg4.b(e, this, this);
+        st9.a().getClass();
+        st9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        dkb dkbVar = (dkb) this;
+        ds1.q(jg4.b(dkb.h, dkbVar, dkbVar));
+        return xyb.i(sb, dkbVar.f.length, "]");
     }
 }

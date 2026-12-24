@@ -28,18 +28,18 @@ public final class o6 implements Runnable {
                     eVar.onTransitionAnimationStart(false, false);
                 }
                 this.c.onTransitionAnimationStart(true, false);
-                actionBarLayout.f0(true, true, this.d);
+                actionBarLayout.g0(true, true, this.d);
                 return;
             }
             Runnable runnable = actionBarLayout.e;
             if (runnable != null) {
-                bm.r(runnable);
-                boolean z = actionBarLayout.Y0;
+                cn.r(runnable);
+                boolean z = actionBarLayout.b1;
                 Runnable runnable2 = actionBarLayout.e;
                 if (z) {
                     runnable2.run();
                 } else {
-                    bm.h3(runnable2, 200L);
+                    cn.h3(runnable2, 200L);
                 }
             }
         }

@@ -1,105 +1,89 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.List;
-public final class p36 implements za4 {
-    public bb4 b;
-    public byte c;
-    public int d;
-    public int e;
-    public fp7 g;
-    public sd3 h;
-    public jj2 i;
-    public qp7 j;
-    public final m88 a = new m88(2);
-    public long f = -1;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.ui.Components.s;
+public final class p36 extends TextureView {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final int b(defpackage.ab4 r26, defpackage.b31 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p36.b(ab4, b31):int");
+    public p36(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean c(ab4 ab4Var) {
-        String v;
-        m88 m88Var = this.a;
-        m88Var.K(2);
-        ((sd3) ab4Var).d(m88Var.a, 0, 2, false);
-        if (m88Var.H() == 65496) {
-            while (true) {
-                sd3 sd3Var = (sd3) ab4Var;
-                m88Var.K(2);
-                sd3Var.d(m88Var.a, 0, 2, false);
-                int H = m88Var.H();
-                this.d = H;
-                if (H == 65498) {
-                    break;
-                }
-                m88Var.K(2);
-                sd3Var.d(m88Var.a, 0, 2, false);
-                int H2 = m88Var.H() - 2;
-                if (H2 < 0) {
-                    break;
-                } else if (this.d != 65505) {
-                    sd3Var.a(H2, false);
-                } else {
-                    m88Var.K(H2);
-                    sd3Var.d(m88Var.a, 0, H2, false);
-                    if (Objects.equals(m88Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = m88Var.v()) != null) {
-                        for (int i = 0; i < 4; i++) {
-                            if (v.contains(ywd.a[i] + "=\"1\"")) {
-                                return true;
-                            }
-                        }
-                        continue;
+    public final void invalidate() {
+        e7a e7aVar;
+        switch (this.a) {
+            case 0:
+                s sVar = (s) this.b;
+                sVar.S();
+                if (!sVar.M0 && (e7aVar = sVar.a0) != null && e7aVar.a == 3) {
+                    sVar.M0 = true;
+                    try {
+                        sVar.K0 = SystemClock.elapsedRealtimeNanos();
+                        sVar.a0();
+                    } finally {
+                        sVar.M0 = false;
                     }
                 }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.c = (byte) 0;
-            this.j = null;
-        } else if (this.c == 5) {
-            qp7 qp7Var = this.j;
-            qp7Var.getClass();
-            qp7Var.d(j, j2);
+                super.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
     }
 
     @Override
-    public final List e() {
-        jv5 jv5Var = lv5.b;
-        return gk9.e;
-    }
-
-    @Override
-    public final void f(bb4 bb4Var) {
-        this.b = bb4Var;
-    }
-
-    public final void g() {
-        bb4 bb4Var = this.b;
-        bb4Var.getClass();
-        bb4Var.j0();
-        this.b.u0(new zd0(-9223372036854775807L));
-        this.c = (byte) 6;
-    }
-
-    @Override
-    public final void release() {
-        qp7 qp7Var = this.j;
-        if (qp7Var != null) {
-            qp7Var.getClass();
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                x8b x8bVar = (x8b) this.b;
+                setMeasuredDimension(x8bVar.g, x8bVar.h);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final za4 a() {
-        return this;
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                ko4 ko4Var = ((wp8) this.b).p0;
+                if (ko4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    yo0 yo0Var = ko4Var.M;
+                    if (yo0Var != null) {
+                        Matrix matrix2 = yo0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        yo0Var.c(matrix2);
+                        ko4Var.b(false, false, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.setTransform(matrix);
+                return;
+        }
     }
 }

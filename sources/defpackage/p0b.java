@@ -1,111 +1,160 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class p0b extends Drawable implements Drawable.Callback {
-    public final io a;
-    public final Paint b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getCommonChats;
+import org.telegram.ui.ActionBar.e;
+public final class p0b extends to9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public final a2b r;
 
-    public p0b() {
-        io ioVar = new io(false, true, true);
-        this.a = ioVar;
-        ioVar.setCallback(this);
-        ioVar.n(0.3f, 165L, a73.h);
-        ioVar.b = 1;
-        ioVar.x(bm.o());
-        ioVar.w(bm.M(10.0f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = ioVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(bm.O(0.6f));
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
+    public p0b(a2b a2bVar, Context context) {
+        this.r = a2bVar;
+        this.c = context;
     }
 
-    public static String a(float f) {
-        float round = Math.round(f * 10.0f) / 10.0f;
-        long j = round;
-        if (round == ((float) j)) {
-            return String.valueOf(j);
+    @Override
+    public final boolean D(vp9 vp9Var) {
+        int i = vp9Var.f;
+        if (i != 14 && i != 25) {
+            return false;
         }
-        return String.valueOf(round);
+        return true;
     }
 
-    public final void b(boolean z, float f) {
-        String concat = a(f).concat("X");
-        io ioVar = this.a;
-        if (z && TextUtils.equals(ioVar.i, concat)) {
-            return;
-        }
-        ioVar.a();
-        ioVar.t(concat, z, true);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        io ioVar = this.a;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setStrokeWidth(bm.O(1.6f));
-            RectF rectF = bm.P;
-            float M = ((bm.M(24.0f) - ioVar.c()) / 2.0f) - bm.O(3.0f);
-            float O = bm.O(0.2f) + ((bm.M(24.0f) - ioVar.e) / 2.0f);
-            float c = ioVar.c();
-            rectF.set(M, O, bm.O(3.0f) + ((c + bm.M(24.0f)) / 2.0f), (bm.M(24.0f) + ioVar.e) / 2.0f);
-            canvas.drawRoundRect(rectF, bm.O(3.0f), bm.O(3.0f), paint);
-        }
-        ioVar.a.setStrokeWidth(bm.O(0.3f));
-        ioVar.setBounds(0, (int) ((bm.M(24.0f) - ioVar.e) / 2.0f), bm.M(24.0f), (int) ((bm.M(24.0f) + ioVar.e) / 2.0f));
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.C = i;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setAlpha(i);
+    public final void E(long j) {
+        e eVar = this.r.k1;
+        if (!this.e) {
+            TLMethod_messages_getCommonChats tLMethod_messages_getCommonChats = new TLMethod_messages_getCommonChats();
+            TLRPC.InputUser r1 = eVar.getMessagesController().r1(F());
+            tLMethod_messages_getCommonChats.user_id = r1;
+            if (r1 instanceof TLRPC.TL_inputUserEmpty) {
+                return;
+            }
+            tLMethod_messages_getCommonChats.limit = 100;
+            tLMethod_messages_getCommonChats.max_id = j;
+            this.e = true;
+            f();
+            this.n = eVar.getConnectionsManager().sendRequest(tLMethod_messages_getCommonChats, new aka(this, (byte) 1));
+            eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
         }
     }
 
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final long F() {
+        a2b a2bVar = this.r;
+        long j = a2bVar.c1;
+        if (km3.B(j)) {
+            return a2bVar.k1.getMessagesController().b1(Integer.valueOf((int) (j & 4294967295L))).user_id;
+        }
+        return j;
+    }
+
+    public final boolean G() {
+        TLRPC.User a2;
+        if (!this.d.isEmpty() && (a2 = this.r.k1.getMessagesController().a2(Long.valueOf(F()))) != null && !a2.bot && !a2.self && !uwc.z(a2)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int b() {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 1;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty()) {
+            if (G()) {
+                size++;
+            }
+            if (!this.h) {
+                return size + 1;
+            }
+            return size;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 15;
+        }
+        if (G()) {
+            if (i == 0) {
+                return 25;
+            }
+            i--;
+        }
+        if (i < arrayList.size()) {
+            return 14;
+        }
+        return 16;
+    }
+
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        int i2 = vp9Var.f;
+        View view = vp9Var.a;
+        boolean z = false;
+        if (i2 == 14) {
+            if (view instanceof tc9) {
+                tc9 tc9Var = (tc9) view;
+                if (G()) {
+                    i--;
+                }
+                ArrayList arrayList = this.d;
+                tc9Var.v((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
+                if (i != arrayList.size() - 1 || !this.h) {
+                    z = true;
+                }
+                tc9Var.P = z;
+            }
+        } else if (i2 == 25 && (view instanceof vw6)) {
+            ((vw6) view).b(2131232191, 5, xo6.a0(null, null, 2131751668, uwc.k(this.r.k1.getMessagesController().a2(Long.valueOf(F())), true)), true);
+        }
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        tc9 tc9Var;
+        a2b a2bVar = this.r;
+        h8c h8cVar = a2bVar.u1;
+        Context context = this.c;
+        if (i != 14) {
+            if (i != 15) {
+                if (i != 25) {
+                    pt4 pt4Var = new pt4(context, h8cVar);
+                    pt4Var.setIsSingleCell(true);
+                    pt4Var.x = false;
+                    pt4Var.setViewType(1);
+                    tc9Var = pt4Var;
+                } else {
+                    vw6 vw6Var = new vw6(context, h8cVar);
+                    vw6Var.a(l8c.p6, l8c.o6);
+                    vw6Var.setTextLeft(cn.C);
+                    tc9Var = vw6Var;
+                }
+            } else {
+                xj G = a2b.G(6, a2bVar.c1, h8cVar, context);
+                G.setLayoutParams(new hp9(-1, -1));
+                return new vp9(G);
+            }
+        } else {
+            tc9 tc9Var2 = new tc9(context, h8cVar);
+            tc9Var2.I0 = true;
+            tc9Var = tc9Var2;
+        }
+        return yz6.g(tc9Var, tc9Var, -1, -2);
     }
 }

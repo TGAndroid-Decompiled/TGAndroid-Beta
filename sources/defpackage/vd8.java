@@ -1,97 +1,118 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vd8 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final r35 e;
-    public final mf0 f;
-    public final v35 h;
-    public TLRPC.Document n;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class vd8 extends LinearLayout {
+    public final TextView a;
+    public final ud8 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final xd8 r;
 
-    public vd8(k0c k0cVar, Context context, boolean z) {
+    public vd8(xd8 xd8Var, Context context) {
         super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        r35 r35Var = new r35(k0cVar, frameLayout, false);
-        this.e = r35Var;
-        frameLayout.setBackground(r35Var);
-        addView(frameLayout, o6f.e(-1, -1, 119));
-        cdf.b(frameLayout, 0.025f, 1.25f);
-        mf0 mf0Var = new mf0(context);
-        this.f = mf0Var;
-        frameLayout.addView(mf0Var, o6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (z) {
-            v35 v35Var = new v35(context);
-            this.h = v35Var;
-            addView(v35Var, o6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
-            return;
-        }
-        this.h = null;
+        this.r = xd8Var;
+        setOrientation(0);
+        int i = l8c.c6;
+        fx5 fx5Var = xd8Var.m1;
+        setBackground(l8c.d0(l8c.u0(i, fx5Var), 2, -1));
+        ud8 ud8Var = new ud8(this, context);
+        this.b = ud8Var;
+        addView(ud8Var, mgf.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = l8c.y8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        n9c.s(imageView2, i2, fx5Var, mode);
+        ud8Var.addView(this.c, mgf.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        n9c.s(this.d, i2, fx5Var, mode);
+        this.d.setVisibility(8);
+        ud8Var.addView(this.d, mgf.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        n9c.X(textView, i2, fx5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, mgf.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(2131232413);
+        imageView4.setScaleType(scaleType);
+        n9c.s(imageView4, l8c.b7, fx5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, mgf.o(50, -1));
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        boolean z = true;
-        if (i % 3 != 1) {
-            z = false;
-        }
-        if (z) {
-            i3 = bm.M(4.0f);
-            i2 = bm.M(4.0f);
-        } else {
-            i2 = 0;
-            i3 = 0;
-        }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        r35 r35Var = this.e;
-        r35Var.d(stargiftattributebackdrop);
-        r35Var.e(this.c);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.e.f(z, z2);
-        if (z) {
-            f = 0.9f;
-        } else {
-            f = 1.0f;
-        }
-        mf0 mf0Var = this.f;
+    public final void a(int i, boolean z, boolean z2) {
         if (z2) {
-            mf0Var.animate().scaleX(f).scaleY(f).start();
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
+                a(i, false, false);
+                return;
+            }
+            this.f = z;
+            this.d.setImageResource(i);
+            this.d.setVisibility(0);
+            this.d.setAlpha(1.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new v40((byte) 7, this, z));
+            this.h.addListener(new o58(this, (byte) 3));
+            this.h.setInterpolator(m93.h);
+            this.h.setDuration(420L);
+            this.h.start();
             return;
         }
-        mf0Var.animate().cancel();
-        mf0Var.setScaleX(f);
-        mf0Var.setScaleY(f);
+        this.c.setImageResource(i);
     }
 
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        mf0 mf0Var = this.f;
-        if (document == null) {
-            mf0Var.c();
-            this.n = null;
-        } else if (this.n == document) {
-        } else {
-            this.n = document;
-            TLRPC.PhotoSize y = uf4.y(document.thumbs, bm.M(100.0f), false, null, false);
-            mf0Var.k(gu5.b(document), "100_100", gu5.c(y, document), "100_100", os3.f(document, p0c.U6, 0.3f, null), starGift);
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override
+    public final boolean performClick() {
+        xd8 xd8Var = this.r;
+        o8 o8Var = xd8Var.n1;
+        if (o8Var != null && o8Var.isShowing()) {
+            xd8Var.n1.d(true);
         }
+        return super.performClick();
     }
 
-    public long getGiftId() {
-        return this.a;
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override
+    public void setSelected(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.n.setVisibility(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

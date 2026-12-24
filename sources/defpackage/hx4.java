@@ -1,52 +1,96 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hx4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
+import java.util.List;
+public final class hx4 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public float E;
+    public int F;
+    public boolean G;
+    public float H;
+    public byte[] I;
+    public int J;
+    public tq2 K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public String a;
+    public String b;
+    public b16 c;
+    public String d;
+    public int e;
+    public int f;
+    public float g;
+    public int h;
+    public int i;
+    public int j;
+    public String k;
+    public qt7 l;
+    public String m;
+    public boolean n;
+    public long o;
+    public String p;
+    public int q;
+    public String r;
+    public String s;
+    public int t;
+    public int u;
+    public List v;
+    public dy3 w;
+    public long x;
+    public boolean y;
+    public int z;
 
-    public hx4(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    public hx4() {
+        bw4 bw4Var = b16.b;
+        this.c = zq9.e;
+        this.g = -1.0f;
+        this.i = -1;
+        this.j = -1;
+        this.t = -1;
+        this.u = -1;
+        this.x = Long.MAX_VALUE;
+        this.z = -1;
+        this.A = -1;
+        this.B = -1;
+        this.C = -1;
+        this.D = -1;
+        this.E = -1.0f;
+        this.H = 1.0f;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1;
+        this.S = -1;
+        this.T = 1;
+        this.U = -1;
+        this.V = -1;
+        this.W = 0;
+        this.h = 0;
+        this.n = false;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ex4 ex4Var = ((ox4) obj).b;
-                ex4Var.d = f3 * floatValue;
-                ex4Var.e = f2 * floatValue;
-                ex4Var.i = floatValue * f;
-                return;
-            case 1:
-                ki5 ki5Var = (ki5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki5Var.z0 = ho4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                ki5Var.s0 = f2 * floatValue2;
-                ki5Var.t0 = f * floatValue2;
-                ki5Var.invalidate();
-                return;
-            default:
-                hyc hycVar = (hyc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hycVar.f1 = ho4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                hycVar.Y0 = f2 * floatValue3;
-                hycVar.Z0 = f * floatValue3;
-                hycVar.s.invalidate();
-                return;
+    public final void a(float f) {
+        boolean z;
+        if (f != -1.0f && f <= 0.0f) {
+            z = false;
+        } else {
+            z = true;
         }
+        alf.f(z);
+        this.E = f;
     }
 }

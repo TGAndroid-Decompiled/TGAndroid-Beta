@@ -1,55 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-public final class ke3 implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final qe3 c;
-
-    public ke3(qe3 qe3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = qe3Var;
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        qe3 qe3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    pe3 pe3Var = (pe3) obj;
-                    qe3Var.C(pe3Var.a, pe3Var);
-                    qe3Var.w.add(pe3Var);
-                }
-                arrayList.clear();
-                qe3Var.u.remove(arrayList);
-                return;
-            default:
-                int i2 = Integer.MAX_VALUE;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((cj9) arrayList.get(size2)).b());
-                }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    cj9 cj9Var = (cj9) arrayList.get(size3);
-                    View view = cj9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    qe3Var.y.add(cj9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(qe3Var.h()).setStartDelay((cj9Var.b() - i2) * qe3Var.D).setInterpolator(qe3Var.h);
-                    animate.setUpdateListener(new ie3(qe3Var, cj9Var, (byte) 1));
-                    animate.setListener(new le3(qe3Var, cj9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                qe3Var.t.remove(arrayList);
-                return;
-        }
+import androidx.car.app.model.DateTimeWithZone;
+import j$.time.LocalDateTime;
+import j$.time.ZoneId;
+import j$.time.ZoneOffset;
+import j$.time.ZonedDateTime;
+import j$.time.format.TextStyle;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public abstract class ke3 {
+    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
+        Objects.requireNonNull(zonedDateTime);
+        LocalDateTime p = zonedDateTime.p();
+        ZoneId zone = zonedDateTime.getZone();
+        ZoneOffset offset = zone.getRules().getOffset(p);
+        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
     }
 }

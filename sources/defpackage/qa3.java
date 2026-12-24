@@ -1,49 +1,32 @@
 package defpackage;
 
-import java.io.File;
-public final class qa3 extends lsb implements ow4 {
-    public final byte a;
-    public byte b;
-    public Object c;
-    public Object d;
-    public final Object e;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class qa3 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public qa3(Object obj, nz2 nz2Var, byte b) {
-        super(2, nz2Var);
-        this.a = b;
-        this.e = obj;
+    static {
+        String str = ayc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                qa3 qa3Var = new qa3((eb3) obj2, nz2Var, (byte) 0);
-                qa3Var.c = obj;
-                return qa3Var;
-            default:
-                qa3 qa3Var2 = new qa3((File) obj2, nz2Var, (byte) 1);
-                qa3Var2.c = obj;
-                return qa3Var2;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        switch (b) {
-            case 0:
-                return ((qa3) create((kq4) obj, (nz2) obj2)).invokeSuspend(emcVar);
-            default:
-                return ((qa3) create((fz8) obj, (nz2) obj2)).invokeSuspend(emcVar);
-        }
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qa3.invokeSuspend(java.lang.Object):java.lang.Object");
+        return bundle2;
     }
 }

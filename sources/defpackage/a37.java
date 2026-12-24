@@ -1,12 +1,36 @@
 package defpackage;
+public final class a37 implements Runnable {
+    public final byte a;
+    public final x57 b;
+    public final long c;
+    public final long d;
+    public final int[] e;
 
-import android.widget.TextView;
-public final class a37 extends y27 {
-    public final int A;
-    public final e37 B;
-    public final TextView z;
+    public a37(x57 x57Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
+    }
 
-    public a37(defpackage.e37 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a37.<init>(e37, android.view.View):void");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        x57 x57Var = this.b;
+        switch (b) {
+            case 0:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            case 1:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            default:
+                x57Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+        }
     }
 }

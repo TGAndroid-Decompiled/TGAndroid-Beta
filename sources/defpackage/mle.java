@@ -1,17 +1,15 @@
 package defpackage;
-public final class mle implements m08 {
-    public static final mle a = new Object();
+public abstract class mle {
+    public static final fle a;
+    public static final fle b;
 
     static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+        fle fleVar = null;
+        try {
+            fleVar = (fle) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = fleVar;
+        b = new Object();
     }
 }

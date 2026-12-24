@@ -1,12 +1,6 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface r42 {
-    void A();
-
-    void S();
-
-    void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
-
-    void n(ArrayList arrayList, boolean z, int i, long j);
+import android.widget.FrameLayout;
+public abstract class r42 extends FrameLayout {
+    public ob5 a;
 }

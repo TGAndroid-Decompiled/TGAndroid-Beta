@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class h4d extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final nd d;
-    public final s4d e;
-
-    public h4d(s4d s4dVar, Context context) {
-        super(context);
-        this.e = s4dVar;
-        this.d = new nd(this, (byte) 11);
+public abstract class h4d {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.c1();
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

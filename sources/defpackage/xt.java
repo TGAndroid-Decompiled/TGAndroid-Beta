@@ -1,98 +1,84 @@
 package defpackage;
 
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.a;
-import org.telegram.ui.o;
-public final class xt implements Runnable {
-    public final byte a;
-    public final o b;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class xt extends c4 {
+    public static final Parcelable.Creator<xt> CREATOR = new z8e((byte) 27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public xt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public xt(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof xt) {
+                xt xtVar = (xt) obj;
+                if (vg1.d(this.a, xtVar.a) && vg1.d(this.b, xtVar.b) && vg1.d(this.c, xtVar.c) && vg1.d(this.d, xtVar.d) && vg1.d(this.e, xtVar.e) && vg1.d(this.f, xtVar.f) && vg1.d(this.h, xtVar.h)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
+    }
+
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            size = 0;
+        } else {
+            size = arrayList.size();
+        }
+        String valueOf = String.valueOf(this.e);
+        StringBuilder l = xyb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        l.append(size);
+        l.append(", senderAppIdentifier: ");
+        l.append(this.d);
+        l.append(", senderAppLaunchUrl: ");
+        yz6.v(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        l.append(this.h);
+        return l.toString();
     }
 
     @Override
-    public final void run() {
-        float f;
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
-                if (currentProgress > 0.0f) {
-                    if (currentProgress < 0.25f) {
-                        f = 0.01f;
-                    } else {
-                        f = 0.02f;
-                    }
-                    sb6 sb6Var = oVar.i0.e0;
-                    sb6Var.a(true, sb6Var.getCurrentProgress() + f);
-                    bm.h3(oVar.k0, 100L);
-                    return;
-                }
-                return;
-            case 1:
-                bm.g3(new xt(oVar, (byte) 10));
-                return;
-            case 2:
-                oVar.L.a(true);
-                return;
-            case 3:
-                oVar.L.a(true);
-                return;
-            case 4:
-                bm.g3(new xt(oVar, (byte) 10));
-                return;
-            case 5:
-                oVar.a0();
-                return;
-            case 6:
-                a aVar = oVar.h0;
-                if (aVar != null) {
-                    aVar.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    oVar.K();
-                    return;
-                }
-                return;
-            case 7:
-                oVar.f0();
-                return;
-            case 8:
-                e T = LaunchActivity.T();
-                if (T != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    T.showAsSheet(new ubd(new ut(oVar, (byte) 3)), obj);
-                    return;
-                }
-                return;
-            case 9:
-                a aVar2 = oVar.h0;
-                if (aVar2 != null && oVar.g0 != null) {
-                    aVar2.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    bm.x1(oVar.M.getCurrentFocus());
-                    return;
-                }
-                return;
-            case 10:
-                oVar.d0();
-                return;
-            default:
-                try {
-                    if (oVar.g0.getParent() != null) {
-                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.l(parcel, 3, this.b);
+        umf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        umf.l(parcel, 6, this.d);
+        umf.k(parcel, 7, this.e, i);
+        umf.l(parcel, 8, this.f);
+        umf.l(parcel, 9, this.h);
+        umf.a(parcel, 10, this.n);
+        umf.a(parcel, 11, this.r);
+        umf.s(parcel, r);
     }
 }

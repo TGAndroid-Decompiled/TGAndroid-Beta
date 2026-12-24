@@ -1,34 +1,23 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.lang.ref.WeakReference;
-public final class uk0 implements DialogInterface.OnClickListener {
-    public final byte a = 0;
-    public final Object b;
+import java.util.List;
+public final class uk0 implements xk0, yf9 {
+    public final byte a;
+    public final yk0 b;
 
-    public uk0(vk0 vk0Var) {
-        this.b = new WeakReference(vk0Var);
+    public uk0(yk0 yk0Var, byte b) {
+        this.a = b;
+        this.b = yk0Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((vk0) weakReference.get()).e(true);
-                    return;
-                }
-                return;
-            default:
-                ((vl4) obj).D0.e(true);
-                return;
-        }
+    public final void a(bl0 bl0Var, List list) {
+        this.b.m(bl0Var, list, null);
     }
 
-    public uk0(vl4 vl4Var) {
-        this.b = vl4Var;
+    @Override
+    public final void b(bl0 bl0Var, List list) {
+        byte b = this.a;
+        this.b.n(bl0Var, list);
     }
 }

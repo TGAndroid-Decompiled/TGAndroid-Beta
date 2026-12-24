@@ -1,35 +1,12 @@
 package defpackage;
+public interface z68 {
+    z68 a(jj4 jj4Var, Object obj);
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z68 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l78 b;
+    z68 d(jj4 jj4Var, boolean z);
 
-    public z68(l78 l78Var, byte b) {
-        this.a = b;
-        this.b = l78Var;
-    }
+    z68 e(jj4 jj4Var, int i);
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l78 l78Var = this.b;
-        switch (b) {
-            case 0:
-                l78Var.E1 = 0.0f;
-                l78Var.C1.setAlpha(1.0f);
-                l78Var.C1.setVisibility(8);
-                l78Var.C1.k();
-                return;
-            case 1:
-                l78Var.W1.setTranslationY(0.0f);
-                return;
-            default:
-                l78Var.Z1 = false;
-                l78Var.W1.setTranslationY(0.0f);
-                l78Var.n0();
-                return;
-        }
-    }
+    z68 f(jj4 jj4Var, double d);
+
+    z68 g(jj4 jj4Var, long j);
 }

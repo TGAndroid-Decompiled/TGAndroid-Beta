@@ -1,17 +1,41 @@
 package defpackage;
+public final class oc0 extends of4 {
+    public final Integer a;
 
-import android.app.Activity;
-public final class oc0 extends wc0 {
-    public final nc0 Q;
-
-    public oc0(xc0 xc0Var, Activity activity, nc0 nc0Var) {
-        super(xc0Var, activity);
-        this.Q = nc0Var;
+    public oc0(Integer num) {
+        this.a = num;
     }
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.Q.invalidate();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof of4)) {
+            return false;
+        }
+        Integer num = this.a;
+        oc0 oc0Var = (oc0) ((of4) obj);
+        if (num == null) {
+            if (oc0Var.a == null) {
+                return true;
+            }
+            return false;
+        }
+        return num.equals(oc0Var.a);
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        return 1000003 ^ hashCode;
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

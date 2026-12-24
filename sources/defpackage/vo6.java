@@ -1,85 +1,202 @@
 package defpackage;
+public final class vo6 {
+    public final byte a;
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_getPassword;
-import org.telegram.ui.ActionBar.e;
-public final class vo6 implements x03, OnSuccessListener, OnFailureListener {
-    public final bp6 a;
-
-    public vo6(bp6 bp6Var) {
-        this.a = bp6Var;
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        int i;
-        bp6 bp6Var = this.a;
-        cp6 cp6Var = bp6Var.j0;
-        if (!bp6Var.c0) {
-            if (exc instanceof ConnectionsManager.RequestException) {
-                String message = exc.getMessage();
-                if (message != null) {
-                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                        TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                        i = ((e) cp6Var).currentAccount;
-                        ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new uo6(bp6Var, (byte) 1), 10);
-                        return;
-                    }
-                    boolean z = l21.a;
-                    new j41(cp6Var.a0, null).f0(message, false);
+    public final int a(int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
                 }
-            } else if (!(exc instanceof CancellationException)) {
-                zf4.g(exc, true);
-            }
-            if (bp6Var.o()) {
-                bp6Var.t(false);
-            }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i2 >= 3 && i2 <= 10) {
+                    return 8;
+                }
+                if (i2 >= 11 && i2 <= 99) {
+                    return 16;
+                }
+                return 0;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
+                }
+                if (i4 >= 2 && i4 <= 4 && (i3 < 12 || i3 > 14)) {
+                    return 8;
+                }
+                if (i4 != 0 && ((i4 < 5 || i4 > 9) && (i3 < 11 || i3 > 14))) {
+                    return 0;
+                }
+                return 16;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                if (i == 6) {
+                    return 16;
+                }
+                return 0;
+            case 3:
+                if (i == 1) {
+                    return 2;
+                }
+                if (i >= 2 && i <= 4) {
+                    return 8;
+                }
+                return 0;
+            case 4:
+                if (i >= 0 && i < 2) {
+                    return 2;
+                }
+                return 0;
+            case 5:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                return 0;
+            case 6:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i % 10 == 1 && i % 100 != 11) {
+                    return 2;
+                }
+                return 0;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 == 1 && (i5 < 11 || i5 > 19)) {
+                    return 2;
+                }
+                if (i6 >= 2 && i6 <= 9 && (i5 < 11 || i5 > 19)) {
+                    return 8;
+                }
+                return 0;
+            case 8:
+                if (i % 10 == 1 && i != 11) {
+                    return 2;
+                }
+                return 0;
+            case 9:
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i != 0 && (i7 < 2 || i7 > 10)) {
+                    if (i7 >= 11 && i7 <= 19) {
+                        return 16;
+                    }
+                    return 0;
+                }
+                return 8;
+            case 10:
+                return 0;
+            case 11:
+                if (i == 1) {
+                    return 2;
+                }
+                return 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 >= 2 && i9 <= 4 && (i8 < 12 || i8 > 14)) {
+                    return 8;
+                }
+                if ((i9 >= 0 && i9 <= 1) || ((i9 >= 5 && i9 <= 9) || (i8 >= 12 && i8 <= 14))) {
+                    return 16;
+                }
+                return 0;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i != 0 && (i10 < 1 || i10 > 19)) {
+                    return 0;
+                }
+                return 8;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 == 1 && i11 != 11) {
+                    return 2;
+                }
+                if (i12 >= 2 && i12 <= 4 && (i11 < 12 || i11 > 14)) {
+                    return 8;
+                }
+                return 0;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                if (i13 >= 3 && i13 <= 4) {
+                    return 8;
+                }
+                return 0;
+            case 16:
+                if (i >= 0 && i <= 1) {
+                    return 2;
+                }
+                if (i >= 2 && i <= 10) {
+                    return 8;
+                }
+                return 0;
+            case 17:
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                return 0;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                if (i == 6) {
+                    return 16;
+                }
+                return 0;
+            default:
+                if (i != 0 && i != 1) {
+                    return 0;
+                }
+                return 2;
         }
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-        bp6 bp6Var = this.a;
-        cp6 cp6Var = bp6Var.j0;
-        if (bp6Var.c0) {
-            return;
-        }
-        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-            TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization;
-            cp6Var.s0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-            TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-            if (tL_help_termsOfService != null) {
-                cp6Var.v0 = tL_help_termsOfService;
-            }
-            cp6Var.T1(5, true, xu2.j("fromFirebasePhoneNumberVerification", true), false);
-        } else if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
-            cp6Var.L1((TLRPC.TL_auth_authorization) auth_authorization, false);
-        } else {
-            bp6Var.t(false);
-        }
-    }
-
-    @Override
-    public final void t(u03 u03Var) {
-        bp6 bp6Var = this.a;
-        bp6Var.L = true;
-        String str = u03Var.c;
-        bp6Var.a.setText(str);
-        bp6Var.u(str, u03Var);
-        bp6Var.G = u03Var;
-        bp6Var.F = (byte) 0;
-        bp6Var.L = false;
-        SharedPreferences.Editor edit = pk7.e1().edit();
-        edit.putString("phone_code_last_matched_" + u03Var.c, u03Var.d).apply();
-        bm.h3(new qo6(bp6Var, (byte) 3), 300L);
-        zo6 zo6Var = bp6Var.b;
-        zo6Var.requestFocus();
-        zo6Var.setSelection(zo6Var.length());
     }
 }

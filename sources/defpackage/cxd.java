@@ -1,29 +1,52 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class cxd extends gtd {
-    public final hxd h;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class cxd extends fj0 {
+    public final byte q;
 
-    public cxd(hxd hxdVar) {
-        super((byte) 0);
-        this.h = hxdVar;
+    public cxd(rud rudVar, byte b) {
+        super(j70.a, rudVar);
+        this.q = b;
     }
 
     @Override
-    public final Object get(int i) {
-        hxd hxdVar = this.h;
-        dmf.a(i, hxdVar.r ? 1 : 0);
-        Object[] objArr = hxdVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final void a(vv9 vv9Var) {
+        a(vv9Var);
     }
 
     @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final vv9 d(Status status) {
+        byte b = this.q;
+        return status;
+    }
+
+    @Override
+    public final void n(yb5 yb5Var) {
+        switch (this.q) {
+            case 0:
+                wwd wwdVar = (wwd) yb5Var;
+                gxd gxdVar = (gxd) wwdVar.k();
+                zwd zwdVar = new zwd(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = wwdVar.F;
+                Parcel e = gxdVar.e();
+                int i = twd.a;
+                e.writeStrongBinder(zwdVar);
+                twd.c(e, googleSignInOptions);
+                gxdVar.f(e, 102);
+                return;
+            default:
+                wwd wwdVar2 = (wwd) yb5Var;
+                gxd gxdVar2 = (gxd) wwdVar2.k();
+                zwd zwdVar2 = new zwd(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = wwdVar2.F;
+                Parcel e2 = gxdVar2.e();
+                int i2 = twd.a;
+                e2.writeStrongBinder(zwdVar2);
+                twd.c(e2, googleSignInOptions2);
+                gxdVar2.f(e2, 103);
+                return;
+        }
     }
 }

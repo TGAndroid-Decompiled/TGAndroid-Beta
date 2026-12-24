@@ -1,12 +1,17 @@
 package defpackage;
+public final class cwe implements y68 {
+    public static final cwe a = new Object();
 
-import java.util.Date;
-public abstract class cwe {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

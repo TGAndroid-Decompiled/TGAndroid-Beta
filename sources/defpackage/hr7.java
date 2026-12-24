@@ -1,149 +1,147 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Map;
-public class hr7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final h3a b = new h3a();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final gx3 j;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class hr7 implements Runnable {
+    public final byte a;
+    public final et7 b;
+    public final int c;
+    public final long d;
 
-    public hr7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new gx3(this, (byte) 23);
-        this.e = obj;
-        this.g = -1;
+    public hr7(et7 et7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = et7Var;
+        this.c = i;
+        this.d = j;
     }
 
-    public static void a(String str) {
-        ws.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        cub.b(ho4.x("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(zg6 zg6Var) {
-        if (zg6Var.b) {
-            if (!zg6Var.e()) {
-                zg6Var.a(false);
-                return;
-            }
-            int i = zg6Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            zg6Var.c = i2;
-            zg6Var.a.P0(this.e);
-        }
-    }
-
-    public final void c(zg6 zg6Var) {
-        if (this.h) {
-            this.i = true;
-            return;
-        }
-        this.h = true;
-        do {
-            this.i = false;
-            if (zg6Var != null) {
-                b(zg6Var);
-                zg6Var = null;
-            } else {
-                h3a h3aVar = this.b;
-                f3a f3aVar = new f3a(h3aVar);
-                h3aVar.c.put(f3aVar, Boolean.FALSE);
-                while (f3aVar.hasNext()) {
-                    b((zg6) ((Map.Entry) f3aVar.next()).getValue());
-                    if (this.i) {
-                        break;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        et7 et7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            et7Var.C0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = et7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                et7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = et7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e2) {
+                                et7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = et7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e3) {
+                                et7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 4:
+                            et7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = et7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                et7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = et7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                et7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = et7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                et7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = et7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e7) {
+                                et7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
                     }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-            }
-        } while (this.i);
-        this.h = false;
-    }
-
-    public final void d(ma6 ma6Var, p08 p08Var) {
-        Object obj;
-        a("observe");
-        if (ma6Var.m().b != da6.a) {
-            yg6 yg6Var = new yg6(this, ma6Var, p08Var);
-            h3a h3aVar = this.b;
-            e3a c = h3aVar.c(p08Var);
-            if (c != null) {
-                obj = c.b;
-            } else {
-                e3a e3aVar = new e3a(p08Var, yg6Var);
-                h3aVar.d++;
-                e3a e3aVar2 = h3aVar.b;
-                if (e3aVar2 == null) {
-                    h3aVar.a = e3aVar;
-                    h3aVar.b = e3aVar;
-                } else {
-                    e3aVar2.c = e3aVar;
-                    e3aVar.d = e3aVar2;
-                    h3aVar.b = e3aVar;
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
                 }
-                obj = null;
+                throw th2;
             }
-            zg6 zg6Var = (zg6) obj;
-            if (zg6Var != null) {
-                if (zg6Var.d(ma6Var)) {
-                    return;
-                }
-                vi6.i("Cannot add the same observer with different lifecycles");
-                return;
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
             }
-            ma6Var.m().a(yg6Var);
+            throw th3;
         }
-    }
-
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            if (this.f == k) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = obj;
-        }
-        if (!z) {
-            return;
-        }
-        ws.a().b(this.j);
-    }
-
-    public void h(p08 p08Var) {
-        a("removeObserver");
-        zg6 zg6Var = (zg6) this.b.i(p08Var);
-        if (zg6Var == null) {
-            return;
-        }
-        zg6Var.c();
-        zg6Var.a(false);
-    }
-
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
-    }
-
-    public void e() {
-    }
-
-    public void f() {
     }
 }

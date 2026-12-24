@@ -1,30 +1,29 @@
 package defpackage;
+public final class vh2 implements Runnable {
+    public final byte a;
+    public final di2 b;
+    public final long c;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vh2 implements uf2 {
-    public final TLObject a;
-    public final ji2 b;
-
-    public vh2(ji2 ji2Var, TLObject tLObject) {
-        this.b = ji2Var;
-        this.a = tLObject;
+    public vh2(di2 di2Var, long j, byte b) {
+        this.a = b;
+        this.b = di2Var;
+        this.c = j;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.x0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        di2 di2Var = this.b;
+        switch (b) {
+            case 0:
+                di2Var.n = j;
+                di2Var.r = true;
+                di2Var.k0();
+                return;
+            default:
+                di2Var.p0(j);
+                return;
         }
     }
 }

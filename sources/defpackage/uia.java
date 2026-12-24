@@ -1,111 +1,102 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class uia extends ai9 {
-    public final k0c c;
-    public final List d;
-    public final pk7 e;
-    public final int f;
-    public final TLRPC.Peer h;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
+public final class uia extends a64 {
+    public final int j0;
+    public final xja k0;
 
-    public uia(k0c k0cVar, List list, pk7 pk7Var, int i, TLRPC.Peer peer) {
-        this.c = k0cVar;
-        this.d = list;
-        this.e = pk7Var;
-        this.f = i;
-        this.h = peer;
+    public uia(xja xjaVar, Context context, h8c h8cVar, boolean z, boolean z2, int i, aha ahaVar, int i2, int i3) {
+        super(context, h8cVar, z, z2, false, true, i, ahaVar, i2, false);
+        this.k0 = xjaVar;
+        this.j0 = i3;
     }
 
     @Override
-    public final boolean D(cj9 cj9Var) {
+    public final ColorFilter getEmojiColorFilter() {
+        return this.k0.o1;
+    }
+
+    @Override
+    public final boolean h(int i) {
+        int i2;
+        int i3;
+        mja mjaVar;
+        int i4;
+        int i5;
+        xja xjaVar = this.k0;
+        SparseIntArray sparseIntArray = xjaVar.B0;
+        int i6 = 0;
+        if (xjaVar.B1) {
+            return false;
+        }
+        int i7 = this.j0;
+        if (i7 == 4 && i == 0) {
+            xjaVar.U = !xjaVar.U;
+            xjaVar.h0.setVisibility(8);
+            a64 a64Var = xjaVar.g0[xjaVar.U ? 1 : 0];
+            xjaVar.h0 = a64Var;
+            a64Var.setVisibility(0);
+            x54 x54Var = xjaVar.h0.x;
+            Context context = getContext();
+            if (xjaVar.U) {
+                i4 = 2131232142;
+            } else {
+                i4 = 2131232141;
+            }
+            x54Var.setDrawable(context.getDrawable(i4));
+            x54 x54Var2 = xjaVar.h0.x;
+            if (xjaVar.U) {
+                i5 = 2131754751;
+            } else {
+                i5 = 2131751119;
+            }
+            x54Var2.setContentDescription(xo6.M0(i5, null));
+            xjaVar.A(true, false, false);
+            xjaVar.v0.g1(0, 0);
+            return true;
+        }
+        x54 x54Var3 = this.H;
+        if (x54Var3 != null && this.e0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        int i8 = i2 + 1;
+        if (x54Var3 != null && this.e0 && i == 1) {
+            i3 = xjaVar.n;
+        } else {
+            if ((i7 != 4 || i != 0) && i > 0) {
+                int i9 = i - i8;
+                if (sparseIntArray.indexOfKey(i9) >= 0) {
+                    i3 = sparseIntArray.get(i9);
+                }
+            }
+            i3 = 0;
+        }
+        if (i7 == 6) {
+            i6 = 7;
+        }
+        xjaVar.t(i3, cn.M(i6 - 2));
+        xjaVar.h0.j(i, true);
+        xjaVar.l0.N1 = true;
+        xjaVar.u(null, true, true);
+        pia piaVar = xjaVar.j0;
+        if (piaVar != null && (mjaVar = piaVar.n) != null) {
+            mjaVar.Q1(null);
+        }
         return true;
     }
 
     @Override
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        long j;
-        String str;
-        yia yiaVar = (yia) cj9Var.a;
-        TLRPC.TL_sendAsPeer tL_sendAsPeer = (TLRPC.TL_sendAsPeer) this.d.get(i);
-        TLRPC.Peer peer = tL_sendAsPeer.peer;
-        long j2 = peer.channel_id;
-        if (j2 != 0) {
-            j = -j2;
-        } else {
-            j = 0;
-        }
-        if (j == 0) {
-            long j3 = peer.user_id;
-            if (j3 != 0) {
-                j = j3;
-            }
-        }
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        TLRPC.Peer peer2 = this.h;
-        boolean z = true;
-        pk7 pk7Var = this.e;
-        if (i2 < 0) {
-            TLRPC.Chat M0 = pk7Var.M0(Long.valueOf(-j));
-            if (M0 != null) {
-                if (tL_sendAsPeer.premium_required) {
-                    StringBuilder sb = new StringBuilder();
-                    String str2 = M0.title;
-                    TextView textView = yiaVar.b;
-                    sb.append((Object) TextUtils.ellipsize(str2, textView.getPaint(), this.f - bm.M(100.0f), TextUtils.TruncateAt.END));
-                    sb.append(" d");
-                    SpannableString spannableString = new SpannableString(sb.toString());
-                    gp2 gp2Var = new gp2(2131232259, 0);
-                    gp2Var.n = 1;
-                    gp2Var.c(bm.M(14.0f));
-                    gp2Var.a(p0c.w6);
-                    spannableString.setSpan(gp2Var, spannableString.length() - 1, spannableString.length(), 33);
-                    textView.setEllipsize(null);
-                    textView.setText(spannableString);
-                } else {
-                    yiaVar.b.setEllipsize(TextUtils.TruncateAt.END);
-                    yiaVar.b.setText(M0.title);
-                }
-                TextView textView2 = yiaVar.c;
-                if (bf2.T(M0) && !M0.megagroup) {
-                    str = "Subscribers";
-                } else {
-                    str = "Members";
-                }
-                textView2.setText(wi6.G(M0.participants_count, str, new Object[0]));
-                yiaVar.a.setAvatar(M0);
-            }
-            oxa oxaVar = yiaVar.a;
-            if (peer2 == null ? i != 0 : peer2.channel_id != peer.channel_id) {
-                z = false;
-            }
-            oxaVar.a(z, false);
+    public final void i(x54 x54Var) {
+        ValueAnimator valueAnimator = this.k0.Z1;
+        if (valueAnimator != null && !valueAnimator.isRunning()) {
             return;
         }
-        TLRPC.User Z1 = pk7Var.Z1(Long.valueOf(j));
-        if (Z1 != null) {
-            yiaVar.b.setText(moc.r(Z1));
-            yiaVar.c.setText(wi6.M0(2131742822, null));
-            yiaVar.a.setAvatar(Z1);
-        }
-        oxa oxaVar2 = yiaVar.a;
-        if (peer2 == null ? i != 0 : peer2.user_id != peer.user_id) {
-            z = false;
-        }
-        oxaVar2.a(z, false);
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        return new cj9(new yia(viewGroup.getContext(), this.c));
+        x54Var.setScaleX(0.0f);
+        x54Var.setScaleY(0.0f);
     }
 }

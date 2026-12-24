@@ -1,710 +1,330 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Editable;
-import android.text.Layout;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class sw9 extends ViewGroup {
-    public final RectF E;
-    public final RectF F;
-    private final Path G;
-    public final gn H;
-    public short I;
-    public boolean J;
-    public boolean K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public pvb a;
-    public final k0c b;
-    public int[] c;
-    public int[] d;
-    public int[] e;
-    public int[] f;
-    public rw9 h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final Paint y;
+import java.util.HashSet;
+public final class sw9 extends mw9 implements e8c {
+    public final ArrayList H;
+    public qw9 I;
+    public int J;
+    public int K;
+    public final kk7 L;
+    public final int n;
+    public final h8c r;
+    public final HorizontalScrollView s;
+    public final LinearLayout w;
+    public final gy9 x;
+    public final TextView y;
 
-    public sw9(Context context, k0c k0cVar) {
+    public sw9(int i, h8c h8cVar, Context context) {
         super(context);
-        this.c = new int[0];
-        this.d = new int[0];
-        this.e = new int[0];
-        this.f = new int[0];
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.w = paint2;
-        this.x = new Paint(1);
-        this.y = new Paint(1);
-        this.E = new RectF();
-        this.F = new RectF();
-        this.G = new Path();
-        this.b = k0cVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.O(0.66f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        this.H = new gn(this, 0L, 220L, a73.h);
-        b();
-    }
+        this.H = new ArrayList();
+        this.L = new kk7(this, (byte) 18);
+        this.n = i;
+        this.r = h8cVar;
+        f(cn.M(16.0f), cn.M(4.0f), cn.M(16.0f), cn.M(4.0f));
+        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
+        this.s = horizontalScrollView;
+        horizontalScrollView.setHorizontalScrollBarEnabled(false);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.w = linearLayout;
+        linearLayout.setOrientation(0);
+        horizontalScrollView.addView(linearLayout, new FrameLayout.LayoutParams(-2, -1));
+        addView(horizontalScrollView, mgf.e(-1, -1, 23));
+        gy9 gy9Var = new gy9(2131232057, h8cVar, context);
+        gy9Var.e = (byte) 19;
+        gy9Var.updateColors();
+        this.x = gy9Var;
+        gy9Var.setSelected(true);
+        gy9Var.setContentDescription(xo6.M0(2131754479, null));
+        gy9Var.setOnClickListener(new View.OnClickListener(this) {
+            public final sw9 b;
 
-    public final TL_iv.pageTableCell a() {
-        ViewParent parent;
-        TL_iv.pageTableCell pagetablecell;
-        pvb pvbVar = this.a;
-        TL_iv.pageTableCell pagetablecell2 = null;
-        if (pvbVar != null && pvbVar.b != 0 && pvbVar.c != 0) {
-            View findFocus = findFocus();
-            if (findFocus == null) {
-                parent = null;
-            } else {
-                parent = findFocus.getParent();
+            {
+                this.b = this;
             }
-            while (parent != null && parent != this) {
-                if (parent instanceof tw9) {
-                    pagetablecell = ((tw9) parent).b;
-                    break;
-                }
-                parent = parent.getParent();
-            }
-            pagetablecell = null;
-            if (pagetablecell != null) {
-                return pagetablecell;
-            }
-            if (this.h != null) {
-                ArrayList arrayList = this.a.g;
-                int size = arrayList.size();
-                int i = Integer.MAX_VALUE;
-                int i2 = 0;
-                int i3 = Integer.MAX_VALUE;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TL_iv.pageTableCell pagetablecell3 = (TL_iv.pageTableCell) obj;
-                    if (((LinkedHashSet) ((gh9) this.h).b).contains(pagetablecell3)) {
-                        int b = this.a.b(pagetablecell3);
-                        int a = this.a.a(pagetablecell3);
-                        if (b < i || (b == i && a < i3)) {
-                            pagetablecell2 = pagetablecell3;
-                            i = b;
-                            i3 = a;
+
+            @Override
+            public final void onClick(View view) {
+                nn0 nn0Var;
+                nn0 nn0Var2;
+                byte b = r2;
+                sw9 sw9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qw9 qw9Var = sw9Var.I;
+                        if (qw9Var != null && (nn0Var = sw9Var.a) != null) {
+                            b0a b0aVar = ((tz9) qw9Var).a;
+                            b0aVar.s3(false);
+                            b0aVar.s3.Z(new yz9(b0aVar, nn0Var, -1), view);
+                            return;
                         }
-                    }
+                        return;
+                    default:
+                        qw9 qw9Var2 = sw9Var.I;
+                        if (qw9Var2 != null && (nn0Var2 = sw9Var.a) != null) {
+                            b0a b0aVar2 = ((tz9) qw9Var2).a;
+                            b0aVar2.s3(false);
+                            b0aVar2.s3.Z(new yz9(b0aVar2, nn0Var2, -1), view);
+                            return;
+                        }
+                        return;
                 }
             }
-        }
-        return pagetablecell2;
-    }
+        });
+        addView(gy9Var, mgf.e(38, 38, 21));
+        TextView textView = new TextView(context);
+        this.y = textView;
+        textView.setText(xo6.M0(2131745570, null));
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cn.o());
+        textView.setGravity(17);
+        textView.setCompoundDrawablePadding(cn.M(7.0f));
+        textView.setPadding(cn.M(15.0f), 0, cn.M(15.0f), 0);
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final sw9 b;
 
-    public final void b() {
-        int i = p0c.Zh;
-        k0c k0cVar = this.b;
-        this.n.setColor(p0c.u0(i, k0cVar));
-        int u0 = p0c.u0(p0c.G6, k0cVar);
-        int red = Color.red(u0);
-        int green = Color.green(u0);
-        int blue = Color.blue(u0);
-        this.r.setColor(p0c.u0(p0c.Yh, k0cVar));
-        this.s.setColor(Color.argb(20, red, green, blue));
-        this.I = (short) 255;
-        int i2 = p0c.xi;
-        this.w.setColor(p0c.u0(i2, k0cVar));
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.x;
-        paint.setStyle(style);
-        this.P = p0c.u0(p0c.y6, k0cVar);
-        this.Q = p0c.u0(p0c.Bi, k0cVar);
-        paint.setColor(this.P);
-        Paint paint2 = this.y;
-        paint2.setStyle(style);
-        paint2.setColor(p0c.u0(i2, k0cVar));
-        invalidate();
-    }
-
-    public final boolean c(int i, int i2) {
-        if (i < 0 || i2 < i) {
-            return false;
-        }
-        while (i <= i2) {
-            if (!n(i)) {
-                return false;
+            {
+                this.b = this;
             }
-            i++;
-        }
-        return true;
-    }
 
-    public final boolean d(int i, int i2) {
-        if (i < 0 || i2 < i) {
-            return false;
-        }
-        while (i <= i2) {
-            if (!o(i)) {
-                return false;
-            }
-            i++;
-        }
-        return true;
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sw9.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    public final boolean e(int i) {
-        if (i >= 0 && i < this.a.c) {
-            for (int i2 = 0; i2 < this.a.b; i2++) {
-                if (p(i2, i)) {
-                    return true;
+            @Override
+            public final void onClick(View view) {
+                nn0 nn0Var;
+                nn0 nn0Var2;
+                byte b = r2;
+                sw9 sw9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qw9 qw9Var = sw9Var.I;
+                        if (qw9Var != null && (nn0Var = sw9Var.a) != null) {
+                            b0a b0aVar = ((tz9) qw9Var).a;
+                            b0aVar.s3(false);
+                            b0aVar.s3.Z(new yz9(b0aVar, nn0Var, -1), view);
+                            return;
+                        }
+                        return;
+                    default:
+                        qw9 qw9Var2 = sw9Var.I;
+                        if (qw9Var2 != null && (nn0Var2 = sw9Var.a) != null) {
+                            b0a b0aVar2 = ((tz9) qw9Var2).a;
+                            b0aVar2.s3(false);
+                            b0aVar2.s3.Z(new yz9(b0aVar2, nn0Var2, -1), view);
+                            return;
+                        }
+                        return;
                 }
+            }
+        });
+        addView(textView, mgf.e(-2, 38, 17));
+        int i2 = l8c.xi;
+        int u0 = l8c.u0(i2, h8cVar);
+        int s = l8c.s(l8c.u0(l8c.X5, h8cVar), l8c.q1(0.1f, u0));
+        n9c.X(textView, i2, h8cVar);
+        textView.setBackground(l8c.X(s, l8c.q1(0.16f, u0), cn.M(19.0f), cn.M(19.0f)));
+        Drawable mutate = getContext().getResources().getDrawable(2131232057).mutate();
+        n9c.x(this, mutate, i2, h8cVar, PorterDuff.Mode.SRC_IN);
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(mutate, (Drawable) null, (Drawable) null, (Drawable) null);
+    }
+
+    public static boolean h(View view, float f, float f2) {
+        if (view.getVisibility() != 0) {
+            return false;
+        }
+        int[] iArr = new int[2];
+        view.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        if (f >= i && f <= view.getWidth() + i) {
+            int i2 = iArr[1];
+            if (f2 >= i2 && f2 <= view.getHeight() + i2) {
+                return true;
             }
         }
         return false;
     }
 
-    public final float f(int i, int i2) {
-        int i3;
-        pvb pvbVar = this.a;
-        int i4 = pvbVar.c;
-        int i5 = pvbVar.b;
-        int[] iArr = this.e;
-        int i6 = 0;
-        if (i == iArr[0]) {
-            i3 = 0;
-        } else {
-            if (i == iArr[i4]) {
-                i3 = i4 - 1;
-            }
-            return 0.0f;
-        }
-        int[] iArr2 = this.f;
-        if (i2 != iArr2[0]) {
-            if (i2 == iArr2[i5]) {
-                i6 = i5 - 1;
-            }
-            return 0.0f;
-        }
-        if (i3 >= 0 && i6 >= 0 && p(i6, i3)) {
-            return Math.min(bm.O(10.0f), Math.min(this.c[i3], this.d[i6]) / 2.0f);
-        }
-        return 0.0f;
-    }
-
-    public final void g(Canvas canvas, int i, int i2) {
-        float O = i - bm.O(1.0f);
-        float O2 = bm.O(1.0f) + i2;
-        float f = this.f[this.a.b];
-        float M = bm.M(16.0f) + f;
-        float min = Math.min(bm.O(10.0f), (O2 - O) / 2.0f);
-        float f2 = f(i, this.f[this.a.b]);
-        float f3 = f(i2, this.f[this.a.b]);
-        this.G.rewind();
-        this.G.moveTo(O, f - f2);
-        this.G.lineTo(O, M - min);
-        float f4 = min * 2.0f;
-        float f5 = M - f4;
-        RectF rectF = this.F;
-        rectF.set(O, f5, O + f4, M);
-        this.G.arcTo(rectF, 180.0f, -90.0f);
-        this.G.lineTo(O2 - min, M);
-        rectF.set(O2 - f4, f5, O2, M);
-        this.G.arcTo(rectF, 90.0f, -90.0f);
-        this.G.lineTo(O2, f - f3);
-        if (f3 > 0.0f) {
-            float f6 = f3 * 2.0f;
-            rectF.set(O2 - f6, f - f6, O2, f);
-            this.G.arcTo(rectF, 0.0f, 90.0f);
-        } else {
-            this.G.lineTo(O2, f);
-        }
-        this.G.lineTo(O + f2, f);
-        if (f2 > 0.0f) {
-            float f7 = f2 * 2.0f;
-            rectF.set(O, f - f7, f7 + O, f);
-            this.G.arcTo(rectF, 90.0f, 90.0f);
-        } else {
-            this.G.lineTo(O, f);
-        }
-        this.G.close();
-        canvas.drawPath(this.G, this.y);
-    }
-
-    public pvb getModel() {
-        return this.a;
-    }
-
-    public final void h(Canvas canvas, int i, int i2) {
-        float O = i - bm.O(1.0f);
-        float O2 = bm.O(1.0f) + i2;
-        float M = this.e[0] - bm.M(16.0f);
-        float min = Math.min(bm.O(10.0f), (O2 - O) / 2.0f);
-        float f = f(this.e[0], i);
-        float f2 = f(this.e[0], i2);
-        this.G.rewind();
-        this.G.moveTo(this.e[0] + f, O);
-        this.G.lineTo(M + min, O);
-        float f3 = min * 2.0f;
-        float f4 = M + f3;
-        RectF rectF = this.F;
-        rectF.set(M, O, f4, O + f3);
-        this.G.arcTo(rectF, 270.0f, -90.0f);
-        this.G.lineTo(M, O2 - min);
-        rectF.set(M, O2 - f3, f4, O2);
-        this.G.arcTo(rectF, 180.0f, -90.0f);
-        this.G.lineTo(this.e[0] + f2, O2);
-        if (f2 > 0.0f) {
-            int i3 = this.e[0];
-            float f5 = f2 * 2.0f;
-            rectF.set(i3, O2 - f5, i3 + f5, O2);
-            this.G.arcTo(rectF, 90.0f, 90.0f);
-        } else {
-            this.G.lineTo(this.e[0], O2);
-        }
-        this.G.lineTo(this.e[0], O + f);
-        if (f > 0.0f) {
-            int i4 = this.e[0];
-            float f6 = f * 2.0f;
-            rectF.set(i4, O, i4 + f6, f6 + O);
-            this.G.arcTo(rectF, 180.0f, 90.0f);
-        } else {
-            this.G.lineTo(this.e[0], O);
-        }
-        this.G.close();
-        canvas.drawPath(this.G, this.y);
-    }
-
-    public final void i(float f, int i, int i2, Canvas canvas) {
-        float f2;
-        float f3;
-        float f4 = f(i, i2);
-        if (f4 <= 0.0f) {
-            return;
-        }
-        if (i == this.e[0]) {
-            f2 = i + f4;
-        } else {
-            f2 = i - f4;
-        }
-        if (i2 == this.f[0]) {
-            f3 = i2 + f4;
-        } else {
-            f3 = i2 - f4;
-        }
-        RectF rectF = this.F;
-        rectF.set(f2 - f4, f3 - f4, f2 + f4, f3 + f4);
-        canvas.drawArc(rectF, f, 90.0f, false, this.w);
-    }
-
-    public final int j() {
-        for (int i = 0; i < this.a.c; i++) {
-            if (e(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int k() {
-        for (int i = 0; i < this.a.b; i++) {
-            if (t(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean l() {
-        pvb pvbVar = this.a;
-        if (pvbVar != null && this.h != null) {
-            ArrayList arrayList = pvbVar.g;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((LinkedHashSet) ((gh9) this.h).b).contains((TL_iv.pageTableCell) obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final tw9 m(TL_iv.pageTableCell pagetablecell) {
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof tw9) {
-                tw9 tw9Var = (tw9) childAt;
-                if (tw9Var.b == pagetablecell) {
-                    return tw9Var;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final boolean n(int i) {
-        if (i < 0 || i >= this.a.c) {
-            return false;
-        }
-        for (int i2 = 0; i2 < this.a.b; i2++) {
-            if (!p(i2, i)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean o(int i) {
-        if (i < 0 || i >= this.a.b) {
-            return false;
-        }
-        for (int i2 = 0; i2 < this.a.c; i2++) {
-            if (!p(i, i2)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.a != null) {
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt instanceof tw9) {
-                    tw9 tw9Var = (tw9) childAt;
-                    int b = this.a.b(tw9Var.b);
-                    int a = this.a.a(tw9Var.b);
-                    if (b >= 0 && a >= 0) {
-                        int i6 = this.e[a];
-                        int i7 = this.f[b];
-                        tw9Var.layout(i6, i7, tw9Var.getMeasuredWidth() + i6, tw9Var.getMeasuredHeight() + i7);
-                    }
-                }
-            }
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.X5));
+    }
+
+    public final void j() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sw9.j():void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         int i3;
+        int M;
+        int M2;
         int i4;
         int i5;
         int i6;
-        int round;
         int i7;
-        int i8;
-        int i9;
-        int ceil;
-        float f = 20.0f;
-        int M = bm.M(20.0f);
-        int M2 = bm.M(4.0f);
-        int M3 = bm.M(4.0f);
-        int M4 = bm.M(10.0f);
-        pvb pvbVar = this.a;
-        if (pvbVar != null && pvbVar.b != 0 && pvbVar.c != 0) {
-            int size = (View.MeasureSpec.getSize(i) - M) - M3;
-            pvb pvbVar2 = this.a;
-            int i10 = pvbVar2.b;
-            int i11 = pvbVar2.c;
-            this.c = new int[i11];
-            this.d = new int[i10];
-            if (!pvbVar2.a.compact) {
-                f = 50.0f;
-            }
-            int M5 = bm.M(f);
-            if (this.a.a.compact) {
-                i3 = 5;
-            } else {
-                i3 = 12;
-            }
-            int M6 = bm.M(i3 << 1);
-            if (i11 > 1) {
-                i4 = Math.round(size * 0.8f);
-            } else {
-                i4 = size;
-            }
-            int max = Math.max(1, Math.max(M5, i4) - M6);
-            ArrayList arrayList = new ArrayList();
-            int i12 = 0;
-            while (i12 < getChildCount()) {
-                View childAt = getChildAt(i12);
-                if (childAt instanceof tw9) {
-                    tw9 tw9Var = (tw9) childAt;
-                    wq9 wq9Var = tw9Var.a;
-                    int a = this.a.a(tw9Var.b);
-                    if (a >= 0 && a < i11) {
-                        int i13 = i12;
-                        Editable text = wq9Var.getText();
-                        if (text == null) {
-                            i7 = M;
-                            i8 = M3;
-                            ceil = 0;
-                        } else {
-                            i7 = M;
-                            i8 = M3;
-                            ceil = (int) Math.ceil(Layout.getDesiredWidth(text, wq9Var.getPaint()));
-                        }
-                        i9 = i13;
-                        arrayList.add(lef.b(text, wq9Var.getPaint(), a, pvb.n(tw9Var.b), M6, max, ceil));
-                        i12 = i9 + 1;
-                        M = i7;
-                        M3 = i8;
-                    }
+        int size = View.MeasureSpec.getSize(i);
+        ArrayList arrayList = this.H;
+        int size2 = arrayList.size();
+        if (size2 > 0 && size2 < 8) {
+            i3 = cn.M(45.0f);
+        } else {
+            i3 = 0;
+        }
+        HorizontalScrollView horizontalScrollView = this.s;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) horizontalScrollView.getLayoutParams();
+        if (layoutParams.rightMargin != i3) {
+            layoutParams.rightMargin = i3;
+            horizontalScrollView.setLayoutParams(layoutParams);
+        }
+        if (size2 > 0) {
+            int max = Math.max(0, ((size - getPaddingLeft()) - getPaddingRight()) - i3);
+            int size3 = arrayList.size();
+            if (size3 != 0) {
+                int i8 = size3 - 1;
+                int max2 = Math.max(0, max - (cn.M(7.0f) * i8));
+                int[] iArr = new int[size3];
+                int i9 = 0;
+                for (int i10 = 0; i10 < size3; i10++) {
+                    pw9 pw9Var = (pw9) arrayList.get(i10);
+                    pw9Var.getClass();
+                    int max3 = Math.max(cn.M(34.0f), pw9Var.a.h());
+                    iArr[i10] = max3;
+                    i9 += max3;
                 }
-                i7 = M;
-                i8 = M3;
-                i9 = i12;
-                i12 = i9 + 1;
-                M = i7;
-                M3 = i8;
-            }
-            int i14 = M;
-            int i15 = M3;
-            System.arraycopy(lef.a(i11, size, M5, arrayList), 0, this.c, 0, i11);
-            int i16 = 0;
-            for (int i17 : this.c) {
-                i16 += i17;
-            }
-            if (i16 < size && i11 > 0) {
-                int i18 = size - i16;
-                for (int i19 = 0; i19 < i11; i19++) {
-                    if (i19 == i11 - 1) {
-                        round = i18;
-                    } else {
-                        round = Math.round((this.c[i19] * i18) / i16);
-                    }
-                    int[] iArr = this.c;
-                    int i20 = iArr[i19] + round;
-                    iArr[i19] = i20;
-                    i18 -= round;
-                    i16 -= i20 - round;
-                }
-            }
-            for (int i21 = 0; i21 < getChildCount(); i21++) {
-                View childAt2 = getChildAt(i21);
-                if (childAt2 instanceof tw9) {
-                    tw9 tw9Var2 = (tw9) childAt2;
-                    int b = this.a.b(tw9Var2.b);
-                    int a2 = this.a.a(tw9Var2.b);
-                    int n = pvb.n(tw9Var2.b);
-                    int i22 = 0;
-                    for (int i23 = a2; i23 < a2 + n && i23 < i11; i23++) {
-                        i22 += this.c[i23];
-                    }
-                    tw9Var2.measure(View.MeasureSpec.makeMeasureSpec(i22, 1073741824), 0);
-                    if (pvb.o(tw9Var2.b) == 1) {
-                        int measuredHeight = tw9Var2.getMeasuredHeight();
-                        int[] iArr2 = this.d;
-                        if (measuredHeight > iArr2[b]) {
-                            iArr2[b] = tw9Var2.getMeasuredHeight();
-                        }
-                    }
-                }
-            }
-            for (int i24 = 0; i24 < getChildCount(); i24++) {
-                View childAt3 = getChildAt(i24);
-                if (childAt3 instanceof tw9) {
-                    tw9 tw9Var3 = (tw9) childAt3;
-                    int b2 = this.a.b(tw9Var3.b);
-                    int o = pvb.o(tw9Var3.b);
-                    if (o > 1) {
-                        int i25 = b2;
-                        int i26 = 0;
-                        while (true) {
-                            i5 = b2 + o;
-                            if (i25 >= i5 || i25 >= i10) {
-                                break;
+                if (i9 <= max2) {
+                    boolean[] zArr = new boolean[size3];
+                    int i11 = size3;
+                    boolean z = true;
+                    while (z && i11 > 0) {
+                        int i12 = max2 / i11;
+                        int i13 = i11;
+                        boolean z2 = false;
+                        for (int i14 = 0; i14 < size3; i14++) {
+                            if (!zArr[i14] && (i7 = iArr[i14]) > i12) {
+                                zArr[i14] = true;
+                                max2 -= i7;
+                                i13--;
+                                z2 = true;
                             }
-                            i26 += this.d[i25];
-                            i25++;
                         }
-                        int measuredHeight2 = tw9Var3.getMeasuredHeight();
-                        if (measuredHeight2 > i26) {
-                            int i27 = measuredHeight2 - i26;
-                            int max2 = i27 / Math.max(o, 1);
-                            int max3 = i27 % Math.max(o, 1);
-                            while (b2 < i5 && b2 < i10) {
-                                int[] iArr3 = this.d;
-                                int i28 = iArr3[b2];
-                                if (max3 > 0) {
+                        z = z2;
+                        i11 = i13;
+                    }
+                    if (i11 > 0) {
+                        int i15 = max2 / i11;
+                        int i16 = max2 - (i11 * i15);
+                        for (int i17 = 0; i17 < size3; i17++) {
+                            if (!zArr[i17]) {
+                                int i18 = i16 - 1;
+                                if (i16 > 0) {
                                     i6 = 1;
                                 } else {
                                     i6 = 0;
                                 }
-                                iArr3[b2] = i6 + max2 + i28;
-                                if (max3 > 0) {
-                                    max3--;
-                                }
-                                b2++;
+                                iArr[i17] = i6 + i15;
+                                i16 = i18;
                             }
+                        }
+                    }
+                } else {
+                    int i19 = 0;
+                    for (int i20 = 0; i20 < size3; i20++) {
+                        int i21 = iArr[i20];
+                        pw9 pw9Var2 = (pw9) arrayList.get(i20);
+                        pw9Var2.getClass();
+                        i19 += i21 - Math.max(cn.M(34.0f), pw9Var2.a.e());
+                    }
+                    if (i19 <= 0) {
+                        for (int i22 = 0; i22 < size3; i22++) {
+                            pw9 pw9Var3 = (pw9) arrayList.get(i22);
+                            pw9Var3.getClass();
+                            iArr[i22] = Math.max(cn.M(34.0f), pw9Var3.a.e());
+                        }
+                    } else {
+                        int min = Math.min(i9 - max2, i19);
+                        int i23 = 0;
+                        int i24 = 0;
+                        while (i23 < size3) {
+                            int i25 = iArr[i23];
+                            pw9 pw9Var4 = (pw9) arrayList.get(i23);
+                            pw9Var4.getClass();
+                            int max4 = i25 - Math.max(cn.M(34.0f), pw9Var4.a.e());
+                            if (i23 == i8) {
+                                i5 = min - i24;
+                                i4 = min;
+                            } else {
+                                i4 = min;
+                                i5 = (int) ((min * max4) / i19);
+                            }
+                            int min2 = Math.min(i5, max4);
+                            iArr[i23] = iArr[i23] - min2;
+                            i24 += min2;
+                            i23++;
+                            min = i4;
+                        }
+                    }
+                }
+                for (int i26 = 0; i26 < size3; i26++) {
+                    pw9 pw9Var5 = (pw9) arrayList.get(i26);
+                    int i27 = iArr[i26];
+                    q1a q1aVar = pw9Var5.a;
+                    q1aVar.e = Math.max(cn.M(34.0f), i27);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) pw9Var5.getLayoutParams();
+                    if (layoutParams2 != null) {
+                        int i28 = layoutParams2.width;
+                        int i29 = q1aVar.e;
+                        if (i28 != i29) {
+                            layoutParams2.width = i29;
+                            pw9Var5.setLayoutParams(layoutParams2);
                         }
                     }
                 }
             }
-            for (int i29 = 0; i29 < getChildCount(); i29++) {
-                View childAt4 = getChildAt(i29);
-                if (childAt4 instanceof tw9) {
-                    tw9 tw9Var4 = (tw9) childAt4;
-                    int b3 = this.a.b(tw9Var4.b);
-                    int a3 = this.a.a(tw9Var4.b);
-                    int n2 = pvb.n(tw9Var4.b);
-                    int o2 = pvb.o(tw9Var4.b);
-                    int i30 = 0;
-                    for (int i31 = a3; i31 < a3 + n2 && i31 < i11; i31++) {
-                        i30 += this.c[i31];
-                    }
-                    int i32 = 0;
-                    for (int i33 = b3; i33 < b3 + o2 && i33 < i10; i33++) {
-                        i32 += this.d[i33];
-                    }
-                    tw9Var4.measure(View.MeasureSpec.makeMeasureSpec(i30, 1073741824), View.MeasureSpec.makeMeasureSpec(i32, 1073741824));
+        }
+        if (size2 > 0) {
+            M = ((pw9) arrayList.get(0)).a.c();
+            M2 = cn.M(8.0f);
+        } else {
+            M = cn.M(yxa.S0 + 18);
+            M2 = cn.M(8.0f);
+        }
+        int paddingBottom = getPaddingBottom() + getPaddingTop() + M2 + M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom, 1073741824));
+        setMeasuredDimension(size, paddingBottom);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.x.updateColors();
+        int i = l8c.xi;
+        h8c h8cVar = this.r;
+        int u0 = l8c.u0(i, h8cVar);
+        int i2 = l8c.X5;
+        int u02 = l8c.u0(i2, h8cVar);
+        if (u0 != this.J || u02 != this.K) {
+            this.J = u0;
+            this.K = u02;
+            TextView textView = this.y;
+            Drawable background = textView.getBackground();
+            l8c.G1(background, l8c.s(u02, l8c.q1(0.1f, u0)), false);
+            l8c.G1(background, l8c.q1(0.16f, u0), true);
+            textView.invalidate();
+            kk7 kk7Var = this.L;
+            removeCallbacks(kk7Var);
+            postDelayed(kk7Var, 100L);
+            try {
+                if (getBackground() instanceof iy9) {
+                    ((iy9) getBackground()).a(l8c.u0(i2, h8cVar));
                 }
-            }
-            int[] iArr4 = new int[i11 + 1];
-            this.e = iArr4;
-            iArr4[0] = i14;
-            int i34 = 0;
-            while (i34 < i11) {
-                int[] iArr5 = this.e;
-                int i35 = i34 + 1;
-                iArr5[i35] = iArr5[i34] + this.c[i34];
-                i34 = i35;
-            }
-            int[] iArr6 = new int[i10 + 1];
-            this.f = iArr6;
-            iArr6[0] = M2;
-            int i36 = 0;
-            while (i36 < i10) {
-                int[] iArr7 = this.f;
-                int i37 = i36 + 1;
-                iArr7[i37] = iArr7[i36] + this.d[i36];
-                i36 = i37;
-            }
-            setMeasuredDimension(Math.max(this.e[i11] + i15, size + i14 + i15), this.f[i10] + M4);
-            return;
-        }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), M2 + M4);
-        this.c = new int[0];
-        this.d = new int[0];
-        this.e = new int[0];
-        this.f = new int[0];
-    }
-
-    public final boolean p(int i, int i2) {
-        rw9 rw9Var;
-        pvb pvbVar = this.a;
-        if (pvbVar != null && (rw9Var = this.h) != null && i >= 0 && i < pvbVar.b && i2 >= 0 && i2 < pvbVar.c) {
-            return ((LinkedHashSet) ((gh9) rw9Var).b).contains(pvbVar.d[i][i2]);
-        }
-        return false;
-    }
-
-    public final int q() {
-        for (int i = this.a.c - 1; i >= 0; i--) {
-            if (e(i)) {
-                return i;
+            } catch (Exception e) {
+                tk4.g(e, true);
             }
         }
-        return -1;
-    }
-
-    public final int r() {
-        for (int i = this.a.b - 1; i >= 0; i--) {
-            if (t(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final void s() {
-        for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
-            if (getChildAt(childCount) instanceof tw9) {
-                removeViewAt(childCount);
-            }
-        }
-        pvb pvbVar = this.a;
-        if (pvbVar != null) {
-            int size = pvbVar.g.size();
-            for (int i = 0; i < size; i++) {
-                tw9 tw9Var = new tw9(getContext(), this.b);
-                tw9Var.setCompact(this.a.a.compact);
-                tw9Var.b((TL_iv.pageTableCell) this.a.g.get(i));
-                addView(tw9Var);
-            }
-        }
-    }
-
-    public void setModel(pvb pvbVar) {
-        this.a = pvbVar;
-        s();
-    }
-
-    public void setSelectionProvider(rw9 rw9Var) {
-        this.h = rw9Var;
-        invalidate();
-    }
-
-    public final boolean t(int i) {
-        if (i >= 0 && i < this.a.b) {
-            for (int i2 = 0; i2 < this.a.c; i2++) {
-                if (p(i, i2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final boolean u() {
-        if (!l()) {
-            return false;
-        }
-        boolean d = d(k(), r());
-        boolean c = c(j(), q());
-        if (d && !c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean v() {
-        if (!l()) {
-            return false;
-        }
-        boolean d = d(k(), r());
-        if (c(j(), q()) && !d) {
-            return false;
-        }
-        return true;
     }
 }

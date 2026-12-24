@@ -1,18 +1,19 @@
 package defpackage;
+public final class c36 extends y13 {
+    public Object a;
+    public Object b;
+    public final q6g c;
+    public int d;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class c36 extends FrameLayout {
-    public View a;
-    public TextView b;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    public c36(q6g q6gVar, y13 y13Var) {
+        super(y13Var);
+        this.c = q6gVar;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.d(null, this);
     }
 }

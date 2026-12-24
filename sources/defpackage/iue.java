@@ -1,94 +1,56 @@
 package defpackage;
-
-import java.io.IOException;
-public final class iue extends b2e {
-    private static volatile dce zzbg;
-    private static final iue zzbir;
-    private s3e zzbiq = cde.c;
+public final class iue extends bgf {
+    private static final iue zzj;
+    private static volatile qof zzk;
+    private int zzc;
+    private long zze;
+    private ote zzf;
+    private bue zzh;
+    private qte zzi;
+    private String zzd = "";
+    private String zzg = "";
 
     static {
         iue iueVar = new iue();
-        zzbir = iueVar;
-        b2e.c(iue.class, iueVar);
-    }
-
-    public static iue f() {
-        return zzbir;
-    }
-
-    public static iue g(byte[] bArr) {
-        b2e b2eVar = (b2e) zzbir.a(4);
-        try {
-            wce wceVar = wce.c;
-            wceVar.getClass();
-            wceVar.a(b2eVar.getClass()).c(b2eVar, bArr, 0, bArr.length, new Object());
-            wceVar.a(b2eVar.getClass()).b(b2eVar);
-            if (b2eVar.zzex == 0) {
-                boolean z = true;
-                byte byteValue = ((Byte) b2eVar.a(1)).byteValue();
-                if (byteValue != 1) {
-                    if (byteValue == 0) {
-                        z = false;
-                    } else {
-                        z = wceVar.a(b2eVar.getClass()).g(b2eVar);
-                        b2eVar.a(2);
-                    }
-                }
-                if (z) {
-                    return (iue) b2eVar;
-                }
-                throw new IOException(new is2().getMessage());
-            }
-            throw new RuntimeException();
-        } catch (IOException e) {
-            if (e.getCause() instanceof b4e) {
-                throw ((b4e) e.getCause());
-            }
-            throw new IOException(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw b4e.a();
-        }
+        zzj = iueVar;
+        bgf.g(iue.class, iueVar);
     }
 
     @Override
-    public final Object a(int i) {
-        dce dceVar;
-        switch (sue.a[i - 1]) {
+    public final Object d(int i) {
+        qof qofVar;
+        switch (bve.a[i - 1]) {
             case 1:
                 return new iue();
             case 2:
-                return new z1e(zzbir);
+                return new xff(zzj);
             case 3:
-                return new ide(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", hue.class});
+                return new fpf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzbir;
+                return zzj;
             case 5:
-                dce dceVar2 = zzbg;
-                if (dceVar2 == null) {
+                qof qofVar2 = zzk;
+                if (qofVar2 == null) {
                     synchronized (iue.class) {
-                        dce dceVar3 = zzbg;
-                        dceVar = dceVar3;
-                        if (dceVar3 == null) {
+                        qof qofVar3 = zzk;
+                        qofVar = qofVar3;
+                        if (qofVar3 == null) {
                             ?? obj = new Object();
-                            zzbg = obj;
-                            dceVar = obj;
+                            zzk = obj;
+                            qofVar = obj;
                         }
                     }
-                    return dceVar;
+                    return qofVar;
                 }
-                return dceVar2;
+                return qofVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                hed.b();
+                uod.b();
                 break;
         }
         return null;
-    }
-
-    public final s3e e() {
-        return this.zzbiq;
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class eie implements m08 {
-    public static final eie a = new Object();
+public final class eie {
+    public final she a;
+    public final Integer b;
+    public final hif c;
 
-    static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public eie(g5e g5eVar) {
+        this.a = (she) g5eVar.b;
+        this.b = (Integer) g5eVar.c;
+        this.c = (hif) g5eVar.d;
     }
 }

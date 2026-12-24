@@ -1,110 +1,137 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ti4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_reportReadMetrics;
+public final class ti4 {
+    public final cj4 a;
+    public final int b;
+    public final String c;
+    public final ArrayList d = new ArrayList();
+    public final j24 e = new j24(this, (byte) 21);
 
-    public ti4(Context context) {
-        super(context);
+    public ti4(int i, String str) {
+        this.b = i;
+        this.c = ui4.i(i);
+        this.a = new cj4(new hv3((byte) 27), str, this);
+    }
+
+    public final void a() {
+        LinkedHashMap linkedHashMap;
+        HashMap hashMap;
         int i;
         int i2;
-        int i3;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        r1c.X(textView, p0c.k6, null);
-        xu2.p(16.0f, 1, 2131751669, textView, null);
-        if (wi6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+        long j;
+        String str;
+        cn.r(this.e);
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        int i3 = 0;
+        ui4.a(ui4.k.e(0, 0, elapsedRealtime, true));
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+        HashMap hashMap2 = new HashMap();
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            yi4 yi4Var = (yi4) obj;
+            TLRPC.InputPeer j2 = ui4.j(this.b, yi4Var.c, 0L, yi4Var.a, yi4Var.b);
+            if (j2 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(yi4Var.c);
+                if (j2 instanceof TLRPC.TL_inputPeerChannelFromMessage) {
+                    str = "/" + yi4Var.a + ":" + yi4Var.b;
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                String sb2 = sb.toString();
+                if (!linkedHashMap2.containsKey(sb2)) {
+                    linkedHashMap2.put(sb2, new ArrayList());
+                }
+                ((ArrayList) linkedHashMap2.get(sb2)).add(yi4Var);
+                hashMap2.put(sb2, j2);
+            }
         }
-        textView.setGravity(i);
-        if (wi6.a0) {
-            i3 = 16;
-            i2 = 0;
-        } else {
-            i2 = 16;
-            i3 = 0;
+        arrayList.clear();
+        Iterator it = linkedHashMap2.keySet().iterator();
+        while (it.hasNext()) {
+            String str2 = (String) it.next();
+            List list = (List) linkedHashMap2.get(str2);
+            ArrayList arrayList2 = new ArrayList();
+            int i5 = i3;
+            while (i5 < list.size()) {
+                int i6 = i5 + 100;
+                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
+                i5 = i6;
+            }
+            int size2 = arrayList2.size();
+            int i7 = i3;
+            while (i7 < size2) {
+                Object obj2 = arrayList2.get(i7);
+                i7++;
+                TLMethod_messages_reportReadMetrics tLMethod_messages_reportReadMetrics = new TLMethod_messages_reportReadMetrics();
+                tLMethod_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str2);
+                tLMethod_messages_reportReadMetrics.metrics = new ArrayList<>();
+                for (yi4 yi4Var2 : (List) obj2) {
+                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
+                    int i8 = yi4Var2.e;
+                    vi4 vi4Var = yi4Var2.j;
+                    tL_inputMessageReadMetric.msg_id = i8;
+                    Iterator it2 = it;
+                    tL_inputMessageReadMetric.view_id = yi4Var2.d;
+                    tL_inputMessageReadMetric.time_in_view_ms = yi4Var2.f;
+                    tL_inputMessageReadMetric.active_time_in_view_ms = yi4Var2.g;
+                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = yi4Var2.h;
+                    tL_inputMessageReadMetric.seen_range_ratio_permille = yi4Var2.i;
+                    tL_inputMessageReadMetric.flags = 24;
+                    tL_inputMessageReadMetric.surface = yi4Var2.k;
+                    tL_inputMessageReadMetric.event_time = yi4Var2.l;
+                    if (vi4Var != null) {
+                        String str3 = vi4Var.c;
+                        if (str3 != null) {
+                            i = 4;
+                        } else {
+                            i = 0;
+                        }
+                        Long l = vi4Var.a;
+                        if (l != null) {
+                            i2 = 3;
+                        } else {
+                            i2 = 0;
+                        }
+                        tL_inputMessageReadMetric.flags = 24 | i | i2;
+                        if (l != null) {
+                            j = l.longValue();
+                        } else {
+                            j = 0;
+                        }
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                        tL_inputMessageReadMetric.recommendation_id = j;
+                        tL_inputMessageReadMetric.recommendation_rank = vi4Var.b;
+                        tL_inputMessageReadMetric.recommendation_role = str3;
+                    } else {
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                    }
+                    tLMethod_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
+                    linkedHashMap2 = linkedHashMap;
+                    hashMap2 = hashMap;
+                    it = it2;
+                }
+                ui4.k(this.c, this.b, tLMethod_messages_reportReadMetrics, new lj2((byte) 0), elapsedRealtime + 3600);
+                linkedHashMap2 = linkedHashMap2;
+                hashMap2 = hashMap2;
+                i3 = 0;
+                it = it;
+            }
         }
-        textView.setPadding(i3, 0, i2, 0);
-        boolean z = wi6.a0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        addView(textView, o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(2131232589);
-        Drawable drawable2 = context.getResources().getDrawable(2131232590);
-        int i4 = p0c.xi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        r1c.x(this, drawable, i4, null, mode);
-        r1c.x(this, drawable2, p0c.e7, null, mode);
-        imageView.setImageDrawable(new jp2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = wi6.a0;
-        int i5 = (z2 ? 5 : 3) | 16;
-        if (z2) {
-            f3 = 0.0f;
-        } else {
-            f3 = 16.0f;
-        }
-        if (z2) {
-            f4 = 16.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        addView(imageView, o6f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), p0c.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), 1073741824));
-    }
-
-    @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        super.setEnabled(z);
-        float f2 = 0.5f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        this.a.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
-        }
-        this.b.setAlpha(f2);
     }
 }

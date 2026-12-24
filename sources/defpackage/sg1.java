@@ -1,20 +1,31 @@
 package defpackage;
-public final class sg1 extends o8 {
-    public final fh1 p;
 
-    public sg1(fh1 fh1Var, rg1 rg1Var) {
-        super(rg1Var, -2, -2);
-        this.p = fh1Var;
+import com.google.android.gms.common.api.Status;
+public final class sg1 implements mn8 {
+    public final byte a;
+
+    public sg1(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        fh1 fh1Var = this.p;
-        if (fh1Var.H0 != this) {
-            return;
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                hq.b.decrementAndGet();
+                return;
+            case 1:
+                hq.b.decrementAndGet();
+                return;
+            case 2:
+                hq.b.decrementAndGet();
+                return;
+            case 3:
+                hq.b.decrementAndGet();
+                return;
+            default:
+                hq.b.decrementAndGet();
+                return;
         }
-        b41.e();
-        fh1Var.H0 = null;
     }
 }

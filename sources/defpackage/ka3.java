@@ -1,85 +1,62 @@
 package defpackage;
-public final class ka3 extends lsb implements ow4 {
+
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class ka3 extends ImageView {
     public final byte a;
-    public boolean b;
+    public Object b;
     public final Object c;
 
-    public ka3(Object obj, nz2 nz2Var, byte b) {
-        super(2, nz2Var);
+    public ka3(Object obj, Context context, Object obj2, byte b) {
+        super(context);
         this.a = b;
         this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return new ka3((eb3) obj2, nz2Var, (byte) 0);
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), cn.M(360.0f));
+                ly5 ly5Var = (ly5) this.c;
+                if (ly5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(cn.M(120.0f), ((((ly5Var.a.getHeight() - ly5Var.a.getPaddingTop()) - ly5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - cn.M(16.0f)));
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+                return;
             default:
-                return new ka3((b26) obj2, nz2Var, (byte) 1);
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        switch (b) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                return ((ka3) create((kq4) obj, (nz2) obj2)).invokeSuspend(emcVar);
+                ma3 ma3Var = (ma3) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (ma3Var.n || ma3Var.f)) {
+                    ma3Var.n = false;
+                    ma3Var.f = false;
+                    removeCallbacks(ma3Var.r);
+                    removeCallbacks(ma3Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((lo4) this.b).b).onTouchEvent(motionEvent);
             default:
-                return ((ka3) create((i03) obj, (nz2) obj2)).invokeSuspend(emcVar);
+                return super.onTouchEvent(motionEvent);
         }
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        j03 j03Var = j03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        jcf.b(obj);
-                    } else {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    jcf.b(obj);
-                    this.b = true;
-                    if (((eb3) obj2).e(this) == j03Var) {
-                        return j03Var;
-                    }
-                }
-                return emc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        jcf.b(obj);
-                    } else {
-                        cub.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    jcf.b(obj);
-                    jq4 data = ((b26) obj2).c.a.getData();
-                    this.b = true;
-                    obj = k1f.b(data, this);
-                    if (obj == j03Var) {
-                        return j03Var;
-                    }
-                }
-                ir7 ir7Var = (ir7) obj;
-                if (ir7Var != null) {
-                    return ir7Var.a();
-                }
-                return x54.a;
-        }
+    public ka3(bm9 bm9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = bm9Var;
     }
 }

@@ -1,10 +1,15 @@
 package defpackage;
+
+import java.util.TimeZone;
 public abstract class ukd {
-    public final tkd a;
+    public static String a;
+    public static tkd b;
 
-    public ukd(tkd tkdVar) {
-        this.a = tkdVar;
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
     }
-
-    public abstract void a();
 }

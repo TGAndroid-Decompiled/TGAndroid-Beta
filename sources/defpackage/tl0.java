@@ -1,4 +1,8 @@
 package defpackage;
-public final class tl0 {
-    public final byte a;
+
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class tl0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
+    }
 }

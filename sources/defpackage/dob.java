@@ -1,56 +1,18 @@
 package defpackage;
-public final class dob implements x21 {
-    public final float[] a = new float[2];
-    public final eob b;
 
-    public dob(eob eobVar) {
-        this.b = eobVar;
+import android.content.Context;
+import android.view.View;
+public final class dob extends mmb {
+    public final eob S;
+
+    public dob(eob eobVar, Context context, h8c h8cVar) {
+        super(h8cVar, context, false);
+        this.S = eobVar;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        eob eobVar = this.b;
-        qob qobVar = eobVar.j0;
-        vg8 x = qobVar.x();
-        if (x == null) {
-            return 0;
-        }
-        cg8 cg8Var = x.D0;
-        eob eobVar2 = qobVar.s;
-        float[] fArr = this.a;
-        bm.t1(cg8Var, eobVar2, fArr);
-        return (int) (eobVar.getMeasuredHeight() - (fArr[1] + cg8Var.getMeasuredHeight()));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(b41 b41Var) {
-    }
-
-    @Override
-    public final void g(b41 b41Var) {
+    public final void onMeasure(int i, int i2) {
+        iob iobVar = this.S.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(iobVar.H1, 1073741824), View.MeasureSpec.makeMeasureSpec(iobVar.H1, 1073741824));
     }
 }

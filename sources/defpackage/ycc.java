@@ -1,121 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import android.os.Build;
+import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_updateNotifySettings;
-import org.telegram.ui.ActionBar.e;
-public final class ycc extends e {
-    public wcc a;
-    public bi9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+import java.io.File;
+public final class ycc {
+    public static qv3 q;
+    public final View a;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public volatile int j;
+    public float m;
+    public MediaMetadataRetriever n;
+    public ParcelFileDescriptor o;
+    public boolean p;
+    public final SparseArray g = new SparseArray();
+    public final SparseBooleanArray h = new SparseBooleanArray();
+    public int i = 64;
+    public int k = -1;
+    public long l = -1;
 
-    public final void Z(int i) {
-        jz7 jz7Var = getNotificationsController().h0;
-        jz7Var.getClass();
-        String p = vy7.p(this.c, i, true);
-        SharedPreferences.Editor edit = jz7Var.b().edit();
-        SharedPreferences.Editor remove = edit.remove("notify2_" + p);
-        SharedPreferences.Editor remove2 = remove.remove("custom_" + p);
-        SharedPreferences.Editor remove3 = remove2.remove("notifyuntil_" + p);
-        SharedPreferences.Editor remove4 = remove3.remove("content_preview_" + p);
-        SharedPreferences.Editor remove5 = remove4.remove("silent_" + p);
-        remove5.remove("stories_" + p).apply();
-        TLMethod_account_updateNotifySettings tLMethod_account_updateNotifySettings = new TLMethod_account_updateNotifySettings();
-        tLMethod_account_updateNotifySettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().l1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        tLMethod_account_updateNotifySettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(tLMethod_account_updateNotifySettings, new eh2((byte) 0));
+    public ycc(View view, String str, long j, int i, int i2, boolean z) {
+        this.a = view;
+        this.b = str;
+        this.c = j;
+        this.d = Math.max(1, i);
+        this.e = Math.max(1, i2);
+        this.f = z;
     }
 
-    public final void a0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (!this.isPaused && this.a != null) {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        } else {
-            arrayList = null;
+    public static Bitmap c(int i, int i2, Bitmap bitmap, boolean z) {
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float f = i;
+        float f2 = i2;
+        float max = Math.max(f / bitmap.getWidth(), f2 / bitmap.getHeight());
+        float width = bitmap.getWidth() * max;
+        float height = bitmap.getHeight() * max;
+        Rect rect = new Rect((int) ((f - width) / 2.0f), (int) ((f2 - height) / 2.0f), (int) ((width + f) / 2.0f), (int) ((height + f2) / 2.0f));
+        if (z) {
+            Path path = new Path();
+            path.addCircle(f / 2.0f, f2 / 2.0f, Math.min(i, i2) / 2.0f, Path.Direction.CW);
+            canvas.clipPath(path);
         }
-        arrayList2.clear();
-        arrayList2.add(new xcc(1, null));
-        ArrayList m = getMessagesController().j4.m(-this.c);
+        canvas.drawBitmap(bitmap, (Rect) null, rect, new Paint(3));
+        return createBitmap;
+    }
+
+    public final void a() {
+        this.j++;
+        this.k = -1;
         int i = 0;
-        if (m != null) {
-            int i2 = 0;
-            while (i < m.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) m.get(i)).id))) {
-                    arrayList2.add(new xcc(2, (TLRPC.TL_forumTopic) m.get(i)));
-                    i2 = 1;
+        while (true) {
+            int size = this.g.size();
+            SparseArray sparseArray = this.g;
+            if (i < size) {
+                Bitmap bitmap = ((xcc) sparseArray.valueAt(i)).a;
+                if (bitmap != null) {
+                    bitmap.recycle();
                 }
                 i++;
+            } else {
+                sparseArray.clear();
+                this.h.clear();
+                return;
             }
-            i = i2;
-        }
-        if (i != 0) {
-            arrayList2.add(new xcc(3, null));
-            arrayList2.add(new xcc(4, null));
-        }
-        arrayList2.add(new xcc(3, null));
-        wcc wccVar = this.a;
-        if (wccVar != null) {
-            wccVar.E(arrayList, arrayList2);
         }
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ey8(this, (byte) 23));
-        this.simpleActionBar.setTitle(wi6.M0(2131747505, null));
-        bi9 bi9Var = new bi9(context, null);
-        this.b = bi9Var;
-        bi9Var.z1();
-        this.b.setSectionsDrawBackground(true);
-        qe3 qe3Var = new qe3();
-        qe3Var.C = false;
-        qe3Var.m = false;
-        this.b.setItemAnimator(qe3Var);
-        this.b.setLayoutManager(new cc6());
-        bi9 bi9Var2 = this.b;
-        wcc wccVar = new wcc(this);
-        this.a = wccVar;
-        bi9Var2.setAdapter(wccVar);
-        this.b.setOnItemClickListener(new vcc(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    public final void b() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.n;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
+            this.n = null;
+        }
+        ParcelFileDescriptor parcelFileDescriptor = this.o;
+        if (parcelFileDescriptor != null) {
+            try {
+                parcelFileDescriptor.close();
+            } catch (Exception e2) {
+                tk4.g(e2, true);
+            }
+            this.o = null;
+        }
     }
 
-    @Override
-    public final bi9 getListViewForSimpleGlass() {
-        return this.b;
+    public final float d(int i) {
+        xcc xccVar = (xcc) this.g.get(i);
+        if (xccVar == null) {
+            return 0.0f;
+        }
+        float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - xccVar.b)) / 200.0f);
+        if (min < 1.0f) {
+            this.a.invalidate();
+        }
+        return m93.h.getInterpolation(min);
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final void e(int i, int i2, long j) {
+        Bitmap frameAtTime;
+        Bitmap bitmap = null;
+        if (i == this.j) {
+            int i3 = this.e;
+            int i4 = this.d;
+            String str = this.b;
+            long j2 = this.c;
+            if (!this.p) {
+                try {
+                    if (this.n == null) {
+                        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+                        this.n = mediaMetadataRetriever;
+                        if (j2 > 0) {
+                            File file = new File(str);
+                            ParcelFileDescriptor open = ParcelFileDescriptor.open(file, 268435456);
+                            this.o = open;
+                            this.n.setDataSource(open.getFileDescriptor(), this.c, file.length() - j2);
+                        } else {
+                            mediaMetadataRetriever.setDataSource(str);
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 27) {
+                        int max = Math.max(i4, i3) << 2;
+                        frameAtTime = this.n.getScaledFrameAtTime(j, 3, max, max);
+                    } else {
+                        frameAtTime = this.n.getFrameAtTime(j, 3);
+                    }
+                    if (frameAtTime != null) {
+                        Bitmap c = c(i4, i3, frameAtTime, this.f);
+                        frameAtTime.recycle();
+                        bitmap = c;
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    this.p = true;
+                    b();
+                }
+            }
+        }
+        cn.g3(new at1(this, i, i2, bitmap, (byte) 13));
     }
 
-    @Override
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        a0();
-        return super.onFragmentCreate();
+    public final void f(int i) {
+        if (i >= 0 && this.k < 0 && h(i) && this.l >= 0) {
+            this.k = i;
+            int i2 = this.j;
+            long A = xyb.A(i, this.m, (float) this.l, 1000.0f);
+            qv3 qv3Var = q;
+            if (qv3Var == null) {
+                qv3Var = new qv3("timelineDetailFrames", true);
+                q = qv3Var;
+            }
+            qv3Var.postRunnable(new e17(this, i2, A, i, (byte) 2));
+        }
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void g() {
+        if (this.g.size() == 0 && this.k < 0 && this.l < 0) {
+            return;
+        }
+        a();
+        this.l = -1L;
+        qv3 qv3Var = q;
+        if (qv3Var == null) {
+            qv3Var = new qv3("timelineDetailFrames", true);
+            q = qv3Var;
+        }
+        qv3Var.postRunnable(new vub(this, (byte) 20));
+    }
+
+    public final boolean h(int i) {
+        if (this.g.get(i) == null && !this.h.get(i)) {
+            return true;
+        }
+        return false;
     }
 }

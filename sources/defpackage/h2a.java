@@ -1,22 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-public final class h2a extends gf3 {
-    @Override
-    public final void a(Context context, int i, g50 g50Var, Handler handler, j94 j94Var, ArrayList arrayList) {
-        arrayList.add(new hu6(context, this.b, handler, j94Var, g50Var));
+import android.text.Layout;
+import android.view.View;
+public final class h2a implements nw7 {
+    public final i2a a;
+    public final d3c b;
+
+    public h2a(i2a i2aVar, d3c d3cVar) {
+        this.a = i2aVar;
+        this.b = d3cVar;
     }
 
     @Override
-    public final void c(Context context, int i, Handler handler, j94 j94Var, ArrayList arrayList) {
-        vu6 vu6Var = new vu6(context);
-        vu6Var.c = this.b;
-        vu6Var.d = (short) 5000;
-        vu6Var.e = handler;
-        vu6Var.f = j94Var;
-        vu6Var.g = (byte) 50;
-        arrayList.add(new xu6(vu6Var));
+    public final Layout a() {
+        c3c c3cVar = this.b.b;
+        if (c3cVar == null) {
+            return null;
+        }
+        return c3cVar.a();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.a.Q;
+    }
+
+    @Override
+    public final View f() {
+        return null;
+    }
+
+    @Override
+    public final String g() {
+        return this.a.P;
     }
 }

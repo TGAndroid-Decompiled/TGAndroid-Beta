@@ -1,40 +1,42 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class j97 extends mi9 {
-    public final k97 a;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+public abstract class j97 extends k97 {
+    public final Object a = new Object();
+    public Executor b;
+    public ei3 c;
+    public o87 d;
+    public ArrayList e;
 
-    public j97(k97 k97Var) {
-        this.a = k97Var;
+    public String j() {
+        return null;
     }
 
-    @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        int U;
-        int i = 0;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        ni9 layoutManager = recyclerView.getLayoutManager();
-        l97 l97Var = this.a.j3;
-        if (layoutManager == l97Var.d && (U = RecyclerView.U(view)) != 0 && !l97Var.f.N()) {
-            if (l97Var.f.I() == null && l97Var.f.V == null) {
-                rect.top = bm.M(2.0f);
-            } else {
-                U--;
-                e97 e97Var = l97Var.d;
-                e97Var.z1();
-                if (U > e97Var.U) {
-                    rect.top = bm.M(2.0f);
+    public String k() {
+        return null;
+    }
+
+    public final void l(o87 o87Var, ArrayList arrayList) {
+        if (o87Var != null) {
+            synchronized (this.a) {
+                Executor executor = this.b;
+                if (executor != null) {
+                    executor.execute(new h97(this, this.c, o87Var, arrayList, (byte) 1));
+                } else {
+                    this.d = o87Var;
+                    this.e = new ArrayList(arrayList);
                 }
             }
-            if (!l97Var.d.C1(U)) {
-                i = bm.M(2.0f);
-            }
-            rect.right = i;
+            return;
         }
+        uod.j("groupRoute must not be null");
     }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

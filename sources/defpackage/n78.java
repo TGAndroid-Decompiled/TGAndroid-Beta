@@ -1,6 +1,9 @@
 package defpackage;
-public interface n78 {
-    void Y1(float f);
 
-    float get();
+import java.util.concurrent.LinkedBlockingDeque;
+public final class n78 extends LinkedBlockingDeque {
+    @Override
+    public final boolean offer(Object obj) {
+        return offerFirst((Runnable) obj);
+    }
 }

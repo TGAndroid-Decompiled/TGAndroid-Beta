@@ -1,12 +1,17 @@
 package defpackage;
+public final class gde implements y68 {
+    public static final gde a = new Object();
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class gde {
-    public static yi6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new yi6(new bj6(ui0.j(configuration)));
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return yi6.a(configuration.locale);
+        throw new ClassCastException();
     }
 }

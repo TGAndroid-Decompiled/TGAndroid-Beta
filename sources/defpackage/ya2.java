@@ -1,48 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ya2 implements Runnable {
-    public final byte a;
-    public final eb2 b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class ya2 extends to9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final ab2 f;
 
-    public ya2(eb2 eb2Var, byte b) {
-        this.a = b;
-        this.b = eb2Var;
+    public ya2(ab2 ab2Var, Context context) {
+        this.f = ab2Var;
+        this.c = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eb2 eb2Var = this.b;
-        switch (b) {
-            case 0:
-                eb2Var.l0();
-                return;
-            case 1:
-                eb2Var.b.dismiss();
-                eb2Var.finishFragment();
-                return;
-            case 2:
-                eb2Var.k0();
-                return;
-            case 3:
-                eb2Var.e.setImageDrawable(eb2Var.r);
-                eb2Var.d0.o(2131232061, wi6.M0(2131752168, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = eb2Var.E0;
-                if (user != null) {
-                    user.photo = null;
-                    eb2Var.getMessagesController().l4(eb2Var.E0, true, false);
-                }
-                eb2Var.Q0 = true;
-                if (eb2Var.T0 == null) {
-                    eb2Var.T0 = new cd9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
-                }
-                eb2Var.d0.e.setTranslationX(-bm.M(8.0f));
-                eb2Var.d0.e.setAnimation(eb2Var.T0);
-                return;
-            default:
-                eb2Var.O.setChecked(eb2Var.y0.autotranslation);
-                return;
+    public final boolean D(vp9 vp9Var) {
+        if (vp9Var.f == 0) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == b() - 1) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    @Override
+    public final void t(defpackage.vp9 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya2.t(vp9, int):void");
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        View qi9Var;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                qi9Var = new View(context);
+                qi9Var.setTag(-33024);
+            } else {
+                qi9Var = new View(context);
+                qi9Var.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+                qi9Var.setTag(-33024);
+            }
+        } else {
+            qi9Var = new qi9(this.f.c, context, false);
+        }
+        return new vp9(qi9Var);
     }
 }

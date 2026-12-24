@@ -1,10 +1,9 @@
 package defpackage;
+
+import android.os.Build;
 public abstract class vkf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
             return true;
         }
         return false;

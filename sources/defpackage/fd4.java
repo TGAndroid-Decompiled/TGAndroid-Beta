@@ -1,91 +1,151 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class fd4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final tm2 a;
-    public final boolean b;
-    public final boolean c;
-    public final cc7 d;
+import android.media.MediaCodec;
+import android.media.metrics.LogSessionId;
+import java.util.ArrayList;
+public final class fd4 extends ed4 {
+    public final bb7 Z;
+    public final int a0;
+    public final ArrayList b0;
+    public final long c0;
+    public final LogSessionId d0;
+    public int e0;
+    public long f0;
 
-    public fd4(tm2 tm2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        cc7 cc7Var = new cc7();
-        this.d = cc7Var;
-        this.a = tm2Var;
-        this.b = z;
-        this.c = z2;
-        cc7Var.p(tm2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        cc7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, bm.M(100.0f)).setIncludePad(false).build();
+    public fd4(bb7 bb7Var, int i, pl2 pl2Var, mz mzVar, LogSessionId logSessionId, int i2) {
+        super(2, pl2Var, mzVar);
+        this.Z = bb7Var;
+        this.a0 = i;
+        this.d0 = logSessionId;
+        this.b0 = new ArrayList();
+        this.e0 = -1;
+        this.f0 = -9223372036854775807L;
+        this.c0 = i2 != -2147483647 ? 1000000 / i2 : -9223372036854775807L;
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(hqa.T0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        int M;
-        int M2 = bm.M(12.0f);
-        if (this.c) {
-            M = 0;
+    @Override
+    public final boolean L() {
+        MediaCodec.BufferInfo bufferInfo;
+        long j;
+        if (this.P.e()) {
+            this.O.f();
+            this.Q = true;
+            return false;
+        }
+        zf3 zf3Var = this.P;
+        if (zf3Var.g(false)) {
+            bufferInfo = zf3Var.a;
         } else {
-            M = bm.M(8.0f);
+            bufferInfo = null;
         }
-        return M2 + M;
-    }
-
-    public final int c() {
-        int M;
-        int i = this.d.i();
-        if (this.b) {
-            M = 0;
-        } else {
-            M = bm.M(8.0f);
-        }
-        return i + M;
-    }
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
+        if (bufferInfo != null) {
+            long j2 = bufferInfo.presentationTimeUs;
+            long j3 = j2 - this.N;
+            if (j3 >= 0) {
+                ArrayList arrayList = this.b0;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    if (((Long) arrayList.get(i)).longValue() == j2) {
+                        arrayList.remove(i);
+                    }
+                }
+                long j4 = this.f0;
+                long j5 = this.c0;
+                if (j5 != -9223372036854775807L && j4 != -9223372036854775807L && j3 < j4) {
+                    this.P.j();
+                    return true;
+                } else if (this.O.d() != this.e0 && this.O.h(j3)) {
+                    this.P.k(j3, true);
+                    if (j5 != -9223372036854775807L) {
+                        long j6 = this.f0;
+                        if (j6 == -9223372036854775807L) {
+                            j = j3 + j5;
+                        } else {
+                            j = j6 + j5;
+                        }
+                        this.f0 = j;
+                    }
+                    return true;
+                }
             }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
+            this.P.j();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void M(defpackage.ix4 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd4.M(ix4):void");
+    }
+
+    @Override
+    public final void N(bf3 bf3Var) {
+        long j = this.L;
+        cba cbaVar = this.r;
+        cbaVar.getClass();
+        boolean z = true;
+        z = ((cbaVar.a() & 1) == 0 || j == -9223372036854775807L || bf3Var.e - this.w < j) ? false : false;
+        long j2 = bf3Var.e;
+        if (j2 >= this.x && !z) {
+            return;
+        }
+        this.b0.add(Long.valueOf(j2));
+    }
+
+    @Override
+    public final ix4 P(ix4 ix4Var) {
+        if (this.a0 == 3 && tq2.h(ix4Var.L)) {
+            hx4 a = ix4Var.a();
+            a.K = tq2.h;
+            return new ix4(a);
+        }
+        return ix4Var;
+    }
+
+    @Override
+    public final ix4 Q(ix4 ix4Var) {
+        tq2 tq2Var = ix4Var.L;
+        if (tq2Var == null || !tq2Var.f()) {
+            tq2Var = tq2.h;
+        }
+        if (this.a0 == 1 && tq2.h(tq2Var)) {
+            tq2Var = tq2.h;
+        }
+        hx4 a = ix4Var.a();
+        a.K = tq2Var;
+        return new ix4(a);
+    }
+
+    @Override
+    public final boolean T(bf3 bf3Var) {
+        if (!bf3Var.isEndOfStream()) {
+            bf3Var.c.getClass();
+            if (this.P == null) {
+                bf3Var.e -= this.N;
             }
         }
+        return false;
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        return bm.M(14.0f);
+    public final long g(long j, long j2) {
+        if (this.n == 1) {
+            return 1000000L;
+        }
+        int i = this.e0;
+        if (i == -1) {
+            return 10000L;
+        }
+        return i * 2000;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    public final String i() {
+        return "ExoAssetLoaderVideoRenderer";
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public final void O(ix4 ix4Var) {
     }
 }

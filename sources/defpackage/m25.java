@@ -1,68 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public final class m25 extends View {
-    public final l25 a;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+public final class m25 implements Runnable {
+    public final byte a;
+    public final q25 b;
 
-    public m25(Context context) {
-        super(context);
-        l25 l25Var = new l25();
-        this.a = l25Var;
-        l25Var.r = this;
-        l25Var.d.n0(this);
-    }
-
-    public l25 getDrawable() {
-        return this.a;
-    }
-
-    public TextPaint getTextPaint() {
-        return this.a.c;
+    public m25(q25 q25Var, byte b) {
+        this.a = b;
+        this.b = q25Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.d.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        l25 l25Var = this.a;
-        l25Var.d.J();
-        bn.release((View) null, l25Var.q);
-        l25Var.q = null;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        l25 l25Var = this.a;
-        l25Var.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        l25Var.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        l25 l25Var = this.a;
-        l25Var.b(size);
-        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + l25Var.t, getPaddingBottom() + getPaddingTop() + l25Var.u);
-    }
-
-    public void setMessage(CharSequence charSequence) {
-        l25 l25Var = this.a;
-        l25Var.m = charSequence;
-        l25Var.s = -1;
-        requestLayout();
-    }
-
-    public void setUser(TLObject tLObject) {
-        this.a.c(tLObject);
-        invalidate();
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        q25 q25Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = q25Var.h0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = q25Var.g0) != null && valueAnimator.isRunning())) {
+                    q25Var.j(q25Var.P);
+                    return;
+                } else {
+                    q25Var.n();
+                    return;
+                }
+            default:
+                q25Var.l();
+                return;
+        }
     }
 }

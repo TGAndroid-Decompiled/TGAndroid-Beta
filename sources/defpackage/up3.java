@@ -1,42 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
-public final class up3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final cq3 b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class up3 extends bp4 {
+    public final gq3 L0;
 
-    public up3(cq3 cq3Var, byte b) {
-        this.a = b;
-        this.b = cq3Var;
+    public up3(gq3 gq3Var, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.L0 = gq3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cq3 cq3Var = this.b;
-        switch (b) {
-            case 0:
-                d dVar = cq3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = dVar.a;
-                chatActivityEnterView.A1 = floatValue;
-                chatActivityEnterView.w2();
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cq3Var.c0 = floatValue2;
-                cq3Var.f.e(floatValue2);
-                return;
-            default:
-                cq3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ru1 ru1Var = cq3Var.F0;
-                if (ru1Var != null && !ru1Var.g0()) {
-                    cq3Var.F0.e0();
-                    return;
-                }
-                return;
+    public final void g() {
+        gq3 gq3Var = this.L0;
+        if (!gq3Var.getMessagesController().R3()) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            w51 J = d61.b0(gq3Var).J(2131624018, cn.W2(xo6.a0(null, null, 2131748580, xo6.M0(2131750730, null))), xo6.M0(2131746596, null), 5000, false, new kg3(this, (byte) 12));
+            J.k(true);
+            gq3Var.t3 = J;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.L0.s3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

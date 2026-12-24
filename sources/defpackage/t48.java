@@ -1,32 +1,17 @@
 package defpackage;
-public final class t48 implements sk2 {
-    public final Class a;
 
-    public t48(Class cls) {
-        cls.getClass();
-        this.a = cls;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class t48 extends Switch {
+    public final u48 e0;
+
+    public t48(u48 u48Var, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.e0 = u48Var;
     }
 
     @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof t48) {
-            if (ry5.a(this.a, ((t48) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

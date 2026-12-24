@@ -1,52 +1,29 @@
 package defpackage;
-public final class yk5 {
-    public final wec a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public long g;
-    public long h;
 
-    public yk5(wec wecVar) {
-        this.a = wecVar;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class yk5 implements f38 {
+    public final long a;
+    public final LaunchActivity b;
+    public final k5 c;
+
+    public yk5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        boolean z;
-        if (this.c) {
-            int i3 = this.f;
-            int i4 = (i + 1) - i3;
-            if (i4 < i2) {
-                if (((bArr[i4] & 192) >> 6) == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                this.d = z;
-                this.c = false;
-                return;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        fh2 fh2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            j38.e().n(this, j38.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && (fh2Var = sharedInstance.groupCall) != null && (groupCall = fh2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
+                yl5.O0(this.b, this.c, null, null, false, null);
             }
-            this.f = (i2 - i) + i3;
-        }
-    }
-
-    public final void b(int i, long j, boolean z) {
-        boolean z2;
-        if (this.h != -9223372036854775807L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        vaf.p(z2);
-        if (this.e == 182 && z && this.b) {
-            boolean z3 = this.d;
-            long j2 = this.h;
-            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
-        }
-        if (this.e != 179) {
-            this.g = j;
         }
     }
 }

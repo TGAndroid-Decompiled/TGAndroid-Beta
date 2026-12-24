@@ -1,4 +1,11 @@
 package defpackage;
-public interface cqc {
-    void a(Object obj);
+
+import java.util.ArrayList;
+public final class cqc {
+    public wya a;
+    public String d;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int e = 80;
+    public int f = -1;
 }

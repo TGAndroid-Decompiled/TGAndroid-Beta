@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.os.Build;
+import sun.misc.Unsafe;
 public abstract class iuf {
-    public static final int a;
-
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+    public static boolean a(Unsafe unsafe, rce rceVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(rceVar, j, obj, obj2)) {
+            if (unsafe.getObject(rceVar, j) != obj && unsafe.getObject(rceVar, j) != obj) {
+                return false;
+            }
         }
-        a = i;
+        return true;
     }
 }

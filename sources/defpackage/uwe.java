@@ -1,18 +1,17 @@
 package defpackage;
+public final class uwe implements y68 {
+    public static final uwe a = new Object();
 
-import android.os.Build;
-public abstract class uwe {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class d4d extends rm3 {
-    public final ShapeDrawable H;
-    public final s4d I;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class d4d implements View.OnApplyWindowInsetsListener {
+    public rqd a = null;
+    public final View b;
+    public final x78 c;
 
-    public d4d(s4d s4dVar, Context context) {
-        super(context);
-        this.I = s4dVar;
-        this.H = p0c.Z(bm.M(22.0f), s4dVar.getThemedColor(p0c.X5));
+    public d4d(View view, x78 x78Var) {
+        this.b = view;
+        this.c = x78Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(p0c.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        rqd h = rqd.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        x78 x78Var = this.c;
+        if (i < 30) {
+            e4d.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return x78Var.A1(view, h).g();
+            }
         }
-        super.dispatchDraw(canvas);
+        this.a = h;
+        rqd A1 = x78Var.A1(view, h);
+        if (i >= 30) {
+            return A1.g();
+        }
+        WeakHashMap weakHashMap = m4d.a;
+        c4d.c(view);
+        return A1.g();
     }
 }

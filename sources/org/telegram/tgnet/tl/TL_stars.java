@@ -92,7 +92,7 @@ public class TL_stars {
             if (!(this instanceof paidReactionPrivacyPeer)) {
                 return 0L;
             }
-            return qi3.m(this.peer);
+            return km3.m(this.peer);
         }
     }
 
@@ -298,7 +298,7 @@ public class TL_stars {
             return null;
         }
 
-        public ik getResellAmount(jk jkVar) {
+        public jl getResellAmount(kl klVar) {
             ArrayList<StarsAmount> arrayList = this.resell_amount;
             if (arrayList != null && !arrayList.isEmpty()) {
                 ArrayList<StarsAmount> arrayList2 = this.resell_amount;
@@ -308,18 +308,18 @@ public class TL_stars {
                     StarsAmount starsAmount = arrayList2.get(i);
                     i++;
                     StarsAmount starsAmount2 = starsAmount;
-                    if (starsAmount2.getCurrency() == jkVar) {
-                        return ik.m(starsAmount2);
+                    if (starsAmount2.getCurrency() == klVar) {
+                        return jl.m(starsAmount2);
                     }
                 }
-                return ik.j(0L, jkVar);
+                return jl.j(0L, klVar);
             }
-            return ik.j(0L, jkVar);
+            return jl.j(0L, klVar);
         }
 
         @Deprecated
         public long getResellStars() {
-            ik resellAmount = getResellAmount(jk.a);
+            jl resellAmount = getResellAmount(kl.a);
             if (resellAmount != null) {
                 return resellAmount.a();
             }
@@ -575,7 +575,7 @@ public class TL_stars {
             return true;
         }
 
-        public abstract jk getCurrency();
+        public abstract kl getCurrency();
 
         public boolean negative() {
             long j = this.amount;
@@ -1078,12 +1078,12 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.chat_notifications_enabled = inputSerializedData.readBool(z);
             }
-            this.gifts = Vector.deserialize(inputSerializedData, new bub((byte) 6), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 16), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -1114,9 +1114,9 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.sale_address = inputSerializedData.readString(z);
-            this.messages = Vector.deserialize(inputSerializedData, new bub((byte) 7), z);
+            this.messages = Vector.deserialize(inputSerializedData, new x1c((byte) 17), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.gasless_messages = Vector.deserialize(inputSerializedData, new bub((byte) 7), z);
+                this.gasless_messages = Vector.deserialize(inputSerializedData, new x1c((byte) 17), z);
             }
         }
 
@@ -1340,7 +1340,7 @@ public class TL_stars {
             this.flags = inputSerializedData.readInt32(z);
             this.balance = StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new bub((byte) 8), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new x1c((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.subscriptions_next_offset = inputSerializedData.readString(z);
@@ -1349,13 +1349,13 @@ public class TL_stars {
                 this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.history = Vector.deserialize(inputSerializedData, new bub((byte) 9), z);
+                this.history = Vector.deserialize(inputSerializedData, new x1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -1391,7 +1391,7 @@ public class TL_stars {
             this.flags = inputSerializedData.readInt32(z);
             this.balance = StarsAmount.ofStars(inputSerializedData.readInt64(z));
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new bub((byte) 8), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new x1c((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.subscriptions_next_offset = inputSerializedData.readString(z);
@@ -1400,13 +1400,13 @@ public class TL_stars {
                 this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.history = Vector.deserialize(inputSerializedData, new bub((byte) 9), z);
+                this.history = Vector.deserialize(inputSerializedData, new x1c((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -1453,8 +1453,8 @@ public class TL_stars {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.gift = StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -2567,14 +2567,14 @@ public class TL_stars {
             this.start_date = inputSerializedData.readInt32(z);
             this.end_date = inputSerializedData.readInt32(z);
             this.min_bid_amount = inputSerializedData.readInt64(z);
-            this.bid_levels = Vector.deserialize(inputSerializedData, new bub((byte) 10), z);
+            this.bid_levels = Vector.deserialize(inputSerializedData, new x1c((byte) 20), z);
             this.top_bidders = Vector.deserializeLong(inputSerializedData, z);
             this.next_round_at = inputSerializedData.readInt32(z);
             this.last_gift_num = inputSerializedData.readInt32(z);
             this.gifts_left = inputSerializedData.readInt32(z);
             this.current_round = inputSerializedData.readInt32(z);
             this.total_rounds = inputSerializedData.readInt32(z);
-            this.rounds = Vector.deserialize(inputSerializedData, new bub((byte) 11), z);
+            this.rounds = Vector.deserialize(inputSerializedData, new x1c((byte) 21), z);
         }
 
         @Override
@@ -2719,7 +2719,7 @@ public class TL_stars {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.collections = Vector.deserialize(inputSerializedData, new bub((byte) 12), z);
+            this.collections = Vector.deserialize(inputSerializedData, new x1c((byte) 22), z);
         }
 
         @Override
@@ -2773,14 +2773,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -2909,7 +2909,7 @@ public class TL_stars {
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             this.owner_id = tL_peerUser;
             tL_peerUser.user_id = inputSerializedData.readInt64(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -2945,7 +2945,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.owner_name = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -2989,7 +2989,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
         }
@@ -3036,7 +3036,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -3089,7 +3089,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -3152,7 +3152,7 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
@@ -3224,14 +3224,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3307,14 +3307,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3400,14 +3400,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3501,14 +3501,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3608,14 +3608,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3721,14 +3721,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3845,14 +3845,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -3984,14 +3984,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -4131,14 +4131,14 @@ public class TL_stars {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.owner_address = inputSerializedData.readString(z);
             }
-            this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
             this.availability_issued = inputSerializedData.readInt32(z);
             this.availability_total = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.gift_address = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.resell_amount = Vector.deserialize(inputSerializedData, new bub((byte) 14), z);
+                this.resell_amount = Vector.deserialize(inputSerializedData, new x1c((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.released_by = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -4879,9 +4879,9 @@ public class TL_stars {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new bub((byte) 15), z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 25), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -4898,8 +4898,8 @@ public class TL_stars {
         public static final int constructor = -1145654109;
 
         @Override
-        public jk getCurrency() {
-            return jk.a;
+        public kl getCurrency() {
+            return kl.a;
         }
 
         @Override
@@ -5002,7 +5002,7 @@ public class TL_stars {
             }
             this.currency = inputSerializedData.readString(z);
             this.amount = inputSerializedData.readInt64(z);
-            this.winners = Vector.deserialize(inputSerializedData, new bub((byte) 16), z);
+            this.winners = Vector.deserialize(inputSerializedData, new x1c((byte) 26), z);
         }
 
         @Override
@@ -5226,8 +5226,8 @@ public class TL_stars {
         public static final int constructor = 1957618656;
 
         @Override
-        public jk getCurrency() {
-            return jk.b;
+        public kl getCurrency() {
+            return kl.b;
         }
 
         @Override
@@ -5340,7 +5340,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5625,7 +5625,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
         }
 
@@ -5707,7 +5707,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5799,7 +5799,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -5897,7 +5897,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6002,7 +6002,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6117,7 +6117,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6251,7 +6251,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6394,7 +6394,7 @@ public class TL_stars {
                 this.msg_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.extended_media = Vector.deserialize(inputSerializedData, new bub((byte) 17), z);
+                this.extended_media = Vector.deserialize(inputSerializedData, new x1c((byte) 27), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
                 this.subscription_period = inputSerializedData.readInt32(z);
@@ -6722,22 +6722,22 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new bub((byte) 15), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 25), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
                 this.attributes_hash = inputSerializedData.readInt64(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.counters = Vector.deserialize(inputSerializedData, new bub((byte) 18), z);
+                this.counters = Vector.deserialize(inputSerializedData, new x1c((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.unlisted_count = inputSerializedData.readInt32(z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override
@@ -7153,7 +7153,7 @@ public class TL_stars {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new bub((byte) 13), false);
+            this.attributes = Vector.deserialize(inputSerializedData, (Vector.TLDeserializer) new x1c((byte) 23), false);
         }
 
         @Override
@@ -7181,9 +7181,9 @@ public class TL_stars {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.sample_attributes = Vector.deserialize(inputSerializedData, new bub((byte) 13), z);
-            this.prices = Vector.deserialize(inputSerializedData, new bub((byte) 19), z);
-            this.next_prices = Vector.deserialize(inputSerializedData, new bub((byte) 19), z);
+            this.sample_attributes = Vector.deserialize(inputSerializedData, new x1c((byte) 23), z);
+            this.prices = Vector.deserialize(inputSerializedData, new x1c((byte) 29), z);
+            this.next_prices = Vector.deserialize(inputSerializedData, new x1c((byte) 29), z);
         }
 
         @Override
@@ -7244,12 +7244,12 @@ public class TL_stars {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.gifts = Vector.deserialize(inputSerializedData, new bub((byte) 15), z);
+            this.gifts = Vector.deserialize(inputSerializedData, new x1c((byte) 25), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override

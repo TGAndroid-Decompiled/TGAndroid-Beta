@@ -1,240 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-public final class dm1 {
-    public xg0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public bm1[] n;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class dm1 implements TextWatcher {
+    public final pm1 a;
 
-    public final boolean a(int i, int i2, int i3) {
-        bm1 bm1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        bm1[] bm1VarArr = this.n;
-        if (i3 == 0) {
-            if (rect2.contains(i, i2)) {
-                bm1 bm1Var2 = bm1VarArr[0];
-                if (bm1Var2 != null) {
-                    bm1VarArr[1] = bm1Var2;
-                }
-                bm1 bm1Var3 = new bm1(this, 1);
-                bm1VarArr[0] = bm1Var3;
-                bm1Var3.c = this.k;
-                bm1Var3.b = i;
-                bm1Var3.a();
-                ValueAnimator valueAnimator = this.g;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2)) {
-                bm1 bm1Var4 = bm1VarArr[0];
-                if (bm1Var4 != null) {
-                    bm1VarArr[1] = bm1Var4;
-                }
-                bm1 bm1Var5 = new bm1(this, 2);
-                bm1VarArr[0] = bm1Var5;
-                bm1Var5.d = this.l;
-                bm1Var5.b = i;
-                bm1Var5.a();
-                ValueAnimator valueAnimator2 = this.g;
-                if (valueAnimator2 != null) {
-                    valueAnimator2.cancel();
-                    return true;
-                }
-            } else if (this.j.contains(i, i2)) {
-                bm1 bm1Var6 = new bm1(this, 4);
-                bm1VarArr[0] = bm1Var6;
-                bm1Var6.d = this.l;
-                bm1Var6.c = this.k;
-                bm1Var6.b = i;
-                bm1Var6.a();
-                ValueAnimator valueAnimator3 = this.g;
-                if (valueAnimator3 != null) {
-                    valueAnimator3.cancel();
-                    return true;
-                }
-            } else {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator4 = this.g;
-                    if (valueAnimator4 != null) {
-                        if (valueAnimator4.isRunning()) {
-                            this.a.a(this.k, this.l, true);
-                        }
-                        this.g.cancel();
-                        return true;
-                    }
-                }
-                return false;
-            }
-            return true;
-        }
-        if (i3 == 1 && (bm1Var = bm1VarArr[0]) != null && bm1Var.a != 4) {
-            if (rect2.contains(i, i2) && bm1VarArr[0].a != 1) {
-                bm1 bm1Var7 = new bm1(this, 1);
-                bm1VarArr[1] = bm1Var7;
-                bm1Var7.c = this.k;
-                bm1Var7.b = i;
-                bm1Var7.a();
-                ValueAnimator valueAnimator5 = this.g;
-                if (valueAnimator5 != null) {
-                    valueAnimator5.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2) && bm1VarArr[0].a != 2) {
-                bm1 bm1Var8 = new bm1(this, 2);
-                bm1VarArr[1] = bm1Var8;
-                bm1Var8.d = this.l;
-                bm1Var8.b = i;
-                bm1Var8.a();
-                ValueAnimator valueAnimator6 = this.g;
-                if (valueAnimator6 != null) {
-                    valueAnimator6.cancel();
-                }
-            }
-            return true;
-        }
-        return false;
+    public dm1(pm1 pm1Var) {
+        this.a = pm1Var;
     }
 
-    public final boolean b(int i, int i2) {
-        bm1 bm1Var;
-        boolean z;
-        if (this.c || (bm1Var = this.n[i2]) == null) {
-            return false;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        pm1 pm1Var = this.a;
+        vl1 vl1Var = pm1Var.i1;
+        ad adVar = pm1Var.R0;
+        if (pm1Var.O0) {
+            return;
         }
-        byte b = bm1Var.a;
-        float f = bm1Var.c;
-        float f2 = bm1Var.d;
-        int i3 = bm1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
-            }
-            float f4 = this.l;
-            float f5 = this.m;
-            if (f4 - f3 < f5) {
-                this.k = f4 - f5;
-            }
-            z = true;
+        if (TextUtils.isEmpty(editable)) {
+            parseLong = 0;
         } else {
+            parseLong = Long.parseLong(editable.toString());
+        }
+        pm1Var.Q0 = parseLong;
+        long j = pm1Var.G0.amount;
+        int i = (parseLong > j ? 1 : (parseLong == j ? 0 : -1));
+        boolean z = true;
+        if (i > 0) {
+            pm1Var.Q0 = j;
+            pm1Var.O0 = true;
+            adVar.setText(Long.toString(j));
+            adVar.setSelection(adVar.getText().length());
+            pm1Var.O0 = false;
+        }
+        if (pm1Var.Q0 != pm1Var.G0.amount) {
             z = false;
         }
-        if (b == 2) {
-            float f6 = f2 - ((i3 - i) / this.b);
-            this.l = f6;
-            if (f6 > 1.0f) {
-                this.l = 1.0f;
-                f6 = 1.0f;
-            }
-            float f7 = this.k;
-            float f8 = this.m;
-            if (f6 - f7 < f8) {
-                this.l = f7 + f8;
-            }
-            z = true;
-        }
-        if (b == 4) {
-            float f9 = (i3 - i) / this.b;
-            float f10 = f - f9;
-            this.k = f10;
-            float f11 = f2 - f9;
-            this.l = f11;
-            if (f10 < 0.0f) {
-                this.k = 0.0f;
-                f11 = f2 - f;
-                this.l = f11;
-            }
-            if (f11 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
-            }
-            z = true;
-        }
-        if (z) {
-            this.a.A(true, false, false);
-        }
-        return true;
+        pm1Var.P0 = z;
+        cn.r(vl1Var);
+        vl1Var.run();
+        pm1Var.P0 = false;
     }
 
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        bm1[] bm1VarArr = this.n;
-        if (i == 0) {
-            if (this.c) {
-                this.c = false;
-                float x = this.d - motionEvent.getX();
-                float y = this.e - motionEvent.getY();
-                if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-                    if (Math.sqrt((y * y) + (x * x)) < bm.M(10.0f)) {
-                        float f3 = (this.d - xg0.l1) / this.b;
-                        float f4 = this.l;
-                        float f5 = this.k;
-                        float f6 = f4 - f5;
-                        float f7 = f6 / 2.0f;
-                        float f8 = f3 - f7;
-                        float f9 = f3 + f7;
-                        if (f8 < 0.0f) {
-                            f = f6;
-                            f2 = 0.0f;
-                        } else {
-                            if (f9 > 1.0f) {
-                                f8 = 1.0f - f6;
-                                f = 1.0f;
-                            } else {
-                                f = f9;
-                            }
-                            f2 = f8;
-                        }
-                        this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.a.a(f2, f, true);
-                        this.g.addUpdateListener(new um(this, f5, f2, f4, f, (byte) 1));
-                        this.g.setInterpolator(xg0.D1);
-                        this.g.start();
-                    }
-                }
-                return true;
-            }
-            bm1 bm1Var = bm1VarArr[0];
-            if (bm1Var != null && (valueAnimator2 = bm1Var.e) != null) {
-                valueAnimator2.cancel();
-            }
-            bm1VarArr[0] = null;
-            bm1 bm1Var2 = bm1VarArr[1];
-            if (bm1Var2 != null) {
-                bm1VarArr[0] = bm1Var2;
-                bm1VarArr[1] = null;
-            }
-            return false;
-        }
-        bm1 bm1Var3 = bm1VarArr[1];
-        if (bm1Var3 != null && (valueAnimator = bm1Var3.e) != null) {
-            valueAnimator.cancel();
-        }
-        bm1VarArr[1] = null;
-        return false;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,59 +1,53 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class uv0 extends rr5 {
-    public final byte d;
+import android.content.Context;
+import android.view.View;
+public final class uv0 extends r5d {
+    public final vv0[] a = new vv0[3];
+    public final Context b;
+    public final xo9 c;
+    public final wv0 d;
 
-    public uv0(k0c k0cVar, byte b) {
-        super(k0cVar);
-        this.d = b;
+    public uv0(wv0 wv0Var, Context context, xo9 xo9Var) {
+        this.d = wv0Var;
+        this.b = context;
+        this.c = xo9Var;
     }
 
     @Override
-    public final void k() {
-        switch (this.d) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(p0c.b5, -14803426);
-                sparseIntArray.append(p0c.U6, -16777216);
-                return;
-            case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(p0c.b5, -14803426);
-                sparseIntArray2.append(p0c.U6, -16777216);
-                return;
-            case 2:
-                ((SparseIntArray) this.b).put(p0c.tf, fp2.p(-1, 30));
-                return;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(p0c.b5, -14737633);
-                sparseIntArray3.append(p0c.U6, -13421773);
-                return;
-            case 4:
-                ((SparseIntArray) this.b).put(p0c.tf, -1071635414);
-                return;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(p0c.tf, fp2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(p0c.Ie, fp2.f(0.5f, -16777216, -1));
-                return;
-            case 6:
-                ((SparseIntArray) this.b).put(p0c.tf, fp2.p(-1, 30));
-                return;
-            case 7:
-                ((SparseIntArray) this.b).put(p0c.tf, fp2.p(-1, 30));
-                return;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(p0c.b5, -14737633);
-                sparseIntArray5.append(p0c.U6, -13421773);
-                return;
-            default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(p0c.b5, -14803426);
-                sparseIntArray6.append(p0c.U6, -16777216);
-                return;
+    public final void b(View view, int i, int i2) {
+        this.c.L(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        vv0[] vv0VarArr = this.a;
+        if (vv0VarArr[i] == null) {
+            vv0VarArr[i] = new vv0(this.d, this.b, i);
         }
+        return vv0VarArr[i];
+    }
+
+    @Override
+    public final int e() {
+        return this.a.length;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int i2;
+        if (i == 1) {
+            i2 = 2131744369;
+        } else if (i == 2) {
+            i2 = 2131744368;
+        } else {
+            i2 = 2131744370;
+        }
+        return xo6.M0(i2, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
     }
 }

@@ -1,112 +1,107 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class o5d extends Drawable {
-    public static float[] k;
-    public static Bitmap l;
-    public static Bitmap m;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public float f;
-    public float g;
-    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
-    public static final int[] n = new int[2];
-    public static final int[] o = new int[2];
-    public final Paint a = new Paint(3);
-    public float e = -1.0f;
-    public int h = 255;
-    public float i = 1.0f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class o5d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final z5d b;
 
-    public o5d(int i, int i2) {
-        this.b = i;
-        this.c = i2;
-        Drawable e = o40.e(a.b, 2131232848);
-        this.d = e;
-        if (l != null) {
-            return;
+    public o5d(z5d z5dVar, byte b) {
+        this.a = b;
+        this.b = z5dVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z5d z5dVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = z5dVar.e;
+                View[] viewArr2 = z5dVar.e;
+                if (viewArr[1] != null) {
+                    z5dVar.G();
+                    z5dVar.h.put(z5dVar.f[1], viewArr2[1]);
+                    z5dVar.removeView(viewArr2[1]);
+                    z5dVar.F(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                z5dVar.W = null;
+                z5dVar.x(true);
+                p5d p5dVar = z5dVar.Q;
+                if (p5dVar != null) {
+                    p5dVar.w.invalidate();
+                    z5dVar.Q.w.n1();
+                    z5dVar.Q.invalidate();
+                }
+                z5dVar.u();
+                z5dVar.N.e();
+                return;
+            case 1:
+                z5dVar.x = null;
+                View[] viewArr3 = z5dVar.e;
+                if (viewArr3[1] != null) {
+                    if (!z5dVar.J) {
+                        z5dVar.G();
+                    }
+                    z5dVar.h.put(z5dVar.f[1], viewArr3[1]);
+                    z5dVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                z5dVar.y = false;
+                z5dVar.M = false;
+                p5d p5dVar2 = z5dVar.Q;
+                if (p5dVar2 != null) {
+                    p5dVar2.setEnabled(true);
+                }
+                z5dVar.x(false);
+                z5dVar.u();
+                z5dVar.N.e();
+                return;
+            case 2:
+                z5dVar.x = null;
+                View[] viewArr4 = z5dVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    z5dVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                z5dVar.y = false;
+                p5d p5dVar3 = z5dVar.Q;
+                if (p5dVar3 != null) {
+                    p5dVar3.setEnabled(true);
+                    p5d p5dVar4 = z5dVar.Q;
+                    p5dVar4.N = false;
+                    p5dVar4.a = 1.0f;
+                    p5dVar4.w.n1();
+                    z5dVar.Q.invalidate();
+                    return;
+                }
+                return;
+            default:
+                z5dVar.x = null;
+                View[] viewArr5 = z5dVar.e;
+                if (viewArr5[1] != null) {
+                    if (!z5dVar.J) {
+                        z5dVar.G();
+                    }
+                    z5dVar.h.put(z5dVar.f[1], viewArr5[1]);
+                    z5dVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                z5dVar.y = false;
+                z5dVar.M = false;
+                p5d p5dVar5 = z5dVar.Q;
+                if (p5dVar5 != null) {
+                    p5dVar5.setEnabled(true);
+                }
+                z5dVar.x(false);
+                z5dVar.u();
+                z5dVar.N.e();
+                return;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
-        e.setBounds(0, 0, 84, 84);
-        e.draw(new Canvas(createBitmap));
-        Paint paint = new Paint();
-        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
-        l = createBitmap.extractAlpha(paint, n);
-        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
-        m = createBitmap.extractAlpha(paint, o);
-        createBitmap.recycle();
-    }
-
-    public static float[] a(float f, float f2, float f3) {
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = max - Math.min(f, Math.min(f2, f3));
-        float f4 = 0.55f * max;
-        if (min > f4) {
-            float f5 = f4 / min;
-            f = ho4.z(f, max, f5, max);
-            f2 = ho4.z(f2, max, f5, max);
-            f3 = ho4.z(f3, max, f5, max);
-        }
-        return new float[]{f, f2, f3};
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.h > 0 && this.e >= 0.0f) {
-            Rect bounds = getBounds();
-            if (this.i > 0.0f) {
-                float width = bounds.width() / 84.0f;
-                canvas.save();
-                canvas.translate(bounds.left, bounds.top);
-                canvas.scale(width, bounds.height() / 84.0f);
-                Paint paint = this.a;
-                paint.setColor(-16777216);
-                paint.setAlpha((int) (this.h * 0.35f * this.i));
-                Bitmap bitmap = l;
-                int[] iArr = n;
-                canvas.drawBitmap(bitmap, iArr[0], (bm.M(1.0f) / width) + iArr[1], paint);
-                paint.setAlpha((int) (this.h * 0.55f * this.i));
-                Bitmap bitmap2 = m;
-                int[] iArr2 = o;
-                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
-                canvas.restore();
-            }
-            Drawable drawable = this.d;
-            drawable.setBounds(bounds);
-            drawable.setAlpha(this.h);
-            drawable.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.c;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

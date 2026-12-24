@@ -1,17 +1,10 @@
 package defpackage;
-public final class wre implements m08 {
+public final class wre implements y68 {
     public static final wre a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
+    public static final jj4 b = new jj4("identifiedLanguage", y50.o(xyb.o(d1e.class, new wzd(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((z68) obj2).a(b, ((vff) obj).a);
     }
 }

@@ -1,33 +1,43 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
-public final class aib implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final TextView a;
-    public final eob b;
-    public final TextView c;
-    public final lp9 d;
+import android.widget.LinearLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class aib extends wt8 {
+    public final yg0 a;
+    public final LinearLayout b;
+    public final long c;
 
-    public aib(lp9 lp9Var, TextView textView, eob eobVar, TextView textView2) {
-        this.d = lp9Var;
-        this.a = textView;
-        this.b = eobVar;
-        this.c = textView2;
+    public aib(yg0 yg0Var, LinearLayout linearLayout, long j) {
+        this.a = yg0Var;
+        this.b = linearLayout;
+        this.c = j;
     }
 
     @Override
-    public final void onGlobalLayout() {
+    public final boolean K() {
+        return true;
+    }
+
+    @Override
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        yg0 yg0Var = this.a;
+        ImageReceiver imageReceiver = yg0Var.getImageReceiver();
         int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = bm.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        lp9 lp9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(o6f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(o6f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            lp9Var.requestLayout();
+        yg0Var.getLocationInWindow(iArr);
+        du8 du8Var = new du8();
+        du8Var.b = iArr[0];
+        du8Var.c = iArr[1];
+        du8Var.d = this.b;
+        du8Var.m = null;
+        du8Var.a = imageReceiver;
+        if (z) {
+            du8Var.e = imageReceiver.o();
         }
-        lp9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        du8Var.h = imageReceiver.y();
+        du8Var.f = this.c;
+        du8Var.j = 0;
+        du8Var.i = 0;
+        return du8Var;
     }
 }

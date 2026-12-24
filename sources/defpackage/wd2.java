@@ -1,68 +1,101 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class wd2 {
-    public StaticLayout A;
-    public xm B;
-    public int C;
-    public int D;
-    public final yd2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public dxb q;
-    public xm r;
-    public TLRPC.PollAnswer s;
-    public TLRPC.TodoItem t;
-    public boolean u;
-    public int v;
-    public tx9 w;
-    public xr8 x;
-    public ad0 y;
-    public ImageReceiver z;
+public final class wd2 extends to9 {
+    public final xd2 c;
 
-    public wd2(yd2 yd2Var) {
-        this.E = yd2Var;
+    public wd2(xd2 xd2Var) {
+        this.c = xd2Var;
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.H();
+    @Override
+    public final boolean D(vp9 vp9Var) {
+        if (vp9Var.f == 1) {
+            return true;
         }
-        xr8 xr8Var = this.x;
-        if (xr8Var != null) {
-            xr8Var.b.a();
-            xr8Var.c.H();
-            xr8Var.F.d();
-        }
+        return false;
     }
 
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.J();
+    @Override
+    public final int b() {
+        return this.c.l3.R.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
-        xr8 xr8Var = this.x;
-        if (xr8Var != null) {
-            xr8Var.b.b();
-            xr8Var.c.J();
-            xr8Var.F.e();
+        if (i <= this.c.l3.R.size()) {
+            return 1;
         }
+        return 2;
+    }
+
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        int i2;
+        int i3;
+        xd2 xd2Var = this.c;
+        yd2 yd2Var = xd2Var.l3;
+        int i4 = vp9Var.f;
+        View view = vp9Var.a;
+        if (i4 != 0) {
+            boolean z = true;
+            if (i4 != 1) {
+                if (i4 == 2) {
+                    s5c s5cVar = (s5c) view;
+                    if (yd2Var.u0) {
+                        i3 = 2131752370;
+                    } else {
+                        i3 = 2131743089;
+                    }
+                    s5cVar.setText(xo6.M0(i3, null));
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) yd2Var.R.get(i - 1);
+            wh1 wh1Var = (wh1) view;
+            if (wh1Var.M) {
+                yd2Var.S = null;
+            }
+            wh1Var.I = !yd2Var.u0;
+            if (i >= yd2Var.R.size()) {
+                z = false;
+            }
+            wh1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                yd2Var.S = wh1Var;
+                return;
+            }
+            return;
+        }
+        xr5 xr5Var = (xr5) view;
+        n9c.h(l8c.X5, xd2Var.r2, xr5Var);
+        if (yd2Var.u0) {
+            i2 = 2131752371;
+        } else {
+            i2 = 2131743090;
+        }
+        xr5Var.setText(xo6.M0(i2, null));
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        xd2 xd2Var = this.c;
+        h8c h8cVar = xd2Var.r2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new vp9(new s5c(12, h8cVar, xd2Var.getContext()));
+            }
+            return new vp9(new sh1(this, xd2Var.getContext(), h8cVar));
+        }
+        return new vp9(new xr5(xd2Var.getContext(), h8cVar));
     }
 }

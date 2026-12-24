@@ -1,18 +1,16 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class thf {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            qva.u(window);
-        } else if (i >= 30) {
-            qva.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
-        }
+import java.io.IOException;
+public class thf extends IOException {
+    public static thf a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
+
+    public static thf b() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static thf c() {
+        return new IOException("Protocol message had invalid UTF-8.");
     }
 }

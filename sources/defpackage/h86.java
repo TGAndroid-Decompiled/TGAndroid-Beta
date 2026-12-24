@@ -1,30 +1,24 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.LaunchActivity;
-public final class h86 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final LaunchActivity b;
+import java.util.concurrent.CancellationException;
+public interface h86 extends i23 {
+    nl2 attachChild(ql2 ql2Var);
 
-    public h86(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.v0.invalidate();
-                return;
-            default:
-                String str2 = LaunchActivity.G1;
-                launchActivity.getClass();
-                launchActivity.E0(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-        }
-    }
+    CancellationException getCancellationException();
+
+    tqa getChildren();
+
+    aw3 invokeOnCompletion(c15 c15Var);
+
+    aw3 invokeOnCompletion(boolean z, boolean z2, c15 c15Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(x13 x13Var);
+
+    boolean start();
 }

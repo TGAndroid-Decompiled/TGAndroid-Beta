@@ -1,46 +1,19 @@
 package defpackage;
-
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-public final class nk6 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
-
-    public nk6(en7 en7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = en7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk6.run():void");
-    }
-
-    public nk6(zg0 zg0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = zg0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public nk6(Locale locale, Location location, int i, Locale locale2, dk6 dk6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = dk6Var;
+public final class nk6 {
+    public static k46 a(long j, Object obj) {
+        int i;
+        k46 k46Var = (k46) nvc.h(j, obj);
+        if (!((t3) k46Var).a) {
+            int size = k46Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            he9 h = ((he9) k46Var).h(i);
+            nvc.o(j, obj, h);
+            return h;
+        }
+        return k46Var;
     }
 }

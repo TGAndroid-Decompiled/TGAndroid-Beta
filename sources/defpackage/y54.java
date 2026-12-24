@@ -1,27 +1,18 @@
 package defpackage;
-public final class y54 implements t3a {
-    @Override
-    public final int a() {
-        return 0;
+
+import android.content.Context;
+import android.view.MotionEvent;
+public final class y54 extends x54 {
+    public final z54 S;
+
+    public y54(z54 z54Var, Context context, int i) {
+        super(z54Var.s, context, i);
+        this.S = z54Var;
     }
 
     @Override
-    public final boolean j() {
-        return true;
-    }
-
-    @Override
-    public final int o(long j) {
-        return 0;
-    }
-
-    @Override
-    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
-        ic3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override
-    public final void f() {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.S.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

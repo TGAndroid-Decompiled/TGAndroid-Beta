@@ -1,3 +1,28 @@
 package defpackage;
-public abstract class b23 {
+
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
+public final class b23 {
+    public final String a;
+    public final CarText b;
+    public final wn8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final a23 g;
+    public final ArrayList h;
+
+    public b23(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
+    }
 }

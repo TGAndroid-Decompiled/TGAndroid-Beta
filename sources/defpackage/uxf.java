@@ -1,79 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class uxf {
-    public static zwd k;
-    public static final rxd l;
-    public final String a;
-    public final String b;
-    public final pxf c;
-    public final pua d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+import android.util.Log;
+public abstract class uxf {
+    public static final dge a;
+    public static final dge b;
+    public static Context c;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new rxd(objArr);
+        new dge(kff.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new dge(kff.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new dge(kff.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new dge(kff.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new dge(kff.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new dge(kff.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    public uxf(Context context, pua puaVar, pxf pxfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = rp2.a(context);
-        this.d = puaVar;
-        this.c = pxfVar;
-        eyf.V();
-        this.g = "subject-segmentation";
-        cq6.Q();
-        this.e = cq6.V(new no7(this, (byte) 9));
-        cq6.Q();
-        puaVar.getClass();
-        this.f = cq6.V(new lgf(puaVar, (byte) 4));
-        rxd rxdVar = l;
-        if (rxdVar.containsKey("subject-segmentation")) {
-            i = xv3.d(context, (String) rxdVar.get("subject-segmentation"), false);
-        } else {
-            i = -1;
+    public static synchronized void a(Context context) {
+        synchronized (uxf.class) {
+            if (c == null) {
+                if (context != null) {
+                    c = context.getApplicationContext();
+                }
+                return;
+            }
+            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
         }
-        this.h = i;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(sxf sxfVar, sof sofVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!d(sofVar, elapsedRealtime)) {
-            return;
-        }
-        this.i.put(sofVar, Long.valueOf(elapsedRealtime));
-        m0c.c(1, new ne1(this, sxfVar.zza(), sofVar, c(), (byte) 5));
-    }
-
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
-        }
-        return z96.c.a(this.g);
-    }
-
-    public final boolean d(sof sofVar, long j) {
-        HashMap hashMap = this.i;
-        if (hashMap.get(sofVar) == null || j - ((Long) hashMap.get(sofVar)).longValue() > 30000) {
-            return true;
-        }
-        return false;
     }
 }

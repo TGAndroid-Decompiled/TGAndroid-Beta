@@ -1,26 +1,27 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class fea extends bi9 implements eib {
-    public final wea f3;
-    public final wea g3;
+public final class fea implements View.OnClickListener {
+    public final j01 a;
 
-    public fea(wea weaVar, Context context, n83 n83Var) {
-        super(context, n83Var);
-        this.g3 = weaVar;
-        this.f3 = weaVar;
+    public fea(j01 j01Var) {
+        this.a = j01Var;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        iArr[0] = bm.M(this.f3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        this.g3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    public final void onClick(View view) {
+        gea geaVar = (gea) this.a.d;
+        for (int i = 0; i < geaVar.e.size(); i++) {
+            fi7 fi7Var = (fi7) geaVar.e.get(i);
+            boolean z = geaVar.L;
+            int i2 = hwc.w0;
+            if (z) {
+                ok4.I(k5.a(i2).a).g(fi7Var.I0());
+            } else {
+                ok4.I(k5.a(i2).a).a0(fi7Var.I0(), fi7Var, 0, 0);
+                ix3.q(geaVar.d).y();
+            }
+        }
+        geaVar.d(true);
     }
 }

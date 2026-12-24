@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ri4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
+import java.util.ArrayList;
+public final class ri4 implements Runnable {
+    public final byte a;
+    public final xg b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), p0c.h0);
-        }
+    public ri4(xg xgVar, byte b) {
+        this.a = b;
+        this.b = xgVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
+    public final void run() {
+        byte b = this.a;
+        xg xgVar = this.b;
+        switch (b) {
+            case 0:
+                ((zi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
+                return;
+            case 1:
+                ((zi4) xgVar.c).a(xgVar.b, -3, (ArrayList) xgVar.d);
+                return;
+            default:
+                ((zi4) xgVar.c).a(xgVar.b, -4, (ArrayList) xgVar.d);
+                return;
+        }
     }
 }

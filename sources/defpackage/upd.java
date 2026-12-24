@@ -1,70 +1,146 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-public final class upd extends hid {
-    public static final ql6 d = new ql6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class upd extends i9 implements of7 {
+    public final Context c;
+    public final qf7 d;
+    public ab7 e;
+    public WeakReference f;
+    public final vpd h;
 
-    public upd() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public upd(vpd vpdVar, Context context, ab7 ab7Var) {
+        this.h = vpdVar;
+        this.c = context;
+        this.e = ab7Var;
+        qf7 qf7Var = new qf7(context);
+        qf7Var.l = true;
+        this.d = qf7Var;
+        qf7Var.e = this;
     }
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            Set<utd> set = this.b;
-            ql6 ql6Var = d;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return false;
-                    }
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    return true;
-                }
-                Log.i(ql6Var.a, ql6Var.d("onAppEnteredBackground", new Object[0]));
-                this.c = (byte) 2;
-                for (utd utdVar : set) {
-                    xtd xtdVar = utdVar.a;
-                    xtd.f.b("Stopping RouteDiscovery.", new Object[0]);
-                    xtdVar.c.clear();
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        awb awbVar = xtdVar.e;
-                        u37 u37Var = (u37) awbVar.c;
-                        if (u37Var == null) {
-                            u37Var = u37.d((Context) awbVar.b);
-                            awbVar.c = u37Var;
-                        }
-                        u37Var.h(xtdVar);
-                    } else {
-                        new yj9(Looper.getMainLooper(), (byte) 3).post(new btd(xtdVar, (byte) 0));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
+    public final void P1(qf7 qf7Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
             }
-            Log.i(ql6Var.a, ql6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            for (utd utdVar2 : set) {
-                utdVar2.a.m();
-            }
-            parcel2.writeNoException();
-            return true;
         }
-        o08 o08Var = new o08(this);
-        parcel2.writeNoException();
-        ozd.d(parcel2, o08Var);
-        return true;
+    }
+
+    @Override
+    public final void b() {
+        vpd vpdVar = this.h;
+        if (vpdVar.i != this) {
+            return;
+        }
+        if (vpdVar.p) {
+            vpdVar.j = this;
+            vpdVar.k = this.e;
+        } else {
+            this.e.u(this);
+        }
+        this.e = null;
+        vpdVar.a(false);
+        ActionBarContextView actionBarContextView = vpdVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        vpdVar.c.setHideOnContentScrollEnabled(vpdVar.t);
+        vpdVar.i = null;
+    }
+
+    @Override
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override
+    public final qf7 d() {
+        return this.d;
+    }
+
+    @Override
+    public final c0c e() {
+        return new c0c(this.c);
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        qf7 qf7Var = this.d;
+        qf7Var.w();
+        try {
+            this.e.E(this, qf7Var);
+        } finally {
+            qf7Var.v();
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        return this.h.f.M;
+    }
+
+    @Override
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override
+    public final boolean m(qf7 qf7Var, MenuItem menuItem) {
+        ab7 ab7Var = this.e;
+        if (ab7Var != null) {
+            return ((qra) ab7Var.b).Q(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override
+    public final void n(int i) {
+        o(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void o(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void p(int i) {
+        q(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void q(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override
+    public final void r(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

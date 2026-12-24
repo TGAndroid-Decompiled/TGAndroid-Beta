@@ -1,76 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.ui.PhotoViewer;
-public final class wc4 extends mf0 {
-    public boolean H;
-    public int I;
-    public fc7 J;
-    public float K;
-    public final Paint L;
-    public final wt6 M;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class wc4 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final byte[] d;
 
-    public wc4(Context context) {
-        super(context);
-        this.K = 1.0f;
-        Paint paint = new Paint(1);
-        this.L = paint;
-        wt6 wt6Var = new wt6();
-        this.M = wt6Var;
-        paint.setColor(1711276032);
-        wt6Var.d(0, false);
-        wt6Var.c(-1);
+    public wc4(long j, byte[] bArr, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = bArr;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        q92.e(this);
+    public static wc4 a(long j, ByteOrder byteOrder) {
+        long[] jArr = {j};
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[ad4.F[4]]);
+        wrap.order(byteOrder);
+        wrap.putInt((int) jArr[0]);
+        return new wc4(4, 1, wrap.array());
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        wc4 wc4Var;
-        Canvas canvas2;
-        fc7 fc7Var;
-        super.onDraw(canvas);
-        if (!this.H && (fc7Var = this.J) != null && !PhotoViewer.O0(fc7Var)) {
-            fn l = getImageReceiver().l();
-            if (l != null) {
-                wc4Var = this;
-                canvas2 = canvas;
-                q92.a(wc4Var, canvas2, this.I, this.J, l, getImageReceiver(), 34);
-            } else {
-                wc4Var = this;
-                canvas2 = canvas;
-                q92.e(wc4Var);
+    public static wc4 b(yc4 yc4Var, ByteOrder byteOrder) {
+        yc4[] yc4VarArr = {yc4Var};
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[ad4.F[5]]);
+        wrap.order(byteOrder);
+        yc4 yc4Var2 = yc4VarArr[0];
+        wrap.putInt((int) yc4Var2.a);
+        wrap.putInt((int) yc4Var2.b);
+        return new wc4(5, 1, wrap.array());
+    }
+
+    public static wc4 c(int i, ByteOrder byteOrder) {
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[ad4.F[3]]);
+        wrap.order(byteOrder);
+        wrap.putShort((short) new int[]{i}[0]);
+        return new wc4(3, 1, wrap.array());
+    }
+
+    public final double d(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return Double.parseDouble((String) g);
             }
-        } else {
-            wc4Var = this;
-            canvas2 = canvas;
-            q92.e(wc4Var);
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                if (jArr.length == 1) {
+                    return jArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                if (iArr.length == 1) {
+                    return iArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof double[]) {
+                double[] dArr = (double[]) g;
+                if (dArr.length == 1) {
+                    return dArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof yc4[]) {
+                yc4[] yc4VarArr = (yc4[]) g;
+                if (yc4VarArr.length == 1) {
+                    yc4 yc4Var = yc4VarArr[0];
+                    return yc4Var.a / yc4Var.b;
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else {
+                throw new NumberFormatException("Couldn't find a double value");
+            }
         }
-        if (wc4Var.H && wc4Var.K > 0.0f) {
-            int width = wc4Var.getWidth() / 2;
-            int height = wc4Var.getHeight() / 2;
-            int M = bm.M(22.0f);
-            float V1 = bm.V1(0.5f, 1.0f, wc4Var.K);
-            canvas2.save();
-            float f = width;
-            float f2 = height;
-            canvas2.scale(V1, V1, f, f2);
-            int i = (int) (wc4Var.K * 102.0f);
-            Paint paint = wc4Var.L;
-            paint.setAlpha(i);
-            canvas2.drawCircle(f, f2, M, paint);
-            float f3 = wc4Var.K;
-            wt6 wt6Var = wc4Var.M;
-            wt6Var.o = f3;
-            wt6Var.setBounds(width - M, height - M, width + M, height + M);
-            wt6Var.draw(canvas2);
-            canvas2.restore();
+        throw new NumberFormatException("NULL can't be converted to a double value");
+    }
+
+    public final int e(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return Integer.parseInt((String) g);
+            }
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                if (jArr.length == 1) {
+                    return (int) jArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                if (iArr.length == 1) {
+                    return iArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else {
+                throw new NumberFormatException("Couldn't find a integer value");
+            }
         }
+        throw new NumberFormatException("NULL can't be converted to a integer value");
+    }
+
+    public final String f(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return (String) g;
+            }
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                while (i < jArr.length) {
+                    sb.append(jArr[i]);
+                    i++;
+                    if (i != jArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                while (i < iArr.length) {
+                    sb.append(iArr[i]);
+                    i++;
+                    if (i != iArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof double[]) {
+                double[] dArr = (double[]) g;
+                while (i < dArr.length) {
+                    sb.append(dArr[i]);
+                    i++;
+                    if (i != dArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof yc4[]) {
+                yc4[] yc4VarArr = (yc4[]) g;
+                while (i < yc4VarArr.length) {
+                    sb.append(yc4VarArr[i].a);
+                    sb.append('/');
+                    sb.append(yc4VarArr[i].b);
+                    i++;
+                    if (i != yc4VarArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final java.io.Serializable g(java.nio.ByteOrder r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc4.g(java.nio.ByteOrder):java.io.Serializable");
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("(");
+        sb.append(ad4.E[this.a]);
+        sb.append(", data length:");
+        return xyb.i(sb, this.d.length, ")");
+    }
+
+    public wc4(int i, int i2, byte[] bArr) {
+        this(-1L, bArr, i, i2);
     }
 }

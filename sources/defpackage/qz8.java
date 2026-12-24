@@ -1,93 +1,59 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class qz8 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+public final class qz8 extends uo9 {
+    public final id5 i3;
+    public long j3;
+    public final wz8 k3;
 
-    public qz8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+    public qz8(wz8 wz8Var, Context context) {
+        super(context, null);
+        this.k3 = wz8Var;
+        this.i3 = new id5(8);
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.g7;
-                profileActivity.presentFragment(zv1.fa(user.id));
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.g7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    syc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
-                return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.g7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    syc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.g7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.g7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (bm.G3()) {
-                        j41.b0(profileActivity5).i(wi6.M0(2131746888, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
+    public final boolean L0(float f) {
+        if (f >= this.k3.x1 + cn.m) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        wz8 wz8Var = this.k3;
+        if (wz8Var.E1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.j3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.j3 = elapsedRealtime;
+            wz8Var.C1 = yz6.b((float) abs, wz8Var.D1, 1800.0f, wz8Var.C1);
+            while (true) {
+                f = wz8Var.C1;
+                float f2 = wz8Var.D1 * 2.0f;
+                if (f < f2) {
+                    break;
+                }
+                wz8Var.C1 = f - f2;
+            }
+            wz8Var.B1.setTranslate(f, 0.0f);
+            wz8Var.A1.setLocalMatrix(wz8Var.B1);
+            n1();
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - cn.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        id5 id5Var = this.i3;
+        id5Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        id5Var.b(l8c.u0(l8c.c5, this.r2));
+        id5Var.draw(canvas);
     }
 }

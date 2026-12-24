@@ -1,314 +1,417 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.lang.ref.WeakReference;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-public final class js extends gi9 {
-    public final byte c;
-    public final Object d;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+public class js {
+    public int a;
+    public int b;
+    public Object c;
+    public Object d;
 
-    public js(Object obj, byte b) {
-        this.c = b;
-        this.d = obj;
+    public js(int[] iArr) {
+        SecureRandom secureRandom = du7.a;
+        int i = Integer.MAX_VALUE;
+        for (int i2 : iArr) {
+            if (i2 < i) {
+                i = i2;
+            }
+        }
+        this.a = Math.max(i, 1);
+        int i3 = Integer.MIN_VALUE;
+        for (int i4 : iArr) {
+            if (i3 < i4) {
+                i3 = i4;
+            }
+        }
+        this.b = i3;
+        int i5 = i3 + 1;
+        int[] iArr2 = new int[i5];
+        for (int i6 : iArr) {
+            iArr2[i6] = iArr2[i6] + 1;
+        }
+        int i7 = this.b + 1;
+        int[] iArr3 = new int[i7];
+        for (int i8 = 0; i8 < i7; i8++) {
+            iArr3[i8] = -1;
+        }
+        iArr2[0] = 0;
+        int[] iArr4 = new int[i7];
+        int i9 = 0;
+        int i10 = 0;
+        for (int i11 = 1; i11 < i5; i11++) {
+            i10 = (i10 + iArr2[i11 - 1]) << 1;
+            iArr4[i11] = i10;
+            i9 = (iArr2[i11] + i10) - 1;
+            iArr3[i11] = i9;
+        }
+        Object[] objArr = {iArr4, Integer.valueOf(i9)};
+        this.c = iArr3;
+        int[] iArr5 = (int[]) objArr[0];
+        int[] iArr6 = new int[((Integer) objArr[1]).intValue() + 1];
+        for (int i12 = 0; i12 < iArr.length; i12++) {
+            int i13 = iArr[i12];
+            if (i13 != 0) {
+                int i14 = iArr5[i13];
+                iArr5[i13] = i14 + 1;
+                iArr6[i14] = i12;
+            }
+        }
+        this.d = iArr6;
     }
 
-    public static int D(yd2 yd2Var, int i, boolean z) {
-        int i2;
-        ArrayList arrayList;
-        CharSequence charSequence;
-        int lineTop;
-        float r;
-        dc7 dc7Var;
-        int lineTop2;
-        if (yd2Var != null) {
-            fe2 fe2Var = yd2Var.Ab;
-            fc7 messageObject = yd2Var.getMessageObject();
-            if (messageObject != null) {
-                if (messageObject.z2 != null) {
-                    yd2Var.f3(true);
-                    aw9 aw9Var = messageObject.z2;
-                    ArrayList arrayList2 = aw9Var.n;
-                    int size = arrayList2.size() - 1;
-                    while (true) {
-                        if (size < 0) {
-                            break;
-                        }
-                        int intValue = ((Integer) aw9Var.o.get(size)).intValue();
-                        if (i < intValue) {
-                            size--;
-                        } else {
-                            Layout a = ((azb) arrayList2.get(size)).a();
-                            if (a != null) {
-                                int lineForOffset = a.getLineForOffset(Math.min(i - intValue, a.getText().length()));
-                                int y = ((azb) arrayList2.get(size)).getY() + yd2Var.u0;
-                                if (z) {
-                                    lineTop2 = a.getLineBottom(lineForOffset);
-                                } else {
-                                    lineTop2 = a.getLineTop(lineForOffset);
-                                }
-                                return y + lineTop2;
-                            }
-                        }
-                    }
-                } else if (messageObject.g1() == 0) {
-                    if (!TextUtils.isEmpty(messageObject.z) && (dc7Var = yd2Var.p3) != null) {
-                        i2 = (int) yd2Var.w3;
-                        charSequence = messageObject.z;
-                        arrayList = dc7Var.f;
-                    } else {
-                        yd2Var.f3(true);
-                        int i3 = yd2Var.u0;
-                        CharSequence charSequence2 = messageObject.v;
-                        ArrayList arrayList3 = messageObject.C2;
-                        if (yd2Var.v1) {
-                            i2 = nu9.w(10.0f, yd2Var.W1, i3);
-                        } else {
-                            i2 = i3;
-                        }
-                        arrayList = arrayList3;
-                        charSequence = charSequence2;
-                    }
-                    if (arrayList != null && charSequence != null) {
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            cc7 cc7Var = (cc7) arrayList.get(i4);
-                            StaticLayout staticLayout = cc7Var.e;
-                            String charSequence3 = staticLayout.getText().toString();
-                            int i5 = cc7Var.n;
-                            if (i > i5) {
-                                if (i - i5 > charSequence3.length() - 1) {
-                                    r = i2 + ((int) (cc7Var.r(arrayList, fe2Var) + cc7Var.f + cc7Var.w));
-                                } else {
-                                    int lineForOffset2 = staticLayout.getLineForOffset(i - cc7Var.n);
-                                    if (z) {
-                                        lineTop = staticLayout.getLineBottom(lineForOffset2);
-                                    } else {
-                                        lineTop = staticLayout.getLineTop(lineForOffset2);
-                                    }
-                                    r = lineTop + cc7Var.r(arrayList, fe2Var) + i2 + cc7Var.f;
-                                }
-                                return (int) r;
-                            }
-                        }
-                    }
+    public final void a(float f) {
+        int i = this.a;
+        float[] fArr = (float[]) this.c;
+        if (i == fArr.length) {
+            fArr = Arrays.copyOf(fArr, i << 1);
+            this.c = fArr;
+        }
+        int i2 = this.a;
+        this.a = i2 + 1;
+        fArr[i2] = f;
+    }
+
+    public final synchronized void b(long j, Object obj) {
+        int i = this.b;
+        if (i > 0) {
+            if (j <= ((long[]) this.c)[((this.a + i) - 1) % ((Object[]) this.d).length]) {
+                g();
+            }
+        }
+        h();
+        int i2 = this.a;
+        int i3 = this.b;
+        Object[] objArr = (Object[]) this.d;
+        int length = (i2 + i3) % objArr.length;
+        ((long[]) this.c)[length] = j;
+        objArr[length] = obj;
+        this.b = i3 + 1;
+    }
+
+    public final void c(View view) {
+        if (view == null) {
+            a(-1.0f);
+            return;
+        }
+        a(view.getVisibility());
+        a(view.getLeft());
+        a(view.getTop());
+        a(view.getRight());
+        a(view.getBottom());
+        a(view.getScrollX());
+        a(view.getScrollY());
+        a(view.getTranslationX());
+        a(view.getTranslationY());
+        a(view.getScaleX());
+        a(view.getScaleY());
+        a(view.getRotation());
+        a(view.getRotationX());
+        a(view.getRotationY());
+        a(view.getPivotX());
+        a(view.getPivotY());
+        a(view.getAlpha());
+    }
+
+    public final void d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        a(f);
+    }
+
+    public final unc e() {
+        return new unc(this.a, this.b, (String) this.c, (String) this.d);
+    }
+
+    public final void f() {
+        new Handler(Looper.getMainLooper()).post(new hz6(this, (byte) 19));
+    }
+
+    public final synchronized void g() {
+        this.a = 0;
+        this.b = 0;
+        Arrays.fill((Object[]) this.d, (Object) null);
+    }
+
+    public final void h() {
+        int length = ((Object[]) this.d).length;
+        if (this.b < length) {
+            return;
+        }
+        int i = length << 1;
+        long[] jArr = new long[i];
+        Object[] objArr = new Object[i];
+        int i2 = this.a;
+        int i3 = length - i2;
+        System.arraycopy((long[]) this.c, i2, jArr, 0, i3);
+        System.arraycopy((Object[]) this.d, this.a, objArr, 0, i3);
+        int i4 = this.a;
+        if (i4 > 0) {
+            System.arraycopy((long[]) this.c, 0, jArr, i3, i4);
+            System.arraycopy((Object[]) this.d, 0, objArr, i3, this.a);
+        }
+        this.c = jArr;
+        this.d = objArr;
+        this.a = 0;
+    }
+
+    public final Object j(String str) {
+        if (str != null) {
+            synchronized (this) {
+                Object obj = ((LinkedHashMap) this.c).get(str);
+                if (obj == null) {
+                    return null;
+                }
+                return obj;
+            }
+        }
+        uod.j("key == null");
+        return null;
+    }
+
+    public final void k(String str) {
+        LinkedHashMap linkedHashMap = (LinkedHashMap) this.c;
+        Object remove = linkedHashMap.remove(str);
+        if (remove != null) {
+            linkedHashMap.put(str, remove);
+        }
+    }
+
+    public final void l(Typeface typeface) {
+        int i;
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 28 && (i = this.a) != -1) {
+            if ((this.b & 2) != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            typeface = ps.a(typeface, i, z);
+        }
+        qs qsVar = (qs) this.d;
+        WeakReference weakReference = (WeakReference) this.c;
+        if (qsVar.m) {
+            qsVar.l = typeface;
+            TextView textView = (TextView) weakReference.get();
+            if (textView != null) {
+                WeakHashMap weakHashMap = m4d.a;
+                boolean isAttachedToWindow = textView.isAttachedToWindow();
+                int i2 = qsVar.j;
+                if (isAttachedToWindow) {
+                    textView.post(new ks(textView, typeface, i2, (byte) 0));
+                } else {
+                    textView.setTypeface(typeface, i2);
                 }
             }
         }
-        return 0;
     }
 
-    @Override
-    public final int b() {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((os) obj).f3.size();
-            case 1:
-                return ((tc0) obj).f3.size() + 1;
-            case 2:
-                return ((v91) obj).L;
-            case 3:
-            case 4:
-                return 1;
-            case 5:
-                hc7 hc7Var = ((bd7) obj).r;
-                if (hc7Var == null) {
-                    return 0;
-                }
-                return hc7Var.f.size();
-            default:
-                return ((ne8) obj).f.size();
+    public final synchronized Object m() {
+        Object o;
+        if (this.b == 0) {
+            o = null;
+        } else {
+            o = o();
         }
+        return o;
     }
 
-    @Override
-    public final long c(int i) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 1:
-                ArrayList arrayList = ((tc0) obj).f3;
-                if (i >= arrayList.size()) {
-                    return 1L;
-                }
-                return ((sc0) arrayList.get(i)).a;
-            case 2:
-                v91 v91Var = (v91) obj;
-                return ((v91Var.J - (i / 12)) * 100) + (v91Var.K - (i % 12));
-            default:
-                return super.c(i);
+    public final synchronized Object n(long j) {
+        Object obj;
+        obj = null;
+        while (this.b > 0 && j - ((long[]) this.c)[this.a] >= 0) {
+            obj = o();
         }
+        return obj;
     }
 
-    @Override
-    public final int d(int i) {
-        switch (this.c) {
-            case 1:
-                if (i < ((tc0) this.d).f3.size()) {
-                    return 0;
-                }
-                return 1;
-            case 5:
-                return 0;
-            default:
-                return super.d(i);
-        }
-    }
-
-    @Override
-    public final void t(defpackage.cj9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.js.t(cj9, int):void");
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                Context context = viewGroup.getContext();
-                ?? linearLayout = new LinearLayout(context);
-                Paint paint = new Paint(1);
-                linearLayout.a = paint;
-                Paint paint2 = new Paint(1);
-                linearLayout.b = paint2;
-                linearLayout.setOrientation(1);
-                linearLayout.setWillNotDraw(false);
-                ms msVar = new ms(context);
-                linearLayout.c = msVar;
-                msVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                linearLayout.addView(msVar, o6f.r(58, 58, 1));
-                TextView textView = new TextView(context);
-                linearLayout.d = textView;
-                textView.setSingleLine();
-                textView.setTextSize(1, 13.0f);
-                textView.setTextColor(p0c.v0(null, p0c.A6, false));
-                linearLayout.addView(textView, o6f.t(-2, -2, 1, 0, 4, 0, 0));
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(Math.max(2, bm.M(0.5f)));
-                paint2.setColor(-1);
-                return new cj9(linearLayout);
-            case 1:
-                tc0 tc0Var = (tc0) obj;
-                return new cj9(new uc0(tc0Var.k3, tc0Var.getContext()));
-            case 2:
-                return new cj9(new s91((v91) obj, viewGroup.getContext()));
-            case 3:
-                return new cj9(((q72) obj).M);
-            case 4:
-                return new cj9(new wb((byte) 7, ((m92) obj).getContext(), this));
-            case 5:
-                Context context2 = viewGroup.getContext();
-                bd7 bd7Var = (bd7) obj;
-                hd7 hd7Var = bd7Var.d0;
-                zc7 zc7Var = new zc7(this, context2, hd7Var.x, bd7Var.K, hd7Var.G);
-                zc7Var.setClipChildren(false);
-                zc7Var.setClipToPadding(false);
-                zc7Var.setDelegate(new ad7(this));
-                return new cj9(zc7Var);
-            default:
-                ud6 ud6Var = new ud6(viewGroup.getContext(), null);
-                ud6Var.setGravity(17);
-                ud6Var.setTypeface(bm.o());
-                ud6Var.setTextSize(1, 14.0f);
-                ud6Var.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-                ud6Var.setEllipsize(TextUtils.TruncateAt.END);
-                ud6Var.setSingleLine();
-                ud6Var.setMaxLines(1);
-                ud6Var.setLayoutParams(new oi9(-2, bm.M(28.0f)));
-                cdf.b(ud6Var, 0.075f, 1.4f);
-                return new cj9(ud6Var);
-        }
-    }
-
-    @Override
-    public final void y(cj9 cj9Var) {
-        int i;
+    public final Object o() {
         boolean z;
-        boolean z2;
-        int i2;
-        int[] f;
-        switch (this.c) {
-            case 5:
-                bd7 bd7Var = (bd7) this.d;
-                vc7 vc7Var = bd7Var.e;
-                hd7 hd7Var = bd7Var.d0;
-                if (bd7Var.r != null && (i = bd7Var.a) != 1) {
-                    View view = cj9Var.a;
-                    if (view instanceof yd2) {
-                        yd2 yd2Var = (yd2) view;
-                        if (i == 0) {
-                            ac7 c = bd7Var.c(yd2Var.getMessageObject());
-                            if (c == null) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            yd2Var.setDrawSelectionBackground(z);
-                            if (c == null) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            yd2Var.z3(true, z2, false);
-                            jc7 jc7Var = hd7Var.d;
-                            if (!jc7Var.i && jc7Var.d != null && bd7Var.d(yd2Var)) {
-                                fc7 messageObject = yd2Var.getMessageObject();
-                                jc7 jc7Var2 = hd7Var.d;
-                                ov1 ov1Var = jc7Var2.d;
-                                if (ov1Var.m && messageObject != null && messageObject.z2 != null && ((i2 = jc7Var2.e) < 0 || jc7Var2.f <= i2)) {
-                                    String str = ov1Var.i;
-                                    if (str == null) {
-                                        f = null;
-                                    } else {
-                                        f = ew9.f(messageObject, str, ov1Var.o);
-                                    }
-                                    jc7 jc7Var3 = hd7Var.d;
-                                    if (f != null) {
-                                        jc7Var3.e = f[0];
-                                        jc7Var3.f = f[1];
-                                    } else {
-                                        jc7Var3.e = 0;
-                                        jc7Var3.f = Math.min(pk7.u1(hd7Var.x).n4.c2.f(), ov1.d(messageObject));
-                                    }
-                                }
-                            }
-                            jc7 jc7Var4 = hd7Var.d;
-                            if (!jc7Var4.i && jc7Var4.d != null && jc7Var4.e >= 0 && bd7Var.d(yd2Var) && !vc7Var.w()) {
-                                jc7 jc7Var5 = hd7Var.d;
-                                vc7Var.Z(yd2Var, jc7Var5.e, jc7Var5.f);
-                                if (bd7Var.c0) {
-                                    bd7Var.M = D(yd2Var, hd7Var.d.e, false);
-                                    bd7Var.N = D(yd2Var, hd7Var.d.f, true);
-                                    bd7Var.O = true;
-                                    bd7Var.c0 = false;
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        yd2Var.setDrawSelectionBackground(false);
-                        return;
-                    }
-                    return;
+        if (this.b > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.q(z);
+        Object[] objArr = (Object[]) this.d;
+        int i = this.a;
+        Object obj = objArr[i];
+        objArr[i] = null;
+        this.a = (i + 1) % objArr.length;
+        this.b--;
+        return obj;
+    }
+
+    public Object p(String str, Object obj) {
+        Object put;
+        if (str != null && obj != null) {
+            synchronized (this) {
+                this.a += s(obj, str);
+                put = ((LinkedHashMap) this.c).put(str, obj);
+                if (put != null) {
+                    this.a -= s(put, str);
                 }
-                return;
-            default:
-                return;
+            }
+            String[] split = str.split("@");
+            if (split.length > 1) {
+                ArrayList arrayList = (ArrayList) ((LinkedHashMap) this.d).get(split[0]);
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ((LinkedHashMap) this.d).put(split[0], arrayList);
+                }
+                if (!arrayList.contains(split[1])) {
+                    arrayList.add(split[1]);
+                }
+            }
+            if (put != null) {
+                i(put, obj, str);
+            }
+            w(this.b, str);
+            return put;
+        }
+        uod.j("key == null || value == null");
+        return null;
+    }
+
+    public final int q(re reVar, int[] iArr) {
+        int i = this.a;
+        while (true) {
+            int i2 = 1;
+            if (i <= this.b) {
+                int i3 = ((int[]) this.c)[i];
+                if (i3 >= 0) {
+                    int i4 = iArr[0];
+                    int i5 = i - 1;
+                    int i6 = 0;
+                    while (i5 >= 0) {
+                        if (reVar.o0(i4 + i5)) {
+                            i6 += i2;
+                        }
+                        i5--;
+                        i2 <<= 1;
+                    }
+                    if (i3 >= i6) {
+                        int i7 = ((int[]) this.d)[i6];
+                        iArr[0] = iArr[0] + i;
+                        return i7;
+                    }
+                }
+                i++;
+            } else {
+                throw new Exception(String.format("[%s] Bad code at the bit index '%d'.", getClass().getSimpleName(), Integer.valueOf(iArr[0])));
+            }
         }
     }
 
-    private final void E(cj9 cj9Var, int i) {
+    public final void r(String str) {
+        Object remove;
+        ArrayList arrayList;
+        if (str != null) {
+            synchronized (this) {
+                remove = ((LinkedHashMap) this.c).remove(str);
+                if (remove != null) {
+                    this.a -= s(remove, str);
+                }
+            }
+            if (remove != null) {
+                String[] split = str.split("@");
+                if (split.length > 1 && (arrayList = (ArrayList) ((LinkedHashMap) this.d).get(split[0])) != null) {
+                    arrayList.remove(split[1]);
+                    if (arrayList.isEmpty()) {
+                        ((LinkedHashMap) this.d).remove(split[0]);
+                    }
+                }
+                i(remove, null, str);
+                return;
+            }
+            return;
+        }
+        uod.j("key == null");
     }
 
-    private final void F(cj9 cj9Var, int i) {
+    public final int s(Object obj, String str) {
+        int v = v(obj);
+        if (v >= 0) {
+            return v;
+        }
+        throw new IllegalStateException("Negative size: " + str + "=" + obj);
+    }
+
+    public final void t(String str) {
+        boolean z;
+        String n = zt7.n(str);
+        if (n != null && !zt7.m(n)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        alf.h(z, "Not a video MIME type: %s", n);
+        this.d = n;
+    }
+
+    public final synchronized int u() {
+        return this.b;
+    }
+
+    public int v(Object obj) {
+        return 1;
+    }
+
+    public final void w(int i, String str) {
+        ArrayList arrayList;
+        synchronized (this) {
+            Iterator it = ((LinkedHashMap) this.c).entrySet().iterator();
+            while (it.hasNext() && this.a > i && !((LinkedHashMap) this.c).isEmpty()) {
+                Map.Entry entry = (Map.Entry) it.next();
+                String str2 = (String) entry.getKey();
+                if (str == null || !str.equals(str2)) {
+                    Object value = entry.getValue();
+                    this.a -= s(value, str2);
+                    it.remove();
+                    String[] split = str2.split("@");
+                    if (split.length > 1 && (arrayList = (ArrayList) ((LinkedHashMap) this.d).get(split[0])) != null) {
+                        arrayList.remove(split[1]);
+                        if (arrayList.isEmpty()) {
+                            ((LinkedHashMap) this.d).remove(split[0]);
+                        }
+                    }
+                    i(value, null, str2);
+                }
+            }
+        }
+    }
+
+    public void i(Object obj, Object obj2, String str) {
+    }
+
+    public js(int i) {
+        if (i > 0) {
+            this.b = i;
+            this.c = new LinkedHashMap(0, 0.75f, true);
+            this.d = new LinkedHashMap();
+            return;
+        }
+        wo6.j("maxSize <= 0");
+        throw null;
+    }
+
+    public js() {
+        this.c = new long[10];
+        this.d = new Object[10];
     }
 }

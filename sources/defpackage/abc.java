@@ -1,44 +1,7 @@
 package defpackage;
-
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class abc {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public abc(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = ho4.p(str, "!", str2);
-            return;
-        }
-        vi6.i(ho4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof abc) {
-            abc abcVar = (abc) obj;
-            if (this.a.equals(abcVar.a) && this.b.equals(abcVar.b)) {
-                return true;
-            }
-            return false;
-        }
+public final class abc extends fi7 {
+    @Override
+    public final boolean y5() {
         return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

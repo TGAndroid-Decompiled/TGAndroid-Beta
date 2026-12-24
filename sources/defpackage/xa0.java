@@ -1,62 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class xa0 extends p43 {
-    public final Context a;
-    public final zl2 b;
-    public final zl2 c;
-    public final String d;
+import java.io.File;
+public final class xa0 {
+    public final wa0 a;
+    public final String b;
+    public final File c;
 
-    public xa0(Context context, zl2 zl2Var, zl2 zl2Var2, String str) {
-        if (context != null) {
-            this.a = context;
-            if (zl2Var != null) {
-                this.b = zl2Var;
-                if (zl2Var2 != null) {
-                    this.c = zl2Var2;
-                    if (str != null) {
-                        this.d = str;
-                        return;
-                    } else {
-                        hed.e("Null backendName");
-                        throw null;
-                    }
-                }
-                hed.e("Null monotonicClock");
-                throw null;
-            }
-            hed.e("Null wallClock");
-            throw null;
+    public xa0(wa0 wa0Var, String str, File file) {
+        this.a = wa0Var;
+        if (str != null) {
+            this.b = str;
+            this.c = file;
+            return;
         }
-        hed.e("Null applicationContext");
+        uod.j("Null sessionId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof p43) {
-            xa0 xa0Var = (xa0) ((p43) obj);
-            if (this.a.equals(xa0Var.a) && this.b.equals(xa0Var.b) && this.c.equals(xa0Var.c) && this.d.equals(xa0Var.d)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof xa0) {
+                xa0 xa0Var = (xa0) obj;
+                if (this.a.equals(xa0Var.a) && this.b.equals(xa0Var.b) && this.c.equals(xa0Var.c)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
-        sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return o40.l(sb, this.d, "}");
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

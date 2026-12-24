@@ -1,128 +1,181 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class w5c {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+import android.graphics.Bitmap;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import com.google.firebase.datatransport.TransportRegistrar;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TimestampAligner;
+import org.webrtc.TurnCustomizer;
+public final class w5c implements b06, NativeLifecycleLock.NativeDisposer, we, k9c, l9c, gc6, Vector.TLDeserializer, pqc, mv2, l45, um0 {
+    public final byte a;
 
-    public w5c(long j) {
-        g(j);
+    public w5c(byte b) {
+        this.a = b;
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
+    public static void e() {
+        throw new IllegalStateException();
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = spc.a;
-            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + b0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = spc.a;
-        return a(spc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    public static void g(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
+    public static void h(String str) {
+        throw new IllegalStateException(str);
+    }
+
+    public static void i(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void k(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void m(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void o() {
+        throw new ClassCastException();
+    }
+
+    public static void p(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override
+    public final Object a(Bitmap bitmap) {
+        if (bitmap != null && !bitmap.isRecycled()) {
+            Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
+            E.setHasAlpha(false);
+            return E;
         }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = spc.a;
-            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = b0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            long j5 = ((j3 + 1) * 8589934592L) + j;
-            if (j4 >= b0) {
-                j = j4;
-            } else {
-                j = j5;
-            }
+        return null;
+    }
+
+    @Override
+    public final void d(int i, View view) {
+        inc incVar = (inc) view;
+        ShapeDrawable shapeDrawable = incVar.m0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            incVar.m0.invalidateSelf();
         }
-        long j6 = j;
-        String str2 = spc.a;
-        return a(spc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 11:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
+        }
     }
 
-    public final synchronized long e() {
-        return this.b;
+    @Override
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 4:
+                TimestampAligner.lambda$dispose$1(j);
+                return;
+            default:
+                TurnCustomizer.lambda$dispose$0(j);
+                return;
+        }
     }
 
-    public final synchronized boolean f() {
-        boolean z;
-        if (this.b != -9223372036854775807L) {
-            z = true;
+    @Override
+    public final int f(View view) {
+        ShapeDrawable shapeDrawable = ((inc) view).m0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void j(Exception exc) {
+        tk4.g(exc, true);
+    }
+
+    @Override
+    public final Object l(Object obj) {
+        Integer num = (Integer) obj;
+        int i = evc.W1;
+        return 0;
+    }
+
+    @Override
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        if (!(imageReceiver.n0 instanceof cf4) && !(imageReceiver.W instanceof cf4) && !(imageReceiver.e0 instanceof cf4) && !(imageReceiver.q0 instanceof cf4)) {
+            z4 = false;
         } else {
-            z = false;
+            z4 = true;
         }
-        return z;
-    }
-
-    public final synchronized void g(long j) {
-        long j2;
-        this.a = j;
-        if (j == Long.MAX_VALUE) {
-            j2 = 0;
-        } else {
-            j2 = -9223372036854775807L;
-        }
-        this.b = j2;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        boolean z2;
-        if (this.a == 9223372036854775806L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        vaf.p(z2);
-        if (f()) {
+        if (!z4) {
             return;
         }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
-            }
+        imageReceiver.r1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+    }
+
+    @Override
+    public final Object w(rq2 rq2Var) {
+        lqc lambda$getComponents$0;
+        lqc lambda$getComponents$1;
+        lqc lambda$getComponents$2;
+        switch (this.a) {
+            case 13:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(rq2Var);
+                return lambda$getComponents$0;
+            case 14:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(rq2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(rq2Var);
+                return lambda$getComponents$2;
         }
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        switch (this.a) {
+            case 5:
+                efVar.dismiss();
+                return;
+            case 6:
+                efVar.dismiss();
+                return;
+            default:
+                efVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(Exception exc) {
+    }
+
+    @Override
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void A(int i, Drawable drawable) {
     }
 }

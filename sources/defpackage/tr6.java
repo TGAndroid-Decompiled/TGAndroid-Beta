@@ -1,149 +1,42 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class tr6 extends LinkedHashMap {
-    public static final tr6 b;
-    public boolean a = true;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class tr6 implements Runnable {
+    public final byte a;
+    public final ev6 b;
 
-    static {
-        tr6 tr6Var = new tr6();
-        b = tr6Var;
-        tr6Var.a = false;
-    }
-
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        hed.b();
-    }
-
-    public final tr6 c() {
-        if (isEmpty()) {
-            return new tr6();
-        }
-        ?? linkedHashMap = new LinkedHashMap(this);
-        linkedHashMap.a = true;
-        return linkedHashMap;
+    public tr6(ev6 ev6Var, byte b) {
+        this.a = b;
+        this.b = ev6Var;
     }
 
     @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        ev6 ev6Var = this.b;
+        switch (b) {
+            case 0:
+                ev6Var.g0 = false;
+                return;
+            case 1:
+                ev6Var.E0 = false;
+                ev6Var.e2(true, true);
+                return;
+            case 2:
+                if (ev6Var.getParentActivity() != null && !ev6Var.getParentActivity().isFinishing() && ev6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ev6Var.getParentActivity());
+                    String M0 = xo6.M0(2131745629, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.V = M0;
+                    efVar.X = xo6.M0(2131745508, null);
+                    alertDialog$Builder.j(xo6.M0(2131747393, null), new vr6(ev6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
                 }
-                return false;
-            }
-            return true;
+                return;
+            default:
+                ev6Var.finishFragment();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = my5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = my5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = my5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = my5.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
     }
 }

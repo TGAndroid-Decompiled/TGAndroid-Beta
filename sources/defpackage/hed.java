@@ -1,65 +1,49 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.IOException;
-public final class hed implements Continuation {
-    public static void b() {
-        throw new UnsupportedOperationException();
-    }
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class hed extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public static void c(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void d(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void e(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void f(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void g(String str) {
-        throw new IOException(str);
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        xg4 xg4Var = xg4.e;
-        boolean isSuccessful = task.isSuccessful();
-        vi0 vi0Var = ljd.b;
-        if (isSuccessful) {
-            vi0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(xg4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
-        }
-        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && jpb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            vi0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new zl4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof bp) {
-                i = ((bp) exception).getStatus().a;
-            } else {
-                i = 55501;
-            }
-            forException = Tasks.forException(new zl4(i, "Failed to fetch the Verification Support Info"));
-        }
-        forException.getClass();
-        return forException;
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

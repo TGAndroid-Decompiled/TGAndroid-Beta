@@ -1,28 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class qp9 extends xkc {
-    public static final int b = 0;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qp9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
+    public int g;
 
-    static {
-        xkc.h(new xkc());
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.h0(i);
+            this.f = false;
+        } else if (this.f) {
+            Interpolator interpolator = this.e;
+            if (interpolator != null && this.c < 1) {
+                w5c.h("If you provide an interpolator, you must set a positive duration");
+                return;
+            }
+            int i2 = this.c;
+            if (i2 >= 1) {
+                recyclerView.v0.b(this.a, this.b, i2, interpolator);
+                int i3 = this.g + 1;
+                this.g = i3;
+                if (i3 > 10) {
+                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+                }
+                this.f = false;
+                return;
+            }
+            w5c.h("Scroll duration must be a positive number");
+        } else {
+            this.g = 0;
+        }
     }
 
-    @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((rp9) view).i((vl0) ykcVar.H, (bt9) ykcVar.I);
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        rp9 rp9Var = new rp9(i, k0cVar, context);
-        rp9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        return rp9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

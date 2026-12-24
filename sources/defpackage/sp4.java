@@ -1,78 +1,40 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-public final class sp4 extends ViewGroup {
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
+public final class sp4 implements cya {
     public final tp4 a;
 
-    public sp4(tp4 tp4Var, Activity activity) {
-        super(activity);
+    public sp4(tp4 tp4Var) {
         this.a = tp4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        tp4 tp4Var = this.a;
-        boolean z = tp4Var.d;
-        if (z && p0c.e3 != null) {
-            if (z) {
-                i = bm.M(3.0f);
-            } else {
-                i = 0;
-            }
-            p0c.e3.setAlpha(255);
-            p0c.e3.setBounds(i - bm.M(2.0f), i - bm.M(1.0f), bm.M(2.0f) + (tp4Var.A - i), bm.M(2.0f) + (tp4Var.B - i));
-            p0c.e3.draw(canvas);
-            Paint paint = p0c.Q1;
-            if (paint != null) {
-                paint.setColor(p0c.v0(null, p0c.la, false));
-                canvas.drawCircle(tp4Var.A / 2.0f, tp4Var.B / 2.0f, ((i2 - (i << 1)) / 2.0f) - bm.M(0.5f), p0c.Q1);
-            }
-        }
-        super.dispatchDraw(canvas);
+    public final void a(TLRPC.WebPage webPage, fi7 fi7Var) {
+        xp4 xp4Var = this.a.w;
+        SpannableStringBuilder[] spannableStringBuilderArr = xp4.w0;
+        n24.E0(xp4Var.P, fi7Var, xp4Var.k0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        tp4 tp4Var = this.a;
-        if (tp4Var.d) {
-            super.draw(canvas);
+    public final boolean b() {
+        return !this.a.w.s0.r();
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        xp4 xp4Var = this.a.w;
+        if (z) {
+            i01 j = j19.j(xp4Var.O, false, 1, null);
+            j.R = str;
+            j.S = false;
+            jj jjVar = new jj(this, str, (byte) 5);
+            j.O = new CharSequence[]{xo6.M0(2131747379, null), xo6.M0(2131751690, null)};
+            j.N = jjVar;
+            xp4Var.P.showDialog(j);
             return;
         }
-        canvas.save();
-        canvas.scale(tp4Var.A / tp4Var.k.getWidth(), tp4Var.B / tp4Var.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        tp4 tp4Var = this.a;
-        if (tp4Var.d) {
-            i5 = bm.M(3.0f);
-        } else {
-            i5 = 0;
-        }
-        tp4Var.k.layout(i5, i5, tp4Var.A - i5, tp4Var.B - i5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        tp4 tp4Var = this.a;
-        if (tp4Var.d) {
-            i3 = bm.M(3.0f);
-        } else {
-            i3 = 0;
-        }
-        int i4 = i3 << 1;
-        tp4Var.k.measure(View.MeasureSpec.makeMeasureSpec(tp4Var.A - i4, 1073741824), View.MeasureSpec.makeMeasureSpec(tp4Var.B - i4, 1073741824));
+        SpannableStringBuilder[] spannableStringBuilderArr = xp4.w0;
+        xp4Var.g(str);
     }
 }

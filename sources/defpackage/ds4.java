@@ -1,84 +1,55 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class ds4 {
+public final class ds4 extends i0c implements q15 {
     public final byte a;
-    public final List b;
-    public final boolean c;
+    public byte b;
+    public Object c;
+    public final Object d;
 
-    public ds4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
+    public ds4(Object obj, Object obj2, x13 x13Var, byte b) {
+        super(2, x13Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    public static ds4 a(Bundle bundle) {
-        o27 o27Var;
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                if (bundle2 != null) {
-                    o27Var = new o27(bundle2);
-                } else {
-                    o27Var = null;
-                }
-                arrayList.add(o27Var);
-            }
-        }
-        return new ds4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
+    @Override
+    public final x13 create(Object obj, x13 x13Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                return new ds4((es4) this.c, (wta) obj2, x13Var, (byte) 0);
             case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        o27 o27Var = (o27) list.get(i);
-                        if (o27Var != null && o27Var.e()) {
-                            i++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
+                return new ds4((s2b) this.c, (ksa) obj2, x13Var, (byte) 1);
             default:
-                return super.toString();
+                return new ds4((omd) obj2, x13Var);
         }
     }
 
-    public ds4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        nuc nucVar = nuc.a;
+        s23 s23Var = (s23) obj;
+        x13 x13Var = (x13) obj2;
+        switch (b) {
+            case 0:
+                return ((ds4) create(s23Var, x13Var)).invokeSuspend(nucVar);
+            case 1:
+                return ((ds4) create(s23Var, x13Var)).invokeSuspend(nucVar);
+            default:
+                return ((ds4) create(s23Var, x13Var)).invokeSuspend(nucVar);
+        }
     }
 
-    public ds4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds4.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public ds4(omd omdVar, x13 x13Var) {
+        super(2, x13Var);
+        this.a = (byte) 2;
+        this.d = omdVar;
     }
 }

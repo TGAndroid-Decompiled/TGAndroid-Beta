@@ -1,98 +1,55 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
-public final class zmd {
-    public zh6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile ly g;
-    public volatile ly h;
-    public final Semaphore i;
-    public final Set j;
+import java.util.ArrayList;
+public abstract class zmd extends Thread {
+    public final tmd a;
 
-    public zmd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    public zmd(String str, tmd tmdVar, int i) {
+        super(str);
+        this.a = tmdVar;
     }
 
-    public final void a() {
-        if (this.h == null && this.g != null) {
-            this.g.getClass();
-            if (this.f == null) {
-                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-            }
-            ly lyVar = this.g;
-            Executor executor = this.f;
-            if (lyVar.b != 1) {
-                int F = vu8.F(lyVar.b);
-                if (F != 1) {
-                    if (F != 2) {
-                        cub.b("We should never reach this state");
-                        return;
-                    } else {
-                        cub.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
-                        return;
+    public abstract void a();
+
+    @Override
+    public final void run() {
+        vq4 vq4Var = this.a.d;
+        int i = 0;
+        if (vq4Var != null) {
+            ArrayList arrayList = (ArrayList) vq4Var.r();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                yf5 yf5Var = (yf5) obj;
+                try {
+                    try {
+                        yf5Var.getClass();
+                    } catch (Throwable unused) {
+                        yf5Var.getClass();
                     }
+                } catch (Throwable unused2) {
                 }
-                cub.b("Cannot execute task: the task is already running.");
-                return;
-            }
-            lyVar.b = 2;
-            executor.execute(lyVar.a);
-        }
-    }
-
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
             }
         }
-        ly lyVar = this.h;
-        ly lyVar2 = this.g;
-        if (lyVar != null) {
-            lyVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        lyVar2.getClass();
-        ly lyVar3 = this.g;
-        lyVar3.c.set(true);
-        boolean cancel = lyVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
-    }
-
-    public final void c() {
-        b();
-        this.g = new ly(this);
         a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+        if (vq4Var != null) {
+            ArrayList arrayList2 = (ArrayList) vq4Var.r();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                yf5 yf5Var2 = (yf5) obj2;
+                try {
+                    try {
+                        yf5Var2.getClass();
+                    } catch (Throwable unused3) {
+                        yf5Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

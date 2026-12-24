@@ -1,60 +1,54 @@
 package defpackage;
-public final class zq9 implements Runnable {
-    public final byte a;
-    public final sr9 b;
 
-    public zq9(sr9 sr9Var, byte b) {
-        this.a = b;
-        this.b = sr9Var;
+import j$.util.Objects;
+public final class zq9 extends b16 {
+    public static final zq9 e = new zq9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public zq9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sr9 sr9Var = this.b;
-        switch (b) {
-            case 0:
-                sr9Var.H0();
-                return;
-            case 1:
-                if (sr9Var.L0 != 0) {
-                    sr9Var.b0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (sr9Var.L0 != 1) {
-                    sr9Var.i0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 3:
-                if (sr9Var.L0 != 2) {
-                    sr9Var.w0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 4:
-                sr9Var.n0();
-                return;
-            case 5:
-                sr9Var.x0(2147483646, 0, true);
-                fe7 fe7Var = sr9Var.P0;
-                if (fe7Var != null) {
-                    fe7Var.f(false);
-                    sr9Var.P0 = null;
-                    return;
-                }
-                return;
-            default:
-                sr9Var.x0(0, 0, false);
-                fe7 fe7Var2 = sr9Var.P0;
-                if (fe7Var2 != null) {
-                    fe7Var2.f(true);
-                    sr9Var.P0 = null;
-                    return;
-                }
-                return;
-        }
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        alf.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final Object[] h() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

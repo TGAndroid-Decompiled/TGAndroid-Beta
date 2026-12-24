@@ -1,20 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface uu5 {
-    void I(float f);
+import java.util.Map;
+public abstract class uu5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
 
-    void O(boolean z, boolean z2);
+    public uu5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
 
-    void T();
-
-    void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean d();
-
-    rn8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    public Map a() {
+        return this.c;
+    }
 }

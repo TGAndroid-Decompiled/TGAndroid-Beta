@@ -1,56 +1,34 @@
 package defpackage;
+public final class m22 {
+    public static final m22 a;
+    public static final m22 b;
+    public static final m22 c;
+    public static final m22 d;
+    public static final m22 e;
+    public static final m22 f;
+    public static final m22[] h;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
-public final class m22 extends ou4 {
-    public final u22 L;
-
-    public m22(u22 u22Var, k0c k0cVar, Context context) {
-        super(context, k0cVar);
-        this.L = u22Var;
+    static {
+        ?? r0 = new Enum("VOICE", 0);
+        a = r0;
+        ?? r1 = new Enum("VIDEO", 1);
+        b = r1;
+        ?? r3 = new Enum("STICKER", 2);
+        c = r3;
+        ?? r5 = new Enum("KEYBOARD", 3);
+        d = r5;
+        ?? r7 = new Enum("SMILE", 4);
+        e = r7;
+        ?? r9 = new Enum("GIF", 5);
+        f = r9;
+        h = new m22[]{r0, r1, r3, r5, r7, r9};
     }
 
-    public final boolean h() {
-        boolean z;
-        n7 n7Var = this.r;
-        boolean isFocused = n7Var.isFocused();
-        u22 u22Var = this.L;
-        if (isFocused && u22Var.G) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (n7Var.length() == 0 && !z) {
-            u22Var.getClass();
-            if (!n7Var.hasFocus()) {
-                return false;
-            }
-            if (Build.VERSION.SDK_INT < 28) {
-                u22Var.c.requestFocus();
-                return false;
-            }
-            n7Var.clearFocus();
-            return false;
-        }
-        if (n7Var.length() > 0) {
-            n7Var.setText("");
-        }
-        u22Var.j(n7Var);
-        if (!n7Var.hasFocus()) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            u22Var.c.requestFocus();
-            return true;
-        }
-        n7Var.clearFocus();
-        return true;
+    public static m22 valueOf(String str) {
+        return (m22) Enum.valueOf(m22.class, str);
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.L.A0(this.r, true);
-        return super.onInterceptTouchEvent(motionEvent);
+    public static m22[] values() {
+        return (m22[]) h.clone();
     }
 }

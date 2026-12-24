@@ -1,32 +1,61 @@
 package defpackage;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
-public final class we7 implements Runnable {
-    public final byte a;
-    public final pk7 b;
-    public final TLRPC.User c;
+public final class we7 implements Comparator {
+    public final ArrayList a;
+    public final ArrayList b;
 
-    public we7(pk7 pk7Var, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = pk7Var;
-        this.c = user;
+    public we7(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
+    }
+
+    public final int a(bf7 bf7Var) {
+        TLRPC.Document document = bf7Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i < Math.min(20, arrayList2.size())) {
+                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                            return (arrayList2.size() - i) + 1000000;
+                        }
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                return i2 + 2000000;
+            } else {
+                i2++;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.c;
-        pk7 pk7Var = this.b;
-        switch (b) {
-            case 0:
-                pk7Var.h3(user, pk7Var.m1, true, null);
-                return;
-            case 1:
-                pk7Var.j1.remove(Long.valueOf(user.id));
-                return;
-            default:
-                pk7Var.getContactsController().a(user);
-                return;
+    public final int compare(Object obj, Object obj2) {
+        bf7 bf7Var = (bf7) obj;
+        bf7 bf7Var2 = (bf7) obj2;
+        boolean U2 = fi7.U2(bf7Var.a, true);
+        if (U2 == fi7.U2(bf7Var2.a, true)) {
+            int a = a(bf7Var);
+            int a2 = a(bf7Var2);
+            if (a <= a2) {
+                if (a >= a2) {
+                    return 0;
+                }
+            } else {
+                return -1;
+            }
+        } else if (U2) {
+            return -1;
         }
+        return 1;
     }
 }

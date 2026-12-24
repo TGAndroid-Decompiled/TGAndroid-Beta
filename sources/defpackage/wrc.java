@@ -1,37 +1,26 @@
 package defpackage;
-
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class wrc implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
+public final class wrc {
+    public final String a;
+    public final float b;
+    public final float c;
     public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    public wrc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
+    public wrc(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
         this.d = i;
-        this.c = j;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
-            default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
-        }
-    }
-
-    public wrc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

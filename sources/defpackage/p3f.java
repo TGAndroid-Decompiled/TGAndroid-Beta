@@ -1,12 +1,20 @@
 package defpackage;
+public interface p3f {
+    void a(Object obj, vld vldVar);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class p3f {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
-    }
+    void b(Object obj, byte[] bArr, int i, int i2, pz6 pz6Var);
+
+    boolean c(sue sueVar, sue sueVar2);
+
+    int d(sue sueVar);
+
+    boolean e(Object obj);
+
+    int f(sue sueVar);
+
+    sue zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

@@ -1,45 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.util.ArrayList;
-public final class ds {
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final a57 h;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.ViewTreeObserver;
+import android.widget.ListAdapter;
+public final class ds extends yk6 implements fs {
+    public CharSequence W;
+    public as X;
+    public final Rect Y;
+    public int Z;
+    public final gs a0;
 
-    public ds(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, a57 a57Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = a57Var;
+    public ds(gs gsVar, Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968938);
+        this.a0 = gsVar;
+        this.Y = new Rect();
+        this.I = gsVar;
+        this.R = true;
+        this.S.setFocusable(true);
+        this.J = new bs(this, (byte) 0);
     }
 
-    public static ds a(Context context, ws5 ws5Var, String str, String str2, ArrayList arrayList, a57 a57Var) {
-        String num;
-        String packageName = context.getPackageName();
-        String d = ws5Var.d();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            num = Long.toString(packageInfo.getLongVersionCode());
+    @Override
+    public final CharSequence e() {
+        return this.W;
+    }
+
+    @Override
+    public final void h(CharSequence charSequence) {
+        this.W = charSequence;
+    }
+
+    @Override
+    public final void l(int i) {
+        this.Z = i;
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        ViewTreeObserver viewTreeObserver;
+        or orVar = this.S;
+        boolean isShowing = orVar.isShowing();
+        r();
+        orVar.setInputMethodMode(2);
+        g();
+        ry3 ry3Var = this.c;
+        ry3Var.setChoiceMode(1);
+        xr.d(ry3Var, i);
+        xr.c(ry3Var, i2);
+        gs gsVar = this.a0;
+        int selectedItemPosition = gsVar.getSelectedItemPosition();
+        ry3 ry3Var2 = this.c;
+        if (orVar.isShowing() && ry3Var2 != null) {
+            ry3Var2.setListSelectionHidden(false);
+            ry3Var2.setSelection(selectedItemPosition);
+            if (ry3Var2.getChoiceMode() != 0) {
+                ry3Var2.setItemChecked(selectedItemPosition, true);
+            }
+        }
+        if (!isShowing && (viewTreeObserver = gsVar.getViewTreeObserver()) != null) {
+            vr vrVar = new vr(this, (byte) 1);
+            viewTreeObserver.addOnGlobalLayoutListener(vrVar);
+            orVar.setOnDismissListener(new cs(this, vrVar, (byte) 0));
+        }
+    }
+
+    @Override
+    public final void o(ListAdapter listAdapter) {
+        super.o(listAdapter);
+        this.X = (as) listAdapter;
+    }
+
+    public final void r() {
+        int i;
+        int i2;
+        or orVar = this.S;
+        Drawable background = orVar.getBackground();
+        gs gsVar = this.a0;
+        Rect rect = gsVar.n;
+        if (background != null) {
+            background.getPadding(rect);
+            if (j6d.a(gsVar)) {
+                i = rect.right;
+            } else {
+                i = -rect.left;
+            }
         } else {
-            num = Integer.toString(packageInfo.versionCode);
+            i = 0;
+            rect.right = 0;
+            rect.left = 0;
         }
-        String str3 = num;
-        String str4 = packageInfo.versionName;
-        if (str4 == null) {
-            str4 = "0.0";
+        int paddingLeft = gsVar.getPaddingLeft();
+        int paddingRight = gsVar.getPaddingRight();
+        int width = gsVar.getWidth();
+        int i3 = gsVar.h;
+        if (i3 == -2) {
+            int a = gsVar.a(this.X, orVar.getBackground());
+            int i4 = (gsVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
+            if (a > i4) {
+                a = i4;
+            }
+            q(Math.max(a, (width - paddingLeft) - paddingRight));
+        } else if (i3 == -1) {
+            q((width - paddingLeft) - paddingRight);
+        } else {
+            q(i3);
         }
-        return new ds(str, str2, arrayList, d, packageName, str3, str4, a57Var);
+        if (j6d.a(gsVar)) {
+            i2 = (((width - paddingRight) - this.e) - this.Z) + i;
+        } else {
+            i2 = paddingLeft + this.Z + i;
+        }
+        this.f = i2;
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class owe {
-    public static defpackage.ur4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.owe.a(android.content.Context):ur4");
+public final class owe implements y68 {
+    public static final owe a = new Object();
+
+    static {
+        xyb.w(xyb.p(xae.class, new s8e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

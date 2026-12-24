@@ -9,7 +9,7 @@ public final class WidgetConformanceActivity extends Activity {
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
         super.onCreate(bundle);
-        boolean z = l21.a;
+        boolean z = g41.a;
         finish();
     }
 
@@ -28,15 +28,15 @@ public final class WidgetConformanceActivity extends Activity {
             long longExtra = intent.getLongExtra("bot", 0L);
             String stringExtra = intent.getStringExtra("botUsername");
             if (longExtra == 0 && stringExtra != null) {
-                pk7.u1(znc.t0).e2(stringExtra);
+                pq7.v1(hwc.w0).f2(stringExtra);
             }
-            boolean z = l21.a;
+            boolean z = g41.a;
             return;
         }
         for (int i = 0; i < 4; i++) {
-            if (znc.h(i).o()) {
-                en7 a0 = en7.a0(i);
-                a0.a.b(new bl7(a0, (byte) 4));
+            if (hwc.h(i).o()) {
+                et7 a0 = et7.a0(i);
+                a0.a.b(new cr7(a0, (byte) 4));
             }
         }
         Log.i("WidgetConformance", "widget heights cleared");

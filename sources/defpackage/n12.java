@@ -1,38 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class n12 extends FrameLayout {
-    private final Path a;
-    public final ue3 b;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class n12 extends nt0 {
+    public final ChatActivityEnterView H;
 
-    public n12(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new ue3((byte) 9);
+    public n12(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.H = chatActivityEnterView;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = bm.M(20.0f);
-        RectF rectF = bm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, 255, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), bm.M(6.0f) + getPaddingTop());
-        ue3 ue3Var = this.b;
-        ue3Var.q(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        ue3Var.q(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.Z0 != null && chatActivityEnterView.g4 == 1) {
+            chatActivityEnterView.R3.i(f);
+        }
     }
 }

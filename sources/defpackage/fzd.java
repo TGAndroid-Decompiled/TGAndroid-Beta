@@ -1,26 +1,59 @@
 package defpackage;
-public final class fzd extends tvd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public fzd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import java.util.List;
+import java.util.ListIterator;
+public final class fzd extends d3 implements ListIterator {
+    public final m3 e;
+
+    public fzd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
     @Override
-    public final Object get(int i) {
-        oof.b(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((e0e) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
+        }
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    public fzd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

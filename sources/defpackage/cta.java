@@ -1,78 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cta implements l6a, wq6 {
-    public final eta a;
+import android.os.Bundle;
+import android.os.SystemClock;
+public final class cta {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final psa d;
 
-    public cta(eta etaVar) {
-        this.a = etaVar;
+    static {
+        String str = ayc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override
-    public final boolean M1(int i) {
-        return true;
-    }
-
-    @Override
-    public final kp6 N0() {
-        return null;
-    }
-
-    @Override
-    public final boolean c(xq6 xq6Var, boolean z) {
-        int intValue = ((Integer) xq6Var.getTag()).intValue();
-        eta etaVar = this.a;
-        TLObject E = etaVar.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-            tL_chatChannelParticipant.channelParticipant = channelParticipant;
-            tL_chatChannelParticipant.user_id = fc7.F1(channelParticipant.peer);
-            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-            tL_chatChannelParticipant.date = channelParticipant.date;
-            return etaVar.s.p1.g(tL_chatChannelParticipant, true, !z, xq6Var);
+    public cta(int i, Bundle bundle, long j, psa psaVar) {
+        boolean z = true;
+        if (psaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        return false;
+        alf.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (psaVar == null && i < 0) {
+            psaVar = new psa(i);
+        }
+        this.d = psaVar;
     }
 
-    @Override
-    public final kp6 m1() {
-        return null;
-    }
-
-    @Override
-    public final void q(int i) {
-        eta etaVar = this.a;
-        etaVar.f();
-        if (i == 1) {
-            int i2 = etaVar.r - 1;
-            etaVar.r = i2;
-            if (i2 == 0) {
-                int i3 = 0;
-                while (true) {
-                    kua kuaVar = etaVar.s;
-                    gta[] gtaVarArr = kuaVar.V;
-                    if (i3 < gtaVarArr.length) {
-                        gta gtaVar = gtaVarArr[i3];
-                        if (gtaVar.y == 7) {
-                            if (etaVar.h == 0) {
-                                gtaVar.r.e(false, true);
-                            } else {
-                                kuaVar.j(gtaVar.h, 0, null);
-                            }
-                        }
-                        i3++;
-                    } else {
-                        return;
-                    }
-                }
+    public static cta a(Bundle bundle) {
+        psa psaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle p = ayc.p(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(psa.d, 1000);
+            String string = bundle2.getString(psa.e, "");
+            Bundle p2 = ayc.p(bundle2.getBundle(psa.f));
+            if (p2 == null) {
+                p2 = Bundle.EMPTY;
             }
+            psaVar = new psa(string, i2, p2);
+        } else if (i != 0) {
+            psaVar = new psa(i);
+        } else {
+            psaVar = null;
         }
+        psa psaVar2 = psaVar;
+        if (p == null) {
+            p = Bundle.EMPTY;
+        }
+        return new cta(i, p, j, psaVar2);
     }
 
-    @Override
-    public final void k2(ArrayList arrayList) {
+    public cta(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

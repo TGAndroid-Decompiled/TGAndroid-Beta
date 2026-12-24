@@ -1,58 +1,70 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
 public final class oqc {
-    public final RectF e = new RectF();
-    public final nqc a = new nqc(0.0f);
-    public final nqc b = new nqc(0.0f);
-    public final nqc c = new nqc(0.0f);
-    public final nqc d = new nqc(0.0f);
+    public static volatile za3 e;
+    public final fo2 a;
+    public final fo2 b;
+    public final ni3 c;
+    public final vc0 d;
 
-    public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
+    public oqc(fo2 fo2Var, fo2 fo2Var2, ni3 ni3Var, vc0 vc0Var, omd omdVar) {
+        this.a = fo2Var;
+        this.b = fo2Var2;
+        this.c = ni3Var;
+        this.d = vc0Var;
+        ((Executor) omdVar.b).execute(new rod(omdVar, (byte) 2));
+    }
+
+    public static oqc a() {
+        za3 za3Var = e;
+        if (za3Var != null) {
+            return (oqc) za3Var.f.mo24get();
+        }
+        w5c.h("Not initialized!");
+        return null;
+    }
+
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (oqc.class) {
+                if (e == null) {
+                    ?? obj = new Object();
+                    context.getClass();
+                    obj.a = context;
+                    e = obj.a();
+                }
+            }
+        }
+    }
+
+    public final mqc c(t81 t81Var) {
+        Set singleton;
+        byte[] bytes;
+        if (j19.B(t81Var)) {
+            singleton = DesugarCollections.unmodifiableSet(t81.d);
         } else {
-            z = true;
+            singleton = Collections.singleton(new ra4("proto"));
         }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
+        bb7 a = nd0.a();
+        t81Var.getClass();
+        a.b = "cct";
+        String str = t81Var.a;
+        String str2 = t81Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
         } else {
-            z2 = true;
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = yz6.n("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
         }
-        if (this.d.a(f) || z2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+        a.c = bytes;
+        return new mqc(singleton, a.o(), this);
     }
 }

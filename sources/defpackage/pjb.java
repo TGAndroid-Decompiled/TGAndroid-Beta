@@ -1,7 +1,7 @@
 package defpackage;
 public final class pjb {
-    public float[] a;
-    public long b;
+    public boolean a;
+    public boolean b;
     public long c;
     public long d;
 }

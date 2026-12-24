@@ -1,25 +1,38 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class p2d implements xo {
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class p2d implements Runnable {
     public final byte a;
+    public final VideoPlayerHolderBase b;
 
-    public p2d(l10 l10Var) {
-        this.a = l10Var.a;
+    public p2d(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof p2d) && p9f.a(Integer.valueOf(this.a), Integer.valueOf(((p2d) obj).a)) && p9f.a(1, 1) && p9f.a(null, null)) {
-            Boolean bool = Boolean.TRUE;
-            if (p9f.a(bool, bool)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

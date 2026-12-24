@@ -1,55 +1,95 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_updateBirthday;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class zx8 implements cqc {
-    public final byte a;
-    public final ay8 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class zx8 extends View {
+    public final Drawable a;
+    public final fp0 b;
+    public final byte c;
+    public ay8 d;
 
-    public zx8(ay8 ay8Var, byte b) {
-        this.a = b;
-        this.b = ay8Var;
+    public zx8(Context context, int i) {
+        super(context);
+        this.b = new fp0(380L, this, m93.h);
+        this.c = i;
+        Drawable e = y50.e(context, 2131232520);
+        this.a = e;
+        n9c.x(this, e, l8c.i7, null, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void a(ay8 ay8Var, boolean z) {
+        boolean z2;
+        ay8 ay8Var2;
+        ay8 ay8Var3;
+        if (ay8Var != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.b.a(z2, z);
+        if (isAttachedToWindow() && (ay8Var3 = this.d) != null) {
+            ay8Var3.b();
+        }
+        this.d = ay8Var;
+        if (isAttachedToWindow() && (ay8Var2 = this.d) != null) {
+            ay8Var2.a(this);
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        ay8 ay8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = ay8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                bm.Y3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.P0();
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TLMethod_account_updateBirthday tLMethod_account_updateBirthday = new TLMethod_account_updateBirthday();
-                tLMethod_account_updateBirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = ay8Var.d;
-                TLRPC.UserFull a2 = privacyControlActivity2.getMessagesController().a2(privacyControlActivity2.getUserConfig().e());
-                if (a2 != null) {
-                    tL_birthday = a2.birthday;
-                    a2.flags2 |= 32;
-                    a2.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().p2(a2, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().l2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(tLMethod_account_updateBirthday, new lc8(ay8Var, a2, tL_birthday, (byte) 3), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                pk7.u1(i).y4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                xw7.f(i2).k(318, new Object[0]);
-                privacyControlActivity2.R0(true);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ay8 ay8Var = this.d;
+        if (ay8Var != null) {
+            ay8Var.a(this);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ay8 ay8Var = this.d;
+        if (ay8Var != null) {
+            ay8Var.b();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = cn.M(f3);
+            canvas.save();
+            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
+            canvas.scale(f, f, cn.M(f3) / 2.0f, cn.M(f3) / 2.0f);
+            ay8 ay8Var = this.d;
+            if (ay8Var != null) {
+                ay8Var.c(canvas, cn.M(f3), cn.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = cn.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

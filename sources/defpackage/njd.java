@@ -1,21 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class njd extends c4 {
-    public static final Parcelable.Creator<njd> CREATOR = new w47((byte) 25);
-    public final String a;
+import android.graphics.Bitmap;
+public final class njd {
+    public final xyc a;
+    public int b;
+    public Bitmap c;
 
-    public njd(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public njd(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new Object();
+                return;
+            default:
+                this.a = new Object();
+                this.b = -1;
+                return;
+        }
     }
 }

@@ -1,44 +1,44 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class ou6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public final class ou6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final su6 b;
 
-    public ou6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public ou6(su6 su6Var, byte b) {
+        this.a = b;
+        this.b = su6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == ou6.class) {
-                ou6 ou6Var = (ou6) obj;
-                if (TextUtils.equals(this.a, ou6Var.a) && this.b == ou6Var.b && this.c == ou6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        su6 su6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                su6Var.d.setAlpha(floatValue);
+                su6Var.e.setAlpha(floatValue);
+                su6Var.f.setProgress(floatValue);
+                FrameLayout frameLayout = su6Var.x;
+                frameLayout.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                frameLayout.setScaleX(f);
+                frameLayout.setScaleY(f);
+                return;
+            default:
+                su6Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                su6Var.f.setProgress(floatValue2);
+                su6Var.d.setAlpha(floatValue2);
+                su6Var.e.setAlpha(floatValue2);
+                FrameLayout frameLayout2 = su6Var.x;
+                frameLayout2.setAlpha(floatValue2);
+                float f2 = (floatValue2 * 0.5f) + 0.5f;
+                frameLayout2.setScaleX(f2);
+                frameLayout2.setScaleY(f2);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int h = xu2.h(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        int i3 = (h + i) * 31;
-        if (this.c) {
-            i2 = 1231;
-        }
-        return i3 + i2;
     }
 }

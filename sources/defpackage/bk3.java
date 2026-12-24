@@ -1,29 +1,8 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bk3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final om3 b;
-    public final float c;
-
-    public bk3(om3 om3Var, float f, byte b) {
-        this.a = b;
-        this.b = om3Var;
-        this.c = f;
-    }
-
+import android.media.MediaFormat;
+public final class bk3 implements u0d {
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        om3 om3Var = this.b;
-        switch (b) {
-            case 0:
-                om3Var.g4(f, valueAnimator);
-                return;
-            default:
-                om3Var.U3(f, valueAnimator);
-                return;
-        }
+    public final void a(long j, long j2, ix4 ix4Var, MediaFormat mediaFormat) {
     }
 }

@@ -1,197 +1,75 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 public final class qe4 {
-    public static final int c = 0;
-    public final fza a = fza.g();
-    public boolean b;
+    public boolean a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public int d;
+    public int e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
 
-    static {
-        new qe4(0);
-    }
-
-    public qe4(int i) {
-        a();
-        a();
-    }
-
-    public static void b(hn2 hn2Var, ohd ohdVar, int i, Object obj) {
-        if (ohdVar == ohd.d) {
-            hn2Var.A(i, 3);
-            ((p3) obj).b(hn2Var);
-            hn2Var.A(i, 4);
-            return;
-        }
-        hn2Var.A(i, ohdVar.b);
-        switch (ohdVar.ordinal()) {
-            case 0:
-                hn2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
-                return;
-            case 1:
-                hn2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
-                return;
-            case 2:
-                hn2Var.E(((Long) obj).longValue());
-                return;
-            case 3:
-                hn2Var.E(((Long) obj).longValue());
-                return;
-            case 4:
-                hn2Var.v(((Integer) obj).intValue());
-                return;
-            case 5:
-                hn2Var.t(((Long) obj).longValue());
-                return;
-            case 6:
-                hn2Var.r(((Integer) obj).intValue());
-                return;
-            case 7:
-                hn2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
-                return;
-            case 8:
-                if (obj instanceof w61) {
-                    hn2Var.p((w61) obj);
-                    return;
+    public final void a(eg2 eg2Var) {
+        TLRPC.Message message;
+        String str;
+        int parentWidth;
+        String str2;
+        SpannableStringBuilder e = kqb.e(new Object[0], 2131750797, false);
+        fi7 messageObject = eg2Var.getMessageObject();
+        if (messageObject != null && (message = messageObject.k) != null) {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
+                TLRPC.User a2 = pq7.v1(eg2Var.g6).a2(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                if (a2 == null) {
+                    str = "DELETED";
                 } else {
-                    hn2Var.z((String) obj);
-                    return;
+                    str = a2.first_name;
                 }
-            case 9:
-                ((p3) obj).b(hn2Var);
-                return;
-            case 10:
-                p3 p3Var = (p3) obj;
-                hn2Var.C(((gz4) p3Var).a(null));
-                p3Var.b(hn2Var);
-                return;
-            case 11:
-                if (obj instanceof w61) {
-                    hn2Var.p((w61) obj);
-                    return;
+                if (cn.S1()) {
+                    parentWidth = cn.S0();
+                } else {
+                    parentWidth = eg2Var.getParentWidth();
                 }
-                byte[] bArr = (byte[]) obj;
-                int length = bArr.length;
-                hn2Var.C(length);
-                hn2Var.m(bArr, 0, length);
-                return;
-            case 12:
-                hn2Var.C(((Integer) obj).intValue());
-                return;
-            case 13:
-                hn2Var.v(((Integer) obj).intValue());
-                return;
-            case 14:
-                hn2Var.r(((Integer) obj).intValue());
-                return;
-            case 15:
-                hn2Var.t(((Long) obj).longValue());
-                return;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                hn2Var.C((intValue << 1) ^ (intValue >> 31));
-                return;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                hn2Var.E((longValue << 1) ^ (longValue >> 63));
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void a() {
-        Map unmodifiableMap;
-        Map unmodifiableMap2;
-        if (this.b) {
-            return;
-        }
-        fza fzaVar = this.a;
-        int size = fzaVar.a.size();
-        for (int i = 0; i < size; i++) {
-            Map.Entry d = fzaVar.d(i);
-            if (d.getValue() instanceof gz4) {
-                gz4 gz4Var = (gz4) d.getValue();
-                gz4Var.getClass();
-                q79 q79Var = q79.c;
-                q79Var.getClass();
-                q79Var.a(gz4Var.getClass()).c(gz4Var);
-                gz4Var.h();
-            }
-        }
-        if (!fzaVar.c) {
-            if (fzaVar.a.size() <= 0) {
-                Iterator it = fzaVar.e().iterator();
-                if (it.hasNext()) {
-                    ((Map.Entry) it.next()).getKey().getClass();
-                    xhc.e();
-                    return;
+                int i = (int) (parentWidth * 0.4f);
+                int ceil = (int) Math.ceil(l8c.R2.measureText(xo6.M0(2131750389, null).concat(" ")));
+                if (str == null) {
+                    str = "";
                 }
-            } else {
-                fzaVar.d(0).getKey().getClass();
-                xhc.e();
+                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), l8c.S2, i - ceil, TextUtils.TruncateAt.END);
+                String M0 = xo6.M0(2131750385, null);
+                int indexOf = M0.indexOf("%1$s");
+                String format = String.format(M0, str3);
+                if (indexOf >= 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
+                    spannableStringBuilder.setSpan(new etc(cn.o()), indexOf, str3.length() + indexOf, 33);
+                    str2 = spannableStringBuilder;
+                } else {
+                    str2 = format;
+                }
+                TextPaint textPaint = l8c.T2;
+                int M = cn.M(10.0f);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(str2, textPaint, cn.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.e = 0;
+                this.h = cn.M(4.0f);
+                this.i = cn.M(12.0f);
+                this.e = (int) ax2.i(this.h, 2.0f, cn.M(4.0f) + this.c.getHeight() + cn.M(2.0f) + this.b.getHeight() + cn.M(4.0f), this.e);
+                this.d = eg2Var.getExtraTextX() + cn.M(20.0f) + cn.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
                 return;
             }
         }
-        if (!fzaVar.c) {
-            if (fzaVar.b.isEmpty()) {
-                unmodifiableMap = Collections.EMPTY_MAP;
-            } else {
-                unmodifiableMap = DesugarCollections.unmodifiableMap(fzaVar.b);
-            }
-            fzaVar.b = unmodifiableMap;
-            if (fzaVar.e.isEmpty()) {
-                unmodifiableMap2 = Collections.EMPTY_MAP;
-            } else {
-                unmodifiableMap2 = DesugarCollections.unmodifiableMap(fzaVar.e);
-            }
-            fzaVar.e = unmodifiableMap2;
-            fzaVar.c = true;
-        }
-        this.b = true;
-    }
-
-    public final Object clone() {
-        qe4 qe4Var = new qe4();
-        fza fzaVar = this.a;
-        if (fzaVar.a.size() <= 0) {
-            Iterator it = fzaVar.e().iterator();
-            if (!it.hasNext()) {
-                return qe4Var;
-            }
-            Map.Entry entry = (Map.Entry) it.next();
-            if (entry.getKey() != null) {
-                xhc.e();
-                return null;
-            }
-            entry.getValue();
-            throw null;
-        }
-        Map.Entry d = fzaVar.d(0);
-        if (d.getKey() != null) {
-            xhc.e();
-            return null;
-        }
-        d.getValue();
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qe4)) {
-            return false;
-        }
-        return this.a.equals(((qe4) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public qe4() {
+        this.h = cn.M(4.0f);
+        this.i = cn.M(12.0f);
+        this.e = 0;
+        this.d = 0;
     }
 }

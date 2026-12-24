@@ -1,16 +1,6 @@
 package defpackage;
 
-import j$.util.function.Consumer$CC;
-import java.util.function.Consumer;
-import org.telegram.ui.LaunchActivity;
-public final class b96 implements Consumer {
-    @Override
-    public final void accept(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.G1;
-    }
-
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
-    }
+import org.telegram.tgnet.TLRPC;
+public interface b96 {
+    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
 }

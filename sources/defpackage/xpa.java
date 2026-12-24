@@ -1,91 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class xpa extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_uploadMedia;
+public final class xpa {
+    public String a;
+    public String b;
+    public boolean c;
+    public String d;
+    public boolean e;
+    public TLRPC.TL_inputStickerSetItem f;
+    public n0d g;
 
-    public xpa(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = o40.e(context, 2131231111);
-            this.d = o40.e(context, 2131232765);
-            this.e = o40.e(context, 2131232766);
-        } else if (i == 5) {
-            this.c = o40.e(context, 2131231178);
-            this.d = o40.e(context, 2131232765);
-            this.e = o40.e(context, 2131232766);
-        } else if (i == 1) {
-            this.c = o40.e(context, 2131232764);
-            this.d = o40.e(context, 2131232765);
-            this.e = o40.e(context, 2131232766);
-        } else {
-            this.c = o40.e(context, 2131230871);
-            this.d = o40.e(context, 2131230872);
-            this.e = o40.e(context, 2131230873);
-        }
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xpa.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return bm.M(100.0f);
-            }
-            if (b == 2) {
-                return bm.M(74.0f);
-            }
-            if (b == 1) {
-                return bm.M(40.0f);
-            }
-            return bm.M(180.0f);
-        }
-        return bm.M(42.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return bm.M(100.0f);
-            }
-            if (b == 2) {
-                return bm.M(74.0f);
-            }
-            if (b == 1) {
-                return bm.M(40.0f);
-            }
-            return bm.M(120.0f);
-        }
-        return bm.M(42.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
+        TLMethod_messages_uploadMedia tLMethod_messages_uploadMedia = new TLMethod_messages_uploadMedia();
+        tLMethod_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
+        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+        tLMethod_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+        tL_inputMediaUploadedDocument.file = inputFile;
+        tL_inputMediaUploadedDocument.mime_type = this.d;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_uploadMedia, new wpa(this, runnable), 2);
     }
 }

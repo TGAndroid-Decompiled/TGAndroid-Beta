@@ -1,24 +1,16 @@
 package defpackage;
-public final class w94 {
-    public final f77 a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
 
-    public w94(f77 f77Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = f77Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
+import java.util.Map;
+public final class w94 extends c16 {
+    public static final w94 h = new c16(er9.h, 0);
+
+    @Override
+    public final Map a() {
+        return this.e;
+    }
+
+    @Override
+    public final f16 m() {
+        return this.e;
     }
 }

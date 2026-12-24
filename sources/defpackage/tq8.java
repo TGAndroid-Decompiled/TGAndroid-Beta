@@ -1,44 +1,103 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class tq8 implements Handler.Callback {
-    public final ue3 a;
-    public final d65 b;
-    public p83 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = spc.q(this);
-    public final qs c = new qs((byte) 1);
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+public final class tq8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public tq8(p83 p83Var, d65 d65Var, ue3 ue3Var) {
-        this.f = p83Var;
-        this.b = d65Var;
-        this.a = ue3Var;
+    public tq8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            rq8 rq8Var = (rq8) message.obj;
-            long j = rq8Var.a;
-            long j2 = rq8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                CropAreaView cropAreaView = photoViewer.G1.b.a;
+                float V1 = cn.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
+                float V12 = cn.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
+                float V13 = cn.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
+                cropAreaView.r0 = 0.0f;
+                cropAreaView.s0 = V1;
+                cropAreaView.t0 = V12;
+                cropAreaView.u0 = V13;
+                cropAreaView.invalidate();
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.E2();
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 6:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                ft8 ft8Var = photoViewer.P1;
+                if (ft8Var != null) {
+                    ft8Var.H0.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                Drawable[] drawableArr8 = PhotoViewer.i9;
+                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 8:
+                Drawable[] drawableArr9 = PhotoViewer.i9;
+                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 9:
+                Drawable[] drawableArr10 = PhotoViewer.i9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.b6 = floatValue;
+                ft8 ft8Var2 = photoViewer.P1;
+                if (ft8Var2 != null && Math.abs(floatValue - ft8Var2.C1) > 0.1f) {
+                    ft8Var2.C1 = floatValue;
+                    ft8Var2.r0(ft8Var2.m0, ft8Var2.n0, ft8Var2.o0, ft8Var2.r0, ft8Var2.s0);
+                }
+                photoViewer.i0.invalidate();
+                return;
+            case 10:
+                Drawable[] drawableArr11 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.I0();
+                return;
+            case 11:
+                Drawable[] drawableArr12 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 12:
+                Drawable[] drawableArr13 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 13:
+                Drawable[] drawableArr14 = PhotoViewer.i9;
+                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
+                return;
+            default:
+                Drawable[] drawableArr15 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
         }
-        return true;
     }
 }

@@ -1,13 +1,14 @@
 package defpackage;
-public enum vn9 {
-    b(2131745728, "BY_PRICE"),
-    c(2131749630, "BY_PRICE_DESC"),
-    d(2131745732, "BY_DATE"),
-    e(2131745730, "BY_NUMBER");
-    
-    public final int a;
+public final class vn9 {
+    public final r97 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    vn9(int i, String str) {
-        this.a = r2;
+    public vn9(r97 r97Var, int i, int i2, boolean z) {
+        this.a = r97Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 }

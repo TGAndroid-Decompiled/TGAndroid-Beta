@@ -1,76 +1,79 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class od8 implements cqc {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.tl.TL_stories;
+public final class od8 extends yx1 {
+    public final dyc ie;
+    public final xd8 je;
 
-    public od8(oe8 oe8Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, md8 md8Var) {
-        this.e = oe8Var;
-        this.b = jkVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = md8Var;
+    public od8(xd8 xd8Var, dyc dycVar) {
+        super(null);
+        this.je = xd8Var;
+        this.ie = dycVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                ((oe8) obj5).H0((jk) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (md8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                return;
-            case 1:
-                go9 go9Var = (go9) obj5;
-                jk jkVar = (jk) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((de) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    r5b r5bVar = new r5b(jkVar, tL_payments_paymentFormStarGift);
-                    Context context = go9Var.getContext();
-                    k0c k0cVar = go9Var.H0;
-                    int i = go9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String m = j47.m(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new t5b(context, k0cVar, tL_starGiftUnique, r5bVar, i, j, m, true, new f05(go9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    return;
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 != -1 && j2 != -2) {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
+            } else {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
                 }
-                return;
-            default:
-                long longValue = ((Long) obj3).longValue();
-                long j2 = this.d;
-                ((o6b) obj5).i1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (r11) obj, (e35) obj2);
-                return;
+                Utilities.e.b(new d28(messageMedia, tL_mediaAreaGeoPoint3, (byte) 17));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
+            }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+        } else {
+            return;
         }
+        this.ie.a(messageMedia, tL_mediaAreaGeoPoint2);
     }
 
-    public od8(go9 go9Var, de deVar, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = go9Var;
-        this.f = deVar;
-        this.b = jkVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
+    @Override
+    public final boolean c8() {
+        return false;
     }
 
-    public od8(o6b o6bVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, e35 e35Var) {
-        this.e = o6bVar;
-        this.d = j;
-        this.b = stargiftdepositpayload;
-        this.c = l;
-        this.f = e35Var;
+    @Override
+    public final Activity getParentActivity() {
+        return cn.X(this.je.getContext());
+    }
+
+    @Override
+    public final h8c getResourceProvider() {
+        return this.je.m1;
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.User j() {
+        return hwc.h(this.currentAccount).f();
     }
 }

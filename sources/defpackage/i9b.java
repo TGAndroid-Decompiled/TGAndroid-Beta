@@ -1,84 +1,103 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class i9b implements Runnable {
-    public final byte a;
-    public final ry0[] b;
-    public final long c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class i9b extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public i9b(ry0[] ry0VarArr, long j, byte b) {
-        this.a = b;
-        this.b = ry0VarArr;
-        this.c = j;
+    public i9b() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        int lineStart;
+        int lineEnd;
+        Layout layout2 = layout;
+        if (layout2 != null && (text = layout2.getText()) != null && (text instanceof Spanned)) {
+            Spanned spanned = (Spanned) text;
+            i9b[] i9bVarArr = (i9b[]) spanned.getSpans(0, spanned.length(), i9b.class);
+            if (i9bVarArr != null && i9bVarArr.length != 0) {
+                int i = 0;
+                while (i < i9bVarArr.length) {
+                    i9b i9bVar = i9bVarArr[i];
+                    int spanStart = spanned.getSpanStart(i9bVar);
+                    int spanEnd = spanned.getSpanEnd(i9bVar);
+                    int lineForOffset = layout2.getLineForOffset(spanStart);
+                    int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+                    int i2 = lineForOffset;
+                    while (i2 <= lineForOffset2) {
+                        float lineBottom = layout2.getLineBottom(i2) - cn.M(1.0f);
+                        if (i2 == lineForOffset) {
+                            lineStart = spanStart;
+                        } else {
+                            lineStart = layout2.getLineStart(i2);
+                        }
+                        float primaryHorizontal = layout2.getPrimaryHorizontal(lineStart);
+                        if (i2 == lineForOffset2) {
+                            lineEnd = spanEnd;
+                        } else {
+                            lineEnd = layout2.getLineEnd(i2) - 1;
+                        }
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(lineEnd);
+                        i9bVar.getClass();
+                        float M = cn.M(1.33f);
+                        float M2 = cn.M(10.0f);
+                        float M3 = cn.M(2.0f);
+                        Paint paint = i9bVar.a;
+                        Spanned spanned2 = spanned;
+                        i9b[] i9bVarArr2 = i9bVarArr;
+                        int i3 = i;
+                        paint.setColor(l8c.v0(null, l8c.xi, false));
+                        paint.setStrokeWidth(M);
+                        i9bVar.b.rewind();
+                        i9bVar.b.moveTo(primaryHorizontal, lineBottom);
+                        float f = primaryHorizontal;
+                        while (f < primaryHorizontal2) {
+                            i9bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                            f += M2;
+                            i9bVar.b.quadTo(yz6.b(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                            spanStart = spanStart;
+                            spanEnd = spanEnd;
+                        }
+                        int i4 = spanStart;
+                        int i5 = spanEnd;
+                        if (f > primaryHorizontal2) {
+                            canvas.save();
+                            float f2 = M / 2.0f;
+                            canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                            canvas.drawPath(i9bVar.b, paint);
+                            canvas.restore();
+                        } else {
+                            canvas.drawPath(i9bVar.b, paint);
+                        }
+                        i2++;
+                        layout2 = layout;
+                        spanned = spanned2;
+                        i9bVarArr = i9bVarArr2;
+                        i = i3;
+                        spanStart = i4;
+                        spanEnd = i5;
+                    }
+                    i++;
+                    layout2 = layout;
+                }
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ry0[] ry0VarArr = this.b;
-        switch (b) {
-            case 0:
-                ry0VarArr[0].dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(zv1.fa(j));
-                    return;
-                }
-                return;
-            case 1:
-                ry0VarArr[0].dismiss();
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new fc(j));
-                    return;
-                }
-                return;
-            case 2:
-                ry0VarArr[0].dismiss();
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    T3.presentFragment(ProfileActivity.d3(j));
-                    return;
-                }
-                return;
-            case 3:
-                ry0VarArr[0].dismiss();
-                e T4 = LaunchActivity.T();
-                if (T4 != null) {
-                    T4.presentFragment(ProfileActivity.d3(j));
-                    return;
-                }
-                return;
-            case 4:
-                ry0VarArr[0].dismiss();
-                e T5 = LaunchActivity.T();
-                if (T5 != null) {
-                    T5.presentFragment(ProfileActivity.d3(j));
-                    return;
-                }
-                return;
-            case 5:
-                ry0VarArr[0].dismiss();
-                e T6 = LaunchActivity.T();
-                if (T6 != null) {
-                    T6.presentFragment(zv1.fa(j));
-                    return;
-                }
-                return;
-            default:
-                ry0 ry0Var = ry0VarArr[0];
-                if (ry0Var != null) {
-                    ry0Var.dismiss();
-                }
-                e T7 = LaunchActivity.T();
-                if (T7 != null) {
-                    T7.presentFragment(zv1.fa(j));
-                    return;
-                }
-                return;
-        }
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

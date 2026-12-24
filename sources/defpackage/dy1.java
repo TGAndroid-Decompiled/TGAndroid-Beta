@@ -1,55 +1,132 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class dy1 extends ImageView {
-    public float a;
-    public final ChatActivityEnterView b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class dy1 extends FrameLayout implements e8c {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public ds0 n;
 
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context) {
+    public dy1(Context context) {
         super(context);
-        this.b = chatActivityEnterView;
+        this.a = new Path();
+        this.c = l8c.v0(null, l8c.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(cn.o());
+        addView(textView, mgf.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(cn.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, mgf.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = l8c.zi;
+        Drawable d0 = l8c.d0(l8c.v0(null, i, false), 2, -1);
+        j9c M = n9c.M(i);
+        view.setBackground(d0);
+        n9c.j(view, d0, null, M, null);
+        addView(view, mgf.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final float getTranslationX() {
-        return this.a;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.Of));
+        hashSet.add(Integer.valueOf(l8c.xi));
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        float f2;
-        float alpha;
-        this.a = f;
-        float f3 = -44.0f;
-        float M = bm.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f4 = M + chatActivityEnterView.E + chatActivityEnterView.y;
-        wx1 wx1Var = chatActivityEnterView.z2;
-        float f5 = 0.0f;
-        if (wx1Var != null && wx1Var.getVisibility() == 0) {
-            f2 = -44.0f;
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - cn.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - cn.M(4.0f), getHeight()) * this.b;
+        float M = cn.M(16.0f) + max;
+        RectF rectF = cn.P;
+        rectF.set(cn.M(14.0f) - max, (cn.M(4.0f) + height) - max, cn.M(6.0f) + this.f + max, (getHeight() - cn.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(cn.M(10.0f), height);
+        ds0 ds0Var = this.n;
+        if (ds0Var != null) {
+            ds0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
+        }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-cn.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
         } else {
-            f2 = 0.0f;
+            i3 = 0;
         }
-        float M2 = bm.M(f2);
-        wx1 wx1Var2 = chatActivityEnterView.z2;
-        if (wx1Var2 == null) {
-            alpha = 0.0f;
-        } else {
-            alpha = wx1Var2.getAlpha();
+        if (i3 > 0) {
+            size = Math.min(size, i3);
         }
-        float f6 = (M2 * alpha) + f4;
-        wx1 wx1Var3 = chatActivityEnterView.m2;
-        if (wx1Var3 == null || wx1Var3.getVisibility() != 0) {
-            f3 = 0.0f;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(ds0 ds0Var) {
+        this.n = ds0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = or2.f(f, l8c.v0(null, l8c.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
         }
-        float M3 = bm.M(f3);
-        wx1 wx1Var4 = chatActivityEnterView.m2;
-        if (wx1Var4 != null) {
-            f5 = wx1Var4.getAlpha();
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = l8c.v0(null, l8c.xi, false);
+            }
+            if (this.e != 0) {
+                this.e = or2.f(this.b, l8c.v0(null, l8c.Of, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        super.setTranslationX((M3 * f5) + f6);
     }
 }

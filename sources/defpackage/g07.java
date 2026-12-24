@@ -1,19 +1,22 @@
 package defpackage;
+public abstract class g07 extends hm2 {
+    public final long s;
 
-import android.net.Uri;
-import java.util.UUID;
-public final class g07 {
-    public UUID a;
-    public Uri b;
-    public boolean d;
-    public boolean f;
-    public lv5 g;
-    public byte[] h;
-    public pv5 c = lk9.h;
-    public boolean e = true;
+    public g07(mc3 mc3Var, sc3 sc3Var, ix4 ix4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(mc3Var, sc3Var, 1, ix4Var, i, obj, j, j2, str);
+        ix4Var.getClass();
+        this.s = j3;
+    }
 
-    public g07() {
-        jv5 jv5Var = lv5.b;
-        this.g = gk9.e;
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
+        }
+        return j + 1;
+    }
+
+    public boolean c() {
+        throw null;
     }
 }

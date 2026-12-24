@@ -1,20 +1,24 @@
 package defpackage;
-public final class mu6 {
-    public static final mu6 i = new mu6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final ir d = new ir();
-    public long h = -9223372036854775807L;
+public final class mu6 implements Runnable {
+    public final byte a;
+    public final lq3 b;
 
-    public mu6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
+    public mu6(lq3 lq3Var, byte b) {
+        this.a = b;
+        this.b = lq3Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        lq3 lq3Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new mu6(lq3Var, (byte) 1));
+                return;
+            default:
+                lq3Var.a("CANCELLED");
+                return;
+        }
     }
 }

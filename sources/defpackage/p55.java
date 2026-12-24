@@ -1,6 +1,16 @@
 package defpackage;
 
 import android.graphics.Canvas;
-public interface p55 {
-    void f(float f, float f2, float f3, float f4, Canvas canvas);
+import android.graphics.RenderNode;
+public final class p55 {
+    public final RenderNode a = ay1.o();
+
+    public final Canvas a(int i, int i2) {
+        this.a.setPosition(0, 0, i, i2);
+        return this.a.beginRecording(i, i2);
+    }
+
+    public final void b() {
+        this.a.endRecording();
+    }
 }

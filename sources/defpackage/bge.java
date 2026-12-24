@@ -1,17 +1,13 @@
 package defpackage;
-public final class bge implements m08 {
-    public static final bge a = new Object();
+public final class bge {
+    public final bme a;
+    public final sc4 b;
+    public final nwf c;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public bge(bme bmeVar, sc4 sc4Var) {
+        nwf c = zxf.c();
+        this.a = bmeVar;
+        this.b = sc4Var;
+        this.c = c;
     }
 }

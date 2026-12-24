@@ -1,21 +1,4 @@
 package defpackage;
 public abstract class pj9 {
-    public static final qj9 a;
-
-    static {
-        ?? r0 = 0;
-        try {
-            r0 = (qj9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (r0 == 0) {
-            r0 = new Object();
-        }
-        a = r0;
-    }
-
-    public static uk2 a(Class cls) {
-        a.getClass();
-        return new uk2(cls);
-    }
+    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
 }

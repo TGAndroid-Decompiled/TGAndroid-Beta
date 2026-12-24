@@ -1,82 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class ys5 extends Drawable {
-    public byte[] a;
-    public final Paint b = new Paint();
-    public final int[] c = {-1, -2758925, -13805707, -13657655};
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+public final class ys5 {
+    public static final ys5 d;
+    public static final ys5 e;
+    public static final ys5 f;
+    public static final ys5 h;
+    public static final ys5 n;
+    public static final ys5 r;
+    public static final ys5 s;
+    public static final ys5 w;
+    public static final ys5 x;
+    public static final ys5[] y;
+    public final String a;
+    public final byte b;
+    public final float c;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte[] bArr = this.a;
-        if (bArr != null) {
-            int length = bArr.length;
-            int[] iArr = this.c;
-            Paint paint = this.b;
-            if (length == 16) {
-                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
-                float f = 8.0f * floor;
-                float B = xu2.B(getBounds().width(), f, 2.0f, 0.0f);
-                float B2 = xu2.B(getBounds().height(), f, 2.0f, 0.0f);
-                int i = 0;
-                for (int i2 = 0; i2 < 8; i2++) {
-                    int i3 = 0;
-                    while (i3 < 8) {
-                        int i4 = i + 2;
-                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
-                        float f2 = (i3 * floor) + B;
-                        float f3 = i2 * floor;
-                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
-                        i3++;
-                        i = i4;
-                    }
+    static {
+        ys5 ys5Var = new ys5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
+        d = ys5Var;
+        ys5 ys5Var2 = new ys5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
+        e = ys5Var2;
+        ys5 ys5Var3 = new ys5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
+        f = ys5Var3;
+        ys5 ys5Var4 = new ys5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
+        h = ys5Var4;
+        ys5 ys5Var5 = new ys5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
+        n = ys5Var5;
+        ys5 ys5Var6 = new ys5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
+        r = ys5Var6;
+        ys5 ys5Var7 = new ys5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
+        s = ys5Var7;
+        ys5 ys5Var8 = new ys5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
+        w = ys5Var8;
+        ys5 ys5Var9 = new ys5();
+        x = ys5Var9;
+        y = new ys5[]{ys5Var, ys5Var2, ys5Var3, ys5Var4, ys5Var5, ys5Var6, ys5Var7, ys5Var8, ys5Var9};
+    }
+
+    public ys5() {
+        this.a = "hints_controller_" + this;
+        this.b = (byte) 3;
+        this.c = 1.0f;
+    }
+
+    public static ys5 valueOf(String str) {
+        return (ys5) Enum.valueOf(ys5.class, str);
+    }
+
+    public static ys5[] values() {
+        return (ys5[]) y.clone();
+    }
+
+    public final void a() {
+        pq7.f1().edit().putInt(this.a, this.b).apply();
+    }
+
+    public final void b() {
+        SharedPreferences f1 = pq7.f1();
+        String str = this.a;
+        pq7.f1().edit().putInt(str, f1.getInt(str, 0) + 1).apply();
+    }
+
+    public final boolean c() {
+        if (pq7.f1().getInt(this.a, 0) < this.b) {
+            float f2 = this.c;
+            if (f2 < 1.0f) {
+                if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
+                    return true;
                 }
-                return;
-            }
-            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
-            float f4 = 12.0f * floor2;
-            float B3 = xu2.B(getBounds().width(), f4, 2.0f, 0.0f);
-            float B4 = xu2.B(getBounds().height(), f4, 2.0f, 0.0f);
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < 12) {
-                int i7 = i5;
-                for (int i8 = 0; i8 < 12; i8++) {
-                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
-                    float f5 = (i8 * floor2) + B3;
-                    float f6 = i6 * floor2;
-                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
-                    i7 += 2;
-                }
-                i6++;
-                i5 = i7;
+            } else {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public ys5(String str, int i, String str2, int i2, float f2) {
+        this.a = str2;
+        this.b = i2;
+        this.c = f2;
     }
 }

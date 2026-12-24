@@ -1,40 +1,17 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public interface uza {
-    void a(int i, ByteBuffer byteBuffer);
+import android.content.Context;
+public final class uza extends omb {
+    public final a2b O;
 
-    void b(int i, ByteBuffer byteBuffer);
+    public uza(a2b a2bVar, Context context, sza szaVar, h8c h8cVar) {
+        super(context, szaVar, 1, h8cVar);
+        this.O = a2bVar;
+    }
 
-    void c(int i, int i2);
-
-    void d(int i, int i2);
-
-    int e(int i, int i2, int i3);
-
-    void f();
-
-    void flush();
-
-    Object g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override
+    public final void a() {
+        invalidate();
+        this.O.Q0();
+    }
 }

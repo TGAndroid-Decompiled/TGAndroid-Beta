@@ -1,40 +1,40 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-public final class b31 implements e31 {
-    public long a;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class b31 implements VideoSink {
+    public final byte a;
+    public final Object b;
 
-    public b31(fc7 fc7Var) {
-        this.a = fc7.E0(fc7Var.k);
-        fc7Var.i1();
+    public b31(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean a(hq6 hq6Var) {
-        if (hq6Var.b == this.a && zp5.c(hq6Var)) {
-            return true;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                c31 c31Var = (c31) obj;
+                VideoSink incomingVideoSink = c31Var.v.a.getIncomingVideoSink(c31Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
+                }
+                return;
+            case 1:
+                Iterator it = ((t9a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void e(f31 f31Var, p21 p21Var, ys0 ys0Var, j62 j62Var) {
-        f31Var.setInOutOffset(f31Var.getMeasuredHeight());
-        j62Var.accept(Float.valueOf(f31Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f31Var, f31.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(fw3.d);
-        ofFloat.addListener(new v5((Runnable) p21Var, (Runnable) ys0Var, (byte) 6));
-        ofFloat.addUpdateListener(new fl(j62Var, f31Var, (byte) 5));
-        ofFloat.start();
-    }
-
-    @Override
-    public final void m(f31 f31Var, p21 p21Var, q21 q21Var, dx dxVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f31Var, f31.IN_OUT_OFFSET_Y2, f31Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(fw3.c);
-        ofFloat.addListener(new v5((Runnable) p21Var, (Runnable) q21Var, (byte) 7));
-        ofFloat.addUpdateListener(new fl(dxVar, f31Var, (byte) 4));
-        ofFloat.start();
     }
 }

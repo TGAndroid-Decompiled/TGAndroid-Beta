@@ -1,32 +1,40 @@
 package defpackage;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 public abstract class def {
-    public static HashMap a(je1 je1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", eef.e((String) je1Var.a));
-        hashMap2.put("cvc", eef.e((String) je1Var.b));
-        hashMap2.put("exp_month", (Integer) je1Var.m);
-        hashMap2.put("exp_year", (Integer) je1Var.n);
-        hashMap2.put("name", eef.e((String) je1Var.c));
-        hashMap2.put("currency", eef.e((String) je1Var.l));
-        hashMap2.put("address_line1", eef.e((String) je1Var.d));
-        hashMap2.put("address_line2", eef.e((String) je1Var.e));
-        hashMap2.put("address_city", eef.e((String) je1Var.f));
-        hashMap2.put("address_zip", eef.e((String) je1Var.h));
-        hashMap2.put("address_state", eef.e((String) je1Var.g));
-        hashMap2.put("address_country", eef.e((String) je1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static void a(a5c a5cVar, a5c a5cVar2, int i) {
+        if (a5cVar != null && a5cVar2 != null && a5cVar != a5cVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(a5cVar.g);
+            lw6 lw6Var = (lw6) a5cVar2.f;
+            for (lw6 lw6Var2 = (lw6) a5cVar.f; lw6Var2 != lw6Var; lw6Var2 = (lw6) lw6Var2.f) {
+                sb.append(((a5c) lw6Var2).g);
+                lw6Var2.g();
             }
+            a5cVar.g = sb.toString();
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+    }
+
+    public static void b(lw6 lw6Var, lw6 lw6Var2) {
+        a5c a5cVar = null;
+        a5c a5cVar2 = null;
+        int i = 0;
+        while (lw6Var != null) {
+            if (lw6Var instanceof a5c) {
+                a5cVar2 = (a5c) lw6Var;
+                if (a5cVar == null) {
+                    a5cVar = a5cVar2;
+                }
+                i = a5cVar2.g.length() + i;
+            } else {
+                a(a5cVar, a5cVar2, i);
+                a5cVar = null;
+                a5cVar2 = null;
+                i = 0;
+            }
+            if (lw6Var == lw6Var2) {
+                break;
+            }
+            lw6Var = (lw6) lw6Var.f;
+        }
+        a(a5cVar, a5cVar2, i);
     }
 }

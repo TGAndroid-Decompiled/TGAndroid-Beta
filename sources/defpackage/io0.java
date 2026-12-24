@@ -1,610 +1,551 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Bundle;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
-public final class io0 extends gwc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.HashSet;
+public class io0 extends aa5 implements e8c {
+    private static Path l0 = new Path();
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public float L;
+    public float N;
+    public int O;
+    public int P;
+    public xa5 S;
+    public xa5 T;
+    public boolean U;
+    public final ho0 V;
+    public co0 W;
+    public boolean X;
+    public float Y;
+    public float Z;
+    public float a0;
+    public boolean b0;
+    public int c0;
+    public yhe d0;
+    public boolean e0;
+    public final cb5 f;
+    public cb5 f0;
+    public boolean g0;
+    public final cb5 h;
+    public final fo0 h0;
+    public do0 i0;
+    public eo0 j0;
+    public go0 k0;
+    public final cb5 n;
+    public cb5 r;
+    public ao0 w;
+    public int x;
+    public int y;
+    public boolean s = true;
+    public float M = -1.0f;
+    public int Q = n9c.b;
+    public final ab5 R = new ab5();
 
-    public io0(occ occVar) {
-        this.a = (byte) 9;
-        this.c = occVar;
-        ArrayList arrayList = new ArrayList();
-        this.b = arrayList;
-        arrayList.add(new mcc(0));
-        mcc mccVar = new mcc(2);
-        mccVar.b = (byte) 0;
-        arrayList.add(mccVar);
-        mcc mccVar2 = new mcc(2);
-        mccVar2.b = (byte) 1;
-        arrayList.add(mccVar2);
-        mcc mccVar3 = new mcc(2);
-        mccVar3.b = (byte) 2;
-        arrayList.add(mccVar3);
-        mcc mccVar4 = new mcc(2);
-        mccVar4.b = (byte) 3;
-        arrayList.add(mccVar4);
-        mcc mccVar5 = new mcc(2);
-        mccVar5.b = (byte) 4;
-        arrayList.add(mccVar5);
+    public io0(cb5 cb5Var, cb5 cb5Var2, cb5 cb5Var3) {
+        ho0 ho0Var = new ho0();
+        this.V = ho0Var;
+        this.a0 = 1.0f;
+        this.c0 = ka5.I;
+        this.e0 = true;
+        this.h0 = new fo0(this);
+        this.f = cb5Var;
+        this.h = cb5Var2;
+        this.n = cb5Var3;
+        bb5 bb5Var = this.b;
+        if (!bb5Var.a) {
+            cb5Var = cb5Var3;
+        } else if (!this.b0 || !bb5Var.b || Build.VERSION.SDK_INT < 33) {
+            cb5Var = cb5Var2;
+        }
+        this.r = cb5Var;
+        ho0Var.i = cn.O(1.0f);
+        ho0Var.j = cn.O(0.6666667f);
+        this.Y = cn.O(1.0f);
+        this.Z = cn.O(0.33333334f);
+    }
+
+    public static void l(Outline outline, Rect rect, float[] fArr) {
+        if (ylf.a(fArr)) {
+            outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
+            return;
+        }
+        Path path = l0;
+        if (path == null) {
+            l0 = new Path();
+        } else {
+            path.rewind();
+        }
+        l0.addRoundRect(rect.left, rect.top, rect.right, rect.bottom, fArr, Path.Direction.CW);
+        outline.setConvexPath(l0);
+    }
+
+    public static cb5 w(cb5 cb5Var) {
+        while (cb5Var instanceof mb5) {
+            cb5Var = ((mb5) cb5Var).a;
+        }
+        return cb5Var;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        lhb lhbVar;
-        o35 o35Var;
-        e eVar;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return;
-            case 1:
-                ls0 ls0Var = (ls0) view;
-                lra lraVar = (lra) obj;
-                if (i == 0) {
-                    lhbVar = lraVar.e;
-                } else {
-                    lhbVar = (lhb) lraVar.f.get(i - 1);
+    public final void a() {
+        yhe p = p();
+        go0 go0Var = this.k0;
+        if (p == go0Var && go0Var != null) {
+            go0Var.e();
+        }
+    }
+
+    @Override
+    public final void b(Rect rect) {
+        rect.set(this.V.m);
+    }
+
+    @Override
+    public final int c() {
+        return this.O;
+    }
+
+    @Override
+    public final int d() {
+        return this.P;
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        cb5 cb5Var;
+        int i = n9c.b;
+        if (this.Q != i) {
+            this.Q = i;
+            try {
+                updateColors();
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
+        }
+        int i2 = ka5.I;
+        if (this.c0 != i2) {
+            this.c0 = i2;
+            bb5 f = ka5.f();
+            if (!Objects.equals(this.b, f)) {
+                this.b = f;
+                g(f);
+            }
+        }
+        ho0 ho0Var = this.V;
+        if (!ho0Var.m.isEmpty()) {
+            yhe p = p();
+            cb5 cb5Var2 = this.r;
+            if (p == this.k0 && !canvas.isHardwareAccelerated()) {
+                cb5 w = w(w(this.r));
+                if (Build.VERSION.SDK_INT >= 29 && (w instanceof lb5) && (cb5Var = ((lb5) w).a) != null) {
+                    w = w(cb5Var);
                 }
-                lhbVar.H(null);
-                ls0Var.setList(lhbVar);
-                ls0Var.setVisibleHeight(lraVar.w);
-                return;
-            case 2:
-                if (view instanceof iw1) {
-                    ((iw1) view).a.wd(((zv1) obj).K3);
-                }
-                WeakHashMap weakHashMap = cvc.a;
-                suc.c(view);
-                return;
-            case 3:
-                su7 su7Var = (su7) obj;
-                ou7[] ou7VarArr = su7Var.b;
-                ou7VarArr[i].h.g3.O(false);
-                ou7 ou7Var = ou7VarArr[i];
-                if (!ou7Var.u) {
-                    boolean z = ou7Var.E;
-                    if (!z) {
-                        if ((i == 0 || i == 1) && !ou7Var.D && !z && !su7Var.h) {
-                            ou7Var.D = true;
-                            en7 messagesStorage = su7Var.getMessagesStorage();
-                            messagesStorage.a.b(new ga5(messagesStorage, i, new r71(su7Var, ou7Var, i, (byte) 3), (byte) 17));
+                cb5Var2 = w;
+                p = k(cb5Var2);
+            }
+            p.b(canvas, cb5Var2);
+            float f2 = this.c / 255.0f;
+            Rect rect = ho0Var.m;
+            boolean e2 = ho0Var.e();
+            ab5 ab5Var = this.R;
+            if (e2) {
+                Path path = ho0Var.k;
+                long j = ho0Var.x;
+                float f3 = rect.left;
+                float f4 = rect.top;
+                float f5 = rect.right;
+                float f6 = rect.bottom;
+                xa5 n = n();
+                ab5Var.getClass();
+                float f7 = f6 - f4;
+                if (f5 - f3 >= 1.0f && f7 >= 1.0f && f2 > 0.0f) {
+                    if (n.a()) {
+                        ab5Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+                    }
+                    if (n.a > 0.05f) {
+                        int i3 = n.b;
+                        if ((i3 >>> 24) != 0) {
+                            ab5Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
                         }
-                    } else {
-                        su7Var.r1(i, false);
                     }
-                }
-                su7Var.c2(i, false);
-                return;
-            case 4:
-                return;
-            case 5:
-                ((lm9) view).a(i2);
-                return;
-            case 6:
-                ul3 ul3Var = (ul3) obj;
-                ul3Var.P(view, i, ul3Var.N0, true);
-                return;
-            case 7:
-                o6b o6bVar = (o6b) obj;
-                if (i2 == 0) {
-                    o6bVar.s2(false);
-                    o35Var = o6bVar.T1;
-                    if (o35Var == null) {
+                    if (n.c > 0.05f) {
+                        int i4 = n.d;
+                        if ((i4 >>> 24) != 0) {
+                            ab5Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+                        }
+                    }
+                    if (n.k > 0.05f) {
+                        int i5 = n.l;
+                        if ((i5 >>> 24) != 0) {
+                            ab5Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+                            return;
+                        }
                         return;
                     }
-                } else if (i2 == 2) {
-                    o6bVar.s2(true);
-                    o35Var = o6bVar.U1;
-                    if (o35Var == null) {
-                        return;
-                    }
-                } else {
                     return;
                 }
-                a5b a5bVar = o35Var.P1;
-                FrameLayout frameLayout = (FrameLayout) view;
-                frameLayout.removeAllViews();
-                bm.F2(a5bVar);
-                frameLayout.addView(a5bVar);
                 return;
-            case 8:
-                return;
-            case 9:
-                occ occVar = (occ) obj;
-                occVar.M(view, i, occVar.e0, true);
-                return;
-            case 10:
-                bwc bwcVar = (bwc) obj;
-                SparseArray sparseArray = bwcVar.a;
-                zvc zvcVar = (zvc) sparseArray.get(i);
-                if (zvcVar != null) {
-                    eVar = zvcVar.a;
-                } else {
-                    e a0 = bwcVar.a0(i);
-                    zvc zvcVar2 = new zvc(a0);
-                    sparseArray.put(i, zvcVar2);
-                    eVar = a0;
-                    zvcVar = zvcVar2;
-                }
-                if (!zvcVar.b) {
-                    eVar.onFragmentCreate();
-                    zvcVar.b = true;
-                }
-                eVar.setParentLayout(bwcVar.getParentLayout());
-                eVar.setSimpleMenuOverlayHost(bwcVar);
-                if (eVar.getFragmentView() == null) {
-                    eVar.performCreateView((Context) this.b);
-                    eVar.setTitleOverlayText(bwcVar.n, bwcVar.r, bwcVar.s);
-                }
-                FrameLayout frameLayout2 = (FrameLayout) view;
-                frameLayout2.removeAllViews();
-                View fragmentView = eVar.getFragmentView();
-                bm.F2(fragmentView);
-                if (!eVar.hasOwnBackground() && fragmentView.getBackground() == null) {
-                    r1c.h(p0c.X5, null, fragmentView);
-                }
-                frameLayout2.addView(fragmentView, o6f.c(-1.0f, -1));
-                if (eVar.getActionBar() != null && eVar.getActionBar().L) {
-                    bm.F2(eVar.getActionBar());
-                    frameLayout2.addView(eVar.getActionBar());
-                }
-                WeakHashMap weakHashMap2 = cvc.a;
-                suc.c(frameLayout2);
-                bwcVar.checkSystemBarColors();
-                bwcVar.Z();
-                return;
-            default:
-                s4d.h1((pmc) view, false);
-                return;
-        }
-    }
-
-    @Override
-    public final View d(int i) {
-        a5b a5bVar;
-        vk4 vk4Var;
-        int i2;
-        int i3;
-        int i4;
-        k0c k0cVar;
-        int i5;
-        x45 x45Var;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    return ((hp0) obj2).b;
-                }
-                return ((pda) obj).b;
-            case 1:
-                return new ls0((lra) obj, (Context) obj2);
-            case 2:
-                Context context = (Context) obj2;
-                zv1 zv1Var = (zv1) obj;
-                if (i == 0) {
-                    return new lv1(zv1Var, context);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putInt("chatMode", 7);
-                bundle.putInt("searchType", i);
-                bundle.putString("searchHashtag", zv1Var.K3);
-                ls1 ls1Var = new ls1(context, zv1Var.getParentLayout(), bundle, (byte) 0);
-                ls1Var.h = false;
-                hw1 hw1Var = ls1Var.a;
-                hw1Var.O.a = zv1Var.O;
-                hw1Var.Ga = zv1Var.Ia;
-                hw1Var.Ha = zv1Var;
-                hw1Var.r9 = new vx9(this, (byte) 19);
-                return ls1Var;
-            case 3:
-                su7 su7Var = (su7) obj;
-                ou7 ou7Var = su7Var.b[i];
-                Context context2 = (Context) obj2;
-                ou7Var.h = su7Var.B0(context2, i);
-                ou7Var.i = null;
-                hu7 hu7Var = new hu7(this, (Context) obj2, ou7Var.h, su7.a0(su7Var), new cm7(this, i, (byte) 2), i);
-                ou7Var.j = hu7Var;
-                sm0 sm0Var = su7Var.getBaseSimpleGlass().c;
-                vm0 s = v7e.s(su7.b0(su7Var));
-                View view = hu7Var.d;
-                view.setElevation(0.0f);
-                qm0 c = sm0Var.c(view, null, false);
-                c.q(s);
-                c.s(bm.M(20.0f));
-                view.setBackground(c);
-                view.setClipToOutline(false);
-                hu7Var.setClipChildren(false);
-                hu7Var.setClipToPadding(false);
-                su7Var.C0(context2, i);
-                ou7Var.j.addView(ou7Var.k, o6f.e(-2, 60, 49));
-                su7Var.d2(i);
-                return ou7Var.j;
-            case 4:
-                FrameLayout frameLayout = new FrameLayout((Activity) obj2);
-                frameLayout.setOnClickListener(new v17(this, (byte) 27));
-                return frameLayout;
-            case 5:
-                return new lm9((mm9) obj, (Context) obj2);
-            case 6:
-                ul3 ul3Var = (ul3) obj;
-                om3 om3Var = ul3Var.M0;
-                if (i == 1) {
-                    return ul3Var.a0;
-                }
-                if (i == 3) {
-                    return ul3Var.i0;
-                }
-                if (i == 4) {
-                    return ul3Var.n0;
-                }
-                if (i == 5) {
-                    return ul3Var.u0;
-                }
-                if (i == 2) {
-                    w6a w6aVar = new w6a(ul3Var.K0, om3Var);
-                    ul3Var.J0 = w6aVar;
-                    w6aVar.b(ul3Var.W0, ul3Var.X0, false);
-                    ul3Var.J0.b.setClipToPadding(false);
-                    ul3Var.J0.b.l(new g8a(this, (byte) 0));
-                    ul3Var.J0.b.J0(new gx9(ul3Var, (byte) 14));
-                    ul3Var.J0.setUiCallback(ul3Var);
-                    return ul3Var.J0;
-                } else if (i == 6) {
-                    return ul3Var.s0;
-                } else {
-                    vk4 vk4Var2 = new vk4(om3Var);
-                    vk4Var2.setChatPreviewDelegate(ul3Var.S0);
-                    vk4Var2.setUiCallback(ul3Var);
-                    vk4Var2.j(ul3Var.W0, ul3Var.X0, false);
-                    sm0 sm0Var2 = ul3Var.Z0;
-                    if (sm0Var2 != null) {
-                        vk4Var2.setBlurredBackgroundDrawableFactory(sm0Var2);
-                    }
-                    cv cvVar = vk4Var2.b;
-                    cvVar.setClipToPadding(false);
-                    cvVar.l(new g8a(this, (byte) 1));
-                    cvVar.J0(new gx9(ul3Var, (byte) 14));
-                    return vk4Var2;
-                }
-            case 7:
-                o6b o6bVar = (o6b) obj;
-                if (i == 0) {
-                    o6bVar.s2(false);
-                    o35 o35Var = o6bVar.T1;
-                    if (o35Var == null) {
-                        return null;
-                    }
-                    a5bVar = o35Var.P1;
-                } else if (i == 1) {
-                    a5bVar = o6bVar.P1;
-                } else if (i != 2) {
-                    return null;
-                } else {
-                    o6bVar.s2(true);
-                    o35 o35Var2 = o6bVar.U1;
-                    if (o35Var2 == null) {
-                        return null;
-                    }
-                    a5bVar = o35Var2.P1;
-                }
-                bm.F2(a5bVar);
-                FrameLayout frameLayout2 = new FrameLayout((Context) obj2);
-                frameLayout2.addView(a5bVar, o6f.e(-1, -1, 119));
-                return frameLayout2;
-            case 8:
-                FrameLayout frameLayout3 = new FrameLayout((Activity) obj2);
-                frameLayout3.setOnClickListener(new wsa(this, (byte) 25));
-                return frameLayout3;
-            case 9:
-                occ occVar = (occ) obj;
-                scc sccVar = occVar.w0;
-                if (i == 1) {
-                    return occVar.W;
-                }
-                if (i == 2) {
-                    i2 = ((e) sccVar).currentAccount;
-                    w6a w6aVar2 = new w6a(i2, sccVar);
-                    w6aVar2.setUiCallback(occVar);
-                    vk4Var = w6aVar2;
-                } else {
-                    vk4 vk4Var3 = new vk4(sccVar);
-                    vk4Var3.setChatPreviewDelegate(occVar.u0);
-                    vk4Var3.setUiCallback(occVar);
-                    vk4Var = vk4Var3;
-                }
-                return vk4Var;
-            case 10:
-                return new y19((Context) obj2, (byte) 22);
-            default:
-                s4d s4dVar = (s4d) obj;
-                pmc[] pmcVarArr = s4dVar.z0;
-                pmc pmcVar = pmcVarArr[i];
-                if (pmcVar == null) {
-                    Context context3 = (Context) obj2;
-                    i3 = ((e) s4dVar).currentAccount;
-                    i4 = ((e) s4dVar).classGuid;
-                    d0 d0Var = new d0(this, i, (byte) 2);
-                    b3d b3dVar = new b3d(s4dVar);
-                    b3d b3dVar2 = new b3d(s4dVar);
-                    k0cVar = ((e) s4dVar).resourceProvider;
-                    if (i == 1) {
-                        i5 = 3;
-                    } else {
-                        i5 = -1;
-                    }
-                    c64 c64Var = new c64(context3, i3, i4, false, d0Var, b3dVar, b3dVar2, k0cVar, i5, 1);
-                    pmcVarArr[i] = c64Var;
-                    s4dVar.i1(i);
-                    x45Var = ((e) s4dVar).glassEngine;
-                    x45Var.b(c64Var);
-                    c64Var.setFocusableInTouchMode(false);
-                    c64Var.setClipChildren(false);
-                    c64Var.setClipToPadding(false);
-                    if (i == 0) {
-                        c64Var.z1();
-                    } else {
-                        c64Var.setSelectorType(9);
-                        c64Var.setSelectorDrawableColor(0);
-                    }
-                    c64Var.g3.r = false;
-                    c64Var.l(new mic(this, i));
-                    pmcVarArr[i] = c64Var;
-                    return c64Var;
-                }
-                return pmcVar;
-        }
-    }
-
-    @Override
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return 2;
-            case 1:
-                return ((lra) obj2).f.size() + 1;
-            case 2:
-                return 3;
-            case 3:
-            case 4:
-                return 2;
-            case 5:
-                return 5;
-            case 6:
-                return ((ArrayList) obj).size();
-            case 7:
-                o6b o6bVar = (o6b) obj2;
-                return (o6bVar.B1(true) ? 1 : 0) + (o6bVar.B1(false) ? 1 : 0) + 1;
-            case 8:
-                return 2;
-            case 9:
-                return ((ArrayList) obj).size();
-            case 10:
-                return 4;
-            default:
-                if (!((s4d) obj2).l0) {
-                    return 1;
-                }
-                return 2;
-        }
-    }
-
-    @Override
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                return ((lhb) ((lra) this.c).f.get(i - 1)).E.hashCode();
-            default:
-                return i;
-        }
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int i2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                if (i == 0) {
-                    return wi6.M0(2131746302, null);
-                }
-                return qgc.H0(((lhb) ((lra) this.c).f.get(i - 1)).E);
-            case 2:
-                if (i != 1) {
-                    if (i != 2) {
-                        return wi6.M0(2131745299, null);
-                    }
-                    return wi6.M0(2131745302, null);
-                }
-                return wi6.M0(2131745328, null);
-            case 6:
-                ArrayList arrayList = (ArrayList) obj;
-                if (((h8a) arrayList.get(i)).a == 0) {
-                    return wi6.M0(2131745413, null);
-                }
-                if (((h8a) arrayList.get(i)).a == 1) {
-                    return wi6.M0(2131752214, null);
-                }
-                if (((h8a) arrayList.get(i)).a == 4) {
-                    return wi6.M0(2131754163, null);
-                }
-                if (((h8a) arrayList.get(i)).a == 6) {
-                    return wi6.M0(2131745323, null);
-                }
-                if (((h8a) arrayList.get(i)).a == 2) {
-                    return wi6.M0(2131751299, null);
-                }
-                if (((h8a) arrayList.get(i)).a == 5) {
-                    return wi6.M0(2131746176, null);
-                }
-                ml4 ml4Var = ol4.k3[((h8a) arrayList.get(i)).b];
-                String str = ml4Var.c;
-                if (str != null) {
-                    return str;
-                }
-                return wi6.M0(ml4Var.b, null);
-            case 9:
-                ArrayList arrayList2 = (ArrayList) obj;
-                if (((mcc) arrayList2.get(i)).a == 0) {
-                    return wi6.M0(2131745346, null);
-                }
-                if (((mcc) arrayList2.get(i)).a == 1) {
-                    return wi6.M0(2131751299, null);
-                }
-                ml4 ml4Var2 = ol4.k3[((mcc) arrayList2.get(i)).b];
-                String str2 = ml4Var2.c;
-                if (str2 != null) {
-                    return str2;
-                }
-                return wi6.M0(ml4Var2.b, null);
-            case 11:
-                if (i == 0) {
-                    i2 = 2131742370;
-                } else {
-                    i2 = 2131742641;
-                }
-                return wi6.M0(i2, null);
-            default:
-                return super.g(i);
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-            case 3:
-                return i;
-            case 1:
-            case 4:
-            case 8:
-            case 10:
-            default:
-                return super.h(i);
-            case 5:
-                if (i == 0) {
-                    return 0;
-                }
-                return 1;
-            case 6:
-                ArrayList arrayList = (ArrayList) obj;
-                if (((h8a) arrayList.get(i)).a == 0) {
-                    return 1;
-                }
-                if (((h8a) arrayList.get(i)).a == 1) {
-                    return 3;
-                }
-                if (((h8a) arrayList.get(i)).a == 4) {
-                    return 4;
-                }
-                if (((h8a) arrayList.get(i)).a == 2) {
-                    return 2;
-                }
-                if (((h8a) arrayList.get(i)).a == 5) {
-                    return 5;
-                }
-                if (((h8a) arrayList.get(i)).a == 6) {
-                    return 6;
-                }
-                return ((h8a) arrayList.get(i)).a + i;
-            case 7:
-                return (i - (((o6b) this.c).B1(false) ? 1 : 0)) + 1;
-            case 9:
-                ArrayList arrayList2 = (ArrayList) obj;
-                if (((mcc) arrayList2.get(i)).a == 0) {
-                    return 1;
-                }
-                if (((mcc) arrayList2.get(i)).a == 1) {
-                    return 2;
-                }
-                return ((mcc) arrayList2.get(i)).a + i;
-            case 11:
-                return i;
-        }
-    }
-
-    public final void l() {
-        ArrayList arrayList = (ArrayList) this.b;
-        arrayList.clear();
-        arrayList.add(new h8a(0));
-        ul3 ul3Var = (ul3) this.c;
-        if (ul3Var.V0 == 0) {
-            if (ul3Var.t0) {
-                arrayList.add(new h8a(5));
             }
-            arrayList.add(new h8a(1));
-            arrayList.add(new h8a(4));
-            arrayList.add(new h8a(6));
-            if (!ul3Var.R0) {
-                h8a h8aVar = new h8a(3);
-                h8aVar.b = (byte) 0;
-                arrayList.add(h8aVar);
-                fl3 fl3Var = ul3Var.c1.H3;
-                if (fl3Var == null || !fl3Var.c()) {
-                    arrayList.add(new h8a(2));
+            ab5Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, ho0Var.b, n(), f2);
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        yhe p = p();
+        go0 go0Var = this.k0;
+        if (p == go0Var && go0Var != null && !go0Var.c()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void f(int i) {
+        go0 go0Var = this.k0;
+        if (go0Var != null) {
+            go0Var.f(i / 255.0f);
+        }
+    }
+
+    @Override
+    public final void g(bb5 bb5Var) {
+        this.e0 = true;
+        updateColors();
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        ho0 ho0Var = this.V;
+        boolean e = ho0Var.e();
+        float[] fArr = ho0Var.b;
+        if (e) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                outline.setPath(ho0Var.k);
+                return;
+            }
+            RectF rectF = ho0Var.s;
+            outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, fArr[0]);
+            return;
+        }
+        l(outline, ho0Var.m, fArr);
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        ho0 ho0Var = this.V;
+        int i = ho0Var.d;
+        rect.set(i, i, i, i);
+        return ho0Var.e;
+    }
+
+    @Override
+    public final void h() {
+        go0 go0Var = this.k0;
+        if (go0Var != null) {
+            go0Var.h = true;
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        yhe p = p();
+        go0 go0Var = this.k0;
+        if (p == go0Var && go0Var != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final yhe k(cb5 cb5Var) {
+        cb5 w = w(cb5Var);
+        if (Color.alpha(this.y) != 255 && !(w instanceof hb5)) {
+            if (w instanceof gb5) {
+                do0 do0Var = this.i0;
+                if (do0Var == null) {
+                    do0 do0Var2 = new do0(this);
+                    this.i0 = do0Var2;
+                    return do0Var2;
                 }
-                h8a h8aVar2 = new h8a(3);
-                h8aVar2.b = (byte) 1;
-                arrayList.add(h8aVar2);
-                h8a h8aVar3 = new h8a(3);
-                h8aVar3.b = (byte) 2;
-                arrayList.add(h8aVar3);
-                h8a h8aVar4 = new h8a(3);
-                h8aVar4.b = (byte) 3;
-                arrayList.add(h8aVar4);
-                h8a h8aVar5 = new h8a(3);
-                h8aVar5.b = (byte) 4;
-                arrayList.add(h8aVar5);
+                return do0Var;
+            }
+            eo0 eo0Var = this.j0;
+            if (eo0Var == null) {
+                eo0 eo0Var2 = new eo0(this);
+                this.j0 = eo0Var2;
+                return eo0Var2;
+            }
+            return eo0Var;
+        }
+        return this.h0;
+    }
+
+    public final Path m() {
+        return this.V.k;
+    }
+
+    public final xa5 n() {
+        xa5 xa5Var;
+        xa5 xa5Var2 = this.S;
+        if (xa5Var2 != null) {
+            return xa5Var2;
+        }
+        xa5 xa5Var3 = this.T;
+        if (xa5Var3 == null) {
+            boolean z = this.U;
+            ho0 ho0Var = this.V;
+            if (z) {
+                float f = ho0Var.i;
+                int i = this.H;
+                xa5Var = new xa5(0.0f, 0, 0.0f, 0, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f, (f + ho0Var.j) / 2.0f, or2.f(0.5f, i, this.I));
+            } else {
+                xa5Var = new xa5(ho0Var.i, this.H, ho0Var.j, this.I, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f);
+            }
+            this.T = xa5Var;
+            return xa5Var;
+        }
+        return xa5Var3;
+    }
+
+    public final void o() {
+        go0 go0Var = this.k0;
+        if (go0Var != null) {
+            go0Var.d();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        ho0 ho0Var = this.V;
+        ho0Var.a.set(rect);
+        ho0Var.a();
+        o();
+    }
+
+    public final yhe p() {
+        boolean z;
+        go0 go0Var;
+        cb5 cb5Var;
+        boolean z2 = true;
+        if (this.e0) {
+            bb5 bb5Var = this.b;
+            if (!bb5Var.a) {
+                cb5Var = this.n;
+            } else if (this.b0 && bb5Var.b && Build.VERSION.SDK_INT >= 33) {
+                cb5Var = this.f;
+            } else {
+                cb5Var = this.h;
+            }
+            if (this.r != cb5Var) {
+                this.r = cb5Var;
+                go0 go0Var2 = this.k0;
+                if (go0Var2 != null) {
+                    go0Var2.h = true;
+                }
+            }
+        }
+        cb5 w = w(this.r);
+        if (Color.alpha(this.y) == 255) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yhe yheVar = this.d0;
+        if (yheVar != null && !this.e0 && this.f0 == w && this.g0 == z) {
+            return yheVar;
+        }
+        this.e0 = false;
+        this.f0 = w;
+        this.g0 = z;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && (this.r instanceof jo0) && !(w instanceof hb5) && !(w instanceof gb5)) {
+            go0 go0Var3 = this.k0;
+            go0Var = go0Var3;
+            if (go0Var3 == null) {
+                go0 go0Var4 = new go0(this);
+                go0Var4.g(this.s);
+                go0Var4.f(this.c / 255.0f);
+                go0Var4.d();
+                this.k0 = go0Var4;
+                go0Var = go0Var4;
+            }
+        } else {
+            go0Var = k(w);
+        }
+        go0 go0Var5 = this.k0;
+        if (go0Var5 != null) {
+            if (go0Var != go0Var5 || !this.b0 || !this.b.b || i < 33) {
+                z2 = false;
+            }
+            go0Var5.h(z2);
+        }
+        yhe yheVar2 = this.d0;
+        if (yheVar2 != go0Var && yheVar2 != null) {
+            yheVar2.a();
+        }
+        this.d0 = go0Var;
+        return go0Var;
+    }
+
+    public final void q(ao0 ao0Var) {
+        this.w = ao0Var;
+        if (this.M < 0.0f) {
+            this.M = this.Y;
+            this.N = this.Z;
+        }
+        updateColors();
+        if (ao0Var instanceof no0) {
+            no0 no0Var = (no0) ao0Var;
+            float f = no0Var.f;
+            float f2 = no0Var.h;
+            ho0 ho0Var = this.V;
+            ho0Var.i = f;
+            ho0Var.j = f2;
+            this.T = null;
+            float c = no0Var.c();
+            float b = no0Var.b();
+            this.Y = c;
+            this.Z = b;
+        }
+    }
+
+    public final void r(int i) {
+        ho0 ho0Var = this.V;
+        if (ho0Var.d != i) {
+            ho0Var.d = i;
+            ho0Var.a();
+            o();
+        }
+    }
+
+    public final void s(float f) {
+        ho0 ho0Var = this.V;
+        Arrays.fill(ho0Var.b, f);
+        Arrays.fill(ho0Var.c, f);
+        ho0Var.a();
+        o();
+    }
+
+    public final void t(float f, float f2, float f3, float f4) {
+        ho0 ho0Var = this.V;
+        float[] fArr = ho0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        fArr[5] = f3;
+        fArr[4] = f3;
+        fArr[7] = f4;
+        fArr[6] = f4;
+        ho0Var.a();
+        o();
+    }
+
+    public final void u(float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        ho0 ho0Var = this.V;
+        float[] fArr = ho0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        float f6 = 0.0f;
+        if (z) {
+            f5 = 0.0f;
+        } else {
+            f5 = f3;
+        }
+        fArr[5] = f5;
+        fArr[4] = f5;
+        if (!z) {
+            f6 = f4;
+        }
+        fArr[7] = f6;
+        fArr[6] = f6;
+        float[] fArr2 = ho0Var.c;
+        fArr2[1] = f;
+        fArr2[0] = f;
+        fArr2[3] = f2;
+        fArr2[2] = f2;
+        fArr2[5] = f3;
+        fArr2[4] = f3;
+        fArr2[7] = f4;
+        fArr2[6] = f4;
+        ho0Var.a();
+        o();
+    }
+
+    @Override
+    public final void updateColors() {
+        this.Q = n9c.b;
+        ao0 ao0Var = this.w;
+        if (ao0Var != null) {
+            if (ao0Var instanceof bo0) {
+                ((bo0) ao0Var).d();
+            }
+            this.y = this.w.i();
+            this.x = this.w.B1();
+            this.H = this.w.k0();
+            this.I = this.w.F0();
+            this.J = this.w.m1();
+            this.K = this.w.y0();
+            this.L = this.w.l1();
+            ao0 ao0Var2 = this.w;
+            if (ao0Var2 instanceof no0) {
+                no0 no0Var = (no0) ao0Var2;
+                float c = no0Var.c();
+                float b = no0Var.b();
+                this.Y = c;
+                this.Z = b;
+            } else if (ao0Var2.K0() >= 0.0f) {
+                float K0 = this.w.K0();
+                float J0 = this.w.J0();
+                this.Y = K0;
+                this.Z = J0;
+            } else {
+                float f = this.M;
+                if (f >= 0.0f) {
+                    float f2 = this.N;
+                    this.Y = f;
+                    this.Z = f2;
+                }
+            }
+            this.T = null;
+            go0 go0Var = this.k0;
+            if (go0Var != null) {
+                go0Var.h = true;
             }
         }
     }
 
-    private final void i(View view, int i, int i2) {
+    public final void v(int i) {
+        this.V.f = i;
+        o();
     }
 
-    private final void j(View view, int i, int i2) {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    private final void k(View view, int i, int i2) {
-    }
-
-    public io0(hp0 hp0Var, pda pdaVar) {
-        this.a = (byte) 0;
-        this.b = hp0Var;
-        this.c = pdaVar;
-    }
-
-    public io0(ul3 ul3Var) {
-        this.a = (byte) 6;
-        this.c = ul3Var;
-        this.b = new ArrayList();
-        l();
-    }
-
-    public io0(byte b, Context context, Object obj) {
-        this.a = b;
-        this.c = obj;
-        this.b = context;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

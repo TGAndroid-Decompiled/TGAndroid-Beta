@@ -1,17 +1,16 @@
 package defpackage;
-public final class bq1 implements upc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public bq1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+public final class bq1 implements cyc {
+    public bq1(yx1 yx1Var) {
     }
 
     @Override
-    public final java.lang.Object run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq1.run():java.lang.Object");
+    public final Object run() {
+        boolean z;
+        if (t7c.c() && ol6.e(65536)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
     }
 }

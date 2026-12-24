@@ -1,143 +1,121 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class htb implements gu6 {
-    public final MediaCodec a;
-    public final qp6 b;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class htb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public htb(MediaCodec mediaCodec, qp6 qp6Var) {
-        this.a = mediaCodec;
-        this.b = qp6Var;
-        if (Build.VERSION.SDK_INT >= 35 && qp6Var != null) {
-            qp6Var.a(mediaCodec);
+    public htb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
+    }
+
+    public static htb b(String str, CharSequence charSequence, int i) {
+        htb htbVar = new htb(9, false);
+        htbVar.e = str;
+        htbVar.f = charSequence;
+        htbVar.q = i;
+        return htbVar;
+    }
+
+    public static htb c() {
+        return new htb(0, false);
+    }
+
+    public static htb d() {
+        htb htbVar = new htb(-1, false);
+        htbVar.o = -1;
+        return htbVar;
+    }
+
+    public static htb e() {
+        return new htb(1, false);
+    }
+
+    public static htb f() {
+        return new htb(2, false);
+    }
+
+    public static htb g(CharSequence charSequence) {
+        htb htbVar = new htb(6, false);
+        htbVar.e = charSequence;
+        return htbVar;
+    }
+
+    public static htb h(int i, int i2, boolean z) {
+        htb htbVar = new htb(3, false);
+        htbVar.i = i;
+        htbVar.k = z;
+        htbVar.j = i2;
+        return htbVar;
+    }
+
+    public static htb i(TLRPC.User user, boolean z, boolean z2) {
+        htb htbVar = new htb(3, true);
+        htbVar.g = user;
+        htbVar.k = z;
+        htbVar.l = z2;
+        return htbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && htb.class == obj.getClass()) {
+                htb htbVar = (htb) obj;
+                int i = this.a;
+                if (i == htbVar.a) {
+                    if (i != -1 || (this.o == htbVar.o && this.p == htbVar.p)) {
+                        if (i != 3 || (this.g == htbVar.g && this.h == htbVar.h && this.i == htbVar.i && this.j == htbVar.j && this.k == htbVar.k && this.m == htbVar.m && this.n == htbVar.n)) {
+                            if (i != 0 || this.c == htbVar.c) {
+                                if (i != 2 || TextUtils.equals(this.e, htbVar.e)) {
+                                    if (this.a != 8 || TextUtils.equals(this.e, htbVar.e)) {
+                                        int i2 = this.a;
+                                        if ((i2 != 4 && i2 != 11) || (TextUtils.equals(this.e, htbVar.e) && TextUtils.equals(this.f, htbVar.f))) {
+                                            if (this.a != 6 || (TextUtils.equals(this.e, htbVar.e) && this.c == htbVar.c)) {
+                                                if (this.a != 7 || (this.c == htbVar.c && TextUtils.equals(this.e, htbVar.e) && this.k == htbVar.k)) {
+                                                    if (this.a != 9 || (this.q == htbVar.q && this.d == htbVar.d && TextUtils.equals(this.e, htbVar.e) && TextUtils.equals(this.f, htbVar.f))) {
+                                                        if (this.a != 10 || this.q == htbVar.q) {
+                                                            return true;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-    }
-
-    @Override
-    public final void e(int i, w63 w63Var, long j, int i2) {
-        this.a.queueSecureInputBuffer(i, 0, w63Var.i, j, i2);
-    }
-
-    @Override
-    public final void f(int i, int i2, int i3, long j) {
-        this.a.queueInputBuffer(i, 0, i2, j, i3);
-    }
-
-    @Override
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override
-    public final void g(int i) {
-        this.a.releaseOutputBuffer(i, false);
-    }
-
-    @Override
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override
-    public final MediaFormat getOutputFormat() {
-        return this.a.getOutputFormat();
-    }
-
-    @Override
-    public final void h() {
-        this.a.detachOutputSurface();
-    }
-
-    @Override
-    public final boolean i(zd3 zd3Var) {
-        return false;
-    }
-
-    @Override
-    public final void j(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override
-    public final int k() {
-        return this.a.dequeueInputBuffer(0L);
-    }
-
-    @Override
-    public final int l(MediaCodec.BufferInfo bufferInfo) {
-        int dequeueOutputBuffer;
-        do {
-            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
-        } while (dequeueOutputBuffer == -3);
-        return dequeueOutputBuffer;
-    }
-
-    @Override
-    public final void m(e4c e4cVar) {
-        e4cVar.run();
-    }
-
-    @Override
-    public final void n(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override
-    public final void o(Surface surface) {
-        this.a.setOutputSurface(surface);
-    }
-
-    @Override
-    public final void p(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override
-    public final void q(wu6 wu6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, wu6Var, (byte) 1), handler);
-    }
-
-    @Override
-    public final void r(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
-    }
-
-    @Override
-    public final void release() {
-        qp6 qp6Var = this.b;
-        MediaCodec mediaCodec = this.a;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 30 && i < 33) {
-                mediaCodec.stop();
-            }
-            if (i >= 35 && qp6Var != null) {
-                qp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-        } catch (Throwable th) {
-            if (Build.VERSION.SDK_INT >= 35 && qp6Var != null) {
-                qp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-            throw th;
-        }
-    }
-
-    @Override
-    public final void setParameters(Bundle bundle) {
-        this.a.setParameters(bundle);
+        return true;
     }
 }

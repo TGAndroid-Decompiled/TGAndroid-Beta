@@ -1,26 +1,91 @@
 package defpackage;
-public final class n13 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public n13(ee4 ee4Var, im7 im7Var, String str) {
-        this.a = (byte) 23;
-        this.b = ee4Var;
-        this.d = im7Var;
-        this.c = str;
-    }
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public interface n13 {
+    void A(String str);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n13.run():void");
-    }
+    fi7 B();
 
-    public n13(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
+    boolean D();
+
+    void E(TLRPC.Document document);
+
+    boolean F();
+
+    boolean G(TLRPC.Document document);
+
+    void H(TLRPC.Document document);
+
+    String I(boolean z);
+
+    void K(TLRPC.Document document);
+
+    boolean M();
+
+    g76 N(ViewGroup viewGroup);
+
+    void O(xpa xpaVar);
+
+    void P(Object obj, Object obj2);
+
+    boolean Q();
+
+    void R();
+
+    void S();
+
+    void T(TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    boolean U(TLRPC.Document document);
+
+    void V(String str);
+
+    Boolean X(TLRPC.Document document);
+
+    boolean Y();
+
+    long a();
+
+    boolean b();
+
+    boolean d();
+
+    TLRPC.TL_messageMediaPoll e();
+
+    boolean f(TLRPC.Document document);
+
+    boolean h();
+
+    TLRPC.PollAnswer j();
+
+    boolean l();
+
+    void m(CharSequence charSequence, String str, ww1 ww1Var);
+
+    boolean n();
+
+    boolean o(int i);
+
+    void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+
+    void q(String str);
+
+    void r(TLRPC.Document document);
+
+    boolean s();
+
+    void t(TLRPC.Document document);
+
+    void u();
+
+    void v();
+
+    void w(TLRPC.Document document);
+
+    void x(TLRPC.StickerSet stickerSet, String str);
+
+    boolean y();
+
+    void z(Object obj, Object obj2, boolean z, int i, int i2);
 }

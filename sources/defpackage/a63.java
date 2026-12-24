@@ -1,66 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class a63 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final b63 s;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+public final class a63 extends c4 {
+    public static final Parcelable.Creator<a63> CREATOR = new g61((byte) 11);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final String d;
+    public final String e;
+    public final ResultReceiver f;
 
-    public a63(b63 b63Var, Context context) {
-        super(context);
-        this.s = b63Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
-    }
-
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = bm.m;
-        } else {
-            f = 0.0f;
-        }
-        return ((getHeight() - f) - this.s.f.E) - bm.M(32.0f);
-    }
-
-    private float getContainerWidth() {
-        return getWidth() - bm.M(32.0f);
-    }
-
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a63.a(android.graphics.Matrix, boolean):void");
-    }
-
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a63.b(android.graphics.Canvas, boolean):void");
+    public a63(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
+        str.getClass();
+        bundle.getClass();
+        bundle2.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = resultReceiver;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
-        }
-        b(canvas, false);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.b(parcel, 2, this.b);
+        umf.b(parcel, 3, this.c);
+        umf.l(parcel, 4, this.d);
+        umf.l(parcel, 5, this.e);
+        umf.k(parcel, 6, this.f, i);
+        umf.s(parcel, r);
     }
 }

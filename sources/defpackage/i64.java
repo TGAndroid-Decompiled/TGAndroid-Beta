@@ -1,43 +1,37 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class i64 {
-    public final m64 a;
-    public final byte[] b;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
+public final class i64 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    public i64(m64 m64Var, byte[] bArr) {
-        if (m64Var != null) {
-            if (bArr != null) {
-                this.a = m64Var;
-                this.b = bArr;
-                return;
-            }
-            hed.e("bytes is null");
-            throw null;
-        }
-        hed.e("encoding is null");
-        throw null;
+    public i64(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
-        if (!(obj instanceof i64)) {
-            return false;
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
         }
-        i64 i64Var = (i64) obj;
-        if (!this.a.equals(i64Var.a)) {
-            return false;
+        if (charSequence != null && k44.a().b() == 1) {
+            k44 a = k44.a();
+            a.getClass();
+            return a.e(0, charSequence.length(), charSequence);
         }
-        return Arrays.equals(this.b, i64Var.b);
+        return charSequence;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    @Override
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
+        }
     }
 }

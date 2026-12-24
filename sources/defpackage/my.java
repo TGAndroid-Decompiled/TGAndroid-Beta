@@ -1,41 +1,42 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
-public final class my implements MediaCodec.OnFrameRenderedListener {
-    public final byte a;
-    public final wu6 b;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.o;
+public final class my extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
 
-    public my(gu6 gu6Var, wu6 wu6Var, byte b) {
-        this.a = b;
-        this.b = wu6Var;
+    public my(o oVar, Activity activity, boolean z) {
+        super(activity);
+        int i;
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        if (z) {
+            i = 2131746479;
+        } else {
+            i = 2131746480;
+        }
+        rl4.u(12.0f, i, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        addView(textView, mgf.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        addView(textView2, mgf.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        wu6 wu6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = wu6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    wu6Var.a(j);
-                    return;
-                }
-            default:
-                Handler handler2 = wu6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    wu6Var.a(j);
-                    return;
-                }
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(44.0f), 1073741824));
     }
 }

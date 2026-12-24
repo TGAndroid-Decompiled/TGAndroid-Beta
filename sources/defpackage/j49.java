@@ -1,30 +1,28 @@
 package defpackage;
-public final class j49 implements Runnable {
-    public final byte a;
-    public final x49 b;
-    public final int c;
 
-    public j49(x49 x49Var, int i, byte b) {
+import org.telegram.ui.PrivacyControlActivity;
+public final class j49 implements we {
+    public final byte a;
+    public final PrivacyControlActivity b;
+
+    public j49(PrivacyControlActivity privacyControlActivity, byte b) {
         this.a = b;
-        this.b = x49Var;
-        this.c = i;
+        this.b = privacyControlActivity;
     }
 
     @Override
-    public final void run() {
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        x49 x49Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                x49Var.f.scrollBy(0, i);
+                privacyControlActivity.R0();
+                return;
+            case 1:
+                privacyControlActivity.finishFragment();
                 return;
             default:
-                za zaVar = x49Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    return;
-                }
+                privacyControlActivity.finishFragment();
                 return;
         }
     }

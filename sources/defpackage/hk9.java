@@ -1,35 +1,43 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class hk9 extends lv5 {
-    public final ik9 c;
+import java.io.InputStream;
+public final class hk9 extends l81 {
+    public final long d;
 
-    public hk9(ik9 ik9Var) {
-        this.c = ik9Var;
+    public hk9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long f() {
+        return this.d - this.b;
     }
 
     @Override
-    public final Object get(int i) {
-        ik9 ik9Var = this.c;
-        vaf.j(i, ik9Var.h);
-        Object[] objArr = ik9Var.e;
-        int i2 = i << 1;
-        boolean z = ik9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
+        }
+        return super.read(bArr, i, i2);
     }
 
     @Override
-    public final boolean m() {
-        return true;
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
     }
 
     @Override
-    public final int size() {
-        return this.c.h;
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

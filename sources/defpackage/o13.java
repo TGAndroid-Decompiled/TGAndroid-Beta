@@ -1,46 +1,25 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-public final class o13 {
-    public static final gpe c = new Object();
-    public final d48 a;
-    public final AtomicReference b = new AtomicReference(null);
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class o13 extends LinearLayout {
+    public final yg0 a;
+    public final p5b b;
+    public final h8c c;
+    public TLRPC.StickerSetCovered d;
 
-    public o13(d48 d48Var) {
-        this.a = d48Var;
-        d48Var.a(new uv2(this, (byte) 3));
-    }
-
-    public final gpe a() {
-        o13 o13Var = (o13) this.b.get();
-        if (o13Var == null) {
-            return c;
-        }
-        return o13Var.a();
-    }
-
-    public final boolean b() {
-        o13 o13Var = (o13) this.b.get();
-        if (o13Var != null && o13Var.b()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        o13 o13Var = (o13) this.b.get();
-        if (o13Var != null && o13Var.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(String str, long j, xb0 xb0Var) {
-        String j2 = o40.j("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", j2, null);
-        }
-        this.a.a(new ut0(str, j, xb0Var, (byte) 1));
+    public o13(Context context, h8c h8cVar) {
+        super(context);
+        this.c = h8cVar;
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        p5b p5bVar = new p5b(context);
+        this.b = p5bVar;
+        p5bVar.setTextSize(16);
+        p5bVar.setTextColor(-1);
+        setOrientation(0);
+        addView(yg0Var, mgf.t(24, 24, 17, 17, 0, 17, 0));
+        addView(p5bVar, mgf.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

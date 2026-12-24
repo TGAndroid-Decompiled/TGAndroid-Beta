@@ -1,17 +1,15 @@
 package defpackage;
-public final class qbf implements m08 {
-    public static final qbf a = new Object();
+public abstract class qbf {
+    public final byte a = 1;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
+    public abstract Object d();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

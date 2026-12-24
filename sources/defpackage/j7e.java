@@ -1,42 +1,79 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class j7e {
-    public static r0f a;
+import java.util.ListIterator;
+public final class j7e extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final v7e d;
 
-    public static dl0 a(Bitmap bitmap) {
-        try {
-            r0f r0fVar = a;
-            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
-            bpe bpeVar = (bpe) r0fVar;
-            Parcel R = bpeVar.R();
-            xzd.b(R, bitmap);
-            Parcel Q = bpeVar.Q(R, 6);
-            xr5 T = o08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
-        }
+    public j7e(v7e v7eVar, int i) {
+        super((byte) 9);
+        int size = v7eVar.size();
+        otf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = v7eVar;
     }
 
-    public static dl0 b(int i) {
-        try {
-            r0f r0fVar = a;
-            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
-            bpe bpeVar = (bpe) r0fVar;
-            Parcel R = bpeVar.R();
-            R.writeInt(i);
-            Parcel Q = bpeVar.Q(R, 1);
-            xr5 T = o08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new dl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hed.f(e);
-            return null;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

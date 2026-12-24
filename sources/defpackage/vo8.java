@@ -1,14 +1,31 @@
 package defpackage;
-public final class vo8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final boolean d;
 
-    public vo8(int i, int i2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class vo8 extends FrameLayout {
+    public final byte a;
+    public RectF b;
+
+    public vo8(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), l8c.c2);
+                return;
+            default:
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, cn.M(4.0f), cn.M(4.0f), l8c.c2);
+                return;
+        }
     }
 }

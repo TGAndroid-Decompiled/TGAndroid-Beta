@@ -1,12 +1,26 @@
 package defpackage;
-public final class r8e {
-    public final f8e a;
-    public final Integer b;
-    public final w8f c;
+public final class r8e extends e5e {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public r8e(b0e b0eVar) {
-        this.a = (f8e) b0eVar.b;
-        this.b = (Integer) b0eVar.c;
-        this.c = (w8f) b0eVar.d;
+    public r8e(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override
+    public final Object get(int i) {
+        czf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

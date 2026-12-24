@@ -1,18 +1,26 @@
 package defpackage;
-public enum f3f {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
-
-    f3f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+public abstract class f3f {
+    public static final void a(k23 k23Var, Throwable th) {
+        Throwable runtimeException;
+        for (zl zlVar : o23.a) {
+            try {
+                zlVar.d(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    i9f.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
+        }
+        try {
+            i9f.a(th, new ol3(k23Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

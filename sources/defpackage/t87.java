@@ -1,15 +1,24 @@
 package defpackage;
-public final class t87 extends eq {
-    public final b97 h;
 
-    public t87(b97 b97Var, s87 s87Var) {
-        super(s87Var);
-        this.h = b97Var;
-    }
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class t87 extends vp9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final u87 z;
 
-    @Override
-    public final void o() {
-        super.o();
-        this.h.A0 = null;
+    public t87(u87 u87Var, View view) {
+        super(view);
+        this.z = u87Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296570);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296571);
+        aif.i(u87Var.r.n, progressBar);
     }
 }

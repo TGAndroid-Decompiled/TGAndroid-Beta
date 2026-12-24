@@ -1,6 +1,19 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class l4a extends hvc {
-    public final LinkedHashMap b = new LinkedHashMap();
+import android.graphics.Canvas;
+import android.graphics.drawable.RippleDrawable;
+public final class l4a extends RippleDrawable {
+    @Override
+    public final void draw(Canvas canvas) {
+        int save = canvas.save();
+        try {
+            try {
+                super.draw(canvas);
+            } catch (Exception e) {
+                tk4.e("probably forgot to put setCallback", e);
+            }
+        } finally {
+            canvas.restoreToCount(save);
+        }
+    }
 }

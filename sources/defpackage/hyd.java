@@ -1,17 +1,35 @@
 package defpackage;
-public final class hyd implements m08 {
-    public static final hyd a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class hyd {
+    public final rg1 a;
+
+    public hyd(rg1 rg1Var) {
+        this.a = rg1Var;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final void a() {
+        rg1 rg1Var = this.a;
+        a1e a1eVar = rg1Var.e;
+        if (a1eVar != null) {
+            try {
+                lr9 lr9Var = rg1Var.j;
+                if (lr9Var != null) {
+                    lr9Var.u();
+                }
+                p0e p0eVar = (p0e) a1eVar;
+                Parcel R = p0eVar.R();
+                int i = a9e.a;
+                R.writeInt(0);
+                p0eVar.V(R, 1);
+            } catch (RemoteException e) {
+                rg1.m.a(e, "Unable to call %s on %s.", "onConnected", a1e.class.getSimpleName());
+            }
+            jxd jxdVar = rg1Var.l;
+            if (jxdVar != null) {
+                rq2.L((rq2) jxdVar.b, new jag(new ov8(3)));
+            }
         }
-        throw new ClassCastException();
     }
 }

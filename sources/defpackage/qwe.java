@@ -1,17 +1,12 @@
 package defpackage;
-public final class qwe implements m08 {
-    public static final qwe a = new Object();
+public final class qwe {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        m0c.y(m0c.q(q3e.class, new i2e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public qwe(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

@@ -1,29 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yd4 implements Runnable {
+import java.util.concurrent.Executor;
+public final class yd4 implements Executor {
     public final byte a;
-    public final wf b;
+    public final h1c b;
 
-    public yd4(wf wfVar, byte b) {
+    public yd4(h1c h1cVar, byte b) {
         this.a = b;
-        this.b = wfVar;
+        this.b = h1cVar;
     }
 
     @Override
-    public final void run() {
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        wf wfVar = this.b;
-        switch (b) {
-            case 0:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                return;
-            case 1:
-                ((ge4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
-                return;
-            default:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                return;
-        }
+        this.b.f(runnable);
     }
 }

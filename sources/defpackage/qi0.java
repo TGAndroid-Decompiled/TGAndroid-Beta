@@ -1,32 +1,27 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class qi0 extends c4 {
-    public static final Parcelable.Creator<qi0> CREATOR = new fkd((byte) 22);
-    public final boolean a;
-
-    public qi0(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qi0) || this.a != ((qi0) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+public final class qi0 extends ri0 {
+    public qi0(java.lang.String r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi0.<init>(java.lang.String, java.lang.String):void");
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        alf.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            i2 += 3;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i4] & 255);
+            oi0 oi0Var = this.a;
+            char[] cArr = oi0Var.b;
+            char[] cArr2 = oi0Var.b;
+            sb.append(cArr[i5 >>> 18]);
+            sb.append(cArr2[(i5 >>> 12) & 63]);
+            sb.append(cArr2[(i5 >>> 6) & 63]);
+            sb.append(cArr2[i5 & 63]);
+        }
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
+        }
     }
 }

@@ -1,18 +1,28 @@
 package defpackage;
+public abstract class ux4 implements iha {
+    public final iha a;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-public final class ux4 implements Comparator {
-    public final byte a;
-    public final ArrayList b;
-
-    public ux4(ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = arrayList;
+    public ux4(iha ihaVar) {
+        this.a = ihaVar;
     }
 
     @Override
-    public final int compare(java.lang.Object r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux4.compare(java.lang.Object, java.lang.Object):int");
+    public final boolean c() {
+        return this.a.c();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override
+    public hha f(long j) {
+        return this.a.f(j);
+    }
+
+    @Override
+    public long h() {
+        return this.a.h();
     }
 }

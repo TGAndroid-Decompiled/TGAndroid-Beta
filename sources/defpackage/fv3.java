@@ -1,9 +1,7 @@
 package defpackage;
-public abstract class fv3 {
-    public static final int a = 0;
-
-    static {
-        for (int i = 0; i < 4; i++) {
-        }
-    }
+public final class fv3 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
 }

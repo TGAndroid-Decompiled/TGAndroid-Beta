@@ -1,19 +1,19 @@
 package defpackage;
-public final class rxd extends kqd {
-    public final transient Object[] e;
 
-    public rxd(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rxd extends c4 {
+    public static final Parcelable.Creator<rxd> CREATOR = new d2e((byte) 13);
+    public final String a;
+
+    public rxd(String str) {
+        this.a = str;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 2, this.a);
+        umf.s(parcel, r);
     }
 }

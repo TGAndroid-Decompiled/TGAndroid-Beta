@@ -1,29 +1,35 @@
 package defpackage;
+public final class mo6 implements Runnable {
+    public final byte a;
+    public final xo6 b;
+    public final int c;
 
-import android.view.View;
-public final class mo6 implements View.OnClickListener {
-    public final byte a = 0;
-    public final po6 b;
-
-    public mo6(po6 po6Var) {
-        this.b = po6Var;
+    public mo6(xo6 xo6Var, int i, byte b) {
+        this.a = b;
+        this.b = xo6Var;
+        this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        po6 po6Var = this.b;
+        int i = this.c;
+        xo6 xo6Var = this.b;
         switch (b) {
             case 0:
-                po6Var.a();
+                xo6Var.P = false;
+                xo6Var.j(i);
+                return;
+            case 1:
+                xo6Var.P = false;
+                xo6Var.j(i);
+                return;
+            case 2:
+                xo6Var.Z0(i, null, true, null);
                 return;
             default:
-                po6Var.a();
+                xo6Var.Z0(i, null, true, null);
                 return;
         }
-    }
-
-    public mo6(po6 po6Var, en4 en4Var) {
-        this.b = po6Var;
     }
 }

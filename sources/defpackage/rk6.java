@@ -1,65 +1,75 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class rk6 extends FrameLayout implements h0c {
-    public final k0c a;
-    public final FrameLayout b;
-    public int c;
-    public boolean d;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+public final class rk6 extends BaseAdapter {
+    public int a = -1;
+    public final sk6 b;
 
-    public rk6(Context context, k0c k0cVar) {
-        super(context);
-        this.a = k0cVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setBackground(g0c.e(p0c.u0(p0c.xi, k0cVar), 8.0f));
-        addView(frameLayout, o6f.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
-        xxa xxaVar = new xxa(context);
-        xxaVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-        xxaVar.setGravity(17);
-        xxaVar.setDrawablePadding(bm.M(8.0f));
-        r1c.W(xxaVar, p0c.Bi, k0cVar);
-        xxaVar.setTextSize(14);
-        xxaVar.l(wi6.M0(2131751392, null), false);
-        xxaVar.setLeftDrawable(2131231109);
-        xxaVar.setTypeface(bm.o());
-        frameLayout.addView(xxaVar, o6f.c(-1.0f, -1));
-        frameLayout.setOutlineProvider(svc.b);
-        frameLayout.setClipToOutline(true);
-        cdf.b(frameLayout, 0.02f, 1.2f);
+    public rk6(sk6 sk6Var) {
+        this.b = sk6Var;
+        a();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(73.0f), 1073741824));
-    }
-
-    public void setOnButtonClick(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int u0 = p0c.u0(p0c.xi, this.a);
-            FrameLayout frameLayout = this.b;
-            if (frameLayout != null && (u0 != this.c || this.d != p0c.I.o())) {
-                this.d = p0c.I.o();
-                this.c = u0;
-                p0c.F1(frameLayout.getBackground(), u0, false);
-                p0c.F1(frameLayout.getBackground(), g0c.b(u0), true);
-                frameLayout.invalidate();
+    public final void a() {
+        qf7 qf7Var = this.b.c;
+        uf7 uf7Var = qf7Var.v;
+        if (uf7Var != null) {
+            qf7Var.i();
+            ArrayList arrayList = qf7Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((uf7) arrayList.get(i)) == uf7Var) {
+                    this.a = i;
+                    return;
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
         }
+        this.a = -1;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final uf7 getItem(int i) {
+        qf7 qf7Var = this.b.c;
+        qf7Var.i();
+        ArrayList arrayList = qf7Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (uf7) arrayList.get(i);
+    }
+
+    @Override
+    public final int getCount() {
+        qf7 qf7Var = this.b.c;
+        qf7Var.i();
+        int size = qf7Var.j.size();
+        if (this.a < 0) {
+            return size;
+        }
+        return size - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(2131492880, viewGroup, false);
+        }
+        ((mg7) view).a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

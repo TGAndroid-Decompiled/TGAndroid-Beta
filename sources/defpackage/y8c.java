@@ -1,42 +1,36 @@
 package defpackage;
-public enum y8c extends t9c {
-    public y8c() {
-        super("BeforeDoctypeName", 51);
+
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+public final class y8c extends b21 implements e8c {
+    public int e;
+    public final f0 f;
+
+    public y8c(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
     @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        u6c u6cVar = d7cVar.m;
-        boolean o = rl1Var.o();
-        z8c z8cVar = t9c.q0;
-        if (o) {
-            u6cVar.s();
-            d7cVar.c = z8cVar;
-            return;
-        }
-        char d = rl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        u6cVar.s();
-                        u6cVar.e.append(d);
-                        d7cVar.c = z8cVar;
-                        return;
-                    }
-                    return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.Ej));
+    }
+
+    @Override
+    public final void updateColors() {
+        a21 a21Var = this.d;
+        if (a21Var != null) {
+            try {
+                int v0 = l8c.v0(null, l8c.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    a21Var.setOuterColor(v0);
+                    a21Var.invalidate();
                 }
-                d7cVar.l(this);
-                u6cVar.s();
-                d7cVar.j();
-                d7cVar.c = t9c.a;
-                return;
+            } catch (Exception e) {
+                tk4.g(e, true);
             }
-            return;
         }
-        d7cVar.m(this);
-        u6cVar.s();
-        u6cVar.e.append((char) 65533);
-        d7cVar.c = z8cVar;
     }
 }

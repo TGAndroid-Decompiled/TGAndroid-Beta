@@ -1,25 +1,159 @@
 package defpackage;
-public final class h70 implements m08 {
-    public static final h70 a = new Object();
-    public static final pe4 b = pe4.c("identifier");
-    public static final pe4 c = pe4.c("version");
-    public static final pe4 d = pe4.c("displayVersion");
-    public static final pe4 e = pe4.c("organization");
-    public static final pe4 f = pe4.c("installationUuid");
-    public static final pe4 g = pe4.c("developmentPlatform");
-    public static final pe4 h = pe4.c("developmentPlatformVersion");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        x13 x13Var = (x13) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((x90) x13Var).a);
-        x90 x90Var = (x90) x13Var;
-        n08Var.a(c, x90Var.b);
-        n08Var.a(d, x90Var.c);
-        n08Var.a(e, null);
-        n08Var.a(f, x90Var.d);
-        n08Var.a(g, x90Var.e);
-        n08Var.a(h, x90Var.f);
+import android.media.AudioTrack;
+import android.os.Build;
+import android.os.SystemClock;
+import java.lang.reflect.Method;
+public final class h70 {
+    public boolean A;
+    public long B;
+    public final qb5 a;
+    public final f1c b;
+    public final long[] c;
+    public final AudioTrack d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final v60 h;
+    public float i;
+    public long j;
+    public long k;
+    public long l;
+    public Method m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
+    public long r;
+    public int s;
+    public int t;
+    public long u;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public long z;
+
+    public h70(qb5 qb5Var, f1c f1cVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        long j;
+        this.a = qb5Var;
+        this.b = f1cVar;
+        this.d = audioTrack;
+        try {
+            this.m = AudioTrack.class.getMethod("getLatency", null);
+        } catch (NoSuchMethodException unused) {
+        }
+        this.c = new long[10];
+        this.z = -9223372036854775807L;
+        this.y = -9223372036854775807L;
+        this.h = new v60(audioTrack, qb5Var);
+        int sampleRate = audioTrack.getSampleRate();
+        this.e = sampleRate;
+        boolean P = ayc.P(i);
+        this.g = P;
+        if (P) {
+            j = ayc.e0(sampleRate, i3 / i2);
+        } else {
+            j = -9223372036854775807L;
+        }
+        this.f = j;
+        this.q = 0L;
+        this.r = 0L;
+        this.A = false;
+        this.B = 0L;
+        this.u = -9223372036854775807L;
+        this.v = -9223372036854775807L;
+        this.o = 0L;
+        this.n = 0L;
+        this.i = 1.0f;
+        this.j = -9223372036854775807L;
+    }
+
+    public final long a() {
+        AudioTrack audioTrack;
+        if (this.u != -9223372036854775807L) {
+            return Math.min(this.x, c());
+        }
+        this.b.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.p >= 5) {
+            int playState = this.d.getPlayState();
+            if (playState != 1) {
+                long playbackHeadPosition = audioTrack.getPlaybackHeadPosition() & 4294967295L;
+                if (Build.VERSION.SDK_INT <= 29) {
+                    if (playbackHeadPosition == 0 && this.q > 0 && playState == 3) {
+                        if (this.v == -9223372036854775807L) {
+                            this.v = elapsedRealtime;
+                        }
+                    } else {
+                        this.v = -9223372036854775807L;
+                    }
+                }
+                long j = this.q;
+                if (j > playbackHeadPosition) {
+                    if (this.A) {
+                        this.B += j;
+                        this.A = false;
+                    } else {
+                        this.r++;
+                    }
+                }
+                this.q = playbackHeadPosition;
+            }
+            this.p = elapsedRealtime;
+        }
+        return this.q + this.B + (this.r << 32);
+    }
+
+    public final long b(long j) {
+        long F;
+        int i = this.t;
+        int i2 = this.e;
+        if (i == 0) {
+            if (this.u != -9223372036854775807L) {
+                F = ayc.e0(i2, c());
+            } else {
+                F = ayc.e0(i2, a());
+            }
+        } else {
+            F = ayc.F(j + this.k, this.i);
+        }
+        long max = Math.max(0L, F - this.n);
+        if (this.u != -9223372036854775807L) {
+            return Math.min(ayc.e0(i2, this.x), max);
+        }
+        return max;
+    }
+
+    public final long c() {
+        if (this.d.getPlayState() == 2) {
+            return this.w;
+        }
+        this.b.getClass();
+        return this.w + ayc.s(this.e, ayc.F(ayc.X(SystemClock.elapsedRealtime()) - this.u, this.i));
+    }
+
+    public final void d(long j) {
+        long j2 = this.j;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long J = ayc.J(j - j2, this.i);
+            this.b.getClass();
+            long currentTimeMillis = System.currentTimeMillis() - ayc.n0(J);
+            this.j = -9223372036854775807L;
+            kl6 kl6Var = ((e70) this.a.a).i;
+            kl6Var.getClass();
+            if (Thread.currentThread() == kl6Var.b) {
+                kl6Var.e(-1, new a70((byte) 0, currentTimeMillis));
+            }
+        }
+    }
+
+    public final void e() {
+        this.k = 0L;
+        this.t = 0;
+        this.s = 0;
+        this.l = 0L;
+        this.y = -9223372036854775807L;
+        this.z = -9223372036854775807L;
     }
 }

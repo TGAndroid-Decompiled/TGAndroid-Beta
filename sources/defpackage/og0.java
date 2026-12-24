@@ -1,50 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class og0 extends xxa {
-    public final byte O0;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+public final class og0 implements rg0 {
+    public final sg0 a;
+    public final dhe[] b;
+    public final Runnable[] c;
+    public final h46[] d;
 
-    public og0(Context context, byte b) {
-        super(context);
-        this.O0 = b;
+    public og0(sg0 sg0Var, dhe[] dheVarArr, Runnable[] runnableArr, h46[] h46VarArr) {
+        this.a = sg0Var;
+        this.b = dheVarArr;
+        this.c = runnableArr;
+        this.d = h46VarArr;
     }
 
     @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.O0) {
-            case 0:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
+    public final void dispose() {
+        sg0 sg0Var = this.a;
+        dhe[] dheVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        h46[] h46VarArr = this.d;
+        dheVarArr[0] = null;
+        if (sg0Var.e.contains(runnableArr)) {
+            pv3 pv3Var = Utilities.e;
+            pv3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                pv3Var.a(runnable);
+            }
+            sg0Var.e.remove(runnableArr);
         }
-    }
-
-    @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.O0) {
-            case 1:
-                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            case 2:
-                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.O0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        for (h46 h46Var : h46VarArr) {
+            Bitmap bitmap = (Bitmap) sg0Var.b.remove(h46Var);
+            sg0Var.c.remove(h46Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
         }
     }
 }

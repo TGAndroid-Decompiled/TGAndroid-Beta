@@ -1,55 +1,49 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-public final class spb extends AsyncTask {
-    public final String a;
-    public final je1 b;
-    public final en4 c;
-    public final hm8 d;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+public final class spb implements kyc {
+    public final byte a;
+    public final tpb b;
 
-    public spb(hm8 hm8Var, String str, je1 je1Var, en4 en4Var) {
-        this.d = hm8Var;
-        this.a = str;
-        this.b = je1Var;
-        this.c = en4Var;
+    public spb(tpb tpbVar, byte b) {
+        this.a = b;
+        this.b = tpbVar;
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Void[] voidArr = (Void[]) objArr;
-        hm8 hm8Var = this.d;
-        try {
-            on9 c = vpb.c(def.a(this.b), new kf3(this.a, (byte) 1));
-            Object obj = hm8Var.b;
-            return new tpb(c, null);
-        } catch (wpb e) {
-            Object obj2 = hm8Var.b;
-            return new tpb(null, e);
-        }
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        tpb tpbVar = (tpb) obj;
-        Object obj2 = this.d.b;
-        on9 on9Var = tpbVar.a;
-        en4 en4Var = this.c;
-        if (on9Var != null) {
-            p pVar = (p) en4Var.b;
-            if (pVar.R0) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        tpb tpbVar = this.b;
+        switch (b) {
+            case 0:
+                bsb bsbVar = tpbVar.c;
+                bsbVar.c0 = (TLRPC.Document) obj;
+                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
+                TLRPC.Document document = bsbVar.c0;
+                int i = pq7.A5;
+                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                tL_inputDocument.id = document.id;
+                tL_inputDocument.access_hash = document.access_hash;
+                tL_inputDocument.file_reference = document.file_reference;
+                tL_inputFileStoryDocument.doc = tL_inputDocument;
+                tpbVar.c(tL_inputFileStoryDocument);
                 return;
-            }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) on9Var.c, (String) on9Var.b);
-            bm.g3(new a58(en4Var, (byte) 11));
-            return;
-        }
-        wpb wpbVar = tpbVar.b;
-        if (wpbVar != null) {
-            en4Var.U(wpbVar);
-        } else {
-            en4Var.U(new RuntimeException("Somehow got neither a token response or an error response"));
+            default:
+                n0d n0dVar = (n0d) obj;
+                tpbVar.J = n0dVar;
+                tpbVar.I.r0 = n0dVar;
+                tpbVar.H = n0dVar.r / 1000;
+                if (n0dVar.b()) {
+                    MediaController.x().e0(tpbVar.I, false, false, false);
+                    return;
+                } else if (new File(tpbVar.I.r0.o).renameTo(new File(tpbVar.e))) {
+                    ok4.I(tpbVar.Q.a).k0(false, 33554432, tpbVar.e, false);
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 }

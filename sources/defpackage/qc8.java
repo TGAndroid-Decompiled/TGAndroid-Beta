@@ -1,33 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
-public final class qc8 implements hd8 {
-    public final p a;
+import android.animation.ValueAnimator;
+public final class qc8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xd8 b;
 
-    public qc8(p pVar) {
-        this.a = pVar;
+    public qc8(xd8 xd8Var, byte b) {
+        this.a = b;
+        this.b = xd8Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tLMethod_payments_validateRequestedInfo;
-        pVar.I0(tLMethod_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xd8 xd8Var = this.b;
+        switch (b) {
+            case 0:
+                xd8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                xd8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xd8Var.H1 = floatValue;
+                xd8Var.F1.setTransitionProgress(floatValue);
+                return;
+        }
     }
 }

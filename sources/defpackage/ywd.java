@@ -1,47 +1,83 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class ywd {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+import java.util.ListIterator;
+public final class ywd extends fvc implements ListIterator {
+    public final int b;
+    public int c;
+    public final bxd d;
 
-    public static defpackage.jj2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ywd.a(java.lang.String):jj2");
+    public ywd(bxd bxdVar, int i) {
+        super((byte) 2);
+        int size = bxdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = bxdVar;
+            return;
+        }
+        hv3.e(ysf.c(i, size, "index"));
+        throw null;
     }
 
-    public static gk9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        iv5 p = lv5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (cif.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = cif.a(xmlPullParser, concat3);
-                String a3 = cif.a(xmlPullParser, concat4);
-                String a4 = cif.a(xmlPullParser, concat5);
-                String a5 = cif.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new dp7(a2, a3, j, j2));
-                } else {
-                    return gk9.e;
-                }
-            }
-        } while (!cif.b(xmlPullParser, concat2));
-        return p.f();
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

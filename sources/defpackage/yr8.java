@@ -1,46 +1,30 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class yr8 extends Drawable {
-    public final tx9 a;
-    public int b;
-    public int c = 255;
+import android.net.Uri;
+public final class yr8 implements kyc {
+    public final byte a;
+    public final ds8 b;
+    public final boolean c;
 
-    public yr8(k0c k0cVar) {
-        int u0 = p0c.u0(p0c.c6, k0cVar);
-        this.b = u0;
-        this.a = p0c.W(u0, 0, 0);
-    }
-
-    public abstract void a(int i);
-
-    @Override
-    public final int getAlpha() {
-        return this.c;
+    public yr8(ds8 ds8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ds8Var;
+        this.c = z;
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        ds8 ds8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                d61.F(ds8Var.b.i0, z).j();
+                return;
+            default:
+                d61.F(ds8Var.b.i0, z).j();
+                return;
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

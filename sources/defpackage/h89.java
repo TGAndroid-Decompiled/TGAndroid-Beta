@@ -1,93 +1,13 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class h89 implements RequestTimeDelegate {
-    public final byte a;
-    public final gqa b;
-
-    public h89(gqa gqaVar, byte b) {
-        this.a = b;
-        this.b = gqaVar;
-    }
-
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class h89 extends eo4 {
     @Override
-    public final void run(final long j) {
-        byte b = this.a;
-        final gqa gqaVar = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        gqa gqaVar2 = gqaVar;
-                        switch (b2) {
-                            case 0:
-                                gqaVar2.e = SystemClock.elapsedRealtime();
-                                gqaVar2.c = false;
-                                if (j2 == -1) {
-                                    gqaVar2.d = false;
-                                    gqaVar2.b = 0L;
-                                } else {
-                                    gqaVar2.b = j2;
-                                    gqaVar2.d = true;
-                                }
-                                xw7.e().k(287, gqaVar2);
-                                return;
-                            default:
-                                gqaVar2.e = SystemClock.elapsedRealtime();
-                                gqaVar2.c = false;
-                                if (j2 == -1) {
-                                    gqaVar2.d = false;
-                                    gqaVar2.b = 0L;
-                                } else {
-                                    gqaVar2.b = j2;
-                                    gqaVar2.d = true;
-                                }
-                                xw7.e().k(287, gqaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        gqa gqaVar2 = gqaVar;
-                        switch (b2) {
-                            case 0:
-                                gqaVar2.e = SystemClock.elapsedRealtime();
-                                gqaVar2.c = false;
-                                if (j2 == -1) {
-                                    gqaVar2.d = false;
-                                    gqaVar2.b = 0L;
-                                } else {
-                                    gqaVar2.b = j2;
-                                    gqaVar2.d = true;
-                                }
-                                xw7.e().k(287, gqaVar2);
-                                return;
-                            default:
-                                gqaVar2.e = SystemClock.elapsedRealtime();
-                                gqaVar2.c = false;
-                                if (j2 == -1) {
-                                    gqaVar2.d = false;
-                                    gqaVar2.b = 0L;
-                                } else {
-                                    gqaVar2.b = j2;
-                                    gqaVar2.d = true;
-                                }
-                                xw7.e().k(287, gqaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(cn.M(2.0f), 0.0f);
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
     }
 }

@@ -1,194 +1,45 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public class ma4 extends jc5 {
-    public final boolean Q;
-    public final SparseIntArray R;
-    public final SparseIntArray S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+public abstract class ma4 {
+    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
+    public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public ma4(int i, boolean z) {
-        super(i);
-        this.R = new SparseIntArray();
-        this.S = new SparseIntArray();
-        this.Q = z;
+    public static void a(java.lang.String r8, defpackage.lu7 r9, defpackage.lm0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma4.a(java.lang.String, lu7, lm0, java.nio.charset.Charset):void");
     }
 
-    public static jya A1(jya jyaVar) {
-        if (jyaVar == null) {
-            return null;
+    public static defpackage.dy6 b(java.lang.String r27, defpackage.tb4 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma4.b(java.lang.String, tb4, java.util.AbstractMap):dy6");
+    }
+
+    public static boolean c(String str) {
+        byte[] bytes = str.getBytes(bxb.b);
+        int length = bytes.length;
+        if (length % 2 != 0) {
+            return false;
         }
-        float f = jyaVar.a;
-        float f2 = 100.0f;
-        if (f == 0.0f) {
-            jyaVar.a = 100.0f;
-            f = 100.0f;
-        }
-        float f3 = jyaVar.b;
-        if (f3 == 0.0f) {
-            jyaVar.b = 100.0f;
-        } else {
-            f2 = f3;
-        }
-        float f4 = f / f2;
-        if (f4 <= 4.0f && f4 >= 0.2f) {
-            return jyaVar;
-        }
-        float max = Math.max(f, f2);
-        jyaVar.a = max;
-        jyaVar.b = max;
-        return jyaVar;
-    }
-
-    public jya B1(int i) {
-        return new jya(100.0f, 100.0f);
-    }
-
-    public final boolean C1(int i) {
-        z1();
-        if (this.S.get(i, Integer.MAX_VALUE) != Integer.MAX_VALUE) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int H(yj2 yj2Var, zi9 zi9Var) {
-        return zi9Var.b();
-    }
-
-    @Override
-    public final int u(yj2 yj2Var, zi9 zi9Var) {
-        return 1;
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
-    }
-
-    public final void z1() {
-        jya jyaVar;
-        int i;
-        int min;
-        boolean z;
-        boolean z2;
-        float f;
-        SparseIntArray sparseIntArray = this.R;
-        if (sparseIntArray.size() != z() || this.W != this.m || this.T != this.J) {
-            int i2 = this.m;
-            this.W = i2;
-            float f2 = i2;
-            if (f2 == 0.0f) {
-                f2 = 100.0f;
+        for (int i = 0; i < length; i += 2) {
+            int i2 = bytes[i] & 255;
+            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
+                return false;
             }
-            sparseIntArray.clear();
-            SparseIntArray sparseIntArray2 = this.S;
-            sparseIntArray2.clear();
-            boolean z3 = false;
-            this.V = 0;
-            this.U = 0;
-            int z4 = z();
-            this.T = z4;
-            if (z4 == 0) {
-                return;
-            }
-            int M = bm.M(100.0f);
-            int i3 = this.J;
-            boolean z5 = this.Q;
-            int i4 = z4 + (z5 ? 1 : 0);
-            int i5 = 0;
-            int i6 = 0;
-            int i7 = i3;
-            while (i5 < i4) {
-                if (i5 < z4) {
-                    jyaVar = A1(B1(i5));
-                } else {
-                    jyaVar = null;
-                }
-                if (jyaVar == null) {
-                    if (i6 != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = z3;
-                    }
-                    i = M;
-                    min = i3;
-                } else {
-                    i = M;
-                    min = Math.min(i3, (int) Math.floor((((jyaVar.a / jyaVar.b) * M) / f2) * i3));
-                    if (i7 >= min && (min <= 33 || i7 >= min - 15)) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    if (jyaVar.c) {
-                        sparseIntArray.put(i5, i7);
-                        this.V++;
-                        f = f2;
-                        i7 = i3;
-                        i6 = 0;
-                        i5++;
-                        M = i;
-                        f2 = f;
-                        z3 = false;
-                    } else {
-                        z2 = z;
-                    }
-                }
-                if (z2) {
-                    if (i7 != 0 && i6 != 0) {
-                        int i8 = i7 / i6;
-                        int i9 = i5 - i6;
-                        f = f2;
-                        int i10 = i9;
-                        while (true) {
-                            int i11 = i9 + i6;
-                            if (i10 >= i11) {
-                                break;
-                            }
-                            if (i10 == i11 - 1) {
-                                sparseIntArray.put(i10, sparseIntArray.get(i10) + i7);
-                            } else {
-                                sparseIntArray.put(i10, sparseIntArray.get(i10) + i8);
-                            }
-                            i7 -= i8;
-                            i10++;
-                        }
-                        sparseIntArray2.put(i5 - 1, this.V);
-                    } else {
-                        f = f2;
-                    }
-                    if (i5 == z4) {
-                        break;
-                    }
-                    this.V++;
-                    i7 = i3;
-                    i6 = 0;
-                } else {
-                    f = f2;
-                    if (i7 < min) {
-                        min = i7;
-                    }
-                }
-                if (this.V == 0) {
-                    this.U = Math.max(this.U, i5);
-                }
-                if (i5 == z4 - 1 && !z5) {
-                    sparseIntArray2.put(i5, this.V);
-                }
-                i6++;
-                i7 -= min;
-                sparseIntArray.put(i5, min);
-                i5++;
-                M = i;
-                f2 = f;
-                z3 = false;
-            }
-            this.V++;
         }
+        return true;
+    }
+
+    public static boolean d(int i, vzc vzcVar, tb4 tb4Var) {
+        int i2 = vzcVar.d;
+        e8e e8eVar = vzcVar.c[tb4Var.ordinal()];
+        byte b2 = e8eVar.a;
+        int i3 = 0;
+        for (uzc uzcVar : (uzc[]) e8eVar.b) {
+            i3 += uzcVar.a;
+        }
+        if (i2 - (i3 * b2) < (i + 7) / 8) {
+            return false;
+        }
+        return true;
     }
 }

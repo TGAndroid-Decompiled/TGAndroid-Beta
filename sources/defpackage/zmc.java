@@ -1,112 +1,129 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class zmc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import java.util.HashMap;
+import java.util.HashSet;
+public class zmc {
+    public boolean A;
+    public zq9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public zq9 m;
+    public zq9 n;
+    public zq9 o;
+    public int p;
+    public zq9 q;
+    public zq9 r;
+    public int s;
+    public int t;
+    public int u;
+    public zq9 v;
+    public ymc w;
+    public boolean x;
+    public zq9 y;
+    public int z;
+    public int a = Integer.MAX_VALUE;
+    public int b = Integer.MAX_VALUE;
+    public int c = Integer.MAX_VALUE;
+    public int d = Integer.MAX_VALUE;
+    public int i = Integer.MAX_VALUE;
+    public int j = Integer.MAX_VALUE;
+    public boolean k = true;
+    public boolean l = true;
 
-    public zmc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public zmc() {
+        bw4 bw4Var = b16.b;
+        zq9 zq9Var = zq9.e;
+        this.m = zq9Var;
+        this.n = zq9Var;
+        this.o = zq9Var;
+        this.p = 0;
+        this.q = zq9Var;
+        this.r = zq9Var;
+        this.s = 0;
+        this.t = Integer.MAX_VALUE;
+        this.u = Integer.MAX_VALUE;
+        this.v = zq9Var;
+        this.w = ymc.d;
+        this.x = false;
+        this.y = zq9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = zq9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    public final void a() {
-        mo7 mo7Var;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                mo7Var = new mo7((byte) 28);
-            } else {
-                mo7Var = new mo7((byte) 28);
-            }
-            if (mo7Var.c(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    public static zq9 e(String[] strArr) {
+        z06 p = b16.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(ayc.Y(str));
         }
-        this.a = true;
+        return p.g();
     }
 
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public void a(xmc xmcVar) {
+        this.H.put(xmcVar.a, xmcVar);
     }
 
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
+    public anc b() {
+        return new anc(this);
     }
 
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
+    public zmc c() {
+        this.H.clear();
+        return this;
     }
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return ui0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return ui0.c(this.b);
-    }
-
-    public zmc(Spannable spannable) {
-        this.b = spannable;
+    public final void d(anc ancVar) {
+        this.a = ancVar.a;
+        this.b = ancVar.b;
+        this.c = ancVar.c;
+        this.d = ancVar.d;
+        this.e = ancVar.e;
+        this.f = ancVar.f;
+        this.g = ancVar.g;
+        this.h = ancVar.h;
+        this.i = ancVar.i;
+        this.j = ancVar.j;
+        this.k = ancVar.k;
+        this.l = ancVar.l;
+        this.n = ancVar.n;
+        this.m = ancVar.m;
+        this.o = ancVar.o;
+        this.p = ancVar.p;
+        this.q = ancVar.q;
+        this.s = ancVar.s;
+        this.r = ancVar.r;
+        this.t = ancVar.t;
+        this.u = ancVar.u;
+        this.v = ancVar.v;
+        this.w = ancVar.w;
+        this.x = ancVar.x;
+        this.y = ancVar.y;
+        this.z = ancVar.A;
+        this.A = ancVar.B;
+        this.B = ancVar.z;
+        this.C = ancVar.C;
+        this.D = ancVar.D;
+        this.E = ancVar.E;
+        this.F = ancVar.F;
+        this.G = ancVar.G;
+        this.I = new HashSet(ancVar.I);
+        this.H = new HashMap(ancVar.H);
     }
 }

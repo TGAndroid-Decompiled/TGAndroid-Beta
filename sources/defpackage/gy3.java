@@ -1,19 +1,27 @@
 package defpackage;
+public final class gy3 implements Runnable {
+    public final byte a;
+    public final iy3 b;
+    public final jy3 c;
 
-import android.content.DialogInterface;
-public final class gy3 implements DialogInterface.OnShowListener {
-    public final ly3 a;
-
-    public gy3(ly3 ly3Var) {
-        this.a = ly3Var;
+    public gy3(iy3 iy3Var, jy3 jy3Var, byte b) {
+        this.a = b;
+        this.b = iy3Var;
+        this.c = jy3Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        ly3 ly3Var = this.a;
-        tcd tcdVar = ly3Var.i1;
-        if (ly3Var.D0() && tcdVar.f()) {
-            tcdVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 2));
+    public final void run() {
+        byte b = this.a;
+        jy3 jy3Var = this.c;
+        iy3 iy3Var = this.b;
+        switch (b) {
+            case 0:
+                jy3Var.J(iy3Var.a, iy3Var.b);
+                return;
+            default:
+                jy3Var.z(iy3Var.a, iy3Var.b);
+                return;
         }
     }
 }

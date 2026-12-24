@@ -1,16 +1,12 @@
 package defpackage;
-public final class lq4 extends oz2 {
-    public kq4 a;
-    public fz8 b;
-    public e21 c;
-    public boolean d;
-    public Object e;
-    public int f;
+public final class lq4 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= Integer.MIN_VALUE;
-        return m0f.a(null, null, false, this);
+    public lq4(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 }

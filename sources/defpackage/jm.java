@@ -1,41 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getCustomEmojiDocuments;
-public final class jm implements Runnable {
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class jm implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final mm b;
-    public final ArrayList c;
-    public final HashSet d;
+    public final View b;
 
-    public jm(mm mmVar, ArrayList arrayList, HashSet hashSet, byte b) {
+    public jm(View view, byte b) {
         this.a = b;
-        this.b = mmVar;
-        this.c = arrayList;
-        this.d = hashSet;
+        this.b = view;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        HashSet hashSet = this.d;
-        ArrayList arrayList = this.c;
-        mm mmVar = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                bm.g3(new jm(mmVar, arrayList, hashSet, (byte) 1));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
+                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * cn.M(4.0f)));
+                return;
+            case 1:
+                float f = ChatActivityEnterView.s9;
+                view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                mmVar.d(arrayList);
-                if (!hashSet.isEmpty()) {
-                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    TLMethod_messages_getCustomEmojiDocuments tLMethod_messages_getCustomEmojiDocuments = new TLMethod_messages_getCustomEmojiDocuments();
-                    tLMethod_messages_getCustomEmojiDocuments.document_id = arrayList2;
-                    ConnectionsManager.getInstance(mmVar.e).sendRequest(tLMethod_messages_getCustomEmojiDocuments, new km(mmVar, arrayList2, (byte) 0));
-                    return;
-                }
+                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin2);
+                view.setScaleY(sin2);
                 return;
         }
     }

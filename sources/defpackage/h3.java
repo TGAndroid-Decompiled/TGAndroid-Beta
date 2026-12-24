@@ -6,11 +6,11 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 import java.util.SortedSet;
 public final class h3 extends k3 implements NavigableSet {
-    public final wq7 e;
+    public final ax7 e;
 
-    public h3(wq7 wq7Var, NavigableMap navigableMap) {
-        super(wq7Var, navigableMap);
-        this.e = wq7Var;
+    public h3(ax7 ax7Var, NavigableMap navigableMap) {
+        super(ax7Var, navigableMap);
+        this.e = ax7Var;
     }
 
     @Override
@@ -34,6 +34,11 @@ public final class h3 extends k3 implements NavigableSet {
     }
 
     @Override
+    public final NavigableMap c() {
+        return (NavigableMap) ((SortedMap) this.b);
+    }
+
+    @Override
     public final NavigableSet headSet(Object obj, boolean z) {
         return new h3(this.e, c().headMap(obj, z));
     }
@@ -41,11 +46,6 @@ public final class h3 extends k3 implements NavigableSet {
     @Override
     public final Object higher(Object obj) {
         return c().higherKey(obj);
-    }
-
-    @Override
-    public final NavigableMap c() {
-        return (NavigableMap) ((SortedMap) this.b);
     }
 
     @Override

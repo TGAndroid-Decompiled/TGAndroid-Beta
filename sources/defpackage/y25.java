@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class y25 extends xkc {
-    public static final int b = 0;
+import android.animation.ValueAnimator;
+public final class y25 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final cp0 b;
 
-    static {
-        xkc.h(new xkc());
+    public y25(cp0 cp0Var, byte b) {
+        this.a = b;
+        this.b = cp0Var;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        aea aeaVar = (aea) view;
-        TLRPC.Chat chat = (TLRPC.Chat) ykcVar.H;
-        aeaVar.h(chat.participants_count, chat);
-        aeaVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, false, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cp0 cp0Var = this.b;
+        switch (b) {
+            case 0:
+                ((i35) cp0Var.c).invalidate();
+                return;
+            default:
+                ((i35) cp0Var.c).invalidate();
+                return;
+        }
     }
 }

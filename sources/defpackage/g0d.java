@@ -1,19 +1,26 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class g0d {
-    public static final int[] a;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class g0d implements Runnable {
+    public final byte a;
+    public final VideoCapturerDevice b;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    public g0d(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                return;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                return;
         }
     }
 }

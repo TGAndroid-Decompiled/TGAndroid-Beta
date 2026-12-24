@@ -1,26 +1,16 @@
 package defpackage;
-public final class xod extends lyf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public xod(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        nmf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+public final class xod {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public rq2 i;
 }

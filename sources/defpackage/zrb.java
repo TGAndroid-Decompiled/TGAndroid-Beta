@@ -1,4 +1,7 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 public interface zrb {
-    Object get();
+    Bitmap j(BitmapFactory.Options options);
 }

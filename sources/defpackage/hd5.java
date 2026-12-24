@@ -1,158 +1,418 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.Serializable;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.Pair;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hd5 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public abstract class hd5 extends e {
+    public au0 H;
+    public int I;
+    public di6 J;
+    public boolean K;
+    public boolean L;
+    public int M;
+    public int N;
+    public final Paint O;
+    public int P;
+    public boolean Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public final ed5 a;
+    public final ed5 b;
+    public uo9 c;
+    public Drawable d;
+    public teb e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public int r;
+    public gd5 s;
+    public float w;
+    public final Canvas x;
+    public float y;
 
-    public hd5(gd6 gd6Var, TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        this.a = (byte) 12;
-        this.b = gd6Var;
-        this.d = tLObject;
-        this.c = hashSet;
-        this.e = tL_error;
+    public hd5() {
+        super(null);
+        int i = l8c.yk;
+        int i2 = l8c.zk;
+        int i3 = l8c.Ak;
+        int i4 = l8c.Bk;
+        this.a = new ed5(i, i2, i3, i4, null, (byte) 0);
+        ed5 ed5Var = new ed5(i, i2, i3, i4, null, (byte) 1);
+        this.b = ed5Var;
+        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
+        this.I = -1;
+        this.K = true;
+        this.O = new Paint();
+        ed5Var.n = true;
+        this.T = -1;
     }
 
-    private final void a() {
-        byte[] bArr = (byte[]) this.c;
-        fc7 fc7Var = (fc7) this.d;
-        ConcurrentHashMap concurrentHashMap = MediaController.K1;
-        fc7 fc7Var2 = (fc7) ((MediaController) this.b).d0.remove((String) this.e);
-        if (fc7Var2 != null) {
-            int i = fc7Var2.K1;
-            if (bArr != null && fc7Var2.I0() != null) {
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= fc7Var2.I0().attributes.size()) {
-                        break;
-                    }
-                    TLRPC.DocumentAttribute documentAttribute = fc7Var2.I0().attributes.get(i2);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
-                        documentAttribute.waveform = bArr;
-                        documentAttribute.flags |= 4;
+    public void C0() {
+        View view;
+        int i;
+        uo9 uo9Var = this.c;
+        if (uo9Var != null && uo9Var.getChildCount() > 0) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.getChildCount()) {
+                    view = this.c.getChildAt(i2);
+                    this.c.getClass();
+                    i = RecyclerView.U(view);
+                    if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
+                        view.getTop();
                         break;
                     }
                     i2++;
+                } else {
+                    view = null;
+                    i = -1;
+                    break;
                 }
-                TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-                tL_messages_messages.messages.add(fc7Var2.k);
-                en7.a0(i).l1(-1, 0, fc7Var.r1 ? 1 : 0, fc7.E0(fc7Var2.k), 0L, tL_messages_messages, false);
-                xw7.f(i).k(xw7.o0, Long.valueOf(fc7.E0(fc7Var2.k)), ho4.t(fc7Var2));
+            }
+            if (view != null) {
+                this.T = i;
+                this.U = view.getTop();
             }
         }
     }
 
-    private final void b() {
-        ((uz6) this.b).e1(5, true, false, false, new rd((boolean[]) this.c, (ArrayList[]) this.d, (ly6) this.e, (byte) 27));
+    public final Paint D0(float f, float f2) {
+        int measuredWidth = this.s.getMeasuredWidth();
+        int measuredHeight = this.s.getMeasuredHeight();
+        ed5 ed5Var = this.b;
+        ed5Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
+        return ed5Var.f;
     }
 
-    private final void c() {
-        uz6 uz6Var = (uz6) this.b;
-        String[] strArr = (String[]) this.c;
-        rz6 rz6Var = (rz6) this.d;
-        ArrayList arrayList = (ArrayList) this.e;
-        for (String str : strArr) {
-            if (uz6Var.C1.get(str) != null) {
-                return;
-            }
+    public final void E0() {
+        if (this.s.getMeasuredWidth() != 0 && this.s.getMeasuredHeight() != 0 && this.H != null) {
+            int measuredWidth = this.s.getMeasuredWidth();
+            int measuredHeight = this.s.getMeasuredHeight();
+            ed5 ed5Var = this.a;
+            ed5Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
+            Canvas canvas = this.x;
+            canvas.save();
+            canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
+            canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), ed5Var.f);
+            canvas.restore();
         }
-        rz6Var.c(null, arrayList);
     }
 
-    private final void d() {
-        ArrayList arrayList = (ArrayList) this.b;
-        ArrayList arrayList2 = (ArrayList) this.c;
-        taa taaVar = (taa) this.d;
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        String lowerCase = ((String) this.e).toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
-                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
-                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
-                        String str = arrayList5.get(i2).keyword.get(i3);
-                        if (lowerCase.equals(str)) {
-                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        }
+    public final void F0() {
+        if (this.H != null) {
+            if (this.actionBar != null || this.simpleActionBar != null) {
+                this.O.setColor(getThemedColor(l8c.b5));
+                if (this.actionBar != null) {
+                    int v0 = l8c.v0(null, l8c.Ck, false);
+                    if (v0 != this.R) {
+                        this.R = v0;
+                        this.actionBar.L(v0, false);
+                    }
+                    int p = or2.p(v0, 60);
+                    a aVar = this.actionBar;
+                    if (aVar.t0 != p) {
+                        aVar.K(p, false);
                     }
                 }
-            }
-        }
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
-                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
-                        String str2 = arrayList6.get(i5).keyword.get(i6);
-                        if (lowerCase.equals(str2)) {
-                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        }
+                this.e.a.g();
+                au0 au0Var = this.H;
+                if (au0Var != null) {
+                    boolean z = this.Q;
+                    TextView textView = (TextView) au0Var.b;
+                    if (z) {
+                        int i = l8c.A6;
+                        textView.setTextColor(l8c.v0(null, i, false));
+                        ((vj6) this.H.c).setTextColor(l8c.v0(null, i, false));
+                        ((vj6) this.H.c).setLinkTextColor(l8c.v0(null, l8c.Rc, false));
+                    } else {
+                        int i2 = l8c.Ck;
+                        textView.setTextColor(l8c.v0(null, i2, false));
+                        ((vj6) this.H.c).setTextColor(l8c.v0(null, i2, false));
+                        ((vj6) this.H.c).setLinkTextColor(l8c.v0(null, l8c.Rc, false));
                     }
                 }
+                E0();
             }
         }
-        arrayList3.addAll(arrayList4);
-        taaVar.a(arrayList3);
     }
 
-    private final void e() {
-        i57 i57Var = (i57) this.b;
-        mo9 mo9Var = (mo9) this.c;
-        try {
-            mo9Var.m(i57Var.b((g47) this.d, (rq6) this.e));
-        } catch (RuntimeException e) {
-            mo9Var.l(e);
+    public final void G0(boolean z) {
+        if (z != this.f) {
+            this.f = z;
+            this.e.setPaused(z);
+            this.s.invalidate();
+        }
+    }
+
+    public boolean H0() {
+        return this instanceof djb;
+    }
+
+    @Override
+    public View createView(Context context) {
+        int i;
+        this.hasOwnBackground = true;
+        Rect rect = new Rect();
+        Drawable mutate = context.getDrawable(2131232760).mutate();
+        this.d = mutate;
+        int themedColor = getThemedColor(l8c.b5);
+        this.S = themedColor;
+        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+        this.d.getPadding(rect);
+        hx5 hx5Var = this.parentLayout;
+        if (hx5Var != null && ((ActionBarLayout) hx5Var).W0) {
+            i = 0;
+        } else {
+            i = cn.m;
+        }
+        this.M = i;
+        this.s = new gd5(this, getParentActivity());
+        if (this.simpleActionBar == null) {
+            hx5 hx5Var2 = this.parentLayout;
+            if (hx5Var2 != null && ((ActionBarLayout) hx5Var2).W0) {
+                this.actionBar.setOccupyStatusBar(false);
+            }
+            this.actionBar.setAddToContainer(false);
+        }
+        this.c = new uo9(context, null);
+        di6 s0 = s0(context);
+        this.J = s0;
+        this.c.setLayoutManager(s0);
+        di6 di6Var = this.J;
+        if (di6Var instanceof mm4) {
+            ((mm4) di6Var).R = true;
+        }
+        zo9 r0 = r0();
+        this.c.setAdapter(r0);
+        boolean z = r0 instanceof suc;
+        uo9 uo9Var = this.c;
+        if (z) {
+            c52 c52Var = new c52(this, (byte) 2);
+            int M = cn.M(12.0f);
+            float M2 = cn.M(16.0f);
+            uo9Var.getClass();
+            SparseIntArray sparseIntArray = new SparseIntArray();
+            Pair pair = new Pair(new q(uo9Var, c52Var, sparseIntArray, (byte) 3), new c52(sparseIntArray, (byte) 8));
+            uo9Var.B1((lyc) pair.first, (lyc) pair.second, M, M2, true);
+        } else {
+            uo9Var.setSections(true);
+        }
+        this.c.setClipToPadding(false);
+        this.c.l(new bt2(this, (byte) 18));
+        this.H = new au0(context);
+        gd5 gd5Var = this.s;
+        teb t0 = t0();
+        this.e = t0;
+        gd5Var.addView(t0, mgf.c(-2.0f, -1));
+        this.s.addView(this.H, mgf.c(-2.0f, -1));
+        p0();
+        this.s.addView(x0());
+        this.fragmentView = this.s;
+        bl2 bl2Var = new bl2(this, (byte) 22);
+        v4b v4bVar = this.simpleActionBar;
+        if (v4bVar != null) {
+            v4bVar.setBackground(null);
+            this.simpleActionBar.setBackButtonImage(2131231249);
+            this.simpleActionBar.setActionBarMenuOnItemClick(bl2Var);
+            this.simpleActionBar.setForceSkipTouches(true);
+        } else {
+            this.actionBar.setBackground(null);
+            this.actionBar.setCastShadows(false);
+            this.actionBar.setBackButtonImage(2131231249);
+            this.actionBar.setActionBarMenuOnItemClick(bl2Var);
+            this.actionBar.setForceSkipTouches(true);
+        }
+        F0();
+        return this.fragmentView;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return qnf.a(new m30(this, (byte) 7), l8c.uk, l8c.vk, l8c.wk, l8c.xk, l8c.yk, l8c.zk, l8c.Ak, l8c.Bk, l8c.Ck, l8c.Ek, l8c.Fk, l8c.Dk, l8c.Ik);
+    }
+
+    @Override
+    public final boolean isActionBarCrossfadeEnabled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        if (this.Q && !l8c.I.o()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return true;
+    }
+
+    public void o0() {
+        uo9 uo9Var = this.c;
+        if (uo9Var != null && this.J != null && this.T >= 0) {
+            int i = this.U;
+            uo9Var.N(0);
+            this.J.g1(this.T, i);
+            this.T = -1;
         }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hd5.run():void");
+    public final void onDialogDismiss(Dialog dialog) {
+        super.onDialogDismiss(dialog);
+        G0(false);
     }
 
-    public hd5(gn6 gn6Var, TLObject tLObject, String str, TLRPC.TL_error tL_error) {
-        this.a = (byte) 16;
-        this.b = gn6Var;
-        this.c = tLObject;
-        this.e = str;
-        this.d = tL_error;
+    @Override
+    public void onInsets(int i, int i2, int i3, int i4) {
+        this.c.setPadding(0, 0, 0, i4);
     }
 
-    public hd5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    @Override
+    public void onPause() {
+        super.onPause();
+        teb tebVar = this.e;
+        if (tebVar != null) {
+            tebVar.setPaused(true);
+        }
     }
 
-    public hd5(Object obj, String str, Serializable serializable, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = str;
-        this.c = serializable;
-        this.d = obj2;
+    @Override
+    public void onResume() {
+        super.onResume();
+        this.e.setPaused(false);
     }
 
-    public hd5(String str, ArrayList arrayList, ArrayList arrayList2, taa taaVar) {
-        this.a = (byte) 27;
-        this.e = str;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = taaVar;
+    @Override
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            int themedColor = getThemedColor(l8c.b5);
+            Drawable drawable = this.d;
+            if (drawable != null && themedColor != this.S) {
+                this.S = themedColor;
+                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            teb tebVar = this.e;
+            if (tebVar != null && tebVar.a != null && this.s != null) {
+                F0();
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    public void p0() {
+        this.s.addView(this.c, mgf.c(-1.0f, -1));
+    }
+
+    public final void q0(String str, CharSequence charSequence, FrameLayout frameLayout, hr0 hr0Var) {
+        au0 au0Var = this.H;
+        FrameLayout frameLayout2 = (FrameLayout) au0Var.e;
+        ((TextView) au0Var.b).setText(str);
+        vj6 vj6Var = (vj6) au0Var.c;
+        vj6Var.setText(charSequence);
+        vj6Var.setMaxWidth(ws5.a(vj6Var.getText(), vj6Var.getPaint()));
+        FrameLayout frameLayout3 = (FrameLayout) au0Var.d;
+        if (frameLayout != null) {
+            frameLayout3.removeAllViews();
+            frameLayout3.addView(frameLayout, mgf.e(-1, -2, 1));
+            frameLayout3.setClickable(frameLayout.isClickable());
+        } else {
+            frameLayout3.setClickable(false);
+        }
+        if (hr0Var != null) {
+            frameLayout2.removeAllViews();
+            frameLayout2.addView(hr0Var, mgf.e(-1, -2, 1));
+            frameLayout2.setClickable(hr0Var.isClickable());
+        } else {
+            frameLayout2.setClickable(false);
+        }
+        au0Var.requestLayout();
+    }
+
+    public abstract zo9 r0();
+
+    public di6 s0(Context context) {
+        if (this.K) {
+            return new mm4((cn.M(68.0f) + this.M) - cn.M(16.0f), this.c);
+        }
+        return new di6();
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        boolean z;
+        Dialog showDialog = super.showDialog(dialog);
+        if (showDialog != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        G0(z);
+        return showDialog;
+    }
+
+    public teb t0() {
+        return new yb(getParentActivity(), (byte) 3);
+    }
+
+    public boolean u0() {
+        return !(this instanceof djb);
+    }
+
+    public View w0(Context context) {
+        wb wbVar = new wb((byte) 14, (Activity) context, this);
+        wbVar.setTag(-33024);
+        return wbVar;
+    }
+
+    public final FrameLayout x0() {
+        v4b v4bVar = this.simpleActionBar;
+        if (v4bVar != null) {
+            return v4bVar;
+        }
+        return this.actionBar;
+    }
+
+    public float y0() {
+        return 0.0f;
+    }
+
+    public View z0() {
+        return this.c;
+    }
+
+    public void A0(boolean z) {
+    }
+
+    public void B0(float f) {
     }
 }

@@ -1,103 +1,71 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-public final class hj5 implements View.OnKeyListener {
-    public final byte a;
-    public boolean b;
-    public final e c;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+public final class hj5 extends yj9 {
+    public final yl5 r;
 
-    public hj5(e eVar, byte b) {
-        this.a = b;
-        this.c = eVar;
+    public hj5(yl5 yl5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.r = yl5Var;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        e eVar = this.c;
-        boolean z = true;
-        switch (b) {
-            case 0:
-                pj5 pj5Var = (pj5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (pj5Var.f.r.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !pj5Var.b0.isEmpty()) {
-                        pj5Var.h.c((wj5) o40.h(1, pj5Var.b0));
-                        pj5Var.y0();
-                        pj5Var.m0();
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.Q;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (usersSelectActivity.c.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                        wj5 wj5Var = (wj5) o40.h(1, arrayList);
-                        usersSelectActivity.b.b(wj5Var);
-                        if (usersSelectActivity.y == 2) {
-                            if (wj5Var.getUid() == -9223372036854775800L) {
-                                usersSelectActivity.L &= -2;
-                            } else if (wj5Var.getUid() == -9223372036854775799L) {
-                                usersSelectActivity.L &= -3;
-                            } else if (wj5Var.getUid() == Long.MIN_VALUE) {
-                                usersSelectActivity.L &= -5;
-                            } else if (wj5Var.getUid() == -9223372036854775807L) {
-                                usersSelectActivity.L &= -9;
-                            }
-                        } else if (wj5Var.getUid() == Long.MIN_VALUE) {
-                            int i2 = usersSelectActivity.L;
-                            int i3 = pk7.w5;
-                            usersSelectActivity.L = i2 & (-2);
-                        } else if (wj5Var.getUid() == -9223372036854775807L) {
-                            int i4 = usersSelectActivity.L;
-                            int i5 = pk7.w5;
-                            usersSelectActivity.L = i4 & (-3);
-                        } else if (wj5Var.getUid() == -9223372036854775806L) {
-                            int i6 = usersSelectActivity.L;
-                            int i7 = pk7.w5;
-                            usersSelectActivity.L = i6 & (-5);
-                        } else if (wj5Var.getUid() == -9223372036854775805L) {
-                            int i8 = usersSelectActivity.L;
-                            int i9 = pk7.w5;
-                            usersSelectActivity.L = i8 & (-9);
-                        } else if (wj5Var.getUid() == -9223372036854775804L) {
-                            int i10 = usersSelectActivity.L;
-                            int i11 = pk7.w5;
-                            usersSelectActivity.L = i10 & (-17);
-                        } else if (wj5Var.getUid() == -9223372036854775803L) {
-                            int i12 = usersSelectActivity.L;
-                            int i13 = pk7.w5;
-                            usersSelectActivity.L = i12 & (-33);
-                        } else if (wj5Var.getUid() == -9223372036854775802L) {
-                            int i14 = usersSelectActivity.L;
-                            int i15 = pk7.w5;
-                            usersSelectActivity.L = i14 & (-65);
-                        } else if (wj5Var.getUid() == -9223372036854775801L) {
-                            int i16 = usersSelectActivity.L;
-                            int i17 = pk7.w5;
-                            usersSelectActivity.L = i16 & (-129);
-                        }
-                        usersSelectActivity.d0();
-                        usersSelectActivity.a0();
-                        return true;
-                    }
-                }
-                return false;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        yl5 yl5Var = this.r;
+        byte b = yl5Var.y3;
+        if (b != 0 && b != 1) {
+            z = false;
+        } else {
+            z = true;
         }
+        accessibilityNodeInfo.setEnabled(z);
+        if (yl5Var.y3 == 1) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xo6.M0(2131742735, null)));
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        yl5 yl5Var = this.r;
+        ni5 ni5Var = yl5Var.p4;
+        ArrayList arrayList = yl5Var.R3;
+        if (motionEvent.getAction() == 0 && yl5Var.y3 == 0 && yl5Var.S2 != null) {
+            cn.h3(ni5Var, 300L);
+            yl5Var.J3 = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (yl5Var.J3) {
+                cn.r(ni5Var);
+                yl5Var.J3 = false;
+            } else if (yl5Var.K3) {
+                cn.r(yl5Var.o4);
+                yl5Var.D1(0, true);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        yl5Var.u1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                arrayList.clear();
+                arrayList.addAll(yl5Var.Q3);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((ym5) arrayList.get(i)).j(true);
+                }
+                yl5Var.K3 = false;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,16 +1,30 @@
 package defpackage;
-public abstract class lt7 {
-    public static final kt7 a;
-    public static final kt7 b;
 
-    static {
-        q79 q79Var = q79.c;
-        kt7 kt7Var = null;
-        try {
-            kt7Var = (kt7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import org.json.JSONObject;
+import org.telegram.ui.p;
+public final class lt7 extends JSONObject {
+    public lt7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put("type", "PAYMENT_GATEWAY");
+                Object obj = pVar.Q0;
+                if (obj != null) {
+                    put("parameters", obj);
+                    return;
+                }
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("gateway", "stripe");
+                jSONObject.put("stripe:publishableKey", pVar.n0);
+                jSONObject.put("stripe:version", "3.5.0");
+                put("parameters", jSONObject);
+                return;
+            default:
+                put("type", "DIRECT");
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("protocolVersion", "ECv2");
+                jSONObject2.put("publicKey", pVar.O0);
+                put("parameters", jSONObject2);
+                return;
         }
-        a = kt7Var;
-        b = new Object();
     }
 }

@@ -1,145 +1,78 @@
 package defpackage;
-public final class p4c implements h17, g17 {
-    public final h17 a;
-    public final long b;
-    public g17 c;
 
-    public p4c(h17 h17Var, long j) {
-        this.a = h17Var;
-        this.b = j;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class p4c implements c7a, f38 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
+
+    public p4c(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        j38.f(i).a(this, j38.W1);
     }
 
-    @Override
-    public final void a(h17 h17Var) {
-        g17 g17Var = this.c;
-        g17Var.getClass();
-        g17Var.a(this);
-    }
-
-    @Override
-    public final long c(aa4[] aa4VarArr, boolean[] zArr, t3a[] t3aVarArr, boolean[] zArr2, long j) {
-        t3a[] t3aVarArr2 = new t3a[t3aVarArr.length];
-        int i = 0;
-        while (true) {
-            t3a t3aVar = null;
-            if (i >= t3aVarArr.length) {
-                break;
-            }
-            o4c o4cVar = (o4c) t3aVarArr[i];
-            if (o4cVar != null) {
-                t3aVar = o4cVar.a;
-            }
-            t3aVarArr2[i] = t3aVar;
-            i++;
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        n4c n4cVar = (n4c) this.c.get(Long.valueOf(j));
+        if (!this.d && n4cVar != null && !n4cVar.e) {
+            e(n4cVar);
+            n4cVar.b = Math.max(n4cVar.b, j2 + j3);
+            ok4.I(this.a).p(file.getAbsolutePath(), this.b, n4cVar.b, 0L, null);
         }
-        h17 h17Var = this.a;
-        long j2 = this.b;
-        long c = h17Var.c(aa4VarArr, zArr, t3aVarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < t3aVarArr.length; i2++) {
-            t3a t3aVar2 = t3aVarArr2[i2];
-            if (t3aVar2 == null) {
-                t3aVarArr[i2] = null;
-            } else {
-                t3a t3aVar3 = t3aVarArr[i2];
-                if (t3aVar3 == null || ((o4c) t3aVar3).a != t3aVar2) {
-                    t3aVarArr[i2] = new o4c(t3aVar2, j2);
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        n4c n4cVar = (n4c) this.c.get(Long.valueOf(j));
+        if (!this.d && n4cVar != null && !n4cVar.e) {
+            e(n4cVar);
+            n4cVar.b = Math.max(n4cVar.b, j2);
+            n4cVar.c = j2;
+            ok4.I(this.a).p(file.getAbsolutePath(), this.b, n4cVar.b, j2, null);
+        }
+    }
+
+    public final synchronized void c(long j) {
+        n4c n4cVar = (n4c) this.c.remove(Long.valueOf(j));
+        if (n4cVar == null) {
+            return;
+        }
+        n4cVar.e = true;
+        if (n4cVar.d) {
+            ok4.I(this.a).b(n4cVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        j38.f(this.a).n(this, j38.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                n4c n4cVar = (n4c) it.next();
+                if (n4cVar.d && !n4cVar.e) {
+                    ok4.I(this.a).b(n4cVar.a.getAbsolutePath(), this.b);
                 }
+                it.remove();
             }
         }
-        return c + j2;
     }
 
     @Override
-    public final void e() {
-        String str = spc.a;
-        this.a.e();
+    public final synchronized void didReceivedNotification(int r4, int r5, java.lang.Object... r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p4c.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 
-    @Override
-    public final void f(hja hjaVar) {
-        h17 h17Var = (h17) hjaVar;
-        g17 g17Var = this.c;
-        g17Var.getClass();
-        g17Var.f(this);
-    }
-
-    @Override
-    public final boolean g() {
-        return this.a.g();
-    }
-
-    @Override
-    public final long h() {
-        long h = this.a.h();
-        if (h == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+    public final void e(n4c n4cVar) {
+        if (n4cVar.d) {
+            return;
         }
-        return h + this.b;
-    }
-
-    @Override
-    public final long i(long j, w9a w9aVar) {
-        long j2 = this.b;
-        return this.a.i(j - j2, w9aVar) + j2;
-    }
-
-    @Override
-    public final void k() {
-        this.a.k();
-    }
-
-    @Override
-    public final long l(long j) {
-        long j2 = this.b;
-        return this.a.l(j - j2) + j2;
-    }
-
-    @Override
-    public final void n(long j) {
-        this.a.n(j - this.b);
-    }
-
-    @Override
-    public final long p() {
-        long p = this.a.p();
-        if (p == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        return p + this.b;
-    }
-
-    @Override
-    public final void q(g17 g17Var, long j) {
-        this.c = g17Var;
-        this.a.q(this, j - this.b);
-    }
-
-    @Override
-    public final tec s() {
-        return this.a.s();
-    }
-
-    @Override
-    public final boolean t(ei6 ei6Var) {
-        ?? obj = new Object();
-        long j = ei6Var.a;
-        obj.b = ei6Var.b;
-        obj.c = ei6Var.c;
-        obj.a = j - this.b;
-        return this.a.t(new ei6(obj));
-    }
-
-    @Override
-    public final long v() {
-        long v = this.a.v();
-        if (v == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return v + this.b;
-    }
-
-    @Override
-    public final void w(long j) {
-        this.a.w(j - this.b);
+        n4cVar.d = true;
+        ok4.I(this.a).j0(n4cVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

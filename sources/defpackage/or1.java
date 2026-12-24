@@ -1,47 +1,33 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class or1 implements xm7 {
+public final class or1 implements RequestDelegate {
     public final byte a;
-    public final boolean b;
-    public final Object c;
+    public final yx1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.User d;
 
-    public or1(byte b, Object obj, boolean z) {
+    public or1(yx1 yx1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = z;
+        this.b = yx1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
     @Override
-    public final void a(int i) {
-        i41 i41Var;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.c;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                zv1 zv1Var = ((qr1) obj).b;
-                if (i > 0 && zv1Var.getParentActivity() != null) {
-                    j41 b0 = j41.b0(zv1Var);
-                    if (this.b) {
-                        i41Var = i41.H;
-                    } else {
-                        i41Var = i41.J;
-                    }
-                    b0.m(i41Var, i, 0, 0, zv1Var.Ia).j();
-                    return;
-                }
+                cn.g3(new sr1(yx1Var, tL_error, tL_attachMenuBot, user));
                 return;
             default:
-                pr1 pr1Var = (pr1) obj;
-                zv1 zv1Var2 = pr1Var.b.b;
-                if (i >= 50) {
-                    TLRPC.Chat chat = zv1Var2.e;
-                    TLRPC.User user = zv1Var2.f;
-                    boolean z = this.b;
-                    dk.r(zv1Var2, true, chat, user, false, false, false, z, new bf1(pr1Var, z));
-                    return;
-                }
-                zv1Var2.Ga(zv1Var2.t4, true);
+                cn.g3(new sr1(yx1Var, tL_attachMenuBot, tL_error, user));
                 return;
         }
     }

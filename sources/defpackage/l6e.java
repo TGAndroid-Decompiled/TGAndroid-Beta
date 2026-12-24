@@ -1,122 +1,48 @@
 package defpackage;
+public final class l6e extends u2e {
+    public static final l6e r = new l6e(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-public final class l6e extends Fragment {
-    public static final int d = 0;
-    public int a;
-    public k0e b;
-    public boolean c;
-
-    public final void a(Task task) {
-        if (!this.c) {
-            int i = 1;
-            this.c = true;
-            Activity activity = getActivity();
-            activity.getFragmentManager().beginTransaction().remove(this).commit();
-            int i2 = this.a;
-            if (task != null) {
-                int i3 = w80.b;
-                if (activity.isFinishing()) {
-                    if (Log.isLoggable("AutoResolveHelper", 3)) {
-                        Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                        return;
-                    }
-                    return;
-                }
-                Exception exception = task.getException();
-                if (exception instanceof lo9) {
-                    try {
-                        ((lo9) exception).getStatus().d(activity, i2);
-                        return;
-                    } catch (IntentSender.SendIntentException e) {
-                        if (Log.isLoggable("AutoResolveHelper", 6)) {
-                            Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                Intent intent = new Intent();
-                if (task.isSuccessful()) {
-                    cc8 cc8Var = (cc8) task.getResult();
-                    cc8Var.getClass();
-                    Parcel obtain = Parcel.obtain();
-                    cc8Var.writeToParcel(obtain, 0);
-                    byte[] marshall = obtain.marshall();
-                    obtain.recycle();
-                    intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-                    i = -1;
-                } else if (exception instanceof bp) {
-                    bp bpVar = (bp) exception;
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(bpVar.getStatusCode(), bpVar.getMessage(), null, null));
-                } else {
-                    if (Log.isLoggable("AutoResolveHelper", 6)) {
-                        Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-                    }
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-                }
-                w80.b(activity, i2, i, intent);
-                return;
-            }
-            w80.b(activity, i2, 0, new Intent());
-        }
+    public l6e(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (w80.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (k0e) k0e.e.get(getArguments().getInt("resolveCallId"));
-        }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        k0e k0eVar = this.b;
-        if (k0eVar != null && k0eVar.b == this) {
-            k0eVar.b = null;
-        }
+    public final int g() {
+        return this.n;
     }
 
     @Override
-    public final void onResume() {
-        super.onResume();
-        k0e k0eVar = this.b;
-        if (k0eVar != null) {
-            k0eVar.b = this;
-            k0eVar.a();
-            return;
-        }
-        if (Log.isLoggable("AutoResolveHelper", 5)) {
-            Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
-        }
-        a(null);
+    public final Object get(int i) {
+        wwf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        k0e k0eVar = this.b;
-        if (k0eVar != null && k0eVar.b == this) {
-            k0eVar.b = null;
-        }
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

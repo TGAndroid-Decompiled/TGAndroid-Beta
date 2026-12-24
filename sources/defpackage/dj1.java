@@ -1,161 +1,160 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class dj1 extends FrameLayout implements h0c {
-    public final int a;
-    public final k0c b;
-    public final ArrayList c;
-    public final f1c d;
-    public final po4 e;
-    public boolean f;
-    public final bj1 h;
-    public boolean n;
-    public cqc r;
-    public String s;
-    public TLRPC.WallPaper w;
-    public final HashMap x;
-    public final HashMap y;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tlgen.TLMethod_messages_editChatParticipantRank;
+import org.telegram.tlgen.TLMethod_payments_connectStarRefBot;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
+public final class dj1 implements View.OnClickListener {
+    public final byte a = 1;
+    public final f81 b;
+    public final long c;
+    public final TLRPC.User d;
+    public final int e;
+    public final i01 f;
+    public final boolean h;
+    public final h8c n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public dj1(int i, k0c k0cVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = k0cVar;
-        po4 po4Var = new po4(getContext(), k0cVar);
-        this.e = po4Var;
-        po4Var.setViewType(14);
-        po4Var.setVisibility(0);
-        addView(po4Var, o6f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        f1c f1cVar = new f1c(activity, k0cVar, (byte) 2);
-        this.d = f1cVar;
-        f1cVar.setClipToPadding(false);
-        f1cVar.setPadding(bm.M(16.0f), bm.M(13.0f), bm.M(16.0f), bm.M(6.0f));
-        getContext();
-        cc6 cc6Var = new cc6();
-        cc6Var.i1(0);
-        f1cVar.setLayoutManager(cc6Var);
-        f1cVar.setAlpha(0.0f);
-        bj1 bj1Var = new bj1(this, i, k0cVar);
-        this.h = bj1Var;
-        f1cVar.setAdapter(bj1Var);
-        addView(f1cVar, o6f.c(130.0f, -1));
-        f1cVar.setOnItemClickListener(new u(this, (byte) 8));
-        hh2 e = hh2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new cj1(this, i), true);
-        if (!this.n) {
-            bm.X3(po4Var, true, 1.0f, true, false);
-        } else {
-            bm.X3(po4Var, false, 1.0f, true, false);
-        }
-    }
-
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int U;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            ug2 ug2Var = (ug2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, ug2Var.a()) && (!TextUtils.isEmpty(str) || !ug2Var.a.a)) {
-                z2 = false;
-            }
-            ug2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        f1c f1cVar = this.d;
-        if (i >= 0 && !z && (f1cVar.getLayoutManager() instanceof cc6)) {
-            ((cc6) f1cVar.getLayoutManager()).g1(i, (bm.q.x - bm.M(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < f1cVar.getChildCount(); i3++) {
-            View childAt = f1cVar.getChildAt(i3);
-            if ((childAt instanceof v3c) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
-                ((v3c) childAt).h(((ug2) arrayList.get(U)).d, true);
-            }
-        }
+    public dj1(f81 f81Var, b4c b4cVar, pq7 pq7Var, long j, TLRPC.User user, String[] strArr, int i, i01 i01Var, boolean z, h8c h8cVar) {
+        this.b = f81Var;
+        this.r = b4cVar;
+        this.s = pq7Var;
+        this.c = j;
+        this.d = user;
+        this.w = strArr;
+        this.e = i;
+        this.f = i01Var;
+        this.h = z;
+        this.n = h8cVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
-        this.w = wallPaper;
-        bm.e0(this.d, new zi1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((ug2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new ug2(e24.a(this.a)));
-                this.h.f();
-            }
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
+        switch (b) {
+            case 0:
+                long[] jArr = (long[]) obj3;
+                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
+                final Context context = (Context) obj;
+                final f81 f81Var = this.b;
+                if (!f81Var.U) {
+                    f81Var.setLoading(true);
+                    final long j = jArr[0];
+                    TLMethod_payments_connectStarRefBot tLMethod_payments_connectStarRefBot = new TLMethod_payments_connectStarRefBot();
+                    final int i = this.e;
+                    tLMethod_payments_connectStarRefBot.bot = pq7.v1(i).r1(starrefprogram.bot_id);
+                    tLMethod_payments_connectStarRefBot.peer = pq7.v1(i).m1(j);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                    final i01 i01Var = this.f;
+                    final long j2 = this.c;
+                    final boolean z = this.h;
+                    final h8c h8cVar = this.n;
+                    final TLRPC.User user = this.d;
+                    connectionsManager.sendRequest(tLMethod_payments_connectStarRefBot, new RequestDelegate() {
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            cn.g3(new ij1(f81.this, tLObject, i, j, i01Var, starrefprogram, j2, z, context, h8cVar, user, tL_error));
+                        }
+                    });
+                    return;
+                }
+                return;
+            default:
+                b4c b4cVar = (b4c) obj3;
+                az8 az8Var = b4cVar.f;
+                final pq7 pq7Var = (pq7) obj2;
+                String[] strArr = (String[]) obj;
+                final f81 f81Var2 = this.b;
+                if (!f81Var2.U) {
+                    EditTextBoldCursor textView = az8Var.getTextView();
+                    if (textView.getText().toString().trim().length() <= 16) {
+                        f81Var2.setLoading(true);
+                        cn.x1(az8Var);
+                        final TLMethod_messages_editChatParticipantRank tLMethod_messages_editChatParticipantRank = new TLMethod_messages_editChatParticipantRank();
+                        final long j3 = this.c;
+                        tLMethod_messages_editChatParticipantRank.peer = pq7Var.m1(j3);
+                        final TLRPC.User user2 = this.d;
+                        tLMethod_messages_editChatParticipantRank.participant = pq7.q1(user2);
+                        tLMethod_messages_editChatParticipantRank.rank = strArr[0];
+                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
+                        oc ocVar = new oc((byte) 0);
+                        final i01 i01Var2 = this.f;
+                        final boolean z2 = this.h;
+                        final h8c h8cVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(tLMethod_messages_editChatParticipantRank, ocVar, new dyc() {
+                            @Override
+                            public final void a(Object obj4, Object obj5) {
+                                int i2;
+                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
+                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
+                                i01 i01Var3 = i01Var2;
+                                if (updates != null) {
+                                    long j4 = user2.id;
+                                    TLMethod_messages_editChatParticipantRank tLMethod_messages_editChatParticipantRank2 = tLMethod_messages_editChatParticipantRank;
+                                    String str = tLMethod_messages_editChatParticipantRank2.rank;
+                                    pq7 pq7Var2 = pq7.this;
+                                    pq7Var2.I5(-j3, j4, str);
+                                    pq7Var2.d4(updates, false);
+                                    i01Var3.dismiss();
+                                    e T = LaunchActivity.T();
+                                    if (!TextUtils.isEmpty(tLMethod_messages_editChatParticipantRank2.rank) && T != null) {
+                                        d61 b0 = d61.b0(T);
+                                        if (z2) {
+                                            i2 = 2131743734;
+                                        } else {
+                                            i2 = 2131743733;
+                                        }
+                                        w51 I = b0.I(2131623990, xo6.M0(i2, null), tLMethod_messages_editChatParticipantRank2.rank);
+                                        a51 a51Var = I.e;
+                                        if (a51Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                                            ((FrameLayout.LayoutParams) a51Var.getLayoutParams()).width = -2;
+                                            ((FrameLayout.LayoutParams) a51Var.getLayoutParams()).gravity |= 1;
+                                        }
+                                        I.j();
+                                    }
+                                } else if (tL_error != null) {
+                                    j19.v(i01Var3.H, h8cVar2, tL_error, false);
+                                    f81Var2.setLoading(false);
+                                }
+                            }
+                        });
+                        return;
+                    }
+                    float f = -b4cVar.y;
+                    b4cVar.y = f;
+                    cn.E3(f, textView, null);
+                    tz0.APP_ERROR.a();
+                    return;
+                }
+                return;
         }
     }
 
-    public void setOnEmoticonSelected(cqc cqcVar) {
-        this.r = cqcVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    @Override
-    public final void updateColors() {
-        ?? r0;
-        bj1 bj1Var;
-        k0c k0cVar = this.b;
-        if (k0cVar != null) {
-            r0 = k0cVar.a();
-        } else {
-            r0 = p0c.I.o();
-        }
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            ug2 ug2Var = (ug2) arrayList.get(i);
-            if (ug2Var.c != r0) {
-                ug2Var.c = r0;
-                z = true;
-            }
-            i++;
-        }
-        f1c f1cVar = this.d;
-        if (f1cVar != null) {
-            bm.e0(f1cVar, new zi1(this, (byte) 0));
-            if (z && (bj1Var = this.h) != null) {
-                bj1Var.f();
-            }
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public dj1(f81 f81Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, i01 i01Var, long j, boolean z, Context context, h8c h8cVar, TLRPC.User user) {
+        this.b = f81Var;
+        this.r = jArr;
+        this.e = i;
+        this.s = starrefprogram;
+        this.f = i01Var;
+        this.c = j;
+        this.h = z;
+        this.w = context;
+        this.n = h8cVar;
+        this.d = user;
     }
 }

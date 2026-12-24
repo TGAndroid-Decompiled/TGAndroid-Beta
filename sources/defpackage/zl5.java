@@ -1,59 +1,57 @@
 package defpackage;
+public final class zl5 implements hg4 {
+    public final ig4 a;
+    public final ig4 b;
+    public final fp0 c;
+    public final fp0 d;
+    public final u9d e;
+    public final rb5 f;
+    public boolean h;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class zl5 {
-    public final int c;
-    public h6c e;
-    public boolean f;
-    public int g;
-    public int h;
-    public TLRPC.Peer i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = Integer.MAX_VALUE;
-
-    public zl5(int i) {
-        this.c = i;
+    public zl5(u9d u9dVar, rb5 rb5Var) {
+        m93 m93Var = m93.h;
+        this.a = new ig4(1, this, m93Var, 350L);
+        this.b = new ig4(2, this, m93Var, 350L);
+        this.c = new fp0(0, this, m93Var, 350L, true);
+        this.d = new fp0(3, this, m93Var, 350L, true);
+        this.h = true;
+        this.e = u9dVar;
+        this.f = rb5Var;
     }
 
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
+    @Override
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        int i2;
+        u9d u9dVar = this.e;
+        if (i == 1) {
+            u9dVar.setTranslationX(this.a.f);
         }
-        h6c h6cVar = this.e;
-        if (h6cVar != null) {
-            h6cVar.run();
-            this.e = null;
+        if (i == 2) {
+            u9dVar.setTranslationY(this.b.f);
         }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
+        fp0 fp0Var = this.d;
+        fp0 fp0Var2 = this.c;
+        if (i == 0) {
+            u9dVar.setAlpha(cn.V1(0.5f, 1.0f, fp0Var.e) * fp0Var2.e);
+            u9dVar.setScaleX(cn.V1(0.3f, 1.0f, f));
+            u9dVar.setScaleY(cn.V1(0.3f, 1.0f, f));
+            if (f > 0.0f) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            u9dVar.setVisibility(i2);
+        }
+        if (i == 3) {
+            u9dVar.setAlpha(cn.V1(0.5f, 1.0f, fp0Var.e) * fp0Var2.e);
+        }
+        rb5 rb5Var = this.f;
+        if (rb5Var != null) {
+            rb5Var.run();
+        }
     }
 
-    public final int b() {
-        int i = 1;
-        if (this.l >= this.a.size() - 1) {
-            i = 0;
-        }
-        if (this.l > 0) {
-            return i | 2;
-        }
-        return i;
+    @Override
+    public final void v0(float f, int i) {
     }
 }

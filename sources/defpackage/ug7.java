@@ -1,118 +1,168 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class ug7 implements cqc {
-    public final byte a = 2;
-    public final Object b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final TLObject f;
-    public final Object g;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+public final class ug7 implements cba {
+    public final sd9 a;
+    public final sd9 b;
+    public final aj4 c = new aj4((byte) 5, false);
+    public final bf3 d = new bf3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    public ug7(int i, String str, boolean[] zArr, h95 h95Var, TLRPC.User user, String str2) {
-        this.c = i;
-        this.b = str;
-        this.d = zArr;
-        this.e = h95Var;
-        this.f = user;
-        this.g = str2;
+    public ug7(sd9 sd9Var, sd9 sd9Var2, ix4 ix4Var) {
+        int i;
+        this.a = sd9Var;
+        this.b = sd9Var2;
+        int i2 = ix4Var.v;
+        if (i2 != -1) {
+            i = i2 + 2;
+        } else {
+            i = 18;
+        }
+        this.f = i;
+        this.n = -9223372036854775807L;
     }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                pk7 pk7Var = (pk7) this.b;
-                boolean[] zArr = (boolean[]) this.d;
-                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) this.e;
-                TLRPC.User user = (TLRPC.User) this.f;
-                int i = this.c;
-                tg7 tg7Var = (tg7) this.g;
-                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
-                if (!zArr[0]) {
-                    botInfoArr[0] = botInfo;
-                    if (botInfo == null) {
-                        TLRPC.UserFull a2 = pk7Var.a2(user.id);
-                        if (a2 == null) {
-                            if (!zArr[0]) {
-                                pk7Var.h3(user, i, true, new rd(zArr, botInfoArr, tg7Var, (byte) 29));
-                                return;
-                            }
-                            return;
-                        }
-                        botInfoArr[0] = a2.bot_info;
-                        tg7Var.run();
-                        return;
-                    }
-                    tg7Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                pk7 pk7Var2 = (pk7) this.b;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) this.d;
-                int[] iArr = (int[]) this.e;
-                int i2 = this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.f;
-                w38 w38Var = (w38) this.g;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                pk7Var2.getClass();
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
-                }
-                int i3 = iArr[0] + 1;
-                iArr[0] = i3;
-                if (i3 >= i2) {
-                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        bm.g3(new lz6((Object) pk7Var2, (Object) chat, (Object) tL_messages_invitedUsers, (byte) 2));
-                    }
-                    if (w38Var != null) {
-                        w38Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                int i4 = this.c;
-                String str = (String) this.b;
-                boolean[] zArr2 = (boolean[]) this.d;
-                h95 h95Var = (h95) this.e;
-                TLRPC.User user2 = (TLRPC.User) this.f;
-                String str2 = (String) this.g;
-                if (((Boolean) obj).booleanValue()) {
-                    fpc.g().edit().putBoolean(fpc.d(i4, str).concat("_accepted"), true).apply();
-                    return;
-                } else if (!zArr2[0] && h95Var.m) {
-                    fpc.h(i4, str, user2.id);
-                    epc.j(epc.k(), "WALLET_SEND_UNCERTAIN");
-                    return;
-                } else {
-                    fpc.a(i4, str);
-                    o40.w(wi6.a0(null, null, 2131750458, str2), epc.k(), 2131624012, 36);
-                    return;
-                }
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void g() {
+        this.a.g();
+        if (!this.r) {
+            this.b.g();
         }
     }
 
-    public ug7(pk7 pk7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, w38 w38Var) {
-        this.b = pk7Var;
-        this.d = tL_messages_invitedUsers;
-        this.e = iArr;
-        this.c = i;
-        this.f = chat;
-        this.g = w38Var;
+    @Override
+    public final boolean j() {
+        return this.a.j();
     }
 
-    public ug7(pk7 pk7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, tg7 tg7Var) {
-        this.b = pk7Var;
-        this.d = zArr;
-        this.e = botInfoArr;
-        this.f = user;
-        this.c = i;
-        this.g = tg7Var;
+    @Override
+    public final int o(long j) {
+        return this.a.o(j);
+    }
+
+    @Override
+    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int r = this.a.r(aj4Var, bf3Var, i);
+        if (r == -4 && !bf3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = bf3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        bf3 bf3Var2 = this.d;
+                        bf3Var2.clear();
+                        sd9 sd9Var = this.b;
+                        aj4 aj4Var2 = this.c;
+                        int r2 = sd9Var.r(aj4Var2, bf3Var2, 0);
+                        if (r2 == -3) {
+                            break;
+                        } else if (r2 != -5) {
+                            if (bf3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = bf3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = bf3Var2.c;
+                            if (!this.r && byteBuffer != null) {
+                                bf3Var2.c();
+                                ix4 ix4Var = (ix4) aj4Var2.c;
+                                if (ix4Var != null) {
+                                    List list = ix4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (ix4Var != null) {
+                                    List list2 = ix4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            } else {
+                                z = z2;
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = bf3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size >= 0) {
+                        if (longSparseArray.keyAt(size) <= j4) {
+                            bArr = (byte[]) longSparseArray.valueAt(size);
+                            break;
+                        }
+                        size--;
+                    } else {
+                        bArr = null;
+                        break;
+                    }
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = bf3Var.f;
+                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
+                        bf3Var.f.clear();
+                    } else {
+                        bf3Var.f = ByteBuffer.allocate(length);
+                    }
+                    bf3Var.f.put(bArr5);
+                    bf3Var.addFlag(268435456);
+                    return r;
+                }
+            }
+        }
+        return r;
     }
 }

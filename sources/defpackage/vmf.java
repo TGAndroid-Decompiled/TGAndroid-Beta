@@ -1,33 +1,17 @@
 package defpackage;
-public final class vmf extends xxf {
-    private static final vmf zzb;
-    private int zzd;
-    private int zze;
+public final class vmf implements y68 {
+    public static final vmf a = new Object();
 
     static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(vmf.class, xxfVar);
+        xyb.w(xyb.p(xae.class, new s8e(1)));
     }
 
     @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", eyf.r});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

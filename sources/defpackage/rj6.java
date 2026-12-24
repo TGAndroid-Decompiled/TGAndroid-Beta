@@ -1,23 +1,27 @@
 package defpackage;
-
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class rj6 implements InputFilter {
+public final class rj6 implements Runnable {
     public final byte a;
+    public final sj6 b;
+    public final wj6 c;
+
+    public rj6(sj6 sj6Var, wj6 wj6Var, byte b) {
+        this.a = b;
+        this.b = sj6Var;
+        this.c = wj6Var;
+    }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        wj6 wj6Var = this.c;
+        sj6 sj6Var = this.b;
+        switch (b) {
             case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
-                }
-                return null;
+                sj6Var.l(wj6Var, false);
+                return;
             default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+                sj6Var.l(wj6Var, false);
+                return;
         }
     }
 }

@@ -1,24 +1,24 @@
 package defpackage;
+public final class nja implements Runnable {
+    public final byte a;
+    public final oja b;
 
-import java.util.List;
-public interface nja {
-    String a();
+    public nja(oja ojaVar, byte b) {
+        this.a = b;
+        this.b = ojaVar;
+    }
 
-    boolean c();
-
-    int d(String str);
-
-    hdf e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    nja i(int i);
-
-    boolean isInline();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        oja ojaVar = this.b;
+        switch (b) {
+            case 0:
+                ojaVar.dismiss();
+                return;
+            default:
+                ojaVar.b();
+                return;
+        }
+    }
 }

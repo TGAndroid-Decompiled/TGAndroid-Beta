@@ -1,29 +1,71 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class jce extends iid implements cpe {
-    public final h6e Z(o08 o08Var, t5f t5fVar) {
-        h6e iidVar;
-        Parcel R = R();
-        int i = a0e.a;
-        R.writeStrongBinder(o08Var);
-        R.writeInt(1);
-        t5fVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            iidVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof h6e) {
-                iidVar = (h6e) queryLocalInterface;
-            } else {
-                iidVar = new iid(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+public final class jce extends fuf {
+    @Override
+    public final dce a(jhe jheVar) {
+        dce dceVar;
+        dce dceVar2 = dce.d;
+        synchronized (jheVar) {
+            dceVar = jheVar.b;
+            if (dceVar != dceVar2) {
+                jheVar.b = dceVar2;
             }
         }
-        T.recycle();
-        return iidVar;
+        return dceVar;
+    }
+
+    @Override
+    public final lce b(jhe jheVar) {
+        lce lceVar;
+        lce lceVar2 = lce.c;
+        synchronized (jheVar) {
+            lceVar = jheVar.c;
+            if (lceVar != lceVar2) {
+                jheVar.c = lceVar2;
+            }
+        }
+        return lceVar;
+    }
+
+    @Override
+    public final void c(lce lceVar, lce lceVar2) {
+        lceVar.b = lceVar2;
+    }
+
+    @Override
+    public final void d(lce lceVar, Thread thread) {
+        lceVar.a = thread;
+    }
+
+    @Override
+    public final boolean e(jhe jheVar, dce dceVar, dce dceVar2) {
+        synchronized (jheVar) {
+            if (jheVar.b == dceVar) {
+                jheVar.b = dceVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean f(rce rceVar, Object obj, Object obj2) {
+        synchronized (rceVar) {
+            if (rceVar.a == obj) {
+                rceVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean g(rce rceVar, lce lceVar, lce lceVar2) {
+        synchronized (rceVar) {
+            if (rceVar.c == lceVar) {
+                rceVar.c = lceVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

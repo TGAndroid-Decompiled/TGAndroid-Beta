@@ -1,118 +1,59 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ot implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final pt d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+public class ot extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public ot(pt ptVar) {
-        this.d = ptVar;
-        this.a = ptVar.c - 1;
+    public ot(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = cn.M(5.0f);
+        this.d = cn.M(42.0f);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this.c) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                int i = this.b;
-                pt ptVar = this.d;
-                if (ry5.a(key, ptVar.f(i)) && ry5.a(entry.getValue(), ptVar.i(this.b))) {
-                    return true;
-                }
-            }
-            return false;
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
-        cub.b("This container does not support retaining Map.Entry objects");
-        return false;
     }
 
     @Override
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        cub.b("This container does not support retaining Map.Entry objects");
-        return null;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
     }
 
-    @Override
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        cub.b("This container does not support retaining Map.Entry objects");
-        return null;
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
-        }
-        return false;
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
     }
 
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        if (this.c) {
-            int i2 = this.b;
-            pt ptVar = this.d;
-            Object f = ptVar.f(i2);
-            Object i3 = ptVar.i(this.b);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            if (i3 != null) {
-                i = i3.hashCode();
-            }
-            return hashCode ^ i;
-        }
-        cub.b("This container does not support retaining Map.Entry objects");
-        return 0;
+    public void setOuterPadding(int i) {
+        this.c = i;
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b++;
-            this.c = true;
-            return this;
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        if (this.c) {
-            this.d.g(this.b);
-            this.b--;
-            this.a--;
-            this.c = false;
-            return;
-        }
-        cub.a();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        cub.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

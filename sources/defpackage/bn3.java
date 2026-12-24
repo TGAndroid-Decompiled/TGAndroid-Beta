@@ -1,24 +1,25 @@
 package defpackage;
-public final class bn3 implements Runnable {
-    public final byte a;
-    public final fn3 b;
 
-    public bn3(fn3 fn3Var, byte b) {
-        this.a = b;
-        this.b = fn3Var;
+import j$.util.Objects;
+public final class bn3 extends na {
+    public final long c;
+
+    public bn3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fn3 fn3Var = this.b;
-        switch (b) {
-            case 0:
-                fn3Var.X(false);
-                return;
-            default:
-                fn3Var.O(true);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof bn3) && this.c == ((bn3) obj).c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

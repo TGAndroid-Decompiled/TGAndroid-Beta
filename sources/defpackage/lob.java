@@ -1,7 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface lob {
-    void m(Canvas canvas, RectF rectF, float f);
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lob extends EditTextBoldCursor {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
+    }
 }

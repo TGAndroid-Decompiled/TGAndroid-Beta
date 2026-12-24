@@ -1,38 +1,76 @@
 package defpackage;
-public final class sjc {
-    public static sjc d;
-    public long a;
-    public long b;
-    public boolean c;
 
-    public final void a(double d2, double d3, long j) {
-        float f;
-        float f2;
-        double d4;
-        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
-        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
-        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
-        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
-        double d6 = d2 * 0.01745329238474369d;
-        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
-        if (sin3 >= 1.0d) {
-            this.c = true;
-            this.a = -1L;
-            this.b = -1L;
-        } else if (sin3 <= -1.0d) {
-            this.c = false;
-            this.a = -1L;
-            this.b = -1L;
-        } else {
-            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
-            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
-            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
-            this.b = round;
-            if (round < j && this.a > j) {
-                this.c = false;
-            } else {
-                this.c = true;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class sjc implements e6, bq7, u22, x78, lo9 {
+    public final qkc a;
+
+    public sjc(qkc qkcVar) {
+        this.a = qkcVar;
+    }
+
+    @Override
+    public final rqd A1(View view, rqd rqdVar) {
+        int i = rqdVar.a.f(519).d;
+        qkc qkcVar = this.a;
+        qkcVar.k1 = i;
+        mkc mkcVar = qkcVar.v0;
+        if (mkcVar != null) {
+            mkcVar.setPadding(0, 0, 0, i);
+        }
+        uic uicVar = qkcVar.n;
+        if (uicVar != null) {
+            ((TextView) uicVar.d).setTranslationY((-qkcVar.k1) - qkcVar.j1);
+        }
+        qkcVar.h.setTranslationY(((-qkcVar.b1) - qkcVar.k1) - qkcVar.j1);
+        qkcVar.K0();
+        return rqd.b;
+    }
+
+    @Override
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.S0(tL_error);
+    }
+
+    @Override
+    public final boolean mo4f(float f, float f2, int i, View view) {
+        return this.a.R0(view, f);
+    }
+
+    @Override
+    public final void g(boolean z, boolean z2) {
+        qkc qkcVar = this.a;
+        qkcVar.Y0.j(qkcVar.V0.b(), z, z2);
+    }
+
+    @Override
+    public final void l(Canvas canvas, float f, Rect rect, Paint paint) {
+        if (yxa.f()) {
+            qkc qkcVar = this.a;
+            if (qkcVar.m1 != null) {
+                canvas.save();
+                canvas.translate(0.0f, -f);
+                qkcVar.m1.h(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                canvas.restore();
+                int alpha = paint.getAlpha();
+                paint.setAlpha(178);
+                canvas.drawRect(rect, paint);
+                paint.setAlpha(alpha);
+                return;
             }
         }
+        canvas.drawRect(rect, paint);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void j(float f) {
     }
 }

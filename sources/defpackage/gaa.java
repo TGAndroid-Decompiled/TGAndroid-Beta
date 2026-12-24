@@ -1,69 +1,69 @@
 package defpackage;
+public final class gaa extends y13 implements jv4 {
+    public final jv4 a;
+    public final k23 b;
+    public final int c;
+    public k23 d;
+    public x13 e;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public final class gaa extends eaa {
-    public final on9 j;
-    public final on9 k;
-    public final long l;
-
-    public gaa(od9 od9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, on9 on9Var, on9 on9Var2, long j7, long j8) {
-        super(od9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = on9Var;
-        this.k = on9Var2;
-        this.l = j4;
+    public gaa(jv4 jv4Var, k23 k23Var) {
+        super(qu2.c, v94.a);
+        this.a = jv4Var;
+        this.b = k23Var;
+        this.c = ((Number) k23Var.fold(0, new qr2((byte) 5))).intValue();
     }
 
     @Override
-    public final jaa a() {
-        return new gaa(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    public final Object c(Object obj, x13 x13Var) {
+        try {
+            Object d = d(x13Var, obj);
+            if (d == t23.a) {
+                return d;
+            }
+            return nuc.a;
+        } catch (Throwable th) {
+            this.d = new rx3(x13Var.getContext(), th);
+            throw th;
+        }
+    }
+
+    public final java.lang.Object d(defpackage.x13 r14, java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gaa.d(x13, java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final od9 b(tm9 tm9Var) {
-        on9 on9Var = this.j;
-        if (on9Var != null) {
-            is4 is4Var = tm9Var.a;
-            return new od9(0L, -1L, on9Var.h(is4Var.k, 0L, 0L, is4Var.a));
+    public final u23 getCallerFrame() {
+        x13 x13Var = this.e;
+        if (x13Var instanceof u23) {
+            return (u23) x13Var;
         }
-        return this.a;
+        return null;
     }
 
     @Override
-    public final long e(long j) {
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return arrayList.size();
+    public final k23 getContext() {
+        k23 k23Var = this.d;
+        if (k23Var == null) {
+            return v94.a;
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = dj0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+        return k23Var;
     }
 
     @Override
-    public final od9 i(rm9 rm9Var, long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((haa) arrayList.get((int) j3)).a;
-        } else {
-            j2 = j3 * this.e;
+    public final StackTraceElement getStackTraceElement() {
+        return null;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        Throwable a = uv9.a(obj);
+        if (a != null) {
+            this.d = new rx3(getContext(), a);
         }
-        long j4 = j2;
-        is4 is4Var = rm9Var.a;
-        String str = is4Var.a;
-        return new od9(0L, -1L, this.k.h(is4Var.k, j, j4, str));
+        x13 x13Var = this.e;
+        if (x13Var != null) {
+            x13Var.resumeWith(obj);
+        }
+        return t23.a;
     }
 }

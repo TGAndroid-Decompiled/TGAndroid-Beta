@@ -1,434 +1,320 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.text.InputFilter;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_reorderQuickReplies;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class xb9 extends e implements tw7 {
-    public static de f;
-    public pmc a;
-    public final ArrayList b;
-    public kxa c;
-    public int d;
-    public boolean e;
+public final class xb9 implements yb9 {
+    public final float f;
+    public final Paint i;
+    public final RectF j;
+    public final zb9 k;
+    public final Paint a = new Paint(1);
+    public final RenderNode b = new RenderNode("render");
+    public final RenderNode c = new RenderNode("effectNotch");
+    public final RenderNode d = new RenderNode("effect");
+    public final RenderNode e = new RenderNode("blur");
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
 
-    public xb9() {
-        super(null);
-        this.b = new ArrayList();
-        this.e = true;
+    public xb9(zb9 zb9Var, float f) {
+        BlendMode blendMode;
+        this.k = zb9Var;
+        Paint paint = new Paint();
+        this.i = paint;
+        this.j = new RectF();
+        this.f = f;
+        paint.setColor(-16777216);
+        blendMode = BlendMode.SRC_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    public static int Z(xb9 xb9Var) {
-        return xb9Var.currentAccount;
-    }
-
-    public static int a0(xb9 xb9Var) {
-        return xb9Var.currentAccount;
-    }
-
-    public static k0c b0(xb9 xb9Var) {
-        return xb9Var.resourceProvider;
-    }
-
-    public static void h0(Activity activity, int i, String str, ac9 ac9Var, k0c k0cVar, cqc cqcVar) {
-        View view;
-        boolean z;
-        AlertDialog$Builder alertDialog$Builder;
-        int i2;
-        String str2;
-        int i3;
-        ?? r11;
-        e R = LaunchActivity.R();
-        Activity X = bm.X(activity);
-        if (X != null) {
-            view = X.getCurrentFocus();
-        } else {
-            view = null;
+    @Override
+    public final void a(xc8 xc8Var, Canvas canvas) {
+        Paint paint;
+        float V1;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        Path path5;
+        Path path6;
+        Path path7;
+        Path path8;
+        Path path9;
+        Path path10;
+        Path path11;
+        Path path12;
+        Path path13;
+        Path path14;
+        Path path15;
+        Path path16;
+        Path path17;
+        Path path18;
+        Path path19;
+        Path path20;
+        Path path21;
+        Path path22;
+        Path path23;
+        Path path24;
+        zb9 zb9Var = this.k;
+        Paint paint3 = zb9Var.a;
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
-        if (R != null && (R.getFragmentView() instanceof oya) && ((oya) R.getFragmentView()).J() > bm.M(20.0f)) {
-            z = true;
+        RectF rectF = this.g;
+        rectF.set(0.0f, 0.0f, zb9Var.getWidth(), zb9Var.getHeight());
+        int childCount = zb9Var.getChildCount();
+        RectF rectF2 = this.j;
+        if (childCount > 0) {
+            View childAt = zb9Var.getChildAt(0);
+            float scaleX = childAt.getScaleX() * childAt.getWidth();
+            float scaleY = childAt.getScaleY() * childAt.getHeight();
+            float x = childAt.getX();
+            float y = childAt.getY();
+            rectF2.set(x, y, scaleX + x, scaleY + y);
+            s28 s28Var = zb9Var.n;
+            if (s28Var != null) {
+                rectF2.union(s28Var.e);
+            }
+            rectF2.inset(-cn.M(20.0f), -cn.M(20.0f));
+            rectF2.intersect(rectF);
+            rectF2.top = 0.0f;
         } else {
-            z = false;
+            rectF2.set(rectF);
         }
-        de[] deVarArr = new de[1];
-        if (z) {
-            alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, activity);
+        rectF2.bottom += cn.M(32.0f);
+        int ceil = (int) Math.ceil(rectF2.width());
+        int ceil2 = (int) Math.ceil(rectF2.height());
+        float f5 = rectF2.left;
+        float f6 = rectF2.top;
+        this.b.setPosition(0, 0, ceil, ceil2);
+        this.e.setPosition(0, 0, ceil, ceil2);
+        this.d.setPosition(0, 0, ceil, ceil2);
+        this.c.setPosition(0, 0, ceil, ceil2);
+        float f7 = ceil;
+        float f8 = ceil2;
+        rectF2.set(0.0f, 0.0f, f7, f8);
+        RecordingCanvas beginRecording = this.b.beginRecording();
+        float f9 = -f5;
+        float f10 = -f6;
+        beginRecording.translate(f9, f10);
+        int B1 = (int) ((1.0f - cn.B1(zb9Var.e, 0.5f, 1.0f)) * 255.0f);
+        int b = qhf.b(B1, 0, 255);
+        ((zb9) xc8Var.b).b(beginRecording);
+        this.b.endRecording();
+        float f11 = this.f;
+        float z = rl4.z(f11, 1.0f, 2.0f, y50.y(zb9Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
+        RecordingCanvas beginRecording2 = this.e.beginRecording();
+        float f12 = 1.0f / z;
+        beginRecording2.scale(f12, f12, 0.0f, 0.0f);
+        beginRecording2.drawRenderNode(this.b);
+        this.e.endRecording();
+        float f13 = f11 + 2.0f;
+        RecordingCanvas beginRecording3 = this.d.beginRecording();
+        float f14 = 1.0f / f13;
+        beginRecording3.scale(f14, f14, 0.0f, 0.0f);
+        Paint paint4 = this.i;
+        if (b < 255) {
+            beginRecording3.saveLayer(rectF2, null);
+            beginRecording3.drawRenderNode(this.b);
+            beginRecording3.drawRect(rectF2, paint4);
+            beginRecording3.restore();
+        }
+        float M = cn.M(7.0f) * f13;
+        float f15 = zb9Var.e;
+        if (f15 < 0.5f) {
+            paint = paint4;
+            V1 = cn.V1(0.0f, M, f15 / 0.5f);
         } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, activity);
+            paint = paint4;
+            V1 = cn.V1(M, 0.0f, (f15 - 0.5f) / 0.5f);
         }
-        AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
-        if (ac9Var == null && str == null) {
-            i2 = 2131752634;
+        float f16 = V1;
+        if (zb9Var.getChildCount() > 0) {
+            View childAt2 = zb9Var.getChildAt(0);
+            float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
+            float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + cn.M(32.0f)) - f6;
+            float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
+            path19 = zb9Var.b;
+            path19.rewind();
+            path20 = zb9Var.b;
+            f2 = f16;
+            f = f13;
+            float f17 = scaleY2 - (0.70710677f * scaleX3);
+            path20.moveTo(scaleX2 - scaleX3, f17);
+            path21 = zb9Var.b;
+            path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
+            path22 = zb9Var.b;
+            path22.lineTo(scaleX2 + scaleX3, f17);
+            path23 = zb9Var.b;
+            path23.close();
+            path24 = zb9Var.b;
+            beginRecording3.drawPath(path24, paint3);
         } else {
-            i2 = 2131752648;
+            f = f13;
+            f2 = f16;
         }
-        String M0 = wi6.M0(i2, null);
-        de deVar = alertDialog$Builder2.a;
-        deVar.S = M0;
-        final m52 m52Var = new m52(activity, k0cVar);
-        uz6.e0(i).P(bm.H0(), true);
-        m52Var.setTextSize(1, 18.0f);
-        if (ac9Var == null) {
-            if (str == null) {
-                str2 = "";
+        if (b > 0) {
+            if (b != 255) {
+                beginRecording3.saveLayerAlpha(rectF2, b);
+            }
+            beginRecording3.drawRenderNode(this.b);
+            if (b != 255) {
+                beginRecording3.restore();
+            }
+        }
+        this.d.endRecording();
+        RecordingCanvas beginRecording4 = this.c.beginRecording();
+        beginRecording4.scale(f14, f14, 0.0f, 0.0f);
+        if (zb9Var.n != null) {
+            beginRecording4.translate(f9, f10);
+            beginRecording4.translate(0.0f, cn.M(32.0f));
+            s28 s28Var2 = zb9Var.n;
+            if (s28Var2.c) {
+                float min = Math.min(s28Var2.e.width(), zb9Var.n.e.height()) / 2.0f;
+                RectF rectF3 = zb9Var.n.e;
+                float width = rectF3.bottom - (rectF3.width() / 2.0f);
+                beginRecording4.drawCircle(zb9Var.n.e.centerX(), width, min, paint3);
+                path13 = zb9Var.b;
+                path13.rewind();
+                path14 = zb9Var.b;
+                float f18 = f2 / 2.0f;
+                path14.moveTo(zb9Var.n.e.centerX() - f18, width);
+                path15 = zb9Var.b;
+                path15.lineTo(zb9Var.n.e.centerX(), min + width + f2);
+                path16 = zb9Var.b;
+                path16.lineTo(zb9Var.n.e.centerX() + f18, width);
+                path17 = zb9Var.b;
+                path17.close();
+                path18 = zb9Var.b;
+                beginRecording4.drawPath(path18, paint3);
+            } else if (s28Var2.b) {
+                beginRecording4.drawPath(s28Var2.d, paint3);
             } else {
-                str2 = str;
+                float max = Math.max(s28Var2.e.width(), zb9Var.n.e.height()) / 2.0f;
+                RectF rectF4 = zb9Var.n.e;
+                RectF rectF5 = this.h;
+                rectF5.set(rectF4);
+                beginRecording4.drawRoundRect(rectF5, max, max, paint3);
+                path7 = zb9Var.b;
+                path7.rewind();
+                path8 = zb9Var.b;
+                float f19 = f2 / 2.0f;
+                path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
+                path9 = zb9Var.b;
+                path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
+                path10 = zb9Var.b;
+                path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
+                path11 = zb9Var.b;
+                path11.close();
+                path12 = zb9Var.b;
+                beginRecording4.drawPath(path12, paint3);
             }
+            f3 = f7;
+            f4 = z;
+            paint2 = paint;
         } else {
-            str2 = ac9Var.b;
+            f3 = f7;
+            f4 = z;
+            paint2 = paint;
+            beginRecording4.drawRect(0.0f, 0.0f, f3, cn.M(32.0f), paint3);
+            path = zb9Var.b;
+            path.rewind();
+            path2 = zb9Var.b;
+            path2.moveTo((f3 - f2) / 2.0f, cn.M(32.0f));
+            path3 = zb9Var.b;
+            path3.lineTo(f3 / 2.0f, cn.M(32.0f) + f2);
+            path4 = zb9Var.b;
+            path4.lineTo((f3 + f2) / 2.0f, cn.M(32.0f));
+            path5 = zb9Var.b;
+            path5.close();
+            path6 = zb9Var.b;
+            beginRecording4.drawPath(path6, paint3);
         }
-        m52Var.setText(str2);
-        int i4 = p0c.d5;
-        r1c.X(m52Var, i4, k0cVar);
-        r1c.l(m52Var, 34, p0c.Gi, k0cVar);
-        m52Var.setHintText(wi6.M0(2131752636, null));
-        m52Var.setSingleLine(true);
-        m52Var.setFocusable(true);
-        r1c.F(m52Var, p0c.e6, p0c.f6, p0c.j7, k0cVar);
-        m52Var.setImeOptions(6);
-        m52Var.setBackgroundDrawable(null);
-        m52Var.setPadding(0, 0, bm.M(42.0f), 0);
-        m52Var.setFilters(new InputFilter[]{new rj6((byte) 1)});
-        LinearLayout k = xu2.k(activity, 1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        TextView textView = new TextView(activity);
-        r1c.X(textView, i4, k0cVar);
-        textView.setTextSize(1, 16.0f);
-        if (ac9Var == null && str == null) {
-            i3 = 2131752635;
-        } else {
-            i3 = 2131752649;
+        this.c.endRecording();
+        canvas.save();
+        canvas.translate(f5, f6 - cn.M(32.0f));
+        s28 s28Var3 = zb9Var.n;
+        if (s28Var3 != null) {
+            canvas.clipRect(0.0f, s28Var3.e.top, f3, f8);
         }
-        textView.setText(wi6.M0(i3, null));
-        frameLayout.addView(textView, o6f.e(-1, -2, 83));
-        TextView textView2 = new TextView(activity);
-        r1c.X(textView2, p0c.k7, k0cVar);
-        xu2.p(16.0f, 1, 2131752637, textView2, null);
-        textView2.setAlpha(0.0f);
-        frameLayout.addView(textView2, o6f.e(-1, -2, 83));
-        pv0 pv0Var = new pv0(r1, new ValueAnimator[1], textView2, textView, (byte) 17);
-        Runnable[] runnableArr = {new j69(pv0Var, (byte) 4)};
-        m52Var.addTextChangedListener(new c00(textView2, runnableArr, false, (byte) 10));
-        k.addView(frameLayout, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(m52Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder2.n(k);
-        deVar.a = bm.M(292.0f);
-        m52Var.setOnEditorActionListener(new ub9(m52Var, i, ac9Var, textView2, pv0Var, cqcVar, deVarArr, view));
-        alertDialog$Builder2.j(wi6.M0(2131751310, null), new t86(m52Var, pv0Var, i, ac9Var, textView2, cqcVar));
-        alertDialog$Builder2.g(wi6.M0(2131752564, null), new ze8((byte) 20));
-        if (z) {
-            f = deVar;
-            r11 = 0;
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new o51(view, (byte) 2));
-            f.setOnShowListener(new DialogInterface.OnShowListener() {
-                @Override
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b = r2;
-                    m52 m52Var2 = m52Var;
-                    switch (b) {
-                        case 0:
-                            m52Var2.requestFocus();
-                            bm.I3(m52Var2);
-                            return;
-                        default:
-                            m52Var2.requestFocus();
-                            bm.I3(m52Var2);
-                            return;
-                    }
-                }
-            });
-            f.r(250L);
-        } else {
-            r11 = 0;
-            deVar.P = new qc7(m52Var, (byte) 26);
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new qk8(m52Var, (byte) 4));
-            deVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() {
-                @Override
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b = r2;
-                    m52 m52Var2 = m52Var;
-                    switch (b) {
-                        case 0:
-                            m52Var2.requestFocus();
-                            bm.I3(m52Var2);
-                            return;
-                        default:
-                            m52Var2.requestFocus();
-                            bm.I3(m52Var2);
-                            return;
-                    }
-                }
-            });
-            deVarArr[0].show();
-        }
-        deVarArr[r11].k0 = r11;
-        m52Var.setSelection(m52Var.getText().length());
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setTitle(wi6.M0(2131752658, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ey8(this, (byte) 7));
-        jxa A = this.simpleActionBar.A();
-        kxa a = A.a(1, 2131232130);
-        this.c = a;
-        a.setContentDescription(wi6.M0(2131751291, null));
-        A.a(2, 2131232122).setContentDescription(wi6.M0(2131751554, null));
-        wa4 wa4Var = new wa4(context, null, (byte) 2);
-        pmc pmcVar = new pmc(this, new vpc(this) {
-            public final xb9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj, Object obj2) {
-                byte b = r2;
-                xb9 xb9Var = this.b;
-                switch (b) {
-                    case 0:
-                        xb9Var.f0((ArrayList) obj, (jmc) obj2);
-                        return;
-                    default:
-                        xb9Var.j0(((Integer) obj).intValue(), (ArrayList) obj2);
-                        return;
-                }
-            }
-        }, new sb9(this), new sb9(this));
-        this.a = pmcVar;
-        pmcVar.z1();
-        this.a.setSectionsDrawBackground(true);
-        pmc pmcVar2 = this.a;
-        pmcVar2.g3.r = false;
-        pmcVar2.M1(new vpc(this) {
-            public final xb9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(Object obj, Object obj2) {
-                byte b = r2;
-                xb9 xb9Var = this.b;
-                switch (b) {
-                    case 0:
-                        xb9Var.f0((ArrayList) obj, (jmc) obj2);
-                        return;
-                    default:
-                        xb9Var.j0(((Integer) obj).intValue(), (ArrayList) obj2);
-                        return;
-                }
-            }
-        }, false);
-        wa4Var.addView(this.a, o6f.c(-1.0f, -1));
-        this.fragmentView = wa4Var;
-        return wa4Var;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        pmc pmcVar;
-        jmc jmcVar;
-        if (i == xw7.H1 && (pmcVar = this.a) != null && (jmcVar = pmcVar.g3) != null) {
-            jmcVar.O(true);
-        }
-    }
-
-    public final void e0() {
-        this.b.clear();
-        bm.e0(this.a, new hn0((byte) 22));
-        this.simpleActionBar.K();
-        this.a.H1(false);
-    }
-
-    public final void f0(ArrayList arrayList, jmc jmcVar) {
-        String M0 = wi6.M0(2131752658, null);
-        String M02 = wi6.M0(2131752645, null);
-        ykc ykcVar = new ykc(2);
-        ykcVar.m = M0;
-        ykcVar.p = M02;
-        ykcVar.n = "RestrictedEmoji";
-        ykcVar.o = "📝";
-        arrayList.add(ykcVar);
-        jmcVar.V();
-        bc9 f2 = bc9.f(this.currentAccount);
-        ArrayList arrayList2 = f2.b;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if (i2 == 0 && !"hello".equalsIgnoreCase(((ac9) arrayList2.get(i4)).b)) {
-                i2 = 0;
+        Paint paint5 = this.a;
+        canvas.saveLayer(rectF2, paint5);
+        float f20 = f;
+        canvas.scale(f20, f20);
+        canvas.drawRenderNode(this.c);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+        int b2 = qhf.b((B1 * 3) / 4, 0, 255);
+        if (b2 < 255) {
+            canvas.saveLayer(rectF2, null);
+            if (zb9Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
             } else {
-                i2 = 1;
+                canvas.drawRenderNode(this.b);
             }
-            if (i3 == 0 && !"away".equalsIgnoreCase(((ac9) arrayList2.get(i4)).b)) {
-                i3 = 0;
+            canvas.drawRect(rectF2, paint2);
+            canvas.restore();
+        }
+        if (b2 > 0) {
+            if (b2 != 255) {
+                canvas.saveLayerAlpha(rectF2, b2);
+            }
+            if (zb9Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
             } else {
-                i3 = 1;
+                canvas.drawRenderNode(this.b);
             }
-            if (i2 != 0 && i3 != 0) {
-                break;
-            }
-        }
-        if (arrayList2.size() + (i2 ^ 1) + (i3 ^ 1) < pk7.u1(f2.a).n4.p2.f()) {
-            ykc c = ykc.c(1, 2131232436, wi6.M0(2131752657, null));
-            c.r = true;
-            arrayList.add(c);
-        }
-        this.d = jmcVar.M();
-        ArrayList arrayList3 = bc9.f(this.currentAccount).b;
-        int size = arrayList3.size();
-        while (i < size) {
-            Object obj = arrayList3.get(i);
-            i++;
-            ac9 ac9Var = (ac9) obj;
-            ykc ykcVar2 = new ykc(16);
-            ykcVar2.H = ac9Var;
-            ykcVar2.N(this.b.contains(Integer.valueOf(ac9Var.a)));
-            arrayList.add(ykcVar2);
-        }
-        jmcVar.L();
-        jmcVar.U();
-        arrayList.add(ykc.E(wi6.M0(2131752656, null)));
-    }
-
-    public final void g0(ykc ykcVar, View view) {
-        if (ykcVar.d == 1) {
-            h0(getParentActivity(), this.currentAccount, null, null, getResourceProvider(), new qc7(this, (byte) 25));
-        } else if (ykcVar.a == 16 && (ykcVar.H instanceof ac9)) {
-            if (!this.b.isEmpty()) {
-                i0(ykcVar, view);
-                return;
-            }
-            ac9 ac9Var = (ac9) ykcVar.H;
-            if (!ac9Var.g) {
-                Bundle j = j47.j(5, "chatMode");
-                j.putLong("user_id", getUserConfig().e());
-                j.putString("quick_reply", ac9Var.b);
-                zv1 zv1Var = new zv1(j);
-                zv1Var.Nb(ac9Var.a);
-                presentFragment(zv1Var);
+            if (b2 != 255) {
+                canvas.restore();
             }
         }
+        canvas.restore();
     }
 
     @Override
-    public final bi9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void i0(ykc ykcVar, View view) {
-        boolean z;
-        ac9 ac9Var = (ac9) ykcVar.H;
-        wb9 wb9Var = (wb9) view;
-        Integer valueOf = Integer.valueOf(ac9Var.a);
-        ArrayList arrayList = this.b;
-        boolean contains = arrayList.contains(valueOf);
-        int i = ac9Var.a;
-        if (contains) {
-            arrayList.remove(Integer.valueOf(i));
-        } else {
-            arrayList.add(Integer.valueOf(i));
-        }
-        this.a.H1(!arrayList.isEmpty());
-        boolean contains2 = arrayList.contains(Integer.valueOf(ac9Var.a));
-        ykcVar.e = contains2;
-        wb9Var.d.a(contains2, true);
-        if (this.simpleActionBar.L() == arrayList.isEmpty()) {
-            boolean isEmpty = arrayList.isEmpty();
-            dxa dxaVar = this.simpleActionBar;
-            if (isEmpty) {
-                dxaVar.K();
-            } else {
-                dxaVar.e0();
-            }
-        }
-        this.simpleActionBar.X(Math.max(1, arrayList.size()), true);
-        boolean z2 = false;
-        if (arrayList.size() == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            ac9 c = bc9.f(this.currentAccount).c(((Integer) arrayList.get(0)).intValue());
-            if (c != null && !bc9.g(c.b)) {
-                z2 = true;
-            }
-            z = z2;
-        }
-        if (this.e != z) {
-            this.e = z;
-            this.c.Y(z, true);
-        }
+    public final void b(float f) {
+        RenderNode renderNode = this.d;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(int i, ArrayList arrayList) {
-        if (i == this.d) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (((ykc) arrayList.get(i2)).H instanceof ac9) {
-                    ((ac9) ((ykc) arrayList.get(i2)).H).c = i2;
-                }
-            }
-            bc9 f2 = bc9.f(this.currentAccount);
-            ArrayList arrayList2 = f2.b;
-            ArrayList arrayList3 = new ArrayList();
-            for (int i3 = 0; i3 < arrayList2.size(); i3 = ho4.g(((ac9) arrayList2.get(i3)).a, i3, 1, arrayList3)) {
-            }
-            Collections.sort(arrayList2, new wt7((byte) 17));
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                if (((ac9) arrayList2.get(i4)).a != ((Integer) arrayList3.get(i4)).intValue()) {
-                    TLMethod_messages_reorderQuickReplies tLMethod_messages_reorderQuickReplies = new TLMethod_messages_reorderQuickReplies();
-                    for (int i5 = 0; i5 < arrayList2.size(); i5 = ho4.g(((ac9) arrayList2.get(i5)).a, i5, 1, tLMethod_messages_reorderQuickReplies.order)) {
-                    }
-                    ConnectionsManager.getInstance(f2.a).sendRequest(tLMethod_messages_reorderQuickReplies, new eh2((byte) 5));
-                    f2.l();
-                    return;
-                }
-            }
+    public final void c(float f) {
+        Shader.TileMode tileMode;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        RenderNode renderNode = this.e;
+        if (i == 0) {
+            renderNode.setRenderEffect(null);
+            return;
         }
+        float f2 = (f * this.k.d) / this.f;
+        tileMode = Shader.TileMode.DECAL;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, xw7.H1);
-        bc9.f(this.currentAccount).h();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, xw7.H1);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void d(int i, int i2) {
     }
 }

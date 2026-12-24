@@ -1,17 +1,31 @@
 package defpackage;
+
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 public final class yc9 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final t79 b;
 
-    public yc9(Object obj, Object obj2, byte b) {
+    public yc9(t79 t79Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = t79Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yc9.run():void");
+        byte b = this.a;
+        t79 t79Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.w0;
+                ProfileActivity profileActivity = t79Var.y0;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.x3(false);
+                return;
+            default:
+                t79Var.invalidate();
+                return;
+        }
     }
 }

@@ -1,38 +1,25 @@
 package defpackage;
-public final class yhd {
-    public static final yhd c;
-    public static final yhd d;
-    public static final yhd e;
-    public static final yhd f;
-    public static final yhd[] h;
-    public static final g74 n;
-    public final char a;
-    public final char b;
+public final class yhd implements Runnable {
+    public final byte a;
+    public final cid b;
 
-    static {
-        yhd yhdVar = new yhd("OBJ", 0, '{', '}');
-        c = yhdVar;
-        yhd yhdVar2 = new yhd("LIST", 1, '[', ']');
-        d = yhdVar2;
-        yhd yhdVar3 = new yhd("MAP", 2, '{', '}');
-        e = yhdVar3;
-        yhd yhdVar4 = new yhd("POLY_OBJ", 3, '[', ']');
-        f = yhdVar4;
-        yhd[] yhdVarArr = {yhdVar, yhdVar2, yhdVar3, yhdVar4};
-        h = yhdVarArr;
-        n = new g74(yhdVarArr);
+    public yhd(cid cidVar, byte b) {
+        this.a = b;
+        this.b = cidVar;
     }
 
-    public yhd(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
-    }
-
-    public static yhd valueOf(String str) {
-        return (yhd) Enum.valueOf(yhd.class, str);
-    }
-
-    public static yhd[] values() {
-        return (yhd[]) h.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cid cidVar = this.b;
+        switch (b) {
+            case 0:
+                cidVar.h0 = null;
+                return;
+            default:
+                cidVar.getClass();
+                d61.b0(cidVar).N(xo6.M0(2131745420, null), xo6.M0(2131751028, null)).j();
+                return;
+        }
     }
 }

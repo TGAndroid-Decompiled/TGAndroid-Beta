@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.view.View;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 public abstract class wq {
-    public static int a(View view) {
-        return view.getTextAlignment();
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
     }
 
-    public static int b(View view) {
-        return view.getTextDirection();
+    public static OnBackInvokedCallback b(Object obj, cr crVar) {
+        Objects.requireNonNull(crVar);
+        vq vqVar = new vq(crVar, (byte) 0);
+        wh.a(obj).registerOnBackInvokedCallback(1000000, vqVar);
+        return vqVar;
     }
 
-    public static void c(View view, int i) {
-        view.setTextAlignment(i);
-    }
-
-    public static void d(View view, int i) {
-        view.setTextDirection(i);
+    public static void c(Object obj, Object obj2) {
+        wh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

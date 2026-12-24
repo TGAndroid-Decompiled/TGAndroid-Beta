@@ -1,70 +1,165 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.Arrays;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-public abstract class op5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_exportChatInvite;
+import org.telegram.ui.ActionBar.e;
+public final class op5 extends e implements f38 {
+    public np5 a;
+    public uo9 b;
+    public ca4 c;
+    public long d;
+    public boolean e;
+    public TLRPC.TL_chatInviteExported f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
 
-    public static void a() {
-        gz2 gz2Var = fu5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) gz2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            gz2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(l8c.A6));
+        hashSet.add(Integer.valueOf(l8c.v6));
+        hashSet.add(Integer.valueOf(l8c.V6));
+        hashSet.add(Integer.valueOf(l8c.X6));
+        hashSet.add(Integer.valueOf(l8c.c6));
+        hashSet.add(Integer.valueOf(l8c.n8));
+        hashSet.add(Integer.valueOf(l8c.u8));
+        hashSet.add(Integer.valueOf(l8c.p8));
+        hashSet.add(Integer.valueOf(l8c.m8));
+        hashSet.add(Integer.valueOf(l8c.X5));
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(xo6.M0(2131748788, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bl2(this, (byte) 26));
+        this.a = new np5(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        ca4 ca4Var = new ca4(context, null);
+        this.c = ca4Var;
+        ca4Var.b();
+        uo9 uo9Var = new uo9(context, null);
+        this.b = uo9Var;
+        uo9Var.z1();
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new di6(1, false));
+        this.b.setEmptyView(this.c);
+        this.b.setVerticalScrollBarEnabled(false);
+        frameLayout.addView(this.b, mgf.e(-1, -1, 51));
+        frameLayout.addView(this.c, mgf.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new ep4(this, (byte) 5));
+        return this.fragmentView;
     }
 
-    public static boolean c(View... viewArr) {
-        boolean z;
-        Boolean bool = h;
-        if (bool == null) {
-            if (hqa.o() != 2) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        long j = this.d;
+        if (i == j38.V) {
+            int intValue = ((Integer) objArr[1]).intValue();
+            if (((TLRPC.ChatFull) objArr[0]).id == j && intValue == this.classGuid) {
+                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) getMessagesController().r.f(j);
+                this.f = tL_chatInviteExported;
+                if (tL_chatInviteExported == null) {
+                    g0(false);
+                    return;
+                }
+                this.e = false;
+                np5 np5Var = this.a;
+                if (np5Var != null) {
+                    np5Var.f();
+                }
             }
-            bool = Boolean.valueOf(z);
-            h = bool;
         }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
     }
 
-    public static boolean d() {
-        if (!b && !e && !g) {
-            return false;
+    public final void g0(boolean z) {
+        this.e = true;
+        TLMethod_messages_exportChatInvite tLMethod_messages_exportChatInvite = new TLMethod_messages_exportChatInvite();
+        tLMethod_messages_exportChatInvite.peer = getMessagesController().m1(-this.d);
+        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_messages_exportChatInvite, new vb1((byte) 5, this, z)), this.classGuid);
+        np5 np5Var = this.a;
+        if (np5Var != null) {
+            np5Var.f();
         }
+    }
+
+    @Override
+    public final uo9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new p9c(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.b6));
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        j38.f(this.currentAccount).b(this, j38.V);
+        getMessagesController().i3(this.classGuid, this.d, true);
+        this.e = true;
+        this.h = true;
+        this.n = 2;
+        this.r = 3;
+        this.s = 4;
+        this.x = 6;
+        this.w = 5;
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        j38.f(this.currentAccount).n(this, j38.V);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        np5 np5Var = this.a;
+        if (np5Var != null) {
+            np5Var.f();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            ca4 ca4Var = this.c;
+            if (ca4Var != null) {
+                ca4Var.setProgressBarColor(l8c.v0(null, l8c.b6, false));
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
         return true;
     }
 }

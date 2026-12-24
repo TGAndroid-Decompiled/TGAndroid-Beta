@@ -1,7 +1,5 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Set;
-public interface h4e extends Collection {
-    Set zza();
+import android.os.Parcelable;
+public abstract class h4e implements Parcelable.Creator {
 }

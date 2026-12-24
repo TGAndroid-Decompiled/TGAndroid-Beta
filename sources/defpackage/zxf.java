@@ -1,31 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-public final class zxf implements oxf {
-    public final m96 a;
-    public final ixf b;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class zxf {
+    public static krf a;
 
-    public zxf(Context context, ixf ixfVar) {
-        this.b = ixfVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        gic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new mhf(c, (byte) 6));
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = j19.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+            i2++;
         }
-        this.a = new m96(new mhf(c, (byte) 7));
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 
-    @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        hic hicVar = (hic) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), fx8.b, null);
+    public static synchronized nwf b(uvf uvfVar) {
+        nwf nwfVar;
+        synchronized (zxf.class) {
+            krf krfVar = a;
+            if (krfVar == null) {
+                krfVar = new krf((byte) 2);
+                a = krfVar;
+            }
+            nwfVar = (nwf) krfVar.c(uvfVar);
         }
-        hicVar.a(ya0Var, new xhc((byte) 1));
+        return nwfVar;
+    }
+
+    public static synchronized nwf c() {
+        nwf b;
+        synchronized (zxf.class) {
+            b = b(new Object());
+        }
+        return b;
     }
 }

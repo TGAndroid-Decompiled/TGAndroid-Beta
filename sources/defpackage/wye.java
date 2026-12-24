@@ -1,30 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-public abstract class wye {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+public final class wye extends pvf implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+
+    public wye() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
             }
-            return context.getString(2131689611);
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            ft7.h(e);
+            throw null;
         }
-        return context.getString(2131689609);
+    }
+
+    public final String toString() {
+        return this.d;
     }
 }

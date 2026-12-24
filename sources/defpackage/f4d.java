@@ -1,11 +1,21 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class f4d extends ShapeDrawable.ShaderFactory {
-    @Override
-    public final Shader resize(int i, int i2) {
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class f4d {
+    public static rqd a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        rqd h = rqd.h(null, rootWindowInsets);
+        oqd oqdVar = h.a;
+        oqdVar.r(h);
+        oqdVar.d(view.getRootView());
+        return h;
+    }
+
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

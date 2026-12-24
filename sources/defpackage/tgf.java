@@ -1,46 +1,44 @@
 package defpackage;
+public final class tgf extends sue {
+    private static final tgf zzb;
+    private int zzd;
+    private qve zze = d3f.e;
+    private String zzf = "";
+    private boolean zzg;
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public abstract class tgf {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                m75 a = m75.a(context);
-                if (packageInfo != null) {
-                    if (!m75.b(packageInfo, false)) {
-                        if (m75.b(packageInfo, true)) {
-                            if (!i75.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+    static {
+        tgf tgfVar = new tgf();
+        zzb = tgfVar;
+        sue.k(tgf.class, tgfVar);
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) vhd.a(context).a.getSystemService("appops");
-            if (appOpsManager != null) {
-                appOpsManager.checkPackage(i, str);
-                return true;
+    public static void n(tgf tgfVar, boolean z) {
+        tgfVar.zzd |= 2;
+        tgfVar.zzg = z;
+    }
+
+    public static tgf o() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new use(zzb);
+                }
+                return new tgf();
             }
-            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-        } catch (SecurityException unused) {
-            return false;
+            return new j3f(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", jgf.class, "zzf", "zzg"});
         }
+        return (byte) 1;
     }
 }

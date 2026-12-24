@@ -1,36 +1,19 @@
 package defpackage;
+public final class ed5 extends c29 {
+    public final byte r;
 
-import org.telegram.tgnet.TLRPC;
-public final class ed5 implements vpc {
-    public final byte a;
-    public final jg5 b;
-
-    public ed5(jg5 jg5Var, byte b) {
-        this.a = b;
-        this.b = jg5Var;
+    public ed5(int i, int i2, int i3, int i4, h8c h8cVar, byte b) {
+        super(i, i2, i3, i4, h8cVar);
+        this.r = b;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        jg5 jg5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        switch (b) {
+    public final int c(int i) {
+        switch (this.r) {
             case 0:
-                if (updates != null) {
-                    pk7.u1(jg5Var.j1.a).b4(updates, false);
-                } else {
-                    jg5Var.getClass();
-                }
-                bm.g3(new wc5(jg5Var, (byte) 8));
-                return;
+                return l8c.D0(i);
             default:
-                if (updates != null) {
-                    pk7.u1(jg5Var.j1.a).b4(updates, false);
-                    return;
-                }
-                return;
+                return l8c.D0(i);
         }
     }
 }

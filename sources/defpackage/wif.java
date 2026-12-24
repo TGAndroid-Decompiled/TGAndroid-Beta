@@ -1,12 +1,6 @@
 package defpackage;
 public abstract class wif {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+    public static boolean a(defpackage.ot7 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wif.a(ot7):boolean");
     }
 }

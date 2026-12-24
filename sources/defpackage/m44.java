@@ -1,22 +1,32 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class m44 implements Runnable {
-    public final n44 a;
+import java.util.concurrent.ThreadPoolExecutor;
+public final class m44 extends n8f {
+    public final n8f a;
+    public final ThreadPoolExecutor b;
 
-    public m44(n44 n44Var) {
-        this.a = n44Var;
+    public m44(n8f n8fVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = n8fVar;
+        this.b = threadPoolExecutor;
     }
 
     @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        z24 z24Var = new z24(this, str, (byte) 3);
-        if (sy3.d(str)) {
-            neb.G3.c(znc.t0, str, new nx1(linkedHashSet, z24Var, (byte) 19));
-        } else {
-            z24Var.run();
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
+    }
+
+    @Override
+    public final void b(qra qraVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(qraVar);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
     }
 }

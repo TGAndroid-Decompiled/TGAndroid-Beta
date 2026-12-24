@@ -1,27 +1,29 @@
 package defpackage;
+public final class pr1 implements Runnable {
+    public final byte a;
+    public final g10 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class pr1 implements vm7 {
-    public final boolean a;
-    public final qr1 b;
-
-    public pr1(qr1 qr1Var, boolean z) {
-        this.b = qr1Var;
-        this.a = z;
+    public pr1(g10 g10Var, byte b) {
+        this.a = b;
+        this.b = g10Var;
     }
 
     @Override
-    public final void p(boolean z) {
-        zv1 zv1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = zv1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                en7 messagesStorage = zv1Var.getMessagesStorage();
-                messagesStorage.a.b(new fm7(messagesStorage, zv1Var.m6, new or1((byte) 1, this, z2), (byte) 0));
+    public final void run() {
+        byte b = this.a;
+        g10 g10Var = this.b;
+        switch (b) {
+            case 0:
+                cn.I3(g10Var);
                 return;
-            }
+            default:
+                yx8 yx8Var = (yx8) g10Var.j2;
+                eg2 eg2Var = yx8Var.n;
+                if (eg2Var != null && eg2Var.getDelegate() != null) {
+                    yx8Var.n.getDelegate().h1(yx8Var.n, false);
+                    return;
+                }
+                return;
         }
-        zv1Var.Ga(zv1Var.t4, z);
     }
 }

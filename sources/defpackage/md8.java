@@ -1,35 +1,34 @@
 package defpackage;
-public final class md8 implements cqc {
-    public final byte a;
-    public final oe8 b;
 
-    public md8(oe8 oe8Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class md8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xd8 b;
+
+    public md8(xd8 xd8Var, byte b) {
         this.a = b;
-        this.b = oe8Var;
+        this.b = xd8Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        oe8 oe8Var = this.b;
+        xd8 xd8Var = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                ks1 ks1Var = oe8Var.J;
-                if (ks1Var != null) {
-                    ks1Var.E(num.intValue());
-                    return;
-                }
+                xd8Var.H1 = 0.0f;
+                xd8Var.F1.setAlpha(1.0f);
+                xd8Var.F1.setVisibility(8);
+                xd8Var.F1.k();
+                return;
+            case 1:
+                xd8Var.Z1.setTranslationY(0.0f);
                 return;
             default:
-                oe8Var.r = false;
-                oe8Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    oe8Var.B0();
-                    oe8Var.finishFragment();
-                    oe8Var.J0();
-                    return;
-                }
+                xd8Var.c2 = false;
+                xd8Var.Z1.setTranslationY(0.0f);
+                xd8Var.n0();
                 return;
         }
     }

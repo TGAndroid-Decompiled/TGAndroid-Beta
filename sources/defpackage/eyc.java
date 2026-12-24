@@ -1,8 +1,4 @@
 package defpackage;
-public final class eyc extends f0d {
-    @Override
-    public final void dispatchSetPressed(boolean z) {
-        super.dispatchSetPressed(z);
-        setPressedBtn(z);
-    }
+public interface eyc {
+    Object i(Integer num, Object obj);
 }

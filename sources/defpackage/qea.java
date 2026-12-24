@@ -1,33 +1,33 @@
 package defpackage;
+public final class qea extends k7f {
+    public final uea a;
 
-import android.content.Context;
-import android.view.View;
-public final class qea extends View {
-    public final byte a;
-    public final sea b;
-
-    public qea(sea seaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = seaVar;
+    public qea(uea ueaVar) {
+        this.a = ueaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        sea seaVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(seaVar.d.e), 1073741824));
-                return;
-            default:
-                wea weaVar = seaVar.d;
-                int i3 = weaVar.y.J;
-                if (i3 >= weaVar.r.getPaddingTop() && !weaVar.S) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-                return;
+    public final boolean a(int i, int i2) {
+        uea ueaVar = this.a;
+        return ((rea) ueaVar.n.get(i)).equals(ueaVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        uea ueaVar = this.a;
+        if (((rea) ueaVar.n.get(i)).a.h == ((rea) ueaVar.r.get(i2)).a.h) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

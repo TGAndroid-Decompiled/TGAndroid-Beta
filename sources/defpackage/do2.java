@@ -1,21 +1,12 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public abstract class do2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
+import java.io.IOException;
+public final class do2 extends IOException {
+    public do2(long r4, int r6, long r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.do2.<init>(long, int, long):void");
     }
 
-    public static List b(Object... objArr) {
-        if (objArr.length > 0) {
-            List asList = Arrays.asList(objArr);
-            asList.getClass();
-            return asList;
-        }
-        return w54.a;
+    public do2(int i) {
+        this(-9223372036854775807L, i, -9223372036854775807L);
     }
 }

@@ -1,72 +1,126 @@
 package defpackage;
 
 import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class k69 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final gn f;
-    public final gn g;
-    public final gn h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class k69 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public k69(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        ad0 ad0Var = new ad0((k0c) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        a73 a73Var = a73.h;
-        this.f = new gn(420L, profileStoriesView, a73Var);
-        this.g = new gn(420L, profileStoriesView, a73Var);
-        this.h = new gn(420L, profileStoriesView, a73Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.o0(bm.M(200.0f));
-        imageReceiver.n0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.H();
-        }
-        u75[] u75VarArr = oib.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject d2 = pk7.u1(imageReceiver.d).d2(storyItem.dialogId);
-            ad0Var.k(d2);
-            imageReceiver.S(d2, ad0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.X(gu5.c(uf4.y(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, fu5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+    public k69(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
+                    return;
+                }
                 return;
-            }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
-        }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.W(null, null, gu5.i(uf4.y(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, fu5.i(photo.sizes), 0L, null, storyItem, 0);
-        } else {
-            imageReceiver.f();
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                TLRPC.UserFull userFull = profileActivity.z2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new kd9(profileActivity, profileActivity.g0, profileActivity.getMessagesController().a2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
+                    return;
+                }
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                return;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new mh9(bundle));
+                return;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                return;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                return;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                return;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof gq3) {
+                            gq3 gq3Var = (gq3) eVar;
+                            yo3 yo3Var = gq3Var.K3;
+                            if (yo3Var != null) {
+                                e fragment = yo3Var.getFragment();
+                                if ((fragment instanceof qkc) && (-((qkc) fragment).a) == profileActivity.a()) {
+                                    gq3Var.K3.a();
+                                }
+                            }
+                        } else if (eVar instanceof yx1) {
+                            if (((yx1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof qkc) {
+                            if ((-((qkc) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = qkc.v1;
+                profileActivity.presentFragment(qkc.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                return;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                return;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
+                return;
+            default:
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
+                return;
         }
     }
 }

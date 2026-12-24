@@ -1,35 +1,44 @@
 package defpackage;
+public final class a59 extends m8b {
+    public final byte a;
+    public final long b;
+    public final long c;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class a59 extends ry0 {
-    public long h1;
+    public a59(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                return;
+            default:
+                this.b = j2;
+                this.c = j;
+                return;
+        }
+    }
 
-    public a59(Context context, long j, TL_stars.SavedStarGift savedStarGift, k0c k0cVar, upc upcVar) {
-        super(1, k0cVar, context, false);
-        this.h1 = 0L;
-        F();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView b = tef.b(context, 20.0f, p0c.A6, true, k0cVar);
-        b.setText(wi6.M0(2131749781, null));
-        linearLayout.addView(b, o6f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
-        TextView b2 = tef.b(context, 14.0f, p0c.s6, false, k0cVar);
-        b2.setText(wi6.M0(2131749782, null));
-        linearLayout.addView(b2, o6f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
-        l61 l61Var = new l61(k0cVar, context, true);
-        r8b D = a9b.v(this.a, false).D(j, true);
-        pmc pmcVar = new pmc(context, this.a, 0, false, new ji7(this, D, (byte) 9), new if8(this, l61Var, (byte) 18), null, k0cVar);
-        pmcVar.setSpanCount(3);
-        pmcVar.setOverScrollMode(2);
-        pmcVar.setScrollEnabled(false);
-        linearLayout.addView(pmcVar, o6f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
-        l61Var.i(wi6.M0(2131749783, null), false, true);
-        linearLayout.addView(l61Var, o6f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
-        l61Var.setEnabled(false);
-        l61Var.setOnClickListener(new wg(this, D, savedStarGift, upcVar, (byte) 16));
-        this.N = linearLayout;
+    public static long d(long j, ye8 ye8Var) {
+        long A = ye8Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | ye8Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return yz6.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return yz6.p(sb2, this.c, " }");
+        }
     }
 }

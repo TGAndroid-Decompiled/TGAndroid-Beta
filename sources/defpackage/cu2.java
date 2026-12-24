@@ -1,78 +1,202 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class cu2 {
-    public final itb a;
-    public boolean b;
+import java.util.AbstractMap;
+import java.util.Iterator;
+public abstract class cu2 implements Iterator {
+    public final byte a = 0;
+    public int b;
+    public int c;
+    public int d;
+    public final AbstractMap e;
 
-    public cu2() {
-        this(itb.a);
-    }
-
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
+    public cu2(eu2 eu2Var, byte b) {
+        int i;
+        this.e = eu2Var;
+        this.b = eu2Var.f;
+        if (eu2Var.isEmpty()) {
+            i = -1;
         } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+            i = 0;
+        }
+        this.c = i;
+        this.d = -1;
+    }
+
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.c >= 0) {
+                    return true;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+                return false;
+            case 1:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
         }
-        return this.b;
     }
 
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        int i = -1;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                eu2 eu2Var = (eu2) abstractMap;
+                if (eu2Var.f == this.b) {
+                    if (hasNext()) {
+                        int i2 = this.c;
+                        this.d = i2;
+                        obj = a(i2);
+                        int i3 = this.c + 1;
+                        if (i3 < eu2Var.h) {
+                            i = i3;
+                        }
+                        this.c = i;
+                    } else {
+                        ff5.o();
+                    }
+                } else {
+                    wh.b();
+                }
+                return obj;
+            case 1:
+                eu2 eu2Var2 = (eu2) abstractMap;
+                if (eu2Var2.f == this.b) {
+                    if (hasNext()) {
+                        int i4 = this.c;
+                        this.d = i4;
+                        obj = b(i4);
+                        int i5 = this.c + 1;
+                        if (i5 < eu2Var2.h) {
+                            i = i5;
+                        }
+                        this.c = i;
+                    } else {
+                        ff5.o();
+                    }
+                } else {
+                    wh.b();
+                }
+                return obj;
+            default:
+                eu2 eu2Var3 = (eu2) abstractMap;
+                if (eu2Var3.f == this.b) {
+                    if (hasNext()) {
+                        int i6 = this.c;
+                        this.d = i6;
+                        obj = b(i6);
+                        int i7 = this.c + 1;
+                        if (i7 < eu2Var3.h) {
+                            i = i7;
+                        }
+                        this.c = i;
+                    } else {
+                        ff5.o();
+                    }
+                } else {
+                    wh.b();
+                }
+                return obj;
         }
-        this.b = true;
-        notifyAll();
-        return true;
     }
 
-    public cu2(itb itbVar) {
-        this.a = itbVar;
+    @Override
+    public final void remove() {
+        byte b = this.a;
+        boolean z = false;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                eu2 eu2Var = (eu2) abstractMap;
+                if (eu2Var.f == this.b) {
+                    if (this.d >= 0) {
+                        z = true;
+                    }
+                    alf.p("no calls to next() since the last call to remove()", z);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = eu2.w;
+                    eu2Var.remove(eu2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    return;
+                }
+                wh.b();
+                return;
+            case 1:
+                eu2 eu2Var2 = (eu2) abstractMap;
+                int i2 = eu2Var2.f;
+                int i3 = this.b;
+                if (i2 == i3) {
+                    int i4 = this.d;
+                    if (i4 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i3 + 32;
+                        Object[] objArr = eu2Var2.d;
+                        objArr.getClass();
+                        eu2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    w5c.h("no calls to next() since the last call to remove()");
+                    return;
+                }
+                wh.b();
+                return;
+            default:
+                eu2 eu2Var3 = (eu2) abstractMap;
+                int i5 = eu2Var3.f;
+                int i6 = this.b;
+                if (i5 == i6) {
+                    int i7 = this.d;
+                    if (i7 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = eu2Var3.d;
+                        objArr2.getClass();
+                        eu2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    w5c.h("no calls to next() since the last call to remove()");
+                    return;
+                }
+                wh.b();
+                return;
+        }
+    }
+
+    public cu2(eu2 eu2Var, char c) {
+        this.e = eu2Var;
+        this.b = eu2Var.f;
+        this.c = eu2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public cu2(eu2 eu2Var) {
+        this.e = eu2Var;
+        this.b = eu2Var.f;
+        this.c = eu2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class jqd {
-    public final Context a;
-    public final String b;
-    public final wod c;
-    public final ve1 d;
-    public final vvd e;
+import android.view.WindowInsets;
+public class jqd extends iqd {
+    public b36 n;
 
-    public jqd(Context context, ve1 ve1Var, vvd vvdVar) {
-        String e;
-        boolean isEmpty = DesugarCollections.unmodifiableList(ve1Var.b).isEmpty();
-        String str = ve1Var.a;
-        if (isEmpty) {
-            e = p9e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(ve1Var.b);
-            if (str != null) {
-                if (unmodifiableList != null) {
-                    e = awb.e(new awb(str, unmodifiableList));
-                } else {
-                    vi6.i("namespaces cannot be null");
-                    throw null;
-                }
-            } else {
-                vi6.i("applicationId cannot be null");
-                throw null;
-            }
+    public jqd(rqd rqdVar, WindowInsets windowInsets) {
+        super(rqdVar, windowInsets);
+        this.n = null;
+    }
+
+    @Override
+    public rqd b() {
+        return rqd.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override
+    public rqd c() {
+        return rqd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final b36 i() {
+        b36 b36Var = this.n;
+        if (b36Var == null) {
+            WindowInsets windowInsets = this.c;
+            b36 b = b36.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
-        this.c = new wod(this);
-        this.a = context.getApplicationContext();
-        saf.f(e);
-        this.b = e;
-        this.d = ve1Var;
-        this.e = vvdVar;
+        return b36Var;
+    }
+
+    @Override
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override
+    public void s(b36 b36Var) {
+        this.n = b36Var;
     }
 }

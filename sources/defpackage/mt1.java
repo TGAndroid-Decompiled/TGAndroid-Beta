@@ -1,80 +1,48 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class mt1 extends FrameLayout {
-    public float a;
-    public float b;
-    public final zv1 c;
+import org.telegram.tgnet.TLRPC;
+public final class mt1 implements xs7 {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public mt1(zv1 zv1Var, Activity activity) {
-        super(activity);
-        this.c = zv1Var;
-        setOnLongClickListener(new yt(this, (byte) 2));
+    public mt1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        zv1 zv1Var = this.c;
-        if (view == zv1Var.P2) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), bm.M(48.0f));
-        }
-        xxa[] xxaVarArr = zv1Var.T2;
-        if (view != xxaVarArr[0] && view != xxaVarArr[1]) {
-            boolean drawChild = super.drawChild(canvas, view, j);
-            if (view == zv1Var.P2) {
-                canvas.restore();
-            }
-            return drawChild;
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - bm.M(38.0f), getMeasuredHeight());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        zv1 zv1Var = this.c;
-        if (zv1Var.Q2) {
-            int i3 = 0;
-            while (true) {
-                AnimatorSet[] animatorSetArr = zv1Var.X2;
-                if (i3 < animatorSetArr.length) {
-                    AnimatorSet animatorSet = animatorSetArr[i3];
-                    if (animatorSet != null) {
-                        animatorSet.start();
+    public final void a(int i) {
+        c61 c61Var;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                yx1 yx1Var = ((ot1) obj).b;
+                if (i > 0 && yx1Var.getParentActivity() != null) {
+                    d61 b0 = d61.b0(yx1Var);
+                    if (this.b) {
+                        c61Var = c61.K;
+                    } else {
+                        c61Var = c61.M;
                     }
-                    i3++;
-                } else {
-                    zv1Var.Q2 = false;
+                    b0.m(c61Var, i, 0, 0, yx1Var.Ma).j();
                     return;
                 }
-            }
+                return;
+            default:
+                nt1 nt1Var = (nt1) obj;
+                yx1 yx1Var2 = nt1Var.b.b;
+                if (i >= 50) {
+                    TLRPC.Chat chat = yx1Var2.e;
+                    TLRPC.User user = yx1Var2.f;
+                    boolean z = this.b;
+                    el.r(yx1Var2, true, chat, user, false, false, false, z, new af1(nt1Var, z));
+                    return;
+                }
+                yx1Var2.Oa(yx1Var2.w4, true);
+                return;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.a = motionEvent.getY();
-        int action = motionEvent.getAction();
-        zv1 zv1Var = this.c;
-        if (action == 1) {
-            zv1Var.finishPreviewFragment();
-        } else if (motionEvent.getAction() == 2) {
-            float f = this.b - this.a;
-            zv1Var.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.b = this.a;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

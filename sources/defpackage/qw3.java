@@ -1,180 +1,278 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public abstract class qw3 extends FrameLayout implements h0c {
-    public boolean E;
-    public boolean a;
-    public final nw3 b;
-    public final k0c c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final fm w;
-    public int x;
-    public final io y;
-
-    public qw3(Context context, oya oyaVar, String str, boolean z, int i, k0c k0cVar) {
-        super(context);
-        int i2;
-        this.f = -1;
-        this.r = true;
-        io ioVar = new io(false, true, true);
-        this.y = ioVar;
-        ioVar.n(0.2f, 160L, a73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        this.d = i;
-        nw3 nw3Var = new nw3(this, context, oyaVar, k0cVar, z);
-        this.b = nw3Var;
-        zw3 editText = nw3Var.getEditText();
-        editText.setDelegate(new vj2(this, editText, false, (byte) 24));
-        nw3Var.setWillNotDraw(false);
-        this.w = new fm(nw3Var);
-        ioVar.setCallback(nw3Var);
-        editText.setTextSize(1, 17.0f);
-        r1c.D(editText, p0c.B6, k0cVar);
-        int i3 = p0c.A6;
-        r1c.X(editText, i3, k0cVar);
-        editText.setBackground(null);
-        if (z) {
-            editText.setMaxLines(5);
-            editText.setSingleLine(false);
-        } else {
-            editText.setMaxLines(1);
-            editText.setSingleLine(true);
-        }
-        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), bm.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((wi6.a0 ? 5 : 3) | 48);
-        if (z) {
-            i2 = 131072;
-        } else {
-            i2 = 0;
-        }
-        editText.setInputType(i2 | 573441);
-        editText.setRawInputType(573441);
-        editText.setHint(str);
-        r1c.l(editText, 30, i3, k0cVar);
-        this.c = k0cVar;
-        editText.setCursorSize(bm.M(19.0f));
-        editText.setCursorWidth(1.5f);
-        editText.addTextChangedListener(new ow3(this, i, editText, z));
-        editText.setOnFocusChangeListener(new pw3(this, (byte) 0));
-        addView(nw3Var, o6f.e(-1, -1, 48));
-        c();
-    }
-
-    public int a() {
-        return qm.f();
-    }
-
-    public final void c() {
-        int i;
-        String valueOf;
-        nw3 nw3Var = this.b;
-        if (nw3Var != null && nw3Var.getEditText() != null) {
-            this.x = this.d - getText().length();
-            if ((TextUtils.isEmpty(getText()) && !this.e) || ((this.h && !this.n) || ((i = this.f) != -1 && this.x > i))) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.x);
-            }
-            this.y.t(valueOf, true, true);
-        }
-    }
-
-    public CharSequence getText() {
-        return this.b.getText();
-    }
-
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class qw3 extends ji0 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (wi6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(22.0f);
+    public final void K() {
+        if (ji0.F1) {
+            ArrayList arrayList = this.d;
+            int i = 0;
+            if (((uh6) arrayList.get(0)).n) {
+                super.K();
+                return;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (wi6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, p0c.h0);
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setEmojiViewCacheType(int i) {
-        this.b.setEmojiViewCacheType(i);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.h = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.e = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.f = i;
-        c();
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a = true;
-        nw3 nw3Var = this.b;
-        nw3Var.setText(charSequence);
-        nw3Var.setSelection(nw3Var.getText().length());
-        this.a = false;
-    }
-
-    @Override
-    public final void updateColors() {
-        nw3 nw3Var = this.b;
-        if (nw3Var != null) {
-            try {
-                if (nw3Var.getEditText() != null) {
-                    nw3Var.getEditText().setCursorColor(p0c.u0(p0c.A6, this.c));
+            int size = arrayList.size();
+            long j = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                uh6 uh6Var = (uh6) obj;
+                if (uh6Var.n) {
+                    long j2 = uh6Var.a.e;
+                    if (j2 > j) {
+                        j = j2;
+                    }
                 }
-            } catch (Exception e) {
-                zf4.g(e, true);
+            }
+            if (arrayList.size() > 1) {
+                j = ((float) j) * ((pw3) this.l0).l[1];
+            }
+            if (j > 0) {
+                float f = (float) j;
+                if (f != this.p0) {
+                    this.p0 = f;
+                    Animator animator = this.h0;
+                    if (animator != null) {
+                        animator.cancel();
+                    }
+                    ValueAnimator e = ji0.e(this.n0, this.p0, new xg0(this, (byte) 4));
+                    this.h0 = e;
+                    e.start();
+                }
             }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final xn1 f(long j, int i, long j2) {
+        float[] fArr = ((pw3) this.l0).l;
+        float f = 1.0f;
+        if (fArr.length >= 2) {
+            char c = 0;
+            if (fArr[0] == 1.0f) {
+                c = 1;
+            }
+            f = fArr[c];
+        }
+        return new xn1(j, j2, this.T0, f, i, this.R, this.S);
     }
 
-    public void b(Editable editable) {
+    @Override
+    public final uh6 h(tn1 tn1Var) {
+        return new uh6(tn1Var, false, this.a1);
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        int i;
+        ArrayList arrayList;
+        int i2;
+        int i3;
+        ArrayList arrayList2;
+        int i4;
+        float f;
+        int measuredHeight = getMeasuredHeight();
+        int i5 = ji0.u1;
+        int i6 = measuredHeight - i5;
+        int measuredHeight2 = (getMeasuredHeight() - this.F0) - i5;
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.l0 != null) {
+            int i7 = 0;
+            while (i7 < size) {
+                uh6 uh6Var = (uh6) arrayList3.get(i7);
+                boolean z2 = uh6Var.n;
+                float[] fArr = uh6Var.l;
+                Paint paint = uh6Var.b;
+                float f2 = 0.0f;
+                if (!z2 && uh6Var.o == 0.0f) {
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                } else {
+                    uh6Var.e.reset();
+                    int length = ((pw3) this.l0).b.length;
+                    long[] jArr = uh6Var.a.a;
+                    uh6Var.f.reset();
+                    int i8 = 0;
+                    int i9 = 0;
+                    while (true) {
+                        z = ji0.E1;
+                        if (i8 >= length) {
+                            break;
+                        }
+                        float f3 = f2;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i8];
+                        if (j < 0) {
+                            i3 = i6;
+                            arrayList2 = arrayList3;
+                            i4 = measuredHeight2;
+                        } else {
+                            pw3 pw3Var = (pw3) this.l0;
+                            i3 = i6;
+                            float f4 = this.G0 * pw3Var.b[i8];
+                            if (ji0.F1) {
+                                arrayList2 = arrayList3;
+                                f = this.n0;
+                                i4 = measuredHeight2;
+                            } else {
+                                arrayList2 = arrayList3;
+                                i4 = measuredHeight2;
+                                f = (float) pw3Var.e;
+                            }
+                            float f5 = (1.0f - ((((float) j) * pw3Var.l[i7]) / f)) * (i3 - i4);
+                            if (z) {
+                                int i10 = i9 + 1;
+                                if (i9 == 0) {
+                                    fArr[i9] = f4;
+                                    i9 += 2;
+                                    fArr[i10] = f5;
+                                } else {
+                                    fArr[i9] = f4;
+                                    fArr[i10] = f5;
+                                    int i11 = i9 + 3;
+                                    fArr[i9 + 2] = f4;
+                                    i9 += 4;
+                                    fArr[i11] = f5;
+                                }
+                            } else {
+                                Path path = uh6Var.e;
+                                if (i8 == 0) {
+                                    path.moveTo(f4, f5);
+                                } else {
+                                    path.lineTo(f4, f5);
+                                }
+                            }
+                        }
+                        i8++;
+                        f2 = f3;
+                        jArr = jArr2;
+                        i6 = i3;
+                        arrayList3 = arrayList2;
+                        measuredHeight2 = i4;
+                    }
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                    float f6 = f2;
+                    uh6Var.j = i9;
+                    if (uh6Var.n || uh6Var.o != f6) {
+                        paint.setAlpha((int) (uh6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, uh6Var.j, paint);
+                        } else {
+                            canvas.drawPath(uh6Var.e, paint);
+                        }
+                    }
+                }
+                i7++;
+                i6 = i;
+                arrayList3 = arrayList;
+                measuredHeight2 = i2;
+            }
+        }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
+        int i = this.w0;
+        if (i >= 0 && this.y0) {
+            float f = this.J0;
+            ao1 ao1Var = this.k0;
+            float f2 = ao1Var.l;
+            float f3 = ao1Var.k;
+            float f4 = f / (f2 - f3);
+            float f5 = (((pw3) this.l0).b[i] * f4) - ((f3 * f4) - ji0.o1);
+            Paint paint = this.Q;
+            paint.setAlpha((int) (this.r * this.z0));
+            canvas.drawLine(f5, 0.0f, f5, this.L0.bottom, paint);
+            ArrayList arrayList = this.d;
+            this.q0 = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                this.r0 = i2;
+                int i3 = this.r0;
+                if (i3 < this.q0) {
+                    uh6 uh6Var = (uh6) arrayList.get(i3);
+                    boolean z = uh6Var.n;
+                    Paint paint2 = uh6Var.d;
+                    if (z || uh6Var.o != 0.0f) {
+                        float f6 = ((float) uh6Var.a.a[this.w0]) * ((pw3) this.l0).l[this.r0];
+                        float f7 = this.x;
+                        float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - ji0.r1));
+                        paint2.setAlpha((int) (uh6Var.o * 255.0f * this.z0));
+                        Paint paint3 = this.W;
+                        paint3.setAlpha((int) (uh6Var.o * 255.0f * this.z0));
+                        canvas.drawPoint(f5, measuredHeight, paint2);
+                        canvas.drawPoint(f5, measuredHeight, paint3);
+                    }
+                    i2 = this.r0 + 1;
+                } else {
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void p(android.graphics.Canvas r22, defpackage.xn1 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw3.p(android.graphics.Canvas, xn1):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        long j;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        long j2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            if (((uh6) arrayList.get(i3)).n) {
+                j = ((float) ((tn1) ((pw3) this.l0).d.get(i3)).b.t(i, i2)) * ((pw3) this.l0).l[i3];
+            } else {
+                j = 0;
+            }
+            if (j > j2) {
+                j2 = j;
+            }
+        }
+        return j2;
+    }
+
+    @Override
+    public final long s(int i, int i2) {
+        long j;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        long j2 = Long.MAX_VALUE;
+        for (int i3 = 0; i3 < size; i3++) {
+            if (((uh6) arrayList.get(i3)).n) {
+                j = (int) (((float) ((tn1) ((pw3) this.l0).d.get(i3)).b.v(i, i2)) * ((pw3) this.l0).l[i3]);
+            } else {
+                j = 2147483647L;
+            }
+            if (j < j2) {
+                j2 = j;
+            }
+        }
+        return j2;
+    }
+
+    @Override
+    public final void t() {
+        this.T0 = true;
+        super.t();
     }
 }

@@ -1,16 +1,7 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class m1d {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final ir2 d;
-
-    public m1d(String str, ArrayList arrayList, int i, ir2 ir2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = ir2Var;
-    }
+import android.content.Context;
+import java.util.concurrent.Executor;
+public interface m1d {
+    o1d a(Context context, tq2 tq2Var, n1d n1dVar, Executor executor, long j, boolean z);
 }

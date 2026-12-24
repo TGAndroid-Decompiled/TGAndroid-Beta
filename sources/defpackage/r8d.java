@@ -1,17 +1,33 @@
 package defpackage;
-public final class r8d implements cqc {
-    public final u8d a;
-    public final boolean b;
-    public final long c;
 
-    public r8d(u8d u8dVar, boolean z, long j) {
-        this.a = u8dVar;
-        this.b = z;
-        this.c = j;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class r8d implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final TLRPC.TL_error c;
+
+    public r8d(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.k0(this.c, (String) obj, this.b);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$31(tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startScreenCapture$62(tL_error);
+                return;
+            default:
+                voIPService.lambda$startGroupCall$25(tL_error);
+                return;
+        }
     }
 }

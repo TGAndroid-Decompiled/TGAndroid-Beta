@@ -1,31 +1,17 @@
 package defpackage;
+public final class whf implements y68 {
+    public static final whf a = new Object();
 
-import android.content.Context;
-public final class whf implements sgf {
-    public final m96 a;
-    public final kff b;
-
-    public whf(Context context, kff kffVar) {
-        this.b = kffVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        gic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new mhf(c, (byte) 0));
-        }
-        this.a = new m96(new mhf(c, (byte) 1));
+    static {
+        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        hic hicVar = (hic) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), fx8.b, null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        hicVar.a(ya0Var, new xhc((byte) 1));
+        throw new ClassCastException();
     }
 }

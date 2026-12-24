@@ -1,17 +1,47 @@
 package defpackage;
-public final class g2e implements m08 {
-    public static final g2e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class g2e extends c4 {
+    public static final Parcelable.Creator<g2e> CREATOR = new d2e((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
+
+    public g2e(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof g2e)) {
+            return false;
+        }
+        g2e g2eVar = (g2e) obj;
+        if (this.a == g2eVar.a && this.b == g2eVar.b && this.c == g2eVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        umf.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        umf.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        umf.s(parcel, r);
     }
 }

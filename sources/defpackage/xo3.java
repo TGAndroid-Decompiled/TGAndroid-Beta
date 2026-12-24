@@ -1,26 +1,19 @@
 package defpackage;
+public final class xo3 extends di6 {
+    public final fq3 I;
+    public final yo3 J;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class xo3 implements Runnable {
-    public final byte a;
-    public final np3 b;
-
-    public xo3(np3 np3Var, byte b) {
-        this.a = b;
-        this.b = np3Var;
+    public xo3(yo3 yo3Var, fq3 fq3Var) {
+        this.J = yo3Var;
+        this.I = fq3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        np3 np3Var = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.e0(np3Var);
-                return;
-            default:
-                DictationAsr.e0(np3Var);
-                return;
+    public final int Q0() {
+        fq3 fq3Var = this.I;
+        if (fq3Var.s == 0 && this.J.d0.F3() && fq3Var.w == 2) {
+            return 1;
         }
+        return 0;
     }
 }

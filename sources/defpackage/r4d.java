@@ -1,49 +1,24 @@
 package defpackage;
+public abstract class r4d {
+    public final s4d a = new s4d();
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class r4d extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
-
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    public final void a() {
+        s4d s4dVar = this.a;
+        if (!s4dVar.d) {
+            s4dVar.d = true;
+            synchronized (s4dVar.a) {
+                for (AutoCloseable autoCloseable : s4dVar.b.values()) {
+                    s4d.a(autoCloseable);
+                }
+                for (AutoCloseable autoCloseable2 : s4dVar.c) {
+                    s4d.a(autoCloseable2);
+                }
+                s4dVar.c.clear();
+            }
+        }
+        b();
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public void b() {
     }
 }

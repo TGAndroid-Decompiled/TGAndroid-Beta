@@ -1,37 +1,10 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class vma extends xkc {
-    public static final int b = 0;
-
-    static {
-        xkc.h(new xkc());
-    }
+public final class vma extends c25 implements q15 {
+    public static final vma a = new c25(2, yma.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ((wma) view).set(ykcVar.A);
-    }
-
-    @Override
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        if (ykcVar.A == ykcVar2.A) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new wma(context, k0cVar);
-    }
-
-    @Override
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        if (ykcVar.d == ykcVar2.d) {
-            return true;
-        }
-        return false;
+    public final Object invoke(Object obj, Object obj2) {
+        int i = yma.a;
+        return new zma(((Number) obj).longValue(), (zma) obj2, 0);
     }
 }

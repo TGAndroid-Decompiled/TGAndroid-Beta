@@ -1,17 +1,4 @@
 package defpackage;
-public final class ule implements m08 {
-    public static final ule a = new Object();
-
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class ule {
+    public static final bq a = new bq("AppDataSearch.LIGHTWEIGHT_API", new n46((byte) 15), new Object());
 }

@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class x83 implements q88 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+import android.animation.ValueAnimator;
+public final class x83 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final d93 b;
+    public final float c;
+    public final float[] d;
+    public final float e;
+    public final float f;
+
+    public x83(d93 d93Var, float f, float[] fArr, float f2, float f3, byte b) {
+        this.a = b;
+        this.b = d93Var;
+        this.c = f;
+        this.d = fArr;
+        this.e = f2;
+        this.f = f3;
+    }
 
     @Override
-    public final Object s(Uri uri, ba3 ba3Var) {
-        long j;
-        long parseLong;
-        String readLine = new BufferedReader(new InputStreamReader(ba3Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (matcher.matches()) {
-                String group = matcher.group(1);
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-                simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-                long time = simpleDateFormat.parse(group).getTime();
-                if (!"Z".equals(matcher.group(2))) {
-                    if ("+".equals(matcher.group(4))) {
-                        j = 1;
-                    } else {
-                        j = -1;
-                    }
-                    long parseLong2 = Long.parseLong(matcher.group(5));
-                    String group2 = matcher.group(7);
-                    if (TextUtils.isEmpty(group2)) {
-                        parseLong = 0;
-                    } else {
-                        parseLong = Long.parseLong(group2);
-                    }
-                    time -= (((parseLong2 * 60) + parseLong) * 60000) * j;
-                }
-                return Long.valueOf(time);
-            }
-            throw p88.b("Couldn't parse timestamp: " + readLine, null);
-        } catch (ParseException e) {
-            throw p88.b(null, e);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float[] fArr = this.d;
+        float f3 = this.c;
+        d93 d93Var = this.b;
+        switch (b) {
+            case 0:
+                float z = rl4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float f4 = fArr[0];
+                float f5 = z / f4;
+                fArr[0] = f4 * f5;
+                d93Var.P.f(f5, f2, f);
+                d93Var.r(false);
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f6 = fArr[1];
+                float f7 = (f3 * floatValue) - f6;
+                fArr[1] = f6 + f7;
+                float f8 = fArr[2];
+                float f9 = (f2 * floatValue) - f8;
+                fArr[2] = f8 + f9;
+                b93 b93Var = d93Var.P;
+                float f10 = fArr[0];
+                b93Var.g(f7 * f10, f9 * f10);
+                float f11 = fArr[0];
+                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
+                fArr[0] = f11 * f12;
+                d93Var.P.f(f12, 0.0f, 0.0f);
+                d93Var.r(false);
+                return;
         }
     }
 }

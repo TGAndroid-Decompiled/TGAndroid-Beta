@@ -1,198 +1,92 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class l6d extends u35 {
-    public float A0;
-    public boolean B0;
-    public ValueAnimator C0;
-    public TL_wallet.nftItem y0;
-    public x6d z0;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_stories_getStoriesViews;
+public class l6d {
+    public static long g;
+    public final upb a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final bpc f = new bpc(this, (byte) 23);
 
-    @Override
-    public final void b(c16 c16Var, Canvas canvas, float f, float f2, float f3) {
-        if (this.A0 == 1.0f) {
-            super.b(c16Var, canvas, f, f2, f3);
-            return;
-        }
-        canvas.save();
-        float f4 = this.A0;
-        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
-        super.b(c16Var, canvas, f, f2, f3);
-        canvas.restore();
+    public l6d(int i, long j, upb upbVar) {
+        this.b = i;
+        this.a = upbVar;
+        this.c = j;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.A0 == 1.0f) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        float f = this.A0;
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x6d x6dVar;
-        float f;
-        float l;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout && (x6dVar = this.z0) != null) {
-            RectF rectF = x6dVar.I;
-            Paint paint = x6dVar.y;
-            w6d w6dVar = x6dVar.l1;
-            if (this == x6dVar.m1 && w6dVar != null && w6dVar.v != null) {
-                paint.setShader(null);
-                paint.setColorFilter(null);
-                float l2 = Utilities.l(x6dVar.q1.a);
-                float[] E = x6dVar.E(x6dVar.o1 % 2.0f);
-                float f5 = E[0] * l2;
-                float f6 = E[1] * l2;
-                float f7 = E[2] * l2;
-                int left = frameLayout.getLeft();
-                mf0 mf0Var = this.E;
-                float left2 = mf0Var.getLeft() + left + (mf0Var.getWidth() / 2.0f);
-                float height = (mf0Var.getHeight() / 2.0f) + mf0Var.getTop() + frameLayout.getTop();
-                float B = m0c.B(f7, 0.025f, (0.07f * f6) + 1.0f, (mf0Var.getWidth() * 288) / 268.0f);
-                if (f6 > 0.01f && w6dVar.w != null) {
-                    float f8 = ((176.0f * B) / 128.0f) / 2.0f;
-                    float M = (bm.M(2.0f) * f6) + height;
-                    f = 0.01f;
-                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
-                    paint.setColor(-16777216);
-                    paint.setAlpha((int) (60.0f * f6));
-                    canvas.drawBitmap(w6dVar.w, (Rect) null, rectF, paint);
-                    paint.setColor(-1);
-                } else {
-                    f = 0.01f;
-                }
-                if (w6dVar.u == null) {
-                    l = 0.0f;
-                } else {
-                    l = Utilities.l(1.4f * f6);
-                }
-                float M2 = height - (bm.M(5.0f) * f6);
-                float f9 = f6 * (-5.0f);
-                if (l < 0.99f) {
-                    paint.setAlpha(255);
-                    f3 = M2;
-                    f4 = f9;
-                    f2 = B;
-                    i = 255;
-                    x6dVar.r(canvas, w6dVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                } else {
-                    f2 = B;
-                    i = 255;
-                    f3 = M2;
-                    f4 = f9;
-                }
-                if (l > f) {
-                    paint.setAlpha((int) (l * 255.0f));
-                    x6dVar.r(canvas, w6dVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                }
-                paint.setAlpha(i);
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = yz6.e(x.stories.get(i).id, i, 1, arrayList);
             }
         }
-        return drawChild;
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        OvershootInterpolator overshootInterpolator;
-        float f;
-        long j;
-        super.drawableStateChanged();
-        if (isPressed() == this.B0) {
+    public final void b(boolean z) {
+        if (this.e == z) {
             return;
         }
-        boolean isPressed = isPressed();
-        this.B0 = isPressed;
-        if (isPressed) {
-            f = 0.96f;
-            j = 80;
-            overshootInterpolator = null;
-        } else {
-            overshootInterpolator = new OvershootInterpolator(1.5f);
-            f = 1.0f;
-            j = 350;
-        }
-        m(f, j, overshootInterpolator);
-    }
-
-    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
-        ValueAnimator valueAnimator = this.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.A0, f);
-        this.C0 = ofFloat;
-        ofFloat.addUpdateListener(new wlb(this, (byte) 27));
-        if (overshootInterpolator != null) {
-            this.C0.setInterpolator(overshootInterpolator);
-        }
-        this.C0.setDuration(j);
-        this.C0.start();
-    }
-
-    public final void n(float f) {
-        this.A0 = f;
-        invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    public final void o() {
-        ValueAnimator valueAnimator = this.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.A0 == 1.0f) {
+        if (z) {
+            this.e = true;
+            c();
             return;
         }
-        setScaleX(getScaleX() * this.A0);
-        setScaleY(getScaleY() * this.A0);
-        n(1.0f);
+        this.e = false;
+        cn.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        x6d x6dVar = this.z0;
-        if (x6dVar != null) {
-            x6dVar.i(this);
+    public final void c() {
+        if (!this.e) {
+            return;
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        x6d x6dVar = this.z0;
-        if (x6dVar != null) {
-            x6dVar.h.remove(this);
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            bpc bpcVar = this.f;
+            cn.r(bpcVar);
+            cn.h3(bpcVar, currentTimeMillis);
+            return;
         }
-        super.onDetachedFromWindow();
+        if (this.d == 0) {
+            TLMethod_stories_getStoriesViews tLMethod_stories_getStoriesViews = new TLMethod_stories_getStoriesViews();
+            a(tLMethod_stories_getStoriesViews.id);
+            if (!tLMethod_stories_getStoriesViews.id.isEmpty()) {
+                int i = this.b;
+                tLMethod_stories_getStoriesViews.peer = pq7.v1(i).m1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_getStoriesViews, new f4b(this, tLMethod_stories_getStoriesViews, (byte) 27));
+                return;
+            }
+        }
+        this.d = 0;
+        this.e = false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        bo2.W = getMeasuredHeight();
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            upb upbVar = this.a;
+            TL_stories.PeerStories x = upbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                fqb fqbVar = upbVar.k;
+                fqbVar.b.a.b(new eqb(fqbVar, x, (byte) 0));
+                return true;
+            }
+        }
+        return false;
     }
 }

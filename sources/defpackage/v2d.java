@@ -1,43 +1,41 @@
 package defpackage;
+public final class v2d implements Runnable {
+    public final byte a = 0;
+    public final s8b b;
+    public final long c;
+    public final int d;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class v2d extends ci6 {
-    public final Paint M;
-    public final x2d N;
-
-    public v2d(x2d x2dVar, k0c k0cVar) {
-        super(k0cVar);
-        this.N = x2dVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public v2d(s8b s8bVar, int i, long j) {
+        this.b = s8bVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        x2d x2dVar = this.N;
-        RectF rectF = x2dVar.f;
-        if (x2dVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            x2dVar.o0.c((x2dVar.getWidth() - x2dVar.o0.j()) / 2.0f, (rectF.bottom - bm.M(7.0f)) - x2dVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        s8b s8bVar = this.b;
+        switch (b) {
+            case 0:
+                String str = ayc.a;
+                nf3 nf3Var = ((ud4) ((x2d) s8bVar.c)).a.s;
+                pl R = nf3Var.R((fd7) nf3Var.d.e);
+                nf3Var.V(R, 1018, new jf3(R, i, j));
+                return;
+            default:
+                String str2 = ayc.a;
+                nf3 nf3Var2 = ((ud4) ((x2d) s8bVar.c)).a.s;
+                pl R2 = nf3Var2.R((fd7) nf3Var2.d.e);
+                nf3Var2.V(R2, 1021, new jf3(R2, j, i));
+                return;
         }
     }
 
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public v2d(s8b s8bVar, long j, int i) {
+        this.b = s8bVar;
+        this.c = j;
+        this.d = i;
     }
 }

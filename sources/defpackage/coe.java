@@ -1,17 +1,18 @@
 package defpackage;
-public final class coe implements m08 {
+public final class coe implements y68 {
     public static final coe a = new Object();
-
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    public static final jj4 b = new jj4("errorCode", y50.o(ide.h(bde.class, new tbe(1))));
+    public static final jj4 c = new jj4("isColdCall", y50.o(ide.h(bde.class, new tbe(2))));
+    public static final jj4 d = new jj4("imageInfo", y50.o(ide.h(bde.class, new tbe(3))));
+    public static final jj4 e = new jj4("detectorOptions", y50.o(ide.h(bde.class, new tbe(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        she sheVar = (she) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, sheVar.a);
+        z68Var.a(c, sheVar.b);
+        z68Var.a(d, null);
+        z68Var.a(e, sheVar.c);
     }
 }

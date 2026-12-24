@@ -4,11 +4,11 @@ import java.util.Comparator;
 import java.util.SortedMap;
 import java.util.SortedSet;
 public class k3 extends f3 implements SortedSet {
-    public final wq7 d;
+    public final ax7 d;
 
-    public k3(wq7 wq7Var, SortedMap sortedMap) {
-        super(wq7Var, sortedMap);
-        this.d = wq7Var;
+    public k3(ax7 ax7Var, SortedMap sortedMap) {
+        super(ax7Var, sortedMap);
+        this.d = ax7Var;
     }
 
     public SortedMap c() {

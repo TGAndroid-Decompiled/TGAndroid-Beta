@@ -1,30 +1,33 @@
 package defpackage;
+public final class jad implements Runnable {
+    public final byte a;
+    public final oad b;
+    public final int c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
-public final class jad extends View {
-    public int a;
-    public final WallpapersListActivity b;
-
-    public jad(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    public jad(oad oadVar, int i, byte b) {
+        this.a = b;
+        this.b = oadVar;
+        this.c = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.s);
-        if (this.a == p0c.v0(null, p0c.X5, false)) {
-            canvas.drawCircle(bm.M(25.0f), bm.M(31.0f), bm.M(18.0f), wallpapersListActivity.w);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        oad oadVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new jad(oadVar, i, (byte) 2));
+                return;
+            case 1:
+                cn.g3(new jad(oadVar, i, (byte) 3));
+                return;
+            case 2:
+                oadVar.c(i);
+                return;
+            default:
+                oadVar.a(i);
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(50.0f), bm.M(62.0f));
     }
 }

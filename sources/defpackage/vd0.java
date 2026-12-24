@@ -1,113 +1,111 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
 import java.util.ArrayList;
-public final class vd0 {
-    public final ArrayList a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final float k;
-    public final String l;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class vd0 extends i01 {
+    public final byte k1 = 1;
+    public e l1;
 
-    public vd0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
-        this.a = arrayList;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = f;
-        this.l = str;
+    public vd0(ie0 ie0Var, Activity activity) {
+        super(activity, true);
+        this.l1 = ie0Var;
     }
 
-    public static vd0 a(m88 m88Var) {
-        String str;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        int i7;
-        int i8;
-        try {
-            m88Var.O(4);
-            int A = (m88Var.A() & 3) + 1;
-            if (A != 3) {
-                ArrayList arrayList = new ArrayList();
-                int A2 = m88Var.A() & 31;
-                for (int i9 = 0; i9 < A2; i9++) {
-                    int H = m88Var.H();
-                    int i10 = m88Var.b;
-                    m88Var.O(H);
-                    byte[] bArr = m88Var.a;
-                    byte[] bArr2 = new byte[H + 4];
-                    System.arraycopy(bn2.a, 0, bArr2, 0, 4);
-                    System.arraycopy(bArr, i10, bArr2, 4, H);
-                    arrayList.add(bArr2);
-                }
-                int A3 = m88Var.A();
-                for (int i11 = 0; i11 < A3; i11++) {
-                    int H2 = m88Var.H();
-                    int i12 = m88Var.b;
-                    m88Var.O(H2);
-                    byte[] bArr3 = m88Var.a;
-                    byte[] bArr4 = new byte[H2 + 4];
-                    System.arraycopy(bn2.a, 0, bArr4, 0, 4);
-                    System.arraycopy(bArr3, i12, bArr4, 4, H2);
-                    arrayList.add(bArr4);
-                }
-                if (A2 > 0) {
-                    xr7 k = eud.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
-                    int i13 = k.e;
-                    int i14 = k.f;
-                    int i15 = k.p;
-                    int i16 = k.q;
-                    int i17 = k.r;
-                    int i18 = k.s;
-                    float f2 = k.g;
-                    int i19 = k.a;
-                    int i20 = k.b;
-                    int i21 = k.c;
-                    byte[] bArr5 = bn2.a;
-                    str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i19), Integer.valueOf(i20), Integer.valueOf(i21));
-                    i6 = i18;
-                    f = f2;
-                    i7 = i16;
-                    i8 = i17;
-                    i4 = k.i + 8;
-                    i5 = i15;
-                    i2 = i14;
-                    i3 = k.h + 8;
-                    i = i13;
-                } else {
-                    str = null;
-                    i = -1;
-                    i2 = -1;
-                    i3 = -1;
-                    i4 = -1;
-                    i5 = -1;
-                    i6 = 16;
-                    f = 1.0f;
-                    i7 = -1;
-                    i8 = -1;
-                }
-                return new vd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
-            }
-            throw new IllegalStateException();
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw p88.a("Error parsing AVC config", e);
+    @Override
+    public final boolean A() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
         }
+    }
+
+    @Override
+    public final boolean B() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.B();
+        }
+    }
+
+    @Override
+    public final void D() {
+        switch (this.k1) {
+            case 0:
+                super.D();
+                ie0 ie0Var = (ie0) this.l1;
+                cn.Z2(ie0Var.getParentActivity(), ie0Var.getClassGuid());
+                ie0Var.U = null;
+                return;
+            default:
+                super.D();
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                ie0 ie0Var = (ie0) this.l1;
+                ie0Var.M.H1(ie0Var.h0);
+                ie0Var.f = true;
+                ie0Var.fragmentView.invalidate();
+                ie0Var.e.animate().setListener(new g0(this, (byte) 19)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    public final void z0() {
+        boolean z;
+        Activity parentActivity = ((gq3) this.l1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    public vd0(Context context, boolean z) {
+        super(context, z);
     }
 }

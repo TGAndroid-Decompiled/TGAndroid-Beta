@@ -1,71 +1,139 @@
 package defpackage;
 
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
-public final class eb3 implements ea3 {
-    public final zg4 a;
-    public final wh8 b;
-    public final i03 c;
-    public int f;
-    public i2b g;
-    public final yja i;
-    public final yja l;
-    public final oq9 d = new oq9(new qa3(this, null, (byte) 0), (byte) 3);
-    public final or7 e = new or7();
-    public final cq6 h = new cq6((byte) 22);
-    public final gtb j = new gtb(new ja3(this, (byte) 1));
-    public final gtb k = new gtb(new ja3(this, (byte) 0));
+public final class eb3 implements cp4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final z53 i;
+    public final l67 j;
+    public final ld9 k;
+    public final List l;
+    public final b16 m;
 
-    public eb3(zg4 zg4Var, List list, wh8 wh8Var, i03 i03Var) {
-        this.a = zg4Var;
-        this.b = wh8Var;
-        this.c = i03Var;
-        this.i = new yja(this, list);
-        this.l = new yja(i03Var, new bb3(this, (byte) 0), new rj1(this, null, (byte) 5));
-    }
-
-    @Override
-    public final Object a(ow4 ow4Var, oz2 oz2Var) {
-        onc oncVar = (onc) oz2Var.getContext().get(mo7.d);
-        if (oncVar != null) {
-            oncVar.a(this);
+    public eb3(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, ld9 ld9Var, z53 z53Var, l67 l67Var, ArrayList arrayList, List list) {
+        b16 q;
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = z;
+        this.e = j4;
+        this.f = j5;
+        this.g = j6;
+        this.h = j7;
+        this.k = ld9Var;
+        this.i = z53Var;
+        this.j = l67Var;
+        this.l = arrayList;
+        if (list == null) {
+            bw4 bw4Var = b16.b;
+            q = zq9.e;
+        } else {
+            q = b16.q(list);
         }
-        return y8e.c(new onc(oncVar, this), new qj1(this, ow4Var, null, (byte) 1), oz2Var);
-    }
-
-    public final java.lang.Object b(defpackage.oz2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.b(oz2):java.lang.Object");
-    }
-
-    public final ky5 c() {
-        return (ky5) this.k.getValue();
-    }
-
-    public final java.lang.Object d(defpackage.ua7 r10, defpackage.oz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.d(ua7, oz2):java.lang.Object");
-    }
-
-    public final java.lang.Object e(defpackage.oz2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.e(oz2):java.lang.Object");
-    }
-
-    public final java.lang.Object f(defpackage.oz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.f(oz2):java.lang.Object");
-    }
-
-    public final java.lang.Object g(boolean r10, defpackage.nz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.g(boolean, nz2):java.lang.Object");
+        this.m = q;
+        if (list != null && !list.isEmpty()) {
+            Uri uri = ((fp6) xef.c(list)).a;
+        }
     }
 
     @Override
-    public final jq4 getData() {
-        return this.d;
+    public final Object a(List list) {
+        long j;
+        int i;
+        long j2;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new swb(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j3 = 0;
+        int i2 = 0;
+        while (true) {
+            j = -9223372036854775807L;
+            if (i2 >= this.l.size()) {
+                break;
+            }
+            swb swbVar = (swb) linkedList.peek();
+            swbVar.getClass();
+            if (swbVar.a != i2) {
+                long c = c(i2);
+                if (c != -9223372036854775807L) {
+                    j3 += c;
+                }
+            } else {
+                qn8 b = b(i2);
+                List list2 = b.c;
+                swb swbVar2 = (swb) linkedList.poll();
+                swbVar2.getClass();
+                int i3 = swbVar2.a;
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    int i4 = swbVar2.b;
+                    ia iaVar = (ia) list2.get(i4);
+                    List list3 = iaVar.c;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (true) {
+                        arrayList3.add((nt9) list3.get(swbVar2.c));
+                        swbVar2 = (swb) linkedList.poll();
+                        swbVar2.getClass();
+                        i = swbVar2.a;
+                        j2 = j3;
+                        if (i != i3 || swbVar2.b != i4) {
+                            break;
+                        }
+                        j3 = j2;
+                    }
+                    arrayList2.add(new ia(iaVar.a, iaVar.b, arrayList3, iaVar.d, iaVar.e, iaVar.f));
+                    if (i != i3) {
+                        break;
+                    }
+                    j3 = j2;
+                }
+                linkedList.addFirst(swbVar2);
+                arrayList.add(new qn8(b.a, b.b - j2, arrayList2, b.d));
+                j3 = j2;
+            }
+            i2++;
+        }
+        long j4 = j3;
+        long j5 = this.b;
+        if (j5 != -9223372036854775807L) {
+            j = j5 - j4;
+        }
+        return new eb3(this.a, j, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
     }
 
-    public final java.lang.Object h(boolean r11, defpackage.oz2 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.h(boolean, oz2):java.lang.Object");
+    public final qn8 b(int i) {
+        return (qn8) this.l.get(i);
     }
 
-    public final java.lang.Object i(java.lang.Object r10, boolean r11, defpackage.oz2 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb3.i(java.lang.Object, boolean, oz2):java.lang.Object");
+    public final long c(int i) {
+        long j;
+        long j2;
+        List list = this.l;
+        if (i == list.size() - 1) {
+            j = this.b;
+            if (j == -9223372036854775807L) {
+                return -9223372036854775807L;
+            }
+            j2 = ((qn8) list.get(i)).b;
+        } else {
+            j = ((qn8) list.get(i + 1)).b;
+            j2 = ((qn8) list.get(i)).b;
+        }
+        return j - j2;
+    }
+
+    public final long d(int i) {
+        return ayc.X(c(i));
     }
 }

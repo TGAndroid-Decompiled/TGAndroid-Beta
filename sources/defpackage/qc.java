@@ -1,247 +1,129 @@
 package defpackage;
 
 import android.text.TextUtils;
-import android.util.Base64;
-import android.util.LongSparseArray;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tlgen.TLMethod_aicompose_setChatStyle;
-public abstract class qc {
-    public static final LongSparseArray a = new LongSparseArray();
-    public static final LongSparseArray b = new LongSparseArray();
+import org.telegram.tgnet.tl.TL_agent;
+import org.telegram.tlgen.TLMethod_agent_getProviders;
+import org.telegram.tlgen.TLMethod_agent_getSettings;
+public final class qc {
+    public static final String[] i = {"fast", "medium", "expert", "ultra"};
+    public final int a;
+    public long c;
+    public TL_agent.settings d;
+    public boolean e;
+    public long g;
+    public final ArrayList b = new ArrayList();
+    public int f = -1;
+    public int h = -1;
 
-    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (inputAiComposeTone != null) {
-            ArrayList arrayList = pk7.u1(i).S1().b;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
-                    return aiComposeTone;
-                }
-            }
-            return null;
+    public qc(int i2) {
+        this.a = i2;
+        String string = pq7.v1(i2).d4.getString("agentSettings", null);
+        if (TextUtils.isEmpty(string)) {
+            return;
         }
-        return null;
+        try {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            this.d = TL_agent.settings.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            serializedData.cleanup();
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 
-    public static pc b(int i, long j) {
+    public static qc c(int i2) {
+        return pq7.v1(i2).D0();
+    }
+
+    public final void a(TL_agent.settings settingsVar) {
         String str;
-        pc pcVar;
-        pc pcVar2;
-        String str2;
-        String str3;
-        if (j == 0) {
-            return null;
-        }
-        int i2 = 0;
-        if (!qi3.B(j)) {
-            uz6 e0 = uz6.e0(i);
-            e0.l();
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) e0.r1.f(j);
-            if (inputaicomposestyle != null) {
-                ?? obj = new Object();
-                if (TextUtils.isEmpty(inputaicomposestyle.to_lang)) {
-                    str2 = null;
-                } else {
-                    str2 = inputaicomposestyle.to_lang;
-                }
-                obj.c = str2;
-                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
-                obj.d = d;
-                obj.b = inputaicomposestyle.emojify;
-                if (obj.c == null) {
-                    i2 = 1;
-                }
-                obj.f = i2;
-                TL_aicompose.AiComposeTone a2 = a(i, d);
-                if (a2 != null && !TextUtils.isEmpty(a2.title)) {
-                    str3 = a2.title;
-                } else {
-                    str3 = null;
-                }
-                String str4 = obj.c;
-                if (str4 != null) {
-                    String B0 = qgc.B0(qgc.G0(str4, null, null));
-                    if (str3 != null) {
-                        B0 = ho4.x(str3, " ", B0);
-                    }
-                    obj.e = B0;
-                } else {
-                    if (str3 == null) {
-                        str3 = wi6.M0(2131754960, null);
-                    }
-                    obj.e = str3;
-                }
-                if (obj.b) {
-                    obj.e = o40.l(new StringBuilder(), obj.e, " + Emoji");
-                }
-                return obj;
-            }
-        }
-        LongSparseArray longSparseArray = a;
-        long j2 = (j << 3) + i;
-        LongSparseArray longSparseArray2 = b;
-        if (longSparseArray2.get(j2) != null) {
-            pcVar2 = (pc) longSparseArray.get(j2);
+        this.d = settingsVar;
+        if (settingsVar != null) {
+            SerializedData serializedData = new SerializedData(settingsVar.getObjectSize());
+            this.d.serializeToStream(serializedData);
+            str = Utilities.f(serializedData.toByteArray());
+            serializedData.cleanup();
         } else {
-            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
-            if (string != null) {
+            str = null;
+        }
+        pq7.v1(this.a).d4.edit().putString("agentSettings", str).apply();
+        i();
+    }
+
+    public final String b() {
+        TL_agent.settings settingsVar = this.d;
+        if (settingsVar != null && !TextUtils.isEmpty(settingsVar.effort)) {
+            return this.d.effort;
+        }
+        return "medium";
+    }
+
+    public final TL_agent.agentProvider d(String str) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 < arrayList.size()) {
+                if (TextUtils.equals(((TL_agent.agentProvider) arrayList.get(i2)).id, str)) {
+                    return (TL_agent.agentProvider) arrayList.get(i2);
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final ArrayList e(String str) {
+        ArrayList arrayList = new ArrayList();
+        if (!TextUtils.isEmpty(str)) {
+            String string = pq7.v1(this.a).d4.getString("agentRecentModels_" + str, null);
+            if (!TextUtils.isEmpty(string)) {
                 try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
-                    ?? obj2 = new Object();
-                    serializedData.readInt32(false);
-                    obj2.f = serializedData.readInt32(false);
-                    obj2.a = serializedData.readBool(false);
-                    obj2.b = serializedData.readBool(false);
-                    if (serializedData.readBool(false)) {
-                        str = serializedData.readString(false);
-                    } else {
-                        str = null;
-                    }
-                    obj2.c = str;
-                    obj2.e = serializedData.readString(false);
-                    if (serializedData.readBool(false)) {
-                        obj2.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    int readInt32 = serializedData.readInt32(false);
+                    for (int i2 = 0; i2 < readInt32; i2++) {
+                        TL_agent.agentModel TLdeserialize = TL_agent.agentModel.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                        if (TLdeserialize != null && !TextUtils.isEmpty(TLdeserialize.id)) {
+                            arrayList.add(TLdeserialize);
+                        }
                     }
                     serializedData.cleanup();
-                    pcVar = obj2;
-                } catch (Throwable unused) {
+                    return arrayList;
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return arrayList;
                 }
-                longSparseArray.put(j2, pcVar);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                pcVar2 = pcVar;
             }
-            pcVar = null;
-            longSparseArray.put(j2, pcVar);
-            longSparseArray2.put(j2, Boolean.TRUE);
-            pcVar2 = pcVar;
         }
-        if (pcVar2 == null) {
-            return null;
-        }
-        if (!pcVar2.a && !qi3.B(j)) {
-            return null;
-        }
-        return pcVar2;
+        return arrayList;
     }
 
-    public static String c(int i, long j) {
-        return i + "_" + j;
+    public final boolean f(long j) {
+        return pq7.v1(this.a).r4.G0.f.contains(Long.valueOf(j));
     }
 
-    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
-            return null;
+    public final void g() {
+        if (this.f < 0) {
+            if (!this.b.isEmpty() && System.currentTimeMillis() - this.g < 1800000) {
+                return;
+            }
+            TLMethod_agent_getProviders tLMethod_agent_getProviders = new TLMethod_agent_getProviders();
+            tLMethod_agent_getProviders.hash = this.c;
+            this.f = ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_agent_getProviders, new oc((byte) 0), new pc(this, (byte) 1));
         }
-        return inputAiComposeTone;
     }
 
-    public static void e(int i, long j, pc pcVar) {
-        boolean z;
-        pc pcVar2;
-        boolean z2;
-        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
-        TL_aicompose.inputAiComposeStyle inputaicomposestyle2;
-        String str;
-        if (j != 0) {
-            boolean z3 = true;
-            if (pcVar != null && (pcVar.a || qi3.B(j))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                pcVar2 = pcVar;
-            } else {
-                pcVar2 = null;
-            }
-            LongSparseArray longSparseArray = a;
-            LongSparseArray longSparseArray2 = b;
-            long j2 = (j << 3) + i;
-            if (pcVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
-                longSparseArray.put(j2, pcVar2);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                if (pcVar2 == null) {
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
-                } else {
-                    SerializedData serializedData = new SerializedData();
-                    serializedData.writeInt32(1);
-                    serializedData.writeInt32(pcVar2.f);
-                    serializedData.writeBool(pcVar2.a);
-                    serializedData.writeBool(pcVar2.b);
-                    if (pcVar2.c != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    serializedData.writeBool(z2);
-                    String str2 = pcVar2.c;
-                    if (str2 != null) {
-                        serializedData.writeString(str2);
-                    }
-                    String str3 = pcVar2.e;
-                    if (str3 == null) {
-                        str3 = "";
-                    }
-                    serializedData.writeString(str3);
-                    TL_aicompose.InputAiComposeTone d = d(pcVar2.d);
-                    if (d == null) {
-                        z3 = false;
-                    }
-                    serializedData.writeBool(z3);
-                    if (d != null) {
-                        d.serializeToStream(serializedData);
-                    }
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-                    serializedData.cleanup();
-                }
-            }
-            if (!qi3.B(j)) {
-                uz6 e0 = uz6.e0(i);
-                if (pcVar != null && !z) {
-                    inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
-                    inputaicomposestyle.tone = d(pcVar.d);
-                    if (TextUtils.isEmpty(pcVar.c)) {
-                        str = null;
-                    } else {
-                        str = pcVar.c;
-                    }
-                    inputaicomposestyle.to_lang = str;
-                    inputaicomposestyle.emojify = pcVar.b;
-                } else {
-                    inputaicomposestyle = null;
-                }
-                if (!qi3.B(j)) {
-                    TLRPC.InputPeer l1 = e0.getMessagesController().l1(j);
-                    e0.l();
-                    TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) e0.r1.f(j);
-                    if (uz6.B0(inputaicomposestyle)) {
-                        inputaicomposestyle2 = null;
-                    } else {
-                        inputaicomposestyle2 = inputaicomposestyle;
-                    }
-                    if (!uz6.k(inputaicomposestyle3, inputaicomposestyle2)) {
-                        e0.H1(j, inputaicomposestyle2);
-                        TLMethod_aicompose_setChatStyle tLMethod_aicompose_setChatStyle = new TLMethod_aicompose_setChatStyle();
-                        tLMethod_aicompose_setChatStyle.peer = l1;
-                        tLMethod_aicompose_setChatStyle.style = inputaicomposestyle2;
-                        e0.getConnectionsManager().sendRequestTyped(tLMethod_aicompose_setChatStyle, new tc((byte) 0), new to3(e0, j, inputaicomposestyle2, inputaicomposestyle3));
-                    }
-                }
-            }
+    public final void h() {
+        if (this.h >= 0) {
+            return;
         }
+        this.h = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod_agent_getSettings(), new oc((byte) 0), new pc(this, (byte) 0));
+    }
+
+    public final void i() {
+        j38.f(this.a).k(j38.g4, new Object[0]);
     }
 }

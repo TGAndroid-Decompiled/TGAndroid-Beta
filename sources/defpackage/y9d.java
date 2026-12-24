@@ -1,11 +1,23 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class y9d {
-    public Bitmap a;
-    public Bitmap b;
-    public int c;
-    public int d;
-    public int e;
-    public boolean f;
+import org.webrtc.RendererCommon;
+public abstract class y9d {
+    public static final int[] a;
+
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+    }
 }

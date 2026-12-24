@@ -1,26 +1,17 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class xe8 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStreamTrack.MediaType b;
+import android.app.ActivityManager;
+import android.os.Build;
+public abstract class xe8 {
+    public static final boolean a;
 
-    public xe8(MediaStreamTrack.MediaType mediaType, byte b) {
-        this.a = b;
-        this.b = mediaType;
-    }
-
-    @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                return PeerConnectionFactory.f(mediaType, j);
-            default:
-                return PeerConnectionFactory.b(mediaType, j);
+    static {
+        ClassLoader classLoader;
+        char[] cArr = ye8.d;
+        boolean z = true;
+        if (!mge.a("robolectric", Build.FINGERPRINT) && (((classLoader = ye8.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
+            z = false;
         }
+        a = z;
     }
 }

@@ -1,44 +1,75 @@
 package defpackage;
-public final class ln6 implements Runnable {
-    public final byte a;
-    public final mn6 b;
 
-    public ln6(mn6 mn6Var, byte b) {
-        this.a = b;
-        this.b = mn6Var;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+public final class ln6 implements r9a, TextureView.SurfaceTextureListener {
+    public final mv8 a;
+    public volatile Surface b;
+    public boolean c;
+
+    public ln6(mv8 mv8Var) {
+        this.a = mv8Var;
+        mv8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = mv8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mn6 mn6Var = this.b;
-        switch (b) {
-            case 0:
-                nn6 nn6Var = mn6Var.d;
-                if (mn6Var.b) {
-                    boolean z = nn6Var.N;
-                    cd9 cd9Var = nn6Var.M;
-                    lj1 lj1Var = nn6Var.n;
-                    if (z && System.currentTimeMillis() - mn6Var.a >= 10000) {
-                        lj1Var.setAnimation(cd9Var);
-                        cd9Var.J(0, false, false);
-                        cd9Var.s0 = new ln6(mn6Var, (byte) 1);
-                        lj1Var.d();
-                        mn6Var.a = System.currentTimeMillis();
-                    }
-                    lj1Var.postDelayed(mn6Var.c, 1000L);
-                    return;
-                }
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                l8a.I(this, new u46(surfaceTexture, (byte) 13));
                 return;
-            case 1:
-                bm.g3(new ln6(mn6Var, (byte) 2));
-                return;
-            default:
-                nn6 nn6Var2 = mn6Var.d;
-                cd9 cd9Var2 = nn6Var2.L;
-                cd9Var2.J(0, false, false);
-                nn6Var2.n.setAnimation(cd9Var2);
-                return;
+            }
+            return;
         }
+        this.c = true;
+        Surface surface = this.b;
+        this.b = null;
+        l8a.I(this, new kn6(surface, surfaceTexture, (byte) 1));
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.b;
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        this.b = new Surface(surfaceTexture);
+        l8a.I(this, null);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
+        Surface surface = this.b;
+        this.b = null;
+        l8a.I(this, new kn6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

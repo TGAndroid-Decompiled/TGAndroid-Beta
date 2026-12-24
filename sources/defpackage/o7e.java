@@ -1,17 +1,14 @@
 package defpackage;
-public final class o7e implements m08 {
-    public static final o7e a = new Object();
+public abstract class o7e {
+    public static final pg4 a;
+    public static final pg4 b;
+    public static final pg4[] c;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        pg4 pg4Var = new pg4("EXECUTE", 1L);
+        a = pg4Var;
+        pg4 pg4Var2 = new pg4("INIT", 1L);
+        b = pg4Var2;
+        c = new pg4[]{pg4Var, pg4Var2};
     }
 }

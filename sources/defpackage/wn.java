@@ -1,33 +1,36 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-public final class wn implements TimeInterpolator {
-    public int[] a;
-    public int b;
-    public int c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class wn extends AnimatorListenerAdapter {
+    public final byte a;
+    public final co b;
+
+    public wn(co coVar, byte b) {
+        this.a = b;
+        this.b = coVar;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        float f2;
-        int i = (int) ((f * this.c) + 0.5f);
-        int i2 = this.b;
-        int[] iArr = this.a;
-        int i3 = 0;
-        while (true) {
-            if (i3 < i2) {
-                int i4 = iArr[i3];
-                if (i >= i4) {
-                    i -= i4;
-                    i3++;
-                } else {
-                    f2 = i / this.c;
-                    break;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        co coVar = this.b;
+        switch (b) {
+            case 0:
+                co.e(coVar);
+                co.f();
+                return;
+            case 1:
+                co.e(coVar);
+                if (co.a(coVar) != null) {
+                    co.a(coVar).run();
+                    co.d(coVar);
+                    return;
                 }
-            } else {
-                f2 = 0.0f;
-                break;
-            }
+                return;
+            default:
+                co.b(coVar);
+                return;
         }
-        return (i3 / i2) + f2;
     }
 }

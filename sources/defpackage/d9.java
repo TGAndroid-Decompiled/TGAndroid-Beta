@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-public final class d9 extends lq implements f9 {
+public final class d9 extends mr implements f9 {
     public final e9 d;
 
     public d9(e9 e9Var, Context context) {
@@ -12,7 +12,7 @@ public final class d9 extends lq implements f9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        yff.a(this, getContentDescription());
+        eqf.a(this, getContentDescription());
         setOnTouchListener(new z8(this, this));
     }
 

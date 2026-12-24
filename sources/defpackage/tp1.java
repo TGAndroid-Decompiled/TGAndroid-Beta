@@ -1,33 +1,55 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tp1 implements RequestDelegate {
+public final class tp1 implements oy2 {
     public final byte a;
-    public final zv1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.User d;
+    public final yx1 b;
 
-    public tp1(zv1 zv1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+    public tp1(yx1 yx1Var, byte b) {
         this.a = b;
-        this.b = zv1Var;
-        this.c = tL_attachMenuBot;
-        this.d = user;
+        this.b = yx1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TLRPC.User user = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                bm.g3(new vp1(zv1Var, tL_error, tL_attachMenuBot, user));
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                yx1 yx1Var = this.b;
+                if (intValue == 0) {
+                    yx1Var.E1 = 0;
+                    yx1Var.xd(true);
+                    yx1Var.getMessagesController().F3(yx1Var.p6, yx1Var.c());
+                    return;
+                }
+                yx1Var.xd(true);
+                yx1Var.l(num.intValue(), 0, false, 0, true, 0);
+                return;
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                yx1 yx1Var2 = this.b;
+                if (intValue2 == 0) {
+                    yx1Var2.F1 = 0;
+                    yx1Var2.wd(true);
+                    yx1Var2.getMessagesController().E3(yx1Var2.p6, yx1Var2.c());
+                    return;
+                }
+                int i = yx1Var2.F1 - 1;
+                yx1Var2.F1 = i;
+                if (i <= 0) {
+                    yx1Var2.getMessagesController().E3(yx1Var2.p6, yx1Var2.c());
+                }
+                yx1Var2.wd(true);
+                yx1Var2.l(num2.intValue(), 0, false, 0, true, 0);
                 return;
             default:
-                bm.g3(new vp1(zv1Var, tL_attachMenuBot, tL_error, user));
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                yx1 yx1Var3 = this.b;
+                yx1Var3.B7 = booleanValue;
+                if (!booleanValue) {
+                    yx1Var3.U6();
+                    return;
+                }
                 return;
         }
     }

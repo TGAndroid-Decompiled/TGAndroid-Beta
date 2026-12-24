@@ -1,28 +1,42 @@
 package defpackage;
+public final class xuc extends th3 {
+    public final yuc F;
 
-import android.view.View;
-public abstract class xuc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+    public xuc(yuc yucVar) {
+        this.F = yucVar;
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
+    @Override
+    public final void M() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
+    @Override
+    public final void O() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
+    @Override
+    public final void P(vp9 vp9Var) {
+        yuc yucVar = this.F;
+        yucVar.invalidate();
+        yucVar.N1();
     }
 
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override
+    public final void Q() {
+        yuc yucVar = this.F;
+        if (yucVar.h1()) {
+            yucVar.invalidate();
+        }
+        yucVar.N1();
     }
 }

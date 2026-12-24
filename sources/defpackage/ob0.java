@@ -1,49 +1,29 @@
 package defpackage;
-public final class ob0 extends zs7 {
-    public final ys7 a;
-    public final xs7 b;
 
-    public ob0(ys7 ys7Var, xs7 xs7Var) {
-        this.a = ys7Var;
-        this.b = xs7Var;
-    }
+import java.util.List;
+public final class ob0 {
+    public qb0 a;
+    public List b;
+    public List c;
+    public Boolean d;
+    public p43 e;
+    public List f;
+    public int g;
+    public byte h;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final pb0 a() {
+        qb0 qb0Var;
+        if (this.h == 1 && (qb0Var = this.a) != null) {
+            return new pb0(qb0Var, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (obj instanceof zs7) {
-            zs7 zs7Var = (zs7) obj;
-            ys7 ys7Var = this.a;
-            if (ys7Var != null ? ys7Var.equals(((ob0) zs7Var).a) : ((ob0) zs7Var).a == null) {
-                xs7 xs7Var = this.b;
-                ob0 ob0Var = (ob0) zs7Var;
-                if (xs7Var != null ? xs7Var.equals(ob0Var.b) : ob0Var.b == null) {
-                    return true;
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" execution");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        ys7 ys7Var = this.a;
-        if (ys7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = ys7Var.hashCode();
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        xs7 xs7Var = this.b;
-        if (xs7Var != null) {
-            i = xs7Var.hashCode();
-        }
-        return i2 ^ i;
-    }
-
-    public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,45 +1,23 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class ruc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class ruc extends ColorDrawable {
+    public final int a;
+    public final h8c b;
+
+    public ruc(int i, h8c h8cVar) {
+        super(l8c.u0(i, h8cVar));
+        this.a = i;
+        this.b = h8cVar;
+    }
 
     @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
-                    }
-                    cvc.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
+    public final void draw(Canvas canvas) {
+        int u0 = l8c.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
+        super.draw(canvas);
     }
 }

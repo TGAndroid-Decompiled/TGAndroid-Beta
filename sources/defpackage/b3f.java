@@ -1,12 +1,17 @@
 package defpackage;
+public final class b3f implements y68 {
+    public static final b3f a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class b3f {
-    public static void a() {
-        SharedPreferences.Editor edit = pk7.e1().edit();
-        for (kn5 kn5Var : kn5.values()) {
-            edit.remove(kn5Var.a);
+    static {
+        xyb.w(ide.h(bde.class, new tbe(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

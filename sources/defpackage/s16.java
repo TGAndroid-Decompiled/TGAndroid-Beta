@@ -1,26 +1,13 @@
 package defpackage;
-public abstract class s16 {
-    public static final Integer a;
-
-    static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
+public final class s16 {
+    public final zq9 a(int i) {
+        if (i == 2) {
+            return tv7.h;
         }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
+        if (i == 1) {
+            return tv7.n;
         }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        bw4 bw4Var = b16.b;
+        return zq9.e;
     }
 }

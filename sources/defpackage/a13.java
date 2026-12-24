@@ -1,41 +1,34 @@
 package defpackage;
+public final class a13 implements Runnable {
+    public final byte a;
+    public final p13 b;
 
-import android.view.View;
-import android.view.WindowInsets;
-public final class a13 implements pu4, l18 {
-    public final f13 a;
-
-    public a13(f13 f13Var) {
-        this.a = f13Var;
+    public a13(p13 p13Var, byte b) {
+        this.a = b;
+        this.b = p13Var;
     }
 
     @Override
-    public final bhd N1(View view, bhd bhdVar) {
-        boolean z;
-        WindowInsets g = bhdVar.g();
-        f13 f13Var = this.a;
-        f13Var.m0(g);
-        mn0 mn0Var = f13Var.P1;
-        if (bhdVar.a.f(8).d > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        mn0Var.a(z, true);
-        return bhd.b;
-    }
-
-    @Override
-    public final void a(int i) {
-        int min = Math.min(i, bm.M(144.0f));
-        if (i > 0) {
-            min -= bm.M(8.0f);
-        }
-        f13 f13Var = this.a;
-        if (f13Var.c2 != min) {
-            f13Var.c2 = min;
-            f13Var.O1.a(min);
-            f13Var.Y1.postOnAnimation(new pe2(f13Var, (byte) 20));
+    public final void run() {
+        byte b = this.a;
+        p13 p13Var = this.b;
+        switch (b) {
+            case 0:
+                p13Var.c0 = null;
+                return;
+            case 1:
+                p13Var.A.f0(null);
+                ke8 ke8Var = p13Var.C;
+                if (ke8Var != null) {
+                    ke8Var.a();
+                    p13Var.z.removeView(p13Var.C);
+                    p13Var.C = null;
+                    return;
+                }
+                return;
+            default:
+                p13Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(m93.h).start();
+                return;
         }
     }
 }

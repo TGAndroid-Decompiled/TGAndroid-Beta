@@ -1,36 +1,103 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public final class qeb extends ImageReceiver {
-    public final k0c J1;
-    public final reb K1;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.RadioButton;
+public final class qeb extends FrameLayout {
+    public final RadioButton a;
+    public final Drawable b;
+    public final Drawable c;
+    public final kp d;
+    public final kp e;
+    public final TextView f;
+    public final SpannableString h;
+    public final SpannableString n;
+    public TL_stars.TL_starsGiveawayOption r;
+    public int s;
+    public final io w;
 
-    public qeb(reb rebVar, k0c k0cVar) {
-        super(null);
-        this.K1 = rebVar;
-        this.J1 = k0cVar;
+    public qeb(Context context, h8c h8cVar) {
+        super(context);
+        this.w = new io(this, 0L, 500L, m93.h);
+        Drawable e = y50.e(context, 2131232792);
+        this.b = e;
+        n9c.x(this, e, l8c.b5, h8cVar, PorterDuff.Mode.SRC_IN);
+        this.c = y50.e(context, 2131232791);
+        setWillNotDraw(false);
+        kp kpVar = new kp(context, false, false, false);
+        this.d = kpVar;
+        n9c.U(kpVar, l8c.A6, h8cVar);
+        kpVar.setTypeface(cn.o());
+        kpVar.setTextSize(cn.M(16.0f));
+        addView(kpVar, mgf.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
+        SpannableString spannableString = new SpannableString("x");
+        this.h = spannableString;
+        spannableString.setSpan(new go6(cn.M(90.0f), kpVar), 0, 1, 33);
+        kp kpVar2 = new kp(context, false, true, true);
+        this.e = kpVar2;
+        int i = l8c.t6;
+        n9c.U(kpVar2, i, h8cVar);
+        kpVar2.setTextSize(cn.M(13.0f));
+        addView(kpVar2, mgf.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
+        SpannableString spannableString2 = new SpannableString("x");
+        this.n = spannableString2;
+        spannableString2.setSpan(new go6(cn.M(70.0f), kpVar2), 0, 1, 33);
+        TextView textView = new TextView(context);
+        this.f = textView;
+        n9c.X(textView, i, h8cVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        addView(textView, mgf.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(cn.M(20.0f));
+        n9c.O(radioButton, l8c.d7, l8c.y5, h8cVar);
+        addView(radioButton, mgf.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+    }
+
+    public TL_stars.TL_starsGiveawayOption getOption() {
+        return this.r;
     }
 
     @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        reb rebVar = this.K1;
-        ImageView imageView = rebVar.K;
-        if ((drawable instanceof BitmapDrawable) && rebVar.L == 0) {
-            int K0 = bm.K0(((BitmapDrawable) drawable).getBitmap());
-            rebVar.L = K0;
-            if (K0 != -1 && K0 != 0) {
-                imageView.setBackground(p0c.Z(bm.M(12.0f), rebVar.L));
-            } else {
-                int i3 = p0c.k5;
-                k0c k0cVar = this.J1;
-                rebVar.L = p0c.u0(i3, k0cVar);
-                r1c.B(imageView, p0c.Z(bm.M(12.0f), rebVar.L), r1c.M(i3), k0cVar);
-            }
-            invalidate();
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float f = this.w.f(false, this.s);
+        float M = cn.M(24.0f);
+        float M2 = cn.M(24.0f);
+        float M3 = cn.M(2.5f);
+        float M4 = cn.M(64.0f);
+        float M5 = cn.M(8.0f);
+        for (int ceil = ((int) Math.ceil(f)) - 1; ceil >= 0; ceil--) {
+            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
+            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
+            int i2 = (int) f2;
+            int i3 = (int) M5;
+            int i4 = (int) (f2 + M);
+            int i5 = (int) (M5 + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
-        return super.f0(drawable, str, i, z, i2);
+        this.d.setTranslationX((M3 * f) + cn.M(22.0f));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), 1073741824));
     }
 }

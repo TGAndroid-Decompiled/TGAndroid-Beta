@@ -1,52 +1,36 @@
 package defpackage;
-public final class mlb implements Runnable {
-    public final byte a;
-    public final vlb b;
 
-    public mlb(vlb vlbVar, byte b) {
-        this.a = b;
-        this.b = vlbVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
+public final class mlb extends yg0 {
+    public final h8c K;
+    public final olb L;
+
+    public mlb(olb olbVar, Context context, h8c h8cVar) {
+        super(context);
+        this.L = olbVar;
+        this.K = h8cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vlb vlbVar = this.b;
-        switch (b) {
-            case 0:
-                vlbVar.V = false;
-                return;
-            case 1:
-                bmb bmbVar = vlbVar.a0;
-                b41.h(bmbVar.c);
-                super/*ry0*/.dismiss();
-                return;
-            case 2:
-                vlbVar.w.setLoading(false);
-                bmb bmbVar2 = vlbVar.a0;
-                bmbVar2.B0();
-                bmbVar2.h1.E(0);
-                return;
-            case 3:
-                bmb bmbVar3 = vlbVar.a0;
-                bmbVar3.C1 = 6;
-                bmbVar3.h1.E(1);
-                return;
-            case 4:
-                vlbVar.n.g(2);
-                vlbVar.f.forceLayout();
-                vlbVar.k();
-                return;
-            default:
-                int i = vlbVar.a;
-                bmb bmbVar4 = vlbVar.a0;
-                if (i == 0) {
-                    bmbVar4.dismiss();
-                    return;
-                } else {
-                    bmbVar4.onBackPressed();
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        int M;
+        olb olbVar = this.L;
+        hqb hqbVar = olbVar.r;
+        jlb jlbVar = olbVar.w;
+        if (jlbVar != null && (jlbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            float M2 = cn.M(1.0f);
+            hqbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            hqbVar.a = false;
+            hqbVar.b = false;
+            hqbVar.v = true;
+            hqbVar.o = false;
+            hqbVar.z = 1;
+            hqbVar.J = this.K;
+            kqb.h(0L, canvas, this.a, hqbVar);
+            return;
         }
+        super.onDraw(canvas);
     }
 }

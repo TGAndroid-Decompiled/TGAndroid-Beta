@@ -1,17 +1,18 @@
 package defpackage;
-public final class t9e implements m08 {
-    public static final t9e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
-
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class t9e extends ClassLoader {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return zfe.class;
+            }
+            return zfe.class;
         }
-        throw new ClassCastException();
+        return super.loadClass(str, z);
     }
 }

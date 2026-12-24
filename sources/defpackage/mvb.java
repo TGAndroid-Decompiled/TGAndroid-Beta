@@ -1,83 +1,62 @@
 package defpackage;
+public final class mvb extends ovb {
+    public final byte g;
+    public final Object h;
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class mvb extends ia4 {
-    public final Rect o;
-    public final ovb p;
-
-    public mvb(ovb ovbVar, ovb ovbVar2) {
-        super(ovbVar2);
-        this.p = ovbVar;
-        this.o = new Rect();
+    public mvb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
-    public final int g(float f, float f2) {
-        int i;
-        ovb ovbVar = this.p;
-        int childCount = ovbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            hvb e = ovbVar.e(i2);
-            int i3 = e.k;
-            if (i3 > 0 && (i = e.l) > 0) {
-                int i4 = e.p;
-                if (f >= i4 && f < i4 + i3) {
-                    int i5 = e.q;
-                    if (f2 >= i5 && f2 < i5 + i) {
-                        return i2;
-                    }
-                }
-            }
-        }
-        return Integer.MIN_VALUE;
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        ovb ovbVar = this.p;
-        int childCount = ovbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            hvb e = ovbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override
-    public final void l(int i, v4 v4Var) {
-        String str;
-        Rect rect = this.o;
-        if (i >= 0) {
-            ovb ovbVar = this.p;
-            if (i < ovbVar.getChildCount()) {
-                hvb e = ovbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                gvb gvbVar = e.b;
-                if (gvbVar != null) {
-                    str = gvbVar.getText();
-                } else {
-                    str = null;
-                }
-                v4Var.o((str == null || str.length() == 0) ? " " : " ");
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell != null && pagetablecell.header) {
-                    v4Var.k(true);
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                q79 q79Var = (q79) obj;
+                q79Var.U = false;
+                q79Var.invalidate();
+                return;
+            case 1:
+                jn8 w = ((lwb) obj).w();
+                if (w != null) {
+                    w.W(true);
                     return;
                 }
                 return;
-            }
+            default:
+                yg0 yg0Var = (yg0) obj;
+                yg0Var.post(new vub(yg0Var, (byte) 2));
+                return;
         }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
+    }
+
+    @Override
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                q79 q79Var = (q79) obj;
+                q79Var.U = true;
+                q79Var.invalidate();
+                return;
+            case 1:
+                jn8 w = ((lwb) obj).w();
+                if (w != null) {
+                    w.W(false);
+                }
+                qm8 qm8Var = this.f;
+                if (qm8Var != null) {
+                    qm8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                ((yg0) obj).setVisibility(0);
+                return;
+        }
     }
 }

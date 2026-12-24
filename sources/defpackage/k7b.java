@@ -1,71 +1,62 @@
 package defpackage;
-public final class k7b implements cqc {
-    public final byte a = 1;
-    public final a9b b;
-    public final int c;
-    public final cqc d;
-    public final boolean[] e;
-    public final cqc f;
 
-    public k7b(a9b a9bVar, int i, cqc cqcVar, boolean[] zArr, cqc cqcVar2) {
-        this.b = a9bVar;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
+public final class k7b {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public final int d;
+    public final short e;
+
+    public k7b(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = uaVar;
         this.c = i;
-        this.d = cqcVar;
-        this.e = zArr;
-        this.f = cqcVar2;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = "failed";
-        cqc cqcVar = this.f;
-        boolean[] zArr = this.e;
-        cqc cqcVar2 = this.d;
-        int i = this.c;
-        a9b a9bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    a9bVar.P();
-                }
-                if (cqcVar2 != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
-                    }
-                    cqcVar2.a(str);
-                }
-                if (cqcVar != null) {
-                    cqcVar.a(Boolean.TRUE);
-                    return;
-                }
-                return;
-            default:
-                if (i > 0) {
-                    a9bVar.P();
-                }
-                if (cqcVar2 != null) {
-                    cqcVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (cqcVar != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
-                    }
-                    cqcVar.a(str);
-                    return;
-                }
-                return;
+    public final Socket a(InetAddress[] inetAddressArr) {
+        int i = 0;
+        qra qraVar = new qra((byte) 16, false);
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        re reVar = null;
+        short s = 0;
+        for (InetAddress inetAddress : inetAddressArr) {
+            int i2 = this.d;
+            if ((i2 != 2 || (inetAddress instanceof Inet4Address)) && (i2 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i3 = s + this.e;
+                re reVar2 = new re(i3, (byte) 15);
+                arrayList.add(new j7b(qraVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, reVar, reVar2));
+                reVar = reVar2;
+                s = i3;
+            }
         }
-    }
-
-    public k7b(a9b a9bVar, boolean[] zArr, int i, cqc cqcVar, cqc cqcVar2) {
-        this.b = a9bVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = cqcVar;
-        this.f = cqcVar2;
+        qraVar.c = arrayList;
+        qraVar.b = new CountDownLatch(((ArrayList) qraVar.c).size());
+        ArrayList arrayList2 = (ArrayList) qraVar.c;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ((j7b) obj).start();
+        }
+        ((CountDownLatch) qraVar.b).await();
+        Socket socket = (Socket) qraVar.d;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) qraVar.e;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new umd(44, "No viable interface to connect");
     }
 }

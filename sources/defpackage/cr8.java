@@ -1,152 +1,117 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class cr8 extends wdb {
-    public boolean a = false;
-    public final Paint b = new Paint(1);
-    public final int c = znc.t0;
-    public long d = 0;
-    public boolean e = false;
-    public final RectF f = new RectF();
-    public float g;
-    public final boolean h;
-    public final k0c i;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.z;
+public final class cr8 implements cl, we, je8, b06, x78 {
+    public final PhotoViewer a;
 
-    public cr8(k0c k0cVar, boolean z) {
-        this.h = z;
-        this.i = k0cVar;
+    public cr8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
     @Override
-    public final void c(boolean z) {
-        this.a = z;
+    public final rqd A1(View view, rqd rqdVar) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        vq8 vq8Var = photoViewer.x4;
+        Rect rect = photoViewer.w2;
+        Rect rect2 = new Rect(rect);
+        b36 J0 = cn.J0(rqdVar, false);
+        int i = rqdVar.a.f(647).d;
+        int i2 = J0.a;
+        int i3 = J0.b;
+        int i4 = J0.c;
+        rect.set(i2, i3, i4, i);
+        if (!rect2.equals(rect)) {
+            byte b = photoViewer.p4;
+            if (b == 1 || b == 3) {
+                ClippingImageView clippingImageView = photoViewer.l0;
+                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
+                photoViewer.m4[0][2] = photoViewer.l0.getTranslationX();
+            }
+            z zVar = photoViewer.k0;
+            if (zVar != null) {
+                zVar.requestLayout();
+            }
+        }
+        View view2 = photoViewer.n0;
+        if (view2 != null) {
+            photoViewer.o0 = rect.bottom;
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+            int i5 = photoViewer.o0;
+            marginLayoutParams.height = i5;
+            marginLayoutParams.bottomMargin = (-i5) / 2;
+            photoViewer.n0.setLayoutParams(marginLayoutParams);
+        }
+        photoViewer.i0.setPadding(i2, 0, i4, 0);
+        if (photoViewer.J != null) {
+            cn.r(vq8Var);
+            if (photoViewer.e && photoViewer.p4 == 0) {
+                cn.h3(vq8Var, 200L);
+            }
+        }
+        return rqd.b;
     }
 
     @Override
-    public final void d() {
-        this.d = System.currentTimeMillis();
-        this.e = true;
-        invalidateSelf();
+    public final void B(int i, int i2, boolean z) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.a.G1(z, i, i2, false, false, false);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        cu8 cu8Var;
         int i;
-        float f;
+        Bitmap m;
+        boolean z4;
         int i2;
-        int M = bm.M(10.0f);
-        int M2 = ((bm.M(18.0f) - M) / 2) + getBounds().top;
-        if (!this.a) {
-            M2 += bm.M(1.0f);
-        }
-        int i3 = M2;
-        boolean z = this.h;
-        if (z) {
-            i = p0c.j9;
-        } else {
-            i = p0c.ja;
-        }
-        int u0 = p0c.u0(i, this.i);
-        Paint paint = this.b;
-        paint.setColor(u0);
-        RectF rectF = this.f;
-        rectF.set(0.0f, i3, M, i3 + M);
-        float f2 = this.g;
-        float f3 = 0.5f;
-        if (f2 < 0.5f) {
-            f = nu9.e(f2, 0.5f, 1.0f, 35.0f);
-        } else {
-            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
-        }
-        int i4 = (int) f;
-        int i5 = 0;
-        while (i5 < 3) {
-            int M3 = bm.M(9.2f);
-            float f4 = f3;
-            float f5 = this.g;
-            float M4 = (M3 + (bm.M(5.0f) * i5)) - (bm.M(5.0f) * f5);
-            if (i5 == 2) {
-                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
-            } else if (i5 == 0) {
-                if (f5 > f4) {
-                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (imageReceiver == photoViewer.E4 && z && !z2) {
+            if (!photoViewer.v1 && ((photoViewer.w4 == 1 || (i2 = photoViewer.g2) == 1 || i2 == 11) && photoViewer.G1 != null && (m = imageReceiver.m()) != null)) {
+                fp8 fp8Var = photoViewer.G1;
+                int i3 = imageReceiver.Y;
+                int i4 = photoViewer.g2;
+                if (i4 != 1 && i4 != 11) {
+                    z4 = true;
                 } else {
-                    paint.setAlpha(255);
+                    z4 = false;
                 }
+                fp8Var.b(m, i3, z4, true, photoViewer.H1, null, null);
+            }
+            if (photoViewer.A4.getVisibility() == 0) {
+                photoViewer.i0.requestLayout();
+            }
+            photoViewer.N();
+        }
+        if (imageReceiver == photoViewer.E4 && z && (cu8Var = photoViewer.d) != null && cu8Var.J() && !photoViewer.m5 && (i = photoViewer.g2) != 1 && i != 11) {
+            if (!photoViewer.V5) {
+                photoViewer.W5 = true;
             } else {
-                paint.setAlpha(255);
+                photoViewer.X1();
             }
-            canvas.drawCircle(M4, (M / 2) + i3, bm.M(1.2f), paint);
-            i5++;
-            f3 = f4;
-        }
-        paint.setAlpha(255);
-        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
-        if (z) {
-            i2 = p0c.X5;
-        } else {
-            i2 = p0c.m8;
-        }
-        paint.setColor(p0c.v0(null, i2, false));
-        canvas.drawCircle(bm.M(4.0f), ((M / 2) + i3) - bm.M(2.0f), bm.M(1.0f), paint);
-        f();
-    }
-
-    @Override
-    public final void e() {
-        this.g = 0.0f;
-        this.e = false;
-    }
-
-    public final void f() {
-        if (this.e) {
-            if (!xw7.f(this.c).g()) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (j > 50) {
-                    j = 50;
-                }
-                float f = this.g;
-                if (f >= 1.0f) {
-                    f = 0.0f;
-                    this.g = 0.0f;
-                }
-                float f2 = (((float) j) / 300.0f) + f;
-                this.g = f2;
-                if (f2 > 1.0f) {
-                    this.g = 1.0f;
-                }
-                a();
-                return;
-            }
-            bm.h3(new zm8(this, (byte) 11), 100L);
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    public final void y(ef efVar, int i) {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.a.p2(0);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(20.0f);
+    public final void r(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void A(int i, Drawable drawable) {
     }
 }

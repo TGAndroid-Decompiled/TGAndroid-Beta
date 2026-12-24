@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class zk extends pl6 {
-    public final byte a;
-    public Object b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class zk extends FrameLayout {
+    public final jl2[] a;
+
+    public zk(Context context, jl2[] jl2VarArr) {
+        super(context);
+        this.a = jl2VarArr;
+    }
 
     @Override
-    public final void b(String str) {
-        switch (this.a) {
-            case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
-                return;
-            default:
-                ((Logger) this.b).log(Level.FINE, str);
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        jl2[] jl2VarArr = this.a;
+        if (jl2VarArr[0] != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            setMeasuredDimension(measuredWidth, cn.M(7.0f) + jl2VarArr[0].getMeasuredHeight() + measuredHeight);
         }
     }
 }

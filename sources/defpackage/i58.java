@@ -1,39 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-public final class i58 extends gi9 {
-    public final Context c;
-    public final k58 d;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class i58 implements Runnable {
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final v58 c;
+    public final View d;
 
-    public i58(k58 k58Var, Context context) {
-        this.d = k58Var;
-        this.c = context;
+    public i58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, v58 v58Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = v58Var;
+        this.d = view;
     }
 
     @Override
-    public final void t(cj9 cj9Var, int i) {
-        float f;
-        j58 j58Var = (j58) cj9Var.a;
-        ViewGroup.LayoutParams layoutParams = j58Var.getLayoutParams();
-        k58 k58Var = this.d;
-        layoutParams.height = ((k58Var.getHeight() - k58Var.getPaddingTop()) - k58Var.getPaddingBottom()) / 2;
-        hh8 hh8Var = k58Var.i3;
-        if (hh8Var != null) {
-            j58Var.a = hh8Var.b(i);
-            j58Var.invalidate();
-            if (k58Var.h3 == i) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            j58Var.b = f;
-            j58Var.invalidate();
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        v58 v58Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.x0(v58Var, view, false);
+                return;
+            case 1:
+                notificationsCustomSettingsActivity.m0(v58Var, view);
+                return;
+            case 2:
+                notificationsCustomSettingsActivity.s0(v58Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.t0(v58Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.m0(v58Var, view);
+                return;
+            default:
+                notificationsCustomSettingsActivity.x0(v58Var, view, true);
+                return;
         }
     }
 
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        return new cj9(new j58(this.d, this.c));
+    public i58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, v58 v58Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = v58Var;
+        this.d = view;
     }
 }

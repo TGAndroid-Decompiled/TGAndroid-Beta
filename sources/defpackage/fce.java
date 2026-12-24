@@ -1,16 +1,17 @@
 package defpackage;
+public final class fce implements y68 {
+    public static final fce a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class fce implements IInterface {
-    public final IBinder a;
-
-    public fce(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

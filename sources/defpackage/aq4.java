@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class aq4 extends ArrayAdapter {
-    public final gq4 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class aq4 implements Runnable {
+    public final byte a;
+    public final FiltersSetupActivity b;
 
-    public aq4(gq4 gq4Var, Context context) {
-        super(context, 0);
-        this.a = gq4Var;
+    public aq4(FiltersSetupActivity filtersSetupActivity, byte b) {
+        this.a = b;
+        this.b = filtersSetupActivity;
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        gq4 gq4Var = this.a;
-        fq4 fq4Var = gq4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = gq4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = fq4Var.b;
-            if (fq4Var.e.Q.j != null) {
-                z = true;
-            }
-            iq4.e(view, menuItem, z);
-        } else {
-            iq4 iq4Var = fq4Var.e.Q;
-            Context context = fq4Var.d;
-            up4 up4Var = iq4.p;
-            view = iq4Var.b(context, menuItem, true, false, false);
-            int i3 = fq4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    public final void run() {
+        byte b = this.a;
+        FiltersSetupActivity filtersSetupActivity = this.b;
+        switch (b) {
+            case 0:
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            case 1:
+                filtersSetupActivity.a.k1(new ay3(filtersSetupActivity, (byte) 23));
+                return;
+            case 2:
+                filtersSetupActivity.showDialog(new z19((e) filtersSetupActivity, 9, true));
+                return;
+            default:
+                filtersSetupActivity.getMessagesController().o3(true, null);
+                return;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

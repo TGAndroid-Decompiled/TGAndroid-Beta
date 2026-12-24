@@ -1,102 +1,132 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-public final class awd extends c4 {
-    public static final Parcelable.Creator<awd> CREATOR = new psd((byte) 24);
-    public final txd a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class awd implements mv2, z0f, qz3 {
+    public final byte a;
 
-    public awd(txd txdVar, int i, int i2, int i3) {
-        this.a = txdVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public awd(byte b) {
+        this.a = b;
     }
 
-    public final void b(xh1 xh1Var) {
-        txd txdVar = this.a;
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
-                        return;
-                    }
-                    xh1Var.d(txdVar);
-                    return;
-                }
-                xh1Var.c(txdVar);
-                return;
-            }
-            xh1Var.b(txdVar);
-            return;
-        }
-        xh1Var.a(txdVar);
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = Integer.toString(i);
-                    } else {
-                        str = "OUTPUT_CLOSED";
-                    }
-                } else {
-                    str = "INPUT_CLOSED";
-                }
+    public static boolean b(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= i) {
+                break;
+            } else if (bArr[i3] >= 0) {
+                i3++;
             } else {
-                str = "CHANNEL_CLOSED";
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 < -32) {
+                            if (i4 < i) {
+                                if (i2 >= -62) {
+                                    i3 += 2;
+                                    if (bArr[i4] > -65) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            break;
+                        } else if (i2 < -16) {
+                            if (i4 >= i - 1) {
+                                i2 = u9g.a(bArr, i4, i);
+                                break;
+                            }
+                            int i5 = i3 + 2;
+                            char c = bArr[i4];
+                            if (c <= -65 && ((i2 != -32 || c >= -96) && (i2 != -19 || c < -96))) {
+                                i3 += 3;
+                                if (bArr[i5] > -65) {
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        } else if (i4 >= i - 2) {
+                            i2 = u9g.a(bArr, i4, i);
+                            break;
+                        } else {
+                            int i6 = i3 + 2;
+                            int i7 = bArr[i4];
+                            if (i7 <= -65) {
+                                if ((((i7 + 112) + (i2 << 28)) >> 30) == 0) {
+                                    int i8 = i3 + 3;
+                                    if (bArr[i6] <= -65) {
+                                        i3 += 4;
+                                        if (bArr[i8] > -65) {
+                                        }
+                                    }
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        }
+                    }
+                    i3 = i4;
+                }
             }
-        } else {
-            str = "CHANNEL_OPENED";
         }
-        int i2 = this.c;
+        i2 = 0;
         if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        str2 = Integer.toString(i2);
-                    } else {
-                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
-                    }
-                } else {
-                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
-                }
-            } else {
-                str2 = "CLOSE_REASON_DISCONNECTED";
-            }
-        } else {
-            str2 = "CLOSE_REASON_NORMAL";
+            return false;
         }
-        StringBuilder l = m0c.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
-        l.append(str2);
-        l.append(", appErrorCode=");
-        l.append(this.d);
-        l.append("]");
-        return l.toString();
+        return true;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.k(parcel, 2, this.a, i);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        vcf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        vcf.s(parcel, r);
+    public final lf0 a(Context context, String str, pz3 pz3Var) {
+        lf0 lf0Var = new lf0();
+        lf0Var.a = pz3Var.b(context, str);
+        int i = 1;
+        int a = pz3Var.a(context, str, true);
+        lf0Var.b = a;
+        int i2 = lf0Var.a;
+        if (i2 == 0) {
+            i2 = 0;
+            if (a == 0) {
+                i = 0;
+                lf0Var.c = i;
+                return lf0Var;
+            }
+        }
+        if (a < i2) {
+            i = -1;
+        }
+        lf0Var.c = i;
+        return lf0Var;
+    }
+
+    @Override
+    public final Object w(rq2 rq2Var) {
+        switch (this.a) {
+            case 1:
+                return new hu7();
+            default:
+                fn2 fn2Var = new fn2();
+                rx rxVar = new rx((byte) 15);
+                ReferenceQueue referenceQueue = fn2Var.a;
+                Set set = fn2Var.b;
+                set.add(new age(fn2Var, referenceQueue, set, rxVar));
+                Thread thread = new Thread(new f25(referenceQueue, set, (byte) 19), "MlKitCleaner");
+                thread.setDaemon(true);
+                thread.start();
+                return fn2Var;
+        }
+    }
+
+    @Override
+    public final j3f zzb(Class cls) {
+        throw new IllegalStateException("This should never be called.");
+    }
+
+    @Override
+    public final boolean zzc(Class cls) {
+        return false;
     }
 }

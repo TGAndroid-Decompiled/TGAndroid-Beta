@@ -1,60 +1,32 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class iu2 extends mu2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
+import java.util.Comparator;
+public abstract class iu2 {
+    public static final gu2 a = new Object();
+    public static final hu2 b = new hu2(-1);
+    public static final hu2 c = new hu2(1);
 
-    public iu2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
+    public iu2 a(int i, int i2) {
+        return gu2.g(Integer.compare(i, i2));
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
-        }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
+    public iu2 b(long j, long j2) {
+        return gu2.g(Long.compare(j, j2));
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            boolean z = this.f;
-            boolean z2 = this.d;
-            if (z != z2) {
-                this.f = z2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public iu2 c(Object obj, Object obj2, Comparator comparator) {
+        return gu2.g(comparator.compare(obj, obj2));
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            zf4.g(e, true);
-            this.f = this.d;
-        }
+    public iu2 d(boolean z, boolean z2) {
+        return gu2.g(Boolean.compare(z, z2));
     }
 
-    public final boolean f() {
-        return this.f;
+    public iu2 e(boolean z, boolean z2) {
+        return gu2.g(Boolean.compare(z2, z));
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public int f() {
+        return 0;
     }
 }

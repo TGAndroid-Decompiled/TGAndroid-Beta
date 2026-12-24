@@ -1,4 +1,10 @@
 package defpackage;
-public interface ek {
-    int a();
+
+import android.widget.Button;
+import android.widget.TextView;
+public final class ek extends TextView {
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        return Button.class.getName();
+    }
 }

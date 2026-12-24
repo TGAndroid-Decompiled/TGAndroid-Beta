@@ -1,81 +1,195 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-public final class rb6 extends d03 implements og3 {
-    public static final AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(rb6.class, "runningWorkers$volatile");
-    public static final long r = cy.a.objectFieldOffset(rb6.class.getDeclaredField("runningWorkers$volatile"));
-    public final og3 c;
-    public final d03 d;
-    public final int e;
-    public final el6 f;
-    public final Object h;
-    private volatile int runningWorkers$volatile;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class rb6 implements q84 {
+    public final zb6 a;
 
-    public rb6(d03 d03Var, int i) {
-        og3 og3Var;
-        if (d03Var instanceof og3) {
-            og3Var = (og3) d03Var;
-        } else {
-            og3Var = null;
+    public rb6(zb6 zb6Var) {
+        this.a = zb6Var;
+    }
+
+    @Override
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        h14 editText = ((d6c) this.a.w0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
         }
-        this.c = og3Var == null ? rd3.a : og3Var;
-        this.d = d03Var;
-        this.e = i;
-        this.f = new el6();
-        this.h = new Object();
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
     @Override
-    public final hs3 a(long j, p5c p5cVar, a03 a03Var) {
-        return this.c.a(j, p5cVar, a03Var);
-    }
-
-    @Override
-    public final void b(long j, gc1 gc1Var) {
-        this.c.b(j, gc1Var);
-    }
-
-    @Override
-    public final void d(a03 a03Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = cy.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable g = g();
-                if (g != null) {
-                    this.d.d(this, new y4e((Object) this, (Object) g, false, (byte) 6));
+    public final void m(String str) {
+        d6c d6cVar;
+        h14 editText;
+        r24[] r24VarArr;
+        jb4 jb4Var = this.a.w0;
+        if (!(jb4Var instanceof d6c) || (editText = (d6cVar = (d6c) jb4Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = u24.m(str, d6cVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (r24VarArr = (r24[]) ((Spanned) m).getSpans(0, m.length(), r24.class)) != null) {
+                for (r24 r24Var : r24VarArr) {
+                    r24Var.b = 0.85f;
                 }
             }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 
-    public final Runnable g() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable == null) {
-                synchronized (this.h) {
-                    AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                    atomicIntegerFieldUpdater.decrementAndGet(this);
-                    if (this.f.c() == 0) {
-                        return null;
-                    }
-                    atomicIntegerFieldUpdater.incrementAndGet(this);
-                }
+    @Override
+    public final void n() {
+        zb6 zb6Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zb6Var.v1, zb6Var.getContext());
+        String M0 = xo6.M0(2131751991, null);
+        ef efVar = alertDialog$Builder.a;
+        efVar.V = M0;
+        efVar.X = xo6.M0(2131751992, null);
+        alertDialog$Builder.j(xo6.M0(2131752022, null), new g75(this, (byte) 22));
+        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        co coVar;
+        h14 editText = ((d6c) this.a.w0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                coVar = new co(document, editText.getPaint().getFontMetricsInt());
             } else {
-                return runnable;
+                coVar = new co(j, editText.getPaint().getFontMetricsInt());
             }
+            spannableString.setSpan(coVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
     }
 
     @Override
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void g(jrc jrcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, int i) {
     }
 }

@@ -1,27 +1,31 @@
 package defpackage;
 
-import org.json.JSONObject;
-public abstract class ux9 {
-    public static final pr4 a;
+import android.animation.ValueAnimator;
+public final class ux9 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ly9 b;
 
-    static {
-        v36 v36Var = new v36();
-        x80 x80Var = x80.a;
-        v36Var.a(ux9.class, x80Var);
-        v36Var.a(tb0.class, x80Var);
-        a = new pr4(v36Var, (byte) 10);
+    public ux9(ly9 ly9Var, byte b) {
+        this.a = b;
+        this.b = ly9Var;
     }
 
-    public static tb0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ly9 ly9Var = this.b;
+        switch (b) {
+            case 0:
+                ly9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly9Var.I0();
+                ly9Var.T.setTranslationX(cn.Y1(ly9Var.M, ly9Var.K[0] - ly9Var.L[0], 0));
+                ly9Var.T.setTranslationY(cn.Y1(ly9Var.M, ly9Var.K[1] - ly9Var.L[1], 0));
+                ly9Var.S.invalidate();
+                return;
+            default:
+                ly9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly9Var.j0();
+                return;
         }
-        return new tb0(string, string2, string3, string4, j);
     }
 }

@@ -1,40 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class jj4 extends ReplacementSpan {
-    public final k0c a;
-    public final Paint b;
-    public final int c;
-    public final dxb d;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
+public final class jj4 {
+    public final String a;
+    public final Map b;
 
-    public jj4(String str, int i, k0c k0cVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = k0cVar;
-        this.c = i;
-        this.d = new dxb(str, 9.33f, bm.o());
-        paint.setStyle(Paint.Style.FILL);
+    public jj4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int u0 = p0c.u0(this.c, this.a);
-        int p1 = p0c.p1(0.15f, u0);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        float f2 = (i5 + i3) / 2.0f;
-        RectF rectF = bm.P;
-        float M = bm.M(14.66f) / 2.0f;
-        rectF.set(f, f2 - M, this.d.j() + f + bm.M(9.33f), M + f2);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint2);
-        this.d.c(f + bm.M(4.66f), f2, 1.0f, u0, canvas);
+    public static bm2 a(String str) {
+        return new bm2(str);
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + bm.M(9.33f));
+    public static jj4 c(String str) {
+        return new jj4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof jj4) {
+                jj4 jj4Var = (jj4) obj;
+                if (this.a.equals(jj4Var.a) && this.b.equals(jj4Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

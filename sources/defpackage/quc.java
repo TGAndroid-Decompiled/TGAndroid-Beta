@@ -1,20 +1,19 @@
 package defpackage;
-public final class quc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
 
-    public quc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+import android.view.View;
+public final class quc extends View {
+    public int a;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.quc.a(android.view.View, java.lang.Object):void");
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        requestLayout();
     }
 }

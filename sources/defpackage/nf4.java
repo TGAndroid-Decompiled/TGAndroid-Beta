@@ -1,36 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nf4 implements Runnable {
-    public final byte a;
-    public final uf4 b;
+import android.content.Context;
+import android.view.View;
+public final class nf4 extends i6b {
+    public final byte a0;
 
-    public nf4(uf4 uf4Var, byte b) {
-        this.a = b;
-        this.b = uf4Var;
+    public nf4(Context context, hx5 hx5Var, byte b) {
+        super(context, hx5Var);
+        this.a0 = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uf4 uf4Var = this.b;
-        switch (b) {
+    public final boolean H() {
+        switch (this.a0) {
             case 0:
-                wf4[] wf4VarArr = uf4Var.c;
-                wf4[] wf4VarArr2 = uf4Var.b;
-                for (int i = 0; i < wf4VarArr2.length; i++) {
-                    if (((ArrayList) wf4VarArr2[i].d).size() > 0 || ((ArrayList) wf4VarArr[i].d).size() > 0) {
-                        zf4.b("download queue: dc" + (i + 1) + " account=" + uf4Var.currentAccount + " small_operations=" + ((ArrayList) wf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) wf4VarArr[i].d).size());
-                    }
-                }
-                if (l21.a) {
-                    uf4.K.a(uf4Var.I);
-                    uf4.K.c(uf4Var.I, 10000L);
-                    return;
-                }
+            case 1:
+                return false;
+            default:
+                return super.H();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
                 return;
             default:
-                uf4Var.getNotificationCenter().k(313, new Object[0]);
+                super.onMeasure(i, i2);
                 return;
         }
     }

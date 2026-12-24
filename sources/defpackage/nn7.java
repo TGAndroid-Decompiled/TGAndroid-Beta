@@ -1,8 +1,17 @@
 package defpackage;
-public interface nn7 {
-    is4 a();
+public final class nn7 implements dyc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    void b(v07 v07Var);
+    public nn7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
-    byte[] c();
+    @Override
+    public final void a(java.lang.Object r31, java.lang.Object r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn7.a(java.lang.Object, java.lang.Object):void");
+    }
 }

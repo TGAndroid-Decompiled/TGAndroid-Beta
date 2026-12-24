@@ -1,48 +1,38 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
-public final class dr3 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dr3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final fr3 b;
+    public final er3 b;
 
-    public dr3(fr3 fr3Var, byte b) {
+    public dr3(er3 er3Var, byte b) {
         this.a = b;
-        this.b = fr3Var;
+        this.b = er3Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        er3 er3Var = this.b;
+        switch (b) {
             case 0:
-                fr3 fr3Var = this.b;
-                if (!fr3Var.i && !fr3Var.h) {
-                    fr3Var.f.postDelayed(this, 700L);
-                    if (!fr3Var.v && DictationLid.c != 0) {
-                        int c = fr3Var.l.c();
-                        if (c - fr3Var.y >= 16000) {
-                            fr3Var.y = c;
-                            fr3Var.v = true;
-                            byte[] b = fr3Var.l.b(0, c);
-                            DictationLid.a.execute(new uj3(b, new nx1(this, b, (byte) 16), (byte) 18));
-                            return;
-                        }
-                        return;
-                    }
+                Runnable runnable = er3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == er3Var.e) {
+                    er3Var.e = null;
                     return;
                 }
                 return;
             default:
-                fr3 fr3Var2 = this.b;
-                if (!fr3Var2.i) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - fr3Var2.L;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < fr3Var2.J) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
-                    }
-                    fr3Var2.d.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    fr3Var2.f.postDelayed(this, 50L);
+                Runnable runnable2 = er3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == er3Var.e) {
+                    er3Var.e = null;
                     return;
                 }
                 return;

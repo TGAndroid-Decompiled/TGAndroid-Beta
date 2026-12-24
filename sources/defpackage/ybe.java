@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class ybe {
-    public static final rbe a;
-    public static final rbe b;
+public final class ybe implements y68 {
+    public static final ybe a = new Object();
 
     static {
-        rbe rbeVar = null;
-        try {
-            rbeVar = (rbe) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        a = rbeVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

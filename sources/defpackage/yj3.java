@@ -1,146 +1,139 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
-public final class yj3 implements Runnable {
-    public final byte a;
-    public final om3 b;
+import android.content.Context;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.util.Pair;
+import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class yj3 implements c1d {
+    public final boolean a;
+    public final ct4 b;
+    public final ScheduledExecutorService c;
+    public final ri d;
+    public final byte e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
-    public yj3(om3 om3Var, byte b) {
-        this.a = b;
-        this.b = om3Var;
+    public yj3(boolean z, ct4 ct4Var, ScheduledExecutorService scheduledExecutorService, ri riVar, int i, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = ct4Var;
+        this.c = scheduledExecutorService;
+        this.d = riVar;
+        this.e = i;
+        this.f = z2;
+        this.g = z3;
+        this.h = z4;
     }
 
     @Override
-    public final void run() {
-        scc sccVar;
-        byte b = this.a;
-        om3 om3Var = this.b;
-        switch (b) {
-            case 0:
-                om3Var.fragmentView.dispatchTouchEvent(bm.S());
-                return;
-            case 1:
-                om3Var.presentFragment(new ThemeActivity(1));
-                return;
-            case 2:
-                om3Var.getMessagesController().Z4(om3Var.x3(), false);
-                return;
-            case 3:
-                if (LaunchActivity.R() != null) {
-                    om3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    return;
-                }
-                return;
-            case 4:
-                nm3[] nm3VarArr = om3Var.f0;
-                if (nm3VarArr != null) {
-                    for (nm3 nm3Var : nm3VarArr) {
-                        nm3Var.a.requestLayout();
+    public final e1d a(Context context, tq2 tq2Var, boolean z, pl2 pl2Var) {
+        return c(context, tq2Var, z, iv3.a, pl2Var);
+    }
+
+    public final DefaultVideoFrameProcessor$Factory$Builder b() {
+        ?? obj = new Object();
+        obj.a = this.c;
+        obj.b = this.b;
+        obj.c = this.d;
+        obj.d = this.e;
+        obj.e = this.f;
+        obj.f = !this.a;
+        obj.g = this.g;
+        obj.h = this.h;
+        return obj;
+    }
+
+    public final ak3 c(final Context context, final tq2 tq2Var, final boolean z, final Executor executor, final d1d d1dVar) {
+        boolean z2;
+        ScheduledExecutorService scheduledExecutorService;
+        final boolean z3;
+        ScheduledExecutorService scheduledExecutorService2 = this.c;
+        if (scheduledExecutorService2 == null) {
+            String str = ayc.a;
+            scheduledExecutorService = Executors.newSingleThreadExecutor(new kw2("Effect:DefaultVideoFrameProcessor:GlThread", (byte) 1));
+            z2 = true;
+        } else {
+            z2 = false;
+            scheduledExecutorService = scheduledExecutorService2;
+        }
+        final a1d a1dVar = new a1d(scheduledExecutorService, z2, new sj3(d1dVar, (byte) 1));
+        n95 n95Var = this.b;
+        if (n95Var != null && scheduledExecutorService2 != null) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        if (n95Var == null) {
+            n95Var = new bm2((byte) 22);
+        }
+        final n95 n95Var2 = n95Var;
+        try {
+            return (ak3) scheduledExecutorService.submit(new Callable() {
+                @Override
+                public final Object call() {
+                    int[] iArr;
+                    Pair create;
+                    qs9 qs9Var;
+                    n95 n95Var3 = n95Var2;
+                    yj3 yj3Var = yj3.this;
+                    boolean z4 = yj3Var.f;
+                    ri riVar = yj3Var.d;
+                    byte b = yj3Var.e;
+                    boolean z5 = yj3Var.a;
+                    boolean z6 = yj3Var.g;
+                    boolean z7 = yj3Var.h;
+                    int i = ak3.z;
+                    EGLDisplay p = q2e.p();
+                    tq2 tq2Var2 = tq2Var;
+                    boolean h = tq2.h(tq2Var2);
+                    if (h) {
+                        iArr = q2e.b;
+                    } else {
+                        iArr = q2e.a;
                     }
+                    try {
+                        EGLContext n = n95Var3.n(p, 3, iArr);
+                        create = Pair.create(n, n95Var3.D(n, p));
+                    } catch (w95 unused) {
+                        EGLContext n2 = n95Var3.n(p, 2, iArr);
+                        create = Pair.create(n2, n95Var3.D(n2, p));
+                    }
+                    sq2 a = tq2Var2.a();
+                    a.c = 1;
+                    a.e = null;
+                    tq2 a2 = a.a();
+                    if (!h) {
+                        a2 = tq2Var2;
+                    }
+                    d1d d1dVar2 = d1dVar;
+                    sj3 sj3Var = new sj3(d1dVar2, (byte) 0);
+                    Pair pair = create;
+                    Context context2 = context;
+                    a1d a1dVar2 = a1dVar;
+                    Executor executor2 = executor;
+                    a36 a36Var = new a36(context2, a2, n95Var3, a1dVar2, executor2, sj3Var, z5, z6, z7);
+                    boolean z8 = z;
+                    sq4 sq4Var = new sq4(context2, p, (EGLContext) pair.first, (EGLSurface) pair.second, tq2Var2, a1dVar2, executor2, d1dVar2, riVar, b, z8);
+                    if (z4) {
+                        qs9Var = new qs9(context2, h);
+                    } else {
+                        qs9Var = null;
+                    }
+                    return new ak3(context2, n95Var3, z3, p, a36Var, a1dVar2, d1dVar2, executor2, sq4Var, z8, tq2Var2, qs9Var);
                 }
-                om3Var.p5();
-                View view = om3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                ul3 ul3Var = om3Var.D0;
-                if (ul3Var != null && ul3Var.B0) {
-                    ul3Var.R(false);
-                    return;
-                }
-                om3Var.Y.r.getText().clear();
-                bm.x1(om3Var.Y.r);
-                om3Var.Y.r.clearFocus();
-                om3Var.Z.b(false);
-                return;
-            case 6:
-                if (om3Var.T0 != 10) {
-                    om3Var.B3(false);
-                }
-                if (om3Var.M && om3Var.v3().H()) {
-                    om3Var.F0.h();
-                    return;
-                } else {
-                    om3Var.S4(true, true);
-                    return;
-                }
-            case 7:
-                zb2 zb2Var = om3Var.A1;
-                if (zb2Var != null) {
-                    zb2Var.d();
-                }
-                om3Var.O2();
-                om3Var.P2();
-                xk3 xk3Var = om3Var.E1;
-                if (xk3Var != null) {
-                    xk3Var.setTranslationY(-om3Var.w.d());
-                    return;
-                }
-                return;
-            case 8:
-                om3Var.x4();
-                return;
-            case 9:
-                om3Var.V3();
-                return;
-            case 10:
-                om3Var.getNotificationCenter().k(24, new Object[0]);
-                return;
-            case 11:
-                om3Var.i3();
-                return;
-            case 12:
-                om3Var.r5();
-                return;
-            case 13:
-                om3Var.R3();
-                return;
-            case 14:
-                om3Var.M3();
-                return;
-            case 15:
-                om3Var.getMessagesController().y4(0L, "SETUP_LOGIN_EMAIL");
-                return;
-            case 16:
-                in5 in5Var = om3Var.r0;
-                if (in5Var != null) {
-                    in5Var.f(true);
-                }
-                om3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                return;
-            case 17:
-                om3Var.f0[0].a.requestLayout();
-                fl3 fl3Var = om3Var.H3;
-                if (fl3Var != null && (fl3Var.getFragment() instanceof scc)) {
-                    sccVar = (scc) om3Var.H3.getFragment();
-                } else {
-                    sccVar = null;
-                }
-                if (sccVar != null) {
-                    sccVar.D0();
-                }
-                om3Var.c3(false);
-                om3Var.p5();
-                ul3 ul3Var2 = om3Var.D0;
-                if (ul3Var2 != null) {
-                    ul3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 18:
-                om3Var.z5();
-                return;
-            default:
-                b41.e();
-                om3Var.presentFragment(new SessionsActivity(0));
-                return;
+            }).get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new v0d(e);
+        } catch (ExecutionException e2) {
+            throw new v0d(e2);
         }
     }
 }

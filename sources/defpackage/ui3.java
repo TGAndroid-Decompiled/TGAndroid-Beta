@@ -1,30 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class ui3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public FrameLayout c;
-    public bi9 d;
-    public r6a e;
-    public int f;
-    public final vi3 h;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ui3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
 
-    public ui3(vi3 vi3Var, Context context) {
-        super(context);
-        this.h = vi3Var;
+    public ui3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        ui3 ui3Var;
-        super.setTranslationX(f);
-        vi3 vi3Var = this.h;
-        ui3[] ui3VarArr = vi3Var.f;
-        if (vi3Var.n && (ui3Var = ui3VarArr[0]) == this) {
-            vi3Var.e.j(Math.abs(ui3Var.getTranslationX()) / ui3VarArr[0].getMeasuredWidth(), ui3VarArr[1].f);
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new tc4(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new paa(runnable, (byte) 4));
         }
+    }
+
+    public ui3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -18,9 +18,9 @@ public final class z6 implements PopupWindow.OnDismissListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                q7 q7Var = ((t7) obj).R;
+                q7 q7Var = ((t7) obj).U;
                 if (q7Var != null) {
-                    q7Var.e();
+                    q7Var.q();
                     return;
                 }
                 return;
@@ -35,34 +35,34 @@ public final class z6 implements PopupWindow.OnDismissListener {
                 }
                 return;
             case 2:
-                zv1 zv1Var = (zv1) obj;
-                zv1Var.k9 = null;
-                zv1Var.p9 = null;
-                zv1Var.o9 = null;
-                zv1Var.D0.R = true;
-                zv1Var.x6(false, true, 0.0f);
-                ps1 ps1Var = zv1Var.b0;
-                if (ps1Var != null && ps1Var.getEditField() != null) {
-                    zv1Var.b0.getEditField().setAllowDrawCursor(true);
+                yx1 yx1Var = (yx1) obj;
+                yx1Var.o9 = null;
+                yx1Var.t9 = null;
+                yx1Var.s9 = null;
+                yx1Var.G0.R = true;
+                yx1Var.E6(false, true, 0.0f);
+                lu1 lu1Var = yx1Var.e0;
+                if (lu1Var != null && lu1Var.getEditField() != null) {
+                    yx1Var.e0.getEditField().setAllowDrawCursor(true);
                     return;
                 }
                 return;
             case 3:
-                rr1 rr1Var = (rr1) obj;
-                rr1Var.b = null;
-                zv1 zv1Var2 = rr1Var.x;
-                zv1Var2.k9 = null;
-                zv1Var2.p9 = null;
-                zv1Var2.o9 = null;
-                zv1Var2.D0.R = true;
-                if (zv1Var2.l9) {
-                    zv1Var2.x6(false, true, 0.0f);
+                pt1 pt1Var = (pt1) obj;
+                pt1Var.b = null;
+                yx1 yx1Var2 = pt1Var.x;
+                yx1Var2.o9 = null;
+                yx1Var2.t9 = null;
+                yx1Var2.s9 = null;
+                yx1Var2.G0.R = true;
+                if (yx1Var2.p9) {
+                    yx1Var2.E6(false, true, 0.0f);
                 } else {
-                    zv1Var2.l9 = true;
+                    yx1Var2.p9 = true;
                 }
-                ps1 ps1Var2 = zv1Var2.b0;
-                if (ps1Var2 != null && ps1Var2.getEditField() != null) {
-                    zv1Var2.b0.getEditField().setAllowDrawCursor(true);
+                lu1 lu1Var2 = yx1Var2.e0;
+                if (lu1Var2 != null && lu1Var2.getEditField() != null) {
+                    yx1Var2.e0.getEditField().setAllowDrawCursor(true);
                     return;
                 }
                 return;
@@ -72,15 +72,15 @@ public final class z6 implements PopupWindow.OnDismissListener {
                 i9Var.a = false;
                 return;
             case 5:
-                ((y56) obj).u1.d();
+                ((zb6) obj).x1.d();
                 return;
             case 6:
-                ((l78) obj).l1.d();
+                ((xd8) obj).o1.d();
                 return;
             default:
-                h9d h9dVar = (h9d) obj;
-                h9dVar.getViewTreeObserver().removeOnGlobalLayoutListener(h9dVar.I);
-                h9dVar.getViewTreeObserver().removeOnScrollChangedListener(h9dVar.J);
+                wid widVar = (wid) obj;
+                widVar.getViewTreeObserver().removeOnGlobalLayoutListener(widVar.L);
+                widVar.getViewTreeObserver().removeOnScrollChangedListener(widVar.M);
                 return;
         }
     }

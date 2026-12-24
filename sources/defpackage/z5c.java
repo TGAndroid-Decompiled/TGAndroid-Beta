@@ -1,14 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-public abstract class z5c extends ContextWrapper {
-    public static final Object a = null;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class z5c extends MetricAffectingSpan {
+    public TextPaint a;
 
-    public static void a(Context context) {
-        if (!(context.getResources() instanceof a6c)) {
-            context.getResources();
-            int i = frc.a;
-        }
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        textPaint.setColor(textPaint2.getColor());
+        textPaint.setTypeface(textPaint2.getTypeface());
+        textPaint.setFlags(textPaint2.getFlags());
+        textPaint.setTextSize(textPaint2.getTextSize());
+        textPaint.baselineShift = textPaint2.baselineShift;
+        textPaint.bgColor = textPaint2.bgColor;
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        textPaint.setColor(textPaint2.getColor());
+        textPaint.setTypeface(textPaint2.getTypeface());
+        textPaint.setFlags(textPaint2.getFlags());
+        textPaint.setTextSize(textPaint2.getTextSize());
+        textPaint.baselineShift = textPaint2.baselineShift;
+        textPaint.bgColor = textPaint2.bgColor;
     }
 }

@@ -1,118 +1,67 @@
 package defpackage;
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public final class rqf {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final on9 c;
-    public static final on9 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final uqd i;
-    public final Context a;
-
-    static {
-        on9 on9Var = new on9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 24);
-        c = on9Var;
-        d = new on9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 24);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new uqd(on9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
-    }
-
-    public rqf(Context context) {
-        this.a = context;
-        if (context != null) {
-            lpd.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return umf.c(allocate.array());
-        }
-        return umf.c(ByteBuffer.allocate(8).putLong(j).array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
+public abstract class rqf {
+    public static ex4 e(ex4[] ex4VarArr, int i) {
+        int i2;
         boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (vhd.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            g = bool;
+        int i3;
+        if ((i & 1) == 0) {
+            i2 = 400;
+        } else {
+            i2 = 700;
         }
-        return bool.booleanValue();
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ex4 ex4Var = null;
+        int i4 = Integer.MAX_VALUE;
+        for (ex4 ex4Var2 : ex4VarArr) {
+            int abs = Math.abs(ex4Var2.c - i2) << 1;
+            if (ex4Var2.d == z) {
+                i3 = 0;
+            } else {
+                i3 = 1;
+            }
+            int i5 = abs + i3;
+            if (ex4Var == null || i4 > i5) {
+                ex4Var = ex4Var2;
+                i4 = i5;
+            }
+        }
+        return ex4Var;
     }
 
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = s0g.a;
-                synchronized (s0g.class) {
-                    s0g.c(contentResolver);
-                    obj = s0g.k;
-                }
-                HashMap hashMap = s0g.i;
-                Long l3 = (Long) s0g.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = s0g.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    s0g.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        } else {
-            l = l2;
+    public abstract Typeface a(Context context, ax4 ax4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, ex4[] ex4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    }
+
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = sqf.c(context);
+        Typeface typeface = null;
+        if (c == null) {
+            return null;
         }
-        return l.longValue();
+        try {
+            if (sqf.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
+            }
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
+        }
+        c.delete();
+        return typeface;
     }
 }

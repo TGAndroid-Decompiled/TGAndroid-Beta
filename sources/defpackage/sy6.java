@@ -1,17 +1,65 @@
 package defpackage;
-public final class sy6 implements Runnable {
-    public final byte a;
-    public final uz6 b;
-    public final boolean c;
 
-    public sy6(uz6 uz6Var, boolean z, byte b) {
-        this.a = b;
-        this.b = uz6Var;
-        this.c = z;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+public final class sy6 extends AbstractMap {
+    public final Map a;
+    public final ry6 b;
+
+    public sy6(Map map, ry6 ry6Var) {
+        map.getClass();
+        this.a = map;
+        this.b = ry6Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sy6.run():void");
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final Set entrySet() {
+        return new c3(this, (byte) 1);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Map map = this.a;
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            return null;
+        }
+        return this.b.c(obj, obj2);
+    }
+
+    @Override
+    public final Set keySet() {
+        return this.a.keySet();
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.c(obj, map.remove(obj));
+        }
+        return null;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final Collection values() {
+        return new q3((AbstractMap) this, (byte) 3);
     }
 }

@@ -1,28 +1,21 @@
 package defpackage;
+public final class ts1 implements lo9 {
+    public final yx1 a;
 
-import android.content.Context;
-public final class ts1 extends gw1 {
-    public final zv1 N;
-
-    public ts1(zv1 zv1Var, Context context, k0c k0cVar, mr1 mr1Var, sm0 sm0Var) {
-        super(context, k0cVar, mr1Var, sm0Var);
-        this.N = zv1Var;
+    public ts1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        kzf kzfVar = this.N.Md;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        kzfVar.s(3, z, z2);
+    public final boolean mo4f(float r10, float r11, int r12, android.view.View r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ts1.mo4f(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void j(float f) {
     }
 }

@@ -1,93 +1,120 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
-import java.util.TimeZone;
-public final class pf0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+import java.util.List;
+public final class pf0 implements tf4 {
+    public final byte a;
+    public final ye8 b;
+    public final x5b c;
 
-    public pf0(ll2 ll2Var, byte[] bArr) {
-        this.f = ll2Var;
-        this.a = ll2Var.e;
-        this.c = ll2Var.d;
-        this.d = ll2Var.f;
-        ?? obj = new Object();
-        obj.a = 0L;
-        obj.b = 0L;
-        obj.c = 0;
-        if (awe.a == null) {
-            synchronized (noe.a) {
-                if (awe.a == null) {
-                    awe.a = new awe[0];
+    public pf0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new ye8(4);
+                this.c = new x5b(-1, -1, "image/webp");
+                return;
+            default:
+                this.b = new ye8(4);
+                this.c = new x5b(-1, -1, "image/avif");
+                return;
+        }
+    }
+
+    @Override
+    public final tf4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(uf4 uf4Var, w41 w41Var) {
+        byte b = this.a;
+        x5b x5bVar = this.c;
+        switch (b) {
+            case 0:
+                return x5bVar.b(uf4Var, w41Var);
+            default:
+                return x5bVar.b(uf4Var, w41Var);
+        }
+    }
+
+    @Override
+    public final boolean c(uf4 uf4Var) {
+        byte b = this.a;
+        ye8 ye8Var = this.b;
+        switch (b) {
+            case 0:
+                xg3 xg3Var = (xg3) uf4Var;
+                xg3Var.a(4, false);
+                ye8Var.K(4);
+                xg3Var.h(ye8Var.a, 0, 4, false);
+                if (ye8Var.C() == 1718909296) {
+                    ye8Var.K(4);
+                    xg3Var.h(ye8Var.a, 0, 4, false);
+                    if (ye8Var.C() == 1635150182) {
+                        return true;
+                    }
                 }
-            }
+                return false;
+            default:
+                ye8Var.K(4);
+                xg3 xg3Var2 = (xg3) uf4Var;
+                xg3Var2.h(ye8Var.a, 0, 4, false);
+                if (ye8Var.C() == 1380533830) {
+                    xg3Var2.a(4, false);
+                    ye8Var.K(4);
+                    xg3Var2.h(ye8Var.a, 0, 4, false);
+                    if (ye8Var.C() == 1464156752) {
+                        return true;
+                    }
+                }
+                return false;
         }
-        obj.d = awe.a;
-        byte[] bArr2 = cyd.b;
-        obj.e = bArr2;
-        obj.f = bArr2;
-        obj.h = "";
-        obj.n = "";
-        obj.r = "";
-        obj.s = 180000L;
-        obj.w = bArr2;
-        obj.x = "";
-        obj.y = cyd.a;
-        obj.E = false;
-        this.e = obj;
-        this.b = false;
-        obj.E = lod.a(ll2Var.a);
-        ll2Var.h.getClass();
-        obj.a = System.currentTimeMillis();
-        ll2Var.h.getClass();
-        obj.b = SystemClock.elapsedRealtime();
-        obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
-        obj.f = bArr;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf0.a():void");
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        x5b x5bVar = this.c;
+        switch (b) {
+            case 0:
+                x5bVar.d(j, j2);
+                return;
+            default:
+                x5bVar.d(j, j2);
+                return;
+        }
     }
 
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
-            return null;
-        }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
-            }
-        }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
+    @Override
+    public final List e() {
+        byte b = this.a;
+        bw4 bw4Var = b16.b;
+        return zq9.e;
     }
 
-    public pf0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+    @Override
+    public final void f(vf4 vf4Var) {
+        byte b = this.a;
+        x5b x5bVar = this.c;
+        switch (b) {
+            case 0:
+                x5bVar.f(vf4Var);
+                return;
+            default:
+                x5bVar.f(vf4Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

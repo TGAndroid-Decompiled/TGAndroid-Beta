@@ -1,127 +1,150 @@
 package defpackage;
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
-public final class fdd {
-    public final gpe a;
-    public short b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class fdd extends FrameLayout {
+    public final byte a;
+    public final ied b;
 
-    public fdd() {
-        ?? obj = new Object();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = obj;
+    public fdd(ied iedVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = iedVar;
     }
 
-    public final cdd a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        int i;
-        SocketFactory socketFactory;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str != null) {
-            if (s >= 0) {
-                URI create = URI.create(str);
-                if (create != null) {
-                    if (s >= 0) {
-                        String scheme = create.getScheme();
-                        String userInfo = create.getUserInfo();
-                        SecureRandom secureRandom = co7.a;
-                        String host = create.getHost();
-                        if (host == null) {
-                            String rawAuthority = create.getRawAuthority();
-                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
-                                host = matcher2.group(2);
-                            } else {
-                                host = null;
-                            }
-                            if (host == null) {
-                                String uri = create.toString();
-                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
-                                    host = matcher.group(2);
-                                } else {
-                                    str2 = null;
-                                    int port = create.getPort();
-                                    String rawPath = create.getRawPath();
-                                    String rawQuery = create.getRawQuery();
-                                    if (scheme == null && scheme.length() != 0) {
-                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
-                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                                                vi6.i("Bad scheme: ".concat(scheme));
-                                                return null;
-                                            }
-                                            z = false;
-                                        } else {
-                                            z = true;
-                                        }
-                                        if (str2 != null && str2.length() != 0) {
-                                            if (rawPath == null || rawPath.length() == 0) {
-                                                str3 = "/";
-                                            } else {
-                                                if (!rawPath.startsWith("/")) {
-                                                    rawPath = "/".concat(rawPath);
-                                                }
-                                                str3 = rawPath;
-                                            }
-                                            if (port >= 0) {
-                                                i = port;
-                                            } else if (z) {
-                                                i = 443;
-                                            } else {
-                                                i = 80;
-                                            }
-                                            this.a.getClass();
-                                            if (z) {
-                                                socketFactory = SSLSocketFactory.getDefault();
-                                            } else {
-                                                socketFactory = SocketFactory.getDefault();
-                                            }
-                                            oza ozaVar = new oza(socketFactory, new ua(str2, i), s, null, null);
-                                            ozaVar.d = 1;
-                                            ozaVar.e = (short) 250;
-                                            ozaVar.f = true;
-                                            if (port >= 0) {
-                                                str2 = str2 + ":" + port;
-                                            }
-                                            if (rawQuery != null) {
-                                                str3 = ho4.x(str3, "?", rawQuery);
-                                            }
-                                            return new cdd(z, userInfo, str2, str3, ozaVar);
-                                        }
-                                        vi6.i("The host part is empty.");
-                                        return null;
-                                    }
-                                    vi6.i("The scheme part is empty.");
-                                    return null;
-                                }
-                            }
-                        }
-                        str2 = host;
-                        int port2 = create.getPort();
-                        String rawPath2 = create.getRawPath();
-                        String rawQuery2 = create.getRawQuery();
-                        if (scheme == null) {
-                        }
-                        vi6.i("The scheme part is empty.");
-                        return null;
-                    }
-                    vi6.i("The given timeout value is negative.");
-                    return null;
-                }
-                vi6.i("The given URI is null.");
-                return null;
-            }
-            vi6.i("The given timeout value is negative.");
-            return null;
+    @Override
+    public final void dispatchSetPressed(boolean z) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                super.dispatchSetPressed(z);
+                return;
         }
-        vi6.i("The given URI is null.");
-        return null;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        int i2;
+        int i3;
+        switch (this.a) {
+            case 0:
+                ied iedVar = this.b;
+                if (iedVar.y0) {
+                    za zaVar = iedVar.a;
+                    if (zaVar != null) {
+                        i3 = zaVar.getPaddingTop();
+                    } else {
+                        i3 = 0;
+                    }
+                    i = -i3;
+                } else {
+                    i = 0;
+                }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                za zaVar2 = iedVar.a;
+                if (zaVar2 != null) {
+                    i2 = zaVar2.getPaddingBottom();
+                } else {
+                    i2 = 0;
+                }
+                canvas.clipRect(0, i, width, i2 + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    return;
+                }
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                ied iedVar = this.b;
+                gu1 gu1Var = iedVar.A0;
+                za zaVar = iedVar.a;
+                if (zaVar != null) {
+                    i5 = zaVar.getPaddingTop();
+                } else {
+                    i5 = 0;
+                }
+                int i7 = -i5;
+                int i8 = i3 - i;
+                int i9 = i4 - i2;
+                za zaVar2 = iedVar.a;
+                if (zaVar2 != null) {
+                    i6 = zaVar2.getPaddingBottom();
+                } else {
+                    i6 = 0;
+                }
+                gu1Var.layout(0, i7, i8, i6 + i9);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        ied iedVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                int i4 = 0;
+                iedVar.p1(0);
+                iedVar.p1(1);
+                gu1 gu1Var = iedVar.A0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                za zaVar = iedVar.a;
+                if (zaVar != null) {
+                    i3 = zaVar.getPaddingTop();
+                } else {
+                    i3 = 0;
+                }
+                int i5 = i3 + size2;
+                za zaVar2 = iedVar.a;
+                if (zaVar2 != null) {
+                    i4 = zaVar2.getPaddingBottom();
+                }
+                gu1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4 + i5, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(iedVar.W.c(cn.M(4.0f))));
+                return;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

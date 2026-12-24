@@ -1,7 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class am9 extends ry0 {
-    public zl9 h1;
-    public EditTextBoldCursor i1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public interface am9 {
+    boolean A();
+
+    void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void M();
+
+    boolean Q();
+
+    void y(View view, pm9 pm9Var, boolean z, boolean z2);
+
+    boolean z();
 }

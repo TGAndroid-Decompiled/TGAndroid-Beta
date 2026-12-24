@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public class fs4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final k0c d;
+import android.content.Context;
+import java.io.File;
+public final class fs4 implements a15 {
+    public final byte a;
+    public final Context b;
 
-    public fs4(int i, k0c k0cVar) {
-        this.c = 1.0f;
-        this.b = i;
-        this.d = k0cVar;
+    public fs4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = p0c.p1(this.c, p0c.u0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = f6f.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                gs4.b(a);
+                return a;
+            default:
+                File a2 = f6f.a(context, "firebaseSessions/sessionDataStore.data");
+                gs4.b(a2);
+                return a2;
         }
-    }
-
-    public fs4(int i) {
-        this(i, null);
     }
 }

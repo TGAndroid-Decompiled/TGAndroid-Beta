@@ -1,155 +1,152 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ix implements nn8 {
-    public final TLRPC.WebPage a;
-    public final List b;
-    public final o c;
+public final class ix extends View implements l6c, dy {
+    public final iv5 a;
+    public final dz b;
+    public ay c;
+    public final int d;
+    public int e;
+    public TL_iv.pageBlockRelatedArticles f;
 
-    public ix(o oVar, TLRPC.WebPage webPage, List list) {
-        this.c = oVar;
-        this.a = webPage;
-        this.b = list;
+    public ix(Activity activity, iv5 iv5Var, dz dzVar) {
+        super(activity);
+        this.d = cn.M(18.0f);
+        this.a = iv5Var;
+        this.b = dzVar;
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i < this.b.size() && i >= 0 && zx.g(this.a, get(i))) {
-            return true;
+    public final void g(ArrayList arrayList) {
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
         }
-        return false;
     }
 
     @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize y;
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                TLRPC.Photo e = zx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (y = uf4.y(e.sizes, bm.b1(false), false, null, false)) != null) {
-                    return zx.c(y);
-                }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = zx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                return zx.c(a);
-            }
+    public int getBoundLeft() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
         }
-        return null;
+        int i = ayVar.s;
+        return j19.i(this.a, 18.0f, ayVar.m() + i);
     }
 
     @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = uf4.y(((TLRPC.Photo) d).sizes, bm.b1(false), false, null, false);
+    public int getBoundRight() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
         }
-        return uf4.t(null, d);
+        int i = ayVar.s;
+        return j19.D(this.a, 18.0f, ayVar.n() + i);
     }
 
     @Override
-    public final TLObject d(int i) {
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                return zx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-            }
-            if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return zx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-            }
+    public int getLastLineBoundRight() {
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return -1;
         }
-        return null;
+        int i = ayVar.s;
+        return j19.D(this.a, 18.0f, ayVar.o() + i);
+    }
+
+    public int getMinWidth() {
+        return j19.a(this);
     }
 
     @Override
-    public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !zx.g(this.a, get(i))) {
-            ay ayVar = this.c.v0[0].c;
-            TL_iv.PageBlock pageBlock = get(i);
-            ayVar.getClass();
-            if (ay.I(pageBlock) == 5) {
-                return true;
-            }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
         }
-        return false;
     }
 
     @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize y;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y2 = uf4.y(((TLRPC.Photo) tLObject).sizes, bm.b1(false), false, null, false);
-            if (y2 != null) {
-                int i = y2.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return y2;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.f != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        ay ayVar = this.c;
+        if (ayVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, ayVar)));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        ix ixVar;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
+        if (pageblockrelatedarticles != null) {
+            TL_iv.pageBlockRelatedArticles pageblockrelatedarticles2 = this.f;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            dz dzVar = this.b;
+            ixVar = this;
+            ay n = o.n(this.a, ixVar, null, pageblockrelatedarticles.title, size - cn.M(52.0f), 0, pageblockrelatedarticles2, alignment, 1, dzVar);
+            ixVar.c = n;
+            if (n != null) {
+                ixVar.e = ((cn.M(32.0f) - ixVar.c.d.getHeight()) / 2) + cn.M(6.0f);
             }
-            iArr[0] = -1;
-            return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (y = uf4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
-            return null;
         } else {
-            int i2 = y.size;
-            iArr[0] = i2;
-            if (i2 == 0) {
-                iArr[0] = -1;
-            }
-            return y;
+            ixVar = this;
         }
-    }
-
-    @Override
-    public final Object g() {
-        return this.a;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        o oVar = this.c;
-        int childCount = oVar.v0[0].b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = oVar.v0[0].b.getChildAt(i);
-            if (childAt instanceof mw) {
-                mw mwVar = (mw) childAt;
-                int indexOf = mwVar.e.items.indexOf(pageBlock);
-                if (indexOf != -1) {
-                    mwVar.b.x(indexOf, false);
-                    return;
-                }
-            }
+        if (ixVar.c != null) {
+            ixVar.setMeasuredDimension(size, cn.M(38.0f));
+            ay ayVar = ixVar.c;
+            ayVar.s = ixVar.d;
+            ayVar.w = ixVar.e;
+            return;
         }
+        ixVar.setMeasuredDimension(size, 1);
     }
 
     @Override
-    public final java.lang.CharSequence i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ix.i(int):java.lang.CharSequence");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final int j() {
-        return this.b.size();
+    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
+        this.f = pageblockrelatedarticles;
+        requestLayout();
     }
 }

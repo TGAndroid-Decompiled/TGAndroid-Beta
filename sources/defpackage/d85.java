@@ -1,76 +1,51 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class d85 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import android.content.Context;
+import android.view.View;
+public final class d85 extends gtc {
+    public static final int b = 0;
 
-    public d85(int i, long j, long j2, int i2, ir2 ir2Var) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = i2;
-        this.f = ir2Var;
+    static {
+        gtc.h(new gtc());
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
         int i;
-        byte b = this.a;
-        int i2 = this.e;
-        long j = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                f85.a(this.d, this.b, this.c, i2 + 1, (ir2) obj);
-                return;
-            case 1:
-                uz6 uz6Var = (uz6) obj;
-                long j2 = this.c;
-                int i3 = this.d;
-                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                try {
-                    if (i4 != 0) {
-                        executeFast = uz6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
-                    } else {
-                        executeFast = uz6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
-                    }
-                    executeFast.requery();
-                    executeFast.bindLong(1, j2);
-                    if (i4 != 0) {
-                        executeFast.bindLong(2, j);
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    executeFast.bindInteger(i, i3);
-                    executeFast.bindInteger(i + 1, i2);
-                    executeFast.bindInteger(i + 2, 0);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            default:
-                ((en7) obj).k2(this.d, this.e, -j, this.c);
-                return;
+        rla rlaVar = (rla) view;
+        sr2 sr2Var = htcVar.l;
+        CharSequence charSequence = htcVar.m;
+        CharSequence charSequence2 = htcVar.n;
+        rlaVar.x.setVisibility(8);
+        rlaVar.L = null;
+        rlaVar.M = null;
+        yg0 yg0Var = rlaVar.c;
+        yg0Var.setRoundRadius(cn.M(20.0f));
+        yg0Var.setImageDrawable(sr2Var);
+        ai0 ai0Var = rlaVar.d;
+        ai0Var.k(charSequence);
+        boolean[] zArr = rlaVar.s;
+        zArr[0] = false;
+        rlaVar.setSubtitle(charSequence2);
+        p5b p5bVar = rlaVar.e;
+        if (zArr[0]) {
+            i = l8c.h5;
+        } else {
+            i = l8c.l5;
         }
+        n9c.W(p5bVar, i, rlaVar.a);
+        fl2 fl2Var = rlaVar.w;
+        if (fl2Var != null) {
+            fl2Var.setAlpha(1.0f);
+        }
+        ai0Var.i(null);
+        rlaVar.setDivider(z);
     }
 
-    public d85(zg0 zg0Var, long j, long j2, int i, int i2, byte b) {
-        this.a = b;
-        this.f = zg0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = i;
-        this.e = i2;
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        rla rlaVar = new rla(context, false, false, h8cVar, false);
+        rlaVar.setCellBackgroundVisible(false);
+        return rlaVar;
     }
 }

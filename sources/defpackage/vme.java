@@ -1,17 +1,10 @@
 package defpackage;
-public final class vme implements m08 {
-    public static final vme a = new Object();
+public final class vme {
+    public final mbe a;
+    public final wme b;
 
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vme(mbe mbeVar, String str, Object[] objArr) {
+        this.a = mbeVar;
+        this.b = new wme(mbeVar.getClass(), str, objArr);
     }
 }

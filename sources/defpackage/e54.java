@@ -1,30 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class e54 extends reb {
-    public final byte P;
+import org.telegram.tgnet.TLRPC;
+public final class e54 extends jxa {
+    public final o54 T2;
 
-    public e54(Context context, boolean z, k0c k0cVar, byte b) {
-        super(k0cVar, context, z);
-        this.P = b;
+    public e54(o54 o54Var, Context context, String str, String str2, h8c h8cVar) {
+        super(context, null, str, false, str2, false, h8cVar);
+        this.T2 = o54Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(82.0f), 1073741824));
-                return;
-        }
+    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        cn.h3(new us7(this, mv6Var, i, (byte) 23), 100L);
     }
 }

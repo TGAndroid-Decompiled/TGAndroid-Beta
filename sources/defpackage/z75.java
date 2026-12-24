@@ -1,52 +1,55 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class z75 implements RequestDelegate {
-    public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final tw7 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class z75 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public z75(pk7 pk7Var, HashMap hashMap, String str, kp6 kp6Var, long j, int i) {
-        this.d = pk7Var;
-        this.e = hashMap;
-        this.f = str;
-        this.g = kp6Var;
-        this.b = j;
-        this.c = i;
+    public z75(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(cn.r1("fonts/rmono.ttf"));
+        textPaint.setTextSize(cn.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(l8c.q1(0.08f, i));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        tw7 tw7Var = this.d;
-        switch (b) {
-            case 0:
-                bm.g3(new ft0(tL_error, tLObject, (TwoStepVerificationActivity) tw7Var, (e) obj3, this.b, (vt0) obj2, (h00) obj, this.c));
-                return;
-            default:
-                bm.g3(new lf((pk7) tw7Var, (HashMap) obj3, (String) obj2, tLObject, (kp6) obj, this.b, this.c));
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - cn.M(9.5f), f + measureText + cn.M(8.0f), cn.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int q1 = l8c.q1(0.0f, color);
+            float M = f + cn.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
         }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + cn.M(4.0f), ax2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
     }
 
-    public z75(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, vt0 vt0Var, h00 h00Var, int i) {
-        this.d = twoStepVerificationActivity;
-        this.e = eVar;
-        this.b = j;
-        this.f = vt0Var;
-        this.g = h00Var;
-        this.c = i;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return cn.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

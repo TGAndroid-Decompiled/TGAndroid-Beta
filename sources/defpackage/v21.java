@@ -1,12 +1,16 @@
 package defpackage;
+public final class v21 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
 
-import android.widget.FrameLayout;
-public abstract class v21 extends FrameLayout implements a31 {
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void b() {
+    public v21(String str, int i, int i2, byte[] bArr, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = bArr;
+        this.e = i3;
     }
 }

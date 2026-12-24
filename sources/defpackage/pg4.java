@@ -1,33 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tlgen.TLMethod_ephemeral_sendMessage;
-public final class pg4 implements Runnable {
-    public final byte a;
-    public final vg4 b;
-    public final TLMethod_ephemeral_sendMessage c;
-    public final Object[] d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class pg4 extends c4 {
+    public static final Parcelable.Creator<pg4> CREATOR = new d2e((byte) 18);
+    public final String a;
+    public final int b;
+    public final long c;
+    public final boolean d;
 
-    public pg4(vg4 vg4Var, TLMethod_ephemeral_sendMessage tLMethod_ephemeral_sendMessage, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = vg4Var;
-        this.c = tLMethod_ephemeral_sendMessage;
-        this.d = objArr;
+    public pg4(String str, int i, long j, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = z;
+    }
+
+    public final long b() {
+        long j = this.c;
+        if (j == -1) {
+            return this.b;
+        }
+        return j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof pg4) {
+            pg4 pg4Var = (pg4) obj;
+            if (tjf.a(this.a, pg4Var.a) && b() == pg4Var.b() && this.d == pg4Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        ct4 ct4Var = new ct4(this);
+        ct4Var.b(this.a, "name");
+        ct4Var.b(Long.valueOf(b()), "version");
+        ct4Var.b(Boolean.valueOf(this.d), "is_fully_rolled_out");
+        return ct4Var.toString();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        vg4 vg4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], booleanValue);
-                return;
-            default:
-                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.l(parcel, 1, this.a);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        long b = b();
+        umf.q(parcel, 3, 8);
+        parcel.writeLong(b);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        umf.s(parcel, r);
+    }
+
+    public pg4(String str, long j) {
+        this(str, -1, j, false);
     }
 }

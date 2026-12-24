@@ -1,48 +1,42 @@
 package defpackage;
+public abstract class ln1 implements q09 {
+    public static ln1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            if (length != 1) {
+                if (length != 2) {
+                    return new gn1(str);
+                }
+                return new jn1(str.charAt(0), str.charAt(1));
+            }
+            return new in1(str.charAt(0), (byte) 0);
+        }
+        return fn1.f;
+    }
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ln1 implements Runnable {
-    public final byte a = 0;
-    public final zv1 b;
-    public final pk7 c;
-    public final CharSequence d;
-    public final boolean e;
-
-    public ln1(zv1 zv1Var, pk7 pk7Var, CharSequence charSequence, boolean z) {
-        this.b = zv1Var;
-        this.c = pk7Var;
-        this.d = charSequence;
-        this.e = z;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
+        }
+        return String.copyValueOf(cArr);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.A9(this.d, this.c, this.e);
-                return;
-            default:
-                zv1 zv1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zv1Var.Ia, zv1Var.getParentActivity());
-                String M0 = wi6.M0(2131689472, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                String M02 = wi6.M0(2131747424, null);
-                pk7 pk7Var = this.c;
-                alertDialog$Builder.j(M02, new ug(zv1Var, pk7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(wi6.M0(2131752564, null), null);
-                deVar.U = wi6.M0(2131745275, null);
-                zv1Var.showDialog(deVar);
-                pk7Var.B2 = 0;
-                pk7.e1().edit().putInt("secretWebpage2", pk7Var.B2).commit();
-                return;
-        }
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
     }
 
-    public ln1(zv1 zv1Var, CharSequence charSequence, pk7 pk7Var, boolean z) {
-        this.b = zv1Var;
-        this.d = charSequence;
-        this.c = pk7Var;
-        this.e = z;
+    public abstract boolean b(char c);
+
+    public ln1 c() {
+        return new gn1(this);
     }
 }

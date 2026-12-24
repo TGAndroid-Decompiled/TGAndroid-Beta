@@ -1,569 +1,323 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.os.SystemClock;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.LaunchActivity;
-public final class xh5 extends ViewGroup {
-    public final wh5 E;
-    public float F;
-    public long G;
-    public long H;
-    public int[] I;
-    public final gx3 J;
-    public final ai5 K;
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final TextView d;
-    public final ImageView e;
-    public final za1 f;
-    public final int h;
-    public float n;
-    public float r;
-    public ValueAnimator s;
-    public boolean w;
-    public long x;
-    public boolean y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_updateBusinessGreetingMessage;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class xh5 extends e implements f38 {
+    public y4b a;
+    public yuc b;
+    public u71 c;
+    public final int[] d;
+    public final String[] e;
+    public boolean f;
+    public int h;
+    public TL_account.TL_businessGreetingMessage n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
-    public xh5(ai5 ai5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.K = ai5Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.h = bm.M(2.0f);
-        this.r = 1.0f;
-        this.E = new wh5(this, (byte) 1);
-        this.J = new gx3(this, (byte) 14);
-        setBackgroundColor(-16777216);
-        setChildrenDrawingOrderEnabled(true);
-        this.n = ai5Var.c;
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(p0c.I(bm.M(28.0f), 1711276032));
-        addView(imageView);
-        TextView textView = new TextView(launchActivity);
-        this.d = textView;
-        textView.setTextColor(-1275068417);
-        textView.setTextSize(1, 11.0f);
-        textView.setSingleLine();
-        textView.setGravity(1);
-        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
-        textView.setVisibility(8);
-        addView(textView);
-        za1 za1Var = new za1(launchActivity);
-        this.f = za1Var;
-        addView(za1Var);
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
+    public xh5() {
+        super(null);
+        int[] iArr = {7, 14, 21, 28};
+        this.d = iArr;
+        this.h = -4;
+        this.w = 7;
+        this.e = new String[iArr.length];
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            zh5 zh5Var = (zh5) obj;
-            zh5Var.a();
-            removeView(zh5Var);
-        }
-        arrayList.clear();
-        this.I = null;
-    }
-
-    public final boolean b() {
-        Activity X = bm.X(getContext());
-        if (X != null && bm.J1(X) && SystemClock.elapsedRealtime() - this.x > 1000) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(zh5 zh5Var, int i, int i2) {
-        float f;
-        float f2;
-        float f3;
-        float[] fArr = zh5Var.P;
-        float f4 = this.r;
-        for (int i3 = 0; i3 < 4; i3++) {
-            float f5 = zh5Var.N[i3];
-            fArr[i3] = ho4.z(zh5Var.O[i3], f5, f4, f5);
-        }
-        float f6 = this.h / 2.0f;
-        float f7 = fArr[0];
-        float f8 = i;
-        float f9 = f7 * f8;
-        if (f7 > 0.001f) {
-            f = f6;
-        } else {
-            f = 0.0f;
-        }
-        int round = Math.round(f9 + f);
-        float f10 = fArr[1];
-        float f11 = i2;
-        float f12 = f10 * f11;
-        if (f10 > 0.001f) {
-            f2 = f6;
-        } else {
-            f2 = 0.0f;
-        }
-        int round2 = Math.round(f12 + f2);
-        float f13 = fArr[2];
-        float f14 = f8 * f13;
-        if (f13 < 0.999f) {
-            f3 = f6;
-        } else {
-            f3 = 0.0f;
-        }
-        int round3 = Math.round(f14 - f3);
-        float f15 = fArr[3];
-        float f16 = f11 * f15;
-        if (f15 >= 0.999f) {
-            f6 = 0.0f;
-        }
-        int round4 = Math.round(f16 - f6);
-        int max = Math.max(1, round3 - round);
-        int max2 = Math.max(1, round4 - round2);
-        if (zh5Var.getMeasuredWidth() != max || zh5Var.getMeasuredHeight() != max2 || zh5Var.isLayoutRequested()) {
-            zh5Var.measure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), View.MeasureSpec.makeMeasureSpec(max2, 1073741824));
-        }
-        zh5Var.layout(round, round2, max + round, max2 + round2);
-        float f17 = this.r;
-        float f18 = zh5Var.Q;
-        float f19 = ((zh5Var.R - f18) * f17) + f18;
-        zh5Var.setAlpha(f19);
-        float f20 = (f19 * 0.2f) + 0.8f;
-        zh5Var.setScaleX(f20);
-        zh5Var.setScaleY(f20);
-    }
-
-    public final void d() {
-        int width = getWidth();
-        int height = getHeight();
-        if (width != 0 && height != 0) {
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                c((zh5) obj, width, height);
-            }
-            ArrayList arrayList2 = this.a;
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                c((zh5) obj2, width, height);
-            }
-            invalidate();
-        }
-    }
-
-    public final boolean e(int i, int i2) {
-        if (Math.abs(Math.log((i / i2) / this.n)) < 0.06d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f(boolean z) {
-        float f;
-        boolean z2;
-        int i;
-        boolean z3;
-        float f2;
-        String str;
-        float f3;
-        int i2;
-        boolean z4;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        float[] fArr = new float[size];
-        float[] fArr2 = new float[size];
-        int[] iArr = new int[size];
-        boolean z5 = false;
-        for (int i3 = 0; i3 < size; i3++) {
-            zh5 zh5Var = (zh5) arrayList.get(i3);
-            float f4 = zh5Var.K;
-            fArr[i3] = f4;
-            af2 af2Var = zh5Var.b;
-            if (af2Var != null && af2Var.b) {
-                f3 = 2.0f;
-            } else {
-                f3 = 1.0f;
-            }
-            fArr2[i3] = f3;
-            boolean z6 = zh5Var.M;
-            if (z6) {
-                i2 = i3;
-            } else {
-                i2 = -1;
-            }
-            iArr[i3] = i2;
-            if (z6 && zh5Var.L <= 0.0f && f4 > 0.0f) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            z5 |= z4;
-        }
-        if (z5) {
-            f = 0.0f;
-        } else {
-            f = this.n;
-        }
-        zo7 a = t8f.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
-        int width = getWidth();
-        int height = getHeight();
-        float f5 = 0.001f;
-        if (Math.abs(a.a - this.n) <= 0.001f && width > 0 && height > 0 && !e(width, height) && b()) {
-            float f6 = width / height;
-            a = t8f.a(fArr, fArr2, f6, f6, iArr, 0.0f);
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.F = a.a;
-        if (l21.a) {
-            StringBuilder sb = new StringBuilder("group call pip: mosaic ");
-            sb.append(Arrays.toString(fArr));
-            if (z2) {
-                str = " in the window";
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            sb.append(" -> ");
-            sb.append(a);
-            zf4.b(sb.toString());
-        }
-        int size2 = arrayList.size();
-        int i4 = 0;
         while (true) {
-            i = 4;
-            if (i4 >= size2) {
-                break;
-            }
-            Object obj = arrayList.get(i4);
-            i4++;
-            zh5 zh5Var2 = (zh5) obj;
-            float f7 = this.r;
-            float f8 = f5;
-            float[] fArr3 = zh5Var2.N;
-            for (int i5 = 0; i5 < 4; i5++) {
-                float f9 = fArr3[i5];
-                fArr3[i5] = ho4.z(zh5Var2.O[i5], f9, f7, f9);
-            }
-            float f10 = zh5Var2.Q;
-            zh5Var2.Q = ho4.z(zh5Var2.R, f10, f7, f10);
-            f5 = f8;
-        }
-        float f11 = f5;
-        ArrayList arrayList2 = this.b;
-        int size3 = arrayList2.size();
-        int i6 = 0;
-        while (i6 < size3) {
-            Object obj2 = arrayList2.get(i6);
-            i6++;
-            zh5 zh5Var3 = (zh5) obj2;
-            float f12 = this.r;
-            float[] fArr4 = zh5Var3.N;
-            float[] fArr5 = zh5Var3.O;
-            int i7 = 0;
-            while (i7 < i) {
-                float f13 = fArr4[i7];
-                fArr4[i7] = ho4.z(fArr5[i7], f13, f12, f13);
-                i7++;
-                i = 4;
-            }
-            float f14 = zh5Var3.Q;
-            zh5Var3.Q = ho4.z(zh5Var3.R, f14, f12, f14);
-            System.arraycopy(zh5Var3.N, 0, fArr5, 0, 4);
-            zh5Var3.R = 0.0f;
-            i = 4;
-        }
-        ArrayList arrayList3 = new ArrayList(size);
-        for (int i8 = 0; i8 < size; i8++) {
-            zh5 zh5Var4 = (zh5) arrayList.get(i8);
-            System.arraycopy(a.b, i8 << 2, zh5Var4.O, 0, 4);
-            zh5Var4.R = 1.0f;
-            zh5Var4.L = fArr[i8];
-            if (!zh5Var4.M || !z) {
-                System.arraycopy(zh5Var4.O, 0, zh5Var4.N, 0, 4);
-                if (z) {
-                    f2 = 0.0f;
-                } else {
-                    f2 = 1.0f;
-                }
-                zh5Var4.Q = f2;
-                zh5Var4.M = true;
-            }
-        }
-        for (int i9 : a.c) {
-            arrayList3.add((zh5) arrayList.get(i9));
-        }
-        arrayList.clear();
-        arrayList.addAll(arrayList3);
-        this.I = null;
-        if (!z2 && Math.abs(a.a - this.n) > f11) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (z3) {
-            this.n = a.a;
-            zo8 zo8Var = this.K.a;
-            if (zo8Var != null) {
-                zo8Var.e();
-            }
-        }
-        j();
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.s.cancel();
-            this.s = null;
-        }
-        this.y = false;
-        wh5 wh5Var = this.E;
-        bm.r(wh5Var);
-        if (z) {
-            this.r = 0.0f;
-            if (z3 && getWidth() > 0 && getHeight() > 0 && !e(getWidth(), getHeight())) {
-                this.y = true;
-                bm.h3(wh5Var, 500L);
+            int[] iArr2 = this.d;
+            if (i < iArr2.length) {
+                this.e[i] = xo6.G(iArr2[i], "DaysSchedule", new Object[0]);
+                i++;
             } else {
-                g();
+                return;
             }
-        } else {
-            this.r = 1.0f;
-            a();
         }
-        d();
-    }
-
-    public final void g() {
-        this.y = false;
-        bm.r(this.E);
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.s.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.s = ofFloat;
-        ofFloat.setDuration(420L);
-        this.s.setInterpolator(a73.h);
-        this.s.addUpdateListener(new kd4(this, (byte) 18));
-        this.s.addListener(new xx4(this, (byte) 8));
-        this.s.start();
     }
 
     @Override
-    public final int getChildDrawingOrder(int i, int i2) {
-        int[] iArr = this.I;
-        if (iArr == null || iArr.length != i) {
-            iArr = new int[i];
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                int indexOfChild = indexOfChild((zh5) obj);
-                if (indexOfChild >= 0 && i3 < i) {
-                    iArr[i3] = indexOfChild;
-                    i3++;
-                }
-            }
-            ArrayList arrayList2 = this.b;
-            int size2 = arrayList2.size();
-            int i5 = 0;
-            while (i5 < size2) {
-                Object obj2 = arrayList2.get(i5);
-                i5++;
-                int indexOfChild2 = indexOfChild((zh5) obj2);
-                if (indexOfChild2 >= 0 && i3 < i) {
-                    iArr[i3] = indexOfChild2;
-                    i3++;
-                }
-            }
-            ArrayList arrayList3 = this.a;
-            int size3 = arrayList3.size();
-            int i6 = 0;
-            while (i6 < size3) {
-                Object obj3 = arrayList3.get(i6);
-                i6++;
-                int indexOfChild3 = indexOfChild((zh5) obj3);
-                if (indexOfChild3 >= 0 && i3 < i) {
-                    iArr[i3] = indexOfChild3;
-                    i3++;
-                }
-            }
-            for (int i7 = 0; i7 < i && i3 < i; i7++) {
-                if (!(getChildAt(i7) instanceof zh5)) {
-                    iArr[i3] = i7;
-                    i3++;
-                }
-            }
-            if (i3 != i) {
-                for (int i8 = 0; i8 < i; i8++) {
-                    iArr[i8] = i8;
-                }
-            }
-            this.I = iArr;
+    public final View createView(Context context) {
+        TL_account.TL_businessRecipients tL_businessRecipients;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(xo6.M0(2131752718, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bl2(this, (byte) 23));
+        this.a = this.simpleActionBar.D(1, xo6.M0(2131745505, null), null, null);
+        g0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        u71 u71Var = new u71(this, new rb5(this, (byte) 7));
+        this.c = u71Var;
+        u71Var.n = true;
+        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
+        if (tL_businessGreetingMessage == null) {
+            tL_businessRecipients = null;
+        } else {
+            tL_businessRecipients = tL_businessGreetingMessage.recipients;
         }
-        return iArr[i2];
+        u71Var.j(tL_businessRecipients);
+        yuc yucVar = new yuc(this, new o35(this, (byte) 9), new wh5(this, (byte) 2), null);
+        this.b = yucVar;
+        yucVar.z1();
+        this.b.setSectionsDrawBackground(true);
+        yuc yucVar2 = this.b;
+        yucVar2.j3.r = false;
+        frameLayout.addView(yucVar2, mgf.c(-1.0f, -1));
+        k0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public final void h() {
-        if (!this.w) {
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        suc sucVar;
+        if (i == j38.H1) {
+            yuc yucVar = this.b;
+            if (yucVar != null && (sucVar = yucVar.j3) != null) {
+                sucVar.O(true);
+            }
+            g0(true);
+        } else if (i == j38.G0) {
+            k0();
+        }
+    }
+
+    public final void g0(boolean z) {
+        if (this.a == null) {
             return;
         }
-        int i = 0;
-        this.w = false;
-        bm.r(this.J);
-        this.f.b();
-        this.y = false;
-        bm.r(this.E);
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.s.cancel();
-            this.s = null;
-        }
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            zh5 zh5Var = (zh5) obj;
-            zh5Var.a();
-            removeView(zh5Var);
-        }
-        ArrayList arrayList2 = this.b;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            zh5 zh5Var2 = (zh5) obj2;
-            zh5Var2.a();
-            removeView(zh5Var2);
-        }
-        ArrayList arrayList3 = this.c;
-        int size3 = arrayList3.size();
-        while (i < size3) {
-            Object obj3 = arrayList3.get(i);
-            i++;
-            zh5 zh5Var3 = (zh5) obj3;
-            zh5Var3.a();
-            removeView(zh5Var3);
-        }
-        arrayList.clear();
-        arrayList2.clear();
-        arrayList3.clear();
-        this.r = 1.0f;
+        this.a.a(i0(), z);
     }
 
-    public final void i(boolean r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.i(boolean):void");
+    @Override
+    public final uo9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
-    public final void j() {
-        int width = getWidth();
-        int height = getHeight();
-        if (width != 0 && height != 0) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                zh5 zh5Var = (zh5) obj;
-                float[] fArr = zh5Var.O;
-                int round = Math.round((fArr[2] - fArr[0]) * width);
-                float[] fArr2 = zh5Var.O;
-                int round2 = Math.round((fArr2[3] - fArr2[1]) * height);
-                int max = Math.max(1, round);
-                int max2 = Math.max(1, round2);
-                float f = zh5Var.K;
-                if (f > 0.0f) {
-                    float f2 = max;
-                    float f3 = max2;
-                    if (f2 / f3 > f) {
-                        max2 = Math.round(f2 / f);
-                    } else {
-                        max = Math.round(f3 * f);
+    public final void h0(ArrayList arrayList, suc sucVar) {
+        String M0 = xo6.M0(2131752718, null);
+        String M02 = xo6.M0(2131752716, null);
+        htc htcVar = new htc(2);
+        htcVar.m = M0;
+        htcVar.p = M02;
+        htcVar.n = "RestrictedEmoji";
+        htcVar.o = "👋";
+        arrayList.add(htcVar);
+        htc i = htc.i(1, xo6.M0(2131752712, null));
+        i.N(this.r);
+        arrayList.add(i);
+        arrayList.add(htc.E(null));
+        if (this.r) {
+            ui9 d = vi9.f(this.currentAccount).d("hello");
+            if (d != null) {
+                htc htcVar2 = new htc(17);
+                htcVar2.H = d;
+                arrayList.add(htcVar2);
+            } else {
+                htc c = htc.c(2, 2131232036, xo6.M0(2131752717, null));
+                c.r = true;
+                arrayList.add(c);
+            }
+            arrayList.add(htc.E(null));
+            arrayList.add(htc.v(xo6.M0(2131752631, null)));
+            htc y = htc.y(3, xo6.M0(2131752724, null));
+            y.N(this.s);
+            arrayList.add(y);
+            htc y2 = htc.y(4, xo6.M0(2131752719, null));
+            y2.N(!this.s);
+            arrayList.add(y2);
+            arrayList.add(htc.E(null));
+            this.c.a(arrayList, sucVar, true);
+            arrayList.add(htc.E(xo6.M0(2131752713, null)));
+            arrayList.add(htc.v(xo6.M0(2131752715, null)));
+            int i2 = 0;
+            while (true) {
+                int[] iArr = this.d;
+                if (i2 < iArr.length) {
+                    if (iArr[i2] == this.w) {
+                        break;
                     }
-                }
-                if (max != zh5Var.S || max2 != zh5Var.T) {
-                    zh5Var.S = max;
-                    zh5Var.T = max2;
-                    zh5Var.requestLayout();
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
                 }
             }
+            lq3 lq3Var = new lq3(this, (byte) 16);
+            htc htcVar3 = new htc(14);
+            htcVar3.q = this.e;
+            htcVar3.A = i2;
+            htcVar3.D = lq3Var;
+            htcVar3.C = -1L;
+            arrayList.add(htcVar3);
+            arrayList.add(htc.E(xo6.M0(2131752714, null)));
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = bm.M(6.0f);
-        int M2 = bm.M(6.0f);
-        int M3 = bm.M(6.0f);
-        ImageView imageView = this.e;
-        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + bm.M(6.0f));
-        int i5 = i3 - i;
-        TextView textView = this.d;
-        int measuredWidth = (i5 - textView.getMeasuredWidth()) / 2;
-        textView.layout(measuredWidth, bm.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + bm.M(8.0f));
-        this.f.layout(0, 0, i5, i4 - i2);
-        d();
+    public final boolean i0() {
+        boolean z;
+        u71 u71Var;
+        if (this.f) {
+            boolean z2 = this.r;
+            TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = this.n;
+            if (tL_businessGreetingMessage != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z2 != z || (z2 && tL_businessGreetingMessage != null && (tL_businessGreetingMessage.no_activity_days != this.w || tL_businessGreetingMessage.recipients.exclude_selected != this.s || ((u71Var = this.c) != null && u71Var.g())))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        this.e.measure(View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(64.0f)), 1073741824), 0);
-        this.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        j();
-        if (this.y && i > 0 && i2 > 0 && e(i, i2)) {
-            post(this.E);
-        } else if (!this.y) {
-            post(new wh5(this, (byte) 0));
+    public final void j0() {
+        if (!this.a.y.f) {
+            if (!i0()) {
+                finishFragment();
+                return;
+            }
+            ui9 d = vi9.f(this.currentAccount).d("hello");
+            if (this.r) {
+                if (d == null) {
+                    tz0.APP_ERROR.a();
+                    View J1 = this.b.J1(2);
+                    int i = -this.h;
+                    this.h = i;
+                    cn.E3(i, J1, null);
+                    return;
+                } else if (!this.c.k(this.b)) {
+                    return;
+                }
+            }
+            this.a.b(true);
+            TLRPC.UserFull b2 = getMessagesController().b2(getUserConfig().e());
+            TLMethod_account_updateBusinessGreetingMessage tLMethod_account_updateBusinessGreetingMessage = new TLMethod_account_updateBusinessGreetingMessage();
+            if (this.r) {
+                TL_account.TL_inputBusinessGreetingMessage tL_inputBusinessGreetingMessage = new TL_account.TL_inputBusinessGreetingMessage();
+                tLMethod_account_updateBusinessGreetingMessage.message = tL_inputBusinessGreetingMessage;
+                tL_inputBusinessGreetingMessage.shortcut_id = d.a;
+                tL_inputBusinessGreetingMessage.recipients = this.c.e();
+                tLMethod_account_updateBusinessGreetingMessage.message.no_activity_days = this.w;
+                if (b2 != null) {
+                    b2.flags2 |= 4;
+                    TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = new TL_account.TL_businessGreetingMessage();
+                    b2.business_greeting_message = tL_businessGreetingMessage;
+                    tL_businessGreetingMessage.shortcut_id = d.a;
+                    tL_businessGreetingMessage.recipients = this.c.f();
+                    b2.business_greeting_message.no_activity_days = this.w;
+                }
+            } else if (b2 != null) {
+                b2.flags2 &= -5;
+                b2.business_greeting_message = null;
+            }
+            getConnectionsManager().sendRequest(tLMethod_account_updateBusinessGreetingMessage, new ug(this, (byte) 29));
+            getMessagesStorage().p2(b2, false);
         }
     }
 
-    @Override
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.I = null;
+    public final void k0() {
+        boolean z;
+        int i;
+        boolean z2;
+        suc sucVar;
+        TL_account.TL_businessRecipients tL_businessRecipients;
+        if (this.f) {
+            return;
+        }
+        TLRPC.UserFull b2 = getMessagesController().b2(getUserConfig().e());
+        if (b2 == null) {
+            getMessagesController().s3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TL_account.TL_businessGreetingMessage tL_businessGreetingMessage = b2.business_greeting_message;
+        this.n = tL_businessGreetingMessage;
+        if (tL_businessGreetingMessage != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.r = z;
+        if (tL_businessGreetingMessage != null) {
+            i = tL_businessGreetingMessage.no_activity_days;
+        } else {
+            i = 7;
+        }
+        this.w = i;
+        if (tL_businessGreetingMessage != null) {
+            z2 = tL_businessGreetingMessage.recipients.exclude_selected;
+        } else {
+            z2 = true;
+        }
+        this.s = z2;
+        u71 u71Var = this.c;
+        if (u71Var != null) {
+            if (tL_businessGreetingMessage == null) {
+                tL_businessRecipients = null;
+            } else {
+                tL_businessRecipients = tL_businessGreetingMessage.recipients;
+            }
+            u71Var.j(tL_businessRecipients);
+        }
+        yuc yucVar = this.b;
+        if (yucVar != null && (sucVar = yucVar.j3) != null) {
+            sucVar.O(true);
+        }
+        g0(true);
+        this.f = true;
     }
 
     @Override
-    public final void onViewRemoved(View view) {
-        super.onViewRemoved(view);
-        this.I = null;
+    public final boolean onBackPressed(boolean z) {
+        if (i0()) {
+            if (z) {
+                if (!this.r) {
+                    j0();
+                    return false;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                String M0 = xo6.M0(2131743281, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = xo6.M0(2131752711, null);
+                alertDialog$Builder.j(xo6.M0(2131754169, null), new wh5(this, (byte) 0));
+                alertDialog$Builder.g(xo6.M0(2131747142, null), new wh5(this, (byte) 1));
+                showDialog(efVar);
+            }
+            return false;
+        }
+        return super.onBackPressed(z);
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, j38.H1);
+        getNotificationCenter().b(this, j38.G0);
+        vi9.f(this.currentAccount).h();
+        k0();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, j38.H1);
+        getNotificationCenter().n(this, j38.G0);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

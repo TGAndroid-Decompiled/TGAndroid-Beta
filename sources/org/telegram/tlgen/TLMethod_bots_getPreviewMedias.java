@@ -11,7 +11,7 @@ public class TLMethod_bots_getPreviewMedias extends TLMethod<Vector<TL_bots.botP
 
     @Override
     public Vector<TL_bots.botPreviewMedia> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new aub((byte) 12));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new w1c((byte) 20));
     }
 
     @Override

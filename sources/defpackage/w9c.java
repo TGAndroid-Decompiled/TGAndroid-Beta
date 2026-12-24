@@ -1,26 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class w9c extends AnimatorListenerAdapter {
+import org.telegram.tgnet.tl.TL_stories;
+public final class w9c implements kyc {
     public final byte a;
-    public final x9c b;
+    public final hbc b;
 
-    public w9c(x9c x9cVar, byte b) {
+    public w9c(hbc hbcVar, byte b) {
         this.a = b;
-        this.b = x9cVar;
+        this.b = hbcVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        x9c x9cVar = this.b;
+        hbc hbcVar = this.b;
         switch (b) {
             case 0:
-                x9cVar.b.s.setVisibility(8);
+                hbcVar.s1 = ((Float) obj).floatValue();
+                hbcVar.C0.invalidate();
+                hbcVar.f1();
+                return;
+            case 1:
+                hbcVar.a2 = (TL_stories.TL_premium_boostsStatus) obj;
+                hbcVar.Z1 = true;
+                hbcVar.u1(true);
+                hbcVar.Y1 = false;
                 return;
             default:
-                x9cVar.b.a.setVisibility(8);
+                hbcVar.g1((ak1) obj);
                 return;
         }
     }

@@ -1,93 +1,81 @@
 package defpackage;
+public final class jw3 implements uz3 {
+    public final byte a = 1;
+    public String b;
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public final class jw3 extends EdgeEffect {
-    public final byte a;
-    public final iw3 b;
-    public final RecyclerView c;
-    public final uf3 d;
-    public boolean e;
-    public boolean f;
-
-    public jw3(RecyclerView recyclerView, int i, iw3 iw3Var) {
-        super(recyclerView.getContext());
-        this.d = new uf3(this, (byte) 17);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = iw3Var;
+    public jw3(String str) {
+        this.b = str;
     }
 
-    public final void a() {
-        boolean b;
-        if (!this.f && this.e != (b = b())) {
-            this.e = b;
-            iw3 iw3Var = this.b;
-            if (iw3Var != null) {
-                iw3Var.a(this.a, b);
+    public static jw3 c(ye8 ye8Var) {
+        String str;
+        String str2;
+        ye8Var.O(2);
+        int A = ye8Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((ye8Var.A() >> 3) & 31);
+        if (i != 4 && i != 5 && i != 7 && i != 8) {
+            if (i == 9) {
+                str = "dvav";
+            } else if (i == 10) {
+                str = "dav1";
+            } else {
+                return null;
             }
+        } else {
+            str = "dvhe";
         }
+        StringBuilder sb = new StringBuilder(str);
+        String str3 = ".";
+        if (i >= 10) {
+            str2 = ".";
+        } else {
+            str2 = ".0";
+        }
+        sb.append(str2);
+        sb.append(i);
+        if (A2 < 10) {
+            str3 = ".0";
+        }
+        sb.append(str3);
+        sb.append(A2);
+        return new jw3(sb.toString());
     }
 
-    public final boolean b() {
-        if (!isFinished()) {
-            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override
+    public final boolean b(int i) {
         return false;
     }
 
     @Override
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
+    public final char charAt(int i) {
+        return this.b.charAt(i);
     }
 
     @Override
-    public final void finish() {
-        super.finish();
-        a();
+    public final int length() {
+        return this.b.length();
     }
 
     @Override
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
     }
 
-    @Override
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b;
+            default:
+                return super.toString();
+        }
     }
 
-    @Override
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
+    public jw3() {
     }
 }

@@ -1,17 +1,59 @@
 package defpackage;
-public final class gif implements m08 {
-    public static final gif a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+public abstract class gif {
+    public static ut7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i <= 100) {
+            duplicate.position(duplicate.position() + 6);
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    int i3 = duplicate.getInt();
+                    duplicate.position(duplicate.position() + 4);
+                    j = duplicate.getInt() & 4294967295L;
+                    duplicate.position(duplicate.position() + 4);
+                    if (1835365473 == i3) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    j = -1;
+                    break;
+                }
+            }
+            if (j != -1) {
+                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+                duplicate.position(duplicate.position() + 12);
+                long j2 = duplicate.getInt() & 4294967295L;
+                for (int i4 = 0; i4 < j2; i4++) {
+                    int i5 = duplicate.getInt();
+                    long j3 = duplicate.getInt() & 4294967295L;
+                    duplicate.getInt();
+                    if (1164798569 == i5 || 1701669481 == i5) {
+                        duplicate.position((int) (j3 + j));
+                        ?? j2cVar = new j2c();
+                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                        j2cVar.b = duplicate;
+                        j2cVar.a = position;
+                        int i6 = position - duplicate.getInt(position);
+                        j2cVar.c = i6;
+                        j2cVar.d = j2cVar.b.getShort(i6);
+                        return j2cVar;
+                    }
+                }
+            }
+            wo6.o("Cannot read metadata.");
+            return null;
         }
-        throw new ClassCastException();
+        wo6.o("Cannot read metadata.");
+        return null;
     }
 }

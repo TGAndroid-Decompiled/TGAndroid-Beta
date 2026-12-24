@@ -1,26 +1,26 @@
 package defpackage;
-public final class bwf extends xuf implements Runnable {
-    public final Runnable n;
 
-    public bwf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+import android.content.Context;
+import java.util.ArrayList;
+public final class bwf implements lwf {
+    public final ArrayList a;
+
+    public bwf(Context context, uvf uvfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        uvfVar.getClass();
+        arrayList.add(new exf(context, uvfVar));
     }
 
     @Override
-    public final String a() {
-        return ho4.x("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (xuf.f.f(this, null, new quf(e))) {
-                xuf.g(this);
-            }
-            throw e;
+    public final void a(tz tzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lwf) obj).a(tzVar);
         }
     }
 }

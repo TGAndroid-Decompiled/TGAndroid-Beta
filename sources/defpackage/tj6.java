@@ -2,39 +2,30 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class tj6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+public final class tj6 extends p5b {
+    public final h8c R0;
+    public final sj6 S0;
+    public wj6 T0;
 
-    public tj6(bk6 bk6Var, Context context) {
+    public tj6(Context context, h8c h8cVar) {
         super(context);
-        this.a = getContext().getResources().getDrawable(2131231660).mutate();
-        ad0 ad0Var = new ad0((k0c) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        ad0Var.q(bk6Var.getUserConfig().f());
-        imageReceiver.S(bk6Var.getUserConfig().f(), ad0Var, null);
+        this.S0 = new sj6(this);
+        this.R0 = h8cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(62.0f);
-        int M2 = bm.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = bm.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.o0(M3);
-        imageReceiver.g0(bm.M(6.0f), bm.M(6.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.g(canvas);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.S0.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(85.0f), 1073741824));
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tj6.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

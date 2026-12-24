@@ -1,7 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface cf6 extends Future {
-    void b(Runnable runnable, Executor executor);
+import android.view.View;
+public final class cf6 implements View.OnLayoutChangeListener {
+    public boolean a;
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            cn.g3(new xs3(this, (byte) 21));
+            this.a = z;
+        }
+    }
 }

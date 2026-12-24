@@ -1,74 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
-public final class qg6 extends LinearLayout {
-    public qbb a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final gn e;
-    public final tg6 f;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+public abstract class qg6 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    public qg6(tg6 tg6Var, Context context) {
-        super(context);
-        this.f = tg6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new gn(this, 0L, 1000L, new LinearInterpolator());
+    public static void a(Constructor constructor, Object obj) {
+        try {
+            constructor.newInstance(obj).getClass();
+            throw new ClassCastException();
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(e2);
+        } catch (InvocationTargetException e3) {
+            throw new RuntimeException(e3);
+        }
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        tg6 tg6Var = this.f;
-        vg6 vg6Var = tg6Var.f;
-        if (vg6Var != null) {
-            int b = bn5.b(vg6Var.a, vg6Var.b(), 3);
-            vg6 vg6Var2 = tg6Var.f;
-            int b2 = bn5.b(vg6Var2.a, vg6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            vg6 vg6Var3 = tg6Var.f;
-            int i = (j > vg6Var3.b ? 1 : (j == vg6Var3.b ? 0 : -1));
-            gn gnVar = this.e;
-            if (i != 0) {
-                gnVar.f(true, vg6Var3.a());
+    public static int b(Class cls) {
+        Constructor constructor;
+        boolean z;
+        String str;
+        HashMap hashMap = a;
+        Integer num = (Integer) hashMap.get(cls);
+        if (num != null) {
+            return num.intValue();
+        }
+        int i = 1;
+        if (cls.getCanonicalName() != null) {
+            int i2 = 0;
+            ArrayList arrayList = null;
+            try {
+                Package r4 = cls.getPackage();
+                String canonicalName = cls.getCanonicalName();
+                if (r4 != null) {
+                    str = r4.getName();
+                } else {
+                    str = "";
+                }
+                str.getClass();
+                if (str.length() != 0) {
+                    canonicalName.getClass();
+                    canonicalName = canonicalName.substring(str.length() + 1);
+                }
+                canonicalName.getClass();
+                String concat = lxb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
+                if (str.length() != 0) {
+                    concat = str + '.' + concat;
+                }
+                constructor = Class.forName(concat).getDeclaredConstructor(cls);
+                if (!constructor.isAccessible()) {
+                    constructor.setAccessible(true);
+                }
+            } catch (ClassNotFoundException unused) {
+                constructor = null;
+            } catch (NoSuchMethodException e) {
+                w5c.m(e);
+                return 0;
             }
-            float f = gnVar.f(false, tg6Var.f.a());
-            this.d = tg6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(127);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+            HashMap hashMap2 = b;
+            if (constructor != null) {
+                hashMap2.put(cls, kq2.a(constructor));
+            } else {
+                dn2 dn2Var = dn2.c;
+                HashMap hashMap3 = dn2Var.b;
+                Boolean bool = (Boolean) hashMap3.get(cls);
+                if (bool != null) {
+                    z = bool.booleanValue();
+                } else {
+                    try {
+                        Method[] declaredMethods = cls.getDeclaredMethods();
+                        int length = declaredMethods.length;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < length) {
+                                if (((o88) declaredMethods[i3].getAnnotation(o88.class)) != null) {
+                                    dn2Var.a(cls, declaredMethods);
+                                    z = true;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                hashMap3.put(cls, Boolean.FALSE);
+                                z = false;
+                                break;
+                            }
+                        }
+                    } catch (NoClassDefFoundError e2) {
+                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
+                    }
+                }
+                if (!z) {
+                    Class superclass = cls.getSuperclass();
+                    if (superclass != null && mg6.class.isAssignableFrom(superclass)) {
+                        superclass.getClass();
+                        if (b(superclass) != 1) {
+                            Object obj = hashMap2.get(superclass);
+                            obj.getClass();
+                            arrayList = new ArrayList((Collection) obj);
+                        }
+                    }
+                    Class<?>[] interfaces = cls.getInterfaces();
+                    interfaces.getClass();
+                    int length2 = interfaces.length;
+                    while (true) {
+                        if (i2 < length2) {
+                            Class<?> cls2 = interfaces[i2];
+                            if (cls2 != null && mg6.class.isAssignableFrom(cls2)) {
+                                cls2.getClass();
+                                if (b(cls2) == 1) {
+                                    break;
+                                }
+                                if (arrayList == null) {
+                                    arrayList = new ArrayList();
+                                }
+                                Object obj2 = hashMap2.get(cls2);
+                                obj2.getClass();
+                                arrayList.addAll((Collection) obj2);
+                            }
+                            i2++;
+                        } else if (arrayList != null) {
+                            hashMap2.put(cls, arrayList);
+                        }
+                    }
+                }
+            }
+            i = 2;
         }
-        qbb qbbVar = this.a;
-        if (qbbVar == null) {
-            qbbVar = new qbb(1, 250);
-            this.a = qbbVar;
-        }
-        qbbVar.f(0, 0, getWidth(), getHeight());
-        qbb qbbVar2 = this.a;
-        qbbVar2.h = 30.0f;
-        qbbVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+        hashMap.put(cls, Integer.valueOf(i));
+        return i;
     }
 }

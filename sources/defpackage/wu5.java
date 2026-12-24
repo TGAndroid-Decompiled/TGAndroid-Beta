@@ -1,119 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class wu5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final a2d f;
-    public final a2d g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class wu5 extends pc3 {
+    public final byte b;
 
-    public wu5(int i, int i2, int i3, int i4) {
-        ?? pl0Var = new pl0(i4 - 1);
-        this.f = pl0Var;
-        ?? pl0Var2 = new pl0(i4);
-        this.g = pl0Var2;
-        pl0Var.a = i;
-        pl0Var.b = i2;
-        pl0Var2.a = i - i3;
-        pl0Var2.b = i2 - i3;
-        pl0Var.b();
-        pl0Var2.b();
-        pl0Var.d.setColor(-1);
-        pl0Var.d.setAlpha(20);
-        pl0Var2.d.setColor(-1);
-        pl0Var2.d.setAlpha(36);
+    public wu5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wu5.<init>(java.io.IOException, int, int):void");
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        a2d a2dVar = this.f;
-        Paint paint = a2dVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = a73.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            a2dVar.g(this.a, this.i);
-            a2dVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            a2d a2dVar2 = this.g;
-            a2dVar2.g(f4, f5);
-            a2dVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    public static wu5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && mge.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
+        } else {
+            i2 = 2001;
         }
-        if (!this.h || this.k != 0) {
-            int i = this.k;
-            if (i != 0) {
-                this.k = i - 1;
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
+        if (i2 == 2007) {
+            return new wu5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
         }
+        return new wu5(iOException, i2, i);
     }
 
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
+    public wu5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
-        }
-        if (!z) {
-            float f7 = this.d;
-            if (f7 != 0.0f) {
-                float f8 = f7 - 0.045714285f;
-                this.d = f8;
-                if (f8 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
-        }
+    public wu5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public wu5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

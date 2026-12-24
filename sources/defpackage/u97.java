@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.view.ActionProvider;
-public final class u97 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public gm3 b;
-
-    public u97(x97 x97Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+import android.media.MediaRoute2Info;
+import java.util.Set;
+public abstract class u97 {
+    public static void a(MediaRoute2Info.Builder builder, o87 o87Var) {
+        if (o87Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(o87Var.a());
+        }
     }
 
-    @Override
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        gm3 gm3Var = this.b;
-        if (gm3Var != null) {
-            p97 p97Var = ((t97) gm3Var.b).n;
-            p97Var.h = true;
-            p97Var.p(true);
-        }
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

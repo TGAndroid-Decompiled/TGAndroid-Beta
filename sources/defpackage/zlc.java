@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class zlc implements View.OnClickListener {
-    public final byte a;
-    public final UndoView b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class zlc extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    public zlc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(cn.M(1.0f), (rectF.height() - cn.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), this.a);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
-                }
-                return;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                return;
-        }
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

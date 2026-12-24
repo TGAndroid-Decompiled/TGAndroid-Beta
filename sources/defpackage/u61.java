@@ -1,44 +1,10 @@
 package defpackage;
-public final class u61 extends w61 {
-    public final int e;
-    public final int f;
-
-    public u61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        w61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+public class u61 extends Exception {
+    public u61(java.lang.String r2, defpackage.t61 r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u61.<init>(java.lang.String, t61):void");
     }
 
-    @Override
-    public final byte c(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(nu9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-        }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override
-    public final int l() {
-        return this.e;
-    }
-
-    @Override
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int size() {
-        return this.f;
+    public u61(java.lang.String r2, defpackage.t61 r3, java.lang.Exception r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u61.<init>(java.lang.String, t61, java.lang.Exception):void");
     }
 }

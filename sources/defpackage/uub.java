@@ -1,62 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class uub extends TableLayout {
-    public final k0c a;
-    public final wub b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class uub extends AnimatorListenerAdapter {
+    public final byte a;
+    public final svb b;
 
-    public uub(wub wubVar, Context context, k0c k0cVar) {
-        super(context);
-        this.b = wubVar;
-        this.a = k0cVar;
+    public uub(svb svbVar, byte b) {
+        this.a = b;
+        this.b = svbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        wub wubVar = this.b;
-        RectF rectF = wubVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = wubVar.s;
-        path.rewind();
-        path2 = wubVar.s;
-        path2.addRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = wubVar.r;
-        paint.setColor(fp2.f(0.1f, p0c.u0(p0c.X6, this.a), -1));
-        paint.setStrokeWidth(bm.M(1.0f));
-        float height = getHeight();
-        if (wubVar.E.getVisibility() == 0) {
-            f = 5.0f;
-        } else {
-            f = 4.0f;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        svb svbVar = this.b;
+        switch (b) {
+            case 0:
+                svbVar.n2 = null;
+                svbVar.r.setTranslationY(0.0f);
+                svbVar.r.b(0.0f);
+                return;
+            case 1:
+                svbVar.n.removeView(svbVar.Q0);
+                svbVar.Q0 = null;
+                svbVar.r2 = null;
+                svbVar.t2 = null;
+                sa6 sa6Var = svbVar.g1.P;
+                boolean z = true;
+                if (svbVar.j0 == 1) {
+                    z = false;
+                }
+                sa6Var.b(z);
+                return;
+            default:
+                dvb dvbVar = svbVar.H2;
+                if (dvbVar != null) {
+                    if (dvbVar.getParent() != null) {
+                        ((ViewGroup) svbVar.H2.getParent()).removeView(svbVar.H2);
+                    }
+                    svbVar.H2 = null;
+                }
+                svbVar.J2 = null;
+                super.onAnimationEnd(animator);
+                return;
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
-        }
-        boolean z = wi6.a0;
-        TextView textView = wubVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
-        }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(bm.M(2.0f));
-        path3 = wubVar.s;
-        canvas.drawPath(path3, paint);
     }
 }

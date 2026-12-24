@@ -1,17 +1,12 @@
 package defpackage;
-public final class w6e implements m08 {
-    public static final w6e a = new Object();
+public abstract class w6e {
+    public static final pg4 a;
+    public static final pg4[] b;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        pg4 pg4Var = new pg4("auth_api_credentials_begin_sign_in", 9L);
+        pg4 pg4Var2 = new pg4("auth_api_credentials_sign_out", 2L);
+        a = pg4Var2;
+        b = new pg4[]{pg4Var, pg4Var2, new pg4("auth_api_credentials_authorize", 1L), new pg4("auth_api_credentials_revoke_access", 1L), new pg4("auth_api_credentials_save_password", 4L), new pg4("auth_api_credentials_get_sign_in_intent", 6L), new pg4("auth_api_credentials_save_account_linking_token", 3L), new pg4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

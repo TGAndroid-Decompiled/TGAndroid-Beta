@@ -1,38 +1,53 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-public final class eod implements ct2, OnSuccessListener, OnFailureListener {
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.Picture;
+public final class eod extends fod {
+    public final Picture e;
+    public boolean f;
 
-    public eod(se1 se1Var) {
-        this.a = (byte) 3;
+    public eod(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
     @Override
-    public final Object K(ko2 ko2Var) {
-        switch (this.a) {
-            case 0:
-                eo7 eo7Var = (eo7) ko2Var.b(eo7.class);
-                return new mo7((byte) 0);
-            default:
-                return new vk9(ko2Var.F(uk9.class));
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override
+    public final void b() {
+        if (this.f) {
+            d();
         }
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (!this.f && f > 0.0f) {
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            int i2 = this.b;
+            int i3 = this.a;
+            if (i < 0) {
+                canvas2 = canvas;
+                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
+            } else {
+                canvas2 = canvas;
+                save = canvas2.save();
+            }
+            canvas2.translate(i3, i2);
+            canvas2.drawPicture(this.e);
+            canvas2.restoreToCount(save);
+        }
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        rif.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public eod(byte b) {
-        this.a = b;
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

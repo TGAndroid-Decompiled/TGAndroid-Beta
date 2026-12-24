@@ -1,24 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class mc6 extends sd0 {
-    public final m91 e;
+import org.telegram.ui.LanguageSelectActivity;
+public final class mc6 implements Runnable {
+    public final byte a;
+    public final LanguageSelectActivity b;
 
-    public mc6(m91 m91Var, Context context) {
-        super(context, false);
-        this.e = m91Var;
+    public mc6(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int l;
-        int min = Math.min(3, ((oc6) this.e.d).x);
-        if (min == 0) {
-            l = 0;
-        } else {
-            l = xr1.l(min, 1, 20, 32);
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.s0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
+                return;
+            default:
+                languageSelectActivity.o0();
+                return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(l), 1073741824), i2);
     }
 }

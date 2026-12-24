@@ -1,14 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface l6a {
-    boolean M1(int i);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class l6a extends CameraView {
+    private final Path a;
+    public final m6a b;
 
-    kp6 N0();
+    public l6a(m6a m6aVar, Context context) {
+        super(context, true, false);
+        this.b = m6aVar;
+        this.a = new Path();
+    }
 
-    void k2(ArrayList arrayList);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
 
-    kp6 m1();
+    @Override
+    public final void receivedAmplitude(double d) {
+        ((bf1) this.b).J.setAmplitude(d);
+    }
 
-    void q(int i);
+    @Override
+    public final boolean square() {
+        return true;
+    }
 }

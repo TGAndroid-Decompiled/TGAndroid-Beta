@@ -1,216 +1,275 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_sendVerifyPhoneCode;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public final class gm7 implements Runnable {
     public final byte a;
-    public final en7 b;
-    public final long c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public gm7(en7 en7Var, long j, byte b) {
-        this.a = b;
-        this.b = en7Var;
-        this.c = j;
+    public gm7(ve7 ve7Var, String str, TLRPC.TL_error tL_error, TLObject tLObject, pq7 pq7Var, et7 et7Var) {
+        this.a = (byte) 21;
+        this.c = ve7Var;
+        this.h = str;
+        this.d = tL_error;
+        this.e = tLObject;
+        this.b = pq7Var;
+        this.f = et7Var;
+    }
+
+    private final void a() {
+        ArrayList<TLRPC.TL_textWithEntities> arrayList;
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        j28 j28Var = (j28) this.b;
+        f28 f28Var = (f28) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        String str = (String) this.h;
+        j28Var.g.remove(f28Var);
+        if (!f28Var.e) {
+            if (tLObject instanceof TLRPC.TL_messages_translateResult) {
+                arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
+            } else {
+                arrayList = null;
+            }
+            if (tL_error != null) {
+                dg9.s(tL_error.text, new StringBuilder("news translate: "));
+                String str2 = tL_error.text;
+                if (str2 != null && (str2.contains("QUOTA") || tL_error.text.contains("PREMIUM") || tL_error.text.contains("FLOOD"))) {
+                    j28Var.l = true;
+                }
+            }
+            for (int i = 0; i < arrayList2.size(); i++) {
+                String str3 = f28Var.b[i];
+                if (f28Var.c.contains(str3)) {
+                    TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
+                    j28Var.e.remove(str3);
+                    if (arrayList != null && i < arrayList.size()) {
+                        tL_textWithEntities = arrayList.get(i);
+                    } else {
+                        tL_textWithEntities = null;
+                    }
+                    if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text) && !TextUtils.equals(tL_textWithEntities.text, message.message)) {
+                        message.translatedText = tL_textWithEntities;
+                        message.translatedToLanguage = str;
+                        h28 b = h28.b(j28Var.a);
+                        String str4 = (String) j28Var.c.get(j28.g(message));
+                        b.getClass();
+                        ?? obj = new Object();
+                        if (str4 == null) {
+                            str4 = "";
+                        }
+                        obj.a = str4;
+                        obj.b = tL_textWithEntities;
+                        b.b.put(str3, obj);
+                        g28 g28Var = b.f;
+                        if (g28Var != null) {
+                            cn.r(g28Var);
+                        }
+                        g28 g28Var2 = new g28(b, (byte) 0);
+                        b.f = g28Var2;
+                        cn.h3(g28Var2, 2000L);
+                    } else {
+                        j28Var.f.add(str3);
+                    }
+                    j28Var.b.a(message);
+                }
+            }
+        }
+    }
+
+    private final void b() {
+        ((wh8) this.b).G1((TLRPC.TL_error) this.c, (String) this.h, (dh8) this.d, (TLObject) this.e, (TLMethod_account_sendVerifyPhoneCode) this.f);
+    }
+
+    private final void c() {
+        ct9 ct9Var;
+        ct9 ct9Var2;
+        f81 f81Var;
+        gt9 gt9Var = (gt9) this.b;
+        TLObject tLObject = (TLObject) this.c;
+        CharSequence charSequence = (CharSequence) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+        byte[] bArr = (byte[]) this.f;
+        String str = (String) this.h;
+        gu1 gu1Var = gt9Var.k1;
+        if ((gu1Var.getCurrentView() instanceof ft9) && (f81Var = ((ft9) gu1Var.getCurrentView()).s) != null) {
+            f81Var.setLoading(false);
+        }
+        if (tLObject != null) {
+            boolean z = tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption;
+            if (!z && !(tLObject instanceof TLRPC.TL_reportResultChooseOption) && !(tLObject instanceof TLRPC.TL_reportResultAddComment)) {
+                if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                    pq7.v1(gt9Var.a).n0(false);
+                    ct9 ct9Var3 = gt9Var.t1;
+                    if (ct9Var3 != null) {
+                        ct9Var3.f();
+                        gt9Var.dismiss();
+                        return;
+                    }
+                    return;
+                } else if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (ct9Var2 = gt9Var.t1) != null) {
+                    ct9Var2.e();
+                    gt9Var.dismiss();
+                    return;
+                } else {
+                    return;
+                }
+            }
+            gu1Var.E(gu1Var.b + 1);
+            ft9 ft9Var = (ft9) gu1Var.getViewPages()[1];
+            if (ft9Var != null) {
+                yuc yucVar = ft9Var.f;
+                if (tLObject instanceof TLRPC.TL_reportResultChooseOption) {
+                    ft9Var.b = null;
+                    ft9Var.c = (TLRPC.TL_reportResultChooseOption) tLObject;
+                    ft9Var.d = null;
+                    yucVar.j3.O(false);
+                } else if (tLObject instanceof TLRPC.TL_reportResultAddComment) {
+                    ft9Var.b((TLRPC.TL_reportResultAddComment) tLObject);
+                } else if (z) {
+                    ft9Var.b = (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject;
+                    ft9Var.c = null;
+                    ft9Var.d = null;
+                    yucVar.j3.O(false);
+                }
+                if (charSequence != null) {
+                    ir0 ir0Var = ft9Var.h;
+                    ((TextView) ir0Var.b).setText(charSequence);
+                    ((TextView) ir0Var.b).getText();
+                    ir0Var.measure(View.MeasureSpec.makeMeasureSpec(cn.q.x, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(120.0f), Integer.MIN_VALUE));
+                    if (yucVar != null) {
+                        yucVar.j3.O(true);
+                    }
+                }
+            }
+        } else if (tL_error != null) {
+            if (!gt9Var.n1 && "MESSAGE_ID_REQUIRED".equals(tL_error.text)) {
+                long j = gt9Var.s1;
+                String charSequence2 = charSequence.toString();
+                int i = yx1.Xd;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    Bundle bundle = new Bundle();
+                    if (km3.D(j)) {
+                        bundle.putLong("user_id", j);
+                    } else {
+                        bundle.putLong("chat_id", -j);
+                    }
+                    bundle.putString("reportTitle", charSequence2);
+                    bundle.putByteArray("reportOption", bArr);
+                    bundle.putString("reportMessage", str);
+                    T.presentFragment(new yx1(bundle));
+                }
+            } else if ("PREMIUM_ACCOUNT_REQUIRED".equals(tL_error.text)) {
+                ct9 ct9Var4 = gt9Var.t1;
+                if (ct9Var4 != null) {
+                    ct9Var4.l();
+                }
+            } else if ("AD_EXPIRED".equals(tL_error.text) && (ct9Var = gt9Var.t1) != null) {
+                ct9Var.e();
+            }
+            gt9Var.dismiss();
+        }
     }
 
     @Override
     public final void run() {
-        SQLiteCursor sQLiteCursor;
-        SQLiteCursor sQLiteCursor2;
-        kp6 kp6Var;
-        pk7 messagesController;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor3 = null;
-        long j = this.c;
-        en7 en7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = en7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j).stepThis().dispose();
-                    return;
-                } catch (SQLiteException e) {
-                    e.printStackTrace();
-                    return;
-                }
-            case 1:
-                try {
-                    SQLiteDatabase sQLiteDatabase2 = en7Var.b;
-                    sQLiteDatabase2.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    en7Var.p(e2, true);
-                    return;
-                }
-            case 2:
-                en7 en7Var2 = this.b;
-                try {
-                    try {
-                        long e3 = en7Var2.getUserConfig().e();
-                        SQLiteDatabase sQLiteDatabase3 = en7Var2.b;
-                        Long valueOf = Long.valueOf(e3);
-                        Long valueOf2 = Long.valueOf(j);
-                        Object[] objArr = new Object[2];
-                        try {
-                            objArr[0] = valueOf;
-                            objArr[1] = valueOf2;
-                            SQLiteCursor queryFinalized = sQLiteDatabase3.queryFinalized("SELECT mid FROM messages_topics WHERE uid = ? AND topic_id = ?", objArr);
-                            try {
-                                ArrayList arrayList = new ArrayList();
-                                while (queryFinalized.next()) {
-                                    arrayList.add(Integer.valueOf(queryFinalized.intValue(0)));
-                                }
-                                queryFinalized.dispose();
-                                SQLiteCursor queryFinalized2 = en7Var2.b.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = ?", Long.valueOf(e3));
-                                while (queryFinalized2.next()) {
-                                    int intValue = queryFinalized2.intValue(0);
-                                    if (!arrayList.contains(Integer.valueOf(intValue))) {
-                                        NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
-                                        if (fc7.U1(e3, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false)) == j) {
-                                            arrayList.add(Integer.valueOf(intValue));
-                                        }
-                                        byteBufferValue.reuse();
-                                    }
-                                }
-                                queryFinalized2.dispose();
-                                if (!arrayList.isEmpty()) {
-                                    en7Var2.T0(0, 0, e3, arrayList, true);
-                                    en7Var2.W1(e3, -e3, arrayList, null);
-                                    try {
-                                        mm7 mm7Var = new mm7(en7Var2, e3, arrayList, (byte) 9);
-                                        en7Var2 = en7Var2;
-                                        bm.g3(mm7Var);
-                                        return;
-                                    } catch (Exception e4) {
-                                        e = e4;
-                                        en7Var2 = en7Var2;
-                                        en7Var2.p(e, true);
-                                        if (sQLiteCursor3 != null) {
-                                            sQLiteCursor3.dispose();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                }
-                                return;
-                            } catch (Exception e5) {
-                                e = e5;
-                                sQLiteCursor3 = sQLiteCursor2;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor3 = sQLiteCursor;
-                                if (sQLiteCursor3 != null) {
-                                    sQLiteCursor3.dispose();
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e6) {
-                            e = e6;
-                        } catch (Throwable th2) {
-                            th = th2;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                } catch (Exception e7) {
-                    e = e7;
-                }
-            case 3:
-                try {
-                    SQLiteDatabase sQLiteDatabase4 = en7Var.b;
-                    sQLiteDatabase4.executeFast("DELETE FROM wallpapers2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e8) {
-                    en7Var.p(e8, true);
-                    return;
-                }
-            case 4:
-                try {
-                    SQLiteDatabase sQLiteDatabase5 = en7Var.b;
-                    sQLiteDatabase5.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e9) {
-                    en7Var.p(e9, true);
-                    return;
-                }
-            case 5:
-                try {
-                    SQLiteDatabase sQLiteDatabase6 = en7Var.b;
-                    sQLiteDatabase6.executeFast("DELETE FROM pending_tasks WHERE id = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e10) {
-                    en7Var.p(e10, true);
-                    return;
-                }
-            case 6:
-                long j2 = this.c;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase7 = en7Var.b;
-                        SQLiteCursor queryFinalized3 = sQLiteDatabase7.queryFinalized("SELECT uid, data FROM channel_admins_v3 WHERE did = " + j2, new Object[0]);
-                        try {
-                            kp6Var = new kp6();
-                            while (queryFinalized3.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(1);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.ChannelParticipant TLdeserialize = TLRPC.ChannelParticipant.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                    byteBufferValue2.reuse();
-                                    if (TLdeserialize != null) {
-                                        kp6Var.k(queryFinalized3.longValue(0), TLdeserialize);
-                                    }
-                                }
-                            }
-                            queryFinalized3.dispose();
-                            messagesController = en7Var.getMessagesController();
-                            messagesController.getClass();
-                        } catch (Exception e11) {
-                            e = e11;
-                            sQLiteCursor3 = queryFinalized3;
-                        } catch (Throwable th4) {
-                            th = th4;
-                            sQLiteCursor3 = queryFinalized3;
-                        }
-                    } catch (Exception e12) {
-                        e = e12;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                }
-                try {
-                    bm.g3(new s71((Object) messagesController, j2, (Object) kp6Var, true, (byte) 5));
-                    return;
-                } catch (Exception e13) {
-                    e = e13;
-                    en7Var.p(e, true);
-                    if (sQLiteCursor3 != null) {
-                        sQLiteCursor3.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th6) {
-                    th = th6;
-                    if (sQLiteCursor3 != null) {
-                        sQLiteCursor3.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    SQLiteDatabase sQLiteDatabase8 = en7Var.b;
-                    sQLiteDatabase8.executeFast("DELETE FROM dialog_photos WHERE uid = " + j).stepThis().dispose();
-                    SQLiteDatabase sQLiteDatabase9 = en7Var.b;
-                    sQLiteDatabase9.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e14) {
-                    en7Var.p(e14, true);
-                    return;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm7.run():void");
+    }
+
+    public gm7(my0 my0Var, File file, ef efVar, String str, String str2, String str3) {
+        this.a = (byte) 4;
+        this.b = my0Var;
+        this.f = file;
+        this.c = efVar;
+        this.h = str;
+        this.d = str2;
+        this.e = str3;
+    }
+
+    public gm7(fi7 fi7Var, File file, AtomicBoolean atomicBoolean, ef efVar, boolean[] zArr, io1 io1Var) {
+        this.a = (byte) 20;
+        this.b = fi7Var;
+        this.f = file;
+        this.c = atomicBoolean;
+        this.d = efVar;
+        this.e = zArr;
+        this.h = io1Var;
+    }
+
+    public gm7(wh8 wh8Var, TLRPC.TL_error tL_error, String str, dh8 dh8Var, TLObject tLObject, TLMethod_account_sendVerifyPhoneCode tLMethod_account_sendVerifyPhoneCode) {
+        this.a = (byte) 27;
+        this.b = wh8Var;
+        this.c = tL_error;
+        this.h = str;
+        this.d = dh8Var;
+        this.e = tLObject;
+        this.f = tLMethod_account_sendVerifyPhoneCode;
+    }
+
+    public gm7(File file, File file2, boolean[] zArr, kyc kycVar, ef efVar, boolean[] zArr2) {
+        this.a = (byte) 19;
+        this.f = file;
+        this.b = file2;
+        this.c = zArr;
+        this.d = kycVar;
+        this.e = efVar;
+        this.h = zArr2;
+    }
+
+    public gm7(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.h = obj6;
+    }
+
+    public gm7(Object obj, Object obj2, Object obj3, String str, TLObject tLObject, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.h = str;
+        this.e = tLObject;
+        this.f = obj4;
+    }
+
+    public gm7(Object obj, String str, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.h = str;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public gm7(Runnable[] runnableArr, boolean[] zArr, b73 b73Var, pnc pncVar, String str, long[] jArr) {
+        this.a = (byte) 9;
+        this.b = runnableArr;
+        this.c = zArr;
+        this.d = b73Var;
+        this.e = pncVar;
+        this.h = str;
+        this.f = jArr;
     }
 }

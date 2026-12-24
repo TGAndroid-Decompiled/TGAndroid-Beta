@@ -1,25 +1,25 @@
 package defpackage;
-public final class ms1 implements Runnable {
-    public final zv1 a;
 
-    public ms1(zv1 zv1Var) {
-        this.a = zv1Var;
+import org.telegram.tgnet.TLRPC;
+public final class ms1 extends wt8 {
+    public final yx1 a;
+
+    public ms1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 
     @Override
-    public final void run() {
-        String G;
-        zv1 zv1Var = this.a;
-        fc7 fc7Var = zv1Var.w5;
-        if (fc7Var != null && zv1Var.p9 != null) {
-            int max = Math.max(0, fc7Var.k.ttl_period - (zv1Var.getConnectionsManager().getCurrentTime() - zv1Var.w5.k.date));
-            if (max < 86400) {
-                G = bm.h0(max, false, true);
-            } else {
-                G = wi6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
+    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            yx1 yx1Var = this.a;
+            if (i < yx1Var.qb.size()) {
+                yx1Var.Gb((TLRPC.BotInlineResult) yx1Var.qb.get(i), z, i2, 0L);
             }
-            zv1Var.p9.setSubtext(wi6.a0(null, null, 2131753839, G));
-            bm.h3(zv1Var.q9, 1000L);
         }
+    }
+
+    @Override
+    public final defpackage.du8 M(defpackage.fi7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ms1.M(fi7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):du8");
     }
 }

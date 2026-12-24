@@ -1,35 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class w91 implements View.OnClickListener {
-    public final byte a;
-    public final ta1 b;
+import android.util.SparseArray;
+public final class w91 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public w91(ta1 ta1Var, byte b) {
-        this.a = b;
-        this.b = ta1Var;
+    public w91(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                ta1 ta1Var = this.b;
-                ze2 g1 = ta1Var.getMessagesController().g1(l.longValue(), false, null);
-                TLRPC.Chat M0 = ta1Var.getMessagesController().M0(l);
-                ta1Var.M = M0;
-                if (g1 != null) {
-                    syc.l(M0, null, false, null, ta1Var.getParentActivity(), ta1Var, ta1Var.getAccountInstance());
-                    return;
-                }
-                ta1Var.N = l;
-                ta1Var.getMessagesController().g3(0, l.longValue(), true);
-                return;
-            default:
-                ta1.k0(this.b);
-                return;
+    public final void a(ga1 ga1Var, int i) {
+        SparseArray sparseArray = this.d;
+        x91 x91Var = (x91) sparseArray.get(i, null);
+        if (x91Var == null) {
+            x91Var = new x91();
+            sparseArray.put(i, x91Var);
+        }
+        long j = ga1Var.c;
+        x91Var.a += j;
+        this.c += j;
+        this.b++;
+        x91Var.b.add(ga1Var);
+    }
+
+    public final void b(ga1 ga1Var) {
+        x91 x91Var = (x91) this.d.get(ga1Var.d, null);
+        if (x91Var != null && x91Var.b.remove(ga1Var)) {
+            long j = x91Var.a;
+            long j2 = ga1Var.c;
+            x91Var.a = j - j2;
+            this.c -= j2;
+            this.b--;
         }
     }
 }

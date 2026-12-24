@@ -1,6 +1,12 @@
 package defpackage;
-public final class d78 extends rfb {
-    @Override
-    public final void q(cd9 cd9Var) {
+
+import java.nio.ByteBuffer;
+public final class d78 {
+    public final byte a;
+    public final ByteBuffer b;
+
+    public d78(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
     }
 }

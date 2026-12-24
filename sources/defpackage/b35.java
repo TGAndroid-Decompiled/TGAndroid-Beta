@@ -1,51 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class b35 extends xkc {
-    public static final int b = 0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class b35 implements Runnable {
+    public final byte a;
+    public final c35 b;
+    public final e35 c;
 
-    static {
-        xkc.h(new xkc());
+    public b35(c35 c35Var, e35 e35Var, byte b) {
+        this.a = b;
+        this.b = c35Var;
+        this.c = e35Var;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        int i;
-        aea aeaVar = (aea) view;
-        jp2 jp2Var = ykcVar.l;
-        CharSequence charSequence = ykcVar.m;
-        CharSequence charSequence2 = ykcVar.n;
-        aeaVar.x.setVisibility(8);
-        aeaVar.I = null;
-        aeaVar.J = null;
-        mf0 mf0Var = aeaVar.c;
-        mf0Var.setRoundRadius(bm.M(20.0f));
-        mf0Var.setImageDrawable(jp2Var);
-        og0 og0Var = aeaVar.d;
-        og0Var.k(charSequence);
-        boolean[] zArr = aeaVar.s;
-        zArr[0] = false;
-        aeaVar.setSubtitle(charSequence2);
-        xxa xxaVar = aeaVar.e;
-        if (zArr[0]) {
-            i = p0c.h5;
-        } else {
-            i = p0c.l5;
+    public final void run() {
+        byte b = this.a;
+        e35 e35Var = this.c;
+        c35 c35Var = this.b;
+        switch (b) {
+            case 0:
+                ew ewVar = c35Var.c.d;
+                ewVar.getClass();
+                int U = RecyclerView.U(e35Var);
+                if (U != -1) {
+                    io9 io9Var = ewVar.X0;
+                    if (io9Var != null) {
+                        io9Var.d(U, e35Var);
+                        return;
+                    }
+                    jo9 jo9Var = ewVar.Y0;
+                    if (jo9Var != null) {
+                        jo9Var.f(0.0f, 0.0f, U, e35Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ew ewVar2 = c35Var.c.d;
+                ewVar2.getClass();
+                int U2 = RecyclerView.U(e35Var);
+                if (U2 != -1) {
+                    ko9 ko9Var = ewVar2.Z0;
+                    if (ko9Var != null) {
+                        ko9Var.d(U2, e35Var);
+                        return;
+                    }
+                    lo9 lo9Var = ewVar2.a1;
+                    if (lo9Var != null) {
+                        lo9Var.mo4f(0.0f, 0.0f, U2, e35Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        r1c.W(xxaVar, i, aeaVar.a);
-        yi2 yi2Var = aeaVar.w;
-        if (yi2Var != null) {
-            yi2Var.setAlpha(1.0f);
-        }
-        og0Var.i(null);
-        aeaVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, false, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
     }
 }

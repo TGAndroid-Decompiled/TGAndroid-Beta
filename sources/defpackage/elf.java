@@ -1,13 +1,9 @@
 package defpackage;
 public abstract class elf {
-    public final byte a = 1;
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((rvf) this).b.toString();
-            default:
-                return super.toString();
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
+        uod.j(str);
     }
 }

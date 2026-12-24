@@ -1,67 +1,22 @@
 package defpackage;
+public interface ql {
+    void a(w67 w67Var);
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class ql extends ClickableSpan {
-    public final byte a;
-    public final Runnable b;
+    void i(ye3 ye3Var);
 
-    public ql(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
-    }
+    void k(pl plVar, int i, long j);
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                runnable.run();
-                return;
-            case 4:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
-        }
-    }
+    void m(l3d l3dVar);
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                return;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 3:
-                textPaint.setUnderlineText(false);
-                return;
-            case 4:
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setUnderlineText(false);
-                return;
-        }
-    }
+    void o(jd4 jd4Var);
+
+    void onRenderedFirstFrame(pl plVar);
+
+    void onSeekStarted(pl plVar);
+
+    void t(pl plVar, w67 w67Var);
+
+    void v(pl plVar, int i);
+
+    void x(ae4 ae4Var, bm2 bm2Var);
 }

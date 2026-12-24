@@ -1,24 +1,30 @@
 package defpackage;
 
-import android.media.AudioAttributes;
-public abstract class jx7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+import android.content.Context;
+import android.view.View;
+public final class jx7 extends gtc {
+    public static final int b = 0;
+
+    static {
+        gtc.h(new gtc());
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
+    @Override
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        kx7 kx7Var = (kx7) view;
+        kx7Var.a(htcVar.d, htcVar.A, (bsb) htcVar.H);
+        kx7Var.b(htcVar.e, false);
+        boolean z2 = htcVar.f;
+        if (kx7Var.h != z2) {
+            kx7Var.h = z2;
+            kx7Var.J.a(z2);
+            kx7Var.invalidate();
+        }
+        kx7Var.setOnCheckboxClick(htcVar.E);
     }
 
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new kx7(context, h8cVar);
     }
 }

@@ -1,43 +1,41 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class pld extends yj9 {
-    public final Context a;
-    public final o65 b;
+import org.telegram.tgnet.TLRPC;
+public final class pld implements kyc {
+    public final byte a;
+    public final qld b;
 
-    public pld(defpackage.o65 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pld.<init>(o65, android.content.Context):void");
+    public pld(qld qldVar, byte b) {
+        this.a = b;
+        this.b = qldVar;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public final void a(Object obj) {
+        byte b = this.a;
+        qld qldVar = this.b;
+        sld sldVar = (sld) obj;
+        switch (b) {
+            case 0:
+                qldVar.l = null;
+                qldVar.i = true;
+                TLRPC.TL_webPage tL_webPage = qldVar.j;
+                if (tL_webPage != null) {
+                    sld.o(tL_webPage);
+                }
+                qldVar.j = sldVar.c;
+                qldVar.c();
+                return;
+            default:
+                qldVar.l = null;
+                qldVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = qldVar.j;
+                if (tL_webPage2 != null) {
+                    sld.o(tL_webPage2);
+                }
+                qldVar.j = sldVar.c;
+                qldVar.c();
+                return;
         }
-        int i2 = p65.a;
-        o65 o65Var = this.b;
-        Context context = this.a;
-        int c = o65Var.c(context, i2);
-        int i3 = i75.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = o65Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        o65Var.g(context, c, activity);
     }
 }

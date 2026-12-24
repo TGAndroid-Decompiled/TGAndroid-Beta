@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class o56 extends rfb {
-    public final y56 A0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class o56 extends lp9 {
+    public final di6 a;
+    public final a66 b;
 
-    public o56(y56 y56Var, Context context, PointF pointF, float f, float f2, jya jyaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, jyaVar, document, obj);
-        this.A0 = y56Var;
+    public o56(a66 a66Var, di6 di6Var) {
+        this.b = a66Var;
+        this.a = di6Var;
     }
 
     @Override
-    public final void q(cd9 cd9Var) {
-        PhotoViewer photoViewer = ((sm8) this.A0).V1;
-        ctc ctcVar = photoViewer.G2;
-        if (ctcVar == null) {
-            return;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a66 a66Var = this.b;
+        a66Var.E0();
+        if (a66Var.K1 && !a66Var.J1) {
+            if (a66Var.L1 - this.a.M0() < 10) {
+                a66Var.A0();
+            }
         }
-        long S = ctcVar.S();
-        long j = photoViewer.t8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        cd9Var.Q(S - j2);
     }
 }

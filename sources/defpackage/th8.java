@@ -1,15 +1,33 @@
 package defpackage;
-public final class th8 extends d6 {
-    public final zh8 a;
 
-    public th8(zh8 zh8Var) {
-        this.a = zh8Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class th8 extends View implements e8c {
+    public Paint a;
+    public Paint b;
+    public float c;
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = (int) (getMeasuredWidth() * this.c);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
     }
 
     @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
+    public final void updateColors() {
+        try {
+            this.a.setColor(l8c.v0(null, l8c.Pi, false));
+            this.b.setColor(l8c.v0(null, l8c.Qi, false));
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

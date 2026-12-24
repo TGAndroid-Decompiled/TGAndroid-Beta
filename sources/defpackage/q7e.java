@@ -1,16 +1,50 @@
 package defpackage;
-public abstract class q7e {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+public final class q7e extends v7e {
+    public final transient int c;
+    public final transient int d;
+    public final v7e e;
+
+    public q7e(v7e v7eVar, int i, int i2) {
+        this.e = v7eVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
-        }
-        return i & (~i2);
+    @Override
+    public final int g() {
+        return this.e.h() + this.c + this.d;
+    }
+
+    @Override
+    public final Object get(int i) {
+        otf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int h() {
+        return this.e.h() + this.c;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override
+    public final v7e subList(int i, int i2) {
+        otf.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,66 +1,62 @@
 package defpackage;
 
-import android.graphics.Insets;
-public final class hx5 {
-    public static final hx5 e = new hx5(0, 0, 0, 0);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public interface hx5 {
+    e getBackgroundFragment();
 
-    public hx5(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
+    i01 getBottomSheet();
 
-    public static hx5 a(hx5 hx5Var, hx5 hx5Var2) {
-        return b(Math.max(hx5Var.a, hx5Var2.a), Math.max(hx5Var.b, hx5Var2.b), Math.max(hx5Var.c, hx5Var2.c), Math.max(hx5Var.d, hx5Var2.d));
-    }
+    List getFragmentStack();
 
-    public static hx5 b(int i, int i2, int i3, int i4) {
-        if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
-            return e;
-        }
-        return new hx5(i, i2, i3, i4);
-    }
+    e getLastFragment();
 
-    public static hx5 c(Insets insets) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        i = insets.left;
-        i2 = insets.top;
-        i3 = insets.right;
-        i4 = insets.bottom;
-        return b(i, i2, i3, i4);
-    }
+    fh7 getMessageDrawableOutMediaStart();
 
-    public final Insets d() {
-        return td.m(this.a, this.b, this.c, this.d);
-    }
+    fh7 getMessageDrawableOutStart();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || hx5.class != obj.getClass()) {
-            return false;
-        }
-        hx5 hx5Var = (hx5) obj;
-        if (this.d == hx5Var.d && this.a == hx5Var.a && this.c == hx5Var.c && this.b == hx5Var.b) {
-            return true;
-        }
-        return false;
-    }
+    FrameLayout getOverlayContainerView();
 
-    public final int hashCode() {
-        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
-    }
+    Activity getParentActivity();
 
-    public final String toString() {
-        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
-    }
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(dx5 dx5Var);
+
+    void setDrawerLayoutContainer(by3 by3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

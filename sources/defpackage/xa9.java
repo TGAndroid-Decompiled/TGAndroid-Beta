@@ -1,73 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.nio.ByteBuffer;
-public final class xa9 implements Runnable {
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class xa9 implements kyc {
     public final byte a;
-    public final hb9 b;
-    public final int c;
+    public final sb9 b;
 
-    public xa9(hb9 hb9Var, int i, byte b) {
+    public xa9(sb9 sb9Var, byte b) {
         this.a = b;
-        this.b = hb9Var;
-        this.c = i;
+        this.b = sb9Var;
     }
 
     @Override
-    public final void run() {
-        float M;
-        byte[] bArr;
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        sb9 sb9Var = this.b;
+        switch (b) {
             case 0:
-                hb9 hb9Var = this.b;
-                int i = this.c;
-                synchronized (hb9.class) {
-                    if (hb9.N9 != null) {
-                        bArr = hb9.N9;
-                    } else {
-                        float M2 = bm.M(30.0f) / 4.0f;
-                        int ceil = (int) Math.ceil(3.0f * M);
-                        int ceil2 = ((int) Math.ceil(M2)) + ceil + 1;
-                        int i2 = (ceil2 << 1) + 2;
-                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
-                        Paint paint = new Paint(1);
-                        paint.setMaskFilter(new BlurMaskFilter(xu2.B(((bm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
-                        float f = ceil;
-                        float f2 = i2 - ceil;
-                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M2, M2, paint);
-                        Bitmap extractAlpha = createBitmap.extractAlpha();
-                        createBitmap.recycle();
-                        int rowBytes = extractAlpha.getRowBytes();
-                        byte[] bArr2 = new byte[rowBytes * i2];
-                        byte[] bArr3 = new byte[i2 * i2];
-                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
-                        extractAlpha.recycle();
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
-                        }
-                        hb9.O9 = i2;
-                        hb9.P9 = ceil;
-                        hb9.Q9 = ceil2;
-                        hb9.N9 = bArr3;
-                        bArr = bArr3;
-                    }
+                sb9Var.f(true);
+                y5d y5dVar = sb9Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                y5dVar.f(i, sb9Var.e.f(i) + 1);
+                e eVar = sb9Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).H3(true);
                 }
-                int i4 = hb9.O9;
-                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
-                int[] iArr = new int[i4 * i4];
-                hb9.s(iArr, bArr, i);
-                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
-                createBitmap2.prepareToDraw();
-                bm.g3(new cb6(hb9Var, createBitmap2, iArr, i, (byte) 23));
-                return;
-            case 1:
-                this.b.F0(this.c);
+                sb9Var.r();
                 return;
             default:
-                this.b.F0(this.c);
+                sb9Var.e.b(new xa9(sb9Var, (byte) 0), (String) obj);
                 return;
         }
     }

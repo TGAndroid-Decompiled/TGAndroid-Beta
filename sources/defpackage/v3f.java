@@ -1,42 +1,14 @@
 package defpackage;
-
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-public final class v3f {
-    public static void a() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
+public abstract class v3f {
+    public static final v13 a(k23 k23Var) {
+        if (k23Var.get(nu7.b) == null) {
+            k23Var = k23Var.plus(new j86());
+        }
+        return new v13(k23Var);
     }
 
-    public static void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void e(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void f(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void g(String str) {
-        throw new zzsx(str);
-    }
-
-    public static void h(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    public static final Object b(q15 q15Var, x13 x13Var) {
+        nca ncaVar = new nca(x13Var, x13Var.getContext());
+        return vqf.a(ncaVar, ncaVar, q15Var);
     }
 }

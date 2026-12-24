@@ -1,91 +1,74 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class fu7 extends kn8 {
-    public ImageReceiver a;
-    public final int b;
-    public final fc7 c;
-    public final su7 d;
+import java.util.concurrent.Executor;
+public final class fu7 {
+    public static final Object b = new Object();
+    public static fu7 c;
+    public qv2 a;
 
-    public fu7(su7 su7Var, int i, fc7 fc7Var) {
-        this.d = su7Var;
-        this.b = i;
-        this.c = fc7Var;
-    }
-
-    @Override
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.t0(true, true);
-        }
-        this.a = null;
-    }
-
-    @Override
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        mf0 mf0Var;
-        if (fc7Var != null) {
-            su7 su7Var = this.d;
-            ou7[] ou7VarArr = su7Var.b;
-            int length = ou7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                nu7 nu7Var = ou7VarArr[i2].h;
-                if (nu7Var != null && nu7Var.H) {
-                    for (int i3 = 0; i3 < nu7Var.getChildCount(); i3++) {
-                        View childAt = nu7Var.getChildAt(i3);
-                        if (childAt instanceof cd4) {
-                            cd4 cd4Var = (cd4) childAt;
-                            ArrayList<fc7> media = cd4Var.getMedia();
-                            for (int i4 = 0; i4 < media.size(); i4++) {
-                                fc7 fc7Var2 = media.get(i4);
-                                if (fc7Var2.i1() == fc7Var.i1() && fc7.E0(fc7Var2.k) == fc7.E0(fc7Var.k)) {
-                                    ArrayList arrayList = cd4Var.N;
-                                    if (i4 >= 0 && i4 < arrayList.size()) {
-                                        mf0Var = (mf0) arrayList.get(i4);
-                                    } else {
-                                        mf0Var = null;
-                                    }
-                                    if (mf0Var != null && mf0Var.isAttachedToWindow() && mf0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        mf0Var.getLocationInWindow(iArr);
-                                        rn8 rn8Var = new rn8();
-                                        rn8Var.b = iArr[0];
-                                        rn8Var.c = iArr[1];
-                                        rn8Var.d = nu7Var;
-                                        nu7Var.getLocationInWindow(iArr);
-                                        rn8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-                                        rn8Var.a = imageReceiver;
-                                        rn8Var.e = imageReceiver.o();
-                                        rn8Var.h = rn8Var.a.y();
-                                        rn8Var.f = fc7.E0(fc7Var.k);
-                                        rn8Var.j = su7Var.K0();
-                                        this.a = rn8Var.a;
-                                        return rn8Var;
-                                    }
-                                }
-                            }
-                            continue;
-                        }
-                    }
-                    continue;
-                }
-                i2++;
+    public static fu7 c() {
+        boolean z;
+        fu7 fu7Var;
+        synchronized (b) {
+            if (c != null) {
+                z = true;
+            } else {
+                z = false;
             }
+            zkf.j("MlKitContext has not been initialized", z);
+            fu7Var = c;
+            zkf.h(fu7Var);
         }
-        return null;
+        return fu7Var;
     }
 
-    @Override
-    public final void Y(zv1 zv1Var) {
-        this.d.D1(zv1Var, this.b, this.c);
+    public static fu7 d(Context context, Executor executor) {
+        boolean z;
+        fu7 fu7Var;
+        synchronized (b) {
+            if (c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            zkf.j("MlKitContext is already initialized", z);
+            ?? obj = new Object();
+            c = obj;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList m = new ab7(context, new ew6(MlKitComponentDiscoveryService.class), (byte) 16).m();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            gs2 gs2Var = nv2.q;
+            arrayList.addAll(m);
+            arrayList2.add(yu2.c(context, Context.class, new Class[0]));
+            arrayList2.add(yu2.c(obj, fu7.class, new Class[0]));
+            qv2 qv2Var = new qv2(executor, arrayList, arrayList2, gs2Var);
+            obj.a = qv2Var;
+            qv2Var.m(true);
+            fu7Var = c;
+        }
+        return fu7Var;
+    }
+
+    public final Object a(Class cls) {
+        boolean z;
+        if (c == this) {
+            z = true;
+        } else {
+            z = false;
+        }
+        zkf.j("MlKitContext has been deleted", z);
+        zkf.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

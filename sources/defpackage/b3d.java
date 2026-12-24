@@ -1,39 +1,23 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
-public final class b3d implements vd, aqc, bqc {
-    public final s4d a;
+import android.graphics.drawable.Drawable;
+public final class b3d extends sr2 {
+    public final c3d H;
 
-    public b3d(s4d s4dVar) {
-        this.a = s4dVar;
+    public b3d(c3d c3dVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = c3dVar;
     }
 
     @Override
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(ykcVar, view));
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.b0((ykc) obj, (View) obj2);
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        s4d s4dVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            s4dVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        c3d c3dVar = this.H;
+        boolean z = c3dVar.n;
+        float f = c3dVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

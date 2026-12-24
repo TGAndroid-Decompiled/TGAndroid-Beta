@@ -1,18 +1,20 @@
 package defpackage;
+public enum tb4 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final tb4[] e;
+    public final byte a;
 
-import java.util.HashMap;
-public final class tb4 extends h3a {
-    public final HashMap e = new HashMap();
-
-    @Override
-    public final e3a c(Object obj) {
-        return (e3a) this.e.get(obj);
+    static {
+        tb4 tb4Var;
+        tb4 tb4Var2 = L;
+        e = new tb4[]{M, tb4Var2, H, tb4Var};
     }
 
-    @Override
-    public final Object i(Object obj) {
-        Object i = super.i(obj);
-        this.e.remove(obj);
-        return i;
+    tb4(int i) {
+        this.a = i;
     }
 }

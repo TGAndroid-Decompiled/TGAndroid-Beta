@@ -1,125 +1,331 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.view.View;
-public final class j5b extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RadialGradient[] d;
-    public final Matrix e;
-    public final gn f;
-    public final RadialGradient h;
-    private final Path n;
-    public int r;
-    public int s;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+public abstract class j5b implements we3 {
+    public final km4 a;
+    public final bf3[] e;
+    public final df3[] f;
+    public int g;
+    public int h;
+    public bf3 i;
+    public ze3 j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public Executor o;
+    public i5b p;
+    public i5b q;
+    public final Object b = new Object();
+    public long n = -9223372036854775807L;
+    public final ArrayDeque c = new ArrayDeque();
+    public final ArrayDeque d = new ArrayDeque();
 
-    public j5b(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RadialGradient[2];
-        this.e = new Matrix();
-        this.f = new gn(1.0f, this, 0L, 420L, a73.h);
-        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
-        this.n = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-    }
-
-    public final void a(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
+    public j5b(bf3[] bf3VarArr, df3[] df3VarArr) {
+        this.e = bf3VarArr;
+        this.g = bf3VarArr.length;
+        for (int i = 0; i < this.g; i++) {
+            this.e[i] = f();
         }
-        RadialGradient[] radialGradientArr = this.d;
-        radialGradientArr[0] = radialGradientArr[1];
-        this.r = i;
-        this.s = i2;
-        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.f.f(true, 0.0f);
-        invalidate();
+        this.f = df3VarArr;
+        this.h = df3VarArr.length;
+        for (int i2 = 0; i2 < this.h; i2++) {
+            this.f[i2] = g();
+        }
+        km4 km4Var = new km4(this);
+        this.a = km4Var;
+        km4Var.start();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2 = 1.0f;
-        float f3 = this.f.f(false, 1.0f);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() % 15000)) / 15000.0f) * 360.0f;
-        if (getAlpha() > 0.0f) {
-            invalidate();
+    public final void a(long j) {
+        boolean z;
+        synchronized (this.b) {
+            if (this.g != this.e.length && !this.k) {
+                z = false;
+            } else {
+                z = true;
+            }
+            alf.q(z);
+            this.n = j;
         }
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(2.0f));
-        this.n.rewind();
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = Math.min(getWidth(), getHeight()) / 2.0f;
-        for (int i = 0; i < 6; i++) {
-            float f4 = xu2.f(i, 60.0f, 12.5f, currentTimeMillis);
-            this.n.moveTo(width, height);
-            double d = ((f4 - 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
-            double d2 = ((f4 + 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
-            this.n.lineTo(width, height);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        int i2 = 0;
-        while (true) {
-            RadialGradient[] radialGradientArr = this.d;
-            int length = radialGradientArr.length;
-            Matrix matrix = this.e;
-            if (i2 < length) {
-                if (radialGradientArr[i2] == null) {
-                    f = f3;
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        bf3 bf3Var;
+        synchronized (this.b) {
+            ze3 ze3Var = this.j;
+            if (ze3Var == null) {
+                if (this.i == null) {
+                    z = true;
                 } else {
-                    f = f3;
-                    float pow = (float) Math.pow(f2 - Math.abs(i2 - f3), 0.5d);
-                    if (pow > 0.0f) {
-                        matrix.reset();
-                        float f5 = min / 100.0f;
-                        matrix.postScale(f5, f5);
-                        matrix.postTranslate(width, height);
-                        radialGradientArr[i2].setLocalMatrix(matrix);
-                        RadialGradient radialGradient = radialGradientArr[i2];
-                        Paint paint2 = this.a;
-                        paint2.setShader(radialGradient);
-                        float f6 = pow * 255.0f;
-                        paint2.setAlpha((int) (0.3f * f6));
-                        paint.setShader(radialGradientArr[i2]);
-                        paint.setAlpha((int) f6);
-                        canvas.drawPath(this.n, paint2);
-                        canvas.drawPath(this.n, paint);
+                    z = false;
+                }
+                alf.q(z);
+                int i = this.g;
+                if (i == 0) {
+                    bf3Var = null;
+                } else {
+                    bf3[] bf3VarArr = this.e;
+                    int i2 = i - 1;
+                    this.g = i2;
+                    bf3Var = bf3VarArr[i2];
+                }
+                this.i = bf3Var;
+            } else {
+                throw ze3Var;
+            }
+        }
+        return bf3Var;
+    }
+
+    public bf3 f() {
+        return new bf3(1, 0);
+    }
+
+    @Override
+    public final void flush() {
+        synchronized (this.b) {
+            this.k = true;
+            this.m = 0;
+            bf3 bf3Var = this.i;
+            if (bf3Var != null) {
+                n(bf3Var, false);
+                this.i = null;
+            }
+            while (!this.c.isEmpty()) {
+                n((bf3) this.c.removeFirst(), false);
+            }
+            while (!this.d.isEmpty()) {
+                ((df3) this.d.removeFirst()).release();
+            }
+        }
+    }
+
+    public df3 g() {
+        return new SimpleDecoderOutputBuffer(new ay3(this, (byte) 20));
+    }
+
+    public ze3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    public abstract ze3 i(bf3 bf3Var, df3 df3Var, boolean z);
+
+    public final boolean j() {
+        ze3 h;
+        boolean z;
+        synchronized (this.b) {
+            while (!this.l) {
+                if (!this.c.isEmpty() && this.h > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    break;
+                }
+                this.b.wait();
+            }
+            if (this.l) {
+                return false;
+            }
+            bf3 bf3Var = (bf3) this.c.removeFirst();
+            df3[] df3VarArr = this.f;
+            int i = this.h - 1;
+            this.h = i;
+            df3 df3Var = df3VarArr[i];
+            boolean z2 = this.k;
+            this.k = false;
+            if (bf3Var.isEndOfStream()) {
+                df3Var.addFlag(4);
+            } else {
+                df3Var.timeUs = bf3Var.e;
+                if (bf3Var.isFirstSample()) {
+                    df3Var.addFlag(134217728);
+                }
+                if (!l(bf3Var.e)) {
+                    df3Var.shouldBeSkipped = true;
+                }
+                try {
+                    h = i(bf3Var, df3Var, z2);
+                } catch (OutOfMemoryError e) {
+                    h = h(e);
+                } catch (RuntimeException e2) {
+                    h = h(e2);
+                }
+                if (h != null) {
+                    synchronized (this.b) {
+                        this.j = h;
+                    }
+                    return false;
+                }
+            }
+            synchronized (this.b) {
+                if (this.k) {
+                    df3Var.release();
+                } else {
+                    boolean z3 = df3Var.shouldBeSkipped;
+                    int i2 = this.m;
+                    if (z3) {
+                        this.m = i2 + 1;
+                        df3Var.release();
+                    } else {
+                        df3Var.skippedOutputBufferCount = i2;
+                        this.m = 0;
+                        this.d.addLast(df3Var);
+                        i5b i5bVar = this.p;
+                        Executor executor = this.o;
+                        if (i5bVar != null && executor != null) {
+                            executor.execute(i5bVar);
+                        }
                     }
                 }
-                i2++;
-                f3 = f;
-                f2 = 1.0f;
-            } else {
-                matrix.reset();
-                float f7 = min / 100.0f;
-                matrix.postScale(f7, f7);
-                matrix.postTranslate(width, height);
-                RadialGradient radialGradient2 = this.h;
-                radialGradient2.setLocalMatrix(matrix);
-                Paint paint3 = this.c;
-                paint3.setShader(radialGradient2);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint3);
-                canvas.restore();
-                return;
+                n(bf3Var, true);
             }
+            return true;
+        }
+    }
+
+    @Override
+    public final df3 c() {
+        synchronized (this.b) {
+            ze3 ze3Var = this.j;
+            if (ze3Var == null) {
+                if (this.d.isEmpty()) {
+                    return null;
+                }
+                return (df3) this.d.removeFirst();
+            }
+            throw ze3Var;
+        }
+    }
+
+    public final boolean l(long j) {
+        boolean z;
+        synchronized (this.b) {
+            long j2 = this.n;
+            if (j2 != -9223372036854775807L && j < j2) {
+                z = false;
+            } else {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final void e(bf3 bf3Var) {
+        boolean z;
+        synchronized (this.b) {
+            ze3 ze3Var = this.j;
+            if (ze3Var == null) {
+                if (bf3Var == this.i) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                alf.f(z);
+                this.c.addLast(bf3Var);
+                if (!this.c.isEmpty() && this.h > 0) {
+                    this.b.notify();
+                }
+                this.i = null;
+            } else {
+                throw ze3Var;
+            }
+        }
+    }
+
+    public final void n(bf3 bf3Var, boolean z) {
+        bf3Var.clear();
+        int i = this.g;
+        this.g = i + 1;
+        this.e[i] = bf3Var;
+        i5b i5bVar = this.q;
+        Executor executor = this.o;
+        if (z && i5bVar != null && executor != null) {
+            executor.execute(i5bVar);
+        }
+    }
+
+    public final void o(df3 df3Var) {
+        synchronized (this.b) {
+            df3Var.clear();
+            df3[] df3VarArr = this.f;
+            int i = this.h;
+            this.h = i + 1;
+            df3VarArr[i] = df3Var;
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+        }
+    }
+
+    public final void p(final ve3 ve3Var, Executor executor) {
+        synchronized (this.b) {
+            this.o = executor;
+            this.p = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    ve3 ve3Var2 = ve3Var;
+                    switch (b) {
+                        case 0:
+                            ve3Var2.a();
+                            return;
+                        default:
+                            ve3Var2.c();
+                            return;
+                    }
+                }
+            };
+            this.q = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    ve3 ve3Var2 = ve3Var;
+                    switch (b) {
+                        case 0:
+                            ve3Var2.a();
+                            return;
+                        default:
+                            ve3Var2.c();
+                            return;
+                    }
+                }
+            };
+        }
+    }
+
+    public final void q(int i) {
+        boolean z;
+        int i2 = this.g;
+        bf3[] bf3VarArr = this.e;
+        if (i2 == bf3VarArr.length) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.q(z);
+        for (bf3 bf3Var : bf3VarArr) {
+            bf3Var.b(i);
+        }
+    }
+
+    @Override
+    public void release() {
+        synchronized (this.b) {
+            this.l = true;
+            this.b.notify();
+        }
+        try {
+            this.a.join();
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
         }
     }
 }

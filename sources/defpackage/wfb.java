@@ -1,28 +1,41 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class wfb implements aqc, bqc {
-    public final StickersActivity a;
+import android.content.DialogInterface;
+public final class wfb implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final dyc b;
+    public final boolean[] c;
 
-    @Override
-    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (ykcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.s0((lfb) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public wfb(byte b, dyc dycVar, boolean[] zArr) {
+        this.a = b;
+        this.b = dycVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.l0((ykc) obj, (View) obj2);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    dycVar.a(0L, Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    dycVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    dycVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+        }
     }
 }

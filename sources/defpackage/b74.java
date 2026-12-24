@@ -1,53 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class b74 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final e74 b;
+import org.telegram.tgnet.TLRPC;
+public final class b74 extends zq {
+    public final p94 c;
 
-    public b74(e74 e74Var, byte b) {
-        this.a = b;
-        this.b = e74Var;
+    public b74(p94 p94Var) {
+        this.c = p94Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        e74 e74Var = this.b;
-        switch (b) {
-            case 0:
-                if (animator == e74Var.c0) {
-                    e74Var.c0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (animator == e74Var.d0) {
-                    e74Var.d0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (animator == e74Var.R) {
-                    e74Var.R = null;
-                    e74Var.Q = 0.0f;
-                    return;
-                }
-                return;
-            case 3:
-                if (animator == e74Var.S) {
-                    e74Var.S = null;
-                    return;
-                }
-                return;
-            default:
-                if (!e74Var.n0) {
-                    bm.F2(e74Var.J);
-                    e74Var.J = null;
-                    return;
-                }
-                return;
+    public final int i(int i) {
+        p94 p94Var = this.c;
+        k94 k94Var = p94Var.D0;
+        zo9 adapter = p94Var.H0.getAdapter();
+        h94 h94Var = p94Var.C0;
+        if (adapter == h94Var) {
+            if (i == 0) {
+                return h94Var.d;
+            }
+            if (i == h94Var.s || (h94Var.h.get(i) != null && !(h94Var.h.get(i) instanceof TLRPC.Document))) {
+                return h94Var.d;
+            }
+            return 1;
+        } else if (i != k94Var.y && (k94Var.r.get(i) == null || (k94Var.r.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        } else {
+            return h94Var.d;
         }
     }
 }

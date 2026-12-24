@@ -1,17 +1,8 @@
 package defpackage;
-public final class m9e implements m08 {
-    public static final m9e a = new Object();
+public abstract class m9e {
+    public static final int a = 0;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        m9e.class.getClassLoader();
     }
 }

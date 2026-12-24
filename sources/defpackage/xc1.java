@@ -1,30 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.ImageView;
-public final class xc1 extends ImageView {
-    public final float a;
-    public final b61 b;
+import java.io.Serializable;
+public final class xc1 {
+    public Serializable a;
+    public zc1 b;
+    public ev9 c;
+    public boolean d;
 
-    public xc1(Context context) {
-        super(context);
-        this.b = new b61(this);
-        this.a = 0.2f;
+    public final void a() {
+        this.d = true;
+        zc1 zc1Var = this.b;
+        if (zc1Var != null && zc1Var.b.k(null)) {
+            this.a = null;
+            this.b = null;
+            this.c = null;
+        }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float a = this.b.a(this.a);
-        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.b.c(z);
+    public final void finalize() {
+        ev9 ev9Var;
+        zc1 zc1Var = this.b;
+        if (zc1Var != null) {
+            yc1 yc1Var = zc1Var.b;
+            if (!yc1Var.isDone()) {
+                yc1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
+        }
+        if (!this.d && (ev9Var = this.c) != null) {
+            ev9Var.k(null);
+        }
     }
 }

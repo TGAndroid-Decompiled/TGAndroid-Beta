@@ -1,16 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-public final class iwc extends dc6 {
-    public final wh2 r;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
+public final class iwc implements Runnable {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public iwc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public iwc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.xi9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iwc.g(android.view.View, xi9):void");
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                return;
+            case 1:
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    return;
+                }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                return;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                return;
+        }
     }
 }

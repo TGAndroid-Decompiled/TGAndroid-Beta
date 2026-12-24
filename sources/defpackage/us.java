@@ -1,17 +1,15 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import org.telegram.messenger.a;
-public final class us extends ConnectivityManager.NetworkCallback {
-    @Override
-    public final void onAvailable(Network network) {
-        a.r = -1;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.TextView;
+public abstract class us {
+    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, TextView textView, TextPaint textPaint) {
+        return new StaticLayout(charSequence, textPaint, i, alignment, textView.getLineSpacingMultiplier(), textView.getLineSpacingExtra(), textView.getIncludeFontPadding());
     }
 
-    @Override
-    public final void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
-        a.r = -1;
+    public static int b(TextView textView) {
+        return textView.getMaxLines();
     }
 }

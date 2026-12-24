@@ -1,384 +1,383 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public class anc extends View {
-    public final TextPaint E;
-    public tx9 F;
-    public ValueAnimator G;
-    public float H;
-    public boolean I;
-    public int J;
-    public int K;
-    public int L;
-    public CharSequence M;
-    public int N;
-    public short O;
-    public a73 P;
-    public float Q;
-    public int R;
-    public boolean S;
-    public StaticLayout T;
-    public StaticLayout U;
-    public StaticLayout V;
-    public float W;
-    public int a;
-    public float a0;
-    public String b;
-    public float b0;
-    public int c;
-    public float c0;
-    public final TextPaint d;
-    public final Paint e;
-    public final RectF f;
-    public int h;
-    public int n;
-    public Drawable r;
-    public StaticLayout s;
-    public Drawable w;
-    public StaticLayout x;
-    public int y;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+public class anc {
+    public static final anc J = new anc(new zmc());
+    public static final String K;
+    public static final String L;
+    public static final String M;
+    public static final String N;
+    public static final String O;
+    public static final String P;
+    public static final String Q;
+    public static final String R;
+    public static final String S;
+    public static final String T;
+    public static final String U;
+    public static final String V;
+    public static final String W;
+    public static final String X;
+    public static final String Y;
+    public static final String Z;
+    public static final String a0;
+    public static final String b0;
+    public static final String c0;
+    public static final String d0;
+    public static final String e0;
+    public static final String f0;
+    public static final String g0;
+    public static final String h0;
+    public static final String i0;
+    public static final String j0;
+    public static final String k0;
+    public static final String l0;
+    public static final String m0;
+    public static final String n0;
+    public static final String o0;
+    public static final String p0;
+    public static final String q0;
+    public static final String r0;
+    public static final String s0;
+    public static final String t0;
+    public static final String u0;
+    public static final String v0;
+    public final int A;
+    public final boolean B;
+    public final int C;
+    public final boolean D;
+    public final boolean E;
+    public final boolean F;
+    public final boolean G;
+    public final f16 H;
+    public final n16 I;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final boolean k;
+    public final boolean l;
+    public final zq9 m;
+    public final zq9 n;
+    public final zq9 o;
+    public final int p;
+    public final zq9 q;
+    public final zq9 r;
+    public final int s;
+    public final int t;
+    public final int u;
+    public final zq9 v;
+    public final ymc w;
+    public final boolean x;
+    public final zq9 y;
+    public final zq9 z;
 
-    public anc(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        this.e = new Paint(1);
-        this.f = new RectF();
-        TextPaint textPaint2 = new TextPaint(1);
-        this.E = textPaint2;
-        this.H = 1.0f;
-        this.N = p0c.mf;
-        this.O = (short) 150;
-        this.Q = 18.0f;
-        this.R = -1;
-        this.b0 = 1.0f;
-        this.c0 = 1.0f;
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setTypeface(bm.o());
-        nu9.p(textPaint2, bm.M(15.0f));
+    static {
+        String str = ayc.a;
+        K = "1";
+        L = "2";
+        M = "3";
+        N = "4";
+        O = "5";
+        P = "6";
+        Q = "7";
+        R = "8";
+        S = "9";
+        T = "a";
+        U = "b";
+        V = "c";
+        W = "d";
+        X = "e";
+        Y = "f";
+        Z = "g";
+        a0 = "h";
+        b0 = "i";
+        c0 = "j";
+        d0 = "k";
+        e0 = "l";
+        f0 = "m";
+        g0 = "n";
+        h0 = "o";
+        i0 = "p";
+        j0 = "q";
+        k0 = "r";
+        l0 = "s";
+        m0 = "t";
+        n0 = "u";
+        o0 = "v";
+        p0 = "w";
+        q0 = "x";
+        r0 = "y";
+        s0 = "z";
+        t0 = "10";
+        u0 = "11";
+        v0 = "12";
     }
 
-    public final void a(java.lang.CharSequence r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.anc.a(java.lang.CharSequence, boolean):void");
+    public anc(zmc zmcVar) {
+        this.a = zmcVar.a;
+        this.b = zmcVar.b;
+        this.c = zmcVar.c;
+        this.d = zmcVar.d;
+        this.e = zmcVar.e;
+        this.f = zmcVar.f;
+        this.g = zmcVar.g;
+        this.h = zmcVar.h;
+        this.i = zmcVar.i;
+        this.j = zmcVar.j;
+        this.k = zmcVar.k;
+        this.l = zmcVar.l;
+        this.m = zmcVar.m;
+        this.n = zmcVar.n;
+        this.o = zmcVar.o;
+        this.p = zmcVar.p;
+        this.q = zmcVar.q;
+        this.s = zmcVar.s;
+        this.t = zmcVar.t;
+        this.r = zmcVar.r;
+        this.u = zmcVar.u;
+        this.v = zmcVar.v;
+        this.w = zmcVar.w;
+        this.x = zmcVar.x;
+        this.y = zmcVar.y;
+        this.A = zmcVar.z;
+        this.B = zmcVar.A;
+        this.z = zmcVar.B;
+        this.C = zmcVar.C;
+        this.D = zmcVar.D;
+        this.E = zmcVar.E;
+        this.F = zmcVar.F;
+        this.G = zmcVar.G;
+        this.H = f16.b(zmcVar.H);
+        this.I = n16.q(zmcVar.I);
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        tx9 tx9Var = this.F;
-        if (tx9Var != null) {
-            tx9Var.setState(getDrawableState());
-        }
-    }
-
-    public k0c getResourceProvider() {
-        return null;
-    }
-
-    public float getTopOffset() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        tx9 tx9Var = this.F;
-        if (tx9Var != null) {
-            tx9Var.jumpToCurrentState();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        int i3;
-        float f3;
-        float f4;
-        float w;
-        int i4;
-        float f5;
-        float w2;
-        float f6;
-        int i5;
-        StaticLayout staticLayout = this.s;
-        if (isEnabled()) {
-            i = this.N;
+    public static anc b(Bundle bundle) {
+        boolean z;
+        ymc ymcVar;
+        zq9 b;
+        ?? obj = new Object();
+        anc ancVar = J;
+        obj.a = bundle.getInt(P, ancVar.a);
+        obj.b = bundle.getInt(Q, ancVar.b);
+        obj.c = bundle.getInt(R, ancVar.c);
+        obj.d = bundle.getInt(S, ancVar.d);
+        obj.e = bundle.getInt(T, ancVar.e);
+        obj.f = bundle.getInt(U, ancVar.f);
+        obj.g = bundle.getInt(V, ancVar.g);
+        obj.h = bundle.getInt(W, ancVar.h);
+        obj.i = bundle.getInt(X, ancVar.i);
+        int i = bundle.getInt(Y, ancVar.j);
+        obj.j = i;
+        boolean z2 = true;
+        if (obj.i == Integer.MAX_VALUE && i == Integer.MAX_VALUE && bundle.getBoolean(q0, ancVar.k)) {
+            z = true;
         } else {
-            i = p0c.s6;
+            z = false;
         }
-        int u0 = p0c.u0(i, getResourceProvider());
-        int i6 = this.J;
-        TextPaint textPaint = this.E;
-        if (i6 != u0) {
-            this.J = u0;
-            textPaint.setColor(u0);
+        obj.k = z;
+        obj.l = bundle.getBoolean(Z, ancVar.l);
+        String[] stringArray = bundle.getStringArray(a0);
+        String[] strArr = new String[0];
+        if (stringArray == null) {
+            stringArray = strArr;
         }
-        int u02 = p0c.u0(p0c.De, getResourceProvider());
-        int i7 = this.K;
-        TextPaint textPaint2 = this.d;
-        if (i7 != u02) {
-            this.K = u02;
-            textPaint2.setColor(u02);
+        obj.m = b16.r(stringArray);
+        String[] stringArray2 = bundle.getStringArray(t0);
+        String[] strArr2 = new String[0];
+        if (stringArray2 == null) {
+            stringArray2 = strArr2;
         }
-        int u03 = p0c.u0(p0c.eg, getResourceProvider());
-        int i8 = this.L;
-        Paint paint = this.e;
-        if (i8 != u03) {
-            this.L = u03;
-            paint.setColor(u03);
+        obj.n = b16.r(stringArray2);
+        String[] stringArray3 = bundle.getStringArray(p0);
+        String[] strArr3 = new String[0];
+        if (stringArray3 == null) {
+            stringArray3 = strArr3;
         }
-        if (getParent() != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredWidth2 = (getMeasuredWidth() - measuredWidth) / 2;
-            if (this.n != p0c.u0(this.N, getResourceProvider()) || this.F == null) {
-                int M = bm.M(60.0f);
-                int u04 = p0c.u0(this.N, getResourceProvider());
-                this.n = u04;
-                tx9 g0 = p0c.g0(M, 0, fp2.p(u04, 26));
-                this.F = g0;
-                g0.setCallback(this);
-            }
-            if (getLeft() + measuredWidth2 <= 0) {
-                i5 = measuredWidth2 - bm.M(20.0f);
-            } else {
-                i5 = measuredWidth2;
-            }
-            int i9 = measuredWidth2 + measuredWidth;
-            if (i9 > ((View) getParent()).getMeasuredWidth()) {
-                i9 += bm.M(20.0f);
-            }
-            int i10 = measuredWidth / 2;
-            this.F.setBounds(i5, (getMeasuredHeight() / 2) - i10, i9, (getMeasuredHeight() / 2) + i10);
-            this.F.draw(canvas);
+        obj.o = b16.r(stringArray3);
+        obj.p = bundle.getInt(i0, ancVar.p);
+        String[] stringArray4 = bundle.getStringArray(K);
+        String[] strArr4 = new String[0];
+        if (stringArray4 == null) {
+            stringArray4 = strArr4;
         }
-        if (this.s != null) {
-            canvas.save();
-            if (this.H != 1.0f) {
-                if (this.T != null) {
-                    int alpha = textPaint.getAlpha();
-                    float V1 = bm.V1(this.a0, this.y, this.H);
-                    float measuredWidth3 = ((getMeasuredWidth() - V1) / 2.0f) - (this.h / 2.0f);
-                    f = 2.0f;
-                    float topOffset = getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2.0f);
-                    float M2 = bm.M(this.Q);
-                    f2 = 6.0f;
-                    if (this.I) {
-                        f6 = 1.0f;
-                    } else {
-                        f6 = -1.0f;
-                    }
-                    float f7 = M2 * f6;
-                    canvas.save();
-                    canvas.translate(measuredWidth3, topOffset);
-                    this.T.draw(canvas);
-                    canvas.clipRect(this.W - bm.M(1.0f), -bm.M(3.0f), V1 + bm.M(4.0f), bm.M(3.0f) + this.s.getHeight());
-                    canvas.save();
-                    canvas.translate(this.W, (-f7) * this.H);
-                    float f8 = alpha;
-                    textPaint.setAlpha((int) ((1.0f - this.H) * f8));
-                    this.U.draw(canvas);
-                    canvas.restore();
-                    canvas.translate(this.W, (1.0f - this.H) * f7);
-                    textPaint.setAlpha((int) (f8 * this.H));
-                    this.V.draw(canvas);
-                    textPaint.setAlpha(alpha);
-                    canvas.restore();
-                } else {
-                    f = 2.0f;
-                    f2 = 6.0f;
-                    if (this.x != null) {
-                        int alpha2 = textPaint.getAlpha();
-                        canvas.save();
-                        canvas.translate(((getMeasuredWidth() - this.x.getWidth()) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-                        Drawable drawable = this.w;
-                        if (drawable != null) {
-                            i3 = bm.M(3.0f) + (drawable.getIntrinsicWidth() / 2);
-                        } else {
-                            i3 = 0;
-                        }
-                        float f9 = i3;
-                        if (this.I) {
-                            f3 = -1.0f;
-                        } else {
-                            f3 = 1.0f;
-                        }
-                        canvas.translate(f9, f3 * bm.M(this.Q) * this.H);
-                        Drawable drawable2 = this.w;
-                        if (drawable2 != null) {
-                            f4 = 3.0f;
-                            drawable2.setBounds((-drawable2.getIntrinsicWidth()) - bm.M(6.0f), bm.M(1.0f) + ((this.s.getHeight() - this.w.getIntrinsicHeight()) / 2), -bm.M(6.0f), bm.M(1.0f) + ((this.w.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                            Drawable drawable3 = this.w;
-                            float f10 = alpha2;
-                            float f11 = this.b0;
-                            if (f11 >= 1.0f) {
-                                w2 = 1.0f - this.H;
-                            } else {
-                                w2 = xr1.w(this.c0, f11, 1.0f, 0.0f);
-                            }
-                            drawable3.setAlpha((int) (w2 * f10));
-                            this.w.draw(canvas);
-                        } else {
-                            f4 = 3.0f;
-                        }
-                        if (this.R != -1 && isEnabled()) {
-                            textPaint.setColor(p0c.u0(this.R, getResourceProvider()));
-                        }
-                        float f12 = alpha2;
-                        float f13 = this.b0;
-                        if (f13 >= 1.0f) {
-                            w = 1.0f - this.H;
-                        } else {
-                            w = xr1.w(this.c0, f13, 1.0f, 0.0f);
-                        }
-                        textPaint.setAlpha((int) (w * f12));
-                        this.x.draw(canvas);
-                        if (this.R != -1) {
-                            textPaint.setColor(this.J);
-                        }
-                        canvas.restore();
-                        canvas.save();
-                        canvas.translate(((getMeasuredWidth() - this.y) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-                        Drawable drawable4 = this.r;
-                        if (drawable4 != null) {
-                            i4 = bm.M(f4) + (drawable4.getIntrinsicWidth() / 2);
-                        } else {
-                            i4 = 0;
-                        }
-                        float f14 = i4;
-                        if (this.I) {
-                            f5 = 1.0f;
-                        } else {
-                            f5 = -1.0f;
-                        }
-                        canvas.translate(f14, (1.0f - this.H) * f5 * bm.M(this.Q));
-                        Drawable drawable5 = this.r;
-                        if (drawable5 != null) {
-                            drawable5.setBounds((-drawable5.getIntrinsicWidth()) - bm.M(6.0f), bm.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -bm.M(6.0f), bm.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                            this.r.setAlpha((int) (this.H * f12));
-                            this.r.draw(canvas);
-                        }
-                        textPaint.setAlpha((int) (f12 * this.H));
-                        this.s.draw(canvas);
-                        canvas.restore();
-                        textPaint.setAlpha(alpha2);
-                    }
-                }
-                canvas.restore();
-            } else {
-                f = 2.0f;
-                f2 = 6.0f;
-            }
-            this.R = -1;
-            int measuredWidth4 = ((getMeasuredWidth() - this.y) / 2) - (this.h / 2);
-            Drawable drawable6 = this.r;
-            if (drawable6 != null) {
-                i2 = bm.M(3.0f) + (drawable6.getIntrinsicWidth() / 2);
-            } else {
-                i2 = 0;
-            }
-            canvas.translate(measuredWidth4 + i2, getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-            Drawable drawable7 = this.r;
-            if (drawable7 != null) {
-                drawable7.setBounds((-drawable7.getIntrinsicWidth()) - bm.M(f2), bm.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -bm.M(f2), bm.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                this.r.setAlpha(255);
-                this.r.draw(canvas);
-            }
-            this.s.draw(canvas);
-            canvas.restore();
+        obj.q = zmc.e(stringArray4);
+        String[] stringArray5 = bundle.getStringArray(u0);
+        String[] strArr5 = new String[0];
+        if (stringArray5 == null) {
+            stringArray5 = strArr5;
+        }
+        obj.r = b16.r(stringArray5);
+        obj.s = bundle.getInt(L, ancVar.s);
+        obj.t = bundle.getInt(b0, ancVar.t);
+        obj.u = bundle.getInt(c0, ancVar.u);
+        String[] stringArray6 = bundle.getStringArray(d0);
+        String[] strArr6 = new String[0];
+        if (stringArray6 == null) {
+            stringArray6 = strArr6;
+        }
+        obj.v = b16.r(stringArray6);
+        Bundle bundle2 = bundle.getBundle(n0);
+        if (bundle2 != null) {
+            a32 a32Var = new a32();
+            String str = ymc.e;
+            ymc ymcVar2 = ymc.d;
+            a32Var.a = bundle2.getInt(str, ymcVar2.a);
+            a32Var.b = bundle2.getBoolean(ymc.f, ymcVar2.b);
+            a32Var.c = bundle2.getBoolean(ymc.g, ymcVar2.c);
+            ymcVar = new ymc(a32Var);
         } else {
-            f = 2.0f;
-            f2 = 6.0f;
+            a32 a32Var2 = new a32();
+            ymc ymcVar3 = ymc.d;
+            a32Var2.a = bundle.getInt(k0, ymcVar3.a);
+            a32Var2.b = bundle.getBoolean(l0, ymcVar3.b);
+            a32Var2.c = bundle.getBoolean(m0, ymcVar3.c);
+            ymcVar = new ymc(a32Var2);
         }
-        if (this.b != null && staticLayout != null) {
-            int ceil = (int) Math.ceil(staticLayout.getLineWidth(0));
-            int M3 = bm.M(f2) + ((((getMeasuredWidth() - ceil) / 2) + ceil) - (this.h / 2));
-            float M4 = bm.M(10.0f) + (getMeasuredHeight() / 2);
-            RectF rectF = this.f;
-            rectF.set(M3, (getMeasuredHeight() / 2) - bm.M(10.0f), M3 + this.h, M4);
-            canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
-            canvas.drawText(this.b, rectF.centerX() - (this.c / f), rectF.top + bm.M(14.5f), textPaint2);
+        obj.w = ymcVar;
+        obj.x = bundle.getBoolean(s0, ancVar.x);
+        String[] stringArray7 = bundle.getStringArray(M);
+        String[] strArr7 = new String[0];
+        if (stringArray7 == null) {
+            stringArray7 = strArr7;
         }
+        obj.y = zmc.e(stringArray7);
+        obj.z = bundle.getInt(N, ancVar.A);
+        obj.A = (obj.y.isEmpty() && obj.z == 0 && bundle.getBoolean(r0, ancVar.B)) ? false : false;
+        obj.C = bundle.getInt(j0, ancVar.C);
+        String[] stringArray8 = bundle.getStringArray(v0);
+        String[] strArr8 = new String[0];
+        if (stringArray8 == null) {
+            stringArray8 = strArr8;
+        }
+        obj.B = b16.r(stringArray8);
+        obj.D = bundle.getBoolean(O, ancVar.D);
+        obj.E = bundle.getBoolean(o0, ancVar.E);
+        obj.F = bundle.getBoolean(e0, ancVar.F);
+        obj.G = bundle.getBoolean(f0, ancVar.G);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList(g0);
+        if (parcelableArrayList == null) {
+            b = zq9.e;
+        } else {
+            b = e61.b(new p61((byte) 19), parcelableArrayList);
+        }
+        obj.H = new HashMap();
+        for (int i2 = 0; i2 < b.d; i2++) {
+            xmc xmcVar = (xmc) b.get(i2);
+            obj.H.put(xmcVar.a, xmcVar);
+        }
+        int[] intArray = bundle.getIntArray(h0);
+        int[] iArr = new int[0];
+        if (intArray == null) {
+            intArray = iArr;
+        }
+        obj.I = new HashSet();
+        for (int i3 : intArray) {
+            obj.I.add(Integer.valueOf(i3));
+        }
+        return new anc(obj);
     }
 
-    public void setCounter(int i) {
-        if (this.a != i) {
-            this.a = i;
-            if (i == 0) {
-                this.b = null;
-                this.h = 0;
-            } else {
-                String p0 = bm.p0(i, 0);
-                this.b = p0;
-                this.c = (int) Math.ceil(this.d.measureText(p0));
-                int max = Math.max(bm.M(20.0f), bm.M(12.0f) + this.c);
-                if (this.h != max) {
-                    this.h = max;
+    public zmc a() {
+        ?? obj = new Object();
+        obj.d(this);
+        return obj;
+    }
+
+    public Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(P, this.a);
+        bundle.putInt(Q, this.b);
+        bundle.putInt(R, this.c);
+        bundle.putInt(S, this.d);
+        bundle.putInt(T, this.e);
+        bundle.putInt(U, this.f);
+        bundle.putInt(V, this.g);
+        bundle.putInt(W, this.h);
+        bundle.putInt(X, this.i);
+        bundle.putInt(Y, this.j);
+        bundle.putBoolean(q0, this.k);
+        bundle.putBoolean(Z, this.l);
+        zq9 zq9Var = this.m;
+        bundle.putStringArray(a0, (String[]) zq9Var.toArray(new String[0]));
+        bundle.putStringArray(p0, (String[]) this.o.toArray(new String[0]));
+        bundle.putStringArray(t0, (String[]) this.n.toArray(new String[0]));
+        bundle.putInt(i0, this.p);
+        bundle.putStringArray(K, (String[]) this.q.toArray(new String[0]));
+        bundle.putInt(L, this.s);
+        bundle.putInt(b0, this.t);
+        bundle.putInt(c0, this.u);
+        bundle.putStringArray(u0, (String[]) this.r.toArray(new String[0]));
+        bundle.putStringArray(d0, (String[]) this.v.toArray(new String[0]));
+        bundle.putBoolean(s0, this.x);
+        bundle.putStringArray(M, (String[]) this.y.toArray(new String[0]));
+        bundle.putInt(N, this.A);
+        bundle.putBoolean(r0, this.B);
+        bundle.putStringArray(v0, (String[]) this.z.toArray(new String[0]));
+        bundle.putInt(j0, this.C);
+        bundle.putBoolean(O, this.D);
+        ymc ymcVar = this.w;
+        bundle.putInt(k0, ymcVar.a);
+        boolean z = ymcVar.b;
+        bundle.putBoolean(l0, z);
+        boolean z2 = ymcVar.c;
+        bundle.putBoolean(m0, z2);
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(ymc.e, ymcVar.a);
+        bundle2.putBoolean(ymc.f, z);
+        bundle2.putBoolean(ymc.g, z2);
+        bundle.putBundle(n0, bundle2);
+        bundle.putBoolean(o0, this.E);
+        bundle.putBoolean(e0, this.F);
+        bundle.putBoolean(f0, this.G);
+        w06<xmc> values = this.H.values();
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(values.size());
+        for (xmc xmcVar : values) {
+            xmcVar.getClass();
+            Bundle bundle3 = new Bundle();
+            bundle3.putBundle(xmc.c, xmcVar.a.c());
+            bundle3.putIntArray(xmc.d, oef.f(xmcVar.b));
+            arrayList.add(bundle3);
+        }
+        bundle.putParcelableArrayList(g0, arrayList);
+        bundle.putIntArray(h0, oef.f(this.I));
+        return bundle;
+    }
+
+    public boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && getClass() == obj.getClass()) {
+                anc ancVar = (anc) obj;
+                if (this.a == ancVar.a && this.b == ancVar.b && this.c == ancVar.c && this.d == ancVar.d && this.e == ancVar.e && this.f == ancVar.f && this.g == ancVar.g && this.h == ancVar.h && this.l == ancVar.l && this.i == ancVar.i && this.j == ancVar.j && this.k == ancVar.k && this.m.equals(ancVar.m) && this.n.equals(ancVar.n) && this.o.equals(ancVar.o) && this.p == ancVar.p && this.q.equals(ancVar.q) && this.s == ancVar.s && this.t == ancVar.t && this.r.equals(ancVar.r) && this.u == ancVar.u && this.v.equals(ancVar.v) && this.w.equals(ancVar.w) && this.x == ancVar.x && this.z.equals(ancVar.z) && this.y.equals(ancVar.y) && this.A == ancVar.A && this.B == ancVar.B && this.C == ancVar.C && this.D == ancVar.D && this.E == ancVar.E && this.F == ancVar.F && this.G == ancVar.G && khf.b(this.H, ancVar.H) && this.I.equals(ancVar.I)) {
+                    return true;
                 }
-            }
-            invalidate();
-        }
-    }
-
-    public void setReplaceOutEnd(float f) {
-        this.b0 = f;
-    }
-
-    public void setRollChangedWords(boolean z) {
-        this.S = z;
-    }
-
-    public void setText(CharSequence charSequence) {
-        Typeface o = bm.o();
-        TextPaint textPaint = this.E;
-        textPaint.setTypeface(o);
-        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
-        this.r = null;
-        this.s = new StaticLayout(charSequence, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        setContentDescription(charSequence);
-        invalidate();
-    }
-
-    public void setTextColorKey(int i) {
-        ValueAnimator valueAnimator;
-        if (this.N != i && (valueAnimator = this.G) != null && valueAnimator.isRunning() && this.x != null) {
-            this.R = this.N;
-        }
-        this.N = i;
-        invalidate();
-    }
-
-    public void setTextInfo(CharSequence charSequence) {
-        TextPaint textPaint = this.E;
-        textPaint.setTypeface(null);
-        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
-        this.r = null;
-        this.s = new StaticLayout(charSequence, textPaint, this.y + 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        setContentDescription(charSequence);
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        tx9 tx9Var = this.F;
-        if (tx9Var != null) {
-            if (tx9Var != drawable && !super.verifyDrawable(drawable)) {
                 return false;
             }
-            return true;
+            return false;
         }
-        return super.verifyDrawable(drawable);
+        return true;
+    }
+
+    public int hashCode() {
+        int hashCode = this.m.hashCode();
+        int hashCode2 = this.n.hashCode();
+        int hashCode3 = this.o.hashCode();
+        int hashCode4 = this.q.hashCode();
+        int hashCode5 = this.r.hashCode();
+        int hashCode6 = this.v.hashCode();
+        int hashCode7 = this.w.hashCode();
+        int hashCode8 = this.y.hashCode();
+        int hashCode9 = this.z.hashCode();
+        int hashCode10 = this.H.hashCode();
+        return this.I.hashCode() + ((hashCode10 + ((((((((((((hashCode9 + ((((((hashCode8 + ((((hashCode7 + ((hashCode6 + ((((hashCode5 + ((((((hashCode4 + ((((hashCode3 + ((hashCode2 + ((hashCode + ((((((((((((((((((((((((this.a + 31) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + (this.l ? 1 : 0)) * 31) + this.i) * 31) + this.j) * 31) + (this.k ? 1 : 0)) * 31)) * 31)) * 31)) * 31) + this.p) * 31)) * 31) + this.s) * 31) + this.t) * 31)) * 31) + this.u) * 31)) * 31)) * 31) + (this.x ? 1 : 0)) * 31)) * 31) + this.A) * 31) + (this.B ? 1 : 0)) * 31)) * 31) + this.C) * 31) + (this.D ? 1 : 0)) * 31) + (this.E ? 1 : 0)) * 31) + (this.F ? 1 : 0)) * 31) + (this.G ? 1 : 0)) * 31)) * 31);
     }
 }

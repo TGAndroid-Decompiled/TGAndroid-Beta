@@ -1,72 +1,17 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
-public final class oo2 extends EditTextBoldCursor {
-    public final byte N1;
-    public final int O1;
-    public final p P1;
-
-    public oo2(p pVar, Context context, int i, byte b) {
-        super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
-    }
+public final class oo2 extends lw6 {
+    public final byte g;
+    public String h;
 
     @Override
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = bm.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
+    public final void a(lee leeVar) {
+        switch (this.g) {
             case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        bm.I3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
+                leeVar.c(this);
+                return;
             default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (!isFocused()) {
-                    requestFocus();
-                    return false;
-                }
-                bm.I3(this);
-                return super.onTouchEvent(motionEvent);
+                leeVar.q(this);
+                return;
         }
     }
 }

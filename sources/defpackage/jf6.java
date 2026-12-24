@@ -1,129 +1,99 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 public final class jf6 {
-    public final Thread a;
-    public final ktb b;
-    public final hf6 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+    public final byte a = 0;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    public jf6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, itb itbVar, hf6 hf6Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = hf6Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper != null && itbVar != null && hf6Var != null) {
-            this.b = itbVar.a(looper, new tr3(this, (byte) 1));
-        } else {
-            this.b = null;
-        }
-        this.i = z;
+    public jf6(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
                 return;
-            }
-            this.d.add(new if6(obj));
+            default:
+                b(false);
+                this.c = true;
+                return;
         }
     }
 
-    public final void b() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            vaf.p(z);
-        }
-        ArrayDeque arrayDeque = this.f;
-        if (!arrayDeque.isEmpty()) {
-            if (this.c != null) {
-                ktb ktbVar = this.b;
-                ktbVar.getClass();
-                Handler handler = ktbVar.a;
-                if (!handler.hasMessages(1)) {
-                    jtb a = ktbVar.a(1);
-                    Message message = a.a;
-                    message.getClass();
-                    handler.sendMessageAtFrontOfQueue(message);
-                    a.a();
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.J1;
+                        int i4 = launchActivity.I1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.I1 = i5;
+                        if6 if6Var = launchActivity.y0;
+                        if (if6Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
+                            }
+                            if6Var.setVisibility(i2);
+                        }
+                        launchActivity.getWindow();
+                        return;
+                    }
+                    return;
                 }
-            }
-            ArrayDeque arrayDeque2 = this.e;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque2.addAll(arrayDeque);
-            arrayDeque.clear();
-            if (isEmpty) {
-                while (!arrayDeque2.isEmpty()) {
-                    ((Runnable) arrayDeque2.peekFirst()).run();
-                    arrayDeque2.removeFirst();
+                return;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    xyc xycVar = (xyc) obj;
+                    if (z) {
+                        i = xycVar.b + 1;
+                        xycVar.b = i;
+                    } else {
+                        i = xycVar.b - 1;
+                        xycVar.b = i;
+                    }
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (xycVar.a != z2) {
+                        xycVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((red) xycVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
+                            }
+                            decorView.setVisibility(i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
         }
     }
 
-    public final void c(int i, gf6 gf6Var) {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            vaf.p(z);
-        }
-        this.f.add(new ga5(new CopyOnWriteArraySet(this.d), i, gf6Var, (byte) 6));
-    }
-
-    public final void d() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            vaf.p(z);
-        }
-        synchronized (this.g) {
-            this.h = true;
-        }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            if6 if6Var = (if6) it.next();
-            hf6 hf6Var = this.c;
-            if6Var.d = true;
-            if (hf6Var != null && if6Var.c) {
-                if6Var.c = false;
-                hf6Var.c(if6Var.a, if6Var.b.f());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, gf6 gf6Var) {
-        c(i, gf6Var);
-        b();
-    }
-
-    public jf6(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+    public jf6(xyc xycVar) {
+        this.d = xycVar;
     }
 }

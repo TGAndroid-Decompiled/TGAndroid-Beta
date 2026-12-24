@@ -1,20 +1,26 @@
 package defpackage;
+public final class n19 implements Runnable {
+    public final byte a;
+    public final q19 b;
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class n19 extends dxa {
-    public final ProfileActivity Q0;
-
-    public n19(ProfileActivity profileActivity, Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.Q0 = profileActivity;
+    public n19(q19 q19Var, byte b) {
+        this.a = b;
+        this.b = q19Var;
     }
 
     @Override
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        super.y(i, f, f2, ob4Var);
-        RectF rectF = ProfileActivity.g7;
-        this.Q0.f4();
+    public final void run() {
+        byte b = this.a;
+        q19 q19Var = this.b;
+        switch (b) {
+            case 0:
+                q19Var.invalidate();
+                return;
+            default:
+                yj9 yj9Var = q19Var.L;
+                yj9Var.getAnimatedDrawable().J(0, true, false);
+                yj9Var.d();
+                return;
+        }
     }
 }

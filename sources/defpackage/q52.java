@@ -1,71 +1,52 @@
 package defpackage;
-
-import android.location.Location;
-import android.view.View;
-public final class q52 implements Runnable {
+public final class q52 implements lz3 {
     public final byte a;
-    public final c62 b;
+    public final float b;
+    public final Object c;
 
-    public q52(c62 c62Var, byte b) {
+    public q52(Object obj, float f, byte b) {
         this.a = b;
-        this.b = c62Var;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void run() {
-        Location location;
+    public final void a(g9b g9bVar, boolean z, float f, float f2) {
         byte b = this.a;
-        c62 c62Var = this.b;
+        float f3 = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-            case 3:
-                c62Var.d0();
+                t52 t52Var = (t52) obj;
+                t52Var.w = null;
+                if (!z) {
+                    t52Var.f = f3;
+                    t52Var.c();
+                    return;
+                }
+                t52Var.h = f3;
                 return;
             case 1:
-                c62Var.r0();
-                return;
-            case 2:
-                double[] dArr = c62Var.d.z4;
-                c62Var.w0(dArr[0], dArr[1]);
-                return;
-            case 4:
-                c62Var.getClass();
-                bm.g3(new q52(c62Var, (byte) 7));
-                return;
-            case 5:
-                dk6 dk6Var = c62Var.f0;
-                c62Var.s0();
-                if (c62Var.C0) {
-                    c62Var.C0 = false;
+                e9a e9aVar = (e9a) obj;
+                f9a f9aVar = e9aVar.S;
+                if (f9aVar.o0 == g9bVar) {
+                    f9aVar.o0 = null;
+                    if (!z) {
+                        e9aVar.k(f3);
+                        return;
+                    }
                     return;
                 }
-                d75 d75Var = c62Var.V;
-                if (d75Var != null && (location = c62Var.A0) != null) {
-                    location.setLatitude(((xq5) d75Var.d().b).a);
-                    c62Var.A0.setLongitude(((xq5) c62Var.V.d().b).b);
-                }
-                dk6Var.L(c62Var.A0);
-                dk6Var.H();
-                return;
-            case 6:
-                View view = c62Var.d0;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    return;
-                }
-                return;
-            case 7:
-                View view2 = c62Var.d0;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                c62Var.s0();
-                return;
-            case 8:
-                c62Var.w0(0.0d, 0.0d);
                 return;
             default:
-                c62Var.o();
-                c62Var.invalidate();
+                svb svbVar = (svb) obj;
+                if (!z) {
+                    svbVar.Q0.setTranslationY(f3);
+                    svbVar.Q0.O = false;
+                    svbVar.s2 = null;
+                    svbVar.t2 = null;
+                    return;
+                }
                 return;
         }
     }

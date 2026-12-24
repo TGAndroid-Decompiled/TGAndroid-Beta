@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class dq4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+import android.view.View;
+import android.widget.FrameLayout;
+public final class dq4 extends FrameLayout {
+    public yj9 a;
 
     @Override
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

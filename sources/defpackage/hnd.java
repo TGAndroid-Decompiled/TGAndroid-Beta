@@ -1,46 +1,12 @@
 package defpackage;
-public final class hnd extends ind {
-    public final transient int r;
-    public final transient int s;
-    public final ind w;
 
-    public hnd(ind indVar, int i, int i2) {
-        super((byte) 1);
-        this.w = indVar;
-        this.r = i;
-        this.s = i2;
-    }
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface hnd {
+    String[] I();
 
-    @Override
-    public final Object get(int i) {
-        jif.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    @Override
-    public final int m() {
-        return this.w.n() + this.r + this.s;
-    }
-
-    @Override
-    public final int n() {
-        return this.w.n() + this.r;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.w.o();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final ind subList(int i, int i2) {
-        jif.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
-    }
+    StaticsBoundaryInterface getStatics();
 }

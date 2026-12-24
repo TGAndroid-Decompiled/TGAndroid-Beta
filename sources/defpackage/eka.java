@@ -1,18 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class eka implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final jka b;
-
-    public eka(jka jkaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = jkaVar;
-        this.a = tL_authorization;
-    }
-
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class eka extends EditTextBoldCursor {
     @Override
-    public final void onClick(View view) {
-        this.b.z0(this.a.ip);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !cn.I3(this)) {
+            clearFocus();
+            requestFocus();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

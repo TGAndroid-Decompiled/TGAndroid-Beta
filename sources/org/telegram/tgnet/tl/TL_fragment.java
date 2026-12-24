@@ -119,8 +119,8 @@ public class TL_fragment {
             this.crypto_currency = inputSerializedData.readString(z);
             this.crypto_amount = inputSerializedData.readInt64(z);
             this.url = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
         }
 
         @Override

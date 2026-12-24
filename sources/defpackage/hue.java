@@ -1,96 +1,79 @@
 package defpackage;
-public final class hue extends b2e {
-    private static volatile dce zzbg;
-    private static final hue zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+public final class hue extends bgf {
+    private static final hue zzi;
+    private static volatile qof zzj;
+    private int zzc;
+    private int zzd;
+    private long zze;
+    private long zzf;
+    private long zzg;
+    private long zzh;
 
     static {
-        hue hueVar = new hue();
-        zzbiv = hueVar;
-        b2e.c(hue.class, hueVar);
+        ?? bgfVar = new bgf();
+        zzi = bgfVar;
+        bgf.g(hue.class, bgfVar);
     }
 
     public static gue j() {
-        return (gue) ((z1e) zzbiv.a(5));
+        return (gue) ((xff) zzi.d(5));
     }
 
     @Override
-    public final Object a(int i) {
-        dce dceVar;
-        switch (sue.a[i - 1]) {
+    public final Object d(int i) {
+        qof qofVar;
+        switch (bve.a[i - 1]) {
             case 1:
-                return new hue();
+                return new bgf();
             case 2:
-                return new z1e(zzbiv);
+                return new xff(zzi);
             case 3:
-                return new ide(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+                return new fpf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", rve.g, "zze", "zzf", "zzh", "zzg"});
             case 4:
-                return zzbiv;
+                return zzi;
             case 5:
-                dce dceVar2 = zzbg;
-                if (dceVar2 == null) {
+                qof qofVar2 = zzj;
+                if (qofVar2 == null) {
                     synchronized (hue.class) {
-                        dce dceVar3 = zzbg;
-                        dceVar = dceVar3;
-                        if (dceVar3 == null) {
+                        qof qofVar3 = zzj;
+                        qofVar = qofVar3;
+                        if (qofVar3 == null) {
                             ?? obj = new Object();
-                            zzbg = obj;
-                            dceVar = obj;
+                            zzj = obj;
+                            qofVar = obj;
                         }
                     }
-                    return dceVar;
+                    return qofVar;
                 }
-                return dceVar2;
+                return qofVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                hed.b();
+                uod.b();
                 break;
         }
         return null;
     }
 
-    public final int e() {
-        return this.zzya;
-    }
-
-    public final boolean f() {
-        if ((this.zzbb & 1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
+    public final void k(long j) {
+        this.zzc |= 2;
+        this.zze = j;
     }
 
     public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
+        this.zzc |= 4;
+        this.zzf = j;
     }
 
     public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+        this.zzc |= 8;
+        this.zzg = j;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 16;
+        this.zzh = j;
     }
 }

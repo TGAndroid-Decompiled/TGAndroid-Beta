@@ -1,57 +1,34 @@
 package defpackage;
 public final class yb0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final a57 f;
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public yb0(String str, String str2, String str3, String str4, int i, a57 a57Var) {
-        if (str != null) {
-            this.a = str;
-            if (str2 != null) {
-                this.b = str2;
-                if (str3 != null) {
-                    this.c = str3;
-                    if (str4 != null) {
-                        this.d = str4;
-                        this.e = i;
-                        this.f = a57Var;
-                        return;
-                    }
-                    hed.e("Null installUuid");
-                    throw null;
-                }
-                hed.e("Null versionName");
-                throw null;
+    public final zb0 a() {
+        if (this.g != 31) {
+            StringBuilder sb = new StringBuilder();
+            if ((this.g & 1) == 0) {
+                sb.append(" batteryVelocity");
             }
-            hed.e("Null versionCode");
-            throw null;
-        }
-        hed.e("Null appIdentifier");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof yb0) {
-            yb0 yb0Var = (yb0) obj;
-            if (this.a.equals(yb0Var.a) && this.b.equals(yb0Var.b) && this.c.equals(yb0Var.c) && this.d.equals(yb0Var.d) && this.e == yb0Var.e && this.f == yb0Var.f) {
-                return true;
+            if ((this.g & 2) == 0) {
+                sb.append(" proximityOn");
             }
-            return false;
+            if ((this.g & 4) == 0) {
+                sb.append(" orientation");
+            }
+            if ((this.g & 8) == 0) {
+                sb.append(" ramUsed");
+            }
+            if ((this.g & 16) == 0) {
+                sb.append(" diskUsed");
+            }
+            w5c.h(ax2.o("Missing required properties:", sb));
+            return null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
-    }
-
-    public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        return new zb0(this.a, this.b, this.c, this.d, this.e, this.f);
     }
 }

@@ -1,121 +1,83 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.PhotoViewer;
-public final class hm extends ImageReceiver {
-    public final byte J1;
-    public final Object K1;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import org.webrtc.TextureBufferImpl;
+import org.webrtc.VideoFrame;
+public final class hm implements Callable {
+    public final byte a;
+    public final Object b;
 
     public hm(Object obj, byte b) {
-        super(null);
-        this.J1 = b;
-        this.K1 = obj;
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        Runnable runnable;
-        byte b = this.J1;
-        Object obj = this.K1;
+    public final Object call() {
+        VideoFrame.I420Buffer lambda$toI420$1;
+        byte b = this.a;
+        boolean z = true;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                qm qmVar = (qm) obj;
-                qmVar.j();
-                boolean f0 = super.f0(drawable, str, i, z, i2);
-                if (qmVar.m && B()) {
-                    qmVar.m = false;
-                    bm.g3(new c1(qmVar, (byte) 15));
+                try {
+                    return (Boolean) ((mm) obj).run();
+                } catch (Exception e) {
+                    tk4.g(e, true);
+                    return Boolean.FALSE;
                 }
-                return f0;
             case 1:
-                boolean f02 = super.f0(drawable, str, i, z, i2);
-                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-                duration.addUpdateListener(new g0(this, (byte) 20));
-                duration.start();
-                return f02;
+                v33 v33Var = (v33) ((eg1) obj).f;
+                v33Var.getClass();
+                bb7.q();
+                ab7 ab7Var = v33Var.c;
+                String str = (String) ab7Var.b;
+                if (!new File((File) ((am4) ab7Var.c).c, str).exists()) {
+                    if (v33Var.e() == null || !v33Var.j.c()) {
+                        z = false;
+                    }
+                } else {
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
+                    }
+                    new File((File) ((am4) ab7Var.c).c, str).delete();
+                }
+                return Boolean.valueOf(z);
             case 2:
+                return new f86((JsReplyProxyBoundaryInterface) obj);
             case 3:
+                lf1 lf1Var = (lf1) ((aj4) obj).c;
+                oi3 oi3Var = (oi3) lf1Var.a;
+                zua zuaVar = (zua) lf1Var.c;
+                String str2 = oi3Var.a;
+                bb7.r();
+                try {
+                    HashMap b2 = oi3.b(zuaVar);
+                    b73 b73Var = new b73(str2, b2);
+                    b73Var.w("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    b73Var.w("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    oi3.a(b73Var, zuaVar);
+                    String concat = "Requesting settings from ".concat(str2);
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", concat, null);
+                    }
+                    String str3 = "Settings query params were: " + b2;
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", str3, null);
+                    }
+                    return oi3Var.c(b73Var.n());
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
+                    return null;
+                }
             default:
-                return super.f0(drawable, str, i, z, i2);
-            case 4:
-                if (drawable != null && i != 1) {
-                    vu8.u(((bk6) ((vc0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), a73.k, 250L);
-                }
-                return super.f0(drawable, str, i, z, i2);
-            case 5:
-                vg8 vg8Var = (vg8) obj;
-                boolean f03 = super.f0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = vg8Var.J0) != null) {
-                    runnable.run();
-                    vg8Var.J0 = null;
-                }
-                return f03;
-            case 6:
-                boolean f04 = super.f0(drawable, str, i, z, i2);
-                ((PhotoViewer) obj).v1();
-                return f04;
+                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
+                return lambda$toI420$1;
         }
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b = this.J1;
-        Object obj = this.K1;
-        switch (b) {
-            case 0:
-                ((qm) obj).j();
-                super.invalidate();
-                return;
-            case 2:
-                View view = ((aa2) obj).b;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                super.invalidate();
-                x6d x6dVar = ((w6d) obj).d0;
-                int i = x6d.J1;
-                x6dVar.h0();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void q0(int[] iArr) {
-        zr8 zr8Var;
-        switch (this.J1) {
-            case 3:
-                super.q0(iArr);
-                yd2 yd2Var = (yd2) this.K1;
-                int[] iArr2 = yd2Var.T0;
-                iArr2[0] = iArr[0];
-                iArr2[1] = iArr[1];
-                int M = bm.M(6.0f);
-                iArr2[3] = M;
-                iArr2[2] = M;
-                ee2 ee2Var = yd2Var.x2;
-                if (ee2Var != null && (zr8Var = ee2Var.m) != null) {
-                    zr8Var.b.q0(iArr2);
-                    return;
-                }
-                return;
-            default:
-                super.q0(iArr);
-                return;
-        }
-    }
-
-    public hm(Object obj, View view, byte b) {
-        super(view);
-        this.J1 = b;
-        this.K1 = obj;
     }
 }

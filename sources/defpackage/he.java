@@ -1,67 +1,60 @@
 package defpackage;
 
-import android.view.animation.Animation;
-public final class he implements Animation.AnimationListener {
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+public final class he implements Runnable {
     public final byte a;
-    public final Object b;
+    public final View b;
 
-    public he(Object obj, byte b) {
+    public he(View view, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = view;
     }
 
     @Override
-    public final void onAnimationEnd(Animation animation) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                ((je) obj).o1.setAlpha(0.0f);
+                if (view instanceof i7c) {
+                    i7c i7cVar = (i7c) view;
+                    if (!i7cVar.a) {
+                        i7cVar.a = true;
+                        i7cVar.invalidate();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 1:
-                ((gq4) obj).f.post(new mn4(this, (byte) 4));
+                view.setBackgroundDrawable(null);
+                return;
+            case 2:
+            case 4:
+                view.callOnClick();
+                return;
+            case 3:
+                view.performClick();
+                return;
+            case 5:
+                view.invalidate();
+                return;
+            case 6:
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
+                return;
+            case 7:
+                yxa.J(0);
+                ((b7c) view).c.c(xo6.M0(2131743847, null), true, true);
+                return;
+            case 8:
+                yxa.J(1);
+                ((b7c) view).c.c(xo6.M0(2131743846, null), true, true);
                 return;
             default:
-                g37 g37Var = ((e37) obj).x;
-                g37Var.P = false;
-                g37Var.o();
+                yxa.J(2);
+                ((b7c) view).c.c(xo6.M0(2131743845, null), true, true);
                 return;
         }
-    }
-
-    @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onAnimationStart(Animation animation) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return;
-            case 1:
-                gq4 gq4Var = (gq4) obj;
-                gq4Var.i.setEnabled(false);
-                gq4Var.g.setVisibility(0);
-                gq4Var.h.setVisibility(0);
-                return;
-            default:
-                ((e37) obj).x.P = true;
-                return;
-        }
-    }
-
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
     }
 }

@@ -1,127 +1,64 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class od2 extends OldVideoPlayerRewinder {
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class od2 implements View.OnClickListener {
     public final byte a;
-    public final Object b;
+    public final yd2 b;
 
-    public od2(Object obj, byte b) {
+    public od2(yd2 yd2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = yd2Var;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        tp4 tp4Var;
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj = this.b;
+        yd2 yd2Var = this.b;
         switch (b) {
             case 0:
-                yd2 yd2Var = (yd2) obj;
-                yd2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                yd2Var.gc.d(false);
+                TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yd2Var.getParentActivity());
+                String M0 = xo6.M0(2131689472, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                if (yd2Var.e0) {
+                    efVar.X = cn.W2(xo6.a0("RevokeLinkAlertChannel", null, 2131745579, yd2Var.getMessagesController().S2 + "/" + hh2.K(currentChannel, false), currentChannel.title));
+                } else {
+                    efVar.X = cn.W2(xo6.a0("RevokeLinkAlert", null, 2131745580, yd2Var.getMessagesController().S2 + "/" + hh2.K(currentChannel, false), currentChannel.title));
+                }
+                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                alertDialog$Builder.j(xo6.M0(2131745582, null), new lb2(yd2Var, currentChannel, (byte) 2));
+                yd2Var.showDialog(efVar);
                 return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.i1(obtain);
-                photoViewer.A1.d(false);
-                zo8 zo8Var = photoViewer.W8;
-                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
-                    tp4Var.I.d(false);
+            case 1:
+                if (!yd2Var.Z) {
+                    yd2Var.Z = true;
+                    yd2Var.p0();
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final void onRewindStart(boolean z) {
-        tp4 tp4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                yd2 yd2Var = (yd2) obj;
-                jsc jscVar = yd2Var.gc;
-                jscVar.n = new d65(this);
-                jscVar.c(false);
-                yd2Var.gc.b(!z);
-                yd2Var.gc.d(true);
-                yd2Var.invalidate();
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.c(false);
-                boolean z2 = !z;
-                photoViewer.A1.b(z2);
-                photoViewer.A1.d(true);
-                photoViewer.f0.invalidate();
-                zo8 zo8Var = photoViewer.W8;
-                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
-                    jsc jscVar2 = tp4Var.I;
-                    jscVar2.c(false);
-                    jscVar2.b(z2);
-                    jscVar2.d(true);
-                    es1 es1Var = tp4Var.q;
-                    if (es1Var != null) {
-                        es1Var.invalidate();
-                    }
-                    lp4 lp4Var = tp4Var.o;
-                    if (lp4Var != null) {
-                        lp4Var.invalidate();
+            case 2:
+                if (yd2Var.Z) {
+                    if (!yd2Var.g0) {
+                        yd2Var.n0();
                         return;
                     }
+                    yd2Var.Z = false;
+                    yd2Var.p0();
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        tp4 tp4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                yd2 yd2Var = (yd2) obj;
-                yd2Var.gc.e(Math.abs(j));
-                if (z) {
-                    yd2Var.T5.b0 = f;
-                    yd2Var.l4();
-                    return;
-                }
+            case 3:
+                qx6 qx6Var = new qx6(yd2Var.d0, 0, 0L);
+                qx6Var.t0(yd2Var.c0, yd2Var.p0);
+                yd2Var.presentFragment(qx6Var);
                 return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.q3.h(false, f);
-                    photoViewer.r3.invalidate();
-                }
-                zo8 zo8Var = photoViewer.W8;
-                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
-                    tp4Var.I.e(0L);
-                    if (z) {
-                        tp4Var.L = f;
-                        es1 es1Var = tp4Var.q;
-                        if (es1Var != null) {
-                            es1Var.invalidate();
-                        }
-                        lp4 lp4Var = tp4Var.o;
-                        if (lp4Var != null) {
-                            lp4Var.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
+                boolean z = !yd2Var.f0;
+                yd2Var.f0 = z;
+                ((g5c) view).setChecked(z);
                 return;
         }
     }

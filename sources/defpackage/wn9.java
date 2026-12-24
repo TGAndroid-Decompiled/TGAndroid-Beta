@@ -1,385 +1,165 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
+import android.animation.ValueAnimator;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_getResaleStarGifts;
-public final class wn9 implements s8b {
-    public boolean A;
-    public int B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public final int a;
+public final class wn9 implements View.OnLayoutChangeListener {
+    public final zo9 a;
     public final ArrayList b;
-    public String c;
-    public final cqc d;
-    public final ArrayList e;
-    public int f;
-    public int g;
-    public final ArrayList h;
-    public final ArrayList i;
-    public final ArrayList j;
-    public long k;
-    public final HashSet l;
-    public final HashSet m;
-    public final HashSet n;
-    public final HashMap o;
-    public final HashMap p;
-    public final HashMap q;
-    public vn9 r;
-    public String s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
+    public final boolean c;
+    public final xn9 d;
+    public final r97 e;
 
-    public wn9(int i, long j, cqc cqcVar) {
-        ArrayList arrayList = new ArrayList();
+    public wn9(r97 r97Var, zo9 zo9Var, ArrayList arrayList, boolean z, xn9 xn9Var) {
+        this.e = r97Var;
+        this.a = zo9Var;
         this.b = arrayList;
-        this.e = new ArrayList();
-        this.h = new ArrayList();
-        this.i = new ArrayList();
-        this.j = new ArrayList();
-        this.l = new HashSet();
-        this.m = new HashSet();
-        this.n = new HashSet();
-        this.o = new HashMap();
-        this.p = new HashMap();
-        this.q = new HashMap();
-        this.r = vn9.b;
-        this.A = false;
-        this.B = -1;
-        this.a = i;
-        arrayList.add(Long.valueOf(j));
-        this.d = cqcVar;
-        j();
-        for (int size = ho9.R.size() - 1; size >= 0; size--) {
-            ArrayList arrayList2 = ho9.R;
-            if (((WeakReference) arrayList2.get(size)).get() == null) {
-                arrayList2.remove(size);
-            }
-        }
-        ho9.R.add(new WeakReference(this));
+        this.c = z;
+        this.d = xn9Var;
     }
 
     @Override
-    public final void a() {
-        q(false);
-    }
-
-    @Override
-    public final int b(int i) {
-        return -1;
-    }
-
-    @Override
-    public final int c() {
-        return this.f;
-    }
-
-    @Override
-    public final int e() {
-        return this.e.size();
-    }
-
-    public final boolean f() {
-        if (!this.y && !n() && pk7.u1(this.a).n4.s.f && pk7.u1(this.a).n4.B0.f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean g() {
-        return !"hidden".equals(gs.c(pk7.u1(this.a).n4.u));
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.e.get(i);
-    }
-
-    public final boolean h() {
-        return !"hidden".equals(gs.c(pk7.u1(this.a).n4.v));
-    }
-
-    public final void i() {
-        this.C++;
-        if (this.B >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.B, true);
-            this.B = -1;
-        }
-        this.z = false;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        return this.e.indexOf(obj);
-    }
-
-    public final void j() {
-        boolean z;
-        gs gsVar = pk7.u1(this.a).n4;
-        this.t = "default".equals(gs.c(gsVar.u));
-        if ("default".equals(gs.c(gsVar.v)) && h()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.u = z;
-        boolean f = f();
-        this.v = f;
-        if (!this.t && !this.u && !f) {
-            this.t = g();
-            this.u = h();
-        }
-    }
-
-    public final boolean k(long j) {
-        return this.b.contains(Long.valueOf(j));
-    }
-
-    public final void l(ArrayList arrayList, boolean z) {
-        int i = 0;
-        if (z) {
-            HashSet hashSet = this.l;
-            if (!hashSet.isEmpty()) {
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj;
-                    if (!hashSet.contains(Long.valueOf(stargiftattributemodel.document.id))) {
-                        TL_stars.starGiftAttributeIdModel stargiftattributeidmodel = new TL_stars.starGiftAttributeIdModel();
-                        stargiftattributeidmodel.document_id = stargiftattributemodel.document.id;
-                        arrayList.add(stargiftattributeidmodel);
-                    }
-                }
-            }
-        }
-        HashSet hashSet2 = this.m;
-        if (!hashSet2.isEmpty()) {
-            ArrayList arrayList3 = this.i;
-            int size2 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList3.get(i3);
-                i3++;
-                TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj2;
-                if (!hashSet2.contains(Integer.valueOf(stargiftattributebackdrop.backdrop_id))) {
-                    TL_stars.starGiftAttributeIdBackdrop stargiftattributeidbackdrop = new TL_stars.starGiftAttributeIdBackdrop();
-                    stargiftattributeidbackdrop.backdrop_id = stargiftattributebackdrop.backdrop_id;
-                    arrayList.add(stargiftattributeidbackdrop);
-                }
-            }
-        }
-        HashSet hashSet3 = this.n;
-        if (!hashSet3.isEmpty()) {
-            ArrayList arrayList4 = this.j;
-            int size3 = arrayList4.size();
-            while (i < size3) {
-                Object obj3 = arrayList4.get(i);
-                i++;
-                TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj3;
-                if (!hashSet3.contains(Long.valueOf(stargiftattributepattern.document.id))) {
-                    TL_stars.starGiftAttributeIdPattern stargiftattributeidpattern = new TL_stars.starGiftAttributeIdPattern();
-                    stargiftattributeidpattern.document_id = stargiftattributepattern.document.id;
-                    arrayList.add(stargiftattributeidpattern);
-                }
-            }
-        }
-    }
-
-    public final boolean m() {
-        if (this.b.size() != 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean n() {
-        if (!m() && TextUtils.isEmpty(this.c) && this.r != vn9.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean o() {
-        if (this.t) {
-            if (!this.u || !h()) {
-                if (!this.v || !f()) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void p() {
-        if (n()) {
-            if (!this.t || !g()) {
-                if (!this.u || !h()) {
-                    this.t = g();
-                    this.u = h();
-                }
-            }
-        }
-    }
-
-    public final void q(boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn9.q(boolean):void");
-    }
-
-    public final void r() {
-        boolean z = this.D;
-        this.E = z;
-        if (!z) {
-            i();
-            this.s = null;
-            this.e.clear();
-            q(true);
-            cqc cqcVar = this.d;
-            if (cqcVar != null) {
-                cqcVar.a(Boolean.TRUE);
-            }
-        }
-    }
-
-    public final void s(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         ArrayList arrayList;
-        String str;
-        if (tL_starGiftUnique != null) {
-            int i = 0;
-            while (true) {
-                arrayList = this.e;
-                if (i < arrayList.size()) {
-                    TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(i);
-                    if (tL_starGiftUnique2 == tL_starGiftUnique || ((str = tL_starGiftUnique2.slug) != null && str.equals(tL_starGiftUnique.slug))) {
-                        break;
+        int i9;
+        int height;
+        int i10;
+        long min;
+        View view2;
+        r97 r97Var = this.e;
+        HashMap hashMap = (HashMap) r97Var.k;
+        uo9 uo9Var = (uo9) r97Var.e;
+        uo9Var.removeOnLayoutChangeListener(this);
+        ArrayList arrayList2 = new ArrayList();
+        uo9Var.I0();
+        int childCount = uo9Var.getChildCount();
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = 0;
+        int i14 = 0;
+        boolean z = false;
+        while (true) {
+            arrayList = this.b;
+            if (i11 >= childCount) {
+                break;
+            }
+            View childAt = uo9Var.getChildAt(i11);
+            arrayList2.add(childAt);
+            if (childAt.getTop() < i12) {
+                i12 = childAt.getTop();
+            }
+            if (childAt.getBottom() > i13) {
+                i13 = childAt.getBottom();
+            }
+            if (childAt instanceof ax5) {
+                ((ax5) childAt).b(true, false);
+            }
+            zo9 zo9Var = this.a;
+            if (zo9Var != null && (zo9Var.b || r97Var.c)) {
+                uo9Var.getClass();
+                long c = zo9Var.c(RecyclerView.U(childAt));
+                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != null) {
+                    if (view2 instanceof ax5) {
+                        ((ax5) view2).b(false, false);
                     }
-                    i++;
-                } else {
-                    return;
+                    arrayList.remove(view2);
+                    bmf bmfVar = (bmf) r97Var.i;
+                    if (bmfVar != null) {
+                        bmfVar.d(view2);
+                    }
+                    int top = childAt.getTop() - view2.getTop();
+                    if (top != 0) {
+                        i14 = top;
+                    }
+                    z = true;
                 }
             }
-            arrayList.remove(i);
-            int i2 = this.f;
-            if (i2 > 0) {
-                this.f = i2 - 1;
+            i11++;
+        }
+        hashMap.clear();
+        int size = arrayList.size();
+        int i15 = 0;
+        int i16 = 0;
+        int i17 = Integer.MAX_VALUE;
+        while (i16 < size) {
+            Object obj = arrayList.get(i16);
+            i16++;
+            View view3 = (View) obj;
+            int bottom = view3.getBottom();
+            int top2 = view3.getTop();
+            if (bottom > i15) {
+                i15 = bottom;
             }
-            cqc cqcVar = this.d;
-            if (cqcVar != null) {
-                cqcVar.a(Boolean.FALSE);
+            if (top2 < i17) {
+                i17 = top2;
+            }
+            if (view3.getParent() == null) {
+                uo9Var.addView(view3);
+                ((di6) r97Var.f).L(view3);
+            }
+            if (view3 instanceof ax5) {
+                ((ax5) view3).b(true, true);
             }
         }
-    }
-
-    public final void t(ArrayList arrayList) {
-        ArrayList arrayList2 = this.b;
-        if (arrayList.equals(arrayList2)) {
-            return;
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList);
-        this.h.clear();
-        this.i.clear();
-        this.j.clear();
-        this.l.clear();
-        this.m.clear();
-        this.n.clear();
-        this.k = 0L;
-        p();
-        r();
-    }
-
-    public final void u(boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        boolean z5 = false;
-        if (z && g()) {
-            z4 = true;
+        if (i17 == Integer.MAX_VALUE) {
+            i9 = 0;
         } else {
-            z4 = false;
+            i9 = i17;
         }
-        if (z2 && h()) {
-            z5 = true;
+        bmf bmfVar2 = (bmf) r97Var.i;
+        if (bmfVar2 != null) {
+            bmfVar2.b();
         }
-        if (z4 || z5 || (z3 && f())) {
-            if (!f()) {
-                z3 = this.v;
-            }
-            if (this.t == z4 && this.u == z5 && this.v == z3) {
-                return;
-            }
-            this.t = z4;
-            this.u = z5;
-            this.v = z3;
-            r();
-        }
-    }
-
-    public final void v(String str) {
-        String trim;
-        String str2 = null;
-        if (str == null) {
-            trim = null;
+        if (arrayList.isEmpty()) {
+            i10 = Math.abs(i14);
         } else {
-            trim = str.trim();
-        }
-        if (!TextUtils.isEmpty(trim)) {
-            str2 = trim;
-        }
-        if (TextUtils.equals(this.c, str2)) {
-            return;
-        }
-        this.c = str2;
-        p();
-        r();
-    }
-
-    public final void w(vn9 vn9Var) {
-        if (this.r != vn9Var) {
-            this.r = vn9Var;
-            p();
-            r();
-        }
-    }
-
-    public final void x(TLMethod_payments_getResaleStarGifts tLMethod_payments_getResaleStarGifts) {
-        boolean z;
-        boolean z2;
-        if (!this.y && !this.x) {
-            boolean z3 = false;
-            if (this.t && g()) {
-                z = true;
+            if (this.c) {
+                height = -i12;
             } else {
-                z = false;
+                i15 = uo9Var.getHeight() - i9;
+                height = i13 - uo9Var.getHeight();
             }
-            tLMethod_payments_getResaleStarGifts.stars_only = z;
-            if (this.u && h()) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            tLMethod_payments_getResaleStarGifts.ton_only = z2;
-            if (this.v && f()) {
-                z3 = true;
-            }
-            tLMethod_payments_getResaleStarGifts.fragment_only = z3;
+            i10 = height + i15;
         }
-    }
-
-    @Override
-    public final void d() {
+        int paddingBottom = uo9Var.getPaddingBottom();
+        ValueAnimator valueAnimator = (ValueAnimator) r97Var.g;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ((ValueAnimator) r97Var.g).cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        r97Var.g = ofFloat;
+        int i18 = i10;
+        ofFloat.addUpdateListener(new o32(this, arrayList, this.c, i18, paddingBottom, arrayList2));
+        ((ValueAnimator) r97Var.g).addListener(new fh8(this, arrayList2, (byte) 8));
+        long j = 300;
+        if (r97Var.d) {
+            if (z) {
+                ((ValueAnimator) r97Var.g).setDuration(150L);
+                ((ValueAnimator) r97Var.g).setInterpolator(m93.g);
+            } else {
+                long measuredHeight = ((i18 / uo9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight >= 300) {
+                    j = measuredHeight;
+                }
+                ((ValueAnimator) r97Var.g).setDuration(Math.min(j, 1300L));
+                ((ValueAnimator) r97Var.g).setInterpolator(m93.h);
+            }
+        } else {
+            if (z) {
+                min = 600;
+            } else {
+                long measuredHeight2 = ((i18 / uo9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight2 >= 300) {
+                    j = measuredHeight2;
+                }
+                min = Math.min(j, 1300L);
+            }
+            ((ValueAnimator) r97Var.g).setDuration(min);
+            ((ValueAnimator) r97Var.g).setInterpolator(m93.h);
+        }
+        ((ValueAnimator) r97Var.g).start();
     }
 }

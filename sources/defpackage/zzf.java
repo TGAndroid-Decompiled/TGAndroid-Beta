@@ -1,37 +1,50 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class zzf {
-    public static final ql6 a = new ql6("MediaSessionUtils", null);
-
-    public static ArrayList a(hce hceVar) {
-        try {
-            Parcel T = hceVar.T(hceVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(jw7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", hce.class.getSimpleName()};
-            ql6 ql6Var = a;
-            Log.e(ql6Var.a, ql6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+public final class zzf extends yrd {
+    public final lx5 Z(a78 a78Var, String str, int i) {
+        Parcel R = R();
+        d9e.b(R, a78Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        lx5 T = a78.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public static int[] b(hce hceVar) {
-        try {
-            Parcel T = hceVar.T(hceVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", hce.class.getSimpleName()};
-            ql6 ql6Var = a;
-            Log.e(ql6Var.a, ql6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public final lx5 a0(a78 a78Var, String str, int i) {
+        Parcel R = R();
+        d9e.b(R, a78Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        lx5 T = a78.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final lx5 b0(a78 a78Var, String str, boolean z, long j) {
+        Parcel R = R();
+        d9e.b(R, a78Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        lx5 T = a78.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final lx5 c0(a78 a78Var, String str, int i, a78 a78Var2) {
+        Parcel R = R();
+        d9e.b(R, a78Var);
+        R.writeString(str);
+        R.writeInt(i);
+        d9e.b(R, a78Var2);
+        Parcel P = P(R, 8);
+        lx5 T = a78.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

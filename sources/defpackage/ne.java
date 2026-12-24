@@ -1,46 +1,78 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class ne implements View.OnClickListener {
-    public final byte a;
-    public final TLRPC.User b;
-    public final e c;
-    public final AlertDialog$Builder d;
+import android.content.Context;
+public final class ne extends i7c {
+    public final byte d;
 
-    public ne(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+    public ne(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
-        switch (b) {
+    public final void setEnabled(boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        switch (this.d) {
             case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
+                super.setEnabled(z);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
                 }
-                alertDialog$Builder.a.J0.run();
+                setAlpha(f);
+                return;
+            case 1:
+                super.setEnabled(z);
+                if (z) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.5f;
+                }
+                setAlpha(f2);
+                return;
+            case 2:
+                super.setEnabled(z);
+                if (z) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.5f;
+                }
+                setAlpha(f3);
                 return;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
+                super.setEnabled(z);
+                if (z) {
+                    f4 = 1.0f;
+                } else {
+                    f4 = 0.5f;
                 }
-                alertDialog$Builder.a.J0.run();
+                setAlpha(f4);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                return;
+            case 1:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                return;
+            case 2:
+                super.setTextColor(i);
+                setBackground(l8c.H0(cn.M(20.0f), i));
+                return;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(l8c.H0(cn.M(20.0f), i));
                 return;
         }
     }

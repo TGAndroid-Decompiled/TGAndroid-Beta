@@ -1,12 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class cl4 extends FrameLayout {
-    public fd9 a;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+public final class cl4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public cl4(String str) {
+        this.a = str;
+    }
+
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf != -1) {
+            String decode = Uri.decode(encodedPath.substring(1, indexOf));
+            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+            File file = (File) this.b.get(decode);
+            if (file != null) {
+                File file2 = new File(file, decode2);
+                try {
+                    File canonicalFile = file2.getCanonicalFile();
+                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                        return canonicalFile;
+                    }
+                    throw new SecurityException("Resolved path jumped beyond configured root");
+                } catch (IOException unused) {
+                    wo6.i(file2, "Failed to resolve canonical path for ");
+                    return null;
+                }
+            }
+            wo6.i(uri, "Unable to find configured root for ");
+            return null;
+        }
+        wo6.i(uri, "Unable to find path from root: ");
+        return null;
     }
 }

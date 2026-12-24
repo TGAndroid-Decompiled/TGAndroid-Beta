@@ -1,35 +1,39 @@
 package defpackage;
-public enum t8c extends t9c {
-    public t8c() {
-        super("CommentEndDash", 47);
+
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+public final class t8c implements Runnable {
+    public final byte a;
+    public final ThemeActivity b;
+
+    public t8c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void c(d7c d7cVar, rl1 rl1Var) {
-        t6c t6cVar = d7cVar.n;
-        char d = rl1Var.d();
-        s8c s8cVar = t9c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = t6cVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    d7cVar.c = s8cVar;
-                    return;
-                }
-                d7cVar.l(this);
-                d7cVar.i();
-                d7cVar.c = t9c.a;
+    public final void run() {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.k1(new u8c(themeActivity, (byte) 0));
                 return;
-            }
-            d7cVar.c = t9c.m0;
-            return;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(l8c.x, l8c.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                cn.g3(new rpb(themeActivity, str, (byte) 28));
+                return;
         }
-        d7cVar.m(this);
-        StringBuilder sb2 = t6cVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        d7cVar.c = s8cVar;
     }
 }

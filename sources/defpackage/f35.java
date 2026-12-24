@@ -1,66 +1,47 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-public final class f35 implements nb4, u45, lj0 {
-    public final a45 a;
+public final class f35 extends View {
+    public int a;
+    public final i35 b;
 
-    public f35(a45 a45Var) {
-        this.a = a45Var;
+    public f35(i35 i35Var, Context context) {
+        super(context);
+        this.b = i35Var;
     }
 
     @Override
-    public final void b(pj0 pj0Var, List list) {
-        int i;
-        a45 a45Var = this.a;
-        ArrayList arrayList = a45Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            jz8 jz8Var = (jz8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    t25 t25Var = (t25) obj;
-                    if (t25Var.h() != null && t25Var.h().equals(jz8Var.c)) {
-                        t25Var.h = jz8Var;
-                        if (t25Var.f() > j) {
-                            j = t25Var.f();
-                        }
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        i35 i35Var = this.b;
+        w52 w52Var = i35Var.e;
+        ArrayList arrayList = i35Var.f0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (i35Var.i0 == i35.p0) {
+                i3 = arrayList.size();
+            } else {
+                List list = i35Var.j0;
+                if (list != null) {
+                    int size2 = list.size() + (i35Var.g0 ? 1 : 0);
+                    if (i35Var.h0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
                     }
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
                 }
             }
+            setMeasuredDimension(size, Math.max(0, (cn.q.y - cn.M(62.0f)) - (((int) (((int) (size / w52Var.J)) * i35Var.S)) * ((int) Math.ceil(i3 / w52Var.J)))));
+            return;
         }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((t25) obj2).g = j;
-        }
-        bm.g3(new mn4(a45Var, (byte) 20));
-    }
-
-    @Override
-    public final int i() {
-        return p0c.u0(p0c.V5, this.a.H0);
-    }
-
-    @Override
-    public final void y(int i, float f, float f2, ob4 ob4Var) {
-        dxa dxaVar = this.a.r2;
-        if (dxaVar != null) {
-            dxaVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override
-    public final void o0(float f, int i) {
+        setMeasuredDimension(size, i5);
     }
 }

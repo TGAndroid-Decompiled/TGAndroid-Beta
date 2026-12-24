@@ -1,5 +1,36 @@
 package defpackage;
-public final class a1f {
-    public static final a1f b = new a1f();
-    public final ayd a = new ayd(new Object());
+
+import java.util.Comparator;
+public final class a1f implements Comparator {
+    public static final a1f a;
+    public static final a1f[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new a1f[]{r0};
+    }
+
+    public static a1f[] values() {
+        return (a1f[]) b.clone();
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        byte[] bArr = (byte[]) obj;
+        byte[] bArr2 = (byte[]) obj2;
+        int min = Math.min(bArr.length, bArr2.length);
+        for (int i = 0; i < min; i++) {
+            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
+            if (i2 != 0) {
+                return i2;
+            }
+        }
+        return bArr.length - bArr2.length;
+    }
+
+    @Override
+    public final String toString() {
+        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    }
 }

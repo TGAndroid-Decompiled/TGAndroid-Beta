@@ -1,55 +1,35 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class de6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final nqc c;
-    public final nqc d;
-    public final oqc e;
-    public final nqc f;
-    public boolean h = false;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class de6 implements RequestDelegate {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public de6(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = new nqc(f);
-        this.c = new nqc(i);
-        this.e = new oqc();
-        this.f = new nqc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof oqc) {
-            ((oqc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        oqc oqcVar = this.e;
-        RectF rectF = oqcVar.e;
-        rectF.set(oqcVar.a.a, oqcVar.b.a, oqcVar.c.a, oqcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return u7f.a(this.d.a, 0.0f, 1.0f);
+    public de6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((de6) obj).b);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.J1;
+                if (tLObject != null) {
+                    cn.g3(new pc6(launchActivity, (TL_account.Password) tLObject, (byte) 5));
+                    return;
+                }
+                return;
+            default:
+                String str2 = LaunchActivity.J1;
+                cn.g3(new pc6(launchActivity, tLObject, (byte) 10));
+                return;
+        }
     }
 }

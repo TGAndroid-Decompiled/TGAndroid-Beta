@@ -1,193 +1,199 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-import android.os.Build;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-public abstract class su6 {
-    public static final HashMap a = new HashMap();
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.Typeface;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class su6 extends FrameLayout {
+    public static final int J = 0;
+    public final PointF H;
+    public int I;
+    public final ei3 a;
+    public final ViewGroup b;
+    public final View c;
+    public final View d;
+    public final View e;
+    public final tnc f;
+    public final wy4 h;
+    public final TextView n;
+    public final TextView r;
+    public final TextView s;
+    public final TextView w;
+    public final FrameLayout x;
+    public boolean y;
 
-    public static void a(String str, ArrayList arrayList) {
-        if ("audio/raw".equals(str)) {
-            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((ku6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
-                arrayList.add(ku6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
-            }
-            Collections.sort(arrayList, new p01(new vi6((byte) 7), (byte) 6));
-        }
-        if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((ku6) arrayList.get(0)).a)) {
-            arrayList.add((ku6) arrayList.remove(0));
-        }
-    }
-
-    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
-        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
-        codecProfileLevel.profile = i;
-        codecProfileLevel.level = i2;
-        return codecProfileLevel;
-    }
-
-    public static String c(is4 is4Var) {
-        an2 d;
-        boolean z;
-        String str = is4Var.t;
-        if ("audio/eac3-joc".equals(str)) {
-            if (!Objects.equals(Build.MANUFACTURER, "Google")) {
-                return "audio/eac3";
-            }
-            return null;
-        } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
-            if ("video/dolby-vision".equals(str) && (d = bn2.d(is4Var)) != null && (z = d.c)) {
-                vaf.p(z);
-                int i = d.a;
-                if (i != 16 && i != 256) {
-                    if (i == 512) {
-                        return "video/avc";
-                    }
-                    if (i == 1024) {
-                        lo2 lo2Var = is4Var.L;
-                        if (lo2Var == null || lo2Var.c != 6 || lo2Var.b != 1) {
-                            return "video/av01";
-                        }
-                        return null;
-                    }
-                } else {
-                    return "video/hevc";
+    public su6(Context context, ViewGroup viewGroup, View view, String str, final ei3 ei3Var) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        PointF pointF = new PointF();
+        this.H = pointF;
+        this.b = viewGroup;
+        this.c = view;
+        this.a = ei3Var;
+        View view2 = new View(getContext());
+        this.d = view2;
+        view2.setOnClickListener(new pu6(this));
+        addView(view2, mgf.c(-1.0f, -1));
+        View view3 = new View(getContext());
+        this.e = view3;
+        view3.setBackgroundColor(1073741824);
+        view3.setAlpha(0.0f);
+        addView(view3, mgf.c(-1.0f, -1));
+        tnc tncVar = new tnc(getContext());
+        this.f = tncVar;
+        tncVar.setTransformType(1);
+        tncVar.setDrawBackground(false);
+        wy4 wy4Var = new wy4(null, context, false);
+        this.h = wy4Var;
+        wy4Var.addView(tncVar, mgf.e(56, 56, 17));
+        wy4Var.a(tncVar);
+        wy4Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                ei3 ei3Var2 = ei3Var;
+                su6 su6Var = this;
+                switch (b) {
+                    case 0:
+                        ei3Var2.M0(su6Var);
+                        return;
+                    default:
+                        ei3Var2.M0(su6Var);
+                        return;
                 }
             }
-            if ("video/mv-hevc".equals(str)) {
-                return "video/hevc";
-            }
-            return null;
+        });
+        wy4Var.setContentDescription(xo6.M0(2131751277, null));
+        addView(wy4Var, mgf.e(56, 56, 51));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        addView(frameLayout, mgf.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setText(xo6.M0(2131751739, null));
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        if (xo6.a0) {
+            i = 5;
         } else {
-            return "audio/vnd.dts";
+            i = 3;
         }
-    }
-
-    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
-        String[] supportedTypes;
-        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
-            if (str3.equalsIgnoreCase(str2)) {
-                return str3;
-            }
-        }
-        if (str2.equals("video/dolby-vision")) {
-            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
-                return "video/hevcdv";
-            }
-            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
-                return "video/dv_hevc";
-            }
-            return null;
-        } else if (str2.equals("video/mv-hevc")) {
-            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
-                return "video/x-mvhevc";
-            }
-            return null;
-        } else if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
-            return "audio/x-lg-alac";
+        TextView m = j19.m(frameLayout, textView, mgf.d(-1, -2.0f, i, 24.0f, 20.0f, 24.0f, 0.0f), context);
+        this.r = m;
+        m.setText(str);
+        m.setTextSize(1, 18.0f);
+        m.setTypeface(cn.o());
+        m.setSingleLine();
+        if (xo6.a0) {
+            i2 = 5;
         } else {
-            if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
-                return "audio/x-lg-flac";
-            }
-            if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
-                return "audio/lg-ac3";
-            }
-            return null;
+            i2 = 3;
         }
-    }
-
-    public static synchronized List e(String str, boolean z, boolean z2) {
-        synchronized (su6.class) {
-            ou6 ou6Var = new ou6(str, z, z2);
-            HashMap hashMap = a;
-            List list = (List) hashMap.get(ou6Var);
-            if (list != null) {
-                return list;
-            }
-            ArrayList f = f(ou6Var, new t41(z, z2, str.equals("video/mv-hevc")));
-            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
-                f = f(ou6Var, new rof((byte) 21));
-                if (!f.isEmpty()) {
-                    rtd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((ku6) f.get(0)).a);
-                }
-            }
-            a(str, f);
-            lv5 q = lv5.q(f);
-            hashMap.put(ou6Var, q);
-            return q;
-        }
-    }
-
-    public static java.util.ArrayList f(defpackage.ou6 r20, defpackage.qu6 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.su6.f(ou6, qu6):java.util.ArrayList");
-    }
-
-    public static gk9 g(is4 is4Var, boolean z, boolean z2) {
-        Iterable e;
-        List e2 = e(is4Var.t, z, z2);
-        String c = c(is4Var);
-        if (c == null) {
-            jv5 jv5Var = lv5.b;
-            e = gk9.e;
+        frameLayout.addView(m, mgf.d(-1, -2.0f, i2, 24.0f, 48.0f, 24.0f, 0.0f));
+        int M = cn.M(16.0f);
+        TextView textView2 = new TextView(context);
+        this.s = textView2;
+        textView2.setText(xo6.M0(2131751258, null));
+        textView2.setSingleLine();
+        textView2.setTextSize(1, 16.0f);
+        int M2 = cn.M(6.0f);
+        int i5 = l8c.Fi;
+        textView2.setBackground(l8c.H0(M2, l8c.v0(null, i5, false)));
+        textView2.setOnClickListener(new pu6(this, ei3Var));
+        Typeface typeface = Typeface.DEFAULT_BOLD;
+        textView2.setTypeface(typeface);
+        int i6 = M / 2;
+        textView2.setPadding(M, i6, M, i6);
+        if (xo6.a0) {
+            i3 = 5;
         } else {
-            e = e(c, z, z2);
+            i3 = 3;
         }
-        iv5 p = lv5.p();
-        p.d(e2);
-        p.d(e);
-        return p.f();
-    }
-
-    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
-        if (!mediaCodecInfo.isEncoder()) {
-            if (z || !str.endsWith(".secure")) {
-                int i = Build.VERSION.SDK_INT;
-                if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
-                    String str3 = Build.DEVICE;
-                    if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
-                        return false;
-                    }
+        TextView m2 = j19.m(frameLayout, textView2, mgf.d(-2, -2.0f, i3 | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
+        this.w = m2;
+        m2.setText(xo6.M0(2131752075, null));
+        m2.setSingleLine();
+        m2.setTextSize(1, 16.0f);
+        m2.setBackground(l8c.H0(cn.M(6.0f), l8c.v0(null, i5, false)));
+        m2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                ei3 ei3Var2 = ei3Var;
+                su6 su6Var = this;
+                switch (b) {
+                    case 0:
+                        ei3Var2.M0(su6Var);
+                        return;
+                    default:
+                        ei3Var2.M0(su6Var);
+                        return;
                 }
-                if (i != 23 || !"audio/eac3-joc".equals(str2) || !"OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) {
-                    return true;
-                }
-                return false;
             }
-            return false;
+        });
+        m2.setTypeface(typeface);
+        m2.setPadding(M, i6, M, i6);
+        if (xo6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
         }
-        return false;
+        frameLayout.addView(m2, mgf.d(-2, -2.0f, i4 | 80, 8.0f, 8.0f, 8.0f, 8.0f));
+        c6d.b(view, viewGroup, pointF);
+        wy4Var.setTranslationX(pointF.x);
+        wy4Var.setTranslationY(pointF.y);
+        requestLayout();
+        b();
     }
 
-    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return mediaCodecInfo.isHardwareAccelerated();
+    public final void a() {
+        if (this.y) {
+            return;
         }
-        return !j(mediaCodecInfo, str);
+        this.y = true;
+        ((dv6) this.a.a).m0.f0 = null;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
+        duration.addListener(new ru6(this, (byte) 1));
+        duration.addUpdateListener(new ou6(this, (byte) 0));
+        duration.setInterpolator(m93.f);
+        duration.start();
     }
 
-    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return mediaCodecInfo.isSoftwareOnly();
+    public final void b() {
+        int v0 = l8c.v0(null, l8c.I9, false);
+        tnc tncVar = this.f;
+        tncVar.setColor(v0);
+        tncVar.setBackgroundColor(l8c.v0(null, l8c.J9, false));
+        int v02 = l8c.v0(null, l8c.b5, false);
+        FrameLayout frameLayout = this.x;
+        if (frameLayout.getBackground() == null) {
+            frameLayout.setBackground(l8c.Z(cn.M(12.0f), v02));
+        } else if (v02 != this.I) {
+            l8c.B1(v02, frameLayout.getBackground());
+            frameLayout.invalidate();
         }
-        if (!yn7.i(str)) {
-            String c = b6e.c(mediaCodecInfo.getName());
-            if (!c.startsWith("arc.")) {
-                if (!c.startsWith("omx.google.") && !c.startsWith("omx.ffmpeg.")) {
-                    if ((!c.startsWith("omx.sec.") || !c.contains(".sw.")) && !c.equals("omx.qcom.video.decoder.hevcswvdec") && !c.startsWith("c2.android.") && !c.startsWith("c2.google.")) {
-                        if (c.startsWith("omx.") || c.startsWith("c2.")) {
-                            return false;
-                        }
-                        return true;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+        this.I = v02;
+        this.n.setTextColor(l8c.v0(null, l8c.k5, false));
+        this.r.setTextColor(l8c.v0(null, l8c.d5, false));
+        int i = l8c.Fi;
+        this.s.setTextColor(l8c.v0(null, i, false));
+        this.w.setTextColor(l8c.v0(null, i, false));
+        this.h.updateColors();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        FrameLayout frameLayout = this.x;
+        int measuredHeight = frameLayout.getMeasuredHeight();
+        int translationY = (int) (this.h.getTranslationY() - cn.M(32.0f));
+        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
     }
 }

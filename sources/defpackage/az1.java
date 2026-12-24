@@ -1,75 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class az1 implements x15 {
-    public final byte a;
-    public final c b;
-    public final FrameLayout c;
+public final class az1 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final long d;
+    public final int e;
+    public final Object f;
 
-    public az1(c cVar, FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+    public az1(int i, int i2, long j, String str, boolean z) {
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = j;
+        this.e = i2;
     }
 
     @Override
-    public final void b(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        yr1 yr1Var = null;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
+        Object obj = this.f;
         switch (b) {
             case 0:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout.getLocationInWindow(iArr);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                oya oyaVar = chatActivityEnterView.b2;
-                oyaVar.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = oyaVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
-                }
-                zv1 zv1Var = chatActivityEnterView.E3;
-                if (zv1Var != null) {
-                    yr1Var = zv1Var.B0;
-                }
-                if (yr1Var != null && yr1Var.getWidth() > 0) {
-                    canvas.translate(yr1Var.getX(), yr1Var.getY());
-                    yr1Var.draw(canvas);
-                }
-                canvas.restore();
+                float f = ChatActivityEnterView.s9;
+                ((ChatActivityEnterView) obj).L1(this.c, this.b, this.e, this.d, false);
                 return;
             default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout.getLocationInWindow(iArr3);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                oya oyaVar2 = chatActivityEnterView2.b2;
-                oyaVar2.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = oyaVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                zv1 zv1Var2 = chatActivityEnterView2.E3;
-                if (zv1Var2 != null) {
-                    yr1Var = zv1Var2.B0;
-                }
-                if (yr1Var != null && yr1Var.getWidth() > 0) {
-                    canvas.translate(yr1Var.getX(), yr1Var.getY());
-                    yr1Var.draw(canvas);
-                }
-                canvas.restore();
+                final String str = (String) obj;
+                TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
+                tLMethod_payments_getUniqueStarGift.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.e;
+                final long j = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(tLMethod_payments_getUniqueStarGift, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        cn.g3(new bz1(tLObject, i, z, j, i2, str));
+                    }
+                });
                 return;
         }
+    }
+
+    public az1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.c = z;
+        this.b = i;
+        this.e = i2;
+        this.d = j;
     }
 }

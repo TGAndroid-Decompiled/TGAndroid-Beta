@@ -1,29 +1,3 @@
 package defpackage;
-
-import org.telegram.ui.PremiumPreviewFragment;
-public final class zv8 implements Runnable {
-    public final byte a;
-    public final PremiumPreviewFragment b;
-
-    public zv8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
-        this.a = b;
-        this.b = premiumPreviewFragment;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.b;
-        switch (b) {
-            case 0:
-                premiumPreviewFragment.a.postOnAnimation(new zv8(premiumPreviewFragment, (byte) 2));
-                return;
-            case 1:
-                premiumPreviewFragment.getMediaDataController().V0(false);
-                return;
-            default:
-                premiumPreviewFragment.n0();
-                return;
-        }
-    }
+public abstract class zv8 {
 }

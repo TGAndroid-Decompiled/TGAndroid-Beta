@@ -1,62 +1,50 @@
 package defpackage;
-public final class ao9 implements Runnable {
-    public final byte a;
-    public final fo9 b;
 
-    public ao9(fo9 fo9Var, byte b) {
-        this.a = b;
-        this.b = fo9Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class ao9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final View b;
+    final Path c;
+    public final RectF d;
+    public final uo9 e;
+
+    public ao9(uo9 uo9Var, View view, Path path, RectF rectF) {
+        this.e = uo9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fo9 fo9Var = this.b;
-        switch (b) {
-            case 0:
-                wn9 wn9Var = fo9Var.d;
-                if (!wn9Var.l.isEmpty()) {
-                    wn9Var.l.clear();
-                    wn9Var.r();
-                    return;
-                }
-                return;
-            case 1:
-                wn9 wn9Var2 = fo9Var.d;
-                if (!wn9Var2.m.isEmpty()) {
-                    wn9Var2.m.clear();
-                    wn9Var2.r();
-                    return;
-                }
-                return;
-            case 2:
-                wn9 wn9Var3 = fo9Var.d;
-                if (!wn9Var3.n.isEmpty()) {
-                    wn9Var3.n.clear();
-                    wn9Var3.r();
-                    return;
-                }
-                return;
-            case 3:
-                fo9Var.d.w(vn9.b);
-                return;
-            case 4:
-                fo9Var.d.w(vn9.d);
-                return;
-            case 5:
-                fo9Var.d.w(vn9.e);
-                return;
-            default:
-                e95 e95Var = fo9Var.e;
-                if (e95Var != null && !e95Var.g && !e95Var.i) {
-                    e95Var.f();
-                }
-                bo9 bo9Var = fo9Var.h;
-                if (bo9Var != null) {
-                    bo9Var.run();
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int u0 = l8c.u0(l8c.X5, this.e.r2);
+        Paint paint = this.a;
+        paint.setColor(or2.p(u0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

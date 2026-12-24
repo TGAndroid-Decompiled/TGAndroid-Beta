@@ -1,15 +1,26 @@
 package defpackage;
-public final class at3 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public int e;
 
-    public at3(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class at3 implements Runnable {
+    public final byte a;
+    public final ft3 b;
+
+    public at3(ft3 ft3Var, byte b) {
+        this.a = b;
+        this.b = ft3Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ft3 ft3Var = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.e0(ft3Var);
+                return;
+            default:
+                DictationAsr.e0(ft3Var);
+                return;
+        }
     }
 }

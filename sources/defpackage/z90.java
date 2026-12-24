@@ -1,52 +1,14 @@
 package defpackage;
-public final class z90 {
-    public int a;
-    public String b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
-    public int g;
-    public String h;
-    public String i;
-    public byte j;
+public final class z90 implements y68 {
+    public static final z90 a = new Object();
+    public static final jj4 b = new jj4("eventsDroppedCount", y50.o(y50.n(fe9.class, new yz(1))));
+    public static final jj4 c = new jj4("reason", y50.o(y50.n(fe9.class, new yz(3))));
 
-    public final aa0 a() {
-        String str;
-        String str2;
-        String str3;
-        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
-            return new aa0(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" arch");
-        }
-        if (this.b == null) {
-            sb.append(" model");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" cores");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" ram");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" diskSpace");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" simulator");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" state");
-        }
-        if (this.h == null) {
-            sb.append(" manufacturer");
-        }
-        if (this.i == null) {
-            sb.append(" modelClass");
-        }
-        cub.b(xu2.m("Missing required properties:", sb));
-        return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        nr6 nr6Var = (nr6) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.g(b, nr6Var.a);
+        z68Var.a(c, nr6Var.b);
     }
 }

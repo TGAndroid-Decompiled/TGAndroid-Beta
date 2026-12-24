@@ -1,28 +1,31 @@
 package defpackage;
 
-import java.util.Comparator;
+import android.content.res.Resources;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.os.Build;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicInteger;
 public abstract class yr2 {
-    public static final wr2 a = new Object();
-    public static final xr2 b = new xr2(-1);
-    public static final xr2 c = new xr2(1);
+    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
 
-    public yr2 a(int i, int i2) {
-        return wr2.f(Integer.compare(i, i2));
+    public static defpackage.ab7 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.lo4 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr2.a(com.google.firebase.messaging.FirebaseMessagingService, lo4):ab7");
     }
 
-    public yr2 b(Object obj, Object obj2, Comparator comparator) {
-        return wr2.f(comparator.compare(obj, obj2));
-    }
-
-    public yr2 c(boolean z, boolean z2) {
-        return wr2.f(Boolean.compare(z, z2));
-    }
-
-    public yr2 d(boolean z, boolean z2) {
-        return wr2.f(Boolean.compare(z2, z));
-    }
-
-    public int e() {
-        return 0;
+    public static boolean b(Resources resources, int i) {
+        if (Build.VERSION.SDK_INT != 26) {
+            return true;
+        }
+        try {
+            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
+                return true;
+            }
+            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
+            return false;
+        } catch (Resources.NotFoundException unused) {
+            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
+            return false;
+        }
     }
 }

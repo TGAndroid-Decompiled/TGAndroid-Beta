@@ -1,20 +1,48 @@
 package defpackage;
-public final class nq4 extends oz2 {
-    public Object a;
-    public int b;
-    public final oq4 c;
-    public Object d;
-    public kq4 e;
 
-    public nq4(oq4 oq4Var, nz2 nz2Var) {
-        super(nz2Var);
-        this.c = oq4Var;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nq4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public lq4 g;
+    public boolean h;
+
+    public nq4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.e(null, this);
+    public final boolean a() {
+        byte b = this.d;
+        if (b == 0 || b == 1 || b == 2 || b == 3 || b == 5) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(nq4 nq4Var) {
+        if (this.d != nq4Var.d) {
+            if (a() && nq4Var.a()) {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public nq4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

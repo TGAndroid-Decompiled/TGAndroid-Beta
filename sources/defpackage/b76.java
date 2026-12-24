@@ -1,47 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class b76 implements Runnable {
+import android.graphics.Path;
+import android.view.View;
+public final class b76 implements kyc {
     public final byte a;
-    public final n86 b;
+    public final float b;
+    public final float c;
+    public final View d;
 
-    public b76(n86 n86Var, byte b) {
+    public b76(View view, float f, float f2, byte b) {
         this.a = b;
-        this.b = n86Var;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        n86 n86Var = this.b;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            case 1:
-                String str2 = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                    return;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
+                ((c76) view).b(f2, f, (Path) obj);
+                return;
             default:
-                String str3 = LaunchActivity.G1;
-                try {
-                    n86Var.run();
-                    return;
-                } catch (Exception e3) {
-                    zf4.g(e3, true);
-                    return;
-                }
+                Boolean bool = (Boolean) obj;
+                ((d2b) view).n(f2, f);
+                return;
         }
     }
 }

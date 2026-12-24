@@ -1,183 +1,183 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
 import java.util.ArrayList;
-public final class wda extends ViewGroup {
-    public final byte a = 0;
-    public AnimatorSet b;
-    public boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ScrollView n;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class wda {
+    public vda a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final mv6 f = new mv6();
+    public final ArrayList g = new ArrayList();
+    public final mv6 h = new mv6();
+    public final mv6 i = new mv6();
+    public final ArrayList j = new ArrayList();
+    public final int m = hwc.w0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public wda(xda xdaVar, Context context) {
-        super(context);
-        this.n = xdaVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public wda(boolean z) {
+        this.o = z;
     }
 
-    public final void a() {
-        ylb ylbVar = (ylb) this.n;
-        ylbVar.I = true;
-        ArrayList arrayList = ylbVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((wj5) arrayList2.get(i)).setOnClickListener(null);
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
+                }
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                uda udaVar = (uda) this.r.get(charSequence2);
+                if (udaVar == 0) {
+                    udaVar = new Object();
+                    udaVar.a = charSequence2;
+                    this.r.put(charSequence2, udaVar);
+                } else {
+                    this.q.remove((Object) udaVar);
+                }
+                udaVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, udaVar);
+                z = true;
+            }
+            if (z) {
+                et7.a0(this.m).a.b(new hw9(this, this.q, (byte) 24));
+            }
         }
-        c();
-        this.c = false;
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.b = animatorSet;
-        animatorSet.addListener(new xlb(this, arrayList2, (byte) 1));
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        ArrayList arrayList5 = this.d;
-        arrayList5.clear();
+    }
+
+    public final void b() {
         this.e.clear();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            wj5 wj5Var = (wj5) arrayList2.get(i2);
-            arrayList5.add(wj5Var);
-            arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        requestLayout();
-    }
-
-    public final void b(boolean z) {
-        xda xdaVar = (xda) this.n;
-        xdaVar.I = true;
-        ArrayList arrayList = xdaVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((wj5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        if (z) {
-            this.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            this.b = animatorSet;
-            animatorSet.addListener(new vda(this, arrayList2, (byte) 1));
-            ArrayList arrayList4 = this.f;
-            arrayList4.clear();
-            ArrayList arrayList5 = this.d;
-            arrayList5.clear();
-            this.e.clear();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                wj5 wj5Var = (wj5) arrayList2.get(i2);
-                arrayList5.add(wj5Var);
-                arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.SCALE_X, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.SCALE_Y, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(wj5Var, View.ALPHA, 1.0f, 0.0f));
-            }
-        } else {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                removeView((View) arrayList2.get(i3));
-            }
-            arrayList3.clear();
-            this.b = null;
-            this.c = false;
-            xdaVar.b.setAllowDrawCursor(true);
-        }
-        requestLayout();
+        this.f.b();
+        this.d.clear();
     }
 
     public final void c() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.e;
-        int i = 0;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        et7.a0(this.m).a.b(new tda(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        mv6 mv6Var = this.f;
+        if (mv6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
+                } else {
+                    return;
                 }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((View) arrayList.get(i2)).setScaleX(1.0f);
-                    ((View) arrayList.get(i2)).setScaleY(1.0f);
-                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+            } else {
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
+                } else {
+                    obj = arrayList2.get(i2 - size);
                 }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
+                if (obj instanceof ds3) {
+                    obj = ((ds3) obj).a;
                 }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-            default:
-                AnimatorSet animatorSet2 = this.b;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
+                if (obj instanceof ywa) {
+                    obj = ((ywa) obj).b;
                 }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setScaleX(1.0f);
-                    ((View) arrayList.get(i3)).setScaleY(1.0f);
-                    ((View) arrayList.get(i3)).setAlpha(1.0f);
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) mv6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        mv6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    mv6 mv6Var2 = this.h;
+                    TLObject tLObject = (TLObject) mv6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        mv6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    mv6 mv6Var3 = this.i;
+                    Object f = mv6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        mv6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) mv6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    mv6Var.l(-chat.id);
                 }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
+            }
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    View childAt = getChildAt(i5);
-                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wda.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        mv6 mv6Var = this.f;
+        if (mv6Var.m() != 0) {
+            mv6 mv6Var2 = this.h;
+            int m = mv6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) mv6Var.f(mv6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    mv6Var.l(user.id);
                 }
-                return;
-            default:
-                int childCount2 = getChildCount();
-                for (int i6 = 0; i6 < childCount2; i6++) {
-                    View childAt2 = getChildAt(i6);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
-                }
-                return;
+            }
         }
-    }
-
-    @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wda.onMeasure(int, int):void");
-    }
-
-    public wda(ylb ylbVar, Context context) {
-        super(context);
-        this.n = ylbVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
     }
 }

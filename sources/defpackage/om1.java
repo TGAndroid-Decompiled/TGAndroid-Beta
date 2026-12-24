@@ -1,98 +1,87 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class om1 implements Runnable {
-    public final byte a;
-    public final zv1 b;
-    public final boolean c;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class om1 extends FrameLayout {
+    public final h8c a;
+    public final bo b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    public om1(zv1 zv1Var, int i) {
-        this.a = (byte) 3;
-        this.b = zv1Var;
-        this.c = i;
+    public om1(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
+        LinearLayout j = dg9.j(context, 1);
+        addView(j, mgf.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        n9c.X(textView, l8c.A6, h8cVar);
+        j.addView(textView, mgf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        n9c.X(textView2, l8c.s6, h8cVar);
+        j.addView(textView2, mgf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        bo boVar = new bo(context);
+        this.b = boVar;
+        boVar.setTypeface(cn.o());
+        boVar.setTextSize(1, 13.0f);
+        addView(boVar, mgf.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
     @Override
-    public final void run() {
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        float M;
         int i;
-        int i2;
-        int i3;
-        yd2 yd2Var;
-        fc7 messageObject;
-        byte b = this.a;
-        boolean z = this.c;
-        zv1 zv1Var = this.b;
-        switch (b) {
-            case 0:
-                zv1Var.e = zv1Var.getMessagesController().M0(Long.valueOf(zv1Var.e.id));
-                if (zv1Var.W7()) {
-                    TLRPC.Chat chat = zv1Var.e;
-                    if (chat.in_news || !bf2.r0(chat)) {
-                        zv1Var.zb = false;
-                        if (z && !zv1Var.e.in_news) {
-                            zv1Var.O4(true, false, true);
-                            return;
-                        }
-                        if (zv1Var.e.in_news) {
-                            i = 2131752490;
-                        } else {
-                            i = 2131752492;
-                        }
-                        zv1Var.ac(i);
-                        if (z && zv1Var.e.in_news) {
-                            an1 an1Var = zv1Var.Eb;
-                            if (zv1Var.W7() && !zv1Var.isFinishing()) {
-                                zv1Var.Ab = true;
-                                bm.r(an1Var);
-                                bm.h3(an1Var, 3000L);
-                            }
-                        }
-                    }
-                }
-                zv1Var.Sc(zv1Var.Ab);
-                return;
-            case 1:
-                zv1Var.getNotificationsController().G(zv1Var.m6, 0L, !z ? 1 : 0);
-                zv1Var.Sc(false);
-                if (z) {
-                    i2 = 2131752301;
+        super.onDraw(canvas);
+        if (this.f) {
+            h8c h8cVar = this.a;
+            if (h8cVar != null) {
+                paint = h8cVar.c("paintDivider");
+            } else {
+                paint = l8c.h0;
+            }
+            Paint paint2 = paint;
+            if (paint2 != null) {
+                if (xo6.a0) {
+                    M = 0.0f;
                 } else {
-                    i2 = 2131752379;
+                    M = cn.M(17.0f);
                 }
-                zv1Var.ac(i2);
-                return;
-            case 2:
-                zv1Var.getMessagesController().b(!z ? 1 : 0, 0, zv1Var.m6);
-                if (z) {
-                    i3 = 2131752231;
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (xo6.a0) {
+                    i = cn.M(17.0f);
                 } else {
-                    i3 = 2131752427;
+                    i = 0;
                 }
-                zv1Var.ac(i3);
-                return;
-            case 3:
-                yr1 yr1Var = zv1Var.B0;
-                if (yr1Var != null) {
-                    int childCount = yr1Var.getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt = zv1Var.B0.getChildAt(i4);
-                        if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject.U(zv1Var.W3)) {
-                            yd2Var.Y3(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                zv1Var.W3 = null;
-                return;
-            default:
-                zv1Var.ld(0, z);
-                return;
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            }
         }
     }
 
-    public om1(zv1 zv1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = z;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

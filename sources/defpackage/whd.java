@@ -1,75 +1,63 @@
 package defpackage;
-public abstract class whd extends qt2 {
-    public final bi0 k;
 
-    public whd(bi0 bi0Var) {
-        this.k = bi0Var;
-    }
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
+public final class whd implements View.OnClickListener {
+    public final byte a;
+    public final cid b;
 
-    public void A(y4c y4cVar) {
-        n(new np6(y4cVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(p07 p07Var) {
-        return this.k.a(p07Var);
+    public whd(cid cidVar, byte b) {
+        this.a = b;
+        this.b = cidVar;
     }
 
     @Override
-    public y4c h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final p07 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(ufc ufcVar) {
-        this.j = spc.q(null);
-        B();
-    }
-
-    @Override
-    public void t(p07 p07Var) {
-        this.k.t(p07Var);
-    }
-
-    @Override
-    public final f77 u(Integer num, f77 f77Var) {
-        Void r1 = (Void) num;
-        return z(f77Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, bi0 bi0Var, y4c y4cVar) {
-        Void r1 = (Void) num;
-        A(y4cVar);
-    }
-
-    public f77 z(f77 f77Var) {
-        return f77Var;
+    public final void onClick(View view) {
+        byte b = this.a;
+        cid cidVar = this.b;
+        switch (b) {
+            case 0:
+                if (cidVar.y != null) {
+                    cn.x1(cidVar.R);
+                    cidVar.t0(cidVar.y, null);
+                    return;
+                }
+                return;
+            case 1:
+                if (cidVar.y != null) {
+                    cn.x1(cidVar.R);
+                    cidVar.t0(cidVar.y, null);
+                    return;
+                }
+                return;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) cidVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(cidVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            cidVar.R.setText(coerceToText.toString().trim());
+                            n7 n7Var = cidVar.R;
+                            n7Var.setSelection(n7Var.length());
+                            return;
+                        }
+                        cidVar.W = false;
+                        cidVar.x0(true);
+                        return;
+                    }
+                    cidVar.W = false;
+                    cidVar.x0(true);
+                    return;
+                }
+                cidVar.W = false;
+                cidVar.x0(true);
+                return;
+            default:
+                cidVar.p0();
+                return;
+        }
     }
 }

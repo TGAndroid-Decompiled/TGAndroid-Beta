@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nmb implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class nmb extends AnimatorListenerAdapter {
     public final byte a;
-    public final xnb b;
+    public final omb b;
 
-    public nmb(xnb xnbVar, byte b) {
+    public nmb(omb ombVar, byte b) {
         this.a = b;
-        this.b = xnbVar;
+        this.b = ombVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        xnb xnbVar = this.b;
+        omb ombVar = this.b;
         switch (b) {
             case 0:
-                xnbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ombVar.s.setVisibility(8);
                 return;
             case 1:
-                xnbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 2:
-                xnbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                xnbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                xnbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ombVar.s.setVisibility(8);
                 return;
             default:
-                xnbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xnbVar.m();
-                xnbVar.r.invalidate();
-                xnbVar.n.invalidate();
+                ombVar.s.setVisibility(8);
                 return;
         }
     }

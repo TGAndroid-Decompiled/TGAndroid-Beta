@@ -1,30 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class br7 extends xkc {
-    public static final int b = 0;
+import java.util.ArrayList;
+public final class br7 implements Runnable {
+    public final et7 a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final ArrayList e;
+    public final int f;
 
-    static {
-        xkc.h(new xkc());
+    public br7(et7 et7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
+        this.a = et7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.e = arrayList;
+        this.f = i3;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        cr7 cr7Var = (cr7) view;
-        cr7Var.a(ykcVar.d, ykcVar.A, (hkb) ykcVar.H);
-        cr7Var.b(ykcVar.e, false);
-        boolean z2 = ykcVar.f;
-        if (cr7Var.h != z2) {
-            cr7Var.h = z2;
-            cr7Var.G.a(z2);
-            cr7Var.invalidate();
-        }
-        cr7Var.setOnCheckboxClick(ykcVar.E);
-    }
-
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        return new cr7(context, k0cVar);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.br7.run():void");
     }
 }

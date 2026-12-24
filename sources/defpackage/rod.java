@@ -1,64 +1,15 @@
 package defpackage;
+public final class rod implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class rod extends c4 {
-    public static final Parcelable.Creator<rod> CREATOR = new ynd((byte) 10);
-    public double a;
-    public boolean b;
-    public int c;
-    public vs d;
-    public int e;
-    public htd f;
-    public double h;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rod)) {
-            return false;
-        }
-        rod rodVar = (rod) obj;
-        if (this.a == rodVar.a && this.b == rodVar.b && this.c == rodVar.c && af1.d(this.d, rodVar.d) && this.e == rodVar.e) {
-            htd htdVar = this.f;
-            if (af1.d(htdVar, htdVar) && this.h == rodVar.h) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    public rod(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        double d = this.a;
-        vcf.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        vcf.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        vcf.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        vcf.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        vcf.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        vcf.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rod.run():void");
     }
 }

@@ -1,37 +1,62 @@
 package defpackage;
 
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class nj2 {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final LinearLayout b;
-    public final nk8 c;
+import android.os.SystemClock;
+public final class nj2 implements i07 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public nj2(ContextThemeWrapper contextThemeWrapper, tt8 tt8Var, nk8 nk8Var) {
-        this.c = nk8Var;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232071, wi6.M0(2131753742, null), false, null);
-        c.setOnClickListener(new g80(tt8Var, (byte) 2));
-        c.d(-328966, -328966);
-        c.setSelectorColor(268435455);
-        View b6Var = new b6(contextThemeWrapper, (byte) 7);
-        b6Var.setMinimumWidth(bm.M(196.0f));
-        b6Var.setBackgroundColor(-15198184);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b6Var);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
-        if (wi6.a0) {
-            layoutParams.gravity = 5;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((f1c) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
-        layoutParams.width = -1;
-        layoutParams.height = bm.M(8.0f);
-        b6Var.setLayoutParams(layoutParams);
-        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
+    }
+
+    @Override
+    public final void b(ow8 ow8Var) {
+        if (this.c) {
+            a(p());
+        }
+        this.e = ow8Var;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            ((f1c) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final ow8 j() {
+        return (ow8) this.e;
+    }
+
+    @Override
+    public final long p() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((f1c) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            ow8 ow8Var = (ow8) this.e;
+            if (ow8Var.a == 1.0f) {
+                j = ayc.X(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * ow8Var.c;
+            }
+            return j + j2;
+        }
+        return j2;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
     }
 }

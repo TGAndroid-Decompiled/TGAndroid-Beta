@@ -1,27 +1,335 @@
 package defpackage;
 
-import android.graphics.RuntimeShader;
-public abstract class gc {
-    public static RuntimeShader a() {
-        return new RuntimeShader("uniform float2 uSize;\nuniform float2 uOrigin;\nuniform float uRadius;\nuniform float uTime;\nuniform float uIntensity;\nuniform float uSweep;\nuniform float uDark;\nuniform float uHalo;\nuniform float uDp;\nuniform float uLevel;\nuniform float uPulse;  // speech pulse: −1 = none, else 0..1 progress of a bright wave along the outline\nuniform float uPulseAng;\nuniform float3 uL0;  // light palette anchors (sea glass by default, derived from the chat theme)\nuniform float3 uL1;\nuniform float3 uL2;\nuniform float3 uLHi;\nuniform float uHaloW;  // Day constructor: halo width ×, halo strength ×, white lift, rim width ×, rim brightness ×\nuniform float uHaloS;\nuniform float uLift;\nuniform float uRimW;\nuniform float uRimB;\nuniform float3 uRim;\nuniform float uThin;  // [DICT-NIGHT-THIN] 1 = a one-line field, 0 = two lines and taller (eased with the height)\nuniform float uNStroke;  // [VOICE-FIELD-GLOW-TUNE] Night only: rim stroke ×, glow (halo + inner band) ×, saturation ×\nuniform float uNGlow;\nuniform float uNSat;\nuniform float uHue;  // [DICT-NIGHT-HUE] Night: the theme's hue offset from the stock blue, in turns (0 = stock)\nfloat3 hueShift(float3 c, float h) {  // [DICT-NIGHT-HUE] rotate the hue, keep saturation / value (HSV)\n    float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn;\n    if (d < 0.0001) return c;\n    float hh = mx == c.r ? (c.g - c.b) / d : (mx == c.g ? 2.0 + (c.b - c.r) / d : 4.0 + (c.r - c.g) / d);\n    hh = fract(hh / 6.0 + h);\n    float3 k = clamp(abs(fract(hh + float3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\n    return mx * mix(float3(1.0), k, d / mx);\n}\nfloat sdRound(float2 p, float2 b, float r) {\n    float2 q = abs(p) - b + r;\n    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\n// [DICT-NIGHT-SEAM] the rim hot spots / hue at an angle (the same formulas as below, reusable for blending)\nfloat hotAt(float a, float t) {\n    float h = 0.5 + 0.5 * sin(a * 2.0 + t * 1.15) * sin(a * 3.0 - t * 0.73 + 1.7);\n    h = smoothstep(0.15, 1.0, h);\n    return clamp(h * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n}\nhalf4 main(float2 fc) {\n    float2 hs = uSize * 0.5;\n    float2 c = uOrigin + hs;\n    float2 p = fc - c;\n    float d = sdRound(p, hs, uRadius);\n    float t = uTime;  // (wave speed is applied to uTime on the CPU)\n    float2 uv = (fc - uOrigin) / max(uSize.y, 1.0);\n    float ang = atan(p.y / max(hs.y, 1.0), p.x / max(hs.x, 1.0));\n    // hot spots travelling around the rim\n    float hot = 0.5 + 0.5 * sin(ang * 2.0 + t * 1.15) * sin(ang * 3.0 - t * 0.73 + 1.7);\n    hot = smoothstep(0.15, 1.0, hot);\n    hot = clamp(hot * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n    // palette\n    float3 cA = mix(uL0, float3(0.12, 0.40, 1.0), uDark);\n    float3 cB = mix(uL1, float3(0.22, 0.86, 1.0), uDark);\n    float3 cC = mix(uL2, float3(0.43, 0.33, 1.0), uDark);\n    // [DICT-DAY-STILL] user 11-11, Day: the hues don't travel around the field — each side keeps its own wallpaper tone\n    // (the colour clock runs in Night only; the halo's wave / pulse still move)\n    float tc = t * uDark;\n    float3 col = mix(cA, cB, 0.5 + 0.5 * sin(ang * 1.0 + tc * 0.9));\n    col = mix(col, cC, 0.5 + 0.5 * sin(ang * 2.0 - tc * 0.6 + uv.x * 1.3));\n    float dO = max(d, 0.0), dI = min(d, 0.0);\n    // [DICT-DAY-OUTSIDE] user 11-11, Day: the glow lives outside the field (a stronger, cleaner halo, half the white\n    // lift), the inside is clean white with only a thin light rim. [DICT-AA] user 11-11: both sides are computed and blended over ~1.4 dp across the edge (was a hard\n    // if/else at d = 0: jagged, unsmoothed pixels along the field border in Day)\n    float aO = 0.0; float3 cO = col;\n    {\n        // Light: a tighter, richer halo (no milky haze over the page); Dark unchanged\n        float hw = mix(uHaloW, 1.0, uDark), hsx = mix(uHaloS, 1.0, uDark);\n        float wav = 1.0 + (1.0 - uDark) * 0.40 * sin(ang * 3.0 + t * 1.3) * sin(ang * 2.0 - t * 0.8 + 1.1);  // [DICT-DAY-WAVE] Day: the halo's reach waves along the outline\n        float halo = exp(-dO / (uHalo * mix(0.22, 0.36, uDark) * hw * wav)) * (mix(0.58, 0.22, uDark) + mix(0.42, 0.78, uDark) * hot);  // Light: emits outward\n        halo *= 1.0 - smoothstep(uHalo * 0.7 * hw, uHalo * hw, dO);\n        aO = clamp(halo * mix(1.0 + 0.35 * uLevel, 0.85, uDark) * hsx, 0.0, 1.0);  // [DICT-DAY-VOICE] Day: calmer at rest, brighter with the voice\n        // Day: a soft white LIFT halo underneath the coloured one (separates the field from busy wallpaper)\n        float lift = (1.0 - uDark) * 0.5 * uLift * exp(-dO / (uHalo * 0.32 * hw)) * (1.0 - smoothstep(uHalo * 0.8 * hw, uHalo * 1.1 * hw, dO));\n        cO = (cO * aO + float3(1.0) * lift * (1.0 - aO)) / max(aO + lift * (1.0 - aO), 0.0001);\n        aO = aO + lift * (1.0 - aO);\n        // [DICT-DAY-BORDER] user 11-11, Day: one gradient glow around the field with a small neat DARKENED border right on\n        // the edge (the glow's own hue, deeper) — the field keeps its full size, the boundary still reads crisp\n        float qb = dO / (0.6 * uDp);\n        float bline = (1.0 - uDark) * exp(-qb * qb) * 0.26;\n        float3 bc = mix(col, uRim, 0.5) * 0.72;\n        cO = (cO * aO + bc * bline) / max(aO + bline, 0.0001);\n        aO = min(1.0, aO + bline);\n        aO *= mix(1.0, uNGlow, uDark);  // [VOICE-FIELD-GLOW-TUNE]\n    }\n    float aI = 0.0; float3 cI = col;\n    // [DICT-NIGHT-SEAM] user 11-12, Night: the angle from the field's centre flips from the top edge's to the bottom\n    // edge's across its middle line, so the hues / hot spots met there in a hard seam. Away from the rim the inside now\n    // blends the top and bottom edges' values smoothly across the middle (right at the rim: the true angle, so it still\n    // meets the outer halo exactly). Day unchanged.\n    {\n        float mI = smoothstep(0.0, 9.0 * uDp, -dI) * uDark * 0.55;  // user 11-12: a middle ground — keep most of the original aurora, only soften the seam\n        if (mI > 0.0) {\n            float wy = smoothstep(-0.35 * hs.y, 0.35 * hs.y, p.y);\n            float aN = atan(-1.0, p.x / max(hs.x, 1.0)), aS = atan(1.0, p.x / max(hs.x, 1.0));\n            float hb = mix(hotAt(aN, t), hotAt(aS, t), wy);\n            float3 cN = mix(mix(cA, cB, 0.5 + 0.5 * sin(aN + tc * 0.9)), cC, 0.5 + 0.5 * sin(aN * 2.0 - tc * 0.6 + uv.x * 1.3));\n            float3 cS = mix(mix(cA, cB, 0.5 + 0.5 * sin(aS + tc * 0.9)), cC, 0.5 + 0.5 * sin(aS * 2.0 - tc * 0.6 + uv.x * 1.3));\n            hot = mix(hot, hb, mI);\n            col = mix(col, mix(cN, cS, wy), mI);\n        }\n    }\n    {\n        float rim = exp(dI / (mix(0.9 * uRimW, 1.4, uDark) * uDp)) * (mix(0.62, 0.45, uDark) + mix(0.38, 0.55, uDark) * hot) * mix(uRimB, 1.0, uDark);\n        // [DICT-NIGHT-THIN] user 11-12: the inner band also counts the OPPOSITE edge (top + bottom bands add up smoothly) — with\n        // the nearest edge only, the two bands met in a hard crease along the middle of a short field\n        float band = (exp(dI / (11.0 * uDp)) + exp(-(2.0 * hs.y + dI) / (11.0 * uDp))) * (0.25 + 0.75 * hot);\n        float n = sin(uv.x * 3.1 + t * 0.8 + sin(uv.y * 4.0 - t * 0.5) * 1.2) * sin(uv.y * 5.0 - t * 0.6 + sin(uv.x * 2.3 + t * 0.4) * 1.4);\n        n = 0.5 + 0.5 * n; n = n * n;\n        // Light is RIM-LED: a crisp luminous rim + a second, slightly wider rim glow; the interior stays clean white\n        // glass (only a ≤ 5.5 % tint that fades inward from the rim — no flowing blobs over the text). Dark unchanged.\n        float inner = n * mix(0.0, 0.20, uDark) * (0.7 + 0.5 * uLevel);  // Light: a clean inside, no flows\n        float rim2 = exp(dI / (mix(1.8, 2.2, uDark) * uDp)) * (0.5 + 0.5 * hot);\n        // [DICT-NIGHT-THIN] Night, one-line field: the inside glow + the clouds calmer (they crowd its middle); back to full\n        // as the field grows to two lines, following its height (no step)\n        float thinK = 1.0 - 0.45 * uThin * uDark;\n        aI = rim * mix(0.22, 0.95, uDark) * mix(1.0, uNStroke, uDark) + rim2 * mix(0.02, 0.0, uDark) + (band * mix(0.0, 0.42, uDark) * mix(1.0, uNGlow, uDark) + inner) * thinK;  // [VOICE-FIELD-GLOW-TUNE] × // Light: no inward smear\n        cI = mix(col, mix(uLHi, float3(0.86, 0.95, 1.0), uDark), clamp(rim, 0.0, 1.0) * mix(0.12, 0.55, uDark));\n        cI = mix(cI, uRim, (1.0 - uDark) * clamp(rim * 1.2, 0.0, 1.0) * 0.85);  // Day: the rim in its own, deeper colour\n        // Light: a brighter, cleaner field — a luminous white fill under the vivid flows (away from the rim)\n        float wf = (1.0 - uDark) * 0.55 * (1.0 - clamp(rim * 1.3 + rim2 * 0.6, 0.0, 1.0));\n        cI = (cI * aI + float3(1.0) * wf) / max(aI + wf, 0.0001);\n        aI += wf;\n        // Light: a crisp, bright inner rim line ~1.7 dp inside the edge (pale tint) — the boundary reads clearly\n        float ql = (dI + 1.4 * uDp) / (0.6 * uDp);\n        float hl = (1.0 - uDark) * exp(-ql * ql) * 0.6;\n        float3 hlc = mix(uLHi, float3(1.0), 0.35);\n        cI = (cI * aI + hlc * hl) / max(aI + hl, 0.0001);\n        aI = min(1.0, aI + hl);\n    }\n    float kx = smoothstep(-0.7 * uDp, 0.7 * uDp, d);\n    float a = mix(aI, aO, kx);\n    float3 outc = (cI * aI * (1.0 - kx) + cO * aO * kx) / max(a, 0.0001);\n    if (uPulse >= 0.0) {\n        // a lighter wave (~30 % of the perimeter, soft falloff) travels ~0.6 turn along the border, blooming, then fades\n        float head = uPulseAng + uPulse * 3.77;\n        float da = abs(mod(ang - head + 3.14159, 6.28318) - 3.14159);\n        float seg = exp(-da * da / 0.8) * sin(uPulse * 3.14159);\n        // confined to the rim stroke: a gentle brightening along the outline, no bloom outside it\n        float edge = exp(-abs(d) / (1.6 * uDp));\n        float pa = seg * edge * 0.38;\n        outc = mix(outc, mix(uLHi, float3(0.80, 0.93, 1.0), uDark), clamp(pa / max(a + pa, 0.0001), 0.0, 1.0));\n        a += pa;\n    }\n    if (uSweep >= 0.0) {\n        // the iPhone \"Enhancing…\" band: slanted (top leads), cyan-white core, blue edges, a purple haze trailing behind\n        float x = (fc.x - uOrigin.x) / max(uSize.x, 1.0);\n        float pos = mix(-0.35, 1.35, uSweep);\n        float k = (x - pos + (fc.y - c.y) / max(uSize.x, 1.0) * 0.9) / 0.15;\n        float core = exp(-k * k * 1.6);\n        float body = exp(-k * k * 0.22);\n        float trail = k < 0.0 ? exp(k * 0.32) * (1.0 - exp(-k * k * 0.5)) : 0.0;\n        float inside = 1.0 - smoothstep(-1.0, 1.0, d);\n        float near = exp(-max(d, 0.0) / (uHalo * 0.3));\n        float m = inside * mix(0.22, 1.0, uDark) + 0.6 * near * (1.0 - inside);\n        float3 cBand = mix(uL0, float3(0.18, 0.55, 1.0), uDark);\n        float3 cCore = mix(uLHi, float3(0.62, 0.95, 1.0), uDark);\n        float3 cTrail = mix(uL2, float3(0.42, 0.30, 0.95), uDark);\n        float aB = body * 0.30 * m, aC = core * mix(0.30, 0.34, uDark) * m, aT = trail * mix(0.20, 0.26, uDark) * m;\n        float sa = aB + aC + aT;\n        float3 sc = (cBand * aB + cCore * aC + cTrail * aT) / max(sa, 0.0001);\n        outc = mix(outc, sc, clamp(sa / max(a + sa, 0.0001), 0.0, 1.0));\n        a += sa;\n    }\n    if (uDark > 0.5 && uHue != 0.0) outc = hueShift(clamp(outc, 0.0, 1.0), uHue);  // [DICT-NIGHT-HUE]\n    if (uDark > 0.5 && uNSat != 1.0) { float lu = dot(outc, float3(0.299, 0.587, 0.114)); outc = clamp(mix(float3(lu), outc, uNSat), 0.0, 1.0); }  // [VOICE-FIELD-GLOW-TUNE]\n    a = clamp(a * uIntensity, 0.0, 1.0);\n    return half4(half3(outc * a), half(a));\n}\n");
+import android.animation.AnimatorSet;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.lang.reflect.Field;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ProfileActivity;
+public final class gc implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final Object b;
+
+    public gc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static RuntimeShader b(String str) {
-        return new RuntimeShader(str);
-    }
-
-    public static void c() {
-    }
-
-    public static RuntimeShader d() {
-        return new RuntimeShader("uniform shader content;\nuniform shader alphaMask;\nuniform shader overlay;\nuniform float4 background_color_premultiplied;\nuniform float2 shader_offset;\nhalf4 main(float2 coord) {\n    half4 source = content.eval(coord);\n    half4 background = half4(background_color_premultiplied);\n    half4 base = source + background * (1.0 - source.a);\n    float2 shaderCoord = coord + shader_offset;\n    base *= alphaMask.eval(shaderCoord).a;\n    half4 top = overlay.eval(shaderCoord);\n    return top + base * (1.0 - top.a);\n}");
-    }
-
-    public static RuntimeShader e(String str) {
-        return new RuntimeShader(str);
-    }
-
-    public static RuntimeShader f() {
-        return new RuntimeShader("uniform float2 center;uniform float radius;uniform float feather;uniform half rim;uniform half mode;half4 main(float2 p) {  float m = smoothstep(radius - feather, radius, distance(p, center));  if (mode < 0.5) return half4(half(1.0 - m));  half b = rim * half(1.0 - abs(m * 2.0 - 1.0));  return half4(b, b, b, b);}");
+    @Override
+    public final boolean onPreDraw() {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        a aVar;
+        Object[] objArr;
+        boolean z;
+        uo9 uo9Var;
+        za zaVar;
+        boolean z2;
+        h7 h7Var;
+        h7 h7Var2;
+        h7 h7Var3;
+        z8c z8cVar;
+        z8c z8cVar2;
+        z8c z8cVar3;
+        byte b = this.a;
+        x82 x82Var = null;
+        boolean z3 = false;
+        int i = 0;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        r5 = false;
+        boolean z4 = false;
+        z3 = false;
+        float f = 0.0f;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hc hcVar = (hc) obj;
+                View view = hcVar.b;
+                int[] iArr = hcVar.r;
+                view.getLocationInWindow(iArr);
+                int i2 = iArr[1];
+                if (i2 != hcVar.s) {
+                    hcVar.s = i2;
+                    e5b e5bVar = hcVar.c;
+                    if (e5bVar.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = e5bVar.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == e5bVar && e5bVar.getWidth() != 0) {
+                        e5bVar.onMeasure(View.MeasureSpec.makeMeasureSpec(e5bVar.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(e5bVar.getHeight(), 1073741824));
+                        e5bVar.onLayout(false, e5bVar.getLeft(), e5bVar.getTop(), e5bVar.getRight(), e5bVar.getBottom());
+                        e5bVar.invalidate();
+                    }
+                }
+                return true;
+            case 1:
+                qe qeVar = (qe) obj;
+                if (qeVar.w.H0 != null && qeVar.a()) {
+                    qeVar.invalidate();
+                }
+                return true;
+            case 2:
+                df dfVar = (df) obj;
+                if (dfVar.h != null) {
+                    ViewTreeObserver viewTreeObserver = dfVar.g.getViewTreeObserver();
+                    if (viewTreeObserver.isAlive()) {
+                        viewTreeObserver.removeOnPreDrawListener(dfVar.h);
+                    }
+                    dfVar.h = null;
+                    dfVar.g = null;
+                }
+                AnimatorSet d = dfVar.d(1.0f, 1.0f, null);
+                dfVar.a = d;
+                d.start();
+                dfVar.q();
+                return true;
+            case 3:
+                aVar = ((e) ((bv1) obj).d).actionBar;
+                aVar.invalidate();
+                return true;
+            case 4:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                float f2 = ChatActivityEnterView.s9;
+                xz1 xz1Var = chatActivityEnterView.j2;
+                tz1 tz1Var = chatActivityEnterView.i1;
+                if (tz1Var != null && tz1Var.getVisibility() == 0) {
+                    objArr = 1;
+                } else {
+                    objArr = null;
+                }
+                if (objArr == null || chatActivityEnterView.x3) {
+                    chatActivityEnterView.q7 = false;
+                }
+                ut3 ut3Var = chatActivityEnterView.m1;
+                if ((ut3Var == null || !ut3Var.q()) && !chatActivityEnterView.q7 && (chatActivityEnterView.x3 || (chatActivityEnterView.n <= 0.0f && (objArr != null || chatActivityEnterView.p7)))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (chatActivityEnterView.p7 != z && chatActivityEnterView.j7 != null) {
+                    chatActivityEnterView.p7 = z;
+                    chatActivityEnterView.v2();
+                    chatActivityEnterView.requestLayout();
+                }
+                if (chatActivityEnterView.W0()) {
+                    float e = chatActivityEnterView.n7.e(!chatActivityEnterView.p7);
+                    io ioVar = chatActivityEnterView.m7;
+                    ut3 ut3Var2 = chatActivityEnterView.m1;
+                    if (ut3Var2 != null && ut3Var2.q()) {
+                        z3 = true;
+                    }
+                    float e2 = ioVar.e(z3);
+                    float max = Math.max(Math.min(Math.min(1.0f, chatActivityEnterView.n), e), e2);
+                    float max2 = Math.max(Math.min(chatActivityEnterView.h, e), e2);
+                    yc ycVar = chatActivityEnterView.j7;
+                    xc xcVar = ycVar.d;
+                    xcVar.setScaleX(max2);
+                    xcVar.setScaleY(max2);
+                    ycVar.setAlpha(max);
+                    if (xz1Var != null && (xz1Var.getAlpha() != max || xz1Var.getScaleX() != max2 || xz1Var.getScaleY() != max2)) {
+                        xz1Var.animate().cancel();
+                        chatActivityEnterView.n2 = max;
+                        xz1Var.setAlpha(max);
+                        xz1Var.setScaleX(max2);
+                        xz1Var.setScaleY(max2);
+                    }
+                }
+                return true;
+            case 5:
+                a52 a52Var = (a52) obj;
+                p00 p00Var = a52Var.i3;
+                a52Var.S();
+                if (a52Var.K1 != null) {
+                    if (p00Var.j != a52Var.c4) {
+                        a52Var.t1();
+                    }
+                    a52Var.D(p00Var);
+                }
+                RectF rectF = a52Var.r4;
+                RectF rectF2 = a52Var.s4;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = a52Var.s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    x82Var = chatAttachAlertPhotoLayout.T;
+                }
+                if (chatAttachAlertPhotoLayout != null && x82Var != null && !a52Var.o1 && p00Var.x && a52Var.K1 == chatAttachAlertPhotoLayout && a52Var.L1 == null && !p00Var.m && !chatAttachAlertPhotoLayout.k1 && chatAttachAlertPhotoLayout.getVisibility() == 0 && chatAttachAlertPhotoLayout.getAlpha() == 1.0f && chatAttachAlertPhotoLayout.getTranslationX() == 0.0f && chatAttachAlertPhotoLayout.getScaleX() == 1.0f && chatAttachAlertPhotoLayout.getScaleY() == 1.0f && x82Var.getVisibility() == 0 && x82Var.getAlpha() == 1.0f && x82Var.getTranslationX() == 0.0f && x82Var.getScaleX() == 1.0f && x82Var.getScaleY() == 1.0f && x82Var.getWidth() > 0 && x82Var.getHeight() > 0 && !x82Var.f1()) {
+                    z4 = true;
+                }
+                if (z4) {
+                    float x = x82Var.getX() + chatAttachAlertPhotoLayout.getX();
+                    float y = chatAttachAlertPhotoLayout.getY() + x82Var.getY();
+                    rectF2.set(x + 1.0f, p00Var.u + cn.M(24.0f) + 1.0f, (x + x82Var.getWidth()) - 1.0f, (x82Var.getHeight() + y) - 1.0f);
+                    z4 = !rectF2.isEmpty();
+                    f = y;
+                }
+                if (z4 != a52Var.t4 || (z4 && !rectF2.equals(rectF))) {
+                    a52Var.t4 = z4;
+                    if (z4) {
+                        rectF.set(rectF2);
+                        a52Var.u4 = ((rectF.top - 1.0f) - f) - 1.0f;
+                    } else {
+                        a52Var.u4 = Float.NaN;
+                    }
+                    a52Var.d.invalidate();
+                    if (x82Var != null) {
+                        x82Var.invalidate();
+                    }
+                }
+                return true;
+            case 6:
+                h82 h82Var = (h82) obj;
+                u72 u72Var = h82Var.d.l2;
+                if (u72Var != null) {
+                    f = u72Var.d;
+                }
+                if (f != h82Var.U0) {
+                    h82Var.U0 = f;
+                    h82Var.x0();
+                }
+                return true;
+            case 7:
+                Field field = EditTextBoldCursor.I1;
+                yt4 yt4Var = ((EditTextBoldCursor) obj).c1;
+                if (yt4Var != null) {
+                    yt4Var.c();
+                }
+                return true;
+            case 8:
+                ((c76) obj).invalidate();
+                return true;
+            case 9:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.r4();
+                profileActivity.s4();
+                return true;
+            case 10:
+                s3b s3bVar = (s3b) obj;
+                if (s3bVar.a && s3bVar.b > 0) {
+                    s3bVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
+                }
+                s3bVar.s();
+                if (s3bVar.k0 && (uo9Var = s3bVar.I) != null && !uo9Var.g0()) {
+                    float p = s3bVar.p();
+                    if (!Float.isInfinite(p)) {
+                        s3bVar.k0 = false;
+                        s3bVar.u(s3bVar.I, Math.round(p - s3bVar.b0));
+                        s3bVar.C();
+                    }
+                }
+                if (s3bVar.a && s3bVar.b > 0) {
+                    s3bVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
+                    s3bVar.b--;
+                    s3bVar.c++;
+                }
+                return true;
+            case 11:
+                ((llb) obj).B0();
+                return true;
+            case 12:
+                ied iedVar = (ied) ((kac) obj).b;
+                if (iedVar.J) {
+                    iedVar.i1();
+                }
+                return true;
+            case 13:
+                xdd xddVar = (xdd) obj;
+                ied iedVar2 = xddVar.e;
+                if (iedVar2.i0 != null && (zaVar = iedVar2.a) != null) {
+                    if (iedVar2.z0 && !zaVar.canScrollVertically(1)) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (iedVar2.k0 != z2) {
+                        iedVar2.k0 = z2;
+                        iedVar2.i0.animate().cancel();
+                        vj6 vj6Var = iedVar2.i0;
+                        if (z2) {
+                            vj6Var.setVisibility(0);
+                            iedVar2.i0.animate().alpha(1.0f).setDuration(180L).setInterpolator(m93.g).start();
+                        } else {
+                            vj6Var.setAlpha(0.0f);
+                            iedVar2.i0.setVisibility(4);
+                        }
+                    }
+                }
+                iedVar2.q1();
+                View m = iedVar2.a.i3.m(iedVar2.h);
+                if (m != null) {
+                    f = m.getY();
+                    i = m.getHeight();
+                }
+                if (m != xddVar.a || f != xddVar.b || i != xddVar.c) {
+                    xddVar.a = m;
+                    xddVar.b = f;
+                    xddVar.c = i;
+                    iedVar2.j1();
+                }
+                return true;
+            case 14:
+                mgd mgdVar = (mgd) obj;
+                ved vedVar = mgdVar.c;
+                float cardRotationX = vedVar.getCardRotationX();
+                float cardRotationY = vedVar.getCardRotationY();
+                if (cardRotationX != mgdVar.e0 || cardRotationY != mgdVar.f0) {
+                    mgdVar.e0 = cardRotationX;
+                    mgdVar.f0 = cardRotationY;
+                    mgdVar.P.invalidate();
+                }
+                return true;
+            case 15:
+                thd thdVar = (thd) ((h7) obj).c;
+                h7 h7Var4 = thdVar.x;
+                if (h7Var4 != null && thdVar.d0 != null && h7Var4.getHeight() > 0 && thdVar.d0.getHeight() > 0) {
+                    float currentActionBarHeight = a.getCurrentActionBarHeight() + thdVar.getSimpleGlassTopInset();
+                    if (thdVar.w.getVisibility() == 0) {
+                        currentActionBarHeight = Math.max(currentActionBarHeight, (thdVar.w.getScaleY() * (thdVar.w.getContentBottom() - thdVar.w.getPivotY())) + thdVar.w.getPivotY() + thdVar.w.getY());
+                    }
+                    float max3 = Math.max(0.0f, Math.min(thdVar.fragmentView.getHeight() - thdVar.fragmentView.getPaddingBottom(), thdVar.d0.getY()) - currentActionBarHeight);
+                    float min = Math.min(1.0f, Math.max(0.0f, max3 - (Math.min(cn.M(12.0f), max3 / 4.0f) * 2.0f)) / thdVar.x.getHeight());
+                    thdVar.x.setPivotX(h7Var.getWidth() / 2.0f);
+                    thdVar.x.setPivotY(h7Var2.getHeight() / 2.0f);
+                    thdVar.x.setScaleX(min);
+                    thdVar.x.setScaleY(min);
+                    thdVar.x.setTranslationY((((max3 / 2.0f) + currentActionBarHeight) - h7Var3.getTop()) - (thdVar.x.getHeight() / 2.0f));
+                }
+                if (thdVar.e0 != null || thdVar.f0 < 1.0f) {
+                    thdVar.O0();
+                }
+                return true;
+            default:
+                jid jidVar = (jid) obj;
+                z8c z8cVar4 = jidVar.n;
+                if (z8cVar4 != null && jidVar.I != null && z8cVar4.getHeight() > 0 && jidVar.I.getHeight() > 0) {
+                    float max4 = Math.max(a.getCurrentActionBarHeight() + jidVar.getSimpleGlassTopInset(), jidVar.r.getY() + jidVar.r.getHeight());
+                    float max5 = Math.max(0.0f, Math.min(jidVar.fragmentView.getHeight() - jidVar.fragmentView.getPaddingBottom(), jidVar.I.getY()) - max4);
+                    float min2 = Math.min(1.0f, Math.max(0.0f, max5 - (Math.min(cn.M(12.0f), max5 / 4.0f) * 2.0f)) / jidVar.n.getHeight());
+                    jidVar.n.setPivotX(z8cVar.getWidth() / 2.0f);
+                    jidVar.n.setPivotY(z8cVar2.getHeight() / 2.0f);
+                    jidVar.n.setScaleX(min2);
+                    jidVar.n.setScaleY(min2);
+                    jidVar.n.setTranslationY((((max5 / 2.0f) + max4) - z8cVar3.getTop()) - (jidVar.n.getHeight() / 2.0f));
+                }
+                return true;
+        }
     }
 }

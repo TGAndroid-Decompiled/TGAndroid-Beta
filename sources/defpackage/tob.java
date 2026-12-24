@@ -1,20 +1,10 @@
 package defpackage;
+public final class tob {
+    public final long a;
+    public final long b;
 
-import android.content.Context;
-import android.view.View;
-public final class tob extends tk6 {
-    public final uob S;
-
-    public tob(uob uobVar, Context context, float f) {
-        super(context, f);
-        this.S = uobVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        View view = this.S.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    public tob(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

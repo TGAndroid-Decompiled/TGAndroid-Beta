@@ -1,67 +1,43 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowInsets;
-public final class ooa implements t45, l18, m8, u45 {
+import org.telegram.tgnet.TLRPC;
+public final class ooa implements Runnable {
     public final byte a;
-    public final tpa b;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final f38 f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public ooa(tpa tpaVar, byte b) {
+    public ooa(eqa eqaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, fi7 fi7Var, int i4) {
+        this.a = (byte) 0;
+        this.f = eqaVar;
+        this.b = i;
+        this.h = message;
+        this.d = i2;
+        this.e = i3;
+        this.n = message2;
+        this.r = fi7Var;
+        this.c = i4;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ooa.run():void");
+    }
+
+    public ooa(svb svbVar, xub xubVar, int i, int i2, bsb bsbVar, boolean z, boolean z2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = tpaVar;
-    }
-
-    @Override
-    public final bhd N1(View view, bhd bhdVar) {
-        WindowInsets g = bhdVar.g();
-        tpa tpaVar = this.b;
-        tpaVar.m0(g);
-        hx5 f = bhdVar.a.f(519);
-        if (!tpaVar.x2.equals(f)) {
-            tpaVar.x2 = f;
-            tpaVar.c.requestLayout();
-        }
-        return bhd.b;
-    }
-
-    @Override
-    public final int i() {
-        return p0c.u0(p0c.X5, this.b.H0);
-    }
-
-    @Override
-    public final void m(KeyEvent keyEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        tpa tpaVar = this.b;
-        switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = tpaVar.A2) != null && o8Var.isShowing()) {
-                    tpaVar.A2.d(true);
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = tpaVar.A2) != null && o8Var2.isShowing()) {
-                    tpaVar.A2.d(true);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void o(int i) {
-        tpa tpaVar = this.b;
-        wt3 wt3Var = tpaVar.F2;
-        if (Build.VERSION.SDK_INT >= 31 && wt3Var != null) {
-            if (q7e.a(i, 4)) {
-                wt3Var.h(tpaVar.V0.e());
-            }
-            wt3Var.e(tpaVar.K2, tpaVar.b.getWidth(), tpaVar.b.getHeight());
-        }
+        this.f = svbVar;
+        this.h = xubVar;
+        this.b = i;
+        this.c = i2;
+        this.n = bsbVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

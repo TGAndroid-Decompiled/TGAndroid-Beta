@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_stars;
 public class TLMethod_payments_getStarsGiveawayOptions extends TLMethod<Vector<TL_stars.TL_starsGiveawayOption>> {
     @Override
     public Vector<TL_stars.TL_starsGiveawayOption> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new stb((byte) 7));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 12));
     }
 
     @Override

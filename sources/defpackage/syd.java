@@ -1,61 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class syd {
-    public byte a;
-    public Object b;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
+public final class syd extends yb5 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
 
-    public syd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public syd(int i, am4 am4Var, ec5 ec5Var, fc5 fc5Var, Context context, Looper looper) {
+        super(4, am4Var, ec5Var, fc5Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    public final String a(kqf kqfVar) {
-        String str;
-        r1e r1eVar = (r1e) this.b;
-        byte b = this.a;
-        try {
-            if (r1eVar.E != null) {
-                ftd ftdVar = r1eVar.E;
-                String packageName = r1eVar.C.getPackageName();
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b != 4) {
-                            if (b != 5) {
-                                if (b != 6) {
-                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
-                                } else {
-                                    str = "START_CONNECTION";
-                                }
-                            } else {
-                                str = "IS_FEATURE_SUPPORTED";
-                            }
-                        } else {
-                            str = "CONSUME_ASYNC";
-                        }
-                    } else {
-                        str = "ACKNOWLEDGE_PURCHASE";
-                    }
-                } else {
-                    str = "LAUNCH_BILLING_FLOW";
-                }
-                b1e b1eVar = new b1e(kqfVar);
-                jsd jsdVar = (jsd) ftdVar;
-                Parcel X = jsdVar.X();
-                X.writeString(packageName);
-                X.writeString(str);
-                int i = hsd.a;
-                X.writeStrongBinder(b1eVar);
-                jsdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            }
-            throw null;
-        } catch (Exception e) {
-            r1eVar.E(95, 28, w2e.p);
-            d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            kqfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
         }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof i5g) {
+            return (i5g) queryLocalInterface;
+        }
+        return new i5g(iBinder);
+    }
+
+    @Override
+    public final pg4[] f() {
+        return hde.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

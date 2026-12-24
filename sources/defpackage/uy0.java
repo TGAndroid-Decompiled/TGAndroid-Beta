@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public abstract class uy0 extends sz0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public l61 Q1;
+import org.telegram.tgnet.TLRPC;
+public final class uy0 implements kyc {
+    public final byte a;
+    public final sz0 b;
 
-    public uy0(Context context, k0c k0cVar) {
-        super(context, (e) null, false, false, k0cVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public uy0(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
     @Override
-    public final CharSequence F0() {
-        return null;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    public final void a(Object obj) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                kz0 kz0Var = sz0Var.H;
+                if (kz0Var != null) {
+                    if (bool.booleanValue()) {
+                        kz0Var.T = System.currentTimeMillis();
+                        kz0Var.v("main_button_pressed", null);
+                        return;
+                    }
+                    kz0Var.T = System.currentTimeMillis();
+                    kz0Var.v("secondary_button_pressed", null);
+                    return;
+                }
+                return;
+            default:
+                cn.g3(new a30(sz0Var, (TLRPC.UserFull) obj, (byte) 23));
+                return;
+        }
     }
 }

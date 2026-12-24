@@ -1,17 +1,45 @@
 package defpackage;
-public final class sge implements m08 {
-    public static final sge a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, new gqd(1)));
+import android.os.Build;
+public abstract class sge {
+    public static int a(dm0 dm0Var, cm0 cm0Var) {
+        byte b = dm0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (cm0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

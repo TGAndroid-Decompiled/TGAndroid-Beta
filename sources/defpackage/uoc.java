@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class uoc extends c4 {
-    public static final Parcelable.Creator<uoc> CREATOR = new psd((byte) 20);
-    public final boolean a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class uoc extends zo9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public uoc(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uoc) || this.a != ((uoc) obj).a) {
-            return false;
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        vcf.s(parcel, r);
+    public final int b() {
+        return 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
+    }
+
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        if (i == 0) {
+            return new vp9(new toc(this.c, (byte) 0));
+        }
+        return new vp9(this.d);
     }
 }

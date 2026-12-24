@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class wd7 extends b02 {
-    public final boolean A0;
-    public final fe7 B0;
-    public final b02 z0;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class wd7 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
 
-    public wd7(fe7 fe7Var, Context context, int i, k0c k0cVar, b02 b02Var, boolean z) {
-        super(i, k0cVar, context, false);
-        this.B0 = fe7Var;
-        this.z0 = b02Var;
-        this.A0 = z;
+    public wd7(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
+            case 0:
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
+            default:
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
     }
 }

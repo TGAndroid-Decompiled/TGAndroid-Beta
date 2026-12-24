@@ -1,165 +1,54 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public class qh4 extends cc6 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final bi9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class qh4 extends gtc {
+    public static final int b = 0;
 
-    public qh4(int i, int i2, bi9 bi9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = bi9Var;
-        this.M = i;
+    static {
+        gtc.h(new gtc());
     }
 
     @Override
-    public final void O(View view) {
-        cj9 W;
-        if (this.T) {
-            bi9 bi9Var = this.N;
-            View I = bi9Var.I(view);
-            if (I == null) {
-                W = null;
-            } else {
-                W = bi9Var.W(I);
-            }
-            if (W.b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((oi9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void Y() {
-        o1();
-    }
-
-    @Override
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override
-    public final void c0(yj2 yj2Var, zi9 zi9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(yj2Var, zi9Var, i, i2);
-    }
-
-    @Override
-    public final boolean e() {
-        return this.Q;
-    }
-
-    public final void o1() {
-        bi9 bi9Var;
-        gi9 adapter;
-        if (this.K <= 0 || (adapter = (bi9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            cj9 cj9Var = (cj9) sparseArray.get(d, null);
-            if (cj9Var == null) {
-                cj9Var = adapter.a(bi9Var, d);
-                View view = cj9Var.a;
-                sparseArray.put(d, cj9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = cj9Var.a;
-            if (this.P) {
-                adapter.t(cj9Var, i3);
-            }
-            oi9 oi9Var = (oi9) view2.getLayoutParams();
-            view2.measure(ni9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) oi9Var).leftMargin + ((ViewGroup.MarginLayoutParams) oi9Var).rightMargin, ((ViewGroup.MarginLayoutParams) oi9Var).width), ni9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) oi9Var).topMargin + ((ViewGroup.MarginLayoutParams) oi9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) oi9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (z) {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            } else if (i >= i4) {
-                break;
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - bi9Var.getPaddingBottom()) + i2);
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        th4 th4Var;
+        xh4 xh4Var = (xh4) view;
+        xh4Var.f0 = z;
+        if (yucVar instanceof th4) {
+            th4Var = (th4) yucVar;
         } else {
-            this.J = Math.max(i5, (i6 - this.M) - bi9Var.getPaddingBottom());
+            th4Var = null;
         }
+        xh4Var.setHost(th4Var);
+        if (xh4Var.N0 != 0.0f) {
+            xh4Var.N0 = 0.0f;
+            xh4Var.invalidate();
+        }
+        xh4Var.setScrimHidden(false);
+        xh4Var.x((fi7) htcVar.H, (ArrayList) htcVar.I);
+        xh4Var.invalidate();
     }
 
-    public qh4(int i, bi9 bi9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = bi9Var;
-        this.M = i;
+    @Override
+    public final boolean c(htc htcVar, htc htcVar2) {
+        if (htcVar.H == htcVar2.H && Objects.equals(htcVar.I, htcVar2.I) && htcVar.j == htcVar2.j) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new xh4(i, h8cVar, context);
+    }
+
+    @Override
+    public final boolean e(htc htcVar, htc htcVar2) {
+        if (htcVar.d == htcVar2.d && htcVar.C == htcVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

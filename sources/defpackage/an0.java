@@ -1,138 +1,91 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
+import android.widget.TextView;
+import java.io.RandomAccessFile;
+import java.io.Serializable;
 import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
-public final class an0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_account_getAuthorizationForm;
+import org.telegram.ui.ExternalActionActivity;
+public final class an0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
     public final Object f;
-    public EGLContext g;
     public final Object h;
-    public int i;
-    public knb j;
-    public Object k;
-    public Object l;
-    public fn0 m;
-    public final oj0 n;
-    public Bitmap o;
-    public int p;
+    public final Object n;
+    public final Object r;
 
-    public an0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new oj0(0, new vz(this, (byte) 15));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
-                }
-            }
-        }
-        view.addOnAttachStateChangeListener(new id(this, (byte) 3));
+    public an0(fn0 fn0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, t06 t06Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+        this.a = (byte) 0;
+        this.c = fn0Var;
+        this.d = atomicBoolean;
+        this.e = bitmap;
+        this.f = t06Var;
+        this.b = i;
+        this.h = randomAccessFile;
+        this.n = arrayList;
+        this.r = countDownLatch;
     }
 
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.an0.run():void");
     }
 
-    public final Bitmap b() {
-        Bitmap bitmap;
-        fn0 fn0Var = this.m;
-        if (fn0Var == null) {
-            return this.o;
-        }
-        synchronized (fn0Var.n) {
-            if (!fn0Var.q) {
-                bitmap = null;
-            } else {
-                bitmap = fn0Var.p;
-            }
-        }
-        if (bitmap == null) {
-            return this.o;
-        }
-        return bitmap;
+    public an0(int i, Object obj, Serializable serializable, Dialog dialog, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = serializable;
+        this.e = dialog;
+        this.f = obj2;
+        this.h = obj3;
+        this.n = obj4;
+        this.r = obj5;
     }
 
-    public final boolean c() {
-        if (this.l != null) {
-            return true;
-        }
-        return false;
+    public an0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, int i, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
+        this.b = i;
+        this.n = obj6;
+        this.r = obj7;
     }
 
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((en0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
+    public an0(ExternalActionActivity externalActionActivity, ef efVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TLMethod_account_getAuthorizationForm tLMethod_account_getAuthorizationForm, String str, String str2) {
+        this.a = (byte) 1;
+        this.c = externalActionActivity;
+        this.d = efVar;
+        this.e = tLObject;
+        this.b = i;
+        this.f = authorizationform;
+        this.h = tLMethod_account_getAuthorizationForm;
+        this.n = str;
+        this.r = str2;
     }
 
-    public final void e() {
-        fn0 fn0Var = this.m;
-        if (fn0Var != null) {
-            synchronized (fn0Var.n) {
-                fn0Var.q = false;
-            }
-        }
-    }
-
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
-    }
-
-    public final void g(knb knbVar, Object obj) {
-        this.j = knbVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj != null && Build.VERSION.SDK_INT >= 31) {
-            RenderNode renderNode = (RenderNode) obj;
-            RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(bm.M(35.0f), bm.M(35.0f), Shader.TileMode.CLAMP));
-            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-            RecordingCanvas beginRecording = renderNode2.beginRecording();
-            beginRecording.drawColor(-14737633);
-            beginRecording.drawRenderNode(renderNode);
-            renderNode2.endRecording();
-            this.l = renderNode2;
-            return;
-        }
-        this.l = null;
+    public an0(Runnable[] runnableArr, TextView[] textViewArr, int i, h8c h8cVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.a = (byte) 6;
+        this.c = runnableArr;
+        this.d = textViewArr;
+        this.b = i;
+        this.e = h8cVar;
+        this.f = wallettransaction;
+        this.h = strArr;
+        this.n = zArr;
+        this.r = bArr;
     }
 }

@@ -1,13 +1,6 @@
 package defpackage;
-public final class tca extends qe3 {
-    public final yca F;
+public interface tca {
+    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-    public tca(yca ycaVar) {
-        this.F = ycaVar;
-    }
-
-    @Override
-    public final void P(cj9 cj9Var) {
-        this.F.W0();
-    }
+    void onScrollProgress(int i, int i2, int i3, int i4);
 }

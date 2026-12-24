@@ -1,67 +1,123 @@
 package defpackage;
 
-import java.util.Arrays;
-public enum lud {
-    RESPONSE_CODE_UNSPECIFIED(-999),
-    SERVICE_TIMEOUT(-3),
-    FEATURE_NOT_SUPPORTED(-2),
-    SERVICE_DISCONNECTED(-1),
-    OK(0),
-    USER_CANCELED(1),
-    SERVICE_UNAVAILABLE(2),
-    BILLING_UNAVAILABLE(3),
-    ITEM_UNAVAILABLE(4),
-    DEVELOPER_ERROR(5),
-    ERROR(6),
-    ITEM_ALREADY_OWNED(7),
-    ITEM_NOT_OWNED(8),
-    EXPIRED_OFFER_TOKEN(11),
-    NETWORK_ERROR(12);
-    
-    public static final w1e c;
-    public final int a;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
+public final class lud implements tud, ec5 {
+    public final ReentrantLock a;
+    public final Condition b;
+    public final Context c;
+    public final dc5 d;
+    public final eud e;
+    public final ru f;
+    public final HashMap i = new HashMap();
+    public final am4 j;
+    public final ru k;
+    public final n46 l;
+    public volatile jud m;
+    public int n;
+    public final gud o;
+    public final sud p;
 
-    static {
-        lud[] values;
-        kq kqVar = new kq((byte) 21, false);
-        kqVar.c = new Object[8];
-        kqVar.b = 0;
-        for (lud ludVar : values()) {
-            Integer valueOf = Integer.valueOf(ludVar.a);
-            Object[] objArr = (Object[]) kqVar.c;
-            int length = objArr.length;
-            int i = (kqVar.b + 1) << 1;
-            if (i > length) {
-                if (i > length) {
-                    length = length + (length >> 1) + 1;
-                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
-                    if (length < 0) {
-                        length = Integer.MAX_VALUE;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length);
-                kqVar.c = objArr;
-            }
-            int i2 = kqVar.b;
-            int i3 = i2 << 1;
-            objArr[i3] = valueOf;
-            objArr[i3 + 1] = ludVar;
-            kqVar.b = i2 + 1;
+    public lud(Context context, gud gudVar, ReentrantLock reentrantLock, Looper looper, dc5 dc5Var, ru ruVar, am4 am4Var, ru ruVar2, n46 n46Var, ArrayList arrayList, sud sudVar) {
+        this.c = context;
+        this.a = reentrantLock;
+        this.d = dc5Var;
+        this.f = ruVar;
+        this.j = am4Var;
+        this.k = ruVar2;
+        this.l = n46Var;
+        this.o = gudVar;
+        this.p = sudVar;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((cwd) arrayList.get(i)).c = this;
         }
-        nyd nydVar = (nyd) kqVar.d;
-        if (nydVar == null) {
-            w1e c2 = w1e.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-            nyd nydVar2 = (nyd) kqVar.d;
-            if (nydVar2 == null) {
-                c = c2;
-                return;
-            }
-            throw nydVar2.a();
-        }
-        throw nydVar.a();
+        this.e = new eud(this, looper, (byte) 1);
+        this.b = reentrantLock.newCondition();
+        this.m = new eg9(this, (byte) 27);
     }
 
-    lud(int i) {
-        this.a = i;
+    @Override
+    public final boolean a(swd swdVar) {
+        return false;
+    }
+
+    @Override
+    public final void b() {
+        this.m.b();
+    }
+
+    @Override
+    public final fj0 c(fj0 fj0Var) {
+        fj0Var.l();
+        return this.m.c(fj0Var);
+    }
+
+    @Override
+    public final void d() {
+        if (this.m.Q()) {
+            this.i.clear();
+        }
+    }
+
+    @Override
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        printWriter.append((CharSequence) str).append("mState=").println(this.m);
+        Iterator it = ((pu) this.k.keySet()).iterator();
+        while (it.hasNext()) {
+            bq bqVar = (bq) it.next();
+            printWriter.append((CharSequence) str).append((CharSequence) bqVar.c).println(":");
+            yb5 yb5Var = (yb5) this.f.get(bqVar.b);
+            zkf.h(yb5Var);
+            yb5Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        return this.m instanceof xtd;
+    }
+
+    public final void h() {
+        this.a.lock();
+        try {
+            this.m = new eg9(this, (byte) 27);
+            this.m.X();
+            this.b.signalAll();
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.a.lock();
+        try {
+            this.m.e(bundle);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        this.a.lock();
+        try {
+            this.m.E(i);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override
+    public final void f() {
     }
 }

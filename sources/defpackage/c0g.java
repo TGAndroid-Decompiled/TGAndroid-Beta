@@ -1,38 +1,46 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
-public final class c0g extends k65 {
+public final class c0g extends yb5 {
     @Override
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof ove) {
-            return (ove) queryLocalInterface;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        if (queryLocalInterface instanceof c5g) {
+            return (c5g) queryLocalInterface;
         }
-        return new ove(iBinder);
+        return new c5g(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
     }
 
     @Override
-    public final vb4[] f() {
-        return kxd.b;
+    public final pg4[] f() {
+        return new pg4[]{y6e.b, y6e.a};
+    }
+
+    @Override
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
     }
 
     @Override
     public final int i() {
-        return 12451000;
+        return 13000000;
     }
 
     @Override
     public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
     }
 
     @Override
     public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+        return "com.google.android.gms.fido.fido2.regular.START";
     }
 
     @Override

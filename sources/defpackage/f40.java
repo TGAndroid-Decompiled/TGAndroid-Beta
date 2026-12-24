@@ -1,70 +1,36 @@
 package defpackage;
 
-import java.io.File;
-public final class f40 implements Runnable {
-    public final byte a;
-    public final q40 b;
-    public final n40 c;
+import android.app.Activity;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class f40 extends yj9 {
+    public final e40 H;
+    public final e40 I;
+    public long J;
+    public final float K;
+    public final a50 L;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
-    public f40(q40 q40Var, n40 n40Var, int i) {
-        this.a = (byte) 4;
-        this.b = q40Var;
-        this.c = n40Var;
+    public f40(a50 a50Var, Activity activity, float f) {
+        super(activity);
+        this.L = a50Var;
+        this.K = f;
+        this.w = 0;
+        this.H = new e40(this, (byte) 0);
+        this.I = new e40(this, (byte) 1);
     }
 
     @Override
-    public final void run() {
-        File file;
-        switch (this.a) {
-            case 0:
-                q40 q40Var = this.b;
-                n40 n40Var = this.c;
-                vj2 vj2Var = q40Var.g;
-                long j = n40Var.a;
-                vj2Var.getClass();
-                return;
-            case 1:
-                q40 q40Var2 = this.b;
-                n40 n40Var2 = this.c;
-                q40Var2.g.Q(n40Var2.a, n40Var2.b);
-                return;
-            case 2:
-                q40 q40Var3 = this.b;
-                n40 n40Var3 = this.c;
-                q40Var3.g.Q(n40Var3.a, n40Var3.b);
-                return;
-            case 3:
-                q40 q40Var4 = this.b;
-                n40 n40Var4 = this.c;
-                vj2 vj2Var2 = q40Var4.g;
-                long j2 = n40Var4.a;
-                vj2Var2.getClass();
-                return;
-            default:
-                q40 q40Var5 = this.b;
-                n40 n40Var5 = this.c;
-                vj2 vj2Var3 = q40Var5.g;
-                long j3 = n40Var5.a;
-                synchronized (((b40) vj2Var3.c).c) {
-                    file = (File) ((b40) vj2Var3.c).d.remove(Long.valueOf(j3));
-                }
-                if (file != null) {
-                    ((b40) vj2Var3.c).a.post(new a40(vj2Var3, j3, (gv6) vj2Var3.b, file, (byte) 0));
-                    return;
-                }
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
     }
 
-    public f40(q40 q40Var, n40 n40Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = q40Var;
-        this.c = n40Var;
-    }
-
-    public f40(q40 q40Var, n40 n40Var, Exception exc) {
-        this.a = (byte) 3;
-        this.b = q40Var;
-        this.c = n40Var;
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f40.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

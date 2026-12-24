@@ -1,35 +1,12 @@
 package defpackage;
-public final class x2f extends gle {
-    private static final x2f zzb;
 
-    static {
-        ?? gleVar = new gle();
-        zzb = gleVar;
-        gle.k(x2f.class, gleVar);
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class x2f {
+    public static final x2f c = new x2f();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final qb5 a = new qb5((byte) 2);
 
-    public static x2f n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new ije(zzb);
-                }
-                return new gle();
-            }
-            return new xte(zzb, "\u0004\u0000", null);
-        }
-        return (byte) 1;
+    public final defpackage.p3f a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x2f.a(java.lang.Class):p3f");
     }
 }

@@ -70,7 +70,7 @@ public abstract class FormatCache<F extends Format> {
                 }
                 return pattern;
             } catch (ClassCastException unused) {
-                vi6.h(locale, "No date time pattern for locale: ");
+                wo6.i(locale, "No date time pattern for locale: ");
                 return null;
             }
         }
@@ -103,7 +103,7 @@ public abstract class FormatCache<F extends Format> {
             }
             return f;
         }
-        hed.e("pattern must not be null");
+        uod.j("pattern must not be null");
         return null;
     }
 

@@ -1,28 +1,13 @@
 package defpackage;
-public final class yyf extends azf {
-    @Override
-    public final void a(long j, Object obj) {
-        nwf nwfVar = (nwf) ((fyf) i0g.g(obj, j));
-        if (nwfVar.a) {
-            nwfVar.a = false;
-        }
-    }
 
-    @Override
-    public final void b(long j, Object obj, Object obj2) {
-        fyf fyfVar = (fyf) i0g.g(obj, j);
-        fyf fyfVar2 = (fyf) i0g.g(obj2, j);
-        int size = fyfVar.size();
-        int size2 = fyfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((nwf) fyfVar).a) {
-                fyfVar = fyfVar.zzg(size2 + size);
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public abstract class yyf {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, h4g h4gVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(h4gVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(h4gVar) != obj && atomicReferenceFieldUpdater.get(h4gVar) != obj) {
+                return false;
             }
-            fyfVar.addAll(fyfVar2);
         }
-        if (size > 0) {
-            fyfVar2 = fyfVar;
-        }
-        i0g.i(obj, j, fyfVar2);
+        return true;
     }
 }

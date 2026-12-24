@@ -1,33 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class f97 extends yp {
-    public final l97 c;
+import android.widget.SeekBar;
+public final class f97 implements SeekBar.OnSeekBarChangeListener {
+    public final g97 a;
 
-    public f97(l97 l97Var) {
-        this.c = l97Var;
+    public f97(g97 g97Var) {
+        this.a = g97Var;
     }
 
     @Override
-    public final int i(int i) {
-        l97 l97Var = this.c;
-        b97 b97Var = l97Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = b97Var.J(i2);
-            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-                return 100;
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        boolean z2;
+        if (z) {
+            t97 t97Var = (t97) seekBar.getTag();
+            y87 y87Var = (y87) this.a.P.get(t97Var.c);
+            if (y87Var != null) {
+                if (i == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                y87Var.u(z2);
             }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (b97Var.I() != null || b97Var.V != null) {
-                i = i2;
-            }
-            e97 e97Var = l97Var.d;
-            e97Var.z1();
-            return e97Var.R.get(i);
+            t97Var.j(i);
         }
-        return 100;
+    }
+
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        g97 g97Var = this.a;
+        if (g97Var.Q != null) {
+            g97Var.L.removeMessages(2);
+        }
+        g97Var.Q = (t97) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

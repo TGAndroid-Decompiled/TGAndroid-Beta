@@ -1,43 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class hr1 extends AnimatorListenerAdapter {
-    public int a;
-    public final boolean b;
-    public final Runnable c;
-    public final zv1 d;
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class hr1 implements View.OnClickListener {
+    public final byte a;
+    public final yx1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final TLRPC.InputPeer n;
+    public final int[] r;
+    public final boolean s;
+    public final gr1 w;
+    public final Object x;
 
-    public hr1(zv1 zv1Var, boolean z, Runnable runnable) {
-        this.d = zv1Var;
-        this.b = z;
-        this.c = runnable;
+    public hr1(yx1 yx1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, gr1 gr1Var) {
+        this.a = (byte) 2;
+        this.b = yx1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = gr1Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        zv1 zv1Var = this.d;
-        zv1Var.h6 = true;
-        ((e) zv1Var).fragmentBeginToShow = true;
-        zv1Var.za = null;
-        if (this.b) {
-            zv1Var.Oa = false;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.x;
+        Serializable serializable = this.h;
+        switch (b) {
+            case 0:
+                this.b.B8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                return;
+            case 1:
+                this.b.C8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                return;
+            default:
+                boolean z = this.s;
+                gr1 gr1Var = this.w;
+                this.b.D8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, gr1Var);
+                return;
         }
-        aVar = ((e) zv1Var).actionBar;
-        aVar.invalidate();
-        zv1Var.n1.invalidate();
-        bm.h3(new ep1(this, (byte) 5), 32L);
-        this.c.run();
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = xw7.f(i).p(null, this.a, true);
+    public hr1(yx1 yx1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, gr1 gr1Var, byte b) {
+        this.a = b;
+        this.b = yx1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = gr1Var;
     }
 }

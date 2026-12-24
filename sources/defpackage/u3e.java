@@ -1,17 +1,18 @@
 package defpackage;
-public final class u3e implements m08 {
-    public static final u3e a = new Object();
+
+import android.os.SystemClock;
+public abstract class u3e {
+    public static final g3e a;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+        g3e g3eVar;
+        try {
+            SystemClock.elapsedRealtimeNanos();
+            g3eVar = new g3e((byte) 0);
+        } catch (Throwable unused) {
+            SystemClock.elapsedRealtime();
+            g3eVar = new g3e((byte) 1);
         }
-        throw new ClassCastException();
+        a = g3eVar;
     }
 }

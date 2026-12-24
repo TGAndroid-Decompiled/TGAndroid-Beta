@@ -7,7 +7,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.p;
+import org.telegram.ui.Components.q;
 import org.telegram.ui.PhotoViewer;
 public final class e7 extends ImageView {
     public final byte a;
@@ -37,9 +37,9 @@ public final class e7 extends ImageView {
         switch (this.a) {
             case 2:
                 super.invalidate();
-                de5 de5Var = (de5) this.b;
-                de5Var.g0.invalidate();
-                de5Var.invalidate();
+                tj5 tj5Var = (tj5) this.b;
+                tj5Var.j0.invalidate();
+                tj5Var.invalidate();
                 return;
             default:
                 super.invalidate();
@@ -82,7 +82,7 @@ public final class e7 extends ImageView {
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 boolean z = true;
                 accessibilityNodeInfo.setCheckable(true);
-                if (((lkc) this.b).n.getTransformationMethod() != null) {
+                if (((usc) this.b).n.getTransformationMethod() != null) {
                     z = false;
                 }
                 accessibilityNodeInfo.setChecked(z);
@@ -110,7 +110,7 @@ public final class e7 extends ImageView {
         switch (this.a) {
             case 1:
                 super.setAlpha(f);
-                ((p) this.b).y.invalidate();
+                ((q) this.b).y.invalidate();
                 return;
             default:
                 super.setAlpha(f);
@@ -124,23 +124,23 @@ public final class e7 extends ImageView {
             case 3:
                 super.setTranslationY(f);
                 PhotoViewer photoViewer = (PhotoViewer) this.b;
-                ArrayList arrayList = photoViewer.i1;
+                ArrayList arrayList = photoViewer.l1;
                 if (arrayList != null) {
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((in5) obj).setTranslationY(f);
+                        ((ws5) obj).setTranslationY(f);
                     }
                 }
-                wl8 wl8Var = photoViewer.h1;
-                if (wl8Var != null) {
-                    wl8Var.setTranslationY(f);
+                ks8 ks8Var = photoViewer.k1;
+                if (ks8Var != null) {
+                    ks8Var.setTranslationY(f);
                 }
-                ah6 ah6Var = photoViewer.g1;
-                if (ah6Var != null) {
-                    ah6Var.setTranslationY(f);
+                bn6 bn6Var = photoViewer.j1;
+                if (bn6Var != null) {
+                    bn6Var.setTranslationY(f);
                     return;
                 }
                 return;

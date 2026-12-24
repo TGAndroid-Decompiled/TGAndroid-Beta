@@ -1,21 +1,26 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class m7e {
-    public static final y1e b = new y1e((byte) 1);
-    public final a8e a;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class m7e implements Serializable {
+    public final Object a;
 
-    public m7e() {
-        s9e s9eVar;
-        try {
-            s9eVar = (s9e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            s9eVar = b;
-        }
-        s9e[] s9eVarArr = {y1e.b, s9eVar};
-        ?? obj = new Object();
-        obj.a = s9eVarArr;
-        Charset charset = k2e.a;
+    public m7e(Object obj) {
         this.a = obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof m7e) {
+            return stf.a(this.a, ((m7e) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return yz6.m("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

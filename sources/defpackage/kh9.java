@@ -1,41 +1,43 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-public final class kh9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public final class kh9 extends xg9 {
+    public final mh9 Q;
+
+    public kh9(mh9 mh9Var, Activity activity, int i, jh9 jh9Var) {
+        super(activity, i, jh9Var);
+        this.Q = mh9Var;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        mh9 mh9Var = this.Q;
+        float min = Math.min(getHeight(), mh9Var.w - (getTranslationY() + getTop()));
+        q54 q54Var = mh9Var.y;
+        if (q54Var != null) {
+            q54Var.K = min;
         }
-        return false;
+        mh9Var.O = min;
+        if (q54Var != null) {
+            q54Var.b0 = mh9Var.s - q54Var.getLeft();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        mh9 mh9Var = this.Q;
+        bi9 bi9Var = mh9Var.d;
+        if (bi9Var != null && (bi9Var.p1 > 0.5f || bi9Var.o1 > 0.5f)) {
+            if (motionEvent.getActionMasked() == 1) {
+                bi9 bi9Var2 = mh9Var.d;
+                bi9Var2.p1 = 0.0f;
+                bi9Var2.invalidate();
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,20 +1,16 @@
 package defpackage;
+public final class hf1 implements mrb, nf1 {
+    public final byte a;
+    public final jf1 b;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class hf1 {
-    public static final wa c = new wa((byte) 18);
-    public final c73 a;
-    public final int b;
+    public hf1(jf1 jf1Var, byte b) {
+        this.a = b;
+        this.b = jf1Var;
+    }
 
-    public hf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
-        int i5;
-        if (z) {
-            i5 = i3;
-        } else {
-            i5 = -16777216;
-        }
-        this.a = new c73(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, i5, Integer.MIN_VALUE, 0.0f, 0);
-        this.b = i4;
+    @Override
+    public final long get() {
+        byte b = this.a;
+        return this.b.K();
     }
 }

@@ -1,79 +1,98 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ske extends q6f {
-    private static final ske zzg;
-    private static volatile gff zzh;
-    private int zzc;
-    private vke zzd;
-    private xke zze;
-    private n8f zzf = xff.d;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class ske extends AbstractList implements qve {
+    public boolean a;
 
-    static {
-        ske skeVar = new ske();
-        zzg = skeVar;
-        q6f.g(ske.class, skeVar);
-    }
-
-    public static rke l() {
-        return (rke) ((m6f) zzg.d(5));
+    public ske(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final Object d(int i) {
-        gff gffVar;
-        switch (ple.a[i - 1]) {
-            case 1:
-                return new ske();
-            case 2:
-                return new m6f(zzg);
-            case 3:
-                return new vff(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", lke.class});
-            case 4:
-                return zzg;
-            case 5:
-                gff gffVar2 = zzh;
-                if (gffVar2 == null) {
-                    synchronized (ske.class) {
-                        gff gffVar3 = zzh;
-                        gffVar = gffVar3;
-                        if (gffVar3 == null) {
-                            ?? obj = new Object();
-                            zzh = obj;
-                            gffVar = obj;
-                        }
-                    }
-                    return gffVar;
-                }
-                return gffVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                hed.b();
-                break;
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        return null;
+        uod.b();
     }
 
-    public final void j(vke vkeVar) {
-        this.zzd = vkeVar;
-        this.zzc |= 1;
+    @Override
+    public final void clear() {
+        c();
+        super.clear();
     }
 
-    public final void k(ArrayList arrayList) {
-        int i;
-        n8f n8fVar = this.zzf;
-        if (!n8fVar.zza()) {
-            int size = n8fVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
-            this.zzf = n8fVar.zza(i);
         }
-        swe.a(arrayList, this.zzf);
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

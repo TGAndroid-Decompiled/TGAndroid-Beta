@@ -1,44 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class paa implements ValueAnimator.AnimatorUpdateListener {
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class paa implements Runnable {
     public final byte a;
-    public final jca b;
-    public final boolean c;
+    public final Runnable b;
 
-    public paa(jca jcaVar, boolean z, byte b) {
+    public paa(Runnable runnable, byte b) {
         this.a = b;
-        this.b = jcaVar;
-        this.c = z;
+        this.b = runnable;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        jca jcaVar = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                gba gbaVar = jcaVar.i0;
-                waa waaVar = jcaVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    dhf.b("Executor", "Background execution failure.", e);
+                    return;
                 }
-                float f = 1.0f - floatValue;
-                gbaVar.setAlpha(f);
-                gbaVar.setTranslationY(bm.M(8.0f) * floatValue);
-                waaVar.setAlpha(floatValue);
-                waaVar.setTranslationY(bm.M(8.0f) * f);
-                jcaVar.k0.setAlpha(waaVar.getAlpha() * floatValue);
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) hu7.b.get();
+                zkf.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                jcaVar.k0.setAlpha(jcaVar.j0.getAlpha() * floatValue2);
+                hu7.b.set(new ArrayDeque());
+                runnable.run();
                 return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
         }
     }
 }

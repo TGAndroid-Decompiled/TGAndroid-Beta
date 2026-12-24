@@ -1,26 +1,68 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class bi6 extends FrameLayout {
-    public final int a;
+import java.util.List;
+public final class bi6 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public bi6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, o6f.e(-2, -2, 17));
+    public final void a(View view) {
+        int a;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((vp9) this.k.get(i2)).a;
+            hp9 hp9Var = (hp9) view3.getLayoutParams();
+            if (view3 != view && !hp9Var.a.j() && (a = (hp9Var.a() - this.d) * this.e) >= 0 && a < i) {
+                view2 = view3;
+                if (a == 0) {
+                    break;
+                }
+                i = a;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((hp9) view2.getLayoutParams()).a();
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final boolean b(sp9 sp9Var) {
+        int i = this.d;
+        if (i >= 0 && i < sp9Var.b()) {
+            return true;
+        }
+        return false;
     }
 
-    public bi6(Context context) {
-        this(context, bm.M(40.0f), bm.M(54.0f));
+    public final View c(em2 em2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((vp9) this.k.get(i)).a;
+                hp9 hp9Var = (hp9) view.getLayoutParams();
+                if (!hp9Var.a.j() && this.d == hp9Var.a()) {
+                    a(view);
+                    return view;
+                }
+            }
+            return null;
+        }
+        View view2 = em2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

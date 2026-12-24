@@ -1,11 +1,8 @@
 package defpackage;
-public final class z0b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+public interface z0b {
+    c8 D0(String str);
+
+    c8 X1(int i, Runnable runnable, String str, boolean z, boolean z2);
+
+    void z0();
 }

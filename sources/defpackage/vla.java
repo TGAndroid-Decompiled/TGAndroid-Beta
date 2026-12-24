@@ -1,29 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.SessionsActivity;
-public final class vla implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
+import android.content.Context;
+import android.view.View;
+public final class vla extends uo9 implements aqb {
+    public final mma i3;
+    public final mma j3;
 
-    public vla(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    public vla(mma mmaVar, Context context, cb3 cb3Var) {
+        super(context, cb3Var);
+        this.j3 = mmaVar;
+        this.i3 = mmaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.q0(z);
-                return;
-            default:
-                sessionsActivity.q0(z);
-                return;
-        }
+    public final void b(int[] iArr) {
+        iArr[0] = cn.M(this.i3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.j3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

@@ -1,91 +1,166 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_stories_getStoriesViews;
-public class axc {
-    public static long g;
-    public final yhb a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final hsc f = new hsc(this, (byte) 9);
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class axc implements jo9, lo9 {
+    public final bxc a;
 
-    public axc(int i, long j, yhb yhbVar) {
-        this.b = i;
-        this.a = yhbVar;
-        this.c = j;
+    public axc(bxc bxcVar) {
+        this.a = bxcVar;
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x != null && x.stories != null) {
-            int i = 0;
-            while (i < x.stories.size()) {
-                i = ho4.g(x.stories.get(i).id, i, 1, arrayList);
+    @Override
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        long j;
+        float f3;
+        vwc vwcVar;
+        bxc bxcVar = this.a;
+        au0 au0Var = bxcVar.X1;
+        hw7 hw7Var = bxcVar.T1;
+        HashSet hashSet = bxcVar.a2;
+        if (view instanceof c5c) {
+            ni5 ni5Var = bxcVar.q2;
+            if (ni5Var != null) {
+                ni5Var.run();
+                bxcVar.dismiss();
             }
-        }
-    }
-
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-            return;
-        }
-        this.e = false;
-        bm.r(this.f);
-        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-        this.d = 0;
-    }
-
-    public final void c() {
-        if (!this.e) {
-            return;
-        }
-        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-        if (currentTimeMillis > 0) {
-            hsc hscVar = this.f;
-            bm.r(hscVar);
-            bm.h3(hscVar, currentTimeMillis);
-            return;
-        }
-        if (this.d == 0) {
-            TLMethod_stories_getStoriesViews tLMethod_stories_getStoriesViews = new TLMethod_stories_getStoriesViews();
-            a(tLMethod_stories_getStoriesViews.id);
-            if (!tLMethod_stories_getStoriesViews.id.isEmpty()) {
-                int i = this.b;
-                tLMethod_stories_getStoriesViews.peer = pk7.u1(i).l1(this.c);
-                this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_getStoriesViews, new nwa(this, tLMethod_stories_getStoriesViews, (byte) 27));
+        } else if (view instanceof rla) {
+            rla rlaVar = (rla) view;
+            TLRPC.User user = rlaVar.getUser();
+            TLRPC.Chat chat = rlaVar.getChat();
+            if (user == null) {
+                if (chat != null) {
+                    j = -chat.id;
+                } else {
+                    return;
+                }
+            } else {
+                j = user.id;
+            }
+            boolean z = false;
+            if (hashSet.isEmpty()) {
+                hashSet.add(Long.valueOf(j));
+                dyc dycVar = bxcVar.s2;
+                if (dycVar != null) {
+                    fl2 fl2Var = bxcVar.W1;
+                    if (fl2Var != null && fl2Var.a.q) {
+                        z = true;
+                    }
+                    dycVar.a(Boolean.valueOf(z), hashSet);
+                    bxcVar.s2 = null;
+                }
+                bxcVar.dismiss();
                 return;
             }
+            boolean z2 = !hashSet.isEmpty();
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                bxcVar.g2.put(Long.valueOf(j), user);
+            }
+            if (hashSet.size() == bxcVar.X0() + 1) {
+                hashSet.remove(Long.valueOf(j));
+                bxcVar.Z0();
+                return;
+            }
+            boolean isEmpty = hashSet.isEmpty();
+            boolean z3 = !isEmpty;
+            if (z2 != z3) {
+                au0Var.setVisibility(0);
+                ViewPropertyAnimator animate = au0Var.animate();
+                float f4 = 0.0f;
+                if (!isEmpty) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.0f;
+                }
+                ViewPropertyAnimator alpha = animate.alpha(f3);
+                if (isEmpty) {
+                    f4 = cn.M(12.0f);
+                }
+                ViewPropertyAnimator duration = alpha.translationY(f4).setInterpolator(m93.h).setDuration(320L);
+                if (isEmpty) {
+                    vwcVar = new vwc(bxcVar, (byte) 1);
+                } else {
+                    vwcVar = null;
+                }
+                duration.withEndAction(vwcVar).start();
+                ala alaVar = bxcVar.i2;
+                boolean z4 = !z3;
+                if (alaVar.H != z4) {
+                    alaVar.H = z4;
+                    cn.e0(alaVar.f, new yka(z4));
+                }
+            }
+            bxcVar.U0();
+            hw7Var.b(true, hashSet, new vwc(bxcVar, (byte) 2), null);
+            bxcVar.c1(true, true);
+            bxcVar.V0();
         }
-        this.d = 0;
-        this.e = false;
     }
 
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            yhb yhbVar = this.a;
-            TL_stories.PeerStories x = yhbVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                jib jibVar = yhbVar.k;
-                jibVar.b.a.b(new iib(jibVar, x, (byte) 0));
+    public axc(bxc bxcVar, bb3 bb3Var, int i) {
+        this.a = bxcVar;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void j(float f) {
+    }
+
+    @Override
+    public final void x(View view, float f, float f2) {
+    }
+
+    @Override
+    public final boolean mo4f(float f, float f2, int i, View view) {
+        bxc bxcVar = this.a;
+        au0 au0Var = bxcVar.X1;
+        HashSet hashSet = bxcVar.a2;
+        if (view instanceof rla) {
+            rla rlaVar = (rla) view;
+            TLRPC.User user = rlaVar.getUser();
+            long j = user != null ? user.id : -rlaVar.getChat().id;
+            boolean z = !hashSet.isEmpty();
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                bxcVar.g2.put(Long.valueOf(j), user);
+            }
+            if (hashSet.size() == bxcVar.X0() + 1) {
+                hashSet.remove(Long.valueOf(j));
+                bxcVar.Z0();
                 return true;
             }
+            boolean isEmpty = hashSet.isEmpty();
+            boolean z2 = !isEmpty;
+            if (z != z2) {
+                au0Var.setVisibility(0);
+                au0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? cn.M(12.0f) : 0.0f).setInterpolator(m93.h).setDuration(320L).withEndAction(isEmpty ? new vwc(bxcVar, (byte) 6) : null).start();
+                ala alaVar = bxcVar.i2;
+                boolean z3 = !z2;
+                if (alaVar.H != z3) {
+                    alaVar.H = z3;
+                    cn.e0(alaVar.f, new yka(z3));
+                }
+            }
+            bxcVar.U0();
+            bxcVar.T1.b(true, hashSet, new vwc(bxcVar, (byte) 8), null);
+            bxcVar.c1(true, true);
+            bxcVar.V0();
+            return true;
         }
         return false;
     }

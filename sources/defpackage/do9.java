@@ -1,46 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class do9 implements Runnable {
-    public final byte a = 1;
-    public final go9 b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final cqc[] d;
-
-    public do9(go9 go9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, cqc[] cqcVarArr) {
-        this.b = go9Var;
-        this.c = tL_starGiftUnique;
-        this.d = cqcVarArr;
-    }
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+public final class do9 implements View.OnTouchListener {
+    public float a;
+    public float b;
+    public boolean c;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cqc[] cqcVarArr = this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        go9 go9Var = this.b;
-        switch (b) {
-            case 0:
-                lp1 lp1Var = go9Var.a2;
-                if (lp1Var != null) {
-                    cqcVarArr[0] = (cqc) lp1Var.a(tL_starGiftUnique);
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        ViewParent parent = view.getParent();
+        if (parent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.a = motionEvent.getX();
+                this.b = motionEvent.getY();
+                this.c = true;
+                parent.requestDisallowInterceptTouchEvent(true);
+            }
+            if (motionEvent.getAction() == 2) {
+                float x = this.a - motionEvent.getX();
+                float y = this.b - motionEvent.getY();
+                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+                if (this.c) {
+                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
+                        this.c = false;
+                        parent.requestDisallowInterceptTouchEvent(false);
+                        return false;
+                    }
                 }
-                go9Var.dismiss();
-                return;
-            default:
-                go9Var.P1.d.s(tL_starGiftUnique);
-                cqc cqcVar = cqcVarArr[0];
-                if (cqcVar != null) {
-                    cqcVar.a(Boolean.TRUE);
-                    return;
-                }
-                return;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.c = false;
+                parent.requestDisallowInterceptTouchEvent(false);
+                return false;
+            }
         }
-    }
-
-    public do9(go9 go9Var, cqc[] cqcVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = go9Var;
-        this.d = cqcVarArr;
-        this.c = tL_starGiftUnique;
+        return false;
     }
 }

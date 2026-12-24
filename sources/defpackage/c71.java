@@ -1,68 +1,46 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new fjf((byte) 15);
-    public final ek a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class c71 extends FrameLayout {
+    public int a;
+    public final Rect b;
+    public final io c;
+    public final g71 d;
 
-    public c71(ek ekVar) {
-        this.a = ekVar;
-    }
-
-    public static c71 a(int i) {
-        yv3[] values;
-        gd9 gd9Var;
-        if (i == -262) {
-            gd9Var = gd9.RS1;
-        } else {
-            gd9[] values2 = gd9.values();
-            int length = values2.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    gd9 gd9Var2 = values2[i2];
-                    if (gd9Var2.a == i) {
-                        gd9Var = gd9Var2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    for (yv3 yv3Var : yv3.values()) {
-                        if (yv3Var.a == i) {
-                            gd9Var = yv3Var;
-                        }
-                    }
-                    throw new Exception(ho4.n(i, "Algorithm with COSE value ", " not supported"));
-                }
-            }
-        }
-        return new c71(gd9Var);
+    public c71(g71 g71Var, Context context) {
+        super(context);
+        this.d = g71Var;
+        this.a = -1;
+        this.b = new Rect();
+        this.c = new io(220L, this, m93.h);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof c71) && this.a.a() == ((c71) obj).a.a()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return ho4.x("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float width = getWidth() / 2.0f;
+        g71 g71Var = this.d;
+        float f = this.c.f(false, g71Var.n.getWidth()) / 2.0f;
+        float y = g71Var.n.getY();
+        float scaleY = 1.0f - g71Var.n.getScaleY();
+        Rect rect = this.b;
+        rect.set((int) (width - (g71Var.n.getScaleX() * f)), (int) ((scaleY * g71Var.n.getHeight()) + y), (int) ((g71Var.n.getScaleX() * f) + width), (int) (g71Var.n.getY() + g71Var.n.getHeight()));
+        g71Var.r.setBounds(rect);
+        g71Var.r.draw(canvas);
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+    public final void onMeasure(int i, int i2) {
+        g71 g71Var = this.d;
+        g71Var.n.measure(i, i2);
+        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, cn.M(36.0f) + g71Var.n.getMeasuredHeight()), 1073741824));
+        if (this.a < 0) {
+            this.a = getMeasuredHeight();
+        }
     }
 }

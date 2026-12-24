@@ -1,41 +1,41 @@
 package defpackage;
-public final class db0 extends xa4 {
-    public final Integer a;
 
-    public db0(Integer num) {
-        this.a = num;
+import java.util.Arrays;
+public final class db0 extends c43 {
+    public final String a;
+    public final byte[] b;
+
+    public db0(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof xa4)) {
-            return false;
-        }
-        Integer num = this.a;
-        db0 db0Var = (db0) ((xa4) obj);
-        if (num == null) {
-            if (db0Var.a == null) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof c43) {
+                c43 c43Var = (c43) obj;
+                db0 db0Var = (db0) c43Var;
+                if (this.a.equals(db0Var.a)) {
+                    if (c43Var instanceof db0) {
+                        db0Var = (db0) c43Var;
+                    }
+                    if (Arrays.equals(this.b, db0Var.b)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
             }
             return false;
         }
-        return num.equals(db0Var.a);
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        return 1000003 ^ hashCode;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

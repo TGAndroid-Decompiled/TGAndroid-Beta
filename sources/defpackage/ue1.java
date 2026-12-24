@@ -1,58 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import androidx.mediarouter.app.MediaRouteButton;
-import java.lang.reflect.Field;
-public abstract class ue1 extends MediaRouteButton {
-    public boolean a;
+import org.telegram.ui.PhotoViewer;
+public final class ue1 implements Runnable {
+    public final byte a;
+    public final xe1 b;
 
-    public final void a() {
-        boolean b = b();
-        if (this.a != b) {
-            this.a = b;
-            c(b);
+    public ue1(xe1 xe1Var, byte b) {
+        this.a = b;
+        this.b = xe1Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xe1 xe1Var = this.b;
+        switch (b) {
+            case 0:
+                if (xe1Var.r1) {
+                    xe1Var.r1 = false;
+                    xe1Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                xe1Var.setVisibility(8);
+                return;
         }
-    }
-
-    public final boolean b() {
-        Field declaredField;
-        try {
-            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
-            declaredField.setAccessible(true);
-        } catch (Exception unused) {
-        }
-        if (((Integer) declaredField.get(this)).intValue() <= 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        a();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override
-    public void setBackground(Drawable drawable) {
     }
 }

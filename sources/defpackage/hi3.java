@@ -1,163 +1,58 @@
 package defpackage;
+public final class hi3 implements v78 {
+    public final u78 a;
+    public final long b;
+    public final long c;
+    public final uwb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class hi3 {
-    public final ii3 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public HashMap f;
-    public CharSequence g;
-
-    public hi3(ii3 ii3Var) {
-        this.a = ii3Var;
+    public hi3(uwb uwbVar, long j, long j2, long j3, long j4, boolean z) {
+        boolean z2;
+        if (j >= 0 && j2 > j) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        alf.f(z2);
+        this.d = uwbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 != j2 - j && !z) {
+            this.e = (byte) 0;
+        } else {
+            this.f = j4;
+            this.e = (byte) 4;
+        }
+        this.a = new u78();
     }
 
-    public final void a(int i, fc7 fc7Var, TLRPC.Chat chat) {
-        int i2;
-        int i3;
-        int i4;
-        ArrayList arrayList;
-        long j;
-        boolean z;
-        int i5;
-        boolean z2;
-        if (fc7Var != null && chat != null) {
-            i2 = fc7Var.i1();
-        } else {
-            i2 = 0;
+    @Override
+    public final void a1(long j) {
+        this.n = ayc.k(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
+    }
+
+    @Override
+    public final iha f0() {
+        if (this.f != 0) {
+            return new gi3(this);
         }
-        if (this.b != i2 || this.e) {
-            this.f = null;
-            this.c = 0;
-            this.d = false;
-            this.e = false;
-            this.b = i2;
-            TextPaint textPaint = p0c.C0[0];
-            if (chat != null) {
-                ArrayList m = pk7.u1(i).j4.m(chat.id);
-                if (m != null && !m.isEmpty()) {
-                    ArrayList arrayList2 = new ArrayList(m);
-                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new hn((byte) 4)));
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    if (fc7Var != null && !bf2.p0(chat)) {
-                        j = fc7.f2(i, fc7Var.k, true, false);
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        TLRPC.TL_forumTopic g = pk7.u1(i).j4.g(chat.id, j);
-                        if (g != null) {
-                            CharSequence j2 = ps4.j(g, textPaint, null);
-                            spannableStringBuilder.append(j2);
-                            if (g.unread_count > 0) {
-                                i5 = j2.length();
-                            } else {
-                                i5 = 0;
-                            }
-                            this.c = j2.length();
-                            if (fc7Var.Y3()) {
-                                this.d = false;
-                                z2 = false;
-                            } else {
-                                if (g.unread_count > 0) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                this.d = z2;
-                            }
-                        } else {
-                            this.d = false;
-                            z2 = false;
-                            i5 = 0;
-                        }
-                        if (z2) {
-                            spannableStringBuilder.append((CharSequence) " ");
-                            spannableStringBuilder.setSpan(new gi3(bm.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                    } else {
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        j = 0;
-                        z = false;
-                        i5 = 0;
-                    }
-                    if (bf2.p0(chat)) {
-                        this.f = new HashMap();
-                        int i6 = 0;
-                        while (i6 < Math.min(4, arrayList.size())) {
-                            if (spannableStringBuilder.length() != 0) {
-                                spannableStringBuilder.append((CharSequence) "  ");
-                            }
-                            ArrayList arrayList3 = arrayList;
-                            long n = qi3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
-                            pd0 pd0Var = new pd0(i, this.a);
-                            pd0Var.h = false;
-                            pd0Var.c(n);
-                            this.f.put(Long.valueOf(n), pd0Var);
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(qi3.k(znc.t0, n));
-                            valueOf.insert(0, (CharSequence) "  ");
-                            valueOf.setSpan(pd0Var, 0, i4, 33);
-                            spannableStringBuilder.append((CharSequence) valueOf);
-                            i6++;
-                            arrayList = arrayList3;
-                            i4 = 1;
-                        }
-                    } else {
-                        ArrayList arrayList4 = arrayList;
-                        boolean z3 = true;
-                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
-                            TextPaint textPaint2 = textPaint;
-                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
-                                textPaint = textPaint2;
-                            } else {
-                                if (spannableStringBuilder.length() != 0) {
-                                    if (z3 && z) {
-                                        spannableStringBuilder.append((CharSequence) " ");
-                                    } else {
-                                        spannableStringBuilder.append((CharSequence) ", ");
-                                    }
-                                }
-                                textPaint = textPaint2;
-                                spannableStringBuilder.append(ps4.j((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
-                                z3 = false;
-                            }
-                        }
-                    }
-                    if (i5 > 0) {
-                        Typeface o = bm.o();
-                        int i8 = p0c.R8;
-                        ?? metricAffectingSpan = new MetricAffectingSpan();
-                        metricAffectingSpan.a = o;
-                        metricAffectingSpan.c = i8;
-                        metricAffectingSpan.b = p0c.v0(null, i8, false);
-                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
-                    }
-                    this.g = spannableStringBuilder;
-                } else if (!pk7.u1(i).j4.f(chat.id)) {
-                    pk7.u1(i).j4.o(0, chat.id, true);
-                    this.g = wi6.M0(2131748448, null);
-                    this.e = true;
-                } else {
-                    if (bf2.p0(chat)) {
-                        i3 = 2131747787;
-                    } else {
-                        i3 = 2131747734;
-                    }
-                    this.g = wi6.M0(i3, null);
-                }
-            }
-        }
+        return null;
+    }
+
+    @Override
+    public final long u(defpackage.xg3 r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hi3.u(xg3):long");
     }
 }

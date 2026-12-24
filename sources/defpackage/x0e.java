@@ -1,17 +1,15 @@
 package defpackage;
-public final class x0e implements m08 {
-    public static final x0e a = new Object();
+public final class x0e {
+    public static final x0e a;
+    public static final x0e[] b;
 
     static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new x0e[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static x0e[] values() {
+        return (x0e[]) b.clone();
     }
 }

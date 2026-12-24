@@ -1,436 +1,536 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.SparseIntArray;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ai5 implements wo8 {
-    public static ai5 e;
-    public zo8 a;
-    public xh5 b;
-    public float c;
-    public String d;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+public class ai5 extends di6 {
+    public boolean I;
+    public int J;
+    public int[] K;
+    public View[] L;
+    public final SparseIntArray M;
+    public final SparseIntArray N;
+    public zq O;
+    public final Rect P;
 
-    public static ArrayList a(long j, ze2 ze2Var) {
-        de5 de5Var;
-        ArrayList arrayList = ze2Var.f;
-        ArrayList arrayList2 = new ArrayList();
-        jg5 jg5Var = jg5.o5;
-        af2 af2Var = null;
-        if (jg5Var != null && (de5Var = jg5Var.P3) != null && de5Var.b) {
-            af2Var = de5Var.e;
-        }
-        if (af2Var != null && b(ze2Var, af2Var, j)) {
-            arrayList2.add(af2Var);
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            af2 af2Var2 = (af2) arrayList.get(i);
-            if (af2Var2 != af2Var && b(ze2Var, af2Var2, j)) {
-                arrayList2.add(af2Var2);
-            }
-        }
-        return arrayList2;
+    public ai5(int i) {
+        this.I = false;
+        this.J = -1;
+        this.M = new SparseIntArray();
+        this.N = new SparseIntArray();
+        this.O = new xi3((byte) 1);
+        this.P = new Rect();
+        x1(i);
     }
 
-    public static boolean b(ze2 ze2Var, af2 af2Var, long j) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
-        String str;
-        if (af2Var != ze2Var.z && (groupCallParticipant = af2Var.a) != null && !groupCallParticipant.self) {
-            long F1 = fc7.F1(groupCallParticipant.peer);
-            if (F1 != j && ze2Var.d.f(F1) != null) {
-                boolean z = af2Var.b;
-                TLRPC.GroupCallParticipant groupCallParticipant2 = af2Var.a;
-                if (z) {
-                    tL_groupCallParticipantVideo = groupCallParticipant2.presentation;
+    @Override
+    public int H(em2 em2Var, sp9 sp9Var) {
+        if (!this.o) {
+            return this.J;
+        }
+        if (sp9Var.b() < 1) {
+            return 0;
+        }
+        return s1(sp9Var.b() - 1, em2Var, sp9Var) + 1;
+    }
+
+    @Override
+    public final View P0(em2 em2Var, sp9 sp9Var, int i, int i2, int i3) {
+        int i4;
+        F0();
+        int j = this.q.j();
+        int f = this.q.f();
+        if (i2 > i) {
+            i4 = 1;
+        } else {
+            i4 = -1;
+        }
+        View view = null;
+        View view2 = null;
+        while (i != i2) {
+            View q = q(i);
+            int G = gp9.G(q);
+            if (G >= 0 && G < i3 && t1(G, em2Var, sp9Var) == 0) {
+                if (((hp9) q.getLayoutParams()).a.j()) {
+                    if (view2 == null) {
+                        view2 = q;
+                    }
+                } else if (this.q.d(q) < f && this.q.a(q) >= j) {
+                    return q;
                 } else {
-                    tL_groupCallParticipantVideo = groupCallParticipant2.video;
-                }
-                if (tL_groupCallParticipantVideo != null) {
-                    if (z) {
-                        str = groupCallParticipant2.presentationEndpoint;
-                    } else {
-                        str = groupCallParticipant2.videoEndpoint;
+                    if (view == null) {
+                        view = q;
                     }
-                    if (str != null) {
-                        return true;
-                    }
-                    return false;
                 }
-                return false;
             }
-            return false;
+            i += i4;
         }
-        return false;
+        if (view != null) {
+            return view;
+        }
+        return view2;
     }
 
-    public static void e() {
-        zo8 zo8Var;
-        ?? r4;
-        ai5 ai5Var = e;
-        if (ai5Var != null && (zo8Var = ai5Var.a) != null && zo8Var.f()) {
-            qh5 qh5Var = qh5.f0;
-            zo8 zo8Var2 = e.a;
-            boolean z = false;
-            if (qh5Var != null) {
-                r4 = 1;
-            } else {
-                r4 = 0;
-            }
-            if (qh5Var != null && qh5Var.r) {
-                z = true;
-            }
-            byte b = zo8Var2.c;
-            if (b != 3) {
-                zo8Var2.g = r4;
-                zo8Var2.h = z;
-                if (b == 2) {
-                    zo8Var2.d = r4;
-                } else {
-                    zo8Var2.c = r4;
-                }
-                zo8Var2.b.d();
-            }
-        }
+    @Override
+    public final android.view.View Q(android.view.View r23, int r24, defpackage.em2 r25, defpackage.sp9 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ai5.Q(android.view.View, int, em2, sp9):android.view.View");
     }
 
-    public static void f() {
-        float f;
-        String str;
-        c2a.m();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ze2 ze2Var = null;
-        if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
-            ai5 ai5Var = e;
-            ai5 ai5Var2 = ai5Var;
-            if (ai5Var == null) {
-                ?? obj = new Object();
-                obj.c = 1.0f;
-                e = obj;
-                ai5Var2 = obj;
-            }
-            zo8 zo8Var = ai5Var2.a;
-            if (zo8Var == null || !zo8Var.f()) {
-                e.a = xe3.c().k(e);
-                e();
-            }
-            ai5 ai5Var3 = e;
-            if (ai5Var3.b == null) {
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                VoIPService sharedInstance3 = VoIPService.getSharedInstance();
-                if (sharedInstance3 != null) {
-                    ze2Var = sharedInstance3.groupCall;
-                }
-                if (sharedInstance2 != null && ze2Var != null) {
-                    ArrayList a = a(sharedInstance2.getSelfId(), ze2Var);
-                    int max = Math.max(1, a.size());
-                    float[] fArr = new float[max];
-                    float[] fArr2 = new float[max];
-                    Arrays.fill(fArr2, 1.0f);
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < a.size(); i++) {
-                        af2 af2Var = (af2) a.get(i);
-                        float f2 = af2Var.c;
-                        if (f2 <= 0.0f) {
-                            f2 = 0.0f;
-                        }
-                        fArr[i] = f2;
-                        boolean z = af2Var.b;
-                        if (z) {
-                            f = 2.0f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        fArr2[i] = f;
-                        TLRPC.GroupCallParticipant groupCallParticipant = af2Var.a;
-                        if (z) {
-                            str = groupCallParticipant.presentationEndpoint;
-                        } else {
-                            str = groupCallParticipant.videoEndpoint;
-                        }
-                        sb.append(str);
-                        sb.append(':');
-                        sb.append(Math.round(fArr[i] * 100.0f));
-                        sb.append(';');
-                    }
-                    String sb2 = sb.toString();
-                    if (!sb2.equals(ai5Var3.d)) {
-                        ai5Var3.d = sb2;
-                        ai5Var3.c = t8f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
-                    }
-                }
-            }
-            e.a.e();
+    @Override
+    public void S(em2 em2Var, sp9 sp9Var, View view, v4 v4Var) {
+        boolean z;
+        boolean z2;
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        if (!(layoutParams instanceof zh5)) {
+            T(view, v4Var);
             return;
         }
-        ai5 ai5Var4 = e;
-        if (ai5Var4 != null) {
-            e = null;
-            zo8 zo8Var2 = ai5Var4.a;
-            if (zo8Var2 != null) {
-                ai5Var4.a = null;
-                zo8Var2.h();
+        zh5 zh5Var = (zh5) layoutParams;
+        int s1 = s1(zh5Var.a(), em2Var, sp9Var);
+        boolean z3 = this.o;
+        int i = zh5Var.e;
+        int i2 = zh5Var.f;
+        if (!z3) {
+            int i3 = this.J;
+            if (i3 > 1 && i2 == i3) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(i, i2, s1, 1, z2, false));
+            return;
+        }
+        int i4 = this.J;
+        if (i4 > 1 && i2 == i4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(s1, 1, i, i2, z, false));
+    }
+
+    @Override
+    public void U(RecyclerView recyclerView, int i, int i2) {
+        this.O.j();
+        ((SparseIntArray) this.O.b).clear();
+    }
+
+    @Override
+    public void V(RecyclerView recyclerView) {
+        this.O.j();
+        ((SparseIntArray) this.O.b).clear();
+    }
+
+    @Override
+    public void W(RecyclerView recyclerView, int i, int i2) {
+        this.O.j();
+        ((SparseIntArray) this.O.b).clear();
+    }
+
+    @Override
+    public void X(RecyclerView recyclerView, int i, int i2) {
+        this.O.j();
+        ((SparseIntArray) this.O.b).clear();
+    }
+
+    @Override
+    public void Y0(defpackage.em2 r18, defpackage.sp9 r19, defpackage.bi6 r20, defpackage.ai6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ai5.Y0(em2, sp9, bi6, ai6):void");
+    }
+
+    @Override
+    public void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        this.O.j();
+        ((SparseIntArray) this.O.b).clear();
+    }
+
+    @Override
+    public final void Z0(em2 em2Var, sp9 sp9Var, zh6 zh6Var, int i) {
+        boolean z;
+        y1();
+        if (sp9Var.b() > 0 && !sp9Var.g) {
+            if (i == 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int t1 = t1(zh6Var.b, em2Var, sp9Var);
+            if (z) {
+                while (t1 > 0) {
+                    int i2 = zh6Var.b;
+                    if (i2 <= 0) {
+                        break;
+                    }
+                    int i3 = i2 - 1;
+                    zh6Var.b = i3;
+                    t1 = t1(i3, em2Var, sp9Var);
+                }
+            } else {
+                int b = sp9Var.b() - 1;
+                int i4 = zh6Var.b;
+                while (i4 < b) {
+                    int i5 = i4 + 1;
+                    int t12 = t1(i5, em2Var, sp9Var);
+                    if (t12 <= t1) {
+                        break;
+                    }
+                    i4 = i5;
+                    t1 = t12;
+                }
+                zh6Var.b = i4;
             }
         }
+        q1();
     }
 
     @Override
-    public final boolean C() {
-        return true;
+    public void a0(em2 em2Var, sp9 sp9Var) {
+        boolean z = sp9Var.g;
+        SparseIntArray sparseIntArray = this.N;
+        SparseIntArray sparseIntArray2 = this.M;
+        if (z) {
+            int r = r();
+            for (int i = 0; i < r; i++) {
+                zh5 zh5Var = (zh5) q(i).getLayoutParams();
+                int a = zh5Var.a();
+                sparseIntArray2.put(a, zh5Var.f);
+                sparseIntArray.put(a, zh5Var.e);
+            }
+        }
+        super.a0(em2Var, sp9Var);
+        sparseIntArray2.clear();
+        sparseIntArray.clear();
     }
 
     @Override
-    public final boolean E(boolean z, float f, y9a y9aVar) {
-        return false;
+    public final void b0(sp9 sp9Var) {
+        super.b0(sp9Var);
+        this.I = false;
     }
 
     @Override
-    public final boolean F() {
-        return false;
+    public final boolean f(hp9 hp9Var) {
+        return hp9Var instanceof zh5;
     }
 
     @Override
-    public final void H(Rect rect) {
-        rect.setEmpty();
+    public final int h(sp9 sp9Var) {
+        return B0(sp9Var);
     }
 
     @Override
-    public final View J(LaunchActivity launchActivity) {
-        return new xh5(this, launchActivity);
+    public final int i(sp9 sp9Var) {
+        return C0(sp9Var);
     }
 
     @Override
-    public final void L(View view) {
-        ((xh5) view).h();
-        if (this.b == view) {
-            this.b = null;
+    public int k(sp9 sp9Var) {
+        return B0(sp9Var);
+    }
+
+    @Override
+    public final void k1(boolean z) {
+        throw new UnsupportedOperationException("GridLayoutManager does not support stack from end. Consider using reverse layout");
+    }
+
+    @Override
+    public int l(sp9 sp9Var) {
+        return C0(sp9Var);
+    }
+
+    @Override
+    public final int l0(int i, em2 em2Var, sp9 sp9Var) {
+        y1();
+        q1();
+        return super.l0(i, em2Var, sp9Var);
+    }
+
+    @Override
+    public final hp9 n() {
+        if (!this.o) {
+            return new zh5(-2, -1);
+        }
+        return new zh5(-1, -2);
+    }
+
+    @Override
+    public int n0(int i, em2 em2Var, sp9 sp9Var) {
+        y1();
+        q1();
+        return super.n0(i, em2Var, sp9Var);
+    }
+
+    @Override
+    public final hp9 o(Context context, AttributeSet attributeSet) {
+        ?? hp9Var = new hp9(context, attributeSet);
+        hp9Var.e = -1;
+        hp9Var.f = 0;
+        return hp9Var;
+    }
+
+    public final void o1(int i, em2 em2Var, sp9 sp9Var, boolean z) {
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        if (z) {
+            i4 = 1;
+            i3 = i;
+            i2 = 0;
+        } else {
+            i2 = i - 1;
+            i3 = -1;
+            i4 = -1;
+        }
+        while (i2 != i3) {
+            View view = this.L[i2];
+            zh5 zh5Var = (zh5) view.getLayoutParams();
+            int u1 = u1(((hp9) view.getLayoutParams()).a(), em2Var, sp9Var);
+            zh5Var.f = u1;
+            zh5Var.e = i5;
+            i5 += u1;
+            i2 += i4;
         }
     }
 
     @Override
-    public final View O() {
-        return null;
+    public final hp9 p(ViewGroup.LayoutParams layoutParams) {
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ?? hp9Var = new hp9((ViewGroup.MarginLayoutParams) layoutParams);
+            hp9Var.e = -1;
+            hp9Var.f = 0;
+            return hp9Var;
+        }
+        ?? hp9Var2 = new hp9(layoutParams);
+        hp9Var2.e = -1;
+        hp9Var2.f = 0;
+        return hp9Var2;
+    }
+
+    public int[] p1(int i, int i2, int[] iArr) {
+        int i3;
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        int i4 = 0;
+        iArr[0] = 0;
+        int i5 = i2 / i;
+        int i6 = i2 % i;
+        int i7 = 0;
+        for (int i8 = 1; i8 <= i; i8++) {
+            i4 += i6;
+            if (i4 > 0 && i - i4 < i6) {
+                i3 = i5 + 1;
+                i4 -= i;
+            } else {
+                i3 = i5;
+            }
+            i7 += i3;
+            iArr[i8] = i7;
+        }
+        return iArr;
     }
 
     @Override
-    public final boolean P() {
-        if (jg5.o5 != null && jg5.p5) {
+    public final void q0(Rect rect, int i, int i2) {
+        int g;
+        int g2;
+        if (this.K == null) {
+            super.q0(rect, i, i2);
+        }
+        int D = D() + C();
+        int B = B() + E();
+        if (this.o) {
+            int height = rect.height() + B;
+            RecyclerView recyclerView = this.b;
+            WeakHashMap weakHashMap = m4d.a;
+            g2 = gp9.g(i2, height, recyclerView.getMinimumHeight());
+            int[] iArr = this.K;
+            g = gp9.g(i, iArr[iArr.length - 1] + D, this.b.getMinimumWidth());
+        } else {
+            int width = rect.width() + D;
+            RecyclerView recyclerView2 = this.b;
+            WeakHashMap weakHashMap2 = m4d.a;
+            g = gp9.g(i, width, recyclerView2.getMinimumWidth());
+            int[] iArr2 = this.K;
+            g2 = gp9.g(i2, iArr2[iArr2.length - 1] + B, this.b.getMinimumHeight());
+        }
+        this.b.setMeasuredDimension(g, g2);
+    }
+
+    public final void q1() {
+        View[] viewArr = this.L;
+        if (viewArr != null && viewArr.length == this.J) {
+            return;
+        }
+        this.L = new View[this.J];
+    }
+
+    public final int r1(int i, int i2) {
+        if (this.o && X0()) {
+            int[] iArr = this.K;
+            int i3 = this.J - i;
+            return iArr[i3] - iArr[i3 - i2];
+        }
+        int[] iArr2 = this.K;
+        return iArr2[i2 + i] - iArr2[i];
+    }
+
+    public final int s1(int i, em2 em2Var, sp9 sp9Var) {
+        if (!sp9Var.g) {
+            return this.O.g(i, this.J);
+        }
+        int b = em2Var.b(i);
+        if (b == -1) {
+            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. " + i);
+            return 0;
+        }
+        return this.O.g(b, this.J);
+    }
+
+    public final int t1(int i, em2 em2Var, sp9 sp9Var) {
+        if (!sp9Var.g) {
+            return this.O.h(i, this.J);
+        }
+        int i2 = this.N.get(i, -1);
+        if (i2 != -1) {
+            return i2;
+        }
+        int b = em2Var.b(i);
+        if (b == -1) {
+            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. It is not cached, not in the adapter. Pos:" + i);
+            return 0;
+        }
+        return this.O.h(b, this.J);
+    }
+
+    @Override
+    public int u(em2 em2Var, sp9 sp9Var) {
+        if (this.o) {
+            return this.J;
+        }
+        if (sp9Var.b() < 1) {
+            return 0;
+        }
+        return s1(sp9Var.b() - 1, em2Var, sp9Var) + 1;
+    }
+
+    public final int u1(int i, em2 em2Var, sp9 sp9Var) {
+        if (!sp9Var.g) {
+            return this.O.i(i);
+        }
+        int i2 = this.M.get(i, -1);
+        if (i2 != -1) {
+            return i2;
+        }
+        int b = em2Var.b(i);
+        if (b == -1) {
+            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. It is not cached, not in the adapter. Pos:" + i);
+            return 1;
+        }
+        return this.O.i(b);
+    }
+
+    public void v1(int i, View view, boolean z) {
+        int i2;
+        int i3;
+        zh5 zh5Var = (zh5) view.getLayoutParams();
+        Rect rect = zh5Var.b;
+        int i4 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) zh5Var).topMargin + ((ViewGroup.MarginLayoutParams) zh5Var).bottomMargin;
+        int i5 = rect.left + rect.right + ((ViewGroup.MarginLayoutParams) zh5Var).leftMargin + ((ViewGroup.MarginLayoutParams) zh5Var).rightMargin;
+        int r1 = r1(zh5Var.e, zh5Var.f);
+        if (this.o) {
+            i3 = gp9.s(false, r1, i, i5, ((ViewGroup.MarginLayoutParams) zh5Var).width);
+            i2 = gp9.s(true, this.q.k(), this.l, i4, ((ViewGroup.MarginLayoutParams) zh5Var).height);
+        } else {
+            int s = gp9.s(false, r1, i, i4, ((ViewGroup.MarginLayoutParams) zh5Var).height);
+            int s2 = gp9.s(true, this.q.k(), this.k, i5, ((ViewGroup.MarginLayoutParams) zh5Var).width);
+            i2 = s;
+            i3 = s2;
+        }
+        w1(i3, i2, view, z);
+    }
+
+    public final void w1(int i, int i2, View view, boolean z) {
+        boolean t0;
+        hp9 hp9Var = (hp9) view.getLayoutParams();
+        if (z) {
+            if (this.g && gp9.M(view.getMeasuredWidth(), i, ((ViewGroup.MarginLayoutParams) hp9Var).width) && gp9.M(view.getMeasuredHeight(), i2, ((ViewGroup.MarginLayoutParams) hp9Var).height)) {
+                t0 = false;
+            } else {
+                t0 = true;
+            }
+        } else {
+            t0 = t0(view, i, i2, hp9Var);
+        }
+        if (t0) {
+            view.measure(i, i2);
+        }
+    }
+
+    @Override
+    public boolean x0() {
+        if (this.B == null && !this.I) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int S() {
-        return 0;
+    public final void x1(int i) {
+        if (i == this.J) {
+            return;
+        }
+        this.I = true;
+        if (i >= 1) {
+            this.J = i;
+            this.O.j();
+            k0();
+            return;
+        }
+        wo6.j(dg9.m(i, "Span count should be at least 1. Provided "));
     }
 
-    @Override
-    public final int X() {
-        float f;
-        xh5 xh5Var = this.b;
-        if (xh5Var != null) {
-            f = xh5Var.n;
+    public final void y1() {
+        int B;
+        int E;
+        if (this.o) {
+            B = this.m - D();
+            E = C();
         } else {
-            f = this.c;
+            B = this.n - B();
+            E = E();
         }
-        return Math.round(f * 1000.0f);
+        int i = B - E;
+        this.K = p1(this.J, i, this.K);
     }
 
     @Override
-    public final boolean a0() {
-        ze2 ze2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-        if (sharedInstance2 != null) {
-            ze2Var = sharedInstance2.groupCall;
-        } else {
-            ze2Var = null;
+    public final void z0(sp9 sp9Var, bi6 bi6Var, rp rpVar) {
+        int i = this.J;
+        for (int i2 = 0; i2 < this.J && bi6Var.b(sp9Var) && i > 0; i2++) {
+            int i3 = bi6Var.d;
+            rpVar.b(i3, Math.max(0, bi6Var.g));
+            i -= this.O.i(i3);
+            bi6Var.d += bi6Var.e;
         }
-        if (sharedInstance != null && ze2Var != null && !sharedInstance.isHangingUp() && !ze2Var.k()) {
-            TLRPC.GroupCall groupCall = ze2Var.b;
-            if (groupCall == null || !groupCall.rtmp_stream) {
-                return true;
-            }
-            return false;
-        }
-        return false;
     }
 
-    @Override
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override
-    public final qq8 d0() {
-        return null;
-    }
-
-    @Override
-    public final boolean f0() {
-        return true;
-    }
-
-    @Override
-    public final void g0() {
-        this.a = null;
-        jg5 jg5Var = jg5.o5;
-        if (jg5Var != null && jg5Var.getWindow() != null) {
-            jg5Var.getWindow().getDecorView().setVisibility(0);
-        }
-        bm.g3(new fp3((byte) 15));
-    }
-
-    @Override
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override
-    public final void h0(View view) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z = false;
-        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
-            z = true;
-        }
-        va1.a = z;
-        this.b = (xh5) view;
-        jg5 jg5Var = jg5.o5;
-        if (jg5Var != null) {
-            jg5Var.i1();
-            if (jg5Var.getWindow() != null) {
-                jg5Var.getWindow().getDecorView().setVisibility(4);
-            }
-        }
-        xh5 xh5Var = this.b;
-        if (!xh5Var.w) {
-            xh5Var.w = true;
-            xh5Var.x = SystemClock.elapsedRealtime();
-            VoIPService.getSharedInstance();
-            xh5Var.H = va1.c();
-            xh5Var.f.a();
-            xh5Var.i(true);
-            bm.h3(xh5Var.J, 250L);
-        }
-        qh5.k(view.getContext());
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final long k() {
-        return 0L;
-    }
-
-    @Override
-    public final void l(View view) {
-        va1.a = false;
-        ((xh5) view).h();
-        xh5 xh5Var = this.b;
-        if (xh5Var == view) {
-            this.c = xh5Var.n;
-            this.b = null;
-        }
-        jg5 jg5Var = jg5.o5;
-        if (jg5Var != null) {
-            if (jg5Var.getWindow() != null) {
-                jg5Var.getWindow().getDecorView().setVisibility(0);
-            }
-            jg5Var.j1();
-        }
-        qh5.k(view.getContext());
-    }
-
-    @Override
-    public final int n() {
-        return 10;
-    }
-
-    @Override
-    public final int n0() {
-        return 1000;
-    }
-
-    @Override
-    public final float o0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void p(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final void q0(int i, ArrayList arrayList) {
-        va1.a(i, arrayList, true);
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override
-    public final void z0(int i) {
-        va1.b(i, true);
-        bm.h3(new fp3((byte) 15), 300L);
-    }
-
-    @Override
-    public final void V() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void k0() {
-    }
-
-    @Override
-    public final void M(View view) {
-    }
-
-    @Override
-    public final void R(ap8 ap8Var) {
-    }
-
-    @Override
-    public final void Y(float f) {
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void s0(Canvas canvas, int i, int i2) {
+    public ai5(int i, boolean z) {
+        super(1, z);
+        this.I = false;
+        this.J = -1;
+        this.M = new SparseIntArray();
+        this.N = new SparseIntArray();
+        this.O = new xi3((byte) 1);
+        this.P = new Rect();
+        x1(i);
     }
 }

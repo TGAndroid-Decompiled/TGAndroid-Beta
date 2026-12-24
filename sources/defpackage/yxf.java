@@ -1,211 +1,56 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class yxf extends nwf implements RandomAccess, ayf, rzf {
-    public static final yxf d = new yxf(new int[0], 0, false);
-    public int[] b;
-    public int c;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayDeque;
+public final class yxf {
+    public final byte a;
+    public final f67 b;
 
-    public yxf(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public yxf(f67 f67Var, byte b) {
+        this.a = b;
+        this.b = f67Var;
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            int[] iArr = this.b;
-            if (i2 < iArr.length) {
-                System.arraycopy(iArr, i, iArr, i3, i2 - i);
-            } else {
-                int[] iArr2 = new int[j47.y(i2, 3, 2, 1)];
-                System.arraycopy(iArr, 0, iArr2, 0, i);
-                System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-                this.b = iArr2;
-            }
-            this.b[i] = intValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final void a(vv9 vv9Var) {
+        byte b = this.a;
+        f67 f67Var = this.b;
+        o5e o5eVar = (o5e) vv9Var;
+        switch (b) {
+            case 0:
+                Status a = o5eVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    sr6 sr6Var = (sr6) f67Var.b;
+                    String str = a.b;
+                    Log.w(sr6Var.a, sr6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
+                }
+                f67Var.l = null;
+                if (!((ArrayDeque) f67Var.h).isEmpty()) {
+                    rq9 rq9Var = (rq9) f67Var.i;
+                    z34 z34Var = (z34) f67Var.j;
+                    rq9Var.removeCallbacks(z34Var);
+                    rq9Var.postDelayed(z34Var, 500L);
+                    return;
+                }
+                return;
+            default:
+                Status a2 = o5eVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    sr6 sr6Var2 = (sr6) f67Var.b;
+                    String str2 = a2.b;
+                    Log.w(sr6Var2.a, sr6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
+                }
+                f67Var.k = null;
+                if (!((ArrayDeque) f67Var.h).isEmpty()) {
+                    rq9 rq9Var2 = (rq9) f67Var.i;
+                    z34 z34Var2 = (z34) f67Var.j;
+                    rq9Var2.removeCallbacks(z34Var2);
+                    rq9Var2.postDelayed(z34Var2, 500L);
+                    return;
+                }
+                return;
         }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = gyf.a;
-        collection.getClass();
-        if (!(collection instanceof yxf)) {
-            return super.addAll(collection);
-        }
-        yxf yxfVar = (yxf) collection;
-        int i = yxfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            int[] iArr = this.b;
-            if (i3 > iArr.length) {
-                iArr = Arrays.copyOf(iArr, i3);
-                this.b = iArr;
-            }
-            System.arraycopy(yxfVar.b, 0, iArr, this.c, yxfVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yxf)) {
-            return super.equals(obj);
-        }
-        yxf yxfVar = (yxf) obj;
-        if (this.c != yxfVar.c) {
-            return false;
-        }
-        int[] iArr = yxfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        xu3.e(o40.i(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        i(i);
-        int[] iArr = this.b;
-        int i3 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i3);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 >= i) {
-            int[] iArr = this.b;
-            System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        xu3.e("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        c();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final fyf zzg(int i) {
-        if (i >= this.c) {
-            return new yxf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        ze8.h();
-        return null;
-    }
-
-    public final void zzh(int i) {
-        c();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[j47.y(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        zzh(((Integer) obj).intValue());
-        return true;
     }
 }

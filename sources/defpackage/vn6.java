@@ -1,122 +1,189 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vn6 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.os.Trace;
+import java.io.IOException;
+public final class vn6 extends Handler implements Runnable {
+    public final int a;
+    public final wn6 b;
+    public final long c;
+    public tn6 d;
+    public IOException e;
+    public int f;
+    public Thread h;
+    public boolean n;
+    public volatile boolean r;
+    public final bb7 s;
 
-    public vn6(ko6 ko6Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 3;
-        this.b = ko6Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public vn6(bb7 bb7Var, Looper looper, wn6 wn6Var, tn6 tn6Var, int i, long j) {
+        super(looper);
+        this.s = bb7Var;
+        this.b = wn6Var;
+        this.d = tn6Var;
+        this.a = i;
+        this.c = j;
     }
 
-    private final void a() {
-        boolean z;
-        pk7 pk7Var = (pk7) this.b;
-        LongSparseIntArray longSparseIntArray = (LongSparseIntArray) this.c;
-        LongSparseIntArray longSparseIntArray2 = (LongSparseIntArray) this.d;
-        kp6 kp6Var = pk7Var.T;
-        ArrayList arrayList = pk7Var.y;
-        if (longSparseIntArray != null) {
-            z = false;
-            for (int i = 0; i < longSparseIntArray.size(); i++) {
-                long keyAt = longSparseIntArray.keyAt(i);
-                TLRPC.Dialog dialog = (TLRPC.Dialog) kp6Var.f(keyAt);
-                if (dialog == null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= arrayList.size()) {
-                            break;
-                        } else if (((TLRPC.Dialog) arrayList.get(i2)).id == keyAt) {
-                            kp6Var.k(keyAt, (TLRPC.Dialog) arrayList.get(i2));
-                            dialog = (TLRPC.Dialog) arrayList.get(i2);
-                            break;
-                        } else {
-                            i2++;
-                        }
-                    }
-                }
-                if (dialog == null) {
-                    boolean z2 = l21.a;
-                    pk7Var.d0.put(keyAt, longSparseIntArray.valueAt(i));
-                } else {
-                    int i3 = dialog.unread_count;
-                    int valueAt = longSparseIntArray.valueAt(i);
-                    dialog.unread_count = valueAt;
-                    boolean z3 = l21.a;
-                    if (i3 != 0) {
-                        if (valueAt == 0) {
-                            pk7Var.r2(keyAt, 0L, null);
-                            if (!z) {
-                                z = pk7Var.l0();
-                            }
-                        }
-                    } else if (!dialog.unread_mark && valueAt != 0) {
-                        pk7Var.r2(keyAt, 0L, null);
-                        if (!z) {
-                            z = pk7Var.l0();
-                        }
-                    }
-                }
+    public final void a(boolean z) {
+        this.r = z;
+        this.e = null;
+        if (hasMessages(1)) {
+            this.n = true;
+            removeMessages(1);
+            if (!z) {
+                sendEmptyMessage(2);
             }
         } else {
-            z = false;
-        }
-        if (longSparseIntArray2 != null) {
-            for (int i4 = 0; i4 < longSparseIntArray2.size(); i4++) {
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) kp6Var.f(longSparseIntArray2.keyAt(i4));
-                if (dialog2 != null) {
-                    dialog2.unread_mentions_count = longSparseIntArray2.valueAt(i4);
-                    if (pk7Var.p0.contains(Long.valueOf(dialog2.id))) {
-                        pk7Var.getNotificationCenter().k(xw7.g1, Long.valueOf(dialog2.id), 0L, Integer.valueOf(dialog2.unread_mentions_count));
-                    }
-                    if (!z) {
-                        int i5 = 0;
-                        while (true) {
-                            vj7[] vj7VarArr = pk7Var.N;
-                            if (i5 >= vj7VarArr.length) {
-                                break;
-                            }
-                            vj7 vj7Var = vj7VarArr[i5];
-                            if (vj7Var != null && (vj7Var.g & 32) != 0) {
-                                z = true;
-                                break;
-                            }
-                            i5++;
-                        }
-                        if (!z) {
-                            z = pk7Var.l0();
-                        }
-                    }
+            synchronized (this) {
+                this.n = true;
+                this.b.i();
+                Thread thread = this.h;
+                if (thread != null) {
+                    thread.interrupt();
                 }
             }
         }
         if (z) {
-            pk7Var.k5(null);
-            pk7Var.getNotificationCenter().k(xw7.r, new Object[0]);
+            this.s.c = null;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            tn6 tn6Var = this.d;
+            tn6Var.getClass();
+            tn6Var.l(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
+            this.d = null;
         }
-        pk7Var.getNotificationCenter().k(2, 256);
-        if (longSparseIntArray != null) {
-            pk7Var.getNotificationsController().J(longSparseIntArray);
+    }
+
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        tn6 tn6Var = this.d;
+        tn6Var.getClass();
+        tn6Var.F(this.b, elapsedRealtime, j, this.f);
+        this.e = null;
+        bb7 bb7Var = this.s;
+        vn6 vn6Var = (vn6) bb7Var.c;
+        vn6Var.getClass();
+        ((hr9) bb7Var.b).execute(vn6Var);
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        boolean z;
+        if (!this.r) {
+            int i = message.what;
+            if (i == 1) {
+                b();
+            } else if (i != 4) {
+                this.s.c = null;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                long j = elapsedRealtime - this.c;
+                tn6 tn6Var = this.d;
+                tn6Var.getClass();
+                if (this.n) {
+                    tn6Var.l(this.b, elapsedRealtime, j, false);
+                    return;
+                }
+                int i2 = message.what;
+                if (i2 != 2) {
+                    if (i2 == 3) {
+                        IOException iOException = (IOException) message.obj;
+                        this.e = iOException;
+                        int i3 = this.f + 1;
+                        this.f = i3;
+                        un6 V = tn6Var.V(this.b, elapsedRealtime, j, iOException, i3);
+                        byte b = V.a;
+                        if (b == 3) {
+                            this.s.d = this.e;
+                            return;
+                        } else if (b != 2) {
+                            if (b == 1) {
+                                this.f = 1;
+                            }
+                            long j2 = V.b;
+                            if (j2 == -9223372036854775807L) {
+                                j2 = Math.min((this.f - 1) * 1000, 5000);
+                            }
+                            bb7 bb7Var = this.s;
+                            if (((vn6) bb7Var.c) == null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            alf.q(z);
+                            bb7Var.c = this;
+                            if (j2 > 0) {
+                                sendEmptyMessageDelayed(1, j2);
+                                return;
+                            } else {
+                                b();
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                try {
+                    tn6Var.u(this.b, elapsedRealtime, j);
+                } catch (RuntimeException e) {
+                    j3e.e("LoadTask", "Unexpected exception handling load completed", e);
+                    this.s.d = new yn6(e);
+                }
+            } else {
+                throw ((Error) message.obj);
+            }
         }
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn6.run():void");
-    }
-
-    public vn6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        boolean z;
+        try {
+            synchronized (this) {
+                z = this.n;
+                this.h = Thread.currentThread();
+            }
+            if (!z) {
+                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
+                try {
+                    this.b.a();
+                    Trace.endSection();
+                } catch (Throwable th) {
+                    Trace.endSection();
+                    throw th;
+                }
+            }
+            synchronized (this) {
+                this.h = null;
+                Thread.interrupted();
+            }
+            if (!this.r) {
+                sendEmptyMessage(2);
+            }
+        } catch (IOException e) {
+            if (!this.r) {
+                obtainMessage(3, e).sendToTarget();
+            }
+        } catch (Error e2) {
+            if (!this.r) {
+                j3e.e("LoadTask", "Unexpected error loading stream", e2);
+                obtainMessage(4, e2).sendToTarget();
+            }
+            throw e2;
+        } catch (Exception e3) {
+            if (!this.r) {
+                j3e.e("LoadTask", "Unexpected exception loading stream", e3);
+                obtainMessage(3, new yn6(e3)).sendToTarget();
+            }
+        } catch (OutOfMemoryError e4) {
+            if (!this.r) {
+                j3e.e("LoadTask", "OutOfMemory error loading stream", e4);
+                obtainMessage(3, new yn6(e4)).sendToTarget();
+            }
+        }
     }
 }

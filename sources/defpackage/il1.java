@@ -1,50 +1,67 @@
 package defpackage;
-public final class il1 extends kl1 {
-    public static final il1 c = new il1("CharMatcher.any()", (byte) 0);
-    public static final il1 d = new il1("CharMatcher.ascii()", (byte) 1);
-    public static final il1 e = new il1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final il1 f = new il1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
 
-    public il1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class il1 extends RadialProgressView {
+    public final byte R;
+    public final Object S;
+
+    public il1(l06 l06Var, Context context, byte b) {
+        super(context, null);
+        this.R = b;
+        this.S = l06Var;
     }
 
     @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final ol1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
+    public final void invalidate() {
+        switch (this.R) {
             case 3:
-                return c;
+                super.invalidate();
+                yt8 yt8Var = ((PhotoViewer) this.S).i0;
+                if (yt8Var != null) {
+                    yt8Var.invalidate();
+                    return;
+                }
+                return;
             default:
-                return super.c();
+                super.invalidate();
+                return;
         }
     }
 
-    public final String toString() {
-        return this.a;
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.R;
+        Object obj = this.S;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((ll1) obj).f.invalidate();
+                return;
+            case 1:
+                super.setAlpha(f);
+                ((jp5) obj).e.invalidate();
+                return;
+            case 2:
+                super.setAlpha(f);
+                ((qt6) obj).h.invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                yt8 yt8Var = ((PhotoViewer) obj).i0;
+                if (yt8Var != null) {
+                    yt8Var.invalidate();
+                    return;
+                }
+                return;
+        }
+    }
+
+    public il1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, h8c h8cVar) {
+        super(contextThemeWrapper, h8cVar);
+        this.R = (byte) 3;
+        this.S = photoViewer;
     }
 }

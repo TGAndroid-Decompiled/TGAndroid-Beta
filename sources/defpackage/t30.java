@@ -1,93 +1,62 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
+import android.net.Uri;
+import android.widget.FrameLayout;
 import java.io.File;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class t30 implements sxf {
-    public long a;
-    public Object b;
-    public Object c;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_saveMusic;
+public final class t30 implements kyc {
+    public final byte a;
+    public final a50 b;
 
-    public t30(File file, long j, byte[] bArr) {
-        byte[] bArr2;
-        this.b = file;
-        this.a = j;
-        if (bArr == null) {
-            bArr2 = null;
-        } else {
-            bArr2 = (byte[]) bArr.clone();
-        }
-        this.c = bArr2;
-    }
-
-    public static String b(long j, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("token", str);
-            jSONObject.put("appVersion", str2);
-            jSONObject.put("timestamp", j);
-            return jSONObject.toString();
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
-            return null;
-        }
-    }
-
-    public static t30 c(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        if (str.startsWith("{")) {
-            try {
-                JSONObject jSONObject = new JSONObject(str);
-                return new t30(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
-            } catch (JSONException e) {
-                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
-                return null;
-            }
-        }
-        return new t30(0L, str, (Object) null);
-    }
-
-    public final u30 a() {
-        Object obj;
-        boolean z;
-        if (!((y4c) this.b).p() && (obj = this.c) != null) {
-            if (((y4c) this.b).b(obj) != -1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            vaf.f(z);
-        }
-        return new u30(this);
+    public t30(a50 a50Var, byte b) {
+        this.a = b;
+        this.b = a50Var;
     }
 
     @Override
-    public final oy zza() {
-        long j = this.a;
-        qac qacVar = new qac((byte) 4);
-        qacVar.d = ynf.TYPE_THIN;
-        b0e b0eVar = new b0e((byte) 14);
-        b0eVar.d = ((y5f) this.b).e.a();
-        b0eVar.b = (pof) this.c;
-        b0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        qacVar.f = new ouf(b0eVar);
-        return new oy(qacVar, 0);
-    }
-
-    public t30() {
-        this.a = 0L;
-        this.b = y4c.a;
-        this.c = null;
-    }
-
-    public t30(long j, Object obj, Object obj2) {
-        this.b = obj;
-        this.c = obj2;
-        this.a = j;
+    public final void a(Object obj) {
+        TLRPC.Document I0;
+        byte b = this.a;
+        a50 a50Var = this.b;
+        switch (b) {
+            case 0:
+                fi7 fi7Var = (fi7) obj;
+                if (fi7Var != null && a50Var.o2 != null && (I0 = fi7Var.I0()) != null) {
+                    if (I0.id != 0) {
+                        TLMethod_account_saveMusic tLMethod_account_saveMusic = new TLMethod_account_saveMusic();
+                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                        tLMethod_account_saveMusic.id = tL_inputDocument;
+                        tL_inputDocument.id = I0.id;
+                        tL_inputDocument.access_hash = I0.access_hash;
+                        tL_inputDocument.file_reference = I0.file_reference;
+                        kq7 kq7Var = a50Var.o2;
+                        if (kq7Var != null) {
+                            kq7Var.c.add(0, kq7Var.d(I0));
+                            kq7Var.e();
+                        }
+                        a50Var.p2.clear();
+                        a50Var.p2.addAll(a50Var.o2.c);
+                        a50Var.s1.f();
+                        ConnectionsManager.getInstance(a50Var.a).sendRequest(tLMethod_account_saveMusic, null);
+                        return;
+                    }
+                    ef efVar = new ef(3, null, a50Var.getContext());
+                    efVar.r(180L);
+                    File file = new File(fi7Var.k.attachPath);
+                    if (file.exists()) {
+                        ok4.I(a50Var.a).i0(new se(a50Var, efVar, I0, (byte) 5), file.getAbsolutePath());
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                Uri uri = (Uri) obj;
+                h8c h8cVar = a50Var.K0;
+                new d61((FrameLayout) a50Var.b, h8cVar).o(c61.J, h8cVar).j();
+                return;
+        }
     }
 }

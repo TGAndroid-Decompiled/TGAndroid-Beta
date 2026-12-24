@@ -1,32 +1,15 @@
 package defpackage;
-
-import java.util.Arrays;
 public final class lbe {
-    public final pof a;
-    public final Boolean b;
-    public final qvf c;
-
-    public lbe(b0e b0eVar) {
-        this.a = (pof) b0eVar.b;
-        this.b = (Boolean) b0eVar.c;
-        this.c = (qvf) b0eVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    static {
+        int i = s7e.a;
+        Class cls = l7e.a;
+        if (cls != null) {
+            try {
+                s7e s7eVar = (s7e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        if (!(obj instanceof lbe)) {
-            return false;
-        }
-        lbe lbeVar = (lbe) obj;
-        if (p9f.a(this.a, lbeVar.a) && p9f.a(this.b, lbeVar.b) && p9f.a(null, null) && p9f.a(this.c, lbeVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        int i2 = s7e.a;
     }
 }

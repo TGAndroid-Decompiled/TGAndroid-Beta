@@ -1,42 +1,43 @@
 package defpackage;
-public final class fvd implements xh1 {
-    public final wrd a;
 
-    public fvd(wrd wrdVar) {
-        this.a = wrdVar;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class fvd extends rq9 {
+    public final Context a;
+    public final cc5 b;
+
+    public fvd(defpackage.cc5 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fvd.<init>(cc5, android.content.Context):void");
     }
 
     @Override
-    public final void a(txd txdVar) {
-        saf.i(txdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void b(txd txdVar) {
-        saf.i(txdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void c(txd txdVar) {
-        saf.i(txdVar, "channel must not be null");
-    }
-
-    @Override
-    public final void d(txd txdVar) {
-        saf.i(txdVar, "channel must not be null");
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
         }
-        if (obj != null && fvd.class == obj.getClass() && this.a == ((fvd) obj).a) {
-            return true;
+        int i2 = dc5.a;
+        cc5 cc5Var = this.b;
+        Context context = this.a;
+        int c = cc5Var.c(context, i2);
+        int i3 = xc5.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        Intent a = cc5Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
+        }
+        cc5Var.g(context, c, activity);
     }
 }

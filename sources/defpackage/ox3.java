@@ -1,221 +1,164 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.TextPaint;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class ox3 extends EditTextBoldCursor {
-    public final Canvas N1;
-    public final TextPaint O1;
-    public final Paint P1;
-    public Bitmap Q1;
-    public boolean R1;
-    public int S1;
-    public float T1;
-    public int U1;
-    public final xz2 V1;
-    public RectF[] W1;
-    public RectF X1;
-    public boolean Y1;
-    public float Z1;
-    public boolean a2;
-    public int[] b2;
-    public long c2;
-    public int d2;
-    public Paint e2;
-    private final Path f2;
-    public final RectF g2;
-    public final RectF h2;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class ox3 {
+    public final RenderNode a = ay1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final qx3 j;
 
-    public ox3(Context context) {
-        super(context);
-        this.N1 = new Canvas();
-        TextPaint textPaint = new TextPaint(1);
-        this.O1 = textPaint;
-        this.P1 = new Paint(1);
-        this.V1 = new xz2();
-        this.d2 = Integer.MIN_VALUE;
-        this.f2 = new Path();
-        this.g2 = new RectF();
-        this.h2 = new RectF();
-        this.S1 = 0;
-        setInputType(getInputType() | 655360);
-        this.R1 = true;
-        this.Y1 = true;
-        setFrameRoundRadius(bm.M(16.0f));
-        textPaint.setStyle(Paint.Style.FILL_AND_STROKE);
+    public ox3(qx3 qx3Var, String str, int i, boolean z) {
+        this.j = qx3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            ay1.l();
+            renderNodeArr[i3] = ay1.d(str + "_down_" + i);
+        }
+        if (i <= 0 && !z) {
+            this.c = this.b;
+        } else {
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = ay1.k();
+            }
+        }
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
     }
 
-    private void setFrameRoundRadius(float f) {
-        if (Math.abs(this.Z1 - f) > 0.1f) {
-            this.Z1 = f;
-            this.P1.setPathEffect(new CornerPathEffect(f));
-        }
-    }
-
-    public final boolean B(long j) {
-        this.c2 = j;
-        if (this.b2 == null) {
-            return false;
-        }
-        int C = C(j);
-        if (C < 0) {
-            C = -1;
-        } else if (j - this.b2[(C << 2) + 2] < 240) {
-            C = -2;
-        }
-        if (C == this.d2 && C != -2) {
-            return false;
-        }
-        this.d2 = C;
-        invalidate();
-        return true;
-    }
-
-    public final int C(long j) {
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        RenderNode[] renderNodeArr;
+        boolean z2;
         int i;
-        int i2 = -1;
-        int i3 = 0;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        qx3 qx3Var = this.j;
+        int round = Math.round((qx3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = qx3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long s = x57.s(x57.s(x57.s(x57.s(x57.s(0L, renderNode.getUniqueId()), round), round2), width), height);
+        if (this.a.hasDisplayList() && this.b[0].hasDisplayList()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        int i2 = 0;
         while (true) {
-            int i4 = i3;
-            i = i2;
-            i2 = i4;
-            int i5 = i2 << 2;
-            int i6 = i5 + 3;
-            int[] iArr = this.b2;
-            if (i6 >= iArr.length || iArr[i5 + 2] > j) {
+            int length = this.b.length;
+            z2 = this.d;
+            if (i2 >= length) {
                 break;
             }
-            i3 = i2 + 1;
+            z |= !renderNodeArr[i2].hasDisplayList();
+            if (!z2) {
+                z |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
         }
-        return i;
-    }
-
-    public final boolean D(Layout layout, int i, RectF rectF) {
-        int[] iArr = this.b2;
-        int i2 = i << 2;
-        int i3 = iArr[i2];
-        int i4 = iArr[i2 + 1];
-        if (i3 >= 0 && i3 < i4 && i4 <= layout.getText().length()) {
-            this.f2.rewind();
-            layout.getSelectionPath(i3, i4, this.f2);
-            this.f2.computeBounds(rectF, false);
-            if (!rectF.isEmpty()) {
-                Paint.FontMetrics fontMetrics = getPaint().getFontMetrics();
-                float lineBaseline = layout.getLineBaseline(layout.getLineForOffset(i3));
-                float textSize = getTextSize() * 0.14f;
-                rectF.set(rectF.left - textSize, ((fontMetrics.ascent * 0.86f) + lineBaseline) - textSize, rectF.right + textSize, xu2.f(fontMetrics.descent, 0.9f, lineBaseline, textSize));
-                return true;
+        if (this.i != s || z) {
+            this.i = s;
+            int i3 = 0;
+            this.a.setPosition(0, 0, width, height);
+            this.a.beginRecording(width, height).drawRenderNode(renderNode);
+            this.a.endRecording();
+            this.b[0].setPosition(0, 0, round, round2);
+            RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+            beginRecording.scale(f4, f6);
+            beginRecording.drawRenderNode(this.a);
+            this.b[0].endRecording();
+            int i4 = 0;
+            while (true) {
+                RenderNode[] renderNodeArr2 = this.b;
+                if (i4 < renderNodeArr2.length) {
+                    renderNodeArr2[i4].setPosition(i3, i3, round, round2);
+                    RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+                    if (i4 > 0) {
+                        beginRecording2.drawRenderNode(this.b[i3]);
+                    } else {
+                        beginRecording2.scale(f4, f6);
+                        beginRecording2.drawRenderNode(this.a);
+                    }
+                    this.b[i4].endRecording();
+                    if (z2) {
+                        this.b[i4].setScaleX(f8);
+                        this.b[i4].setScaleY(f9);
+                        this.b[i4].setPivotX(0.0f);
+                        this.b[i4].setPivotY(0.0f);
+                        i = 0;
+                    } else {
+                        i = 0;
+                        this.c[i4].setPosition(0, 0, width, height);
+                        RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                        beginRecording3.scale(f8, f9);
+                        beginRecording3.drawRenderNode(this.b[i4]);
+                        this.c[i4].endRecording();
+                    }
+                    i4++;
+                    i3 = i;
+                } else {
+                    return;
+                }
             }
         }
-        return false;
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ox3.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if (i != i3) {
-            this.Y1 = true;
-            invalidate();
+    public final void b(float f, float f2) {
+        float f3;
+        RenderNode[] renderNodeArr;
+        byte b = this.e;
+        float f4 = 0.0f;
+        if (b >= 2) {
+            f3 = (this.g + f) % b;
+        } else {
+            f3 = 0.0f;
         }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i > 0 && i2 > 0) {
-            this.R1 = true;
-            this.Y1 = true;
-            Bitmap bitmap = this.Q1;
-            if (bitmap != null) {
-                bitmap.recycle();
+        this.g = f3;
+        byte b2 = this.f;
+        if (b2 >= 2) {
+            f4 = (this.h + f2) % b2;
+        }
+        this.h = f4;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
             }
-            this.Q1 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-            return;
         }
-        this.Q1 = null;
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.R1 = true;
-        this.Y1 = true;
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(qx3.a(f, this.e), qx3.a(f, this.f), Shader.TileMode.CLAMP));
     }
 
-    public void setFrameColor(int i) {
-        int i2 = this.U1;
-        if (i2 == 0 && i != 0) {
-            setPadding(bm.M(19.0f), bm.M(7.0f), bm.M(19.0f), bm.M(7.0f));
-            setCursorColor(-1);
-        } else if (i2 != 0 && i == 0) {
-            setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
-            setCursorColor(-1);
-        }
-        this.U1 = i;
-        if (i != 0) {
-            float B = bm.B(i);
-            if (B == 0.0f) {
-                B = Color.red(this.U1) / 255.0f;
-            }
-            if (B > 0.87d) {
-                setTextColor(-16777216);
-            } else {
-                setTextColor(-1);
-            }
-            this.Y1 = true;
-        }
-        this.R1 = true;
-        invalidate();
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(qx3.a(f, this.e), qx3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
     }
 
-    @Override
-    public void setGravity(int i) {
-        super.setGravity(i);
-        this.R1 = true;
-        this.Y1 = true;
-        invalidate();
-    }
-
-    public void setSpokenWords(int[] iArr) {
-        if (this.b2 == iArr) {
-            return;
-        }
-        this.b2 = iArr;
-        this.d2 = Integer.MIN_VALUE;
-        invalidate();
-    }
-
-    public void setStrokeColor(int i) {
-        this.S1 = i;
-        this.R1 = true;
-        invalidate();
-    }
-
-    public void setStrokeWidth(float f) {
-        this.T1 = f;
-        this.R1 = true;
-        invalidate();
-    }
-
-    public void setTallFrame(boolean z) {
-        if (this.a2 == z) {
-            return;
-        }
-        this.a2 = z;
-        this.Y1 = true;
-        invalidate();
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

@@ -1,99 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
-public class sm0 {
-    public final p55 a;
-    public final p55 b;
-    public final p55 c;
-    public int d;
-    public int e;
-    public oj9 f;
-    public oj9 g;
-    public rwc h;
-    public ViewGroup i;
-    public x45 j;
-    public boolean k;
+import android.content.Context;
+import android.graphics.Point;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+public final class sm0 extends j5b {
+    public final Context r;
+    public final int s;
 
-    public sm0(p55 p55Var, p55 p55Var2, p55 p55Var3) {
-        this.a = p55Var;
-        this.b = p55Var2;
-        this.c = p55Var3;
+    public sm0(Context context) {
+        super(new bf3[1], new qm0[1]);
+        this.r = context;
+        this.s = -1;
     }
 
-    public final qm0 a(View view) {
-        return c(view, null, false);
+    @Override
+    public final df3 g() {
+        return new qm0(this);
     }
 
-    public final qm0 b(View view, im0 im0Var) {
-        return c(view, im0Var, false);
+    @Override
+    public final String getName() {
+        return "BitmapFactoryImageDecoder";
     }
 
-    public qm0 c(View view, im0 im0Var, boolean z) {
-        qm0 qm0Var;
-        p55 p55Var = this.c;
-        p55 p55Var2 = this.a;
-        p55 p55Var3 = this.b;
-        if (p55Var2 == p55Var3 && p55Var3 == p55Var) {
-            if (p55Var2 instanceof rm0) {
-                qm0Var = ((rm0) p55Var2).b();
-            } else {
-                qm0Var = new qm0(p55Var2, p55Var2, p55Var2);
-            }
+    @Override
+    public final ze3 i(bf3 bf3Var, df3 df3Var, boolean z) {
+        boolean z2;
+        qm0 qm0Var = (qm0) df3Var;
+        ByteBuffer byteBuffer = bf3Var.c;
+        byteBuffer.getClass();
+        alf.q(byteBuffer.hasArray());
+        if (byteBuffer.arrayOffset() == 0) {
+            z2 = true;
         } else {
-            qm0 qm0Var2 = new qm0(p55Var2, p55Var3, p55Var);
-            if (p55Var2 instanceof rm0) {
-                ((rm0) p55Var2).c(qm0Var2);
+            z2 = false;
+        }
+        alf.f(z2);
+        try {
+            int i = this.s;
+            if (i == -1) {
+                Context context = this.r;
+                if (context != null) {
+                    Point A = ayc.A(context);
+                    int i2 = A.x;
+                    int i3 = A.y;
+                    ix4 ix4Var = bf3Var.a;
+                    if (ix4Var != null) {
+                        int i4 = ix4Var.V;
+                        if (i4 != -1) {
+                            i2 *= i4;
+                        }
+                        int i5 = ix4Var.W;
+                        if (i5 != -1) {
+                            i3 *= i5;
+                        }
+                    }
+                    i = (Math.max(i2, i3) << 1) - 1;
+                } else {
+                    i = 4096;
+                }
             }
-            if (p55Var3 != p55Var2 && (p55Var3 instanceof rm0)) {
-                ((rm0) p55Var3).c(qm0Var2);
-            }
-            if (p55Var != p55Var2 && p55Var != p55Var3 && (p55Var instanceof rm0)) {
-                ((rm0) p55Var).c(qm0Var2);
-            }
-            qm0Var = qm0Var2;
+            qm0Var.a = m00.h(byteBuffer.array(), byteBuffer.remaining(), null, i);
+            qm0Var.timeUs = bf3Var.e;
+            return null;
+        } catch (bf8 e) {
+            return new Exception("Could not decode image data with BitmapFactory.", e);
+        } catch (IOException e2) {
+            return new Exception(e2);
         }
-        if (this.k && !qm0Var.Y) {
-            qm0Var.Y = true;
-            qm0Var.b0 = true;
-        }
-        qm0Var.q(im0Var);
-        int i = this.d;
-        int i2 = this.e;
-        qm0Var.L = i;
-        qm0Var.M = i2;
-        oj9 oj9Var = this.g;
-        if (oj9Var != null && view != null) {
-            oj9Var.add(view);
-        }
-        x45 x45Var = this.j;
-        if (x45Var != null && view != null) {
-            x45Var.c.add(new w45(view, qm0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new o(qm0Var, new WeakReference(view), (byte) 17), z);
-        }
-        oj9 oj9Var2 = this.f;
-        if (oj9Var2 != null) {
-            oj9Var2.add(qm0Var);
-        }
-        return qm0Var;
-    }
-
-    public final void d() {
-        oj9 oj9Var = this.g;
-        if (oj9Var != null) {
-            Iterator it = oj9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
-    }
-
-    public final void e(rwc rwcVar, ViewGroup viewGroup) {
-        this.h = rwcVar;
-        this.i = viewGroup;
     }
 }

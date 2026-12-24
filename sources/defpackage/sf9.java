@@ -1,53 +1,43 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class sf9 implements Comparator {
-    public long a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sf9 implements Parcelable {
+    sf9 EF5;
+    public static final sf9[] a = {new Enum("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<sf9> CREATOR = new d2e((byte) 1);
+
+    public static sf9 a(String str) {
+        sf9[] values;
+        for (sf9 sf9Var : values()) {
+            sf9Var.getClass();
+            if (str.equals("public-key")) {
+                return sf9Var;
+            }
+        }
+        throw new Exception(yz6.m("PublicKeyCredentialType ", str, " not supported"));
+    }
+
+    public static sf9 valueOf(String str) {
+        return (sf9) Enum.valueOf(sf9.class, str);
+    }
+
+    public static sf9[] values() {
+        return (sf9[]) a.clone();
+    }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        tf9 tf9Var = (tf9) obj;
-        tf9 tf9Var2 = (tf9) obj2;
-        if (this.a >= 0) {
-            boolean z = tf9Var.l;
-            if (z != tf9Var2.l) {
-                if (z) {
-                    return -1;
-                }
-                return 1;
-            }
-            boolean z2 = tf9Var.P;
-            if (z2 != tf9Var2.P) {
-                if (z2) {
-                    return -1;
-                }
-                return 1;
-            } else if (z2 && (i3 = tf9Var.j) != (i4 = tf9Var2.j)) {
-                return i3 - i4;
-            } else {
-                i = tf9Var.a.lastDrawnPosition;
-                i2 = tf9Var2.a.lastDrawnPosition;
-            }
-        } else {
-            boolean z3 = tf9Var.l;
-            if (z3 != tf9Var2.l) {
-                if (z3) {
-                    return -1;
-                }
-                return 1;
-            }
-            int i5 = tf9Var.i;
-            int i6 = tf9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = tf9Var.a.lastDrawnPosition;
-            i2 = tf9Var2.a.lastDrawnPosition;
-        }
-        return i - i2;
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

@@ -1,34 +1,24 @@
 package defpackage;
+public final class c68 extends bha {
+    public final h68 d;
 
-import android.view.ViewGroup;
-public final class c68 extends ai9 {
-    @Override
-    public final boolean D(cj9 cj9Var) {
-        return true;
+    public c68(h68 h68Var) {
+        this.d = h68Var;
     }
 
     @Override
-    public final int b() {
-        return b68.a().size();
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
     @Override
-    public final void t(cj9 cj9Var, int i) {
-        q58 q58Var = (q58) cj9Var.a;
-        b68 b68Var = (b68) b68.a().get(i);
-        q58Var.getClass();
-        q58Var.setTypeface(b68Var.b());
-        String str = b68Var.c;
-        if (str == null) {
-            str = wi6.N0(b68Var.b);
+    public final CharSequence d() {
+        h68 h68Var = this.d;
+        lyc lycVar = h68Var.y0;
+        int i = h68Var.L;
+        if (lycVar != null) {
+            return (CharSequence) lycVar.a(Integer.valueOf(i));
         }
-        q58Var.setText(str);
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        q58 q58Var = new q58(viewGroup.getContext());
-        q58Var.setLayoutParams(new oi9(-1, -2));
-        return new cj9(q58Var);
+        return h68Var.d(i);
     }
 }

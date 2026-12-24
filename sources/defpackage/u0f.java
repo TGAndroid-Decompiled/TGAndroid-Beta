@@ -1,5 +1,17 @@
 package defpackage;
+public final class u0f implements y68 {
+    public static final u0f a = new Object();
 
-import android.os.IInterface;
-public interface u0f extends IInterface {
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

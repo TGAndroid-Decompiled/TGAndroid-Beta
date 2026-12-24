@@ -1,74 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public final class bm8 extends yi9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bm8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jn8 b;
 
-    public bm8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    public bm8(jn8 jn8Var, byte b) {
+        this.a = b;
+        this.b = jn8Var;
     }
 
     @Override
-    public final PointF a(int i) {
-        ni9 ni9Var = this.c;
-        if (ni9Var instanceof cc6) {
-            return ((cc6) ni9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, xi9 xi9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                yi9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                xi9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public final void onAnimationEnd(Animator animator) {
+        fm8 fm8Var;
+        Runnable runnable;
+        byte b = this.a;
+        jn8 jn8Var = this.b;
+        switch (b) {
+            case 0:
+                jn8Var.X2 = 0.0f;
+                jn8Var.V2.setAlpha(1.0f);
+                jn8Var.V2.setVisibility(8);
+                jn8Var.V2.k();
                 return;
-            }
-            xi9Var.d = this.a;
-            h();
+            default:
+                super.onAnimationEnd(animator);
+                jn8Var.r2.e();
+                jn8Var.l2 = jn8Var.S1;
+                dm8 dm8Var = jn8Var.F1;
+                if (dm8Var != null && (runnable = dm8Var.x) != null) {
+                    runnable.run();
+                    dm8Var.x = null;
+                }
+                if (jn8Var.o1 && !jn8Var.Z1) {
+                    lwb lwbVar = ((cwb) jn8Var.u1).d;
+                    if (lwbVar.y) {
+                        lwbVar.y = false;
+                        lwbVar.U();
+                    }
+                }
+                if (!jn8Var.Z1 && (fm8Var = jn8Var.H2) != null) {
+                    fm8Var.setVisibility(8);
+                }
+                jn8Var.z2 = true;
+                jn8Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    @Override
-    public final void g(android.view.View r8, defpackage.xi9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm8.g(android.view.View, xi9):void");
-    }
-
-    @Override
-    public final void e() {
     }
 }

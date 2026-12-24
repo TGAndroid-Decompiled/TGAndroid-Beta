@@ -1,68 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-public final class g94 implements gf6, kz4, cw2, NativeLifecycleLock.NativePointerCallable, xw4 {
-    public final byte a;
-    public final boolean b;
+import android.content.Context;
+import android.view.View;
+public final class g94 extends mmb {
+    public final byte S;
 
-    public g94(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    public g94(Context context, boolean z, h8c h8cVar, byte b) {
+        super(h8cVar, context, z);
+        this.S = b;
     }
 
     @Override
-    public final b41 a(j41 j41Var) {
-        return j41Var.k(this.b);
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        br8 br8Var = (br8) obj;
-        switch (b) {
-            case 3:
-                br8Var.V(z);
-                return;
-            case 4:
-                br8Var.o0(z);
-                return;
-            default:
-                br8Var.v(z);
-                return;
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        oq8 oq8Var = (oq8) obj;
-        switch (b) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.S) {
             case 0:
-                oq8Var.v(z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
+                return;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
                 return;
             default:
-                oq8Var.h(z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
                 return;
         }
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Void r1 = (Void) obj;
-        Bundle j = xu2.j("afterSignup", this.b);
-        qq6 qq6Var = new qq6();
-        qq6Var.u0(j);
-        return qq6Var;
     }
 }

@@ -1,46 +1,78 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
 import android.view.View;
-public final class ycb {
-    public final oo4 a;
-    public tb6 b;
-    public final int c;
-    public final zcb d;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ycb implements View.OnClickListener {
+    public final byte a;
+    public final ldb b;
 
-    public ycb(zcb zcbVar, int i) {
-        this.d = zcbVar;
-        this.c = i;
-        ?? view = new View(zcbVar.getContext());
-        view.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        view.e = textPaint;
-        view.f = new Paint(1);
-        Paint paint = new Paint(1);
-        view.h = paint;
-        Paint paint2 = new Paint(1);
-        view.n = paint2;
-        view.x = bm.M(35.0f);
-        view.y = bm.M(22.0f);
-        view.E = bm.M(8.0f);
-        view.F = bm.M(3.5f);
-        view.G = new RectF();
-        view.H = 0.0f;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(bm.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        this.a = view;
-        view.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        zcbVar.h.addView(view);
-        zcbVar.n.add(this);
+    public ycb(ldb ldbVar, byte b) {
+        this.a = b;
+        this.b = ldbVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        jdb jdbVar;
+        byte b = this.a;
+        ldb ldbVar = this.b;
+        switch (b) {
+            case 0:
+                if (ldbVar.T.getAlpha() >= 1.0f) {
+                    ldbVar.k0.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (ldbVar.T.getAlpha() >= 1.0f) {
+                    ldbVar.k0.run();
+                    return;
+                }
+                return;
+            case 2:
+                ldbVar.c((bdb) view);
+                return;
+            case 3:
+                ldbVar.c((bdb) view);
+                return;
+            default:
+                jdb jdbVar2 = (jdb) view;
+                if (jdbVar2.n) {
+                    Runnable runnable = ldbVar.l0;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                TL_stars.StarGift starGift = jdbVar2.r;
+                if (starGift == null) {
+                    starGift = null;
+                }
+                boolean z = true;
+                if (starGift != null && !jdbVar2.s) {
+                    jdbVar2.a(null, true);
+                    ldbVar.e(true);
+                    return;
+                }
+                int i = 0;
+                while (true) {
+                    jdb[] jdbVarArr = ldbVar.n;
+                    if (i < jdbVarArr.length && (jdbVar = jdbVarArr[i]) != view) {
+                        if (jdbVar != null) {
+                            TL_stars.StarGift starGift2 = jdbVar.r;
+                            if (starGift2 == null) {
+                                starGift2 = null;
+                            }
+                            if (starGift2 != null) {
+                                z = false;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                ldbVar.j0.a(new vh9(ldbVar, jdbVar2, (byte) 19), Boolean.valueOf(z));
+                return;
+        }
     }
 }

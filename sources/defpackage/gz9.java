@@ -1,58 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class gz9 extends FrameLayout {
-    public final Paint a;
-    public final y09 b;
-    public final RectF c;
-    public final float d;
-    public float e;
+import android.view.View;
+public final class gz9 implements Runnable {
+    public final byte a;
+    public final b0a b;
+    public final nn0 c;
 
-    public gz9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        y09 y09Var = new y09(this, (byte) 1);
-        this.b = y09Var;
-        this.c = new RectF();
-        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
-        a(paint, 0.2f);
-        a(y09Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public gz9(b0a b0aVar, nn0 nn0Var, byte b) {
+        this.a = b;
+        this.b = b0aVar;
+        this.c = nn0Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        nn0 nn0Var = this.c;
+        b0a b0aVar = this.b;
+        switch (b) {
+            case 0:
+                View K1 = b0aVar.K1(nn0Var);
+                if (K1 instanceof w3a) {
+                    w3a w3aVar = (w3a) K1;
+                    w3aVar.A();
+                    w3aVar.getEditText().setSelection(0);
+                    return;
+                }
+                return;
+            case 1:
+                b0aVar.h3(nn0Var);
+                return;
+            case 2:
+                b0aVar.h3(nn0Var);
+                return;
+            case 3:
+                b0aVar.i3(nn0Var);
+                return;
+            case 4:
+                b0aVar.h3(nn0Var);
+                return;
+            default:
+                b0aVar.h3(nn0Var);
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

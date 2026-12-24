@@ -1,18 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class psa extends tpa {
-    public final e Q2;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class psa {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public psa(Context context, String str, String str2, k0c k0cVar, e eVar) {
-        super(context, null, str, false, str2, false, k0cVar);
-        this.Q2 = eVar;
+    static {
+        String str = ayc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        bm.h3(new b29(this.Q2, kp6Var, i, (byte) 11), 100L);
+    public psa(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        alf.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof psa)) {
+            return false;
+        }
+        psa psaVar = (psa) obj;
+        if (this.a == psaVar.a && Objects.equals(this.b, psaVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public psa(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

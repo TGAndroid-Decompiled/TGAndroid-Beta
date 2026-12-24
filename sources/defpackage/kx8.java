@@ -1,27 +1,25 @@
 package defpackage;
 public final class kx8 {
-    public final String a;
-    public final String b;
-    public final int c;
+    public static final String a;
+    public static final String b;
 
-    public kx8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
+    static {
+        String str = ayc.a;
+        a = "0";
+        b = "1";
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof kx8) {
-            kx8 kx8Var = (kx8) obj;
-            if (this.a.equals(kx8Var.a) && this.b.equals(kx8Var.b)) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof kx8)) {
             return false;
         }
-        return false;
+        throw null;
     }
 
     public final int hashCode() {
-        return this.c;
+        throw null;
     }
 }

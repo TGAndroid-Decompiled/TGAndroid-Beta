@@ -1,97 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.util.Pair;
-import java.util.Random;
-import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class tv1 implements ResultCallback, vd {
-    public final int a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class tv1 extends wt8 {
+    public final fi7 a;
+    public final a27 b;
+    public final yx1 c;
 
-    public tv1(xv1 xv1Var, e24 e24Var, boolean z, cp7 cp7Var, int i) {
-        this.c = xv1Var;
-        this.d = e24Var;
-        this.b = z;
-        this.e = cp7Var;
-        this.a = i;
+    public tv1(yx1 yx1Var, fi7 fi7Var, a27 a27Var) {
+        this.c = yx1Var;
+        this.a = fi7Var;
+        this.b = a27Var;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        xv1 xv1Var = (xv1) this.c;
-        e24 e24Var = (e24) this.d;
-        cp7 cp7Var = (cp7) this.e;
-        Pair pair = (Pair) obj;
-        if (pair != null) {
-            long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((i9d) pair.second).a;
-            e24 e24Var2 = xv1Var.f;
-            if (e24Var2 != null && longValue == e24Var2.h(xv1Var.j ? 1 : 0) && bitmap != null) {
-                ValueAnimator valueAnimator = xv1Var.i;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                int i = e24Var.j(this.b ? 1 : 0).settings.intensity;
-                cp7Var.J = ((i9d) pair.second).b;
-                cp7Var.i();
-                long j = xv1Var.z.vb;
-                if (cp7Var.J != null) {
-                    cp7Var.K = new Random(j).nextInt(cp7Var.J.size());
-                    cp7Var.i();
-                }
-                cp7Var.v(i, bitmap);
-                cp7Var.w(this.a);
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                xv1Var.i = ofFloat;
-                ofFloat.addUpdateListener(new sv1(cp7Var, (byte) 2));
-                xv1Var.i.setDuration(250L);
-                xv1Var.i.start();
-            }
-        }
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        String charSequence;
-        lb4 lb4Var = (lb4) this.c;
-        hb4 hb4Var = (hb4) this.d;
-        fc7 fc7Var = (fc7) this.e;
-        if (hb4Var.getText().toString().length() > this.a) {
-            bm.D3(hb4Var);
+    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
+        yx1 yx1Var = this.c;
+        if (yx1Var.L5 != this.a) {
             return;
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {hb4Var.getText()};
-        tL_textWithEntities.entities = uz6.e0(lb4Var.a).Z(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
+        a27 a27Var = this.b;
+        if (!a27Var.w && !a27Var.v && !a27Var.u && n0dVar == null) {
+            yx1Var.e0.x0();
         } else {
-            charSequence = charSequence2.toString();
+            yx1Var.L(a27Var, n0dVar, z, i2, z2, 0L);
         }
-        tL_textWithEntities.text = charSequence;
-        lb4Var.a(fc7Var, tL_textWithEntities, this.b);
-        deVar.dismiss();
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    public tv1(lb4 lb4Var, hb4 hb4Var, int i, fc7 fc7Var, boolean z) {
-        this.c = lb4Var;
-        this.d = hb4Var;
-        this.a = i;
-        this.e = fc7Var;
-        this.b = z;
+    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.j7(this.a, null, i, z, true);
     }
 
     @Override
-    public final void onError(Throwable th) {
+    public final boolean P() {
+        yx1 yx1Var = this.c;
+        if (yx1Var.e0 != null && yx1Var.c8()) {
+            yx1Var.e0.W();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final fi7 V() {
+        fi7 fi7Var = this.c.L5;
+        fi7 fi7Var2 = this.a;
+        if (fi7Var == fi7Var2) {
+            return fi7Var2;
+        }
+        return null;
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+        this.c.e0.W1(charSequence, false);
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
     }
 }

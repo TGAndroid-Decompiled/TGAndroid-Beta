@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class ik4 extends po4 {
-    public final byte V;
-    public final Object W;
+import org.telegram.tgnet.TLRPC;
+public final class ik4 implements Runnable {
+    public final byte a;
+    public final ok4 b;
+    public final TLRPC.Document c;
+    public final boolean d;
 
-    public ik4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public ik4(ok4 ok4Var, TLRPC.Document document, boolean z, byte b) {
+        this.a = b;
+        this.b = ok4Var;
+        this.c = document;
+        this.d = z;
     }
 
     @Override
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        ok4 ok4Var = this.b;
         switch (b) {
             case 0:
-                return ((vk4) obj).s;
+                ok4Var.g0(document, z);
+                return;
             default:
-                return ((tk4) obj).d.s;
+                ok4Var.d0(document, z);
+                return;
         }
     }
 }

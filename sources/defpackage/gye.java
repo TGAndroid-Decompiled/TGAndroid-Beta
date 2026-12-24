@@ -1,20 +1,17 @@
 package defpackage;
+public final class gye implements y68 {
+    public static final gye a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class gye {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return hw3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return hw3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        gw3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

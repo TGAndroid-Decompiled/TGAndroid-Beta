@@ -1,64 +1,58 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class sza extends hm8 {
-    public View c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class sza extends pt4 {
+    public final hza b0;
+    public final a2b c0;
 
-    @Override
-    public final void D2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
-                @Override
-                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                    boolean z;
-                    AtomicBoolean atomicBoolean2 = atomicBoolean;
-                    if ((i & 8) != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    atomicBoolean2.set(z);
-                }
-            };
-            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            if (!atomicBoolean.get() && view != null) {
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-            }
-            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            windowInsetsController.hide(WindowInsets.Type.ime());
-            return;
-        }
-        super.D2();
+    public sza(a2b a2bVar, Context context, h8c h8cVar, hza hzaVar) {
+        super(context, h8cVar);
+        this.c0 = a2bVar;
+        this.b0 = hzaVar;
     }
 
     @Override
-    public final void S2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+    public final int getColumnsCount() {
+        return this.c0.f1[a2b.m0(this.b0.y) ? 1 : 0];
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.b0.y;
+        if (i == 0 || i == 5) {
+            return 2;
         }
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
+        if (i == 1) {
+            return 3;
         }
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.c0.z0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (a2b.m0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
         }
-        super.S2();
+        return 6;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        a2b a2bVar = this.c0;
+        Paint paint = a2bVar.K0;
+        paint.setColor(a2bVar.d0(l8c.X5));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

@@ -1,69 +1,22 @@
 package defpackage;
-
-import android.view.View;
-public final class v06 implements View.OnClickListener {
-    public final byte a;
-    public final g16 b;
-    public final Runnable c;
-
-    public v06(g16 g16Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = g16Var;
-        this.c = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        g16 g16Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
-            case 1:
-                g16Var.v();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -g16Var.R;
-                    g16Var.R = i;
-                    bm.E3(i, view, null);
-                    cy0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g16Var.Q) {
-                    g16Var.v();
-                    return;
-                }
-                return;
+public abstract class v06 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
+            }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
         }
+        wo6.j("cannot store more than MAX_VALUE elements");
+        return 0;
     }
+
+    public abstract v06 a(Object obj);
 }

@@ -1,34 +1,65 @@
 package defpackage;
+public final class rc0 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.e;
-public final class rc0 implements ValueAnimator.AnimatorUpdateListener {
-    public final float a;
-    public final float b;
-    public final boolean c;
-    public final xc0 d;
-
-    public rc0(xc0 xc0Var, float f, float f2, boolean z) {
-        this.d = xc0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    public rc0(String str, String str2, String str3) {
+        if (str != null) {
+            this.a = str;
+            this.b = str2;
+            this.c = str3;
+            return;
+        }
+        uod.j("Null crashlyticsInstallId");
+        throw null;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        dxa dxaVar;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        xc0 xc0Var = this.d;
-        xc0Var.N = floatValue;
-        float V1 = bm.V1(this.a, this.b, floatValue);
-        dxaVar = ((e) xc0Var).simpleActionBar;
-        dxaVar.setTitlesAlpha(xc0Var.N);
-        if (xc0Var.G && !this.c) {
-            xc0Var.q0(false, 1.0f - xc0Var.N);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        xc0Var.r.setTranslationY(V1);
-        xc0Var.y.setTranslationY(V1);
-        xc0Var.fragmentView.invalidate();
+        if (obj instanceof rc0) {
+            rc0 rc0Var = (rc0) obj;
+            if (this.a.equals(rc0Var.a)) {
+                String str = rc0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = rc0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str2 = this.c;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 ^ i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return y50.k(sb, this.c, "}");
     }
 }

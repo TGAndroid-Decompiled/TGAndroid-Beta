@@ -1,13 +1,13 @@
 package defpackage;
-public final class b6f {
-    public final byte a;
-    public final Object b;
 
-    public b6f(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+import java.io.IOException;
+public abstract class b6f {
+    public static void a(mc3 mc3Var) {
+        if (mc3Var != null) {
+            try {
+                mc3Var.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

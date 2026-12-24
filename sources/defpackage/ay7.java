@@ -1,15 +1,14 @@
 package defpackage;
-
-import android.content.ComponentName;
-import java.util.ArrayDeque;
 public final class ay7 {
-    public final ComponentName a;
-    public wr5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+    public final ix4 a;
+    public final int b;
+    public long c;
+    public long d;
+    public int e;
+    public long f;
 
-    public ay7(ComponentName componentName) {
-        this.a = componentName;
+    public ay7(int i, ix4 ix4Var) {
+        this.a = ix4Var;
+        this.b = i;
     }
 }

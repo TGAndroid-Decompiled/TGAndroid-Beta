@@ -1,54 +1,41 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class wyb extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import java.util.List;
+public abstract class wyb extends df3 implements pyb {
+    public pyb a;
+    public long b;
 
-    private wyb() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
-        } else {
-            rectF = new RectF();
-        }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    public final int d(long j) {
+        pyb pybVar = this.a;
+        pybVar.getClass();
+        return pybVar.d(j - this.b);
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
+    public final long j(int i) {
+        pyb pybVar = this.a;
+        pybVar.getClass();
+        return pybVar.j(i) + this.b;
     }
 
-    public wyb(int i) {
-        this();
+    @Override
+    public final List p(long j) {
+        pyb pybVar = this.a;
+        pybVar.getClass();
+        return pybVar.p(j - this.b);
+    }
+
+    @Override
+    public final int q() {
+        pyb pybVar = this.a;
+        pybVar.getClass();
+        return pybVar.q();
     }
 }

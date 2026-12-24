@@ -1,12 +1,19 @@
 package defpackage;
+public final class y00 implements hg4, y23 {
+    public final k10 a;
 
-import android.media.AudioAttributes;
-public abstract class y00 {
-    public static void a(AudioAttributes.Builder builder, boolean z) {
-        builder.setIsContentSpatialized(z);
+    @Override
+    public final void l(long j) {
+        k10 k10Var = this.a;
+        k10Var.b1(j, k10Var.q2);
     }
 
-    public static void b(AudioAttributes.Builder builder, int i) {
-        builder.setSpatializationBehavior(i);
+    @Override
+    public final void w(int i, float f, float f2, ig4 ig4Var) {
+        this.a.a1();
+    }
+
+    @Override
+    public final void v0(float f, int i) {
     }
 }

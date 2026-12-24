@@ -1,6 +1,23 @@
 package defpackage;
-public abstract class ea6 {
-    public abstract void a(la6 la6Var);
 
-    public abstract void b(la6 la6Var);
+import java.util.List;
+import java.util.Map;
+public interface ea6 extends da6 {
+    Object call(Object... objArr);
+
+    Object callBy(Map map);
+
+    List getParameters();
+
+    ja6 getReturnType();
+
+    List getTypeParameters();
+
+    ka6 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

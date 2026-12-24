@@ -1,8 +1,3 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface e2a {
-    void onRejoinRequested();
-
-    void onStreamChannels(ArrayList arrayList);
+public final class e2a extends l2a {
 }

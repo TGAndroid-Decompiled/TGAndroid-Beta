@@ -1,25 +1,29 @@
 package defpackage;
+public final class lfd implements Runnable {
+    public final byte a;
+    public final ofd b;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class lfd {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new g40((byte) 12));
-    public static File b;
+    public lfd(ofd ofdVar, byte b) {
+        this.a = b;
+        this.b = ofdVar;
+    }
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ofd ofdVar = this.b;
+        switch (b) {
+            case 0:
+                ofdVar.i();
+                return;
+            default:
+                Runnable runnable = ofdVar.g0;
+                ofdVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
     }
 }

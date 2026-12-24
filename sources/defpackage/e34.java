@@ -1,35 +1,46 @@
 package defpackage;
+public final class e34 extends bmf {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class e34 extends ImageView {
-    public final n54 a;
-
-    public e34(n54 n54Var, Context context) {
-        super(context);
-        this.a = n54Var;
+    public e34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        o44 o44Var;
-        int action = motionEvent.getAction();
-        n54 n54Var = this.a;
-        if (action == 0) {
-            n54Var.Q1 = true;
-            n54Var.R1 = false;
-            bm.h3(new d33(n54Var, 350, (byte) 6), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            n54Var.Q1 = false;
-            if (!n54Var.R1 && (o44Var = n54Var.u1) != null && o44Var.l()) {
-                try {
-                    n54Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((h34) obj).m3 = false;
+                return;
+            case 1:
+                ((c18) obj).m2();
+                return;
+            case 2:
+                ((kh9) obj).w = false;
+                return;
+            default:
+                ((xja) obj).B1 = false;
+                return;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((h34) obj).m3 = true;
+                return;
+            case 3:
+                ((xja) obj).B1 = true;
+                return;
+            default:
+                return;
+        }
     }
 }

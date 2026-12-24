@@ -1,9 +1,3 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.List;
-public interface ow5 {
-    List a();
-
-    Object b(Context context);
+public final class ow5 extends pw5 {
 }

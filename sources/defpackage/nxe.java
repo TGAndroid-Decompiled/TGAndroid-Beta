@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class nxe {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof h43) {
-            return new h43(i1Var, str);
+public final class nxe implements y68 {
+    public static final nxe a = new Object();
+
+    static {
+        xyb.w(xyb.n(b0e.class, new azd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (exc instanceof b05) {
-            return new b05(i1Var, str);
-        }
-        throw new Exception();
+        throw new ClassCastException();
     }
 }

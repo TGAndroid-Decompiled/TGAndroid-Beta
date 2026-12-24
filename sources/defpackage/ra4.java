@@ -1,43 +1,31 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
 public final class ra4 {
-    public static volatile ra4 a;
-    public static final ra4 b;
+    public final String a;
 
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        b = obj;
+    public ra4(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            uod.j("name is null");
+            throw null;
+        }
     }
 
-    public static ra4 a() {
-        ra4 ra4Var;
-        q79 q79Var = q79.c;
-        ra4 ra4Var2 = a;
-        if (ra4Var2 == null) {
-            synchronized (ra4.class) {
-                ra4Var = a;
-                if (ra4Var == null) {
-                    Class cls = qa4.a;
-                    ra4 ra4Var3 = null;
-                    if (cls != null) {
-                        try {
-                            ra4Var3 = (ra4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    if (ra4Var3 != null) {
-                        ra4Var = ra4Var3;
-                    } else {
-                        ra4Var = b;
-                    }
-                    a = ra4Var;
-                }
-            }
-            return ra4Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return ra4Var2;
+        if (!(obj instanceof ra4)) {
+            return false;
+        }
+        return this.a.equals(((ra4) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
+    }
+
+    public final String toString() {
+        return y50.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

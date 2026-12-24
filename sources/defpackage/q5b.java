@@ -1,47 +1,21 @@
 package defpackage;
-public final class q5b {
-    public final byte a;
-    public final byte b;
-    public float c;
+public final class q5b extends xec {
+    public final short c;
+    public final short d;
 
-    public q5b(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public q5b(xec xecVar, int i, int i2) {
+        super(xecVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
-        } else if (b2 == i) {
-            return 1.0f - this.c;
-        } else {
-            return 0.0f;
-        }
+    @Override
+    public final void a(lm0 lm0Var, byte[] bArr) {
+        lm0Var.b(this.c, this.d);
     }
 
-    public final boolean b(int i) {
-        if (this.a != i && this.b != i) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean c(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

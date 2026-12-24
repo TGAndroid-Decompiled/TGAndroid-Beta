@@ -1,24 +1,24 @@
 package defpackage;
+public final class ee5 implements dyc {
+    public final byte a;
+    public final dyc b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ee5 extends bd0 {
-    public final jg5 V;
-
-    public ee5(jg5 jg5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.V = jg5Var;
+    public ee5(dyc dycVar, byte b) {
+        this.a = b;
+        this.b = dycVar;
     }
 
     @Override
-    public final void c() {
-        jg5 jg5Var = this.V;
-        k5 k5Var = jg5Var.j1;
-        fe5 fe5Var = jg5Var.h1;
-        long dialogId = fe5Var.getDialogId();
-        if (dialogId > 0) {
-            TLRPC.User Z1 = pk7.u1(k5Var.a).Z1(Long.valueOf(dialogId));
-            fe5Var.H(null, gu5.m(k5Var.a, 0, Z1), gu5.m(k5Var.a, 1, Z1), false);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                dycVar.a((ye5) obj, (String) obj2);
+                return;
+            default:
+                dycVar.a((Long) obj, (Boolean) obj2);
+                return;
         }
     }
 }

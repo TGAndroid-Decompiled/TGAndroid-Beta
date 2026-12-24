@@ -1,10 +1,17 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class mud implements Closeable {
-    public static final mud a = new Object();
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class mud {
+    public static final ExecutorService a;
 
-    @Override
-    public final void close() {
+    static {
+        k68 k68Var = new k68();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), k68Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

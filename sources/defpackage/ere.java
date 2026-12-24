@@ -1,8 +1,4 @@
 package defpackage;
-public abstract class ere {
-    public static final int a = 0;
-
-    static {
-        lte lteVar = lte.c;
-    }
+public abstract class ere extends xrd implements oye {
+    public static final int b = 0;
 }

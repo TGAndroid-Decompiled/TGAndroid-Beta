@@ -1,3 +1,18 @@
 package defpackage;
-public final class fue extends z1e {
+public enum fue implements pgf {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
+
+    fue(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final String toString() {
+        return "<" + fue.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    }
 }

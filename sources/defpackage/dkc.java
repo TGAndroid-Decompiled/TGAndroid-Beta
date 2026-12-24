@@ -1,81 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class dkc implements Runnable {
-    public final byte a;
-    public final lkc b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class dkc extends okc {
+    public final qkc s3;
 
-    public dkc(lkc lkcVar, byte b) {
-        this.a = b;
-        this.b = lkcVar;
+    public dkc(qkc qkcVar, Context context) {
+        super(qkcVar, context);
+        this.s3 = qkcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        lkc lkcVar = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = lkcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() != 0) {
-                        lkcVar.c0[2].L(49);
-                        lkcVar.c0[2].P(false, 0.0f);
-                        lkcVar.a.d();
-                        return;
-                    }
-                    lkcVar.G0(true);
-                    return;
-                }
-                return;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor2 = lkcVar.n;
-                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
-                    lkcVar.n.requestFocus();
-                    bm.I3(lkcVar.n);
-                    return;
-                }
-                return;
-            case 2:
-                lm6 lm6Var = lkcVar.s;
-                if (lm6Var != null && lm6Var.getVisibility() == 0) {
-                    lkcVar.s.f[0].requestFocus();
-                    return;
-                }
-                return;
-            case 3:
-                if (lkcVar.d0 != null) {
-                    lkcVar.G0(false);
-                    return;
-                }
-                return;
-            case 4:
-                lkcVar.q0();
-                return;
-            case 5:
-                bm.h3(new dkc(lkcVar, (byte) 7), 150L);
-                return;
-            case 6:
-                lkcVar.J0();
-                return;
-            case 7:
-                ym2[] ym2VarArr = lkcVar.s.f;
-                int length = ym2VarArr.length;
-                while (i < length) {
-                    ym2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
+    public final boolean Z0() {
+        ArrayList arrayList = this.s3.b;
+        if (getAdapter() == null || this.Z1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((jkc) arrayList.get(0)).c == null || ((jkc) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
-        while (true) {
-            ym2[] ym2VarArr2 = lkcVar.s.f;
-            if (i < ym2VarArr2.length) {
-                ym2VarArr2[i].B(0.0f);
-                i++;
-            } else {
-                return;
-            }
-        }
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.s3.H0();
     }
 }

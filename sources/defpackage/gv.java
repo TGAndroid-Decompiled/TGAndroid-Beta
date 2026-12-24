@@ -1,66 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.text.TextUtils;
 import org.telegram.ui.o;
-public final class gv extends gi9 {
-    public final jv c;
+public final class gv implements Runnable {
+    public final byte a;
+    public final o b;
+    public final String c;
 
-    public gv(jv jvVar) {
-        this.c = jvVar;
+    public gv(o oVar, String str, byte b) {
+        this.a = b;
+        this.b = oVar;
+        this.c = str;
     }
 
     @Override
-    public final int b() {
-        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
-        if (pageblockcollage == null) {
-            return 0;
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                ad adVar = oVar.l0.f0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                adVar.setText(str);
+                ad adVar2 = oVar.l0.f0;
+                adVar2.setSelection(adVar2.getText().length());
+                cn.I3(oVar.l0.f0);
+                return;
+            default:
+                m31.o(oVar.P, str, false, null);
+                return;
         }
-        return pageblockcollage.items.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
-        if (!(arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto)) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        jv jvVar = this.c;
-        iv ivVar = jvVar.w;
-        ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
-        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i2 != 0) {
-            uw uwVar = (uw) view;
-            uwVar.U = (xb7) ivVar.b.get(pageBlock);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            uwVar.b(pageblockvideo, (vw) jvVar.y.E.f(pageblockvideo.video_id), false, true);
-            return;
-        }
-        zv zvVar = (zv) view;
-        zvVar.S = (xb7) ivVar.b.get(pageBlock);
-        zvVar.a((TL_iv.pageBlockPhoto) pageBlock, jvVar.x.F.cached_page, false, true);
-    }
-
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        View zvVar;
-        jv jvVar = this.c;
-        ay ayVar = jvVar.x;
-        o oVar = jvVar.y;
-        if (i != 0) {
-            zvVar = new uw(jvVar.getContext(), oVar, ayVar, 2);
-        } else {
-            zvVar = new zv(jvVar.getContext(), oVar, ayVar, 2);
-        }
-        return new cj9(zvVar);
     }
 }

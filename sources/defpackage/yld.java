@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.text.TextUtils;
 import java.util.ArrayList;
-public final class yld extends c4 implements cp9 {
-    public static final Parcelable.Creator<yld> CREATOR = new fkd((byte) 10);
-    public final ArrayList a;
-    public final String b;
-
-    public yld(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class yld extends TLObject {
+    public final ArrayList a = new ArrayList();
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            zld zldVar = new zld();
+            zldVar.readParams(inputSerializedData, z);
+            if (!TextUtils.isEmpty(zldVar.b)) {
+                this.a.add(zldVar);
+            } else {
+                return;
+            }
         }
-        return Status.r;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.n(parcel, 1, this.a);
-        vcf.l(parcel, 2, this.b);
-        vcf.s(parcel, r);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((zld) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
     }
 }

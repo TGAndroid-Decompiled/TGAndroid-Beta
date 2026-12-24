@@ -1,38 +1,32 @@
 package defpackage;
 
-import java.io.File;
-import java.io.FileInputStream;
-public final class xp6 extends FileInputStream {
-    public final long a;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
+public final class xp6 extends a2b {
+    public final eq6 n2;
 
-    public xp6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j > 0 && skip(j) != j) {
-            nm4.j("BoundedInputStream failed to skip");
-            throw null;
-        }
+    public xp6(eq6 eq6Var, Context context, s1b s1bVar, eq6 eq6Var2, wp6 wp6Var, h8c h8cVar) {
+        super(context, 0L, s1bVar, 0, null, null, null, 8, 0, eq6Var2, wp6Var, 0, h8cVar, null);
+        this.n2 = eq6Var;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
-        }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
+    public final boolean I() {
+        return true;
     }
 
     @Override
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
-        }
-        return super.read();
+    public final int O0() {
+        return 32;
+    }
+
+    @Override
+    public final int f1() {
+        return 3;
+    }
+
+    @Override
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.n2.W0;
     }
 }

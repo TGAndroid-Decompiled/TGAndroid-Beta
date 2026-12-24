@@ -1,23 +1,17 @@
 package defpackage;
 
-import org.telegram.ui.PhotoViewer;
-public final class sl8 implements sk5 {
-    public final PhotoViewer a;
+import android.view.View;
+public final class sl8 implements View.OnClickListener {
+    public final byte a;
+    public final jn8 b;
 
-    public sl8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public sl8(jn8 jn8Var, byte b) {
+        this.a = b;
+        this.b = jn8Var;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.O4 = -1;
-        iu5 iu5Var = photoViewer.i5;
-        if (iu5Var != null) {
-            iu5Var.a();
-            photoViewer.i5 = null;
-        }
-        photoViewer.k5 = true;
-        photoViewer.L1(i);
-        photoViewer.k5 = false;
+    @Override
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl8.onClick(android.view.View):void");
     }
 }

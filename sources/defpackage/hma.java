@@ -1,34 +1,24 @@
 package defpackage;
-public final class hma {
-    public final ina a;
-    public final ina b;
 
-    public hma(ina inaVar, ina inaVar2) {
-        inaVar.getClass();
-        inaVar2.getClass();
-        this.a = inaVar;
-        this.b = inaVar2;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class hma extends zk9 {
+    public final ima P;
+
+    public hma(int i, cb3 cb3Var, ima imaVar, Context context) {
+        super(1, i, cb3Var, context, false, true);
+        this.P = imaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    @Override
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.oz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hma.b(oz2):java.lang.Object");
+        lwb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, cqb.a(this.P.d.r));
     }
 }

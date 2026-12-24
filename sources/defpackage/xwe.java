@@ -1,6 +1,17 @@
 package defpackage;
-public final class xwe extends RuntimeException {
-    public xwe() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+public final class xwe implements y68 {
+    public static final xwe a = new Object();
+
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

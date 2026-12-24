@@ -1,17 +1,20 @@
 package defpackage;
-public final class ace implements m08 {
-    public static final ace a = new Object();
+public final class ace implements Runnable {
+    public final jhe a;
+    public final qfe b;
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    public ace(jhe jheVar, qfe qfeVar) {
+        this.a = jheVar;
+        this.b = qfeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            qfe qfeVar = this.b;
+            if (rce.h.f(this.a, this, jhe.h(qfeVar))) {
+                jhe.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

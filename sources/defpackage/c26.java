@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.YuvConverter;
-public final class c26 implements Runnable {
-    public final byte a;
-    public final ByteBuffer b;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class c26 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    public c26(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JavaI420Buffer.a(byteBuffer);
-                return;
-            default:
-                YuvConverter.a(byteBuffer);
-                return;
-        }
+    public c26(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

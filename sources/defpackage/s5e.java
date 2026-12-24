@@ -1,59 +1,12 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class s5e implements d6e {
-    public static final n96 b = new n96(s5e.class, (byte) 3);
-    public final Object a;
-
-    public s5e(Object obj) {
-        this.a = obj;
-    }
-
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", ho4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
-            }
-        }
-        hed.e("Executor was null.");
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
-    }
+public abstract class s5e {
+    public static final mb4 a = new mb4("audio_recorder_noise_suppression", w50.a);
+    public static final mb4 b = new mb4("round_video_output_resolution", d7a.P480);
+    public static final mb4 c = new mb4("round_video_camera_resolution", z6a.a);
+    public static final mb4 d = new mb4("round_video_frame_rate", a7a.FPS_30);
+    public static final g46 e = new Object();
+    public static final ip0 f = new Object();
+    public static final mb4 g = new mb4("round_video_last_camera", y6a.a);
+    public static final mb4 h = new mb4("header_done_button_style", x4b.a);
+    public static final mb4 i = new mb4("header_done_button_shape", w4b.b);
 }

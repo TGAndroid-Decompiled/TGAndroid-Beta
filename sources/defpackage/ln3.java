@@ -1,152 +1,198 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-public final class ln3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public dw2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final fd9 f;
-    public final TextView h;
-    public final lzb n;
-    public int r;
-    public int s;
-    public final int w;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ln3 implements View.OnClickListener {
+    public final byte a;
+    public final gq3 b;
 
-    public ln3(Context context) {
-        super(context);
-        this.r = -1;
-        this.w = znc.t0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new s52((byte) 4));
-        ?? imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, o6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        imageView.setOnClickListener(new th3(this, (byte) 3));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        xu2.s(textView, p0c.g9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        ?? viewSwitcher = new ViewSwitcher(context);
-        this.n = viewSwitcher;
-        viewSwitcher.setFactory(new in3(context, (byte) 0));
-        viewSwitcher.setInAnimation(context, 2130771980);
-        viewSwitcher.setOutAnimation(context, 2130771981);
-        addView((View) viewSwitcher, o6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = true;
-        if (z) {
-            String M0 = wi6.M0(2131747826, null);
-            if (bm.S1() && !bm.R1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(fw3.d);
-        this.e.addUpdateListener(new jn3(this, (byte) 0));
-        this.e.addListener(new kn3(this, (byte) 1));
-        this.e.start();
-    }
-
-    public final void b() {
-        int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
-        }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
+    public ln3(gq3 gq3Var, byte b) {
+        this.a = b;
+        this.b = gq3Var;
     }
 
     @Override
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 != 0 && i3 != 1) {
-            if (i3 != 2 && i3 != 3 && i3 != 4) {
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(166.0f), 1073741824));
+    public final void onClick(View view) {
+        vo3 vo3Var;
+        vo3 vo3Var2;
+        ArrayList arrayList;
+        CharSequence charSequence;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                gq3 gq3Var = this.b;
+                gq3Var.s5(true, false, true, false);
+                gq3Var.c0.b(true);
+                cn.h3(new gn3(gq3Var, (byte) 24), 100L);
                 return;
-            }
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size2 = view.getMeasuredHeight();
-                if (view.getPaddingTop() != 0) {
-                    size2 -= bm.m;
+            case 1:
+                gq3 gq3Var2 = this.b;
+                if (gq3Var2.K0 && (vo3Var = gq3Var2.I0) != null && !vo3Var.g()) {
+                    gq3Var2.Z4(true, true);
+                    return;
+                } else {
+                    gq3Var2.t5();
+                    return;
                 }
-            } else {
-                size2 = View.MeasureSpec.getSize(i2);
-            }
-            if (size2 == 0) {
-                size2 = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
-            }
-            if (getParent() instanceof zm0) {
-                size2 -= ((zm0) getParent()).f3;
-            }
-            ArrayList arrayList = pk7.u1(this.w).s;
-            if (!arrayList.isEmpty()) {
-                int M = bm.M(72.0f);
-                size2 = vu8.C(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-            return;
+            case 2:
+                gq3 gq3Var3 = this.b;
+                if (gq3Var3.K0 && (vo3Var2 = gq3Var3.I0) != null && !vo3Var2.g()) {
+                    gq3Var3.Z4(true, true);
+                    return;
+                } else {
+                    gq3Var3.t5();
+                    return;
+                }
+            case 3:
+                gq3 gq3Var4 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", gq3Var4.d3);
+                gq3Var4.presentFragment(new ct2(bundle));
+                return;
+            case 4:
+                gq3 gq3Var5 = this.b;
+                ArrayList arrayList2 = gq3Var5.N2;
+                if (gq3Var5.H2 != null && !arrayList2.isEmpty()) {
+                    gq3Var5.R2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(dt7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
+                    }
+                    gq3Var5.H2.t(gq3Var5, arrayList3, gq3Var5.G1.getFieldText(), false, gq3Var5.O2, gq3Var5.P2, gq3Var5.Q2, null);
+                    return;
+                }
+                return;
+            case 5:
+                this.b.H3(true);
+                return;
+            case 6:
+                this.b.finishPreviewFragment();
+                return;
+            case 7:
+                gq3 gq3Var6 = this.b;
+                gq3Var6.D0.setIsEditing(false);
+                gq3Var6.l5(false);
+                return;
+            case 8:
+                gq3 gq3Var7 = this.b;
+                gq3Var7.showDialog(new z19((e) gq3Var7, 2, true));
+                return;
+            case 9:
+                gq3 gq3Var8 = this.b;
+                gq3Var8.getContactsController().B();
+                gq3Var8.n5();
+                return;
+            case 10:
+                this.b.M4(view);
+                return;
+            case 11:
+                gq3 gq3Var9 = this.b;
+                if (gq3Var9.G3() && (arrayList = gq3Var9.I2) != null && !arrayList.isEmpty() && gq3Var9.getParentActivity() != null) {
+                    a27 a27Var = (a27) gq3Var9.I2.get(0);
+                    oo3 oo3Var = gq3Var9.G1;
+                    if (oo3Var != null) {
+                        charSequence = oo3Var.getFieldText();
+                    } else {
+                        charSequence = a27Var.a;
+                    }
+                    ArrayList arrayList4 = gq3Var9.I2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((a27) obj).a = charSequence;
+                    }
+                    PhotoViewer.r0().U1(null, gq3Var9, gq3Var9.getResourceProvider());
+                    PhotoViewer.r0().z7 = true;
+                    PhotoViewer.r0().A7 = charSequence;
+                    ArrayList arrayList5 = new ArrayList(gq3Var9.I2);
+                    boolean[] zArr = new boolean[gq3Var9.I2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.r0().p1(arrayList5, 0, 0, false, new jp3(gq3Var9, zArr), null);
+                    PhotoViewer r0 = PhotoViewer.r0();
+                    r0.i4 = true;
+                    CheckBox checkBox = r0.R0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = r0.S0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 12:
+                this.b.p4();
+                return;
+            case 13:
+                this.b.u4();
+                return;
+            case 14:
+                this.b.w4();
+                return;
+            case 15:
+                gq3 gq3Var10 = this.b;
+                gq3Var10.showDialog((i01) el.l(gq3Var10.getParentActivity(), xo6.M0(2131751161, null), xo6.M0(2131751166, null), null, new hn3(gq3Var10, (byte) 1), new gn3(gq3Var10, (byte) 6), false, false, gq3Var10.getResourceProvider()).b);
+                return;
+            case 16:
+                this.b.z4();
+                return;
+            case 17:
+                this.b.A4();
+                return;
+            case 18:
+                gq3 gq3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.n0 = true;
+                gq3Var11.presentFragment(premiumPreviewFragment);
+                cn.h3(new gn3(gq3Var11, (byte) 20), 250L);
+                return;
+            case 19:
+                this.b.O4();
+                return;
+            case 20:
+                this.b.q4();
+                return;
+            case 21:
+                gq3 gq3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.n0 = true;
+                gq3Var12.presentFragment(premiumPreviewFragment2);
+                cn.h3(new gn3(gq3Var12, (byte) 3), 250L);
+                return;
+            case 22:
+                gq3 gq3Var13 = this.b;
+                gq3Var13.presentFragment(new da1());
+                cn.h3(new gn3(gq3Var13, (byte) 1), 250L);
+                return;
+            case 23:
+                this.b.N4();
+                return;
+            case 24:
+                this.b.D4();
+                return;
+            case 25:
+                this.b.r4();
+                return;
+            case 26:
+                gq3 gq3Var14 = this.b;
+                m31.u(gq3Var14.getParentActivity(), gq3Var14.getMessagesController().r4.D2.f);
+                return;
+            case 27:
+                this.b.s4();
+                return;
+            default:
+                this.b.X3();
+                return;
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size = (view2.getMeasuredHeight() - view2.getPaddingTop()) - view2.getPaddingBottom();
-        } else {
-            size = View.MeasureSpec.getSize(i2);
-        }
-        if (size == 0) {
-            size = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((bm.M(320.0f) - size) * this.a) + size), 1073741824));
-    }
-
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
-    }
-
-    public void setOnUtyanAnimationUpdateListener(dw2 dw2Var) {
-        this.c = dw2Var;
     }
 }

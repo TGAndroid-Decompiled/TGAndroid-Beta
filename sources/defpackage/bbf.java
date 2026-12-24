@@ -1,4 +1,11 @@
 package defpackage;
-public abstract class bbf extends hid implements lff {
-    public static final int b = 0;
+public final class bbf {
+    public static final pka a;
+
+    static {
+        int i = dbe.r;
+        Object[] objArr = nee.I;
+        new rfe("FIDO");
+        a = new pka(Boolean.FALSE);
+    }
 }

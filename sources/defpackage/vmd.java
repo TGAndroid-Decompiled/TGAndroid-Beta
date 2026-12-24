@@ -1,62 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class vmd extends k65 {
-    public final Bundle F;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class vmd {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public vmd(eh4 eh4Var, q65 q65Var, r65 r65Var, Context context, Looper looper) {
-        super(212, eh4Var, q65Var, r65Var, context, looper);
-        this.F = new Bundle();
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public vmd(String str) {
+        if (zpf.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        if (queryLocalInterface instanceof pnd) {
-            return (pnd) queryLocalInterface;
+        wo6.j("'name' is not a valid token.");
+        throw null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
         }
-        return new iid(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return gxd.b;
-    }
-
-    @Override
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return sb.toString();
     }
 }

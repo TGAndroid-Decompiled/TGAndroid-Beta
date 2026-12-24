@@ -1,61 +1,20 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class x38 {
-    public int a;
-    public int b;
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class x38 extends f48 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    public x38(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        wi6 D0 = wi6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = wi6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = wi6.k(str, str2, locale);
-                }
-            }
+    @Override
+    public final void b(q61 q61Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) q61Var.c;
+        if (i >= 34) {
+            m38.d(builder, m38.b(n38.a(m38.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            m38.d(builder, m38.b(m38.a(), this.e, this.f));
         }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return wi6.a0(null, null, 2131752723, format);
-        }
-        return format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
     }
 }

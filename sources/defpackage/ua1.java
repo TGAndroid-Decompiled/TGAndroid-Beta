@@ -1,12 +1,16 @@
 package defpackage;
-public final class ua1 {
-    public final vo8 a;
-    public final byte b;
-    public final byte c;
 
-    public ua1(vo8 vo8Var, int i, int i2) {
-        this.a = vo8Var;
-        this.b = i;
-        this.c = i2;
+import android.content.Context;
+public final class ua1 extends d2b {
+    public final va1 K0;
+
+    public ua1(va1 va1Var, Context context, qv2 qv2Var, int i) {
+        super(context, qv2Var, i);
+        this.K0 = va1Var;
+    }
+
+    @Override
+    public final void i() {
+        this.K0.w.J.h(null, (ga1) getTag(), true);
     }
 }

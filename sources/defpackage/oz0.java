@@ -1,38 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-public final class oz0 extends a {
-    public final oya I1;
-    public final sz0 J1;
+import android.graphics.Point;
+import android.view.View;
+public final class oz0 extends yr0 {
+    public final sz0 s;
 
-    public oz0(sz0 sz0Var, Context context, oya oyaVar) {
-        super(context, null);
-        this.J1 = sz0Var;
-        this.I1 = oyaVar;
+    public oz0(sz0 sz0Var, Context context, h8c h8cVar) {
+        super(context, h8cVar);
+        this.s = sz0Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        sz0 sz0Var = this.J1;
-        if (sz0Var.B1 && sz0Var.C1) {
-            return false;
+    public final void onMeasure(int i, int i2) {
+        if (!this.s.i0 && cn.S1() && !cn.E && !cn.R1()) {
+            Point point = cn.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.I1.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.J1.R0();
+        super.onMeasure(i, i2);
     }
 }

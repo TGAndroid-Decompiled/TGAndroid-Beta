@@ -1,35 +1,7 @@
 package defpackage;
-
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
-public final class ue8 implements NativeLifecycleLock.NativeRunnable {
-    public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final SessionDescription d;
-
-    public ue8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
-    }
-
+public final class ue8 extends in0 {
     @Override
-    public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                return;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                return;
-        }
+    public final void a(lee leeVar) {
+        leeVar.n(this);
     }
 }

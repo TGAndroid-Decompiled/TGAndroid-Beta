@@ -1,24 +1,21 @@
 package defpackage;
-public abstract class hdf {
-    public final byte a = 1;
 
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class hdf {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
+        return null;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = pj9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
+        parcel.writeInt(0);
     }
 }

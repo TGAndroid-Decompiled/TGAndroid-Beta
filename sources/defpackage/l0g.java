@@ -1,51 +1,34 @@
 package defpackage;
+public final class l0g extends h7g {
+    private static final l0g zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import java.util.Set;
-public abstract class l0g extends dsd implements Set {
-    public transient lyf f;
+    static {
+        ?? h7gVar = new h7g();
+        zzb = h7gVar;
+        h7g.e(l0g.class, h7gVar);
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
                     }
-                    return false;
+                    return new g7g(zzb);
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+                return new h7g();
             }
+            return new e9g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", bs5.n, "zzf"});
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
-
-    public final lyf l() {
-        lyf lyfVar = this.f;
-        if (lyfVar == null) {
-            b1g b1gVar = new b1g((hod) this);
-            this.f = b1gVar;
-            return b1gVar;
-        }
-        return lyfVar;
+        return (byte) 1;
     }
 }

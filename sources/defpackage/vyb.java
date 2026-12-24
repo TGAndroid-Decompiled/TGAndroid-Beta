@@ -1,8 +1,8 @@
 package defpackage;
-public final class vyb {
-    public final String a;
+public class vyb extends bf3 {
+    public long r;
 
-    public vyb(String str) {
-        this.a = str;
+    public vyb() {
+        super(1, 0);
     }
 }

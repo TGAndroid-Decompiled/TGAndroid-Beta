@@ -1,68 +1,31 @@
 package defpackage;
-public abstract class b6e {
-    public static boolean a(String str, String str2) {
-        char charAt;
-        char charAt2;
-        char c;
-        int length = str.length();
-        if (str != str2) {
-            if (length == str2.length()) {
-                for (int i = 0; i < length; i++) {
-                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
-                    }
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+
+import android.util.Log;
+public final class b6e implements Runnable {
+    public final byte a;
+    public final p6e b;
+
+    public b6e(p6e p6eVar, byte b) {
+        this.a = b;
+        this.b = p6eVar;
     }
 
-    public static boolean b(char c) {
-        if (c >= 'A' && c <= 'Z') {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        p6e p6eVar = this.b;
+        switch (b) {
+            case 0:
+                sr6 sr6Var = p6e.i;
+                Log.i(sr6Var.a, sr6Var.d("transfer with type = %d has timed out", Integer.valueOf(p6eVar.e)));
+                p6eVar.b(101);
+                return;
+            default:
+                tld tldVar = new tld(p6eVar, (byte) 6);
+                xsa xsaVar = p6eVar.f;
+                zkf.h(xsaVar);
+                xsaVar.a(tldVar);
+                return;
         }
-        return false;
-    }
-
-    public static String c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            if (b(str.charAt(i))) {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (b(c)) {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
-    }
-
-    public static String d(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
     }
 }

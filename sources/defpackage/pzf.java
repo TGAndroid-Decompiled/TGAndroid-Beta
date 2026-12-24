@@ -1,3 +1,3 @@
 package defpackage;
-public final class pzf {
+public abstract class pzf {
 }

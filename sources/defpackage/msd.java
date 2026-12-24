@@ -1,5 +1,8 @@
 package defpackage;
 public abstract class msd {
-    private static boolean zzey = false;
-    protected int zzex;
+    public static final int a = 0;
+
+    static {
+        msd.class.getClassLoader();
+    }
 }

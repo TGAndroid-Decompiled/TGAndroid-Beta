@@ -1,24 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class x52 extends dc6 {
-    public final x32 r;
+public final class x52 extends cjd {
+    public final byte x;
+    public final to9 y;
 
-    public x52(x32 x32Var, Context context) {
-        super(context);
-        this.r = x32Var;
+    public x52(i11 i11Var, Context context) {
+        super(context, 1);
+        this.x = (byte) 0;
+        this.y = i11Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        c62 c62Var = (c62) this.r.V;
-        return k - (c62Var.g0.getPaddingTop() - (c62Var.I0 - c62Var.H0));
+    public final void a(int i, Object obj) {
+        byte b = this.x;
+        to9 to9Var = this.y;
+        switch (b) {
+            case 0:
+                oy2 oy2Var = ((y52) ((i11) to9Var).f).R;
+                if (oy2Var != null) {
+                    oy2Var.accept(obj);
+                    return;
+                }
+                return;
+            case 1:
+                ((bkd) to9Var).d.N0(this, obj, i);
+                return;
+            default:
+                ((ckd) to9Var).I.presentFragment(new hbc(obj, null, true));
+                return;
+        }
     }
 
     @Override
-    public final int m(int i) {
-        return super.m(i) << 2;
+    public final boolean b(Object obj, int i) {
+        switch (this.x) {
+            case 1:
+                return ((bkd) this.y).d.O0(this, obj, i);
+            default:
+                return super.b(obj, i);
+        }
+    }
+
+    public x52(to9 to9Var, Context context, byte b) {
+        super(context, 5);
+        this.x = b;
+        this.y = to9Var;
     }
 }

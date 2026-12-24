@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public final class qla {
-    public static final String b;
-    public static final String c;
-    public final rla a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class qla extends gtc {
+    public static final int b = 0;
 
     static {
-        q07.a("media3.session");
-        String str = spc.a;
-        b = "0";
-        c = "1";
+        gtc.h(new gtc());
     }
 
-    public qla(int i, String str, c77 c77Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new rla(i, str, c77Var, bundle, token);
+    @Override
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rla rlaVar = (rla) view;
+        rlaVar.setUser((TLRPC.User) htcVar.H);
+        rlaVar.c(htcVar.e, false);
+        rlaVar.setDivider(z);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qla)) {
-            return false;
-        }
-        return this.a.equals(((qla) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new rla(context, true, false, h8cVar, false);
     }
 }

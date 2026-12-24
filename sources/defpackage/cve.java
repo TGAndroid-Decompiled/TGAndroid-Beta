@@ -1,30 +1,17 @@
 package defpackage;
-public enum cve implements e7f {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
 
-    cve(int i) {
-        this.a = i;
+import com.google.android.gms.common.api.Status;
+public final class cve implements vv9 {
+    public final Status a;
+    public final int b;
+
+    public cve(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final String toString() {
-        return "<" + cve.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final Status a() {
+        return this.a;
     }
 }

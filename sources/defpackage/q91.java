@@ -2,82 +2,207 @@ package defpackage;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class q91 extends GestureDetector.SimpleOnGestureListener {
-    public final Context a;
-    public final s91 b;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class q91 extends FrameLayout implements e8c {
+    public float[] H;
+    public final da1 I;
+    public final kp a;
+    public final TextView[] b;
+    public final RectF c;
+    public final do6 d;
+    public Float e;
+    public Float f;
+    public final io h;
+    public final io n;
+    public final io r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    private Path y;
 
-    public q91(s91 s91Var, Context context) {
-        this.b = s91Var;
-        this.a = context;
-    }
-
-    public final t91 a(float f, float f2) {
-        t91 t91Var;
-        s91 s91Var = this.b;
-        if (s91Var.n != null) {
-            int i = s91Var.e;
-            float measuredWidth = s91Var.getMeasuredWidth() / 7.0f;
-            float M = bm.M(52.0f);
-            int M2 = bm.M(44.0f) / 2;
-            int i2 = 0;
-            for (int i3 = 0; i3 < s91Var.d; i3++) {
-                float f3 = (measuredWidth / 2.0f) + (i * measuredWidth);
-                float M3 = (M / 2.0f) + (i2 * M) + bm.M(44.0f);
-                float f4 = M2;
-                if (f >= f3 - f4 && f <= f3 + f4 && f2 >= M3 - f4 && f2 <= M3 + f4 && (t91Var = (t91) s91Var.n.get(i3, null)) != null) {
-                    return t91Var;
-                }
-                i++;
-                if (i >= 7) {
-                    i2++;
-                    i = 0;
-                }
+    public q91(da1 da1Var, Context context) {
+        super(context);
+        float f;
+        this.I = da1Var;
+        this.b = new TextView[3];
+        this.c = new RectF();
+        this.d = new do6();
+        m93 m93Var = m93.h;
+        this.h = new io(450L, this, m93Var);
+        this.n = new io(450L, this, m93Var);
+        this.r = new io(450L, this, m93Var);
+        this.s = new Paint(1);
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        kp kpVar = new kp(context, false, false, false);
+        this.a = kpVar;
+        kpVar.b(0.35f, 350L, m93Var);
+        kpVar.setTypeface(cn.o());
+        kpVar.setTextSize(cn.M(20.0f));
+        kpVar.setText(xo6.M0(2131744266, null));
+        kpVar.setGravity(17);
+        n9c.U(kpVar, l8c.A6, null);
+        addView(kpVar, mgf.e(-2, 26, 49));
+        for (int i = 0; i < 3; i++) {
+            this.b[i] = new TextView(context);
+            this.b[i].setTextSize(1, 13.0f);
+            this.b[i].setGravity(17);
+            this.b[i].setPadding(cn.M(24.0f), 0, cn.M(24.0f), 0);
+            if (i == 0) {
+                this.b[i].setText(xo6.M0(2131744265, null));
+            } else if (i == 1) {
+                this.b[i].setAlpha(0.0f);
+                this.b[i].setText(xo6.M0(2131744263, null));
+                this.b[i].setVisibility(4);
+            } else if (i == 2) {
+                this.b[i].setText(xo6.M0(2131744271, null));
+                this.b[i].setAlpha(0.0f);
+                this.b[i].setVisibility(4);
             }
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        final t91 a;
-        super.onLongPress(motionEvent);
-        s91 s91Var = this.b;
-        v91 v91Var = s91Var.y;
-        if (v91Var.f0 == 0 && !bm.S1() && (a = a(motionEvent.getX(), motionEvent.getY())) != null) {
-            try {
-                s91Var.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-            Bundle bundle = new Bundle();
-            long j = v91Var.y;
-            if (j > 0) {
-                bundle.putLong("user_id", j);
+            n9c.X(this.b[i], l8c.v6, null);
+            View view = this.b[i];
+            if (i == 2) {
+                f = 12.0f;
             } else {
-                bundle.putLong("chat_id", -j);
+                f = -6.0f;
             }
-            bundle.putInt("start_from_date", a.h);
-            bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-            zv1 zv1Var = new zv1(bundle);
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232594, 0, v91Var.getResourceProvider(), v91Var.getParentActivity());
-            r1c.h(p0c.A8, v91Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-            c8 c8Var = new c8(v91Var.getParentActivity(), true, false);
-            c8Var.k(wi6.M0(2131748737, null), 2131232238, null);
-            c8Var.setMinimumWidth(160);
-            c8Var.setOnClickListener(new View.OnClickListener(this) {
+            addView(view, mgf.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+        }
+        this.d.g(l8c.v0(null, l8c.t8, false), l8c.q1(0.2f, l8c.v0(null, l8c.v6, false)));
+        this.d.k(4.0f);
+        this.d.setCallback(this);
+    }
+
+    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        Path path = this.y;
+        if (path == null) {
+            this.y = new Path();
+        } else {
+            path.rewind();
+        }
+        float[] fArr = this.H;
+        if (fArr == null) {
+            fArr = new float[8];
+            this.H = fArr;
+        }
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        this.y.addRoundRect(rectF, fArr, Path.Direction.CW);
+        canvas.drawPath(this.y, paint);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.t8));
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        String M0;
+        if (z) {
+            M0 = xo6.M0(2131744266, null);
+        } else {
+            M0 = xo6.M0(2131744272, null);
+        }
+        this.a.setText(M0);
+        if (z) {
+            int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
+            TextView[] textViewArr = this.b;
+            if (i < 0) {
+                textViewArr[1].setText(xo6.a0(null, null, 2131744262, da1.s0(f)));
+            } else {
+                textViewArr[1].setText(xo6.a0(null, null, 2131744263, da1.s0(f)));
+            }
+            c(1);
+        } else {
+            c(2);
+        }
+        this.e = Float.valueOf(f);
+        this.f = Float.valueOf(f2);
+        invalidate();
+    }
+
+    public final void c(int i) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4 = false;
+        if (System.currentTimeMillis() - this.I.e0 > 40) {
+            z = true;
+        } else {
+            z = false;
+        }
+        TextView[] textViewArr = this.b;
+        TextView textView = textViewArr[0];
+        if (i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        d(textView, z2, z);
+        TextView textView2 = textViewArr[1];
+        if (i == 1) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        d(textView2, z3, z);
+        TextView textView3 = textViewArr[2];
+        if (i == 2) {
+            z4 = true;
+        }
+        d(textView3, z4, z);
+    }
+
+    public final void d(TextView textView, boolean z, boolean z2) {
+        if (textView == null) {
+            return;
+        }
+        int i = 0;
+        if (textView.getParent() == null) {
+            z2 = false;
+        }
+        Integer num = null;
+        textView.animate().setListener(null).cancel();
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z2) {
+            if (!z) {
+                i = 4;
+            }
+            textView.setVisibility(i);
+            if (z) {
+                num = 1;
+            }
+            textView.setTag(num);
+            if (!z) {
+                f = 0.0f;
+            }
+            textView.setAlpha(f);
+            if (!z) {
+                f2 = cn.M(8.0f);
+            }
+            textView.setTranslationY(f2);
+            invalidate();
+        } else if (z) {
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+                textView.setTranslationY(cn.M(8.0f));
+            }
+            textView.animate().alpha(1.0f).translationY(0.0f).setInterpolator(m93.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                 public final q91 b;
 
                 {
@@ -85,287 +210,171 @@ public final class q91 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void onClick(View view) {
-                    tr5 tr5Var;
-                    tr5 tr5Var2;
-                    tr5 tr5Var3;
-                    tr5 tr5Var4;
-                    byte b = r3;
-                    t91 t91Var = a;
-                    q91 q91Var = this.b;
-                    switch (b) {
-                        case 0:
-                            v91 v91Var2 = q91Var.b.y;
-                            tr5Var = ((e) v91Var2).parentLayout;
-                            if (tr5Var != null) {
-                                tr5Var2 = ((e) v91Var2).parentLayout;
-                                if (tr5Var2.getFragmentStack().size() >= 3) {
-                                    tr5Var3 = ((e) v91Var2).parentLayout;
-                                    List fragmentStack = tr5Var3.getFragmentStack();
-                                    tr5Var4 = ((e) v91Var2).parentLayout;
-                                    e eVar = (e) fragmentStack.get(tr5Var4.getFragmentStack().size() - 3);
-                                    if (eVar instanceof zv1) {
-                                        bm.h3(new tw0(q91Var, (zv1) eVar, t91Var, (byte) 11), 300L);
-                                    }
-                                }
-                            }
-                            v91Var2.finishPreviewFragment();
-                            return;
-                        default:
-                            v91 v91Var3 = q91Var.b.y;
-                            int i = t91Var.h;
-                            v91Var3.R = i;
-                            v91Var3.Q = i;
-                            v91Var3.H = true;
-                            v91Var3.D0();
-                            v91Var3.u0();
-                            v91Var3.finishPreviewFragment();
-                            return;
-                    }
-                }
-            });
-            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-            if (v91Var.e0) {
-                c8 c8Var2 = new c8(v91Var.getParentActivity(), false, false);
-                c8Var2.k(wi6.M0(2131745234, null), 2131232371, null);
-                c8Var2.setMinimumWidth(160);
-                c8Var2.setOnClickListener(new View.OnClickListener(this) {
-                    public final q91 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        tr5 tr5Var;
-                        tr5 tr5Var2;
-                        tr5 tr5Var3;
-                        tr5 tr5Var4;
-                        byte b = r3;
-                        t91 t91Var = a;
-                        q91 q91Var = this.b;
-                        switch (b) {
-                            case 0:
-                                v91 v91Var2 = q91Var.b.y;
-                                tr5Var = ((e) v91Var2).parentLayout;
-                                if (tr5Var != null) {
-                                    tr5Var2 = ((e) v91Var2).parentLayout;
-                                    if (tr5Var2.getFragmentStack().size() >= 3) {
-                                        tr5Var3 = ((e) v91Var2).parentLayout;
-                                        List fragmentStack = tr5Var3.getFragmentStack();
-                                        tr5Var4 = ((e) v91Var2).parentLayout;
-                                        e eVar = (e) fragmentStack.get(tr5Var4.getFragmentStack().size() - 3);
-                                        if (eVar instanceof zv1) {
-                                            bm.h3(new tw0(q91Var, (zv1) eVar, t91Var, (byte) 11), 300L);
-                                        }
-                                    }
-                                }
-                                v91Var2.finishPreviewFragment();
-                                return;
-                            default:
-                                v91 v91Var3 = q91Var.b.y;
-                                int i = t91Var.h;
-                                v91Var3.R = i;
-                                v91Var3.Q = i;
-                                v91Var3.H = true;
-                                v91Var3.D0();
-                                v91Var3.u0();
-                                v91Var3.finishPreviewFragment();
-                                return;
-                        }
-                    }
-                });
-                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
-                c8 c8Var3 = new c8(v91Var.getParentActivity(), false, true);
-                c8Var3.k(wi6.M0(2131752045, null), 2131232122, null);
-                c8Var3.setMinimumWidth(160);
-                c8Var3.setOnClickListener(new View.OnClickListener(this) {
-                    public final q91 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        tr5 tr5Var;
-                        tr5 tr5Var2;
-                        tr5 tr5Var3;
-                        byte b = r2;
-                        q91 q91Var = this.b;
-                        switch (b) {
-                            case 0:
-                                v91 v91Var2 = q91Var.b.y;
-                                tr5Var = ((e) v91Var2).parentLayout;
-                                if (tr5Var.getFragmentStack().size() >= 3) {
-                                    tr5Var2 = ((e) v91Var2).parentLayout;
-                                    List fragmentStack = tr5Var2.getFragmentStack();
-                                    tr5Var3 = ((e) v91Var2).parentLayout;
-                                    e eVar = (e) fragmentStack.get(tr5Var3.getFragmentStack().size() - 3);
-                                    if (eVar instanceof zv1) {
-                                        dk.q(v91Var2, 1, v91Var2.getMessagesController().Z1(Long.valueOf(v91Var2.y)), null, false, new a57(q91Var, (zv1) eVar, (byte) 11), null);
-                                    }
-                                }
-                                v91Var2.finishPreviewFragment();
-                                return;
-                            default:
-                                q91Var.b.y.finishPreviewFragment();
-                                return;
-                        }
-                    }
-                });
-                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-            v91Var.w = new wb((byte) 4, this.a, this);
-            v91Var.w.setOnClickListener(new View.OnClickListener(this) {
-                public final q91 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    tr5 tr5Var;
-                    tr5 tr5Var2;
-                    tr5 tr5Var3;
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     byte b = r2;
                     q91 q91Var = this.b;
                     switch (b) {
                         case 0:
-                            v91 v91Var2 = q91Var.b.y;
-                            tr5Var = ((e) v91Var2).parentLayout;
-                            if (tr5Var.getFragmentStack().size() >= 3) {
-                                tr5Var2 = ((e) v91Var2).parentLayout;
-                                List fragmentStack = tr5Var2.getFragmentStack();
-                                tr5Var3 = ((e) v91Var2).parentLayout;
-                                e eVar = (e) fragmentStack.get(tr5Var3.getFragmentStack().size() - 3);
-                                if (eVar instanceof zv1) {
-                                    dk.q(v91Var2, 1, v91Var2.getMessagesController().Z1(Long.valueOf(v91Var2.y)), null, false, new a57(q91Var, (zv1) eVar, (byte) 11), null);
-                                }
-                            }
-                            v91Var2.finishPreviewFragment();
+                            q91Var.invalidate();
                             return;
                         default:
-                            q91Var.b.y.finishPreviewFragment();
+                            q91Var.invalidate();
                             return;
                     }
                 }
-            });
-            v91Var.w.setVisibility(8);
-            v91Var.w.setFitsSystemWindows(true);
-            v91.r0(v91Var).getOverlayContainerView().addView(v91Var.w, o6f.c(-1.0f, -1));
-            v91Var.z0();
-            v91Var.presentFragmentAsPreviewWithMenu(zv1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+            }).start();
+        } else {
+            textView.animate().alpha(0.0f).translationY(cn.M(8.0f)).setListener(new yp4(textView)).setInterpolator(m93.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final q91 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    q91 q91Var = this.b;
+                    switch (b) {
+                        case 0:
+                            q91Var.invalidate();
+                            return;
+                        default:
+                            q91Var.invalidate();
+                            return;
+                    }
+                }
+            }).start();
         }
     }
 
     @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        t91 a;
-        fc7 fc7Var;
-        oq9 oq9Var;
-        s91 s91Var = this.b;
-        v91 v91Var = s91Var.y;
-        if (v91.l0(v91Var) != null) {
-            if (((v91Var.f0 == 1 && s91Var.n != null) || v91Var.g0 != null) && (a = a(motionEvent.getX(), motionEvent.getY())) != null && (fc7Var = a.a) != null && (oq9Var = v91Var.N) != null) {
-                if (v91Var.g0 != null) {
-                    qob orCreateStoryViewer = v91Var.getOrCreateStoryViewer();
-                    Context context = s91Var.getContext();
-                    fc7 fc7Var2 = a.a;
-                    TL_stories.StoryItem storyItem = fc7Var2.l;
-                    int i1 = fc7Var2.i1();
-                    rhb rhbVar = v91Var.g0;
-                    mnd mndVar = v91Var.h0;
-                    orCreateStoryViewer.h = znc.t0;
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Long.valueOf(rhbVar.d));
-                    orCreateStoryViewer.P0 = i1;
-                    orCreateStoryViewer.K(context, storyItem, arrayList, 0, rhbVar, null, mndVar, true);
-                } else {
-                    int i12 = fc7Var.i1();
-                    int i = a.c;
-                    kua kuaVar = (kua) oq9Var.b;
-                    zta[] ztaVarArr = kuaVar.f1;
-                    int i2 = -1;
-                    for (int i3 = 0; i3 < ztaVarArr[0].a.size(); i3++) {
-                        if (((fc7) ztaVarArr[0].a.get(i3)).i1() == i12) {
-                            i2 = i3;
-                        }
-                    }
-                    gta Q = kuaVar.Q(0);
-                    if (i2 >= 0 && Q != null) {
-                        kuaVar.w();
-                        Q.s.g1(i2, 0);
-                    } else {
-                        kuaVar.B0(0, i12, i, true);
-                    }
-                    if (Q != null) {
-                        Q.H = i12;
-                        Q.I = false;
-                    }
-                    v91Var.finishFragment();
-                }
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float floatValue;
+        float floatValue2;
+        RectF rectF;
+        int i;
+        float f2;
+        float f3;
+        float alpha = 1.0f - this.b[2].getAlpha();
+        if (this.e == null) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f4 = this.r.f(false, f);
+        Float f5 = this.e;
+        if (f5 == null) {
+            floatValue = 0.0f;
+        } else {
+            floatValue = f5.floatValue();
+        }
+        io ioVar = this.h;
+        float f6 = ioVar.f(false, floatValue);
+        Float f7 = this.f;
+        if (f7 == null) {
+            floatValue2 = 0.0f;
+        } else {
+            floatValue2 = f7.floatValue();
+        }
+        float f8 = this.n.f(false, floatValue2);
+        int i2 = l8c.t8;
+        int v0 = l8c.v0(null, i2, false);
+        Paint paint = this.s;
+        paint.setColor(v0);
+        paint.setAlpha((int) (paint.getAlpha() * alpha));
+        RectF rectF2 = cn.P;
+        RectF rectF3 = this.c;
+        float f9 = 1.0f - f4;
+        rectF2.set(Math.max((Math.max(cn.M(4.0f), rectF3.width() * f8) * f9) + rectF3.left, (Math.max(cn.M(4.0f), rectF3.width() * f6) * f9) + rectF3.left) + cn.M(1.0f), rectF3.top, rectF3.right, rectF3.bottom);
+        if (rectF2.left < rectF2.right && rectF2.width() > cn.M(3.0f)) {
+            rectF = rectF3;
+            a(cn.M(cn.Y1(f4, 1, 2)), cn.M(2.0f), canvas, paint, rectF2);
+        } else {
+            rectF = rectF3;
+        }
+        do6 do6Var = this.d;
+        do6Var.f(rectF);
+        do6Var.setAlpha((int) (255.0f * alpha * f4));
+        do6Var.draw(canvas);
+        int i3 = l8c.b7;
+        int f10 = or2.f(0.75f, l8c.v0(null, i3, false), l8c.v0(null, i2, false));
+        Paint paint2 = this.x;
+        paint2.setColor(f10);
+        paint2.setAlpha((int) (paint2.getAlpha() * alpha));
+        rectF2.set((Math.max(cn.M(4.0f), rectF.width() * f6) * f9) + rectF.left + cn.M(1.0f), rectF.top, (Math.max(cn.M(4.0f), rectF.width() * f8) * f9) + rectF.left, rectF.bottom);
+        if (rectF2.width() > cn.M(3.0f)) {
+            float M = cn.M(1.0f);
+            if (f8 > 0.97f) {
+                f3 = 2.0f;
+            } else {
+                f3 = 1.0f;
             }
-            if (s91Var.n != null) {
-                if (v91Var.H) {
-                    t91 a2 = a(motionEvent.getX(), motionEvent.getY());
-                    if (a2 != null) {
-                        ValueAnimator valueAnimator = v91Var.S;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            v91Var.S = null;
-                        }
-                        int i4 = v91Var.Q;
-                        if (i4 == 0 && v91Var.R == 0) {
-                            int i5 = a2.h;
-                            v91Var.R = i5;
-                            v91Var.Q = i5;
-                        } else {
-                            int i6 = a2.h;
-                            int i7 = v91Var.R;
-                            if (i4 == i6) {
-                                if (i7 == i6) {
-                                    v91Var.R = 0;
-                                    v91Var.Q = 0;
-                                } else {
-                                    v91Var.Q = i7;
-                                }
-                            } else if (i7 == i6) {
-                                v91Var.R = i4;
-                            } else if (i4 == i7) {
-                                if (i6 > i7) {
-                                    v91Var.R = i6;
-                                } else {
-                                    v91Var.Q = i6;
-                                }
-                            } else {
-                                v91Var.R = i6;
-                                v91Var.Q = i6;
-                            }
-                        }
-                        v91Var.D0();
-                        v91Var.u0();
-                        return false;
-                    }
+            float M2 = cn.M(f3);
+            i = i3;
+            a(M, M2, canvas, paint2, rectF2);
+        } else {
+            i = i3;
+        }
+        int v02 = l8c.v0(null, i, false);
+        Paint paint3 = this.w;
+        paint3.setColor(v02);
+        paint3.setAlpha((int) (paint3.getAlpha() * alpha));
+        float f11 = rectF.left;
+        rectF2.set(f11, rectF.top, (Math.max(cn.M(4.0f), rectF.width() * f6) * f9) + f11, rectF.bottom);
+        float M3 = cn.M(2.0f);
+        if (f6 > 0.97f) {
+            f2 = 2.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        a(M3, cn.M(f2), canvas, paint3, rectF2);
+        if (f4 > 0.0f || ioVar.i) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int size = View.MeasureSpec.getSize(i);
+        int min = (int) Math.min(cn.M(174.0f), size * 0.8d);
+        measureChildren(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        int M = cn.M(72.0f);
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            TextView[] textViewArr = this.b;
+            if (i5 < textViewArr.length) {
+                int measuredHeight = textViewArr[i5].getMeasuredHeight();
+                if (i5 == 2) {
+                    i4 = cn.M(16.0f);
                 } else {
-                    t91 a3 = a(motionEvent.getX(), motionEvent.getY());
-                    if (a3 != null && v91.m0(v91Var) != null && v91.n0(v91Var).getFragmentStack().size() >= 2) {
-                        e eVar = (e) v91.q0(v91Var).getFragmentStack().get(v91.p0(v91Var).getFragmentStack().size() - 2);
-                        if (eVar instanceof zv1) {
-                            v91Var.finishFragment();
-                            ((zv1) eVar).k8(a3.h);
-                            return false;
-                        }
-                    } else if (a3 != null && v91Var.O != null) {
-                        v91Var.finishFragment();
-                        v91Var.O.k8(a3.h);
-                    }
+                    i4 = 0;
                 }
+                i6 = Math.max(i6, measuredHeight - i4);
+                i5++;
+            } else {
+                setMeasuredDimension(size, M + i6);
+                this.c.set((size - min) / 2.0f, i3 - cn.M(30.0f), (size + min) / 2.0f, i3 - cn.M(26.0f));
+                return;
             }
         }
-        return false;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            do6 do6Var = this.d;
+            if (do6Var != null) {
+                do6Var.g(l8c.v0(null, l8c.t8, false), l8c.q1(0.2f, l8c.v0(null, l8c.v6, false)));
+                invalidate();
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 }

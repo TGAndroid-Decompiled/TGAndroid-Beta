@@ -1,182 +1,165 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Looper;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-public abstract class bi0 {
-    public final ArrayList a = new ArrayList(1);
-    public final HashSet b = new HashSet(1);
-    public final kq c = new kq(new CopyOnWriteArrayList(), 0, (Object) null, (byte) 10);
-    public final nu3 d = new nu3(new CopyOnWriteArrayList(), 0, null);
-    public Looper e;
-    public y4c f;
-    public vq8 g;
-    public bd3 h;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class bi0 implements Runnable {
+    public final byte a;
+    public int b;
+    public final Object c;
 
-    public abstract boolean a(p07 p07Var);
-
-    public final kq b(f77 f77Var) {
-        return new kq((CopyOnWriteArrayList) this.c.d, 0, f77Var, (byte) 10);
+    public bi0(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        this.b = -1;
     }
 
-    public abstract h17 c(f77 f77Var, ue3 ue3Var, long j);
-
-    public final void d(g77 g77Var) {
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.remove(g77Var);
-        if (!isEmpty && hashSet.isEmpty()) {
-            e();
-        }
-    }
-
-    public final void f(g77 g77Var) {
-        this.e.getClass();
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.add(g77Var);
-        if (isEmpty) {
-            g();
-        }
-    }
-
-    public y4c h() {
-        return null;
-    }
-
-    public abstract p07 i();
-
-    public boolean j() {
-        return true;
-    }
-
-    public final void l(g77 g77Var, vq8 vq8Var, bd3 bd3Var) {
+    @Override
+    public final void run() {
+        int currentPage;
         boolean z;
-        Looper myLooper = Looper.myLooper();
-        Looper looper = this.e;
-        if (looper != null && looper != myLooper) {
-            z = false;
-        } else {
-            z = true;
-        }
-        vaf.f(z);
-        this.g = vq8Var;
-        this.h = bd3Var;
-        y4c y4cVar = this.f;
-        this.a.add(g77Var);
-        if (this.e == null) {
-            this.e = myLooper;
-            this.b.add(g77Var);
-            bd3Var.getClass();
-            m(bd3Var);
-        } else if (y4cVar != null) {
-            f(g77Var);
-            g77Var.a(this, y4cVar);
-        }
-    }
-
-    public abstract void m(ufc ufcVar);
-
-    public final void n(y4c y4cVar) {
-        this.f = y4cVar;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((g77) obj).a(this, y4cVar);
-        }
-    }
-
-    public void o(h17 h17Var) {
-        so5[] so5VarArr;
-        ro5[] ro5VarArr;
-        tn5 tn5Var = (tn5) h17Var;
-        tn5Var.b.e.remove(tn5Var);
-        for (so5 so5Var : tn5Var.K) {
-            if (so5Var.U) {
-                for (ro5 ro5Var : so5Var.M) {
-                    ro5Var.l();
-                    ku3 ku3Var = ro5Var.h;
-                    if (ku3Var != null) {
-                        ku3Var.c(ro5Var.e);
-                        ro5Var.h = null;
-                        ro5Var.g = null;
+        boolean z2;
+        int max;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                di0 di0Var = (di0) obj;
+                if (di0Var.a && di0Var.getParent() != null && this.b == di0Var.c) {
+                    di0Var.a = false;
+                    if (di0Var.l()) {
+                        try {
+                            di0Var.performHapticFeedback(0);
+                        } catch (Exception unused) {
+                        }
+                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                        di0Var.onTouchEvent(obtain);
+                        obtain.recycle();
+                        return;
                     }
+                    return;
                 }
-            }
-            qn5 qn5Var = so5Var.d;
-            int m = qn5Var.s.m();
-            de3 de3Var = qn5Var.g;
-            Uri b = qn5Var.e[m].b();
-            ce3 ce3Var = (ce3) de3Var.d.get(b);
-            if (ce3Var != null) {
-                HashMap hashMap = ce3Var.b;
-                vaf.p(hashMap.containsKey(b));
-                be3 be3Var = (be3) hashMap.get(b);
-                be3Var.getClass();
-                be3Var.x = false;
-            }
-            qn5Var.o = null;
-            so5Var.s.g0(so5Var);
-            so5Var.I.removeCallbacksAndMessages(null);
-            so5Var.Y = true;
-            so5Var.J.clear();
+                return;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                q12 q12Var = chatActivityEnterView.Y0;
+                if (q12Var != null && (currentPage = q12Var.getCurrentPage()) != this.b) {
+                    this.b = currentPage;
+                    boolean z3 = chatActivityEnterView.p4;
+                    int i = 2;
+                    if (currentPage != 1 && currentPage != 2) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    chatActivityEnterView.p4 = z;
+                    boolean z4 = chatActivityEnterView.q4;
+                    if (currentPage == 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    chatActivityEnterView.q4 = z2;
+                    if (chatActivityEnterView.r4) {
+                        if (chatActivityEnterView.J2 != 0) {
+                            if (currentPage != 0) {
+                                i = 1;
+                            }
+                            chatActivityEnterView.f2(i, true);
+                            chatActivityEnterView.S();
+                        } else if (!z) {
+                            chatActivityEnterView.g2(false, true, false, true);
+                        }
+                    }
+                    if (z3 != chatActivityEnterView.p4 || z4 != chatActivityEnterView.q4) {
+                        chatActivityEnterView.R(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                int i2 = this.b;
+                cj2 cj2Var = (cj2) obj;
+                gp9 layoutManager = cj2Var.u1.getLayoutManager();
+                if (layoutManager != null) {
+                    if (i2 > cj2Var.I1) {
+                        max = Math.min(i2 + 1, cj2Var.p1.d.size() - 1);
+                    } else {
+                        max = Math.max(i2 - 1, 0);
+                    }
+                    wi2 wi2Var = cj2Var.z1;
+                    wi2Var.a = max;
+                    layoutManager.v0(wi2Var);
+                }
+                cj2Var.I1 = i2;
+                return;
+            case 3:
+                int i3 = this.b;
+                vf8 vf8Var = (vf8) obj;
+                if (((bi0) vf8Var.f) == this) {
+                    ArrayList arrayList = new ArrayList();
+                    TextView textView = (TextView) ((ArrayList) vf8Var.b).get(i3);
+                    Property property = View.SCALE_X;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property, 0.0f));
+                    Property property2 = View.SCALE_Y;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property2, 0.0f));
+                    Property property3 = View.ALPHA;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property3, 0.0f));
+                    TextView textView2 = (TextView) ((ArrayList) vf8Var.c).get(i3);
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property3, 1.0f));
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    vf8Var.e = animatorSet;
+                    animatorSet.setDuration(150L);
+                    ((AnimatorSet) vf8Var.e).playTogether(arrayList);
+                    ((AnimatorSet) vf8Var.e).addListener(new o58(this, (byte) 6));
+                    ((AnimatorSet) vf8Var.e).start();
+                    return;
+                }
+                return;
+            case 4:
+                dya dyaVar = (dya) obj;
+                if (dyaVar.a && dyaVar.getParent() != null && this.b == dyaVar.c) {
+                    dyaVar.a = false;
+                    try {
+                        dyaVar.performHapticFeedback(0);
+                    } catch (Exception unused2) {
+                    }
+                    int i4 = dyaVar.h;
+                    if (i4 >= 0) {
+                        dyaVar.y.c(((CharSequence) dyaVar.I.get(i4)).toString(), true);
+                    }
+                    MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    dyaVar.onTouchEvent(obtain2);
+                    obtain2.recycle();
+                    return;
+                }
+                return;
+            case 5:
+                ((oud) obj).b(this.b);
+                return;
+            default:
+                ((k9g) obj).H.b(this.b);
+                return;
         }
-        tn5Var.H = null;
     }
 
-    public final void p(g77 g77Var) {
-        ArrayList arrayList = this.a;
-        arrayList.remove(g77Var);
-        if (arrayList.isEmpty()) {
-            this.e = null;
-            this.f = null;
-            this.g = null;
-            this.b.clear();
-            q();
-            return;
-        }
-        d(g77Var);
+    public bi0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public abstract void q();
-
-    public final void r(ou3 ou3Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            mu3 mu3Var = (mu3) it.next();
-            if (mu3Var.b == ou3Var) {
-                copyOnWriteArrayList.remove(mu3Var);
-            }
-        }
-    }
-
-    public final void s(j77 j77Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            i77 i77Var = (i77) it.next();
-            if (i77Var.b == j77Var) {
-                copyOnWriteArrayList.remove(i77Var);
-            }
-        }
-    }
-
-    public abstract void t(p07 p07Var);
-
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void k() {
+    public bi0(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.c = viewGroup;
     }
 }

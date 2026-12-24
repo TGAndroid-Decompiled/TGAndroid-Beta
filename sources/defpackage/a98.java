@@ -1,22 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class a98 extends FrameLayout {
-    public final fd9 a;
+import android.content.DialogInterface;
+public final class a98 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public a98(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new v17(this, (byte) 10));
-        int M = bm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, bm.M(32.0f), 0, 0);
-        setLayoutParams(new oi9(-1, -2));
+    public a98(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    g98.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    g98.g(j);
+                    return;
+                }
+                return;
+        }
     }
 }

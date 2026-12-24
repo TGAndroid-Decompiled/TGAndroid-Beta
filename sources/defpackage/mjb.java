@@ -1,203 +1,66 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import java.io.Closeable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.ShortBuffer;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class mjb implements kp3 {
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public float[] H;
-    public int I;
-    public int J;
-    public final MediaExtractor a;
-    public final MediaCodec b;
-    public final Closeable c;
-    public final wjb d;
-    public final AtomicBoolean e;
-    public final long f;
-    public final long h;
-    public final MediaCodec.BufferInfo n;
-    public int r;
-    public int s;
-    public long w;
-    public final long x;
-    public double y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class mjb extends AnimatorListenerAdapter {
+    public final nm9 a;
+    public final View b;
+    public final qm6[] c;
+    public final boolean[] d;
+    public final RectF e;
+    public final ugb f;
+    public final ujb h;
 
-    public mjb(defpackage.ujb r14, long r15, long r17, defpackage.wjb r19, java.util.concurrent.atomic.AtomicBoolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mjb.<init>(ujb, long, long, wjb, java.util.concurrent.atomic.AtomicBoolean):void");
+    public mjb(ujb ujbVar, nm9 nm9Var, View view, qm6[] qm6VarArr, boolean[] zArr, RectF rectF, ugb ugbVar) {
+        this.h = ujbVar;
+        this.a = nm9Var;
+        this.b = view;
+        this.c = qm6VarArr;
+        this.d = zArr;
+        this.e = rectF;
+        this.f = ugbVar;
     }
 
     @Override
-    public final int c(int i, int i2, float[] fArr) {
-        MediaCodec mediaCodec;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        double d;
-        double d2;
-        int dequeueInputBuffer;
-        int i7 = 0;
-        if (this.G || (mediaCodec = this.b) == null || i2 <= 0) {
-            return 0;
+    public final void onAnimationEnd(Animator animator) {
+        df6 df6Var;
+        ujb ujbVar = this.h;
+        xg4 xg4Var = ujbVar.D1;
+        xg4Var.setVisibility(4);
+        xg4Var.setPaused(true);
+        nm9 nm9Var = this.a;
+        if (nm9Var != null) {
+            nm9Var.k = true;
         }
-        int i8 = this.I;
-        int i9 = this.J;
-        if (i8 < i9) {
-            i3 = Math.min(i2, i9 - i8);
-            System.arraycopy(this.H, this.I, fArr, i, i3);
-            int i10 = this.I + i3;
-            this.I = i10;
-            if (i10 >= this.J) {
-                this.J = 0;
-                this.I = 0;
-            }
-        } else {
-            i3 = 0;
+        View view = this.b;
+        if (view != null) {
+            view.invalidate();
         }
-        while (i3 < i2 && !this.F) {
-            AtomicBoolean atomicBoolean = this.e;
-            if (atomicBoolean != null && atomicBoolean.get()) {
-                break;
-            }
-            boolean z = true;
-            if (!this.E && (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) >= 0) {
-                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                MediaExtractor mediaExtractor = this.a;
-                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
-                if (readSampleData >= 0) {
-                    i4 = i3;
-                    long j = this.h;
-                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
-                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
-                        mediaExtractor.advance();
-                    }
-                } else {
-                    i4 = i3;
-                }
-                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                this.E = true;
-            } else {
-                i4 = i3;
-            }
-            MediaCodec.BufferInfo bufferInfo = this.n;
-            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
-            if (dequeueOutputBuffer == -2) {
-                MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                if (outputFormat.containsKey("sample-rate")) {
-                    this.r = outputFormat.getInteger("sample-rate");
-                }
-                if (outputFormat.containsKey("channel-count")) {
-                    this.s = outputFormat.getInteger("channel-count");
-                }
-            } else if (dequeueOutputBuffer >= 0) {
-                if ((bufferInfo.flags & 4) != 0) {
-                    this.F = true;
-                }
-                if (bufferInfo.size > 0) {
-                    long j2 = bufferInfo.presentationTimeUs;
-                    if (100000 + j2 >= this.f) {
-                        if (this.w < 0) {
-                            this.w = j2;
-                        }
-                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
-                        int max = Math.max(1, this.s);
-                        int remaining = asShortBuffer.remaining() / max;
-                        double d3 = this.r / 16000.0d;
-                        i5 = i4;
-                        while (true) {
-                            d = this.y;
-                            boolean z2 = z;
-                            double d4 = d3;
-                            d2 = remaining;
-                            if (d >= d2) {
-                                break;
-                            }
-                            int i11 = (int) d;
-                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
-                            int i12 = 0;
-                            for (int i13 = i11; i13 < max2; i13++) {
-                                for (int i14 = 0; i14 < max; i14++) {
-                                    i12 += asShortBuffer.get((i13 * max) + i14);
-                                }
-                            }
-                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
-                            if (i5 < i2) {
-                                fArr[i + i5] = f;
-                                i5++;
-                            } else {
-                                int i15 = this.J;
-                                float[] fArr2 = this.H;
-                                if (i15 == fArr2.length) {
-                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
-                                    this.H = fArr2;
-                                }
-                                int i16 = this.J;
-                                this.J = i16 + 1;
-                                fArr2[i16] = f;
-                            }
-                            this.y += d4;
-                            z = z2;
-                            d3 = d4;
-                        }
-                        this.y = d - d2;
-                        i6 = 0;
-                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                        i3 = i5;
-                        i7 = i6;
-                    }
-                }
-                i5 = i4;
-                i6 = 0;
-                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                i3 = i5;
-                i7 = i6;
-            }
-            i6 = 0;
-            i3 = i4;
-            i7 = i6;
+        qm6 qm6Var = this.c[0];
+        if (qm6Var != null) {
+            qm6Var.setDrawStar(true);
         }
-        return i3;
-    }
-
-    @Override
-    public final synchronized void close() {
-        if (this.G) {
-            return;
-        }
-        this.G = true;
-        try {
-            MediaCodec mediaCodec = this.b;
-            if (mediaCodec != null) {
-                mediaCodec.stop();
-                this.b.release();
-            }
-        } catch (Throwable unused) {
-        }
-        try {
-            this.a.release();
-        } catch (Throwable unused2) {
-        }
-        Closeable closeable = this.c;
-        if (closeable != null) {
-            wjb wjbVar = this.d;
-            if (wjbVar != null) {
-                wjbVar.a.remove(closeable);
-            }
+        super/*i01*/.D();
+        boolean[] zArr = this.d;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            RectF rectF = this.e;
+            LaunchActivity.b0(rectF.centerX(), rectF.centerY(), 1.5f);
             try {
-                this.c.close();
-            } catch (Throwable unused3) {
+                ujbVar.c.performHapticFeedback(0, 1);
+            } catch (Exception unused) {
             }
+            ugb ugbVar = this.f;
+            if (ugbVar != null) {
+                ugbVar.run();
+            }
+        }
+        LaunchActivity launchActivity = LaunchActivity.O1;
+        if (launchActivity != null && (df6Var = launchActivity.z0) != null) {
+            df6Var.c(true);
         }
     }
 }

@@ -1,21 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum s8f {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(u1f.class, u1f.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import android.text.InputFilter;
+public abstract class s8f {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
 
-    s8f(Class cls, Serializable serializable) {
-        this.a = cls;
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

@@ -27,25 +27,25 @@ public final class j6 implements Runnable {
                 actionBarLayout.x.requestLayout();
                 return;
             case 2:
-                Drawable drawable = ActionBarLayout.w1;
+                Drawable drawable = ActionBarLayout.z1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = l21.a;
-                    zf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
-                    actionBarLayout.V(true, true);
+                    boolean z = g41.a;
+                    tk4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.s1)), true);
+                    actionBarLayout.W(true, true);
                     return;
                 }
                 return;
             case 3:
-                Drawable drawable2 = ActionBarLayout.w1;
-                actionBarLayout.D(false);
+                Drawable drawable2 = ActionBarLayout.z1;
+                actionBarLayout.E(false);
                 return;
             case 4:
-                Drawable drawable3 = ActionBarLayout.w1;
-                actionBarLayout.D(false);
+                Drawable drawable3 = ActionBarLayout.z1;
+                actionBarLayout.E(false);
                 return;
             default:
-                Drawable drawable4 = ActionBarLayout.w1;
-                actionBarLayout.I0.setVisibility(8);
+                Drawable drawable4 = ActionBarLayout.z1;
+                actionBarLayout.L0.setVisibility(8);
                 return;
         }
     }

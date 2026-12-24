@@ -1,36 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class af2 {
-    public TLRPC.GroupCallParticipant a;
-    public boolean b;
-    public float c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class af2 extends AnimatorListenerAdapter {
+    public final eg2 a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final gf2 f;
 
-    public af2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
-        this.a = groupCallParticipant;
-        this.b = z;
+    public af2(gf2 gf2Var, eg2 eg2Var, float f, float f2, float f3, float f4) {
+        this.f = gf2Var;
+        this.a = eg2Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    public final void a(int i, int i2, ze2 ze2Var) {
-        float f = i / i2;
-        if (this.c != f) {
-            this.c = f;
-            if (!jg5.q5 && ze2Var.f.size() % 2 == 1) {
-                ze2Var.D();
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        eg2 eg2Var = this.a;
+        eg2Var.getTransitionParams().e();
+        eg2Var.getPhotoImage().h0(this.b, this.c, this.d, this.e);
+        de2 de2Var = this.f.P;
+        if (de2Var != null) {
+            de2Var.h.setAlpha(1.0f);
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && af2.class == obj.getClass()) {
-            af2 af2Var = (af2) obj;
-            if (this.b == af2Var.b && fc7.F1(this.a.peer) == fc7.F1(af2Var.a.peer)) {
-                return true;
-            }
-        }
-        return false;
+        eg2Var.invalidate();
     }
 }

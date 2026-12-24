@@ -1,4 +1,3 @@
 package defpackage;
-public interface wz7 {
-    int a();
+public final class wz7 {
 }

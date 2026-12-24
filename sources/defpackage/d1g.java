@@ -1,47 +1,40 @@
 package defpackage;
+public final class d1g extends h7g {
+    private static final d1g zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
+    private boolean zzk;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class d1g extends c4 {
-    public static final Parcelable.Creator<d1g> CREATOR = new ynd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public d1g(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof d1g)) {
-            return false;
-        }
-        d1g d1gVar = (d1g) obj;
-        if (this.a == d1gVar.a && this.b == d1gVar.b && this.c == d1gVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    static {
+        ?? h7gVar = new h7g();
+        zzb = h7gVar;
+        h7g.e(d1g.class, h7gVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        vcf.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        vcf.s(parcel, r);
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new g7g(zzb);
+                }
+                return new h7g();
+            }
+            cyf cyfVar = cyf.w;
+            return new e9g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", cyfVar, "zzj", cyfVar, "zzk"});
+        }
+        return (byte) 1;
     }
 }

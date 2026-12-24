@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class bvf {
+public final class bvf extends g7g {
 }

@@ -1,6 +1,15 @@
 package defpackage;
 public abstract class imf {
-    public static int a(int i) {
-        return (i >>> 1) ^ (-(i & 1));
+    public static final wlf a;
+    public static final wlf b;
+
+    static {
+        wlf wlfVar = null;
+        try {
+            wlfVar = (wlf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = wlfVar;
+        b = new Object();
     }
 }

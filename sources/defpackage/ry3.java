@@ -1,107 +1,240 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.Rect;
-public final class ry3 extends oy3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public ny3 c;
-    public boolean d;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import java.lang.reflect.InvocationTargetException;
+public class ry3 extends ListView {
+    public final Rect a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public py3 h;
+    public boolean n;
+    public final boolean r;
+    public boolean s;
+    public cl6 w;
+    public o1 x;
+
+    public ry3(Context context, boolean z) {
+        super(context, null, 2130968772);
+        this.a = new Rect();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.r = z;
+        setCacheColorHint(0);
+    }
+
+    public final int a(int i, int i2) {
+        int i3;
+        int listPaddingTop = getListPaddingTop();
+        int listPaddingBottom = getListPaddingBottom();
+        int dividerHeight = getDividerHeight();
+        Drawable divider = getDivider();
+        ListAdapter adapter = getAdapter();
+        int i4 = listPaddingTop + listPaddingBottom;
+        if (adapter == null) {
+            return i4;
+        }
+        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
+        int count = adapter.getCount();
+        int i5 = 0;
+        View view = null;
+        for (int i6 = 0; i6 < count; i6++) {
+            int itemViewType = adapter.getItemViewType(i6);
+            if (itemViewType != i5) {
+                view = null;
+                i5 = itemViewType;
+            }
+            view = adapter.getView(i6, view, this);
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (layoutParams == null) {
+                layoutParams = generateDefaultLayoutParams();
+                view.setLayoutParams(layoutParams);
+            }
+            int i7 = layoutParams.height;
+            if (i7 > 0) {
+                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
+            } else {
+                i3 = 0;
+            }
+            view.measure(i, i3);
+            view.forceLayout();
+            if (i6 > 0) {
+                i4 += dividerHeight;
+            }
+            i4 += view.getMeasuredHeight();
+            if (i4 >= i2) {
+                return i2;
+            }
+        }
+        return i4;
+    }
+
+    public final boolean b(int r18, android.view.MotionEvent r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ry3.b(int, android.view.MotionEvent):boolean");
+    }
 
     @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = sy3.f;
-        ny3 ny3Var = this.c;
-        if (bitmapArr[ny3Var.a][ny3Var.b] != null) {
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable selector;
+        Rect rect = this.a;
+        if (!rect.isEmpty() && (selector = getSelector()) != null) {
+            selector.setBounds(rect);
+            selector.draw(canvas);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        if (this.x == null) {
+            super.drawableStateChanged();
+            py3 py3Var = this.h;
+            if (py3Var != null) {
+                py3Var.b = true;
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
+        }
+    }
+
+    @Override
+    public final boolean hasFocus() {
+        if (!this.r && !super.hasFocus()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean hasWindowFocus() {
+        if (!this.r && !super.hasWindowFocus()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean isFocused() {
+        if (!this.r && !super.isFocused()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean isInTouchMode() {
+        if ((this.r && this.n) || super.isInTouchMode()) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void b() {
-        if (!a()) {
-            ny3 ny3Var = this.c;
-            sy3.i(ny3Var.a, ny3Var.b);
-        }
+    public final void onDetachedFromWindow() {
+        this.x = null;
+        super.onDetachedFromWindow();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        ny3 ny3Var = this.c;
-        if (!a()) {
-            sy3.i(ny3Var.a, ny3Var.b);
-            Paint paint = sy3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+    public boolean onHoverEvent(MotionEvent motionEvent) {
+        int i = Build.VERSION.SDK_INT;
+        if (i < 26) {
+            return super.onHoverEvent(motionEvent);
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = sy3.c;
-            } else {
-                i = sy3.b;
-            }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = sy3.c;
-            } else {
-                i2 = sy3.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = sy3.c;
-            } else {
-                i3 = sy3.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = sy3.c;
-            } else {
-                i4 = sy3.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
-        } else {
-            bounds = getBounds();
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 10 && this.x == null) {
+            o1 o1Var = new o1(this, (byte) 29);
+            this.x = o1Var;
+            post(o1Var);
         }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        boolean onHoverEvent = super.onHoverEvent(motionEvent);
+        if (actionMasked != 9 && actionMasked != 7) {
+            setSelection(-1);
+            return onHoverEvent;
+        }
+        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
+            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
+            if (childAt.isEnabled()) {
+                requestFocus();
+                if (i >= 30 && ny3.d) {
+                    try {
+                        ny3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
+                        ny3.b.invoke(this, Integer.valueOf(pointToPosition));
+                        ny3.c.invoke(this, Integer.valueOf(pointToPosition));
+                    } catch (IllegalAccessException e) {
+                        e.printStackTrace();
+                    } catch (InvocationTargetException e2) {
+                        e2.printStackTrace();
+                    }
+                } else {
+                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
+                }
             }
-            canvas.drawBitmap(sy3.f[ny3Var.a][ny3Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
             }
         }
+        return onHoverEvent;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        }
+        o1 o1Var = this.x;
+        if (o1Var != null) {
+            ry3 ry3Var = (ry3) o1Var.b;
+            ry3Var.x = null;
+            ry3Var.removeCallbacks(o1Var);
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setListSelectionHidden(boolean z) {
+        this.n = z;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setSelector(Drawable drawable) {
+        py3 py3Var = null;
+        if (drawable != 0) {
+            ?? drawable2 = new Drawable();
+            Drawable drawable3 = drawable2.a;
+            if (drawable3 != null) {
+                drawable3.setCallback(null);
+            }
+            drawable2.a = drawable;
+            drawable.setCallback(drawable2);
+            drawable2.b = true;
+            py3Var = drawable2;
+        }
+        this.h = py3Var;
+        super.setSelector(py3Var);
+        Rect rect = new Rect();
+        if (drawable != 0) {
+            drawable.getPadding(rect);
+        }
+        this.b = rect.left;
+        this.c = rect.top;
+        this.d = rect.right;
+        this.e = rect.bottom;
     }
 }

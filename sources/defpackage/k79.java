@@ -1,59 +1,32 @@
 package defpackage;
-public abstract class k79 extends db1 implements g46 {
-    public final boolean a;
 
-    public k79(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k79.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
+public final class k79 implements RequestDelegate {
+    public final byte a;
+    public final m79 b;
+
+    public k79(m79 m79Var, byte b) {
+        this.a = b;
+        this.b = m79Var;
     }
 
     @Override
-    public final g46 getReflected() {
-        if (!this.a) {
-            d46 compute = compute();
-            if (compute != this) {
-                return (g46) compute;
-            }
-            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        m79 m79Var = this.b;
+        switch (b) {
+            case 0:
+                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
+                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                m79Var.c.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new k79(m79Var, (byte) 1));
+                return;
+            default:
+                m79Var.c.getMessagesController().d3(true);
+                return;
         }
-        xhc.g("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-        return null;
-    }
-
-    @Override
-    public final d46 compute() {
-        if (this.a) {
-            return this;
-        }
-        return super.compute();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof k79) {
-            k79 k79Var = (k79) obj;
-            if (getOwner().equals(k79Var.getOwner()) && getName().equals(k79Var.getName()) && getSignature().equals(k79Var.getSignature()) && ry5.a(getBoundReceiver(), k79Var.getBoundReceiver())) {
-                return true;
-            }
-            return false;
-        } else if (!(obj instanceof g46)) {
-            return false;
-        } else {
-            return obj.equals(compute());
-        }
-    }
-
-    public final int hashCode() {
-        int hashCode = getName().hashCode();
-        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        d46 compute = compute();
-        if (compute != this) {
-            return compute.toString();
-        }
-        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

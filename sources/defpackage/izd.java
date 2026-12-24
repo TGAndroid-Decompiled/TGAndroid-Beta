@@ -1,83 +1,46 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class izd extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final d1e d;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class izd extends yb5 {
+    public final Context F;
 
-    public izd(d1e d1eVar, int i) {
-        super((byte) 10);
-        int size = d1eVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = d1eVar;
-            return;
+    public izd(am4 am4Var, ec5 ec5Var, fc5 fc5Var, Context context, Looper looper) {
+        super(45, am4Var, ec5Var, fc5Var, context, looper);
+        this.F = context;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        xu3.e(vjf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        if (queryLocalInterface instanceof v4f) {
+            return (v4f) queryLocalInterface;
         }
-        return false;
+        return new v4f(iBinder);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int i() {
+        return 12200000;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ad5.n();
-        return null;
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean x() {
+        return true;
     }
 }

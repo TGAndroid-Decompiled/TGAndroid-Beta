@@ -1,41 +1,61 @@
 package defpackage;
-public final class e12 implements Runnable {
-    public final byte a;
-    public final u22 b;
-    public final boolean c;
 
-    public e12(u22 u22Var, boolean z, byte b) {
+import android.view.KeyEvent;
+import android.view.View;
+public final class e12 implements View.OnKeyListener {
+    public final byte a;
+    public final z65 b;
+
+    public e12(z65 z65Var, byte b) {
         this.a = b;
-        this.b = u22Var;
-        this.c = z;
+        this.b = z65Var;
     }
 
     @Override
-    public final void run() {
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        boolean z = this.c;
-        u22 u22Var = this.b;
+        z65 z65Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    u22Var.C0.setVisibility(8);
-                    return;
+                if (i != 4) {
+                    return false;
                 }
-                return;
+                if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                    z65Var.c(null);
+                }
+                return true;
             case 1:
-                if (!z) {
-                    u22Var.E0.setVisibility(8);
-                    return;
+                if (i != 4) {
+                    return false;
                 }
-                return;
+                if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                    z65Var.c(null);
+                }
+                return true;
+            case 2:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1 && !z65Var.d()) {
+                    z65Var.c(null);
+                }
+                return true;
+            case 3:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1) {
+                    z65Var.c(null);
+                }
+                return true;
             default:
-                if (z) {
-                    u22Var.B2.setVisibility(4);
-                    return;
-                } else {
-                    u22Var.getClass();
-                    return;
+                if (i != 4) {
+                    return false;
                 }
+                if (keyEvent.getAction() == 1) {
+                    z65Var.c(null);
+                }
+                return true;
         }
     }
 }

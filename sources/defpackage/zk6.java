@@ -1,34 +1,27 @@
 package defpackage;
 
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.Utilities;
-public final class zk6 implements Runnable {
-    public final byte a;
-    public final LocationSharingService b;
+import androidx.car.app.model.Action;
+import androidx.car.app.model.ActionStrip;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import androidx.car.app.model.ListTemplate;
+import java.util.ArrayList;
+public final class zk6 {
+    public final boolean a;
+    public final ItemList b;
+    public final ArrayList c;
+    public final CarText d;
+    public final Action e;
+    public final ActionStrip f;
+    public final ArrayList g;
 
-    public zk6(LocationSharingService locationSharingService, byte b) {
-        this.a = b;
-        this.b = locationSharingService;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        LocationSharingService locationSharingService = this.b;
-        switch (b) {
-            case 0:
-                int i = LocationSharingService.d;
-                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
-                Utilities.d.b(new fp3((byte) 26));
-                return;
-            default:
-                if (LocationSharingService.a().isEmpty()) {
-                    locationSharingService.stopSelf();
-                    return;
-                } else {
-                    locationSharingService.c(true);
-                    return;
-                }
-        }
+    public zk6(ListTemplate listTemplate) {
+        this.a = listTemplate.isLoading();
+        this.e = listTemplate.getHeaderAction();
+        this.d = listTemplate.getTitle();
+        this.b = listTemplate.getSingleList();
+        this.c = new ArrayList(listTemplate.getSectionedLists());
+        this.f = listTemplate.getActionStrip();
+        this.g = new ArrayList(listTemplate.getActions());
     }
 }

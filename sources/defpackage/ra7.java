@@ -1,10 +1,26 @@
 package defpackage;
-public final class ra7 {
-    public final f77 a;
-    public final h17 b;
 
-    public ra7(f77 f77Var, h17 h17Var) {
-        this.a = f77Var;
-        this.b = h17Var;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class ra7 extends qa7 {
+    @Override
+    public final bc7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new ec7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
+            }
+            wo6.j("packageName should be nonempty");
+            return null;
+        }
+        uod.j("package shouldn't be null");
+        return null;
+    }
+
+    @Override
+    public final void d(bc7 bc7Var) {
     }
 }

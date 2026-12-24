@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class z13 {
+public interface z13 {
 }

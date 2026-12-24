@@ -1,62 +1,36 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class gh2 implements eu6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+import org.telegram.tgnet.TLRPC;
+public final class gh2 {
+    public TLRPC.GroupCallParticipant a;
+    public boolean b;
+    public float c;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((itb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
+    public gh2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
+        this.a = groupCallParticipant;
+        this.b = z;
     }
 
-    @Override
-    public final void b(bq8 bq8Var) {
-        if (this.c) {
-            a(g());
-        }
-        this.e = bq8Var;
-    }
-
-    public final void c() {
-        if (!this.c) {
-            ((itb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
-    }
-
-    @Override
-    public final bq8 f() {
-        return (bq8) this.e;
-    }
-
-    @Override
-    public final long g() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((itb) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            bq8 bq8Var = (bq8) this.e;
-            if (bq8Var.a == 1.0f) {
-                j = spc.T(elapsedRealtime);
-            } else {
-                j = elapsedRealtime * bq8Var.c;
+    public final void a(int i, int i2, fh2 fh2Var) {
+        float f = i / i2;
+        if (this.c != f) {
+            this.c = f;
+            if (!yl5.t5 && fh2Var.f.size() % 2 == 1) {
+                fh2Var.D();
             }
-            return j + j2;
         }
-        return j2;
     }
 
-    @Override
-    public final boolean h() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && gh2.class == obj.getClass()) {
+            gh2 gh2Var = (gh2) obj;
+            if (this.b == gh2Var.b && fi7.F1(this.a.peer) == fi7.F1(gh2Var.a.peer)) {
+                return true;
+            }
+        }
         return false;
     }
 }

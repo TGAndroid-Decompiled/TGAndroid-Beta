@@ -1,15 +1,6 @@
 package defpackage;
-public final class jm4 implements Runnable {
-    public final byte a;
-    public final km4 b;
-
-    public jm4(km4 km4Var, byte b) {
-        this.a = b;
-        this.b = km4Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm4.run():void");
+public final class jm4 extends el4 {
+    public final java.lang.Object b(java.lang.Object r6, defpackage.y13 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm4.b(java.lang.Object, y13):java.lang.Object");
     }
 }

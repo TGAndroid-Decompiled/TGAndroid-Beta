@@ -1,161 +1,178 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
 import java.util.ArrayList;
-public final class tzb {
-    public final int[] A;
-    public final int[] B;
-    public Bitmap C;
-    public final boolean D;
-    public final uzb E;
-    public final ArrayList a;
-    public long b;
-    public float c;
-    public boolean d;
-    public final Runnable e;
-    public Runnable f;
-    public float g;
+public final class tzb extends f73 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
     public float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final float l;
-    public final float m;
-    public boolean n;
-    public final boolean o;
-    public final float[] p;
-    public final float[] q;
-    public final Matrix r;
-    public int s;
-    public final int t;
-    public final int u;
-    public int v;
-    public int w;
-    public float x;
-    public final float y;
-    public int z;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
-    public tzb(defpackage.uzb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tzb.<init>(uzb, java.util.ArrayList, java.lang.Runnable):void");
+    public tzb(View view) {
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader e = id.e(cn.z2(null, 2131624253));
+        this.c = e;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
     }
 
-    public static void b(Canvas canvas, yd2 yd2Var, int i, float f, float f2) {
-        float f3;
-        canvas.save();
-        if (yd2Var.a()) {
-            f3 = yd2Var.getAlpha();
-        } else {
-            f3 = 1.0f;
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        float f;
+        float radius;
+        float f2;
+        View view = (View) this.a;
+        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - cn.p) <= 0.01f) {
+            return;
         }
-        canvas.translate(f, f2);
-        boolean z = true;
-        yd2Var.setInvalidatesParent(true);
-        if (i == 0) {
-            yd2Var.z1(f3, canvas, true);
-        } else if (i == 1) {
-            yd2Var.h1(canvas, f3);
-        } else if (i == 2) {
-            if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
+        RuntimeShader runtimeShader = this.c;
+        int width = view.getWidth();
+        this.f = width;
+        int height = view.getHeight();
+        this.g = height;
+        runtimeShader.setFloatUniform("size", width, height);
+        RuntimeShader runtimeShader2 = this.c;
+        float f3 = cn.p;
+        this.h = f3;
+        runtimeShader2.setFloatUniform("density", f3);
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            roundedCorner4 = null;
+            roundedCorner = null;
+            roundedCorner2 = null;
+            roundedCorner3 = null;
+        } else {
+            roundedCorner = rootWindowInsets.getRoundedCorner(0);
+            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
+        }
+        RuntimeShader runtimeShader3 = this.c;
+        float f4 = 0.0f;
+        if (roundedCorner4 != null && (view == view.getRootView() || cn.n <= 0)) {
+            f = roundedCorner4.getRadius();
+        } else {
+            f = 0.0f;
+        }
+        if (roundedCorner2 == null) {
+            radius = 0.0f;
+        } else {
+            radius = roundedCorner2.getRadius();
+        }
+        if (roundedCorner3 != null && (view == view.getRootView() || cn.n <= 0)) {
+            f2 = roundedCorner3.getRadius();
+        } else {
+            f2 = 0.0f;
+        }
+        if (roundedCorner != null) {
+            f4 = roundedCorner.getRadius();
+        }
+        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
+    }
+
+    public final void i() {
+        RenderEffect renderEffect;
+        boolean z;
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z5 = false;
+        if (!arrayList.isEmpty()) {
+            boolean z6 = true;
+            if (this.e != Math.min(7, arrayList.size())) {
+                z = true;
+            } else {
                 z = false;
             }
-            yd2Var.Q0(f3, canvas, z);
-        } else if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
-            yd2Var.q1(canvas, f3, null);
-            yd2Var.V0(canvas, f3);
-        }
-        yd2Var.setInvalidatesParent(false);
-        canvas.restore();
-    }
-
-    public final void a() {
-        try {
-            GLES20.glDeleteBuffers(2, this.B, 0);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-        uzb uzbVar = this.E;
-        int i = uzbVar.x;
-        if (i != 0) {
-            try {
-                GLES20.glDeleteProgram(i);
-            } catch (Exception e2) {
-                zf4.g(e2, true);
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
+                    break;
+                }
+                szb szbVar = (szb) arrayList.get(i);
+                if (!z && Math.abs(fArr4[i] - szbVar.d) <= 0.001f) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                float f = szbVar.d;
+                float f2 = szbVar.c;
+                float f3 = szbVar.b;
+                float f4 = szbVar.a;
+                fArr4[i] = f;
+                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
+                    z3 = false;
+                } else {
+                    z3 = true;
+                }
+                fArr3[i] = f4;
+                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
+                    z4 = false;
+                } else {
+                    z4 = true;
+                }
+                fArr2[i] = f3;
+                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                fArr[i] = f2;
+                i++;
             }
-            uzbVar.x = 0;
+            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - cn.p) <= 0.01f) {
+                z6 = false;
+            }
+            if (z6) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
+            }
+            z5 = z6;
         }
-        try {
-            GLES20.glDeleteTextures(1, this.A, 0);
-        } catch (Exception e3) {
-            zf4.g(e3, true);
+        if (arrayList.isEmpty()) {
+            renderEffect = null;
+        } else {
+            renderEffect = this.d;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            wzb.b(runnable);
-            this.f = null;
+        view.setRenderEffect(renderEffect);
+        if (z5) {
+            view.invalidate();
         }
-    }
-
-    public final void c() {
-        Matrix matrix = this.r;
-        float[] fArr = this.q;
-        matrix.getValues(fArr);
-        float f = fArr[0];
-        float[] fArr2 = this.p;
-        fArr2[0] = f;
-        fArr2[1] = fArr[3];
-        fArr2[2] = fArr[6];
-        fArr2[3] = fArr[1];
-        fArr2[4] = fArr[4];
-        fArr2[5] = fArr[7];
-        fArr2[6] = fArr[2];
-        fArr2[7] = fArr[5];
-        fArr2[8] = fArr[8];
-        this.n = false;
-    }
-
-    public tzb(uzb uzbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.E = uzbVar;
-        this.a = new ArrayList();
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = bm.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        Matrix matrix2 = new Matrix();
-        this.r = matrix2;
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        this.D = true;
-        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
-        matrix.mapPoints(fArr);
-        this.i = fArr[0];
-        this.j = fArr[1];
-        this.t = (int) t7f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) t7f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
-        this.o = true;
-        matrix2.set(matrix);
-        c();
-        this.e = runnable;
-        this.f = runnable2;
-        this.l = 4.0f;
-        this.c = -0.1f;
-        this.C = bitmap;
-    }
-
-    public tzb(defpackage.uzb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tzb.<init>(uzb, android.view.View, float, java.lang.Runnable):void");
     }
 }

@@ -1,38 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class kb8 implements bkc {
-    public final byte a;
-    public final int b;
-    public final dqc c;
-    public final sv0 d;
-    public final pb8 e;
-    public final xpc f;
-    public final boolean h;
-    public final boolean n;
-    public final b64 r;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class kb8 {
+    public Paint a;
+    public Paint b;
+    public View c;
+    public at1 d;
+    public long e;
+    public RectF f;
+    public float g;
+    public float h;
+    public float i;
+    private Path j;
+    public boolean k;
+    public boolean l;
 
-    public kb8(int i, dqc dqcVar, sv0 sv0Var, pb8 pb8Var, xpc xpcVar, boolean z, boolean z2, b64 b64Var, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = dqcVar;
-        this.d = sv0Var;
-        this.e = pb8Var;
-        this.f = xpcVar;
-        this.h = z;
-        this.n = z2;
-        this.r = b64Var;
-    }
-
-    @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
-            case 0:
-                qb8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
-            default:
-                qb8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
-        }
+    public final void a(android.graphics.Canvas r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kb8.a(android.graphics.Canvas, int):void");
     }
 }

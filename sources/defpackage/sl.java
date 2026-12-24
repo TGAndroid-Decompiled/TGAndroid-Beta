@@ -1,46 +1,34 @@
 package defpackage;
+public abstract class sl {
+    public static final Class a;
+    public static final boolean b;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class sl extends ClickableSpan {
-    public final int a;
-    public final int b;
-    public final k0c c;
-    public final Runnable d;
-
-    public sl(int i, int i2, k0c k0cVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = k0cVar;
-        this.d = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    static {
+        Class<?> cls;
         boolean z;
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        if (i == 4) {
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
             z = true;
         } else {
             z = false;
         }
-        textPaint.setUnderlineText(z);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(p0c.u0(i2, this.c));
+        b = z;
+    }
+
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
         }
-        if (i == 2) {
-            textPaint.setTypeface(bm.o());
-        }
+        return false;
     }
 }

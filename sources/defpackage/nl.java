@@ -1,18 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class nl implements View.OnLayoutChangeListener {
-    public final bi9 a;
-    public final Runnable b;
+import android.util.Log;
+import java.util.ArrayList;
+public final class nl {
+    public final ol a;
 
-    public nl(bi9 bi9Var, Runnable runnable) {
-        this.a = bi9Var;
-        this.b = runnable;
+    public nl(ol olVar) {
+        this.a = olVar;
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final void a(gs2 gs2Var) {
+        ol olVar = this.a;
+        synchronized (olVar) {
+            ((ArrayList) olVar.b).add(gs2Var);
+            Object obj = olVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
+        }
     }
 }

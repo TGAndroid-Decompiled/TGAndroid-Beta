@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class u2f {
-    public static boolean a(defpackage.sd3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2f.a(sd3, boolean):boolean");
+public final class u2f implements y68 {
+    public static final u2f a = new Object();
+
+    static {
+        xyb.w(xyb.n(b0e.class, new azd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

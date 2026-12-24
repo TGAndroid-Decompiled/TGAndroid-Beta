@@ -1,118 +1,126 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-public final class eu5 implements Runnable {
-    public final File a;
-    public final byte b;
-    public final du5 c;
-    public final fu5 d;
+import j$.util.Objects;
+import java.io.EOFException;
+import java.util.Arrays;
+public final class eu5 implements vmc {
+    public static final ix4 f;
+    public static final ix4 g;
+    public final vmc a;
+    public final ix4 b;
+    public ix4 c;
+    public byte[] d;
+    public int e;
 
-    public eu5(fu5 fu5Var, int i, File file, du5 du5Var) {
-        this.d = fu5Var;
-        this.b = i;
-        this.a = file;
-        this.c = du5Var;
+    static {
+        hx4 hx4Var = new hx4();
+        hx4Var.s = zt7.n("application/id3");
+        f = new ix4(hx4Var);
+        hx4 hx4Var2 = new hx4();
+        hx4Var2.s = zt7.n("application/x-emsg");
+        g = new ix4(hx4Var2);
     }
 
-    public final void a() {
-        this.d.s.b(new ek5(this, uf4.t(null, this.c.a), (byte) 13));
+    public eu5(vmc vmcVar, int i) {
+        this.a = vmcVar;
+        if (i != 1) {
+            if (i == 3) {
+                this.b = g;
+            } else {
+                wo6.j(dg9.m(i, "Unknown metadataType: "));
+                throw null;
+            }
+        } else {
+            this.b = f;
+        }
+        this.d = new byte[0];
+        this.e = 0;
     }
 
     @Override
-    public final void run() {
-        int min;
-        int i;
-        Bitmap createScaledBitmap;
-        File file = this.a;
-        du5 du5Var = this.c;
-        try {
-            String str = "q_" + du5Var.a.dc_id + "_" + du5Var.a.id;
-            File file2 = new File(uf4.B(4), str.concat(".jpg"));
-            try {
-                if (!file2.exists() && file.exists()) {
-                    if (du5Var.e) {
-                        Point point = bm.q;
-                        min = Math.max(point.x, point.y);
-                    } else {
-                        Point point2 = bm.q;
-                        min = Math.min(180, Math.min(point2.x, point2.y) / 4);
-                    }
-                    byte b = this.b;
-                    Bitmap bitmap = null;
-                    if (b == 0) {
-                        float f = min;
-                        bitmap = fu5.H(file.toString(), null, f, f, false);
-                    } else {
-                        int i2 = 2;
-                        if (b == 2) {
-                            String file3 = file.toString();
-                            if (!du5Var.e) {
-                                i2 = 1;
-                            }
-                            bitmap = pia.q(i2, file3);
-                        } else if (b == 3) {
-                            String lowerCase = file.toString().toLowerCase();
-                            if (lowerCase.endsWith("mp4")) {
-                                String file4 = file.toString();
-                                if (!du5Var.e) {
-                                    i2 = 1;
-                                }
-                                bitmap = pia.q(i2, file4);
-                            } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
-                                float f2 = min;
-                                bitmap = fu5.H(lowerCase, null, f2, f2, false);
-                            }
-                        }
-                    }
-                    if (bitmap == null) {
-                        a();
-                        return;
-                    }
-                    int width = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    if (width != 0 && height != 0) {
-                        float f3 = width;
-                        float f4 = min;
-                        float f5 = height;
-                        float min2 = Math.min(f3 / f4, f5 / f4);
-                        if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
-                            bitmap.recycle();
-                            bitmap = createScaledBitmap;
-                        }
-                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                        Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.JPEG;
-                        if (du5Var.e) {
-                            i = 83;
-                        } else {
-                            i = 60;
-                        }
-                        bitmap.compress(compressFormat, i, fileOutputStream);
-                        try {
-                            fileOutputStream.close();
-                        } catch (Exception e) {
-                            zf4.g(e, true);
-                        }
-                        bm.g3(new n25(this, str, new ArrayList(du5Var.c), new BitmapDrawable(bitmap), new ArrayList(du5Var.d), (byte) 10));
-                        return;
-                    }
-                    a();
+    public final void a(long j, int i, int i2, int i3, umc umcVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        ye8 ye8Var = new ye8(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        ix4 ix4Var = this.b;
+        String str2 = ix4Var.t;
+        String str3 = ix4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if ("application/x-emsg".equals(this.c.t)) {
+                hc4 c = st.c(ye8Var);
+                ix4 a = c.a();
+                if (a != null && Objects.equals(str3, a.t)) {
+                    byte[] c2 = c.c();
+                    c2.getClass();
+                    ye8Var = new ye8(c2);
+                } else {
+                    ix4 a2 = c.a();
+                    j3e.g("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + a2);
                     return;
                 }
-                a();
-            } catch (Throwable th) {
-                th = th;
-                zf4.g(th, true);
-                a();
+            } else {
+                j3e.g("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
             }
-        } catch (Throwable th2) {
-            th = th2;
-            zf4.g(th, true);
-            a();
         }
+        int a3 = ye8Var.a();
+        vmc vmcVar = this.a;
+        vmcVar.e(a3, ye8Var);
+        vmcVar.a(j, i, a3, 0, umcVar);
+    }
+
+    @Override
+    public final void b(ye8 ye8Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
+        }
+        ye8Var.k(this.e, i, bArr);
+        this.e += i;
+    }
+
+    @Override
+    public final int c(ec3 ec3Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
+        }
+        int read = ec3Var.read(bArr, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
+        }
+        this.e += read;
+        return read;
+    }
+
+    @Override
+    public final void e(int i, ye8 ye8Var) {
+        xyb.e(this, ye8Var, i);
+    }
+
+    @Override
+    public final int f(ec3 ec3Var, int i, boolean z) {
+        return c(ec3Var, i, z);
+    }
+
+    @Override
+    public final void g(ix4 ix4Var) {
+        this.c = ix4Var;
+        this.a.g(this.b);
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

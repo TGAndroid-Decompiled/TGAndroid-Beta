@@ -1,31 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class klb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+public final class klb extends wkb {
+    public yr1 H;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public klb(k0c k0cVar, Context context, boolean z) {
-        super(context);
+    public klb(Context context, int i, int i2, ii0 ii0Var, int i3) {
+        super(context, i2, ii0Var, null);
+        this.w = i;
+        this.x = i3;
+    }
+
+    @Override
+    public final void b(ykb ykbVar) {
         int i;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        xu2.s(textView, p0c.d5, k0cVar, 1, 20.0f);
-        if (z) {
-            i = 4;
-        } else {
-            i = 13;
-        }
-        addView(textView, o6f.t(-1, -2, 55, 27, 16, 27, i));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        r1c.X(textView2, p0c.k5, k0cVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, o6f.t(-1, -2, 55, 27, 0, 27, 13));
+        if (ykbVar != null && (i = this.y) >= 0) {
+            ykbVar.a(this.w, this.x, i, this.H);
         }
     }
 }

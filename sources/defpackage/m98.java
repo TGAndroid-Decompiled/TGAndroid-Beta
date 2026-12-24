@@ -1,66 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class m98 extends Drawable implements Drawable.Callback {
-    public final qm0 a;
-    public final RectF b = new RectF();
-    public int c = 255;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class m98 implements Runnable {
+    public final Context a;
+    public final int b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final long d;
+    public final TLRPC.TL_textWithEntities e;
+    public final boolean f;
+    public final h8c h;
+    public final kyc n;
+    public final d61 r;
+    public final Runnable s;
+    public final Runnable w;
+    public final h99 x;
+    public final cbb y;
 
-    public m98(qm0 qm0Var) {
-        this.a = qm0Var;
-        qm0Var.setCallback(this);
+    public m98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, h8c h8cVar, kyc kycVar, d61 d61Var, Runnable runnable, Runnable runnable2, h99 h99Var, cbb cbbVar) {
+        this.a = context;
+        this.b = i;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.e = tL_textWithEntities;
+        this.f = z;
+        this.h = h8cVar;
+        this.n = kycVar;
+        this.r = d61Var;
+        this.s = runnable;
+        this.w = runnable2;
+        this.x = h99Var;
+        this.y = cbbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        this.a.draw(canvas);
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-        float f = this.c / 255.0f;
-        ga9.c(canvas, rectF, min, f);
-        ga9.a(min, f, 0, canvas, rectF);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c = i;
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.getClass();
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void run() {
+        z98.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
     }
 }

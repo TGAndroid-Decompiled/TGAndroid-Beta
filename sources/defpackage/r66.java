@@ -1,25 +1,20 @@
 package defpackage;
+
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
 public final class r66 {
-    public final byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
+    public final ArrayList a;
+    public final int b;
+    public final s88 c;
+    public final n88 d;
+    public final CarText e;
 
-    public r66(double d, double d2, double d3, double d4) {
-        this.a = (byte) 1;
-        this.b = d;
-        this.c = Math.toRadians(d2);
-        this.d = Math.toRadians(d3);
-        this.e = d4;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
-            default:
-                return super.toString();
-        }
+    public r66(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

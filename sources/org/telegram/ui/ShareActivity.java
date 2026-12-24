@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public tpa a;
+    public jxa a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        bm.v(this, getResources().getConfiguration());
-        bm.v3(getWindow());
+        cn.v(this, getResources().getConfiguration());
+        cn.v3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                fc7 fc7Var = new fc7(znc.t0, TLdeserialize, false, true);
-                fc7Var.k.with_my_score = true;
+                fi7 fi7Var = new fi7(hwc.w0, TLdeserialize, false, true);
+                fi7Var.k.with_my_score = true;
                 try {
-                    tpa C0 = tpa.C0(this, fc7Var, null, false, string2);
+                    jxa C0 = jxa.C0(this, fi7Var, null, false, string2);
                     this.a = C0;
                     C0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new qk8(this, (byte) 8));
+                    this.a.setOnDismissListener(new fr8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    tk4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            tpa tpaVar = this.a;
-            if (tpaVar != null && tpaVar.isShowing()) {
+            jxa jxaVar = this.a;
+            if (jxaVar != null && jxaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            tk4.g(e, true);
         }
     }
 }

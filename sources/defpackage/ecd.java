@@ -1,30 +1,25 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
-public final class ecd implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+import java.util.Arrays;
+public final class ecd implements yp {
+    public final byte a;
 
-    public ecd(byte[] bArr) {
-        this.a = bArr;
+    public ecd(q20 q20Var) {
+        this.a = q20Var.a;
     }
 
-    @Override
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof ecd) && tjf.a(Integer.valueOf(this.a), Integer.valueOf(((ecd) obj).a)) && tjf.a(1, 1) && tjf.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (tjf.a(bool, bool)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override
-    public final int getType() {
-        return 1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

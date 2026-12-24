@@ -26,13 +26,13 @@ public final class z {
     public boolean K;
     public volatile boolean L;
     public int M;
-    public pfd N;
-    public pfd O;
+    public fpd N;
+    public fpd O;
     public JSONObject P;
     public boolean Q;
-    public ffd R;
+    public wod R;
     public float[] S;
-    public ffd T;
+    public wod T;
     public String U;
     public long Z;
     public boolean a0;
@@ -54,7 +54,7 @@ public final class z {
     public final Handler a = new Handler(Looper.getMainLooper());
     public final WidgetSandboxBackend b = new WidgetSandboxBackend(this);
     public final b c = x.w;
-    public volatile sed d = new sed(null);
+    public volatile god d = new god(null);
     public volatile String j = "{}";
     public final long m = System.nanoTime();
     public final AtomicBoolean n = new AtomicBoolean();
@@ -65,12 +65,12 @@ public final class z {
     public final Object s = new Object();
     public final HashMap w = new HashMap();
     public final AtomicBoolean y = new AtomicBoolean();
-    public final mfd V = new mfd(this, (byte) 0);
-    public final mfd W = new mfd(this, (byte) 1);
-    public final mfd X = new mfd(this, (byte) 2);
-    public final pv4 Y = new pv4(this, (byte) 4);
-    public final mfd b0 = new mfd(this, (byte) 3);
-    public final mfd d0 = new mfd(this, (byte) 4);
+    public final dpd V = new dpd(this, (byte) 0);
+    public final dpd W = new dpd(this, (byte) 1);
+    public final dpd X = new dpd(this, (byte) 2);
+    public final e22 Y = new e22(this, (byte) 5);
+    public final dpd b0 = new dpd(this, (byte) 3);
+    public final dpd d0 = new dpd(this, (byte) 4);
 
     public z(Context context, String str, String str2, String str3, String str4) {
         this.e = context.getApplicationContext();
@@ -85,7 +85,7 @@ public final class z {
 
     public static boolean a() {
         for (int i = 0; i < 4; i++) {
-            if (znc.h(i).o() && pk7.u1(i).n4.H0.f) {
+            if (hwc.h(i).o() && pq7.v1(i).r4.H0.f) {
                 return true;
             }
         }
@@ -95,8 +95,8 @@ public final class z {
     public static void d(Context context) {
         ActivityManager activityManager;
         if (!a() && (activityManager = (ActivityManager) context.getSystemService("activity")) != null && !activityManager.isLowRamDevice()) {
-            ts tsVar = ts.f;
-            if (tsVar == null || tsVar.a > 0) {
+            vt vtVar = vt.f;
+            if (vtVar == null || vtVar.a > 0) {
                 try {
                     x xVar = x.w;
                     synchronized (xVar.a) {
@@ -109,21 +109,21 @@ public final class z {
                         xVar.w();
                     }
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    tk4.g(e, true);
                 }
             }
-            if (!g0 && tsVar != null) {
+            if (!g0 && vtVar != null) {
                 g0 = true;
-                tsVar.d.add(new ofd(context));
+                vtVar.d.add(new epd(context));
             }
         }
     }
 
     public final void b(boolean z) {
-        this.a.post(new n68((byte) 28, this, z));
+        this.a.post(new ad8((byte) 27, this, z));
     }
 
-    public final void c(red redVar, qfd[] qfdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, wfd wfdVar) {
+    public final void c(fod fodVar, gpd[] gpdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, mpd mpdVar) {
         Object obj;
         boolean z = this.E;
         if (this.D == 0) {
@@ -140,15 +140,15 @@ public final class z {
             try {
                 try {
                     if (this.A) {
-                        redVar.b();
+                        fodVar.b();
                         return;
                     }
-                    pfd pfdVar = this.O;
-                    if (pfdVar != null) {
-                        pfdVar.a.b();
+                    fpd fpdVar = this.O;
+                    if (fpdVar != null) {
+                        fpdVar.a.b();
                     }
                     try {
-                        this.O = new pfd(redVar, qfdVarArr, d, i, i2, f, f2, i3, i4, i5, wfdVar, z, this.G);
+                        this.O = new fpd(fodVar, gpdVarArr, d, i, i2, f, f2, i3, i4, i5, mpdVar, z, this.G);
                         if (!this.Q) {
                             this.Q = true;
                             this.a.post(this.V);
@@ -243,16 +243,16 @@ public final class z {
                             String str3 = this.f;
                             String str4 = this.H;
                             float f = this.l;
-                            j = bVar.b(context, str3, str4, i / f, f, this.g ? 1 : 0, this.h, this.i, str2, wi6.M0(2131742241, null), this.L, this.b);
+                            j = bVar.b(context, str3, str4, i / f, f, this.g ? 1 : 0, this.h, this.i, str2, xo6.M0(2131742210, null), this.L, this.b);
                             try {
                                 SystemClock.uptimeMillis();
-                                this.a.post(new h00(this, j, i, this.H, str, (byte) 14));
+                                this.a.post(new m10(this, j, i, this.H, str, (byte) 14));
                             } catch (Exception e) {
                                 e = e;
                                 if (j != 0) {
-                                    lfd.a.execute(new fr9(this, j, (byte) 11));
+                                    cpd.a.execute(new yx9(this, j, (byte) 14));
                                 }
-                                this.a.post(new nfd(this, e, (byte) 1));
+                                this.a.post(new ykd(this, e, (byte) 17));
                                 throw e;
                             }
                         }
@@ -264,19 +264,19 @@ public final class z {
                     Trace.endSection();
                 }
             } else {
-                cub.b("Widgets are disabled by the app config");
+                w5c.h("Widgets are disabled by the app config");
             }
         } else {
-            cub.b("Start WidgetSandboxSession off UI");
+            w5c.h("Start WidgetSandboxSession off UI");
         }
     }
 
     public final void i(int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
         if (i == 0 && this.L) {
-            sed sedVar = this.d;
-            synchronized (sedVar) {
-                sedVar.d++;
-                sedVar.f = SystemClock.elapsedRealtime();
+            god godVar = this.d;
+            synchronized (godVar) {
+                godVar.d++;
+                godVar.f = SystemClock.elapsedRealtime();
             }
         }
         long j = this.v;

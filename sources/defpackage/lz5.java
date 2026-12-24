@@ -1,139 +1,154 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class lz5 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public Boolean c;
-    public final a06 d;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class lz5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final kz5 c;
+    public boolean d;
+    public final wz5 e;
 
-    public lz5(a06 a06Var, Context context) {
-        super(context);
-        this.d = a06Var;
-        this.a = new RectF();
+    public lz5(wz5 wz5Var, kz5 kz5Var) {
+        this.e = wz5Var;
+        this.c = kz5Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
+        int p;
         int i;
-        float f;
-        boolean z;
-        boolean z2;
-        a06 a06Var = this.d;
-        int M = (a06Var.P1 - a06Var.r0) - bm.M(8.0f);
-        int M2 = bm.M(36.0f) + getMeasuredHeight();
-        int i2 = a06Var.r0;
-        int i3 = bm.m;
-        int i4 = M + i3;
-        int i5 = (M2 + i2) - i3;
-        boolean z3 = true;
-        if (this.b) {
-            int i6 = i3 << 1;
-            if (i4 + i2 < i6) {
-                int min = Math.min(i3, (i6 - i4) - i2);
-                i4 -= min;
-                i5 += min;
-                f = 1.0f - Math.min(1.0f, (min << 1) / bm.m);
+        if (wallPaper.pattern && wallPaper.settings != null) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            boolean z = true;
+            if (wallPaperSettings.second_background_color == 0) {
+                i = cn.X0(wallPaperSettings.background_color, false);
+                canvas.drawColor(or2.p(wallPaper.settings.background_color, 255));
             } else {
-                f = 1.0f;
+                int i2 = wallPaperSettings.third_background_color;
+                int i3 = wallPaperSettings.background_color;
+                if (i2 == 0) {
+                    int p2 = or2.p(i3, 255);
+                    int p3 = or2.p(wallPaper.settings.second_background_color, 255);
+                    int y0 = cn.y0(p2, p3);
+                    GradientDrawable gradientDrawable = new GradientDrawable(sg0.c(wallPaper.settings.rotation), new int[]{p2, p3});
+                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    gradientDrawable.draw(canvas);
+                    i = y0;
+                } else {
+                    int p4 = or2.p(i3, 255);
+                    int p5 = or2.p(wallPaper.settings.second_background_color, 255);
+                    int p6 = or2.p(wallPaper.settings.third_background_color, 255);
+                    int i4 = wallPaper.settings.fourth_background_color;
+                    if (i4 == 0) {
+                        p = 0;
+                    } else {
+                        p = or2.p(i4, 255);
+                    }
+                    if (dv7.j(p4, p5, p6, p)) {
+                        i = -1;
+                    } else {
+                        i = -16777216;
+                    }
+                    dv7 dv7Var = new dv7();
+                    dv7Var.q(true, p4, p5, p6, p);
+                    dv7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    dv7Var.v(wallPaper.settings.intensity, bitmap);
+                    dv7Var.draw(canvas);
+                    z = false;
+                }
             }
-            int i7 = a06Var.r0;
-            int i8 = i4 + i7;
-            int i9 = bm.m;
-            if (i8 < i9) {
-                i = Math.min(i9, (i9 - i4) - i7);
-            } else {
-                i = 0;
+            if (z) {
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
             }
+            return createBitmap;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
+        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
+            return Utilities.e(bitmap);
+        }
+        return bitmap;
+    }
+
+    public final void b(vj9 vj9Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        int i3;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
         } else {
-            i = 0;
-            f = 1.0f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
         }
-        a06Var.q0.setBounds(0, i4, getMeasuredWidth(), bm.M(10.0f) + i5 + bm.n);
-        a06Var.q0.draw(canvas);
-        if (f != 1.0f) {
-            p0c.q0.setColor(p0c.v0(null, p0c.b5, false));
-            int i10 = a06Var.r0 + i4;
-            RectF rectF = this.a;
-            rectF.set(a06Var.s0, a06Var.r0 + i4, getMeasuredWidth() - a06Var.s0, bm.M(24.0f) + i10);
-            canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, p0c.q0);
-        }
-        if (i > 0) {
-            p0c.q0.setColor(p0c.v0(null, p0c.b5, false));
-            canvas.drawRect(a06Var.s0, bm.m - i, getMeasuredWidth() - a06Var.s0, bm.m, p0c.q0);
-        }
-        if (i > bm.m / 2) {
-            z = true;
+        vj9Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(vj9Var.b, vj9Var.c, config);
+        if (z) {
+            i3 = vj9Var.e[0] - 1;
         } else {
-            z = false;
+            i3 = 0;
         }
-        Boolean bool = this.c;
-        if (bool != null && bool.booleanValue() == z) {
-            return;
+        vj9Var.E0 = i3;
+        vj9Var.a(createBitmap2);
+        vj9Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
         }
-        if (bm.B(p0c.u0(p0c.b5, a06Var.H0)) > 0.721f) {
-            z2 = true;
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
         } else {
-            z2 = false;
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
         }
-        if (bm.B(p0c.s(p0c.u0(p0c.m8, a06Var.H0), 855638016)) <= 0.721f) {
-            z3 = false;
-        }
-        this.c = Boolean.valueOf(z);
-        if (!z) {
-            z2 = z3;
-        }
-        bm.r3(a06Var.getWindow(), z2);
+        vj9Var.y(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
+    }
+
+    public final void c(BitmapDrawable bitmapDrawable) {
+        cn.g3(new ef5(this, bitmapDrawable, (byte) 20));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz5.d():void");
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            a06 a06Var = this.d;
-            if (a06Var.P1 != 0 && motionEvent.getY() < a06Var.P1) {
-                a06Var.dismiss();
-                return true;
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
+            }
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d.E0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        a06 a06Var = this.d;
-        a06Var.Q1 = true;
-        int i3 = a06Var.s0;
-        setPadding(i3, bm.m, i3, 0);
-        a06Var.Q1 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-        this.b = true;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.I && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.d.Q1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

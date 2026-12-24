@@ -1,12 +1,52 @@
 package defpackage;
-public final class x94 {
-    public final y4c a;
-    public final int b;
-    public final long c;
 
-    public x94(y4c y4cVar, int i, long j) {
-        this.a = y4cVar;
-        this.b = i;
-        this.c = j;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class x94 implements ListIterator {
+    public static final x94 a = new Object();
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int nextIndex() {
+        return 0;
+    }
+
+    @Override
+    public final Object previous() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int previousIndex() {
+        return -1;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

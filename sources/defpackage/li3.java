@@ -1,38 +1,14 @@
 package defpackage;
+public final class li3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class li3 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final Object b;
-
-    public li3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ni3 ni3Var = (ni3) obj;
-                Dialog dialog = ni3Var.w0;
-                if (dialog != null) {
-                    ni3Var.onDismiss(dialog);
-                    return;
-                }
-                return;
-            default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new a58(this, (byte) 25)).setDuration(150L).start();
-                    return;
-                }
-                return;
-        }
+    public li3(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

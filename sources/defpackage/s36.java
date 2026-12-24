@@ -1,24 +1,16 @@
 package defpackage;
+public final class s36 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import java.util.Map;
-public final class s36 implements m08 {
-    public final byte a;
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                n08 n08Var = (n08) obj2;
-                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                n08 n08Var2 = (n08) obj2;
-                n08Var2.a(s79.f, entry.getKey());
-                n08Var2.a(s79.g, entry.getValue());
-                return;
-            default:
-                n08 n08Var3 = (n08) obj2;
-                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-        }
+    public s36(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

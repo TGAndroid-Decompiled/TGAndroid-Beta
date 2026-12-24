@@ -1,37 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class xm {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class xm extends CharacterStyle {
+    public final boolean a;
+    public final int b;
+    public final h8c c;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((wm) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public xm(boolean z, int i, h8c h8cVar) {
+        this.a = z;
+        this.b = i;
+        this.c = h8cVar;
     }
 
-    public final void b(int i) {
-        wm wmVar = (wm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        zm zmVar = (zm) hashMap.get(wmVar.c);
-        if (zmVar != null) {
-            ArrayList arrayList = zmVar.b;
-            arrayList.remove(wmVar);
-            if (arrayList.isEmpty()) {
-                hashMap.remove(wmVar.c);
-                this.c.remove(zmVar);
-            }
-            qm qmVar = wmVar.f;
-            if (qmVar != null) {
-                qmVar.n(wmVar);
-                return;
-            }
-            return;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(cn.o());
         }
-        nm4.j("!!!");
+        textPaint.setColor(l8c.u0(this.b, this.c));
     }
 }

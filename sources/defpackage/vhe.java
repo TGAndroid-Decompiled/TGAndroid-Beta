@@ -1,19 +1,17 @@
 package defpackage;
+public final class vhe implements y68 {
+    public static final vhe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vhe extends c4 {
-    public static final Parcelable.Creator<vhe> CREATOR = new uhe((byte) 8);
-    public final String a;
-
-    public vhe(String str) {
-        this.a = str;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.l(parcel, 2, this.a);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

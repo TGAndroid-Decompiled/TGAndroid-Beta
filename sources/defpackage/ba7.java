@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.Display;
+import android.media.MediaRouter;
 public abstract class ba7 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
+    public static MediaRouter.VolumeCallback a(z97 z97Var) {
+        return new aa7(z97Var);
     }
 }

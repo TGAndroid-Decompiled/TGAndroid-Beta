@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class vo9 extends k65 {
+public interface vo9 {
+    float getX();
+
+    float getY();
 }

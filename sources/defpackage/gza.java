@@ -1,97 +1,49 @@
 package defpackage;
 
-import java.util.Map;
-public final class gza implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final fza c;
+import android.content.Context;
+import android.graphics.Rect;
+public final class gza extends xc9 {
+    public final a2b y;
 
-    public gza(fza fzaVar, Comparable comparable, Object obj) {
-        this.c = fzaVar;
-        this.a = comparable;
-        this.b = obj;
+    public gza(a2b a2bVar, Context context, ipb ipbVar, fza fzaVar, h8c h8cVar) {
+        super(context, ipbVar, fzaVar, h8cVar);
+        this.y = a2bVar;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((gza) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
+    public final void c() {
+        kza kzaVar;
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        a2b a2bVar = this.y;
+        w0b[] w0bVarArr = a2bVar.b0;
+        if (w0bVarArr != null) {
+            for (w0b w0bVar : w0bVarArr) {
+                if (w0bVar != null && (kzaVar = w0bVar.h) != null) {
+                    int paddingTop = kzaVar.getPaddingTop();
+                    kza kzaVar2 = w0bVar.h;
+                    int paddingLeft = kzaVar2.getPaddingLeft();
+                    int U = a2bVar.U(w0bVar.y);
+                    int paddingRight = w0bVar.h.getPaddingRight();
+                    kza kzaVar3 = w0bVar.h;
+                    int T = a2bVar.T(a2bVar.y0());
+                    kzaVar3.l3 = T;
+                    kzaVar2.setPadding(paddingLeft, U, paddingRight, T);
+                    int paddingTop2 = paddingTop - w0bVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        cn.K(w0bVar.h, new kya(w0bVar, paddingTop2, (byte) 2));
                     }
-                } else {
-                    equals = comparable.equals(key);
                 }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
+                if (w0bVar != null && w0bVar.n != null) {
+                    a2bVar.N1(w0bVar);
                 }
             }
-            return false;
         }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
+        jq3 jq3Var = a2bVar.G0;
+        if (jq3Var != null) {
+            jq3Var.setTranslationY(a2bVar.B1);
         }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
     }
 }

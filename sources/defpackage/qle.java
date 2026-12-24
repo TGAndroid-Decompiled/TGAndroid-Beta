@@ -1,17 +1,20 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class qle implements cp9 {
-    public final Status a;
-    public final int b;
-
-    public qle(Status status, int i) {
-        this.a = status;
-        this.b = i;
-    }
-
-    @Override
-    public final Status a() {
-        return this.a;
+import android.net.Uri;
+public abstract class qle {
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
+            }
+            return buildUpon.build();
+        }
+        return uri;
     }
 }

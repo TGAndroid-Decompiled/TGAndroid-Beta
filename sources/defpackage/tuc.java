@@ -1,37 +1,20 @@
 package defpackage;
 
-import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
-public final class tuc implements View.OnApplyWindowInsetsListener {
-    public bhd a = null;
-    public final View b;
-    public final l18 c;
+import java.io.Serializable;
+public final class tuc implements iyc, jyc {
+    public final uuc a;
 
-    public tuc(View view, l18 l18Var) {
-        this.b = view;
-        this.c = l18Var;
+    @Override
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(htcVar, view));
     }
 
     @Override
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        bhd h = bhd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        l18 l18Var = this.c;
-        if (i < 30) {
-            uuc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return l18Var.N1(view, h).g();
-            }
-        }
-        this.a = h;
-        bhd N1 = l18Var.N1(view, h);
-        if (i >= 30) {
-            return N1.g();
-        }
-        WeakHashMap weakHashMap = cvc.a;
-        suc.c(view);
-        return N1.g();
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.i0((htc) obj, (View) obj2);
     }
 }

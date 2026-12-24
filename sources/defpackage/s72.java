@@ -1,27 +1,74 @@
 package defpackage;
-public final class s72 implements cqc {
-    public final byte a;
-    public final q82 b;
-    public final int c;
 
-    public s72(q82 q82Var, int i, byte b) {
-        this.a = b;
-        this.b = q82Var;
-        this.c = i;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+public final class s72 implements TextWatcher {
+    public final byte a = 0;
+    public boolean b;
+    public final TextView c;
+
+    public s72(r72 r72Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(r72Var.getText());
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        int i = this.c;
-        q82 q82Var = this.b;
+        int i = 2131754479;
+        TextView textView = this.c;
         switch (b) {
             case 0:
-                q82Var.w0(i, (mr8) obj);
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    if (isEmpty) {
+                        i = 2131745882;
+                    }
+                    textView.setText(xo6.M0(i, null));
+                    return;
+                }
                 return;
             default:
-                q82Var.w0(i, new rr8((String) obj));
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    if (isEmpty2) {
+                        i = 2131745882;
+                    }
+                    textView.setText(xo6.M0(i, null));
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public s72(r72 r72Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(r72Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

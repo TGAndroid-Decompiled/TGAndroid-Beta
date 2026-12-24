@@ -16,7 +16,7 @@ public class TLMethod_messages_getSearchCounters extends TLMethod<Vector<TLRPC.T
 
     @Override
     public Vector<TLRPC.TL_messages_searchCounter> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new stb((byte) 0));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 5));
     }
 
     @Override

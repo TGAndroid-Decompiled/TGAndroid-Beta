@@ -11,7 +11,7 @@ public class TLMethod_users_getUsers extends TLMethod<Vector<TLRPC.User>> {
 
     @Override
     public Vector<TLRPC.User> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new stb((byte) 16));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 21));
     }
 
     @Override

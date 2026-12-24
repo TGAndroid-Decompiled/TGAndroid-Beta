@@ -1,39 +1,24 @@
 package defpackage;
+public enum awf implements kae {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-public final class awf extends c4 {
-    public static final Parcelable.Creator<awf> CREATOR = new fjf((byte) 25);
-    public final ArrayList a;
-
-    public awf(ArrayList arrayList) {
-        saf.h(arrayList);
-        this.a = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof awf) {
-            ArrayList arrayList = ((awf) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+    awf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.p(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public final int zza() {
+        return this.a;
     }
 }

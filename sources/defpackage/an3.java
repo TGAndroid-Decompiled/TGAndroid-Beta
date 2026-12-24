@@ -1,91 +1,55 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_searchGlobal;
-public final class an3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class an3 extends oa {
     public final boolean d;
-    public final Object e;
-    public final Object f;
+    public final vo3 e;
 
-    public an3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, b82 b82Var) {
-        this.a = (byte) 8;
-        this.b = i;
-        this.f = str;
+    public an3(vo3 vo3Var, boolean z) {
+        this.e = vo3Var;
         this.d = z;
-        this.c = wallPaper;
-        this.e = b82Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.an3.run():void");
+    public final boolean D(vp9 vp9Var) {
+        return false;
     }
 
-    public an3(z57 z57Var, a67 a67Var, int i, y57 y57Var, boolean z) {
-        this.a = (byte) 2;
-        this.f = z57Var;
-        this.c = a67Var;
-        this.b = i;
-        this.e = y57Var;
-        this.d = z;
+    @Override
+    public final int b() {
+        ArrayList arrayList;
+        boolean z = this.d;
+        vo3 vo3Var = this.e;
+        if (z) {
+            arrayList = vo3Var.H;
+        } else {
+            arrayList = vo3Var.y;
+        }
+        return arrayList.size();
     }
 
-    public an3(pk7 pk7Var, TLRPC.Chat chat, boolean z, int i, wn1 wn1Var) {
-        this.a = (byte) 3;
-        this.f = pk7Var;
-        this.c = chat;
-        this.d = z;
-        this.b = i;
-        this.e = wn1Var;
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        dn3 dn3Var = (dn3) vp9Var.a;
+        dn3Var.b = i;
+        boolean z = this.d;
+        vo3 vo3Var = this.e;
+        if (z) {
+            dn3Var.setDialogId(((bn3) vo3Var.H.get(i)).c);
+        } else {
+            dn3Var.setDialogId(((bn3) vo3Var.y.get(i)).c);
+        }
     }
 
-    public an3(v78 v78Var, rb8 rb8Var, int i, boolean z, uw5 uw5Var) {
-        this.a = (byte) 4;
-        this.f = v78Var;
-        this.c = rb8Var;
-        this.b = i;
-        this.d = z;
-        this.e = uw5Var;
-    }
-
-    public an3(pia piaVar, TLObject tLObject, bia biaVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = piaVar;
-        this.e = tLObject;
-        this.c = biaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public an3(r8b r8bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
-        this.a = (byte) 6;
-        this.f = r8bVar;
-        this.c = iArr;
-        this.e = tLObject;
-        this.b = i;
-        this.d = z;
-    }
-
-    public an3(jmc jmcVar, int i, TLMethod_messages_searchGlobal tLMethod_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.f = jmcVar;
-        this.b = i;
-        this.c = tLMethod_messages_searchGlobal;
-        this.d = z;
-        this.e = tLObject;
-    }
-
-    public an3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 7;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        dn3 dn3Var = new dn3(this.e, viewGroup.getContext());
+        boolean z = this.d;
+        dn3Var.R = z;
+        if (z) {
+            dn3Var.d(1.0f, 1.0f, 0.0f, false);
+        }
+        return new vp9(dn3Var);
     }
 }

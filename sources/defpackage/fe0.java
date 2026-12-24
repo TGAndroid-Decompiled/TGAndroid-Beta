@@ -1,44 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class fe0 extends j26 {
-    public static final long n = cy.a.objectFieldOffset(fe0.class.getDeclaredField("_disposer$volatile"));
-    private volatile Object _disposer$volatile;
-    public final gc1 e;
-    public hs3 f;
-    public final he0 h;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class fe0 extends View {
+    public de0 a;
+    public final io b;
+    public boolean c;
+    public boolean d;
+    public final jd5 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final ie0 x;
 
-    public fe0(he0 he0Var, gc1 gc1Var) {
-        this.h = he0Var;
-        this.e = gc1Var;
+    public fe0(ie0 ie0Var, Context context) {
+        super(context);
+        this.x = ie0Var;
+        io ioVar = new io(400L, cn.H);
+        this.b = ioVar;
+        this.e = new jd5();
+        ioVar.a = this;
     }
 
     @Override
-    public final void l(Throwable th) {
-        gc1 gc1Var = this.e;
-        if (th != null) {
-            kf3 E = gc1Var.E(new hs2(th, false), null);
-            if (E != null) {
-                gc1Var.e(E);
-                ge0 ge0Var = (ge0) cy.a.getObjectVolatile(this, n);
-                if (ge0Var != null) {
-                    ge0Var.b();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = he0.b;
-        he0 he0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(he0Var) == 0) {
-            kg3[] kg3VarArr = he0Var.a;
-            ArrayList arrayList = new ArrayList(kg3VarArr.length);
-            for (kg3 kg3Var : kg3VarArr) {
-                arrayList.add(kg3Var.getCompleted());
-            }
-            gc1Var.resumeWith(arrayList);
-        }
+    public final void onDraw(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe0.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.S, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
     }
 }

@@ -1,26 +1,40 @@
 package defpackage;
 
 import android.content.DialogInterface;
-import android.widget.EditText;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 public final class rf implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final EditText b;
+    public final Runnable b;
 
-    public rf(EditText editText, byte b) {
+    public rf(Runnable runnable, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = runnable;
     }
 
     @Override
     public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        EditText editText = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                bm.x1(editText);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                runnable.run();
                 return;
             default:
-                bm.x1(editText);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
     }

@@ -1,20 +1,128 @@
 package defpackage;
-public final class ta3 extends oz2 {
-    public eb3 a;
-    public or7 b;
-    public Object c;
-    public final eb3 d;
-    public int e;
+public final class ta3 extends va3 {
+    public static final ta3 c = new ta3("", (byte) 0);
+    public static final ta3 d = new ta3("", (byte) 1);
+    public final byte b;
 
-    public ta3(eb3 eb3Var, oz2 oz2Var) {
-        super(oz2Var);
-        this.d = eb3Var;
+    public ta3(Comparable comparable, byte b) {
+        super(comparable);
+        this.b = b;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+    public final int a(va3 va3Var) {
+        switch (this.b) {
+            case 0:
+                if (va3Var == this) {
+                    return 0;
+                }
+                return 1;
+            case 1:
+                if (va3Var == this) {
+                    return 0;
+                }
+                return -1;
+            default:
+                return super.compareTo(va3Var);
+        }
+    }
+
+    @Override
+    public final void b(StringBuilder sb) {
+        switch (this.b) {
+            case 0:
+                throw new AssertionError();
+            case 1:
+                sb.append("(-∞");
+                return;
+            default:
+                sb.append('[');
+                sb.append(this.a);
+                return;
+        }
+    }
+
+    @Override
+    public final void c(StringBuilder sb) {
+        switch (this.b) {
+            case 0:
+                sb.append("+∞)");
+                return;
+            case 1:
+                throw new AssertionError();
+            default:
+                sb.append(this.a);
+                sb.append(')');
+                return;
+        }
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        switch (this.b) {
+            case 0:
+                if (((va3) obj) == this) {
+                    return 0;
+                }
+                return 1;
+            case 1:
+                if (((va3) obj) == this) {
+                    return 0;
+                }
+                return -1;
+            default:
+                return super.compareTo(obj);
+        }
+    }
+
+    @Override
+    public final Comparable d() {
+        switch (this.b) {
+            case 0:
+                throw new IllegalStateException("range unbounded on this side");
+            case 1:
+                throw new IllegalStateException("range unbounded on this side");
+            default:
+                return super.d();
+        }
+    }
+
+    @Override
+    public final boolean e(Comparable comparable) {
+        switch (this.b) {
+            case 0:
+                return false;
+            case 1:
+                return true;
+            default:
+                int i = gk9.c;
+                if (this.a.compareTo(comparable) > 0) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final int hashCode() {
+        switch (this.b) {
+            case 0:
+                return System.identityHashCode(this);
+            case 1:
+                return System.identityHashCode(this);
+            default:
+                return this.a.hashCode();
+        }
+    }
+
+    public final String toString() {
+        switch (this.b) {
+            case 0:
+                return "+∞";
+            case 1:
+                return "-∞";
+            default:
+                return "\\" + this.a + "/";
+        }
     }
 }

@@ -1,109 +1,228 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getPassword;
-import org.telegram.ui.ActionBar.e;
-public final class wa8 implements RequestDelegate {
-    public final byte a;
-    public final za8 b;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+public final class wa8 extends uw2 {
+    public final byte d;
 
-    public wa8(za8 za8Var, byte b) {
-        this.a = b;
-        this.b = za8Var;
+    public wa8(di6 di6Var, byte b) {
+        this.d = b;
+        this.a = Integer.MIN_VALUE;
+        this.c = new Rect();
+        this.b = di6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final za8 za8Var = this.b;
-        switch (b) {
+    public final int a(View view) {
+        int x;
+        int i;
+        switch (this.d) {
             case 0:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                za8 za8Var2 = za8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                                    i = ((e) za8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new wa8(za8Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.b(new w38(za8Var2, za8Var2.b, za8Var2.d, (byte) 3));
-                                return;
-                            default:
-                                za8 za8Var3 = za8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                jb8 jb8Var = za8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TLMethod_account_getPassword tLMethod_account_getPassword2 = new TLMethod_account_getPassword();
-                                    i2 = ((e) jb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_getPassword2, new wa8(za8Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (jb8Var.E == null) {
-                                    jb8Var.E = new TL_account.authorizationForm();
-                                }
-                                za8Var3.a();
-                                return;
-                        }
+                x = gp9.x(view);
+                i = ((ViewGroup.MarginLayoutParams) ((hp9) view.getLayoutParams())).rightMargin;
+                break;
+            default:
+                x = gp9.v(view);
+                i = ((ViewGroup.MarginLayoutParams) ((hp9) view.getLayoutParams())).bottomMargin;
+                break;
+        }
+        return x + i;
+    }
+
+    @Override
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                hp9 hp9Var = (hp9) view.getLayoutParams();
+                Rect rect = ((hp9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) hp9Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) hp9Var).rightMargin;
+                break;
+            default:
+                hp9 hp9Var2 = (hp9) view.getLayoutParams();
+                Rect rect2 = ((hp9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) hp9Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) hp9Var2).bottomMargin;
+                break;
+        }
+        return measuredWidth + i;
+    }
+
+    @Override
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                hp9 hp9Var = (hp9) view.getLayoutParams();
+                Rect rect = ((hp9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) hp9Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) hp9Var).bottomMargin;
+                break;
+            default:
+                hp9 hp9Var2 = (hp9) view.getLayoutParams();
+                Rect rect2 = ((hp9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) hp9Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) hp9Var2).rightMargin;
+                break;
+        }
+        return measuredHeight + i;
+    }
+
+    @Override
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                w = gp9.w(view);
+                i = ((ViewGroup.MarginLayoutParams) ((hp9) view.getLayoutParams())).leftMargin;
+                break;
+            default:
+                w = gp9.y(view);
+                i = ((ViewGroup.MarginLayoutParams) ((hp9) view.getLayoutParams())).topMargin;
+                break;
+        }
+        return w - i;
+    }
+
+    @Override
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((di6) this.b).m;
+            default:
+                return ((di6) this.b).n;
+        }
+    }
+
+    @Override
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                di6 di6Var = (di6) this.b;
+                i = di6Var.m;
+                D = di6Var.D();
+                break;
+            default:
+                di6 di6Var2 = (di6) this.b;
+                i = di6Var2.n;
+                D = di6Var2.B();
+                break;
+        }
+        return i - D;
+    }
+
+    @Override
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((di6) this.b).D();
+            default:
+                return ((di6) this.b).B();
+        }
+    }
+
+    @Override
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((di6) this.b).k;
+            default:
+                return ((di6) this.b).l;
+        }
+    }
+
+    @Override
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((di6) this.b).l;
+            default:
+                return ((di6) this.b).k;
+        }
+    }
+
+    @Override
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((di6) this.b).C();
+            default:
+                return ((di6) this.b).I();
+        }
+    }
+
+    @Override
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                di6 di6Var = (di6) this.b;
+                return (di6Var.m - di6Var.C()) - di6Var.D();
+            default:
+                return ((di6) this.b).J();
+        }
+    }
+
+    @Override
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((di6) this.b).K(view, rect);
+                return rect.right;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((di6) this.b).K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((di6) this.b).K(view, rect);
+                return rect.left;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((di6) this.b).K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((di6) this.b).b;
+                if (recyclerView != null) {
+                    int O = recyclerView.e.O();
+                    while (i2 < O) {
+                        recyclerView.e.N(i2).offsetLeftAndRight(i);
+                        i2++;
                     }
-                });
-                return;
-            case 1:
-                bm.g3(new xa8(za8Var, tLObject, tL_error));
-                return;
-            case 2:
-                bm.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                za8 za8Var2 = za8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                                    i = ((e) za8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new wa8(za8Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.b(new w38(za8Var2, za8Var2.b, za8Var2.d, (byte) 3));
-                                return;
-                            default:
-                                za8 za8Var3 = za8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                jb8 jb8Var = za8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TLMethod_account_getPassword tLMethod_account_getPassword2 = new TLMethod_account_getPassword();
-                                    i2 = ((e) jb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_getPassword2, new wa8(za8Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (jb8Var.E == null) {
-                                    jb8Var.E = new TL_account.authorizationForm();
-                                }
-                                za8Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 3:
-                bm.g3(new xa8(za8Var, tL_error, tLObject, (byte) 1));
+                    return;
+                }
                 return;
             default:
-                bm.g3(new xa8(za8Var, tL_error, tLObject, (byte) 2));
+                RecyclerView recyclerView2 = ((di6) this.b).b;
+                if (recyclerView2 != null) {
+                    int O2 = recyclerView2.e.O();
+                    while (i2 < O2) {
+                        recyclerView2.e.N(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    return;
+                }
                 return;
         }
     }

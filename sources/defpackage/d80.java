@@ -1,10 +1,13 @@
 package defpackage;
+public final class d80 implements y68 {
+    public static final d80 a = new Object();
+    public static final jj4 b = jj4.c("privacyContext");
+    public static final jj4 c = jj4.c("productIdOrigin");
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class d80 implements RequestDelegate {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj, Object obj2) {
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, ((ua0) ((uu2) obj)).a);
+        z68Var.a(c, tu2.a);
     }
 }

@@ -1,85 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public class j32 extends View implements h0c {
-    public final uxa a;
-    public final Paint b;
-    public float c;
-    public l1b d;
-    public final k0c e;
+import android.view.KeyEvent;
+public final class j32 implements hyc {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public j32(Context context, k0c k0cVar) {
-        super(context);
-        uxa uxaVar = new uxa(new i32((byte) 0), new i32((byte) 1));
-        uxaVar.c = 100.0f;
-        this.a = uxaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = k0cVar;
-        paint.setColor(p0c.u0(p0c.xi, k0cVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public j32(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            Paint paint = this.b;
-            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                a52 a52Var = (a52) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                a42 a42Var = a52Var.b2;
+                a42Var.setText(charSequence);
+                a42Var.A(charSequence.length(), charSequence.length());
+                a52Var.H0();
+                return;
+            case 1:
+                a52 a52Var2 = (a52) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                x32 x32Var = a52Var2.Q1;
+                x32Var.setText(charSequence2);
+                x32Var.A(charSequence2.length(), charSequence2.length());
+                a52Var2.H0();
+                return;
+            default:
+                xe1 xe1Var = (xe1) callback;
+                Integer num5 = (Integer) obj2;
+                Integer num6 = (Integer) obj3;
+                Boolean bool3 = (Boolean) obj4;
+                ne1 ne1Var = xe1Var.f;
+                ne1Var.setText((CharSequence) obj);
+                ne1Var.l();
+                ne1Var.m(true);
+                le1 le1Var = xe1Var.g0;
+                cn.r(le1Var);
+                le1Var.run();
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        l1b l1bVar = new l1b(this, this.a);
-        m1b m1bVar = new m1b();
-        m1bVar.b(400.0f);
-        m1bVar.a(1.0f);
-        l1bVar.m = m1bVar;
-        this.d = l1bVar;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        l1b l1bVar = this.d;
-        if (l1bVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        l1bVar.m.i = f * 100.0f;
-        l1bVar.h();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(p0c.u0(p0c.xi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

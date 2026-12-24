@@ -1,70 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class um3 extends wxb {
-    public long E;
-    public int F;
-    public int G;
-    public final ym3 H;
-    public boolean x;
-    public float y;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+public final class um3 implements Runnable {
+    public final byte a;
+    public final vo3 b;
 
-    public um3(ym3 ym3Var, Context context) {
-        super(context);
-        this.H = ym3Var;
+    public um3(vo3 vo3Var, byte b) {
+        this.a = b;
+        this.b = vo3Var;
     }
 
     @Override
-    public final void a() {
-        ym3 ym3Var = this.H;
-        Drawable drawable = ym3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = ym3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
-    }
-
-    @Override
-    public final void b() {
-        ym3 ym3Var = this.H;
-        Drawable drawable = ym3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * bm.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            ym3Var.P.setBounds(i + M, bm.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + bm.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (!z) {
-                float f2 = (((float) j) / 664.0f) + f;
-                this.y = f2;
-                if (f2 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        vo3 vo3Var = this.b;
+        switch (b) {
+            case 0:
+                gq3 gq3Var = vo3Var.S0;
+                if (gq3Var.P && gq3Var.C3().H()) {
+                    gq3Var.I0.h();
+                    return;
+                } else {
+                    gq3Var.Z4(true, true);
+                    return;
                 }
-            } else {
-                float f3 = f - (((float) j) / 664.0f);
-                this.y = f3;
-                if (f3 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            }
-            getTextView().invalidate();
+            case 1:
+                vo3Var.S0.I0.j(0L);
+                return;
+            case 2:
+                Bundle bundle = new Bundle();
+                gq3 gq3Var2 = vo3Var.S0;
+                i = ((e) gq3Var2).currentAccount;
+                bundle.putLong("dialog_id", hwc.h(i).e());
+                bundle.putInt("type", 1);
+                bundle.putInt("start_from", 9);
+                gq3Var2.presentFragment(new f07(bundle, null));
+                return;
+            default:
+                Bundle bundle2 = new Bundle();
+                gq3 gq3Var3 = vo3Var.S0;
+                i2 = ((e) gq3Var3).currentAccount;
+                bundle2.putLong("dialog_id", hwc.h(i2).e());
+                bundle2.putInt("type", 1);
+                gq3Var3.presentFragment(new f07(bundle2, null));
+                return;
         }
     }
 }

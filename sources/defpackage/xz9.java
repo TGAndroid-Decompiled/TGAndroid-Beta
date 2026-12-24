@@ -1,11 +1,8 @@
 package defpackage;
-public enum xz9 {
-    FPS_30(30),
-    FPS_60(60);
-    
-    public final byte a;
+public final class xz9 implements q0a {
+    public final b0a a;
 
-    xz9(int i) {
-        this.a = i;
+    public xz9(b0a b0aVar) {
+        this.a = b0aVar;
     }
 }

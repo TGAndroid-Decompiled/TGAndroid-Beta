@@ -1,28 +1,32 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class lgf implements Callable {
-    public final byte a;
-    public final pua b;
-
-    public lgf(pua puaVar, byte b) {
-        this.a = b;
-        this.b = puaVar;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
+public abstract class lgf {
+    public static boolean a(lf6 lf6Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(lf6Var.a(context));
+        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && lf6Var == lf6.DEFAULT)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public static void b(lf6 lf6Var) {
+        lf6[] values;
+        int i;
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        for (lf6 lf6Var2 : lf6.values()) {
+            ComponentName a = lf6Var2.a(context);
+            if (lf6Var2 == lf6Var) {
+                i = 1;
+            } else {
+                i = 2;
+            }
+            packageManager.setComponentEnabledSetting(a, i, 1);
         }
     }
 }

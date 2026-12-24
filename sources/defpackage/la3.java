@@ -1,65 +1,57 @@
 package defpackage;
 
-import android.util.Log;
-public final class la3 extends lsb implements ow4 {
-    public final byte a;
-    public Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class la3 extends View implements e8c {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
 
-    public la3(pka pkaVar, nz2 nz2Var) {
-        super(2, nz2Var);
-        this.a = (byte) 2;
-        this.b = pkaVar;
+    public la3(Context context, String str, String str2) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(cn.M(24.0f));
+        textPaint2.setTextSize(cn.M(14.0f));
+        textPaint.setColor(l8c.v0(null, l8c.A6, false));
+        textPaint2.setColor(l8c.v0(null, l8c.B6, false));
     }
 
     @Override
-    public final nz2 create(Object obj, nz2 nz2Var) {
-        switch (this.a) {
-            case 0:
-                la3 la3Var = new la3(2, nz2Var, (byte) 0);
-                la3Var.b = obj;
-                return la3Var;
-            case 1:
-                la3 la3Var2 = new la3(2, nz2Var, (byte) 1);
-                la3Var2.b = obj;
-                return la3Var2;
-            default:
-                return new la3((pka) this.b, nz2Var);
-        }
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        emc emcVar = emc.a;
-        switch (b) {
-            case 0:
-                return ((la3) create((acb) obj, (nz2) obj2)).invokeSuspend(emcVar);
-            case 1:
-                ((la3) create((String) obj, (nz2) obj2)).invokeSuspend(emcVar);
-                return emcVar;
-            default:
-                return ((la3) create((pka) obj, (nz2) obj2)).invokeSuspend(emcVar);
-        }
+    public final void updateColors() {
+        this.a.setColor(l8c.v0(null, l8c.A6, false));
+        this.b.setColor(l8c.v0(null, l8c.B6, false));
+        invalidate();
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
-            case 0:
-                jcf.b(obj);
-                return Boolean.valueOf(!(((acb) this.b) instanceof pl4));
-            case 1:
-                jcf.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return emc.a;
-            default:
-                jcf.b(obj);
-                return (pka) this.b;
-        }
-    }
-
-    public la3(int i, nz2 nz2Var, byte b) {
-        super(i, nz2Var);
-        this.a = b;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

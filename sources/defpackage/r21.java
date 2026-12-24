@@ -1,38 +1,19 @@
 package defpackage;
+public final class r21 {
+    public final s21 a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public k21 e;
+    public k21 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.widget.FrameLayout;
-public final class r21 extends FrameLayout {
-    public final b41 E;
-    public final f31 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final FrameLayout y;
-
-    public r21(b41 b41Var, f31 f31Var, FrameLayout frameLayout) {
-        super(f31Var.getContext());
-        this.E = b41Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = f31Var;
-        GestureDetector gestureDetector = new GestureDetector(f31Var.getContext(), new q31(this, f31Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(f31Var);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r21.onTouchEvent(android.view.MotionEvent):boolean");
+    public r21(s21 s21Var, String str, int i, int i2) {
+        this.a = s21Var;
+        this.b = str;
+        this.c = i;
+        this.d = i2;
     }
 }

@@ -1,22 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class ya7 extends bn {
-    public final ab7 a;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ya7 implements Parcelable {
+    public static final Parcelable.Creator<ya7> CREATOR = new wa7((byte) 0);
+    public final a67 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public ya7(ab7 ab7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = ab7Var;
+    public ya7(a67 a67Var, long j) {
+        if (j != -1) {
+            this.a = a67Var;
+            this.b = j;
+            this.c = null;
+            return;
+        }
+        wo6.j("Id cannot be QueueItem.UNKNOWN_ID");
+        throw null;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        ab7 ab7Var = this.a;
-        int i6 = ab7Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        ab7Var.c.set((int) f, vu8.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return yz6.p(sb, this.b, " }");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public ya7(Parcel parcel) {
+        this.a = a67.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

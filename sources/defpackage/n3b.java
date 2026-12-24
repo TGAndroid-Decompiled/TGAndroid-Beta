@@ -1,35 +1,22 @@
 package defpackage;
+public final class n3b {
+    public static final n3b a;
+    public static final n3b b;
+    public static final n3b[] c;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class n3b implements Runnable {
-    public final byte a;
-    public final s8b b;
-    public final TL_stars.TL_starGiftUnique c;
-
-    public n3b(s8b s8bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = s8bVar;
-        this.c = tL_starGiftUnique;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("RECORDING", 1);
+        b = r1;
+        c = new n3b[]{r0, r1};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        s8b s8bVar = this.b;
-        switch (b) {
-            case 0:
-                if (s8bVar instanceof wn9) {
-                    ((wn9) s8bVar).s(tL_starGiftUnique);
-                    return;
-                }
-                return;
-            default:
-                if (s8bVar instanceof wn9) {
-                    ((wn9) s8bVar).s(tL_starGiftUnique);
-                    return;
-                }
-                return;
-        }
+    public static n3b valueOf(String str) {
+        return (n3b) Enum.valueOf(n3b.class, str);
+    }
+
+    public static n3b[] values() {
+        return (n3b[]) c.clone();
     }
 }

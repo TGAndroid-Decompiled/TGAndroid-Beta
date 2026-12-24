@@ -1,54 +1,251 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tlgen.TLMethod_payments_getConnectedStarRefBots;
-public final class mu0 {
-    public final int a;
-    public final long b;
-    public int c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
-    public long f;
-    public boolean g;
-    public boolean h;
-    public int i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class mu0 extends View {
+    public final io0 a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final RectF d;
+    public final RectF e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public float n;
+    public float r;
+    public float s;
+    public final nu0 w;
 
-    public mu0(int i, long j) {
-        this.g = false;
-        this.h = false;
-        this.a = i;
-        this.b = j;
-        if (System.currentTimeMillis() - this.f > 900000) {
-            this.c = 0;
-            this.h = false;
-            this.d = false;
-            if (this.i != 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
-                this.i = 0;
-            }
-            this.g = false;
-            a();
+    public mu0(nu0 nu0Var, Context context, zi0 zi0Var) {
+        super(context);
+        this.w = nu0Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        this.d = new RectF();
+        this.e = new RectF();
+        this.s = 1.0f;
+        io0 c = zi0Var.c.c(this, null, false);
+        this.a = c;
+        c.s(cn.M(23.0f));
+        textPaint.setTypeface(cn.o());
+        textPaint.setTextSize(cn.M(16.0f));
+        textPaint2.setTextSize(cn.M(13.0f));
+        setOnClickListener(new j1(this, (byte) 23));
+    }
+
+    public static void a(Canvas canvas, View view, RectF rectF, float f, float f2, float f3) {
+        if (view != null && !rectF.isEmpty() && f2 > 0.0f) {
+            canvas.saveLayerAlpha((rectF.left + f) - rectF.width(), (rectF.top + 0.0f) - rectF.height(), rectF.width() + rectF.right + f, rectF.height() + rectF.bottom + 0.0f, (int) (f2 * 255.0f));
+            canvas.translate(rectF.left + f, rectF.top + 0.0f);
+            canvas.scale(f3, f3, rectF.width() / 2.0f, rectF.height() / 2.0f);
+            view.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public final void a() {
-        if (!this.g && !this.h && !this.d) {
-            this.f = System.currentTimeMillis();
-            this.g = true;
-            TLMethod_payments_getConnectedStarRefBots tLMethod_payments_getConnectedStarRefBots = new TLMethod_payments_getConnectedStarRefBots();
-            int i = this.a;
-            tLMethod_payments_getConnectedStarRefBots.peer = pk7.u1(i).l1(this.b);
-            tLMethod_payments_getConnectedStarRefBots.limit = 20;
-            ArrayList arrayList = this.e;
-            if (!arrayList.isEmpty()) {
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) o40.h(1, arrayList);
-                tLMethod_payments_getConnectedStarRefBots.flags |= 4;
-                tLMethod_payments_getConnectedStarRefBots.offset_date = connectedbotstarref.date;
-                tLMethod_payments_getConnectedStarRefBots.offset_link = connectedbotstarref.url;
+    public final void b() {
+        v4b v4bVar;
+        v4b v4bVar2;
+        v4b v4bVar3;
+        nu0 nu0Var = this.w;
+        v4bVar = ((e) nu0Var).simpleActionBar;
+        View backButton = v4bVar.getBackButton();
+        if (backButton != null && this.f != null) {
+            v4bVar2 = ((e) nu0Var).simpleActionBar;
+            if (v4bVar2.getHeight() != 0) {
+                v4bVar3 = ((e) nu0Var).simpleActionBar;
+                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + v4bVar3.getTop();
+                float max = (Math.max(this.n, this.r) + cn.M(36.0f)) / 2.0f;
+                float height2 = backButton.getHeight() / 2.0f;
+                float f = height + height2;
+                this.d.set((getWidth() / 2.0f) - max, height - height2, (getWidth() / 2.0f) + max, f);
+                invalidate();
             }
-            this.i = ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getConnectedStarRefBots, new tf(this, (byte) 6));
         }
+    }
+
+    public final void c() {
+        String r;
+        String p;
+        String i;
+        nu0 nu0Var = this.w;
+        TLRPC.User a2 = nu0Var.getMessagesController().a2(Long.valueOf(nu0Var.a));
+        int themedColor = nu0Var.getThemedColor(l8c.A6);
+        TextPaint textPaint = this.b;
+        textPaint.setColor(themedColor);
+        int themedColor2 = nu0Var.getThemedColor(l8c.s6);
+        TextPaint textPaint2 = this.c;
+        textPaint2.setColor(themedColor2);
+        if (a2 == null) {
+            r = "";
+            p = null;
+        } else {
+            r = uwc.r(a2);
+            p = uwc.p(a2);
+        }
+        if (TextUtils.isEmpty(p)) {
+            i = xo6.M0(2131753111, null);
+        } else {
+            i = y50.i("@", p);
+        }
+        float d = y50.d(156.0f, getWidth(), cn.M(40.0f));
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
+        CharSequence ellipsize2 = TextUtils.ellipsize(i, textPaint2, d, truncateAt);
+        this.n = textPaint.measureText(ellipsize, 0, ellipsize.length());
+        this.r = textPaint2.measureText(ellipsize2, 0, ellipsize2.length());
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.f = new StaticLayout(ellipsize, textPaint, ((int) Math.ceil(this.n)) + 1, alignment, 1.0f, 0.0f, false);
+        this.h = new StaticLayout(ellipsize2, textPaint2, ((int) Math.ceil(this.r)) + 1, alignment, 1.0f, 0.0f, false);
+        b();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        TextPaint textPaint;
+        float f4;
+        RectF rectF;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2 = canvas;
+        if (this.f != null) {
+            RectF rectF2 = this.d;
+            if (!rectF2.isEmpty()) {
+                nu0 nu0Var = this.w;
+                fr frVar = nu0Var.s;
+                RectF rectF3 = this.e;
+                if (frVar != null) {
+                    if (nu0Var.w) {
+                        float f9 = nu0Var.x;
+                        float interpolation = m93.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
+                        RectF rectF4 = (RectF) frVar.a;
+                        rectF3.set(cn.V1(rectF4.left, rectF2.left, interpolation), cn.V1(rectF4.top, rectF2.top, interpolation), cn.V1(rectF4.right, rectF2.right, interpolation), cn.V1(rectF4.bottom, rectF2.bottom, interpolation));
+                        f = f9;
+                        f2 = interpolation;
+                    } else {
+                        return;
+                    }
+                } else {
+                    rectF3.set(rectF2);
+                    f = 1.0f;
+                    f2 = 1.0f;
+                }
+                int M = cn.M(6.0f);
+                io0 io0Var = this.a;
+                io0Var.s(rectF3.height() / 2.0f);
+                io0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
+                io0Var.draw(canvas2);
+                float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
+                float centerX = rectF3.centerX() - (this.n / 2.0f);
+                float centerX2 = rectF3.centerX() - (this.r / 2.0f);
+                canvas2.save();
+                canvas2.clipRect(rectF3);
+                TextPaint textPaint2 = this.c;
+                TextPaint textPaint3 = this.b;
+                if (frVar != null) {
+                    RectF rectF5 = (RectF) frVar.c;
+                    float min = 1.0f - Math.min(1.0f, 1.6f * f);
+                    float f10 = rectF3.left - ((RectF) frVar.a).left;
+                    if (min > 0.0f) {
+                        f3 = 2.0f;
+                        textPaint = textPaint3;
+                        rectF = rectF5;
+                        f4 = 0.0f;
+                        a(canvas, ((qt1) frVar.f).e, (RectF) frVar.b, f10, min, cn.V1(1.0f, 0.6f, 1.0f - min));
+                        a(canvas, ((qt1) frVar.f).getSubtitleTextView(), (RectF) frVar.d, f10, min, 1.0f);
+                    } else {
+                        textPaint = textPaint3;
+                        f4 = 0.0f;
+                        f3 = 2.0f;
+                        rectF = rectF5;
+                    }
+                    p5b titleTextView = ((qt1) frVar.f).getTitleTextView();
+                    float textSize = titleTextView.getTextPaint().getTextSize();
+                    if (textSize > f4) {
+                        f5 = textPaint.getTextSize() / textSize;
+                    } else {
+                        f5 = 1.0f;
+                    }
+                    float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
+                    float centerY2 = rectF.centerY();
+                    float height = (this.f.getHeight() / f3) + centerY;
+                    float V1 = cn.V1(textWidth, rectF3.centerX(), f2);
+                    float V12 = cn.V1(centerY2, height, f2);
+                    float f11 = 1.0f;
+                    float min2 = Math.min(1.0f, 2.4f * f);
+                    if (min2 < 1.0f) {
+                        f7 = V12;
+                        f8 = f;
+                        f6 = f5;
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
+                        float V13 = cn.V1(1.0f, f6, f2);
+                        canvas2.translate(V1, f7);
+                        canvas2.scale(V13, V13);
+                        canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
+                        titleTextView.draw(canvas2);
+                        canvas2.restore();
+                        f11 = 1.0f;
+                    } else {
+                        f6 = f5;
+                        f7 = V12;
+                        f8 = f;
+                        canvas2 = canvas;
+                    }
+                    this.s = cn.V1(f11 / f6, f11, f2);
+                    centerX = V1 - (this.n / f3);
+                    centerY = f7 - (this.f.getHeight() / f3);
+                    textPaint.setAlpha((int) (min2 * 255.0f));
+                    textPaint2.setAlpha((int) (Math.max(0.0f, (f8 - 0.25f) / 0.75f) * 255.0f));
+                } else {
+                    f3 = 2.0f;
+                    textPaint3.setAlpha(255);
+                    textPaint2.setAlpha(255);
+                }
+                canvas2.save();
+                canvas2.translate(centerX, centerY);
+                float f12 = this.s;
+                canvas2.scale(f12, f12, this.n / f3, this.f.getHeight() / f3);
+                this.f.draw(canvas2);
+                canvas2.restore();
+                this.s = 1.0f;
+                canvas2.save();
+                canvas2.translate(centerX2, centerY + this.f.getHeight());
+                this.h.draw(canvas2);
+                canvas2.restore();
+                canvas2.restore();
+            }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != i3) {
+            c();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.e.contains(motionEvent.getX(), motionEvent.getY()) && motionEvent.getAction() == 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,272 +1,198 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import android.util.Xml;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
-import org.xmlpull.v1.XmlPullParserException;
-public final class po9 {
-    public static po9 i;
-    public WeakHashMap a;
-    public nxa b;
-    public b0b c;
-    public final WeakHashMap d = new WeakHashMap(0);
-    public TypedValue e;
-    public boolean f;
-    public eq g;
-    public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
-    public static final no9 j = new up6(6);
+import android.util.SparseIntArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class po9 extends co9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
 
-    public static synchronized po9 d() {
-        po9 po9Var;
-        synchronized (po9.class) {
-            if (i == null) {
-                po9 po9Var2 = new po9();
-                i = po9Var2;
-                j(po9Var2);
-            }
-            po9Var = i;
-        }
-        return po9Var;
+    public po9() {
+        L();
     }
 
-    public static synchronized PorterDuffColorFilter h(int i2, PorterDuff.Mode mode) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        synchronized (po9.class) {
-            no9 no9Var = j;
-            no9Var.getClass();
-            int i3 = (31 + i2) * 31;
-            porterDuffColorFilter = (PorterDuffColorFilter) no9Var.a(Integer.valueOf(mode.hashCode() + i3));
-            if (porterDuffColorFilter == null) {
-                porterDuffColorFilter = new PorterDuffColorFilter(i2, mode);
-                PorterDuffColorFilter porterDuffColorFilter2 = (PorterDuffColorFilter) no9Var.b(Integer.valueOf(mode.hashCode() + i3), porterDuffColorFilter);
-            }
-        }
-        return porterDuffColorFilter;
+    @Override
+    public final boolean D(vp9 vp9Var) {
+        int b = vp9Var.b();
+        return V(S(b), Q(b), vp9Var);
     }
 
-    public static void j(po9 po9Var) {
-        if (Build.VERSION.SDK_INT < 24) {
-            po9Var.a("vector", new oo9((byte) 3));
-            po9Var.a("animated-vector", new oo9((byte) 2));
-            po9Var.a("animated-selector", new oo9((byte) 1));
-            po9Var.a("drawable", new oo9((byte) 0));
-        }
-    }
-
-    public static void n(android.graphics.drawable.Drawable r4, defpackage.b64 r5, int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.po9.n(android.graphics.drawable.Drawable, b64, int[]):void");
-    }
-
-    public final void a(String str, oo9 oo9Var) {
-        nxa nxaVar = this.b;
-        if (nxaVar == null) {
-            nxaVar = new nxa(0);
-            this.b = nxaVar;
-        }
-        nxaVar.put(str, oo9Var);
-    }
-
-    public final synchronized void b(Context context, long j2, Drawable drawable) {
-        Drawable.ConstantState constantState = drawable.getConstantState();
-        if (constantState != null) {
-            kp6 kp6Var = (kp6) this.d.get(context);
-            if (kp6Var == null) {
-                kp6Var = new kp6();
-                this.d.put(context, kp6Var);
-            }
-            kp6Var.k(j2, new WeakReference(constantState));
-        }
-    }
-
-    public final Drawable c(Context context, int i2) {
-        TypedValue typedValue = this.e;
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            this.e = typedValue;
-        }
-        context.getResources().getValue(i2, typedValue, true);
-        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
-        Drawable e = e(context, j2);
-        if (e != null) {
-            return e;
-        }
-        LayerDrawable layerDrawable = null;
-        if (this.g != null) {
-            if (i2 == 2131230799) {
-                layerDrawable = new LayerDrawable(new Drawable[]{g(context, 2131230798), g(context, 2131230800)});
-            } else if (i2 == 2131230834) {
-                layerDrawable = eq.g(this, context, 2131165243);
-            } else if (i2 == 2131230833) {
-                layerDrawable = eq.g(this, context, 2131165244);
-            } else if (i2 == 2131230835) {
-                layerDrawable = eq.g(this, context, 2131165245);
-            }
-        }
-        if (layerDrawable != null) {
-            layerDrawable.setChangingConfigurations(typedValue.changingConfigurations);
-            b(context, j2, layerDrawable);
-        }
-        return layerDrawable;
-    }
-
-    public final synchronized Drawable e(Context context, long j2) {
-        kp6 kp6Var = (kp6) this.d.get(context);
-        if (kp6Var == null) {
-            return null;
-        }
-        WeakReference weakReference = (WeakReference) kp6Var.f(j2);
-        if (weakReference != null) {
-            Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
-            if (constantState != null) {
-                return constantState.newDrawable(context.getResources());
-            }
-            kp6Var.l(j2);
-        }
-        return null;
-    }
-
-    public final synchronized Drawable f(int i2, Context context, boolean z) {
-        Drawable k;
-        if (!this.f) {
-            this.f = true;
-            Drawable g = g(context, 2131230861);
-            if (g == null || (!(g instanceof erc) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
-                this.f = false;
-                throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
-            }
-        }
-        k = k(context, i2);
-        if (k == null) {
-            k = c(context, i2);
-        }
-        if (k == null) {
-            k = context.getDrawable(i2);
-        }
-        if (k != null) {
-            k = m(context, i2, z, k);
-        }
-        if (k != null) {
-            fu3.a(k);
-        }
-        return k;
-    }
-
-    public final synchronized Drawable g(Context context, int i2) {
-        return f(i2, context, false);
-    }
-
-    public final synchronized ColorStateList i(Context context, int i2) {
-        ColorStateList colorStateList;
-        b0b b0bVar;
-        WeakHashMap weakHashMap = this.a;
-        ColorStateList colorStateList2 = null;
-        if (weakHashMap != null && (b0bVar = (b0b) weakHashMap.get(context)) != null) {
-            colorStateList = (ColorStateList) kwd.a(b0bVar, i2);
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
         } else {
-            colorStateList = null;
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
         }
-        if (colorStateList == null) {
-            eq eqVar = this.g;
-            if (eqVar != null) {
-                colorStateList2 = eqVar.h(context, i2);
-            }
-            if (colorStateList2 != null) {
-                WeakHashMap weakHashMap2 = this.a;
-                if (weakHashMap2 == null) {
-                    weakHashMap2 = new WeakHashMap();
-                    this.a = weakHashMap2;
-                }
-                b0b b0bVar2 = (b0b) weakHashMap2.get(context);
-                if (b0bVar2 == null) {
-                    b0bVar2 = new b0b();
-                    this.a.put(context, b0bVar2);
-                }
-                b0bVar2.a(i2, colorStateList2);
-            }
-            colorStateList = colorStateList2;
-        }
-        return colorStateList;
+        this.h = -1;
+        this.f = -1;
     }
 
-    public final Drawable k(Context context, int i2) {
-        int next;
-        nxa nxaVar = this.b;
-        if (nxaVar != null && !nxaVar.isEmpty()) {
-            b0b b0bVar = this.c;
-            if (b0bVar != null) {
-                String str = (String) kwd.a(b0bVar, i2);
-                if (!"appcompat_skip_skip".equals(str)) {
-                    if (str != null && this.b.get(str) == null) {
-                        return null;
-                    }
-                } else {
-                    return null;
-                }
-            } else {
-                this.c = new b0b();
-            }
-            TypedValue typedValue = this.e;
-            if (typedValue == null) {
-                typedValue = new TypedValue();
-                this.e = typedValue;
-            }
-            Resources resources = context.getResources();
-            resources.getValue(i2, typedValue, true);
-            long j2 = (typedValue.assetCookie << 32) | typedValue.data;
-            Drawable e = e(context, j2);
-            if (e != null) {
-                return e;
-            }
-            CharSequence charSequence = typedValue.string;
-            if (charSequence != null && charSequence.toString().endsWith(".xml")) {
-                try {
-                    XmlResourceParser xml = resources.getXml(i2);
-                    AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
-                    do {
-                        next = xml.next();
-                        if (next == 2) {
-                            String name = xml.getName();
-                            this.c.a(i2, name);
-                            oo9 oo9Var = (oo9) this.b.get(name);
-                            if (oo9Var != null) {
-                                e = oo9Var.a(context, xml, asAttributeSet, context.getTheme());
-                            }
-                            if (e != null) {
-                                e.setChangingConfigurations(typedValue.changingConfigurations);
-                                b(context, j2, e);
-                            }
-                        }
-                    } while (next != 1);
-                    throw new XmlPullParserException("No start tag found");
-                } catch (Exception e2) {
-                    Log.e("ResourceManagerInternal", "Exception while inflating drawable", e2);
-                }
-            }
-            if (e == null) {
-                this.c.a(i2, "appcompat_skip_skip");
-            }
-            return e;
-        }
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
         return null;
     }
 
-    public final synchronized void l(eq eqVar) {
-        this.g = eqVar;
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == 2) {
+            return 2;
+        }
+        return 0;
     }
 
-    public final android.graphics.drawable.Drawable m(android.content.Context r9, int r10, boolean r11, android.graphics.drawable.Drawable r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.po9.m(android.content.Context, int, boolean, android.graphics.drawable.Drawable):android.graphics.drawable.Drawable");
+    public final int Q(int i) {
+        int i2 = this.c.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, vp9 vp9Var) {
+        int i3 = vp9Var.f;
+        if (i3 == 1 || i3 == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract void W(int i, int i2, vp9 vp9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
+            }
+        }
+        if (z) {
+            v28.a(new z82(this, arrayList2, (byte) 5), true).c(this);
+        } else {
+            super.f();
+        }
+    }
+
+    @Override
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 < i3) {
+                this.h = U(i2) + i4;
+                i2++;
+            } else {
+                return i4;
+            }
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override
+    public void f() {
+        X(false);
+    }
+
+    @Override
+    public final void t(vp9 vp9Var, int i) {
+        W(S(i), Q(i), vp9Var);
     }
 }

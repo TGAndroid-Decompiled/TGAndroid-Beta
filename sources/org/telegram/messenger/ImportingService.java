@@ -3,19 +3,19 @@ package org.telegram.messenger;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
-public class ImportingService extends Service implements tw7 {
-    public kx7 a;
+public class ImportingService extends Service implements f38 {
+    public w38 a;
 
     public ImportingService() {
         for (int i = 0; i < 4; i++) {
-            xw7.f(i).a(this, xw7.x1);
-            xw7.f(i).a(this, xw7.y1);
+            j38.f(i).a(this, j38.x1);
+            j38.f(i).a(this, j38.y1);
         }
     }
 
     public static boolean a() {
         for (int i = 0; i < 4; i++) {
-            if (pia.B(i).G.size() != 0) {
+            if (eqa.B(i).J.size() != 0) {
                 return true;
             }
         }
@@ -24,7 +24,7 @@ public class ImportingService extends Service implements tw7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if ((i == xw7.x1 || i == xw7.y1) && !a() && !a()) {
+        if ((i == j38.x1 || i == j38.y1) && !a() && !a()) {
             stopSelf();
         }
     }
@@ -41,13 +41,13 @@ public class ImportingService extends Service implements tw7 {
             stopForeground(true);
         } catch (Throwable unused) {
         }
-        new cy7(a.b).b(5, null);
+        new o48(a.b).b(5, null);
         for (int i = 0; i < 4; i++) {
-            xw7.f(i).n(this, xw7.x1);
-            xw7.f(i).n(this, xw7.y1);
+            j38.f(i).n(this, j38.x1);
+            j38.f(i).n(this, j38.y1);
         }
-        if (l21.a) {
-            zf4.b("destroy import service");
+        if (g41.a) {
+            tk4.b("destroy import service");
         }
     }
 
@@ -56,28 +56,28 @@ public class ImportingService extends Service implements tw7 {
         boolean z;
         if (!a()) {
             for (int i3 = 0; i3 < 4; i3++) {
-                if (pia.B(i3).E.m() == 0) {
+                if (eqa.B(i3).H.m() == 0) {
                 }
             }
             stopSelf();
             return 2;
         }
-        if (l21.a) {
-            zf4.b("start import service");
+        if (g41.a) {
+            tk4.b("start import service");
         }
         if (this.a == null) {
-            vy7.c();
-            kx7 kx7Var = new kx7(a.b, null);
-            this.a = kx7Var;
-            kx7Var.F.icon = 17301640;
-            kx7Var.F.when = System.currentTimeMillis();
-            kx7 kx7Var2 = this.a;
-            kx7Var2.y = vy7.k0;
-            kx7Var2.e(wi6.M0(2131689472, null));
+            h58.c();
+            w38 w38Var = new w38(a.b, null);
+            this.a = w38Var;
+            w38Var.F.icon = 17301640;
+            w38Var.F.when = System.currentTimeMillis();
+            w38 w38Var2 = this.a;
+            w38Var2.y = h58.n0;
+            w38Var2.e(xo6.M0(2131689472, null));
             int i4 = 0;
             while (true) {
                 if (i4 < 4) {
-                    if (pia.B(i4).E.m() != 0) {
+                    if (eqa.B(i4).H.m() != 0) {
                         z = true;
                         break;
                     }
@@ -87,30 +87,30 @@ public class ImportingService extends Service implements tw7 {
                     break;
                 }
             }
-            kx7 kx7Var3 = this.a;
+            w38 w38Var3 = this.a;
             if (z) {
-                kx7Var3.k(wi6.M0(2131748939, null));
-                this.a.d(wi6.M0(2131748939, null));
+                w38Var3.k(xo6.M0(2131748906, null));
+                this.a.d(xo6.M0(2131748906, null));
             } else {
-                kx7Var3.k(wi6.M0(2131748938, null));
-                this.a.d(wi6.M0(2131748938, null));
+                w38Var3.k(xo6.M0(2131748905, null));
+                this.a.d(xo6.M0(2131748905, null));
             }
         }
-        kx7 kx7Var4 = this.a;
-        kx7Var4.n = (byte) 100;
-        kx7Var4.o = 0;
-        kx7Var4.p = true;
+        w38 w38Var4 = this.a;
+        w38Var4.n = (byte) 100;
+        w38Var4.o = 0;
+        w38Var4.p = true;
         try {
-            startForeground(5, kx7Var4.b());
+            startForeground(5, w38Var4.b());
         } catch (Throwable th) {
-            zf4.g(th, true);
+            tk4.g(th, true);
         }
-        new cy7(a.b).e(null, 5, this.a.b());
+        new o48(a.b).e(null, 5, this.a.b());
         return 2;
     }
 
     public final void onTimeout(int i, int i2) {
-        zf4.b("ImportingService timeout, type = " + i2);
+        tk4.b("ImportingService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

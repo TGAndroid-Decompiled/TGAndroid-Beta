@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class f6e extends k65 {
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
+public abstract class f6e extends BasePendingResult {
+    public jxd o;
+    public final boolean p;
+    public final lr9 q;
+
+    public f6e(lr9 lr9Var, boolean z) {
+        super(null);
+        this.q = lr9Var;
+        this.p = z;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final vv9 d(Status status) {
+        return new o5e(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final z1e o() {
+        jxd jxdVar = this.o;
+        if (jxdVar == null) {
+            jxd jxdVar2 = new jxd(this, (byte) 2);
+            this.o = jxdVar2;
+            return jxdVar2;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof fce) {
-            return (fce) queryLocalInterface;
+        return jxdVar;
+    }
+
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (!it.hasNext()) {
+                Iterator it2 = this.q.i.iterator();
+                while (it2.hasNext()) {
+                    ((kr9) it2.next()).f();
+                }
+            } else {
+                throw yz6.j(it);
+            }
         }
-        return new fce(iBinder);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return f3e.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (h1e unused) {
+            a(new o5e(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

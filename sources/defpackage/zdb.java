@@ -1,32 +1,41 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class zdb {
-    public final String a;
-    public final String b;
-    public final aeb c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class zdb extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public zdb(String str, String str2, aeb aebVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = aebVar;
+    public zdb(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof zdb) {
-                zdb zdbVar = (zdb) obj;
-                if (this.a.equals(zdbVar.a) && this.b.equals(zdbVar.b) && this.c.equals(zdbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = cn.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        cn.Q(canvas, rectF, f);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

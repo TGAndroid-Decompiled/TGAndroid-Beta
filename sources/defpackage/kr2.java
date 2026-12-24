@@ -1,98 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class kr2 extends xkc {
-    static {
-        xkc.h(new xkc());
-    }
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.regex.Pattern;
+public final class kr2 implements TextWatcher {
+    public final byte a;
+    public final Object b;
+    public Object c;
+    public final ViewGroup d;
 
-    public static ykc i(uj7 uj7Var, ei3 ei3Var) {
-        long j;
-        TLRPC.User user = uj7Var.c;
-        if (user != null) {
-            ykc M = ykc.M(kr2.class);
-            long j2 = user.id;
-            M.C = j2;
-            M.d = (int) (j2 ^ (j2 >>> 32));
-            M.H = user;
-            M.I = ei3Var;
-            return M;
-        }
-        TLRPC.Chat chat = uj7Var.b;
-        ykc M2 = ykc.M(kr2.class);
-        if (chat != null) {
-            j = -chat.id;
-        } else {
-            j = 0;
-        }
-        M2.C = j;
-        M2.d = (int) (j ^ (j >>> 32));
-        M2.H = chat;
-        M2.I = ei3Var;
-        return M2;
+    public kr2(lr2 lr2Var) {
+        this.a = (byte) 0;
+        this.d = lr2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        ii3 ii3Var = (ii3) view;
-        ii3Var.setDialogCellDelegate((ei3) ykcVar.I);
-        Object obj = ykcVar.H;
-        boolean z2 = true;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            ii3Var.Q0 = bf2.e0(znc.t0, chat);
-            TLRPC.Dialog S0 = pk7.u1(znc.t0).S0(-chat.id);
-            if (S0 != null) {
-                z2 = false;
-            }
-            ii3Var.P0 = z2;
-            if (S0 != null) {
-                ii3Var.setCustomMessageWithoutRebuild(null);
-                ii3Var.d0(S0, 0, 0);
+    public final void afterTextChanged(android.text.Editable r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr2.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
                 return;
-            }
-            ii3Var.setCustomMessageWithoutRebuild(wi6.G(chat.participants_count, "Members", new Object[0]));
-            ii3Var.c0(-chat.id, null, 0, false, false);
-        } else if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            ii3Var.Q0 = bf2.f0(znc.t0, user);
-            TLRPC.Dialog S02 = pk7.u1(znc.t0).S0(user.id);
-            if (S02 != null) {
-                z2 = false;
-            }
-            ii3Var.P0 = z2;
-            if (S02 != null) {
-                ii3Var.setCustomMessageWithoutRebuild(null);
-                ii3Var.d0(S02, 0, 0);
+            default:
                 return;
-            }
-            ii3Var.setCustomMessageWithoutRebuild(wi6.M0(2131753143, null));
-            ii3Var.c0(user.id, null, 0, false, false);
         }
     }
 
     @Override
-    public final boolean c(ykc ykcVar, ykc ykcVar2) {
-        if (ykcVar.d == ykcVar2.d) {
-            return true;
-        }
-        return false;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        ii3 ii3Var = new ii3(null, context, false, i, k0cVar);
-        ii3Var.O0 = true;
-        return ii3Var;
+    public kr2(ImageView imageView, x37 x37Var, gp3 gp3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = x37Var;
+        this.d = gp3Var;
     }
 
-    @Override
-    public final boolean e(ykc ykcVar, ykc ykcVar2) {
-        if (ykcVar.d == ykcVar2.d) {
-            return true;
-        }
-        return false;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

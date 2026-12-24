@@ -1,8 +1,17 @@
 package defpackage;
+public final class r1f implements y68 {
+    public static final r1f a = new Object();
 
-import android.view.View;
-public abstract class r1f {
-    public abstract View b(int i);
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

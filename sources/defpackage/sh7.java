@@ -1,25 +1,85 @@
 package defpackage;
 
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
-public final class sh7 implements Consumer {
-    public final pk7 a;
-    public final long b;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class sh7 {
+    public static final char[] a;
 
-    public sh7(pk7 pk7Var, long j) {
-        this.a = pk7Var;
-        this.b = j;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override
-    public final void accept(Object obj) {
-        pk7 pk7Var = this.a;
-        pk7Var.getClass();
-        bm.g3(new if7(pk7Var, (ArrayList) obj, this.b, (byte) 2));
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                q81 q81Var = q81.c;
+                sb.append(ipf.a(new q81(((String) obj).getBytes(l46.a))));
+                sb.append('\"');
+            } else if (obj instanceof q81) {
+                sb.append(": \"");
+                sb.append(ipf.a((q81) obj));
+                sb.append('\"');
+            } else if (obj instanceof h45) {
+                sb.append(" {");
+                c((h45) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
+        }
+    }
+
+    public static void c(defpackage.h45 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh7.c(h45, java.lang.StringBuilder, int):void");
     }
 }

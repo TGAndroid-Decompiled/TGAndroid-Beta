@@ -1,13 +1,18 @@
 package defpackage;
-public final class wra extends kn8 {
-    public final kua a;
 
-    public wra(kua kuaVar) {
-        this.a = kuaVar;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class wra implements View.OnClickListener {
+    public final TLRPC.TL_authorization a;
+    public final bsa b;
+
+    public wra(bsa bsaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = bsaVar;
+        this.a = tL_authorization;
     }
 
     @Override
-    public final defpackage.rn8 M(defpackage.fc7 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wra.M(fc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rn8");
+    public final void onClick(View view) {
+        this.b.z0(this.a.ip);
     }
 }

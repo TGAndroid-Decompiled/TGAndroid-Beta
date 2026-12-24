@@ -11,7 +11,7 @@ public class TLMethod_upload_getCdnFileHashes extends TLMethod<Vector<TLRPC.TL_f
 
     @Override
     public Vector<TLRPC.TL_fileHash> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new xtb((byte) 20));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new u1c((byte) 25));
     }
 
     @Override

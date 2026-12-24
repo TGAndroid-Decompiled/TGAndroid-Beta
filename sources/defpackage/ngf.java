@@ -1,24 +1,15 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class ngf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ngf)) {
-            return false;
-        }
-        ngf ngfVar = (ngf) obj;
-        if (p9f.a(null, null) && p9f.a(this.a, ngfVar.a) && p9f.a(null, null)) {
-            return true;
-        }
-        return false;
+public abstract class ngf {
+    public static mf6 a(a15 a15Var) {
+        sye syeVar = sye.c;
+        ?? obj = new Object();
+        obj.a = a15Var;
+        obj.b = syeVar;
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    public static d1c b(a15 a15Var) {
+        a15Var.getClass();
+        return new d1c(a15Var);
     }
 }

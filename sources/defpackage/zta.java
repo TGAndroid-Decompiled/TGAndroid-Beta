@@ -1,120 +1,96 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class zta {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public boolean s;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final ui9 t = new ui9();
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class zta extends cua {
+    public final byte b;
+    public final n16 c;
+    public final n16 d;
 
-    public final boolean a(fc7 fc7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int i1 = fc7Var.i1();
-        String str = fc7Var.Y;
-        if (sparseArray.indexOfKey(i1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
-            }
-        }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, fc7Var);
-            arrayList3.add(0, fc7Var);
-        } else {
-            arrayList.add(fc7Var);
-            arrayList3.add(fc7Var);
-        }
-        sparseArrayArr[i].put(fc7Var.i1(), fc7Var);
-        int[] iArr = this.j;
-        if (!z2) {
-            if (fc7Var.i1() > 0) {
-                iArr[i] = Math.min(fc7Var.i1(), iArr[i]);
-                this.k = Math.max(fc7Var.i1(), this.k);
-            }
-        } else {
-            iArr[i] = Math.max(fc7Var.i1(), iArr[i]);
-            this.k = Math.min(fc7Var.i1(), this.k);
-        }
-        if (!this.r && fc7.V4(fc7Var.k)) {
-            this.r = true;
-        }
-        if (!this.s && fc7.b4(fc7Var.k)) {
-            this.s = true;
-        }
-        return true;
+    public zta(n16 n16Var, n16 n16Var2, byte b) {
+        super((byte) 1);
+        this.b = b;
+        this.c = n16Var;
+        this.d = n16Var2;
     }
 
-    public final fc7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        fc7 fc7Var = (fc7) sparseArrayArr[i2].get(i);
-        if (fc7Var != null) {
-            String str = fc7Var.Y;
-            HashMap hashMap = this.d;
-            ArrayList arrayList = (ArrayList) hashMap.get(str);
-            if (arrayList == null) {
-                return null;
-            }
-            arrayList.remove(fc7Var);
-            this.a.remove(fc7Var);
-            sparseArrayArr[i2].remove(fc7Var.i1());
-            if (arrayList.isEmpty()) {
-                hashMap.remove(str);
-                this.c.remove(str);
-            }
-            int[] iArr = this.f;
-            int i3 = iArr[i2] - 1;
-            iArr[i2] = i3;
-            if (i3 < 0) {
-                iArr[i2] = 0;
-            }
-            return fc7Var;
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        n16 n16Var = this.d;
+        n16 n16Var2 = this.c;
+        switch (b) {
+            case 0:
+                if (!n16Var2.contains(obj) || !n16Var.contains(obj)) {
+                    return false;
+                }
+                return true;
+            default:
+                if (!n16Var2.contains(obj) || ((a6b) n16Var).d.equals(obj)) {
+                    return false;
+                }
+                return true;
         }
-        return null;
     }
 
-    public final int c() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
+    @Override
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                if (this.c.containsAll(collection) && this.d.containsAll(collection)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.containsAll(collection);
+        }
     }
 
-    public final void d(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        fc7 fc7Var = (fc7) sparseArrayArr[i].get(i2);
-        if (fc7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, fc7Var);
-            fc7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
+    @Override
+    public final boolean isEmpty() {
+        byte b = this.b;
+        n16 n16Var = this.c;
+        n16 n16Var2 = this.d;
+        switch (b) {
+            case 0:
+                return Collections.disjoint(n16Var2, n16Var);
+            default:
+                return ((a6b) n16Var2).containsAll(n16Var);
+        }
+    }
+
+    @Override
+    public final Iterator iterator() {
+        switch (this.b) {
+            case 0:
+                return new o76(this);
+            default:
+                return new o76(this, (byte) 0);
+        }
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.b;
+        n16 n16Var = this.d;
+        n16<Object> n16Var2 = this.c;
+        int i = 0;
+        switch (b) {
+            case 0:
+                for (Object obj : n16Var2) {
+                    if (n16Var.contains(obj)) {
+                        i++;
+                    }
+                }
+                return i;
+            default:
+                for (Object obj2 : n16Var2) {
+                    if (!((a6b) n16Var).d.equals(obj2)) {
+                        i++;
+                    }
+                }
+                return i;
         }
     }
 }

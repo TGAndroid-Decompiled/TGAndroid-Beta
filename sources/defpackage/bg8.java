@@ -1,46 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class bg8 implements gf9 {
-    public final vg8 a;
+import org.telegram.ui.LaunchActivity;
+public final class bg8 extends ag8 {
+    public final cg8 n0;
 
-    public bg8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public bg8(cg8 cg8Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = cg8Var;
     }
 
     @Override
-    public final boolean B() {
-        return false;
-    }
-
-    @Override
-    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
-        w38 w38Var = new w38(this, vf9Var, view, (byte) 9);
-        if (!z) {
-            this.a.X(w38Var);
-        } else {
-            w38Var.run();
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.O1;
+        if (launchActivity == null) {
+            return;
         }
+        by3 by3Var = launchActivity.B0;
+        by3Var.setScaleX(cn.V1(1.0f, 1.25f, f));
+        by3Var.setScaleY(cn.V1(1.0f, 1.25f, f));
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean p() {
-        ((hob) this.a.r1).b(false);
-        return false;
-    }
-
-    @Override
-    public final void y() {
-    }
-
-    @Override
-    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public final void j() {
+        cg8.a(this.n0);
+        LaunchActivity launchActivity = LaunchActivity.O1;
+        if (launchActivity == null) {
+            return;
+        }
+        by3 by3Var = launchActivity.B0;
+        by3Var.setScaleX(1.0f);
+        by3Var.setScaleY(1.0f);
     }
 }

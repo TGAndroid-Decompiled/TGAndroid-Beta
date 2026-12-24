@@ -1,14 +1,24 @@
 package defpackage;
-public abstract class rxf {
-    public static final qxf a = new Object();
-    public static final qxf b;
+public final class rxf implements oa8 {
+    public final byte a;
+    public final pg4[] b;
 
-    static {
-        qxf qxfVar = null;
-        try {
-            qxfVar = (qxf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public rxf(pg4[] pg4VarArr, byte b) {
+        this.a = b;
+        this.b = pg4VarArr;
+    }
+
+    @Override
+    public final pg4[] a() {
+        byte b = this.a;
+        pg4[] pg4VarArr = this.b;
+        switch (b) {
+            case 0:
+                pg4[] pg4VarArr2 = pa8.a;
+                return pg4VarArr;
+            default:
+                pg4[] pg4VarArr3 = pa8.a;
+                return pg4VarArr;
         }
-        b = qxfVar;
     }
 }

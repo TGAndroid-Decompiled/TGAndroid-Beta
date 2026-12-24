@@ -1,80 +1,94 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class ej2 extends ReplacementSpan {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tlgen.TLMethod_messages_requestUrlAuth;
+import org.telegram.tlgen.TLMethod_phone_getGroupCallStars;
+import org.telegram.ui.Wallet.c;
+public final class ej2 implements dyc {
     public final byte a;
     public final Object b;
+    public final Object c;
 
-    public ej2(cd9 cd9Var) {
-        this.a = (byte) 0;
-        this.b = cd9Var;
+    public ej2(c cVar, String str, kyc kycVar) {
+        this.a = (byte) 17;
+        this.b = str;
+        this.c = kycVar;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                cd9 cd9Var = (cd9) this.b;
-                int i7 = (int) f;
-                cd9Var.setBounds(i7, i6 - bm.M(12.0f), bm.M(24.0f) + i7, bm.M(12.0f) + i6);
-                cd9Var.setAlpha(paint.getAlpha());
-                cd9Var.draw(canvas);
+    private final void b(Object obj, Object obj2) {
+        kj6 kj6Var = (kj6) this.b;
+        TLMethod_messages_requestUrlAuth tLMethod_messages_requestUrlAuth = (TLMethod_messages_requestUrlAuth) this.c;
+        TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        kj6Var.c();
+        if (tL_error != null) {
+            if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                kj6.d().I(2131624012, xo6.M0(2131753083, null), xo6.M0(2131753084, null)).j();
                 return;
-            case 1:
-            case 2:
-            case 3:
-            default:
+            } else {
+                kj6.d().g0(tL_error, false);
                 return;
+            }
         }
+        t68.b(kj6Var.d, kj6Var.b, tLMethod_messages_requestUrlAuth, urlAuthResult, null, null, null, false, null);
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.ascent;
-                    int i4 = (fontMetricsInt2.descent + i3) / 2;
-                    int z = o40.z(12.0f, i4, i3);
-                    fontMetricsInt.top = z;
-                    fontMetricsInt.ascent = z;
-                    int e = j47.e(12.0f, i4, fontMetricsInt2.descent);
-                    fontMetricsInt.bottom = e;
-                    fontMetricsInt.descent = e;
+    private final void c(Object obj, Object obj2) {
+        boolean z;
+        yl8 yl8Var = (yl8) this.b;
+        TLMethod_phone_getGroupCallStars tLMethod_phone_getGroupCallStars = (TLMethod_phone_getGroupCallStars) this.c;
+        TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        hm6 hm6Var = yl8Var.c0;
+        int i = yl8Var.R;
+        boolean z2 = false;
+        yl8Var.b0 = false;
+        TLRPC.InputGroupCall inputGroupCall = yl8Var.S;
+        if (inputGroupCall != null && inputGroupCall.id == tLMethod_phone_getGroupCallStars.call.id) {
+            if (groupcallstars != null) {
+                pq7.v1(i).o4(groupcallstars.users, false);
+                pq7.v1(i).h4(groupcallstars.chats, false);
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= groupcallstars.top_donors.size()) {
+                        break;
+                    } else if (groupcallstars.top_donors.get(i2).my) {
+                        if (groupcallstars.top_donors.get(i2).stars > 0) {
+                            z = true;
+                        }
+                    } else {
+                        i2++;
+                    }
                 }
-                return bm.M(32.0f);
-            case 1:
-                return ((ab7) obj).y;
-            case 2:
-                return (int) ((gq7) obj).e2;
-            case 3:
-                return ((py3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
-            default:
-                return (int) ((toc) obj).j2;
+                z = false;
+                long j = groupcallstars.total_stars;
+                if (j != yl8Var.U || yl8Var.W != z) {
+                    z2 = true;
+                }
+                yl8Var.U = j;
+                yl8Var.a0 = groupcallstars.top_donors;
+                yl8Var.W = z;
+                if (z2) {
+                    yl8Var.i();
+                }
+                yl8Var.s();
+            }
+            if (yl8Var.isAttachedToWindow()) {
+                cn.r(hm6Var);
+                cn.h3(hm6Var, 5000L);
+            }
         }
     }
 
-    public ej2(Object obj, byte b) {
+    @Override
+    public final void a(java.lang.Object r26, java.lang.Object r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej2.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public ej2(Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = obj;
-    }
-
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        this.c = obj2;
     }
 }

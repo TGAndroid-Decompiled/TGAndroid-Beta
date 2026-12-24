@@ -1,15 +1,17 @@
 package defpackage;
+public final class ycf implements y68 {
+    public static final ycf a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ycf {
-    public static j3a a(byte[] bArr, Parcelable.Creator creator) {
-        saf.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        j3a j3aVar = (j3a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return j3aVar;
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

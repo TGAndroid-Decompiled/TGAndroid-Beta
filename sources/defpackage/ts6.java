@@ -1,12 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class ts6 {
-    public final TL_iv.PageBlock a;
-    public final int b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ts6 implements RequestDelegate {
+    public final byte a;
+    public final us6 b;
+    public final String c;
+    public final String d;
 
-    public ts6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
-        this.b = i;
+    public ts6(us6 us6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = us6Var;
+        this.c = str;
+        this.d = str2;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                cn.g3(new qs6(this.b, tL_error, this.c, this.d, tLObject));
+                return;
+            default:
+                cn.g3(new qs6(this.b, tL_error, tLObject, this.c, this.d));
+                return;
+        }
     }
 }

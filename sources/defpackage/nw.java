@@ -2,150 +2,143 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.text.Layout;
+import android.text.SpannableStringBuilder;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
-public final class nw extends View implements pyb, ax {
-    public final up5 a;
-    public final ay b;
-    public yw c;
+public final class nw extends View implements Drawable.Callback, l6c {
+    public final iv5 a;
+    public final dz b;
+    public ay c;
     public int d;
     public int e;
-    public TL_iv.pageBlockSubheader f;
+    public final AnimatedArrowDrawable f;
+    public TL_iv.pageBlockDetails h;
 
-    public nw(Activity activity, up5 up5Var, ay ayVar) {
+    public nw(Activity activity, iv5 iv5Var, dz dzVar) {
         super(activity);
-        this.a = up5Var;
-        this.b = ayVar;
+        this.a = iv5Var;
+        this.b = dzVar;
+        this.f = new AnimatedArrowDrawable(l8c.v0(null, l8c.s6, false), true);
     }
 
     @Override
-    public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
+    public final void g(ArrayList arrayList) {
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            arrayList.add(ayVar);
         }
-        int i = ywVar.s;
-        return vu8.i(this.a, 18.0f, ywVar.m() + i);
     }
 
     @Override
-    public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return vu8.D(this.a, 18.0f, ywVar.n() + i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        int i = ywVar.s;
-        return vu8.D(this.a, 18.0f, ywVar.o() + i);
-    }
-
-    public int getMinWidth() {
-        return vu8.a(this);
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidate();
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
+        ay ayVar = this.c;
+        if (ayVar != null) {
+            ayVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
+        if (this.h == null) {
+            return;
+        }
+        canvas.save();
+        iv5 iv5Var = this.a;
+        iv5Var.getClass();
+        canvas.translate(cn.M(18.0f), ((getMeasuredHeight() - cn.M(13.0f)) - 1) / 2);
+        this.f.draw(canvas);
+        canvas.restore();
+        if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(this.a, canvas, this, 0);
+            o.s(iv5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
+        float measuredHeight = getMeasuredHeight() - 1;
+        canvas.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, o.w1);
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        CharSequence g;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        ay ayVar = this.c;
+        if (ayVar != null && (g = o.g(this.a, this.b, ayVar)) != null) {
+            spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, ywVar)));
+        spannableStringBuilder.append((CharSequence) xo6.M0(2131754864, null)).append((CharSequence) ", ");
+        TL_iv.pageBlockDetails pageblockdetails = this.h;
+        if (pageblockdetails != null && pageblockdetails.open) {
+            i = 2131754861;
+        } else {
+            i = 2131754865;
+        }
+        spannableStringBuilder.append((CharSequence) xo6.M0(i, null));
+        accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         nw nwVar;
-        int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        up5 up5Var = this.a;
-        up5Var.getClass();
-        this.d = bm.M(18.0f);
-        up5Var.getClass();
-        this.e = bm.M(8.0f);
-        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
-        if (pageblocksubheader != null) {
-            TL_iv.RichText richText = pageblocksubheader.text;
-            up5 up5Var2 = this.a;
-            int i4 = vu8.i(up5Var2, 36.0f, size);
-            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
-            ay ayVar = this.b;
-            if (ayVar != null && ayVar.H) {
-                alignment = gcb.a();
+        int M = cn.M(39.0f);
+        this.d = cn.M(50.0f);
+        this.e = cn.M(11.0f) + 1;
+        TL_iv.pageBlockDetails pageblockdetails = this.h;
+        if (pageblockdetails != null) {
+            TL_iv.RichText richText = pageblockdetails.title;
+            iv5 iv5Var = this.a;
+            int i3 = j19.i(iv5Var, 54.0f, size);
+            TL_iv.pageBlockDetails pageblockdetails2 = this.h;
+            dz dzVar = this.b;
+            if (dzVar != null && dzVar.K) {
+                alignment = ekb.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             nwVar = this;
-            yw n = o.n(up5Var2, nwVar, null, richText, i4, 0, pageblocksubheader2, alignment, 0, this.b);
+            ay n = o.n(iv5Var, nwVar, null, richText, i3, 0, pageblockdetails2, alignment, 0, this.b);
             nwVar.c = n;
             if (n != null) {
-                int height = n.d.getHeight() + nwVar.e;
-                int i5 = nwVar.e;
-                i3 = height + i5;
-                yw ywVar = nwVar.c;
-                ywVar.s = nwVar.d;
-                ywVar.w = i5;
-            } else {
-                i3 = 0;
+                M = Math.max(M, nwVar.c.d.getHeight() + cn.M(21.0f));
+                int M2 = ((cn.M(21.0f) + nwVar.c.d.getHeight()) - nwVar.c.d.getHeight()) / 2;
+                nwVar.e = M2;
+                ay ayVar = nwVar.c;
+                ayVar.s = nwVar.d;
+                ayVar.w = M2;
             }
         } else {
             nwVar = this;
-            i3 = 1;
         }
-        nwVar.setMeasuredDimension(size, i3);
+        nwVar.setMeasuredDimension(size, M + 1);
     }
 
     @Override
@@ -156,8 +149,25 @@ public final class nw extends View implements pyb, ax {
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
-        this.f = pageblocksubheader;
+    public void setBlock(TL_iv.pageBlockDetails pageblockdetails) {
+        float f;
+        this.h = pageblockdetails;
+        if (pageblockdetails.open) {
+            f = 0.0f;
+        } else {
+            f = 1.0f;
+        }
+        AnimatedArrowDrawable animatedArrowDrawable = this.f;
+        animatedArrowDrawable.setAnimationProgress(f);
+        animatedArrowDrawable.setCallback(this);
         requestLayout();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

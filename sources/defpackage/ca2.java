@@ -1,101 +1,200 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ca2 extends ea2 {
-    public irb E0;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ca2 implements q84 {
+    public final va2 a;
 
-    @Override
-    public ImageReceiver getAvatarImage() {
-        return null;
+    public ca2(va2 va2Var) {
+        this.a = va2Var;
     }
 
     @Override
-    public float getCheckBoxTranslation() {
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        va2 va2Var = this.a;
+        va2Var.w1 = z;
+        va2Var.d.B2.requestLayout();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        EditTextBoldCursor editField;
+        az8 az8Var = this.a.v1;
+        if (az8Var == null || (editField = az8Var.getEditField()) == null) {
+            return false;
+        }
+        editField.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        EditTextBoldCursor editField;
+        az8 az8Var = this.a.v1;
+        if (az8Var == null || (editField = az8Var.getEditField()) == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = u24.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            editField.setText(editField.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void n() {
+        va2 va2Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, va2Var.c, va2Var.getContext());
+        String M0 = xo6.M0(2131751991, null);
+        ef efVar = alertDialog$Builder.a;
+        efVar.V = M0;
+        efVar.X = xo6.M0(2131751992, null);
+        alertDialog$Builder.j(xo6.M0(2131752022, null), new af1(this, (byte) 20));
+        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
         return 0.0f;
     }
 
     @Override
-    public xb7 getCurrentPosition() {
-        return null;
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        EditTextBoldCursor editField;
+        co coVar;
+        az8 az8Var = this.a.v1;
+        if (az8Var == null || (editField = az8Var.getEditField()) == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                coVar = new co(document, editField.getPaint().getFontMetricsInt());
+            } else {
+                coVar = new co(j, editField.getPaint().getFontMetricsInt());
+            }
+            coVar.cacheType = 3;
+            spannableString.setSpan(coVar, 0, spannableString.length(), 33);
+            editField.setText(editField.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 
     @Override
-    public ac2 getItemType() {
-        return ac2.J;
+    public final boolean z() {
+        return this.a.w1;
     }
 
     @Override
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
+    public final void p() {
     }
 
     @Override
-    public float getSlidingOffsetX() {
-        return 0.0f;
+    public final void t() {
     }
 
     @Override
-    public final q8 j0(fc7 fc7Var, boolean z) {
-        int i;
-        String valueOf;
-        boolean o;
-        int i2;
-        irb irbVar = this.E0;
-        if (irbVar == null) {
-            irbVar = new irb(getCurrentAccount(), this, getResourcesProvider());
-            this.E0 = irbVar;
-        }
-        TLRPC.TL_messageActionSuggestBirthday tL_messageActionSuggestBirthday = (TLRPC.TL_messageActionSuggestBirthday) fc7Var.k.action;
-        irbVar.e = tL_messageActionSuggestBirthday.birthday;
-        dxb dxbVar = new dxb(TextUtils.concat(fc7Var.v, ":"), 13.0f, null);
-        dxbVar.l(6);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        dxbVar.a();
-        dxbVar.o(irbVar.getWidth() - bm.M(32.0f));
-        irbVar.f = dxbVar;
-        if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
-            i = 3;
-        } else {
-            i = 2;
-        }
-        dxb[] dxbVarArr = new dxb[i];
-        irbVar.g = dxbVarArr;
-        irbVar.h = new dxb[i];
-        dxbVarArr[0] = new dxb(wi6.M0(2131751630, null), 11.0f, null);
-        irbVar.h[0] = new dxb(String.valueOf(tL_messageActionSuggestBirthday.birthday.day), 11.0f, bm.o());
-        irbVar.g[1] = new dxb(wi6.M0(2131751629, null), 11.0f, null);
-        dxb[] dxbVarArr2 = irbVar.h;
-        int i3 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        int[] iArr = {2131748758, 2131750785, 2131748352, 2131754158, 2131748331, 2131748736, 2131748738, 2131753881, 2131745149, 2131747423, 2131747428, 2131751561};
-        if (i3 >= 0 && i3 < 12) {
-            valueOf = wi6.M0(iArr[i3], null);
-        } else {
-            valueOf = String.valueOf(i3);
-        }
-        dxbVarArr2[1] = new dxb(valueOf, 11.0f, bm.o());
-        if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
-            irbVar.g[2] = new dxb(wi6.M0(2131751625, null), 11.0f, null);
-            irbVar.h[2] = new dxb(String.valueOf(tL_messageActionSuggestBirthday.birthday.year), 11.0f, bm.o());
-        }
-        irbVar.i = !fc7Var.Y3();
-        k0c k0cVar = irbVar.c;
-        if (k0cVar != null) {
-            o = k0cVar.a();
-        } else {
-            o = p0c.I.o();
-        }
-        Paint paint = irbVar.l;
-        if (o) {
-            i2 = -1;
-        } else {
-            i2 = -16777216;
-        }
-        paint.setColor(p0c.p1(0.12f, i2));
-        irbVar.j = new dxb(wi6.M0(2131743872, null), 14.0f, bm.o());
-        return this.E0;
+    public final void v() {
+    }
+
+    @Override
+    public final void g(jrc jrcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, int i) {
     }
 }

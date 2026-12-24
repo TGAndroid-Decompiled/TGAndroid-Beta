@@ -1,54 +1,74 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class d12 implements zpc {
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class d12 implements y65 {
     public final byte a;
-    public final KeyEvent.Callback b;
+    public final c b;
+    public final FrameLayout c;
 
-    public d12(KeyEvent.Callback callback, byte b) {
+    public d12(c cVar, FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    public final void b(Canvas canvas) {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        vt1 vt1Var = null;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
         switch (b) {
             case 0:
-                u22 u22Var = (u22) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                u12 u12Var = u22Var.Y1;
-                u12Var.setText(charSequence);
-                u12Var.A(charSequence.length(), charSequence.length());
-                u22Var.H0();
-                return;
-            case 1:
-                u22 u22Var2 = (u22) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                r12 r12Var = u22Var2.N1;
-                r12Var.setText(charSequence2);
-                r12Var.A(charSequence2.length(), charSequence2.length());
-                u22Var2.H0();
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                frameLayout.getLocationInWindow(iArr);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                i6b i6bVar = chatActivityEnterView.e2;
+                i6bVar.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                Drawable backgroundImage = i6bVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                yx1 yx1Var = chatActivityEnterView.H3;
+                if (yx1Var != null) {
+                    vt1Var = yx1Var.E0;
+                }
+                if (vt1Var != null && vt1Var.getWidth() > 0) {
+                    canvas.translate(vt1Var.getX(), vt1Var.getY());
+                    vt1Var.draw(canvas);
+                }
+                canvas.restore();
                 return;
             default:
-                ed1 ed1Var = (ed1) callback;
-                Integer num5 = (Integer) obj2;
-                Integer num6 = (Integer) obj3;
-                Boolean bool3 = (Boolean) obj4;
-                uc1 uc1Var = ed1Var.f;
-                uc1Var.setText((CharSequence) obj);
-                uc1Var.l();
-                uc1Var.m(true);
-                sc1 sc1Var = ed1Var.d0;
-                bm.r(sc1Var);
-                sc1Var.run();
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                frameLayout.getLocationInWindow(iArr3);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                i6b i6bVar2 = chatActivityEnterView2.e2;
+                i6bVar2.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
+                Drawable backgroundImage2 = i6bVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                yx1 yx1Var2 = chatActivityEnterView2.H3;
+                if (yx1Var2 != null) {
+                    vt1Var = yx1Var2.E0;
+                }
+                if (vt1Var != null && vt1Var.getWidth() > 0) {
+                    canvas.translate(vt1Var.getX(), vt1Var.getY());
+                    vt1Var.draw(canvas);
+                }
+                canvas.restore();
                 return;
         }
     }

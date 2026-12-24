@@ -1,29 +1,65 @@
 package defpackage;
-public final class d40 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public d40(Object obj, Object obj2, byte b) {
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class d40 extends FrameLayout {
+    public final byte a;
+    public final a50 b;
+
+    public d40(a50 a50Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = a50Var;
     }
 
-    private final void a() {
-        boolean z;
-        m11 m11Var = (m11) this.b;
-        Runnable runnable = (Runnable) this.c;
-        synchronized (m11Var.g) {
-            z = m11Var.h;
-        }
-        if (!z) {
-            runnable.run();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView;
+        byte b = this.a;
+        a50 a50Var = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = a50Var.f2;
+                int E = j19.E(248.0f, i3 - i, 4);
+                for (int i5 = 0; i5 < 5; i5++) {
+                    int M = (E * i5) + cn.M((i5 * 48) + 4);
+                    int M2 = cn.M(9.0f);
+                    View view = viewArr[i5];
+                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
+                }
+                return;
+            case 1:
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+            case 2:
+                super.onLayout(z, i, i2, i3, i4);
+                t7 t7Var = a50Var.N1;
+                if (t7Var != null && (textView = a50Var.S1) != null) {
+                    int left = (textView.getLeft() - cn.M(4.0f)) - t7Var.getMeasuredWidth();
+                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d40.run():void");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                a50 a50Var = this.b;
+                if (a50Var.a2.getTag() != null) {
+                    a50Var.M0(false, true);
+                }
+                return true;
+            case 2:
+                return true;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

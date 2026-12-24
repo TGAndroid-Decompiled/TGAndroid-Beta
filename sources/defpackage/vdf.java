@@ -1,14 +1,14 @@
 package defpackage;
 
-import android.text.Spannable;
+import java.io.Closeable;
+import java.io.IOException;
 public abstract class vdf {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
             }
         }
-        spannable.setSpan(obj, i, i2, 33);
     }
 }

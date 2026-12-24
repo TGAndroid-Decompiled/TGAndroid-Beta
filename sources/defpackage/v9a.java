@@ -1,10 +1,23 @@
 package defpackage;
-public interface v9a {
-    boolean d();
 
-    boolean e();
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class v9a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
 
-    u9a f(long j);
+    public v9a(List list) {
+        this.a = list;
+    }
 
-    long h();
+    @Override
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
+    }
 }

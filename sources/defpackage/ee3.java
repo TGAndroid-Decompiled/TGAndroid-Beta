@@ -1,28 +1,13 @@
 package defpackage;
 
-import java.util.Map;
-public final class ee3 implements cu8 {
-    public final byte a;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ee3 extends FrameLayout {
+    public TextView a;
 
     @Override
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (((Map.Entry) obj).getKey() == null) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (((String) obj) == null) {
-                    return false;
-                }
-                return true;
-            default:
-                ny5 ny5Var = (ny5) obj;
-                if (!ny5Var.b.equals("com.apple.iTunes") || !ny5Var.c.equals("iTunSMPB")) {
-                    return false;
-                }
-                return true;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

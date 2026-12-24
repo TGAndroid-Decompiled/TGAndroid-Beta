@@ -1,8 +1,8 @@
 package defpackage;
+public final class lw7 {
+    public final ne9 a;
 
-import java.util.List;
-public interface lw7 {
-    void a(int i);
-
-    List b();
+    public lw7(ne9 ne9Var) {
+        this.a = ne9Var;
+    }
 }

@@ -1,27 +1,13 @@
 package defpackage;
+public final class yg5 extends lie {
+    public final f81 a;
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class yg5 implements Runnable {
-    public final byte a;
-    public final GroupCallMessage b;
-
-    public yg5(GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessage;
+    public yg5(f81 f81Var) {
+        this.a = f81Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessage.notifyStateUpdate();
-                return;
-            default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
-                return;
-        }
+    public final boolean b() {
+        return !this.a.U;
     }
 }

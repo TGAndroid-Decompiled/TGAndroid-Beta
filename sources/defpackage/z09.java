@@ -1,27 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class z09 extends x19 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        hm hmVar;
-        super.dispatchDraw(canvas);
-        qm qmVar = this.e;
-        if (qmVar != null && (hmVar = qmVar.k) != null) {
-            hmVar.u0(false);
-        }
+import android.content.Context;
+import android.content.SharedPreferences;
+public final class z09 extends dc6 implements a15 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
+
+    public z09(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(wi6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, wi6.M0(2131747410, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, wi6.M0(2131754813, null)));
-            return;
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return f6f.a(context, ((String) ((of6) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
     }
 }

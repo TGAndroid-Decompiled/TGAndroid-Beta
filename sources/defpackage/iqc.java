@@ -1,4 +1,3 @@
 package defpackage;
-public final class iqc {
-    public static final iqc a = new Object();
+public final class iqc extends Exception {
 }

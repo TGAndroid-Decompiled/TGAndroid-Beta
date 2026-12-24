@@ -1,59 +1,78 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import java.util.HashMap;
-public final class pnc implements ftb {
-    public final byte a;
-    public final w2a b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class pnc implements et3 {
+    public final Integer a;
+    public final fi7 b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-    public pnc(w2a w2aVar, byte b) {
-        this.a = b;
-        this.b = w2aVar;
+    public pnc(Integer num, fi7 fi7Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = fi7Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
     @Override
-    public final Object n() {
-        SQLiteDatabase a;
-        byte b = this.a;
-        w2a w2aVar = this.b;
-        switch (b) {
-            case 0:
-                w2aVar.getClass();
-                int i = sl2.e;
-                ?? obj = new Object();
-                obj.a = null;
-                obj.b = new ArrayList();
-                obj.c = null;
-                obj.d = "";
-                HashMap hashMap = new HashMap();
-                a = w2aVar.a();
-                a.beginTransaction();
-                try {
-                    sl2 sl2Var = (sl2) w2a.i(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new ve8(w2aVar, hashMap, (Object) obj, (byte) 10));
-                    a.setTransactionSuccessful();
-                    return sl2Var;
-                } finally {
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = rnc.V;
+            Integer num = this.a;
+            hashMap.remove(num);
+            rnc.U.remove(num);
+        }
+        fi7 fi7Var = this.b;
+        if (str == null) {
+            rnc.r(fi7Var);
+            return;
+        }
+        TLRPC.Message message = fi7Var.k;
+        if (!z) {
+            if (TextUtils.isEmpty(str)) {
+                return;
+            }
+            message.voiceTranscription = str;
+            message.voiceTranscriptionWords = iArr;
+            message.voiceTranscriptionLocal = true;
+            message.voiceTranscriptionFinal = false;
+            message.voiceTranscriptionOpen = true;
+            rnc.u(fi7Var);
+            j38.f(this.c).k(j38.C1, fi7Var, null, null, Boolean.TRUE, Boolean.FALSE);
+            return;
+        }
+        cn.h3(new dg(fi7Var, message, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+    }
+
+    public final void b(boolean z, String str, long j, long j2) {
+        lf1 lf1Var;
+        fi7 fi7Var = this.b;
+        Integer valueOf = Integer.valueOf(rnc.v(fi7Var));
+        if (!z) {
+            rnc.q(valueOf);
+        } else if (rnc.U.containsKey(valueOf)) {
+            rnc.W.put(valueOf, fi7Var);
+            lf1 lf1Var2 = rnc.X;
+            if (lf1Var2 == null) {
+                e T = LaunchActivity.T();
+                if (T != null && T.getContext() != null) {
+                    lf1 lf1Var3 = new lf1(T, str, new ccb((byte) 10));
+                    rnc.X = lf1Var3;
+                    lf1Var = lf1Var3;
+                } else {
+                    return;
                 }
-            default:
-                long d = w2aVar.b.d() - w2aVar.d.d;
-                a = w2aVar.a();
-                a.beginTransaction();
-                try {
-                    String[] strArr = {String.valueOf(d)};
-                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
-                    while (rawQuery.moveToNext()) {
-                        int i2 = rawQuery.getInt(0);
-                        w2aVar.f(i2, kl6.MESSAGE_TOO_OLD, rawQuery.getString(1));
-                    }
-                    rawQuery.close();
-                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
-                    a.setTransactionSuccessful();
-                    a.endTransaction();
-                    return Integer.valueOf(delete);
-                } finally {
-                }
+            } else {
+                lf1Var = lf1Var2;
+            }
+            lf1Var.h(j, j2, true);
         }
     }
 }

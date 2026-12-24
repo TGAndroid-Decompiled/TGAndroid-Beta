@@ -1,32 +1,25 @@
 package defpackage;
+public final class tqc implements h6b {
+    public int a;
+    public boolean b;
+    public final uqc c;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class tqc implements cqc {
-    public final byte a;
-    public final OutputSerializedData b;
-
-    public tqc(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    public tqc(uqc uqcVar) {
+        this.c = uqcVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                return;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                return;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                return;
-            default:
-                outputSerializedData.writeString((String) obj);
-                return;
+    public final void Q(int i, boolean z) {
+        if (this.a != i || this.b != z) {
+            this.a = i;
+            this.b = z;
+            if (i > cn.M(20.0f)) {
+                uqc uqcVar = this.c;
+                if (!uqcVar.b0) {
+                    uqcVar.i0.s0 = false;
+                    uqcVar.b0 = true;
+                }
+            }
         }
     }
 }

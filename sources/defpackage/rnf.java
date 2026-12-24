@@ -1,64 +1,16 @@
 package defpackage;
-public abstract class rnf {
-    public ruf a(xuf xufVar) {
-        ruf rufVar;
-        ruf rufVar2 = ruf.d;
-        synchronized (xufVar) {
-            rufVar = xufVar.b;
-            if (rufVar != rufVar2) {
-                xufVar.b = rufVar2;
-            }
-        }
-        return rufVar;
-    }
+public final class rnf implements y68 {
+    public static final rnf a = new Object();
+    public static final jj4 b = new jj4("errorCode", y50.o(xyb.p(xae.class, new s8e(1))));
+    public static final jj4 c = new jj4("durationMs", y50.o(xyb.p(xae.class, new s8e(2))));
+    public static final jj4 d = new jj4("subjectSegmenterOptions", y50.o(xyb.p(xae.class, new s8e(3))));
 
-    public vuf b(xuf xufVar) {
-        vuf vufVar;
-        vuf vufVar2 = vuf.c;
-        synchronized (xufVar) {
-            vufVar = xufVar.c;
-            if (vufVar != vufVar2) {
-                xufVar.c = vufVar2;
-            }
-        }
-        return vufVar;
-    }
-
-    public void c(vuf vufVar, vuf vufVar2) {
-        vufVar.b = vufVar2;
-    }
-
-    public void d(vuf vufVar, Thread thread) {
-        vufVar.a = thread;
-    }
-
-    public boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
-        synchronized (xufVar) {
-            if (xufVar.b == rufVar) {
-                xufVar.b = rufVar2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean f(xuf xufVar, Object obj, Object obj2) {
-        synchronized (xufVar) {
-            if (xufVar.a == obj) {
-                xufVar.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
-        synchronized (xufVar) {
-            if (xufVar.c == vufVar) {
-                xufVar.c = vufVar2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        y3g y3gVar = (y3g) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, y3gVar.a);
+        z68Var.a(c, y3gVar.b);
+        z68Var.a(d, y3gVar.c);
     }
 }

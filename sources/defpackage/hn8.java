@@ -1,157 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-public final class hn8 extends j1b {
-    public final zyb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public xm c0;
-    public boolean d0;
-    public ci6 e0;
-    public Layout f0;
-    private Path g0;
+public final class hn8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final fr g = new fr((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final vj9 t;
+    public final vj9 u;
 
-    public hn8(Context context, fn8 fn8Var, zyb zybVar, final vpc vpcVar, final xpc xpcVar) {
-        super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new td6(this) {
-            public final hn8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = vpcVar;
-                hn8 hn8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((vpc) obj).a(clickableSpan, hn8Var);
-                        return;
-                    default:
-                        ((xpc) obj).a(clickableSpan, hn8Var, new zm8(hn8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.H = new td6(this) {
-            public final hn8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = xpcVar;
-                hn8 hn8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((vpc) obj).a(clickableSpan, hn8Var);
-                        return;
-                    default:
-                        ((xpc) obj).a(clickableSpan, hn8Var, new zm8(hn8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.V = zybVar;
-        ghf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(o6f.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new v17(fn8Var, (byte) 20));
+    public hn8(Context context) {
+        this.m = context.getDrawable(2131231770);
+        this.o = context.getDrawable(2131231756);
+        this.n = context.getDrawable(2131231767);
+        Drawable drawable = context.getDrawable(2131231757);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(2131231762);
+        this.r = context.getDrawable(2131231909);
+        this.s = context.getDrawable(2131232123);
+        this.u = new vj9(2131624107, cn.M(28.0f), cn.M(28.0f), true, null);
+        vj9 vj9Var = new vj9(2131624107, cn.M(28.0f), cn.M(28.0f), true, null);
+        this.t = vj9Var;
+        vj9Var.J(20, false, true);
+        vj9Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int p = or2.p(-16777216, 102);
+        this.d = context.getDrawable(2131232754);
+        this.e = context.getDrawable(2131232753);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(p);
+        this.f = new ColorDrawable(or2.f(0.1f, -16777216, -1));
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bn.release(this, this.c0);
-        this.W = rc9.g(null, this.W);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        zyb zybVar = this.V;
-        if (zybVar != null && zybVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && zybVar.p0 == this) {
-                zybVar.V(canvas);
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.c0 = bn.update(0, this, this.c0, getLayout());
-            this.W = rc9.g(getLayout(), this.W);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((qc9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), qc9.class)).length <= 0) {
-                z = false;
-            }
-            this.a0 = z;
+    public final void a(boolean z, boolean z2) {
+        int i;
+        int i2 = 20;
+        vj9 vj9Var = this.u;
+        if (!z2) {
             if (z) {
-                i = 32;
+                i = 20;
+            } else {
+                i = 0;
             }
-            ghf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.b0 = getLayout();
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = bn.update(0, this, this.c0, getLayout());
-        this.W = rc9.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
-        invalidate();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
+            vj9Var.J(i, false, false);
+            if (!z) {
+                i2 = 0;
+            }
+            vj9Var.L(i2);
+        } else if (z) {
+            if (vj9Var.e0 > 20) {
+                vj9Var.J(0, false, false);
+            }
+            vj9Var.L(20);
+            vj9Var.start();
         } else {
-            z2 = false;
+            int i3 = vj9Var.e0;
+            if (i3 != 0 && i3 < 43) {
+                vj9Var.L(43);
+                vj9Var.start();
+            }
         }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

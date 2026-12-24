@@ -1,39 +1,62 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.View;
-public final class z05 extends qe3 {
-    public final ColorDrawable F;
-    public final i15 G;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class z05 extends LinkedHashMap {
+    public static final int b = 0;
+    public final byte a;
 
-    public z05(i15 i15Var) {
-        this.G = i15Var;
-        this.F = new ColorDrawable(i15Var.z1);
+    public z05(int i, float f, boolean z, byte b2) {
+        super(i, f, z);
+        this.a = b2;
     }
 
-    @Override
-    public final void m() {
-        this.G.m1 = false;
-        super.m();
-    }
-
-    @Override
-    public final boolean r(cj9 cj9Var, mb9 mb9Var, int i, int i2, int i3, int i4) {
-        if (this.G.m1) {
-            v(cj9Var);
-            return false;
+    public final Matcher b(Pattern pattern, String str) {
+        Matcher matcher = (Matcher) get(pattern);
+        if (matcher == null) {
+            Matcher matcher2 = pattern.matcher(str);
+            put(pattern, matcher2);
+            return matcher2;
         }
-        View view = cj9Var.a;
-        if (view instanceof f15) {
-            view.setBackground(this.F);
-            view.setTranslationZ(Math.abs(i4 - i2) / bm.M(44.0f));
-        }
-        return super.r(cj9Var, mb9Var, i, i2, i3, i4);
+        matcher.reset(str);
+        return matcher;
     }
 
     @Override
-    public final void x(cj9 cj9Var) {
-        cj9Var.a.setTranslationZ(0.0f);
-        cj9Var.a.setBackground(null);
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        switch (this.a) {
+            case 0:
+                if (size() > 4) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (size() > 32) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (size() > 600) {
+                    return true;
+                }
+                return false;
+            case 3:
+                if (size() > 512) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if (size() > 100) {
+                    return true;
+                }
+                return false;
+            default:
+                if (size() > 8192) {
+                    return true;
+                }
+                return false;
+        }
     }
 }

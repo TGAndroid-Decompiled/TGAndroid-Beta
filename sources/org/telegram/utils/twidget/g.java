@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class g implements ned, med {
+public final class g implements cod, bod {
     public final Object a;
 
     public g(Object obj) {
@@ -12,7 +12,7 @@ public final class g implements ned, med {
     }
 
     @Override
-    public final void mo20run() {
-        WidgetEngineBackend.m((ned) this.a);
+    public final void mo21run() {
+        WidgetEngineBackend.m((cod) this.a);
     }
 }

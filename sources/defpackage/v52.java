@@ -1,30 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class v52 implements bk {
-    public final byte a;
-    public final c62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+import android.content.Context;
+import android.view.View;
+public final class v52 extends ei6 {
+    public final w52 r;
 
-    public v52(c62 c62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = c62Var;
-        this.c = tL_messageMediaVenue;
+    public v52(w52 w52Var, Context context) {
+        super(context);
+        this.r = w52Var;
     }
 
     @Override
-    public final void F(int i, int i2, boolean z) {
-        byte b = this.a;
-        c62 c62Var = this.b;
-        switch (b) {
-            case 0:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.V(true);
-                return;
-            default:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.V(true);
-                return;
-        }
+    public final int k(int i, View view) {
+        return dg9.f(7.0f, ((y52) this.r.R).M.getPaddingTop(), super.k(i, view));
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

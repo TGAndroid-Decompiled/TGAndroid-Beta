@@ -1,19 +1,12 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class rdf {
-    public final pn7 a(rn7 rn7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = rn7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        vaf.f(z);
-        return b(rn7Var, byteBuffer);
+        return null;
     }
-
-    public abstract pn7 b(rn7 rn7Var, ByteBuffer byteBuffer);
 }

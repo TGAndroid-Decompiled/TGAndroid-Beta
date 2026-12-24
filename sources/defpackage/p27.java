@@ -1,4 +1,3 @@
 package defpackage;
-public final class p27 {
-    public static final p27 a = new Object();
+public class p27 extends o27 {
 }

@@ -1,213 +1,260 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-public final class mkc implements frb {
-    public final m88 a = new m88();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_search;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class mkc extends z5d implements wp4 {
+    public final FrameLayout c0;
+    public final uo9 d0;
+    public final di6 e0;
+    public final lkc f0;
+    public y9c g0;
+    public String h0;
+    public final ArrayList i0;
+    public final ArrayList j0;
+    public int k0;
+    public int l0;
+    public int m0;
+    public int n0;
+    public int o0;
+    public int p0;
+    public int q0;
+    public boolean r0;
+    public boolean s0;
+    public final omb t0;
+    public final zn9 u0;
+    public boolean v0;
+    public final aq0 w0;
+    public final eg9 x0;
+    public final ArrayList y0;
+    public final qkc z0;
 
-    public mkc(List list) {
-        if (list.size() == 1 && (((byte[]) list.get(0)).length == 48 || ((byte[]) list.get(0)).length == 53)) {
-            byte[] bArr = (byte[]) list.get(0);
-            this.c = bArr[24];
-            this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-            this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-            int i = bArr[25] * 20;
-            this.h = i;
-            boolean z = (bArr[0] & 32) != 0;
-            this.b = z;
-            if (z) {
-                this.f = spc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-                return;
-            } else {
-                this.f = 0.85f;
-                return;
-            }
-        }
-        this.c = 0;
-        this.d = -1;
-        this.e = "sans-serif";
-        this.b = false;
-        this.f = 0.85f;
-        this.h = -1;
+    public mkc(qkc qkcVar, Context context) {
+        super(context, null);
+        this.z0 = qkcVar;
+        this.h0 = "empty";
+        this.i0 = new ArrayList();
+        this.j0 = new ArrayList();
+        this.y0 = new ArrayList();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c0 = frameLayout;
+        this.x0 = new eg9(this, (byte) 23);
+        uo9 uo9Var = new uo9(context, null);
+        this.d0 = uo9Var;
+        lkc lkcVar = new lkc(this);
+        this.f0 = lkcVar;
+        uo9Var.setAdapter(lkcVar);
+        di6 di6Var = new di6();
+        this.e0 = di6Var;
+        uo9Var.setLayoutManager(di6Var);
+        uo9Var.setOnItemClickListener(new ng9(this, (byte) 27));
+        uo9Var.setOnScrollListener(new ucb(this, (byte) 9));
+        pt4 pt4Var = new pt4(context, null);
+        pt4Var.setViewType(7);
+        pt4Var.x = false;
+        pt4Var.setUseHeaderOffset(true);
+        omb ombVar = new omb(context, pt4Var, 1, null);
+        this.t0 = ombVar;
+        ombVar.d.setText(xo6.M0(2131747733, null));
+        ombVar.e.setVisibility(8);
+        ombVar.setVisibility(8);
+        ombVar.addView(pt4Var, 0);
+        ombVar.setAnimateLayoutChange(true);
+        uo9Var.setEmptyView(ombVar);
+        uo9Var.a2 = true;
+        uo9Var.b2 = false;
+        frameLayout.addView(ombVar);
+        frameLayout.addView(uo9Var);
+        N();
+        zn9 zn9Var = new zn9(uo9Var, true);
+        this.u0 = zn9Var;
+        uo9Var.setItemsEnterAnimator(zn9Var);
+        aq0 aq0Var = new aq0(this);
+        this.w0 = aq0Var;
+        setAdapter(aq0Var);
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & 255) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
-    }
-
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        boolean z;
-        boolean z2;
-        if (i != i2) {
-            int i6 = i5 | 33;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else if (!z && !z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
-    }
-
-    @Override
-    public final vqb k(int i, int i2, byte[] bArr) {
-        return nu9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        boolean z;
-        String y;
-        int i3;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i4;
-        m88 m88Var = this.a;
-        m88Var.L(i + i2, bArr);
-        m88Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        if (m88Var.a() >= 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        int H = m88Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = m88Var.b;
-            Charset J = m88Var.J();
-            int i9 = H - (m88Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = m88Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            jv5 jv5Var = lv5.b;
-            cw2Var.accept(new f73(-9223372036854775807L, -9223372036854775807L, gk9.e));
+    public final void L(String str) {
+        int i;
+        if (this.v0) {
             return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
+        TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
+        qkc qkcVar = this.z0;
+        tLMethod_messages_search.peer = qkcVar.getMessagesController().m1(-qkcVar.a);
+        tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        tLMethod_messages_search.limit = 20;
+        tLMethod_messages_search.q = str;
+        ArrayList arrayList = this.j0;
+        if (!arrayList.isEmpty()) {
+            tLMethod_messages_search.offset_id = ((fi7) y50.g(1, arrayList)).i1();
         }
-        float f = this.f;
-        while (m88Var.a() >= 8) {
-            int i10 = m88Var.b;
-            int m = m88Var.m();
-            int m2 = m88Var.m();
-            if (m2 == 1937013100) {
-                if (m88Var.a() >= i7) {
-                    z3 = i5;
-                } else {
-                    z3 = i6;
-                }
-                vaf.f(z3);
-                int H2 = m88Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    if (m88Var.a() >= 12) {
-                        z4 = i5;
-                    } else {
-                        z4 = i6;
-                    }
-                    vaf.f(z4);
-                    int H3 = m88Var.H();
-                    int H4 = m88Var.H();
-                    m88Var.O(i7);
-                    int i12 = i11;
-                    int A = m88Var.A();
-                    m88Var.O(i5);
-                    int m3 = m88Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder m4 = nu9.m(H4, "Truncating styl end (", ") to cueText.length() (");
-                        m4.append(spannableStringBuilder.length());
-                        m4.append(").");
-                        rtd.f("Tx3gParser", m4.toString());
-                        H4 = spannableStringBuilder.length();
-                    }
-                    if (H3 >= H4) {
-                        rtd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
-                }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                if (m88Var.a() >= 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                vaf.f(z2);
-                f = spc.h(m88Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
+        this.v0 = true;
+        i = ((e) qkcVar).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_search, new f4b(this, str, (byte) 21));
+    }
+
+    public final void M(View view, int i, String str, boolean z) {
+        this.h0 = str;
+        FrameLayout frameLayout = this.c0;
+        qkc qkcVar = this.z0;
+        int i2 = 0;
+        if (view == frameLayout) {
+            y9c y9cVar = this.g0;
+            if (y9cVar != null) {
+                cn.r(y9cVar);
+                this.g0 = null;
             }
-            m88Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+            this.v0 = false;
+            this.s0 = false;
+            ArrayList arrayList = this.i0;
+            arrayList.clear();
+            this.j0.clear();
+            N();
+            if (TextUtils.isEmpty(str)) {
+                this.r0 = false;
+                arrayList.clear();
+                while (true) {
+                    ArrayList arrayList2 = qkcVar.b;
+                    if (i2 < arrayList2.size()) {
+                        if (((jkc) arrayList2.get(i2)).c != null) {
+                            arrayList.add(((jkc) arrayList2.get(i2)).c);
+                            ((jkc) arrayList2.get(i2)).c.searchQuery = null;
+                        }
+                        i2++;
+                    } else {
+                        N();
+                        return;
+                    }
+                }
+            } else {
+                N();
+                this.r0 = true;
+                this.t0.e(true, true);
+                y9c y9cVar2 = new y9c(this, str, (byte) 9);
+                this.g0 = y9cVar2;
+                cn.h3(y9cVar2, 200L);
+            }
+        } else if (view instanceof xp4) {
+            xp4 xp4Var = (xp4) view;
+            xp4Var.c.b(0, false);
+            xp4Var.h(-qkcVar.a, 0L, 0L, 0L, pq4.n3[((kkc) ((ArrayList) this.w0.b).get(i)).b], false, str, z);
+        } else if (view instanceof gea) {
+            gea geaVar = (gea) view;
+            geaVar.a.b(0, false);
+            geaVar.O = str;
+            geaVar.d(false);
         }
-        cw2Var.accept(new f73(-9223372036854775807L, -9223372036854775807L, lv5.u(new c73(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0))));
+    }
+
+    public final void N() {
+        this.k0 = -1;
+        this.l0 = -1;
+        this.m0 = -1;
+        this.n0 = -1;
+        this.o0 = -1;
+        this.p0 = -1;
+        this.q0 = 0;
+        ArrayList arrayList = this.i0;
+        if (!arrayList.isEmpty()) {
+            int i = this.q0;
+            int i2 = i + 1;
+            this.q0 = i2;
+            this.k0 = i;
+            this.l0 = i2;
+            int size = arrayList.size() + i2;
+            this.q0 = size;
+            this.m0 = size;
+        }
+        ArrayList arrayList2 = this.j0;
+        if (!arrayList2.isEmpty()) {
+            int i3 = this.q0;
+            int i4 = i3 + 1;
+            this.q0 = i4;
+            this.n0 = i3;
+            this.o0 = i4;
+            int size2 = arrayList2.size() + i4;
+            this.q0 = size2;
+            this.p0 = size2;
+        }
+        this.f0.f();
     }
 
     @Override
-    public final int o() {
-        return 2;
+    public final boolean b(op4 op4Var) {
+        if (op4Var == null) {
+            return false;
+        }
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.y0;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            fi7 fi7Var = (fi7) arrayList.get(i);
+            if (fi7Var != null && fi7Var.i1() == op4Var.b && fi7.E0(fi7Var.k) == op4Var.a) {
+                return true;
+            }
+            i++;
+        }
     }
 
     @Override
-    public final void reset() {
+    public final void c() {
+        a aVar;
+        aVar = ((e) this.z0).actionBar;
+        aVar.V(null, null);
+    }
+
+    @Override
+    public final void g(fi7 fi7Var, View view, int i) {
+        a aVar;
+        ArrayList arrayList = this.y0;
+        if (!arrayList.remove(fi7Var)) {
+            arrayList.add(fi7Var);
+        }
+        if (arrayList.isEmpty()) {
+            aVar = ((e) this.z0).actionBar;
+            aVar.C();
+        }
+    }
+
+    @Override
+    public final void k(fi7 fi7Var) {
+        int i;
+        Bundle bundle = new Bundle();
+        long E0 = fi7.E0(fi7Var.k);
+        boolean B = km3.B(E0);
+        qkc qkcVar = this.z0;
+        if (B) {
+            bundle.putInt("enc_id", (int) (E0 & 4294967295L));
+        } else if (!km3.D(E0)) {
+            i = ((e) qkcVar).currentAccount;
+            TLRPC.Chat N0 = pq7.v1(k5.a(i).a).N0(Long.valueOf(-E0));
+            if (N0 != null && N0.migrated_to != null) {
+                bundle.putLong("migrated_to", E0);
+                E0 = -N0.migrated_to.channel_id;
+            }
+            bundle.putLong("chat_id", -E0);
+        } else {
+            bundle.putLong("user_id", E0);
+        }
+        bundle.putInt("message_id", fi7Var.i1());
+        qkcVar.presentFragment(new yx1(bundle));
+    }
+
+    @Override
+    public final boolean r() {
+        a aVar;
+        aVar = ((e) this.z0).actionBar;
+        return aVar.D();
     }
 }

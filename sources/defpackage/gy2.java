@@ -1,210 +1,68 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.AssetFileDescriptor;
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-public final class gy2 extends ah0 {
-    public final ContentResolver a;
-    public Uri b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+public final class gy2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Serializable e;
+    public final Object f;
 
-    public gy2(Context context) {
-        super(false);
-        this.a = context.getContentResolver();
+    public gy2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = serializable;
+        this.f = obj;
     }
 
     @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new aa3(e, 2000);
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.e;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) serializable, (String) obj);
+                return;
+            default:
+                Bitmap[] bitmapArr = (Bitmap[]) serializable;
+                kyc kycVar = (kyc) obj;
+                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Path path = new Path();
+                RectF rectF = new RectF();
+                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+                float f = i;
+                path.addRoundRect(rectF, f, f, Path.Direction.CW);
+                canvas.clipPath(path);
+                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
+                    if (bitmapArr[i4] != null) {
+                        canvas.save();
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
+                        canvas.scale(max, max);
+                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
+                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
+                        canvas.restore();
+                        cn.A2(bitmapArr[i4]);
                     }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
                 }
-            } catch (IOException e2) {
-                throw new aa3(e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new aa3(e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
+                Utilities.stackBlurBitmap(createBitmap, 1);
+                cn.g3(new bj8(kycVar, createBitmap, (byte) 25));
+                return;
         }
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override
-    public final long open(da3 da3Var) {
-        int i;
-        int i2;
-        AssetFileDescriptor openAssetFileDescriptor;
-        long j;
-        long min;
-        try {
-            try {
-                Uri uri = da3Var.a;
-                long j2 = da3Var.f;
-                long j3 = da3Var.e;
-                Uri normalizeScheme = uri.normalizeScheme();
-                this.b = normalizeScheme;
-                transferInitializing(da3Var);
-                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
-                ContentResolver contentResolver = this.a;
-                if (equals) {
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
-                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
-                } else {
-                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
-                }
-                this.c = openAssetFileDescriptor;
-                if (openAssetFileDescriptor != null) {
-                    long length = openAssetFileDescriptor.getLength();
-                    FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
-                    this.d = fileInputStream;
-                    int i3 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
-                    if (i3 != 0 && j3 > length) {
-                        throw new aa3((Exception) null, 2008);
-                    }
-                    long startOffset = openAssetFileDescriptor.getStartOffset();
-                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                    if (skip == j3) {
-                        if (i3 == 0) {
-                            FileChannel channel = fileInputStream.getChannel();
-                            long size = channel.size();
-                            if (size == 0) {
-                                this.e = -1L;
-                                j = -1;
-                            } else {
-                                j = size - channel.position();
-                                this.e = j;
-                                if (j < 0) {
-                                    throw new aa3((Exception) null, 2008);
-                                }
-                            }
-                        } else {
-                            j = length - skip;
-                            this.e = j;
-                            if (j < 0) {
-                                throw new aa3((Exception) null, 2008);
-                            }
-                        }
-                        int i4 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                        if (i4 != 0) {
-                            if (j == -1) {
-                                min = j2;
-                            } else {
-                                min = Math.min(j, j2);
-                            }
-                            this.e = min;
-                        }
-                        this.f = true;
-                        transferStarted(da3Var);
-                        if (i4 != 0) {
-                            return j2;
-                        }
-                        return this.e;
-                    }
-                    throw new aa3((Exception) null, 2008);
-                }
-                i = 2000;
-                try {
-                    throw new aa3(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
-                } catch (IOException e) {
-                    e = e;
-                    if (e instanceof FileNotFoundException) {
-                        i2 = 2005;
-                    } else {
-                        i2 = i;
-                    }
-                    throw new aa3(e, i2);
-                }
-            } catch (IOException e2) {
-                e = e2;
-                i = 2000;
-            }
-        } catch (fy2 e3) {
-            throw e3;
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new aa3(e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = spc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.e;
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
     }
 }

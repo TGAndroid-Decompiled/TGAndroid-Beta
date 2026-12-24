@@ -1,34 +1,13 @@
 package defpackage;
-public final class hrf extends xxf {
-    private static final hrf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
 
-    static {
-        hrf hrfVar = new hrf();
-        zzb = hrfVar;
-        xxf.e(hrf.class, hrfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new hrf();
-            }
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
+public abstract class hrf {
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
         }
-        return (byte) 1;
     }
 }

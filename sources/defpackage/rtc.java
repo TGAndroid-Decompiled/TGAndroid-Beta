@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class rtc extends gy {
-    private final Path h;
-    public final ttc n;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class rtc implements Executor {
+    public static final rtc a;
+    public static final Handler b;
+    public static final rtc[] c;
 
-    public rtc(ttc ttcVar, Context context) {
-        super(context);
-        this.n = ttcVar;
-        this.h = new Path();
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        c = new rtc[]{r0};
+        b = new Handler(Looper.getMainLooper());
+    }
+
+    public static rtc valueOf(String str) {
+        return (rtc) Enum.valueOf(rtc.class, str);
+    }
+
+    public static rtc[] values() {
+        return (rtc[]) c.clone();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.h;
-        ttc ttcVar = this.n;
-        ttc.a(path, rectF, ttcVar.R, 0.6f, ttcVar.n);
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

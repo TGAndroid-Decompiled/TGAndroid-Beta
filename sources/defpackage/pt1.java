@@ -1,63 +1,88 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class pt1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class pt1 implements View.OnTouchListener {
+    public View a;
+    public o8 b;
+    public final Rect c = new Rect();
+    public boolean d;
+    public boolean e;
+    public final p45 f;
+    public final int[] h;
+    public View n;
+    public float r;
+    public float s;
+    public final ImageView w;
+    public final yx1 x;
 
-    public pt1(uz6 uz6Var, int i, boolean z, cqc cqcVar) {
-        this.a = (byte) 8;
-        this.d = uz6Var;
-        this.c = i;
-        this.b = z;
-        this.e = cqcVar;
+    public pt1(yx1 yx1Var, ImageView imageView) {
+        this.x = yx1Var;
+        this.w = imageView;
+        p45 p45Var = new p45((Context) null, new up4(this, (byte) 16));
+        this.f = p45Var;
+        this.h = new int[2];
+        p45Var.v = true;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt1.run():void");
-    }
-
-    public pt1(qt1 qt1Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = qt1Var;
-        this.b = z;
-        this.e = arrayList;
-        this.c = i;
-    }
-
-    public pt1(cza czaVar, boolean z, int i, yd2 yd2Var) {
-        this.a = (byte) 10;
-        this.d = czaVar;
-        this.b = z;
-        this.c = i;
-        this.e = yd2Var;
-    }
-
-    public pt1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.e = obj2;
-        this.b = z;
-    }
-
-    public pt1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = i;
-        this.b = z;
-    }
-
-    public pt1(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        View view2;
+        this.a = view;
+        if (motionEvent.getAction() == 0) {
+            this.r = motionEvent.getX();
+            this.s = motionEvent.getY();
+            this.e = false;
+        }
+        this.f.a(motionEvent);
+        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
+            View view3 = this.a;
+            int[] iArr = this.h;
+            view3.getLocationOnScreen(iArr);
+            float x = motionEvent.getX() + iArr[0];
+            float y = motionEvent.getY() + iArr[1];
+            this.b.getContentView().getLocationOnScreen(iArr);
+            float f = x - iArr[0];
+            float f2 = y - iArr[1];
+            this.n = null;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
+            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
+                Rect rect = this.c;
+                childAt.getHitRect(rect);
+                childAt.getTag();
+                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
+                    if (!rect.contains((int) f, (int) f2)) {
+                        childAt.setPressed(false);
+                        childAt.setSelected(false);
+                    } else {
+                        childAt.setPressed(true);
+                        childAt.setSelected(true);
+                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
+                        this.n = childAt;
+                    }
+                }
+            }
+        }
+        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > cn.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > cn.e * 2.0f) {
+            this.e = true;
+            this.a.setPressed(false);
+            this.a.setSelected(false);
+        }
+        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
+            View view4 = this.n;
+            if (view4 != null) {
+                view4.callOnClick();
+                this.d = true;
+                return true;
+            } else if (this.b == null && (view2 = this.a) != null) {
+                view2.callOnClick();
+            }
+        }
+        return true;
     }
 }

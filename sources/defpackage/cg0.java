@@ -1,21 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cg0 extends c4 {
-    public static final Parcelable.Creator<cg0> CREATOR = new t0f((byte) 9);
-    public double a;
-    public double b;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+public final class cg0 extends ImageView {
+    public long a;
+    public final dg0 b;
+
+    public cg0(dg0 dg0Var, Activity activity) {
+        super(activity);
+        this.b = dg0Var;
+        this.a = 0L;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        double d = this.a;
-        vcf.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        double d2 = this.b;
-        vcf.q(parcel, 3, 8);
-        parcel.writeDouble(d2);
-        vcf.s(parcel, r);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        kyc kycVar;
+        int action = motionEvent.getAction();
+        dg0 dg0Var = this.b;
+        if (action == 0) {
+            if (System.currentTimeMillis() < this.a + 350) {
+                return false;
+            }
+            this.a = System.currentTimeMillis();
+            dg0Var.b = true;
+            dg0Var.c = false;
+            cn.h3(new cf(dg0Var, 350, (byte) 9), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            dg0Var.b = false;
+            if (!dg0Var.c && (kycVar = dg0Var.d) != null) {
+                kycVar.a(Boolean.FALSE);
+                try {
+                    dg0Var.a.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

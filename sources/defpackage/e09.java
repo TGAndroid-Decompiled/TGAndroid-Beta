@@ -1,35 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class e09 implements View.OnClickListener {
+import android.animation.ValueAnimator;
+public final class e09 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ProfileActivity b;
-    public final String c;
+    public final h09 b;
 
-    public e09(ProfileActivity profileActivity, String str, byte b) {
+    public e09(h09 h09Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+        this.b = h09Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
+        h09 h09Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.g7;
-                Activity parentActivity = profileActivity.getParentActivity();
-                s11.u(parentActivity, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                h09Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h09Var.c(true);
                 return;
             default:
-                RectF rectF2 = ProfileActivity.g7;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                s11.u(parentActivity2, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
+                h09Var.getClass();
+                h09Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h09Var.c(true);
                 return;
         }
     }

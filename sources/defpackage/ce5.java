@@ -1,16 +1,40 @@
 package defpackage;
+public final class ce5 implements Runnable {
+    public final byte a;
+    public final dyc b;
+    public final Exception c;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ce5 extends mi9 {
+    public ce5(dyc dycVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = dycVar;
+        this.c = exc;
+    }
+
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        RecyclerView.U(view);
-        if (!jg5.q5) {
-            rect.set(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        } else {
-            rect.set(0, bm.M(4.0f), 0, bm.M(4.0f));
+    public final void run() {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        dyc dycVar = this.b;
+        switch (b) {
+            case 0:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                dycVar.a(null, str);
+                return;
+            case 1:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                dycVar.a(null, str);
+                return;
+            case 2:
+                dycVar.a(null, exc.getMessage());
+                return;
+            default:
+                dycVar.a(null, exc.getMessage());
+                return;
         }
     }
 }

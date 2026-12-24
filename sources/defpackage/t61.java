@@ -1,151 +1,62 @@
 package defpackage;
 
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class t61 implements Iterator {
-    public final byte a = 2;
-    public int b = 0;
-    public final int c;
-    public final Object d;
+public final class t61 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    public t61(jwd jwdVar) {
-        this.d = jwdVar;
-        this.c = jwdVar.size();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                    return true;
+    public t61(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new s61(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
                 }
-                return false;
-            case 1:
-                if (this.b < this.c) {
-                    return true;
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    if (min == 11) {
+                        str2 = str3.concat("...");
+                    } else {
+                        str2 = str3;
+                    }
+                    this.a[min] = str2;
                 }
-                return false;
-            case 2:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
+                Log.v("CarApp.Bun", str2.concat(v61.i(obj.getClass()) + " " + str));
+            }
         }
     }
 
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((w61) obj).m(i2));
-                }
-                ad5.n();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((jwd) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((cee) obj).i(i4));
-                }
-                ad5.n();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((ste) obj).i(i5));
-                }
-                ad5.n();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((u1f) obj).k(i6));
-                }
-                ad5.n();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((zwf) obj).i(i7));
-                }
-                ad5.n();
-                return null;
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((s61) descendingIterator.next()).a());
+            min = i;
         }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
     }
 
     @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public t61(cee ceeVar) {
-        this.d = ceeVar;
-        this.c = ceeVar.j();
-    }
-
-    public t61(ste steVar) {
-        this.d = steVar;
-        this.c = steVar.k();
-    }
-
-    public t61(zwf zwfVar) {
-        this.d = zwfVar;
-        this.c = zwfVar.j();
-    }
-
-    public t61(u1f u1fVar) {
-        this.d = u1fVar;
-        this.c = u1fVar.i();
-    }
-
-    public t61(w61 w61Var) {
-        this.d = w61Var;
-        this.c = w61Var.size();
+    public final void close() {
+        this.b.removeFirst();
     }
 }

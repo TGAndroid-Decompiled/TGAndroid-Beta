@@ -1,9 +1,7 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class thc {
     public int a;
-    public String b;
-    public String c;
-    public TLRPC.TL_textWithEntities d;
+    public int b;
+    public byte[] c;
+    public int[] d;
 }

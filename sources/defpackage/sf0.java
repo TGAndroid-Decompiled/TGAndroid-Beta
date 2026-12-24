@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.os.Handler;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 public final class sf0 {
-    public final Handler a;
-    public final uc3 b;
-    public boolean c;
+    public static final AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(sf0.class, "notCompletedCount$volatile");
+    public final gk3[] a;
+    private volatile int notCompletedCount$volatile;
 
-    public sf0(Handler handler, uc3 uc3Var) {
-        this.a = handler;
-        this.b = uc3Var;
+    public sf0(gk3[] gk3VarArr) {
+        this.a = gk3VarArr;
+        this.notCompletedCount$volatile = gk3VarArr.length;
     }
 }

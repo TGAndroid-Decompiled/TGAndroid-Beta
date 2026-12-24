@@ -1,28 +1,17 @@
 package defpackage;
-public enum tve implements e7f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
+public final class tve implements y68 {
+    public static final tve a = new Object();
 
-    tve(int i) {
-        this.a = i;
+    static {
+        xyb.w(xyb.o(d1e.class, new wzd(1)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + tve.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

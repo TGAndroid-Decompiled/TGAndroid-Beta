@@ -1,47 +1,35 @@
 package defpackage;
 public abstract class eif {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                vi6.i(nu9.k(i2, "negative size: "));
-                return;
+    public static ax8 a(ax8 ax8Var, ax8 ax8Var2) {
+        if (ax8Var != null) {
+            ht4 ht4Var = ax8Var.a;
+            if (ax8Var2 != null) {
+                zw8 zw8Var = new zw8();
+                for (int i = 0; i < ht4Var.a.size(); i++) {
+                    if (ax8Var2.a(ht4Var.a(i))) {
+                        zw8Var.a.b(ht4Var.a(i));
+                    }
+                }
+                return zw8Var.b();
             }
-            a = fif.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = fif.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        throw new IndexOutOfBoundsException(a);
+        return ax8.b;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = fif.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
+    public static void b(ex8 ex8Var, ia7 ia7Var) {
+        int i = ia7Var.b;
+        long j = ia7Var.c;
+        b16 b16Var = ia7Var.a;
+        if (i == -1) {
+            if (ex8Var.m0(20)) {
+                ex8Var.N0(b16Var);
+            } else if (!b16Var.isEmpty()) {
+                ex8Var.D0((s67) b16Var.get(0));
             }
-        } else {
-            c = c(i, i3, "start index");
+        } else if (ex8Var.m0(20)) {
+            ex8Var.T(b16Var, ia7Var.b, j);
+        } else if (!b16Var.isEmpty()) {
+            ex8Var.r((s67) b16Var.get(0), j);
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return fif.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return fif.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
     }
 }

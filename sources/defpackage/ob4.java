@@ -1,123 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.os.Looper;
-import android.util.Log;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.Interpolator;
-public final class ob4 {
-    public final byte a;
-    public final nb4 b;
-    public Interpolator c;
-    public long d;
-    public byte e;
-    public float f;
-    public float g;
-    public boolean h;
-    public ValueAnimator i;
-
-    public ob4(int i, nb4 nb4Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
-        this.b = nb4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = f;
-    }
-
-    public final void a(float f) {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (this.h) {
-                b();
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class ob4 extends nb4 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = qb4.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            fi7 fi7Var = new fi7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long E0 = fi7.E0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
             }
-            float f2 = this.f;
-            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-            byte b = this.a;
-            nb4 nb4Var = this.b;
-            if (i == 0) {
-                nb4Var.o0(f2, b);
-                return;
+            mv6 mv6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) mv6Var.f(E0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                mv6Var.k(E0, tL_messages_messages);
             }
-            if (!this.h) {
-                this.h = true;
+            tL_messages_messages.messages.add(b);
+            mv6 mv6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) mv6Var2.f(E0);
+            if (arrayList2 == null) {
+                arrayList2 = yz6.q(mv6Var2, E0);
             }
-            float f3 = f - f2;
-            long j = this.d;
-            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-                j = 0;
-            }
-            if (j <= 0) {
-                d(f, 1.0f);
-                if (this.h) {
-                    this.h = false;
-                }
-                nb4Var.o0(f, b);
-                return;
-            }
-            this.g = f;
-            DecelerateInterpolator decelerateInterpolator = vo.a;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.i = ofFloat;
-            ofFloat.setDuration(j);
-            this.i.setInterpolator(this.c);
-            this.i.addUpdateListener(new gz1(this, f2, f3, (byte) 3));
-            this.i.addListener(new mb4(this, f2, f3, (byte) 0));
-            long j2 = this.e;
-            if (j2 != 0) {
-                this.i.setStartDelay(j2);
-            }
-            try {
-                this.i.start();
-                return;
-            } catch (Throwable th) {
-                Log.e("tgx", "Cannot start animation", th);
-                c(f);
-                return;
-            }
+            arrayList2.add(fi7Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
-        ad5.h();
-    }
-
-    public final boolean b() {
-        if (this.h) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (this.h) {
-                    this.h = false;
-                }
-                ValueAnimator valueAnimator = this.i;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.i = null;
-                    return true;
-                }
-                return true;
-            }
-            ad5.h();
-        }
-        return false;
-    }
-
-    public final void c(float f) {
-        boolean b = b();
-        if (!d(f, 1.0f) && !b) {
-            return;
-        }
-        this.b.o0(f, this.a);
-    }
-
-    public final boolean d(float f, float f2) {
-        if (this.f != f) {
-            this.f = f;
-            this.b.y(this.a, f, f2, this);
-            return true;
-        }
-        return false;
-    }
-
-    public ob4(int i, nb4 nb4Var, Interpolator interpolator, long j) {
-        this.a = i;
-        this.b = nb4Var;
-        this.c = interpolator;
-        this.d = j;
     }
 }

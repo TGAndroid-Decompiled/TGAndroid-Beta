@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class pwf {
-    public static final int a = 0;
+public final class pwf extends g7g {
 }

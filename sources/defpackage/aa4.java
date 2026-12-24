@@ -1,50 +1,27 @@
 package defpackage;
+public final class aa4 implements cba {
+    @Override
+    public final int a() {
+        return 0;
+    }
 
-import java.util.List;
-public interface aa4 {
-    boolean a(int i, long j);
+    @Override
+    public final boolean j() {
+        return true;
+    }
 
-    void b(long j, long j2, long j3, List list, du6[] du6VarArr);
+    @Override
+    public final int o(long j) {
+        return 0;
+    }
 
-    sec c();
+    @Override
+    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
+        bf3Var.setFlags(4);
+        return -4;
+    }
 
-    int d();
-
-    int e(is4 is4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, bk2 bk2Var, List list);
-
-    void h(boolean z);
-
-    is4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    is4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override
+    public final void g() {
+    }
 }

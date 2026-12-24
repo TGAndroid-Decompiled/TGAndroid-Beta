@@ -1,49 +1,118 @@
 package defpackage;
 
-import org.telegram.ui.o;
-public final class qu extends z7e {
-    public final byte a;
-    public final Object b;
+import java.util.Iterator;
+import java.util.Map;
+public final class qu implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
+    public final ru d;
 
-    public qu(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qu(ru ruVar) {
+        this.d = ruVar;
+        this.a = ruVar.c - 1;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 3:
-                ((tpa) this.b).P1 = true;
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o oVar = (o) obj;
-                qyb qybVar = oVar.R0;
-                if (qybVar == null || !qybVar.w()) {
+    public final boolean equals(Object obj) {
+        if (this.c) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                int i = this.b;
+                ru ruVar = this.d;
+                if (q46.a(key, ruVar.f(i)) && q46.a(entry.getValue(), ruVar.i(this.b))) {
                     return true;
                 }
-                oVar.R0.e(false);
-                return false;
-            case 1:
-                z = ((lb5) obj).m;
-                break;
-            case 2:
-                z = ((cc5) obj).d;
-                break;
-            default:
-                return super.b();
+            }
+            return false;
         }
-        return !z;
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        if (this.c) {
+            int i2 = this.b;
+            ru ruVar = this.d;
+            Object f = ruVar.f(i2);
+            Object i3 = ruVar.i(this.b);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
+            }
+            if (i3 != null) {
+                i = i3.hashCode();
+            }
+            return hashCode ^ i;
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return 0;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b++;
+            this.c = true;
+            return this;
+        }
+        ff5.o();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        if (this.c) {
+            this.d.g(this.b);
+            this.b--;
+            this.a--;
+            this.c = false;
+            return;
+        }
+        w5c.e();
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        w5c.h("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

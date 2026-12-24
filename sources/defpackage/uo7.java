@@ -1,86 +1,56 @@
 package defpackage;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class uo7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+import org.telegram.tgnet.TLRPC;
+public final class uo7 implements Runnable {
+    public final byte a;
+    public final pq7 b;
+    public final TLRPC.Dialog c;
 
-    public uo7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
-    }
-
-    public final cf6 a(Callable callable) {
-        return (cf6) super.submit(callable);
+    public uo7(pq7 pq7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = dialog;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.f(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new ijc(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (cf6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (cf6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (cf6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new ijc(callable);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Dialog dialog = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                if (g41.a) {
+                    tk4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (pq7Var.getMediaDataController().U(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) pq7Var.W.f(dialog.id);
+                    if (dialog2 == null) {
+                        if (g41.a) {
+                            tk4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        et7 messagesStorage = pq7Var.getMessagesStorage();
+                        messagesStorage.a.b(new gp6(messagesStorage, dialog.id, new uo7(pq7Var, dialog, (byte) 2), (byte) 21));
+                        return;
+                    }
+                    if (g41.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(dialog.id);
+                        sb.append(" current dialog top message ");
+                        y50.q(dialog2.top_message, sb);
+                    }
+                    if (dialog2.top_message == 0) {
+                        pq7Var.V(3, dialog.id, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                pq7Var.Z0.e(dialog.id);
+                return;
+            default:
+                pq7Var.V(3, dialog.id, false);
+                return;
+        }
     }
 }

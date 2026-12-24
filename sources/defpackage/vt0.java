@@ -1,26 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class vt0 implements vpc {
+import android.view.View;
+public final class vt0 implements View.OnClickListener {
     public final byte a;
-    public final fu0 b;
+    public final du0 b;
 
-    public vt0(fu0 fu0Var, byte b) {
+    public vt0(du0 du0Var, byte b) {
         this.a = b;
-        this.b = fu0Var;
+        this.b = du0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        String str;
+        byte b = this.a;
+        du0 du0Var = this.b;
+        switch (b) {
             case 0:
-                this.b.q0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
+                cza czaVar = du0Var.J;
+                gpb gpbVar = du0Var.a;
+                if (gpbVar == null) {
+                    str = "";
+                } else {
+                    str = gpbVar.E;
+                }
+                czaVar.a(str);
                 return;
             default:
-                jmc jmcVar = (jmc) obj2;
-                this.b.p0((ArrayList) obj);
+                du0Var.J.b(du0Var.a.E);
                 return;
         }
     }

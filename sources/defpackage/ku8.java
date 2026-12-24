@@ -1,18 +1,24 @@
 package defpackage;
-public final class ku8 implements ea3 {
-    public final ea3 a;
+public final class ku8 implements Runnable {
+    public final byte a;
+    public final ou8 b;
 
-    public ku8(ea3 ea3Var) {
-        this.a = ea3Var;
+    public ku8(ou8 ou8Var, byte b) {
+        this.a = b;
+        this.b = ou8Var;
     }
 
     @Override
-    public final Object a(ow4 ow4Var, oz2 oz2Var) {
-        return this.a.a(new ju8(ow4Var, null, (byte) 0), oz2Var);
-    }
-
-    @Override
-    public final jq4 getData() {
-        return this.a.getData();
+    public final void run() {
+        byte b = this.a;
+        ou8 ou8Var = this.b;
+        switch (b) {
+            case 0:
+                ou8Var.d();
+                return;
+            default:
+                ou8Var.f();
+                return;
+        }
     }
 }

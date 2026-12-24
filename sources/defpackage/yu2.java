@@ -1,55 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class yu2 extends mu2 {
-    public final String d;
-    public final int e;
-    public volatile String f;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+public final class yu2 {
+    public final String a;
+    public final Set b;
+    public final Set c;
+    public final byte d;
+    public final boolean e;
+    public final mv2 f;
+    public final Set g;
 
-    public yu2(int i, String str, String str2) {
-        super(str);
-        this.d = str2;
-        this.e = i;
-        this.f = str2;
+    public yu2(String str, Set set, Set set2, int i, int i2, mv2 mv2Var, Set set3) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableSet(set);
+        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.d = i;
+        this.e = i2;
+        this.f = mv2Var;
+        this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
-            return false;
-        }
-        String str = ((TLRPC.TL_jsonString) jSONValue).value;
-        if (TextUtils.equals(str, this.f)) {
-            return false;
-        }
-        this.f = str;
-        editor.putString(e(), str);
-        return true;
+    public static xu2 a(ei9 ei9Var) {
+        return new xu2(ei9Var, new ei9[0]);
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2 && !TextUtils.equals(this.f, this.d)) {
-            this.f = this.d;
-            editor.remove(e());
-            return true;
-        }
-        return false;
+    public static xu2 b(Class cls) {
+        return new xu2(cls, new Class[0]);
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getString(e(), this.d);
-        } catch (ClassCastException e) {
-            zf4.g(e, true);
-            this.f = this.d;
+    public static yu2 c(Object obj, Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        HashSet hashSet2 = new HashSet();
+        HashSet hashSet3 = new HashSet();
+        hashSet.add(ei9.a(cls));
+        for (Class cls2 : clsArr) {
+            clf.a(cls2, "Null interface");
+            hashSet.add(ei9.a(cls2));
         }
+        return new yu2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new wu2(obj, (byte) 0), hashSet3);
     }
 
     public final String toString() {
-        return this.a + "=" + this.f;
+        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

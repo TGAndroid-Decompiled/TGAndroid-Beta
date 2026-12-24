@@ -1,7 +1,3 @@
 package defpackage;
-public final class hi0 extends z1 {
-    @Override
-    public final long getContentSize() {
-        return 0L;
-    }
+public interface hi0 {
 }

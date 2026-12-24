@@ -1,62 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class ay2 implements tw7 {
+import org.telegram.tgnet.ConnectionsManager;
+public final class ay2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final boolean b;
+    public final int c;
+    public final int d;
 
-    public ay2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ay2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                k40 k40Var = (k40) obj;
-                if (i == 25) {
-                    k40Var.o(false);
-                    return;
-                }
+                boolean z = this.b;
+                ConnectionsManager.i(this.c, this.d, z);
                 return;
             case 1:
-                fzb fzbVar = (fzb) obj;
-                if (i == 268) {
-                    fzbVar.getTextView().invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                ((jy0) obj).invalidate();
-                return;
-            case 3:
-                hb9 hb9Var = (hb9) obj;
-                if (objArr.length > 1 && objArr[1] == hb9Var.k2) {
-                    hb9Var.y0();
-                    return;
-                }
-                return;
-            case 4:
-                rwb rwbVar = (rwb) obj;
-                if (i == 262) {
-                    bm.g3(new mcb(rwbVar, (byte) 28));
-                    return;
-                }
-                return;
-            case 5:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
+                ConnectionsManager.n(this.c, this.d, this.b);
                 return;
             default:
-                m8d m8dVar = (m8d) obj;
-                if (!m8dVar.r && (zaVar = m8dVar.a) != null) {
-                    zaVar.g3.O(true);
-                    return;
-                }
+                boolean z2 = this.b;
+                ConnectionsManager.m(this.c, this.d, z2);
                 return;
         }
+    }
+
+    public ay2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

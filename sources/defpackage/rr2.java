@@ -1,132 +1,131 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class rr2 extends AbstractSet {
-    public final byte a;
-    public final ur2 b;
+import java.io.Serializable;
+public final class rr2 implements k23, Serializable {
+    public final k23 a;
+    public final i23 b;
 
-    public rr2(ur2 ur2Var, byte b) {
-        this.a = b;
-        this.b = ur2Var;
+    public rr2(i23 i23Var, k23 k23Var) {
+        k23Var.getClass();
+        this.a = k23Var;
+        this.b = i23Var;
     }
 
-    @Override
-    public final void clear() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                ur2Var.clear();
-                return;
-            default:
-                ur2Var.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ur2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this != obj) {
+            if (obj instanceof rr2) {
+                rr2 rr2Var = (rr2) obj;
+                int i = 2;
+                rr2 rr2Var2 = rr2Var;
+                int i2 = 2;
+                while (true) {
+                    k23 k23Var = rr2Var2.a;
+                    if (k23Var instanceof rr2) {
+                        rr2Var2 = (rr2) k23Var;
+                    } else {
+                        rr2Var2 = null;
+                    }
+                    if (rr2Var2 == null) {
+                        break;
+                    }
+                    i2++;
                 }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = ur2Var.f(entry.getKey());
-                    if (f != -1 && o9f.a(ur2Var.l(f), entry.getValue())) {
+                rr2 rr2Var3 = this;
+                while (true) {
+                    k23 k23Var2 = rr2Var3.a;
+                    if (k23Var2 instanceof rr2) {
+                        rr2Var3 = (rr2) k23Var2;
+                    } else {
+                        rr2Var3 = null;
+                    }
+                    if (rr2Var3 == null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (i2 == i) {
+                    while (true) {
+                        i23 i23Var = this.b;
+                        if (!q46.a(rr2Var.get(i23Var.getKey()), i23Var)) {
+                            z = false;
+                            break;
+                        }
+                        k23 k23Var3 = this.a;
+                        if (k23Var3 instanceof rr2) {
+                            this = (rr2) k23Var3;
+                        } else {
+                            k23Var3.getClass();
+                            i23 i23Var2 = (i23) k23Var3;
+                            z = q46.a(rr2Var.get(i23Var2.getKey()), i23Var2);
+                            break;
+                        }
+                    }
+                    if (z) {
                         return true;
                     }
                 }
-                return false;
-            default:
-                return ur2Var.containsKey(obj);
+            }
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ur2Var.d();
-                if (d != null) {
-                    return d.entrySet().iterator();
-                }
-                return new qr2(ur2Var, (byte) 1);
-            default:
-                Map d2 = ur2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().iterator();
-                }
-                return new qr2(ur2Var, (byte) 0);
-        }
+    public final Object fold(Object obj, q15 q15Var) {
+        return q15Var.invoke(this.a.fold(obj, q15Var), this.b);
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ur2Var.d();
-                if (d != null) {
-                    return d.entrySet().remove(obj);
-                }
-                if (!(obj instanceof Map.Entry)) {
-                    return false;
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                if (ur2Var.i()) {
-                    return false;
-                }
-                int e = ur2Var.e();
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                Object obj2 = ur2Var.b;
-                Objects.requireNonNull(obj2);
-                int[] iArr = ur2Var.c;
-                Objects.requireNonNull(iArr);
-                Object[] objArr = ur2Var.d;
-                Objects.requireNonNull(objArr);
-                Object[] objArr2 = ur2Var.e;
-                Objects.requireNonNull(objArr2);
-                int c = cce.c(key, value, e, obj2, iArr, objArr, objArr2);
-                if (c == -1) {
-                    return false;
-                }
-                ur2Var.h(c, e);
-                ur2Var.h--;
-                ur2Var.f += 32;
-                return true;
-            default:
-                Map d2 = ur2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().remove(obj);
-                }
-                if (ur2Var.j(obj) == ur2.w) {
-                    return false;
-                }
-                return true;
+    public final i23 get(j23 j23Var) {
+        j23Var.getClass();
+        while (true) {
+            i23 i23Var = this.b.get(j23Var);
+            if (i23Var != null) {
+                return i23Var;
+            }
+            k23 k23Var = this.a;
+            if (k23Var instanceof rr2) {
+                this = (rr2) k23Var;
+            } else {
+                return k23Var.get(j23Var);
+            }
         }
     }
 
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
     @Override
-    public final int size() {
-        byte b = this.a;
-        ur2 ur2Var = this.b;
-        switch (b) {
-            case 0:
-                return ur2Var.size();
-            default:
-                return ur2Var.size();
+    public final k23 minusKey(j23 j23Var) {
+        j23Var.getClass();
+        i23 i23Var = this.b;
+        i23 i23Var2 = i23Var.get(j23Var);
+        k23 k23Var = this.a;
+        if (i23Var2 != null) {
+            return k23Var;
         }
+        k23 minusKey = k23Var.minusKey(j23Var);
+        if (minusKey == k23Var) {
+            return this;
+        }
+        if (minusKey == v94.a) {
+            return i23Var;
+        }
+        return new rr2(i23Var, minusKey);
+    }
+
+    @Override
+    public final k23 plus(k23 k23Var) {
+        k23Var.getClass();
+        if (k23Var == v94.a) {
+            return this;
+        }
+        return (k23) k23Var.fold(this, new qr2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new qr2((byte) 0))) + ']';
     }
 }

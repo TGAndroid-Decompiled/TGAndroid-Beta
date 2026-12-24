@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.os.LocaleList;
-public abstract class tp {
-    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
-        LocaleList locales = configuration.getLocales();
-        LocaleList locales2 = configuration2.getLocales();
-        if (!locales.equals(locales2)) {
-            configuration3.setLocales(locales2);
-            configuration3.locale = configuration2.locale;
+import android.util.Property;
+public abstract class tp extends Property {
+    public final byte a;
+
+    public tp(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(Integer.class, str);
+                return;
+            default:
+                return;
         }
     }
 
-    public static yi6 b(Configuration configuration) {
-        return yi6.b(configuration.getLocales().toLanguageTags());
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
     }
 
-    public static void c(yi6 yi6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(yi6Var.a.a()));
-    }
+    public abstract void b(int i, Object obj);
 
-    public static void d(Configuration configuration, yi6 yi6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(yi6Var.a.a()));
+    public abstract void c(Object obj, float f);
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                c(obj, ((Float) obj2).floatValue());
+                return;
+            default:
+                b(((Integer) obj2).intValue(), obj);
+                return;
+        }
     }
 }

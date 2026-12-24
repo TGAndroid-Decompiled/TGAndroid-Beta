@@ -1,5 +1,9 @@
 package defpackage;
+public abstract class zy3 {
+    public static final int a = 0;
 
-import org.telegram.tgnet.TLRPC;
-public final class zy3 extends TLRPC.Document {
+    static {
+        for (int i = 0; i < 4; i++) {
+        }
+    }
 }

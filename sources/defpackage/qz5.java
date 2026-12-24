@@ -1,23 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.ui.ActionBar.e;
-public final class qz5 extends oc6 {
-    public final vz5 N;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class qz5 implements Runnable {
+    public final byte a;
+    public final rz5 b;
+    public final long c;
+    public final long d;
 
-    public qz5(vz5 vz5Var, Context context, e eVar, ry0 ry0Var, boolean z) {
-        super(context, eVar, ry0Var, false, z);
-        this.N = vz5Var;
+    public qz5(rz5 rz5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = rz5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        a06 a06Var = this.N.c;
-        iy0 iy0Var = a06Var.c;
-        int i = a06.d2;
-        b41 Q = new j41(iy0Var, a06Var.H0).Q(2131624029, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                rz5 rz5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = rz5Var.h.u;
+                String str = rz5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                cn.g3(new qz5(rz5Var, j, j2, (byte) 1));
+                return;
+            default:
+                kz5 kz5Var = this.b.a;
+                j38.f(kz5Var.o).k(144, kz5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
+        }
     }
 }

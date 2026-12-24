@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class lp8 {
+public interface lp8 {
 }

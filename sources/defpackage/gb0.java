@@ -1,65 +1,48 @@
 package defpackage;
+
+import java.util.List;
 public final class gb0 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public ib0 g;
+    public hc0 h;
+    public gc0 i;
+    public lb0 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public gb0(String str, String str2, String str3) {
-        if (str != null) {
-            this.a = str;
-            this.b = str2;
-            this.c = str3;
-            return;
+    public final hb0 a() {
+        String str;
+        String str2;
+        ib0 ib0Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (ib0Var = this.g) != null) {
+            return new hb0(str, str2, this.c, this.d, this.e, this.f, ib0Var, this.h, this.i, this.j, this.k, this.l);
         }
-        hed.e("Null crashlyticsInstallId");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        if (obj instanceof gb0) {
-            gb0 gb0Var = (gb0) obj;
-            if (this.a.equals(gb0Var.a)) {
-                String str = gb0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = gb0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
-            }
+        if (this.b == null) {
+            sb.append(" identifier");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
         }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str2 = this.c;
-        if (str2 != null) {
-            i = str2.hashCode();
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
         }
-        return i2 ^ i;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
-        sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
-        sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return o40.l(sb, this.c, "}");
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        w5c.h(ax2.o("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,23 +1,22 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.Callable;
-public final class k13 implements Callable {
-    public final long a;
-    public final l13 b;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class k13 extends o8 {
+    public final l13 p;
 
-    public k13(l13 l13Var, long j) {
-        this.b = l13Var;
-        this.a = j;
+    public k13(l13 l13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = l13Var;
     }
 
     @Override
-    public final Object call() {
-        j47.j(1, "fatal").putLong("timestamp", this.a);
-        ((nm5) this.b.k.a.a).getClass();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+    public final void dismiss() {
+        d(true);
+        p13 p13Var = this.p.a;
+        p13Var.k = null;
+        p13Var.K = false;
+        if (p13Var.R) {
+            p13Var.b();
         }
-        return null;
     }
 }

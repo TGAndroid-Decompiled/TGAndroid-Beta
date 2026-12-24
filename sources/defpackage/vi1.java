@@ -1,122 +1,181 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class vi1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final b61 r;
-    public boolean s;
-    public final gn w;
-    public final wi1 x;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getExportedChatInvite;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class vi1 implements co1 {
+    public final xi1 a;
 
-    public vi1(wi1 wi1Var, Activity activity) {
-        super(activity);
-        this.x = wi1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new b61(this);
-        this.w = new gn(this, 0L, 320L, a73.h);
-        paint.setStyle(Paint.Style.STROKE);
+    public vi1(xi1 xi1Var) {
+        this.a = xi1Var;
     }
 
-    public final void a(fk7 fk7Var) {
-        boolean o;
-        boolean z;
-        k0c k0cVar = this.x.a;
-        if (k0cVar != null) {
-            o = k0cVar.a();
+    @Override
+    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        int i;
+        aj1 aj1Var = this.a.n;
+        if (aj1Var.F0) {
+            return;
+        }
+        if (aj1Var.D0.containsKey(tL_chatInviteExported.link)) {
+            obj = aj1Var.D0.get(tL_chatInviteExported.link);
         } else {
-            o = p0c.I.o();
+            obj = null;
         }
-        boolean z2 = false;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (o && fk7Var.g() != fk7Var.f() && fk7Var.i() == fk7Var.f()) {
-            paint2.setColor(fk7Var.e(1, k0cVar));
-            paint.setColor(fk7Var.e(0, k0cVar));
+        if (obj == null) {
+            TLMethod_messages_getExportedChatInvite tLMethod_messages_getExportedChatInvite = new TLMethod_messages_getExportedChatInvite();
+            tLMethod_messages_getExportedChatInvite.peer = aj1Var.getMessagesController().m1(-aj1Var.f.id);
+            tLMethod_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+            aj1Var.F0 = true;
+            final boolean[] zArr = new boolean[1];
+            ef efVar = new ef(3, null, aj1Var.getParentActivity());
+            efVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    vi1.this.a.n.F0 = false;
+                    zArr[0] = true;
+                }
+            });
+            efVar.r(300L);
+            int sendRequest = aj1Var.getConnectionsManager().sendRequest(tLMethod_messages_getExportedChatInvite, new ww0(this, tL_chatInviteExported, zArr, efVar, (byte) 2));
+            ConnectionsManager connectionsManager = aj1Var.getConnectionsManager();
+            i = ((e) aj1Var).classGuid;
+            connectionsManager.bindRequestToGuid(sendRequest, i);
+        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+            aj1Var.m1((TLRPC.TL_messages_exportedChatInvite) obj, aj1Var.E0);
         } else {
-            paint2.setColor(fk7Var.e(0, k0cVar));
-            paint.setColor(fk7Var.e(1, k0cVar));
+            ax2.v(null, 2131748549, d61.b0(aj1Var), 2131624098, 36);
         }
-        this.d.setColor(fk7Var.e(2, k0cVar));
-        if (fk7Var.g() != fk7Var.f()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (fk7Var.i() != fk7Var.f()) {
-            z2 = true;
-        }
-        this.n = z2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
-        }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = bm.P;
-            rectF.set((getMeasuredWidth() - bm.M(12.4f)) / 2.0f, (getMeasuredHeight() - bm.M(12.4f)) / 2.0f, (bm.M(12.4f) + getMeasuredWidth()) / 2.0f, (bm.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.d);
-            canvas.restore();
-        }
-        float e = this.w.e(this.s);
-        if (e > 0.0f) {
-            float O = bm.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.V1((paint.getStrokeWidth() * 0.5f) + bm.M(20.0f), bm.M(20.0f) - (paint.getStrokeWidth() * 2.0f), e), paint);
-        }
-        canvas.restore();
+    public final boolean Y0(fo1 fo1Var, float f, float f2) {
+        aj1 aj1Var = this.a.n;
+        int i = aj1.U0;
+        return aj1Var.U0(fo1Var, 0.0f, 0.0f);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(56.0f), bm.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
+    public final long a() {
+        return -this.a.n.f.id;
     }
 
     @Override
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
+    public final long c() {
+        return 0L;
     }
 
     @Override
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final void q0(long j) {
+        int i;
+        int i2;
+        aj1 aj1Var = this.a.n;
+        if (j >= 0) {
+            i = ((e) aj1Var).currentAccount;
+            if (j != hwc.h(i).e()) {
+                Bundle i3 = yz6.i(j, "user_id");
+                aj1Var.R0(i3, j);
+                ProfileActivity profileActivity = new ProfileActivity(i3, null);
+                profileActivity.V3(0);
+                aj1Var.presentFragment(profileActivity);
+                return;
+            }
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", -j);
+        i2 = ((e) aj1Var).currentAccount;
+        if (pq7.v1(i2).C(bundle, aj1Var, null, null)) {
+            aj1Var.presentFragment(new yx1(bundle), true);
+        }
+    }
+
+    @Override
+    public final void r(fo1 fo1Var) {
+        aj1 aj1Var = this.a.n;
+        fi7 messageObject = fo1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            al1 al1Var = new al1(a());
+            al1Var.p0 = aj1Var;
+            aj1Var.presentFragment(al1Var);
+            return;
+        }
+        PhotoViewer.r0().U1(null, aj1Var, null);
+        TLRPC.PhotoSize y = ok4.y(messageObject.p0, 640, false, null, false);
+        if (y != null) {
+            PhotoViewer.r0().l1(y.location, xz5.i(y, messageObject.k.action.photo), aj1Var.G0);
+            return;
+        }
+        PhotoViewer.r0().m1(messageObject, null, 0L, 0L, 0L, aj1Var.G0);
+    }
+
+    @Override
+    public final e x() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void z0(fo1 fo1Var) {
+        aj1 aj1Var = this.a.n;
+        if (aj1Var.w != null) {
+            ViewParent parent = fo1Var.getParent();
+            ew ewVar = aj1Var.w;
+            if (parent == ewVar) {
+                ewVar.getClass();
+                int U = RecyclerView.U(fo1Var);
+                if (U != -1) {
+                    aj1Var.I.g(U);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void B0(fo1 fo1Var) {
+    }
+
+    @Override
+    public final void l(fo1 fo1Var) {
+    }
+
+    @Override
+    public final void u0(fo1 fo1Var) {
+    }
+
+    @Override
+    public final void L(fo1 fo1Var, int i) {
+    }
+
+    @Override
+    public final void n(fo1 fo1Var, String str) {
+    }
+
+    @Override
+    public final void D0(zd2 zd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void N0(fo1 fo1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void p(fo1 fo1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void K(fo1 fo1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

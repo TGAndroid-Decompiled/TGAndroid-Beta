@@ -1,49 +1,37 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class hib implements Runnable {
-    public final byte a;
-    public final jib b;
-    public final long c;
-    public final int d;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class hib implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final ab8 d;
+    public final long e;
+    public final boolean f;
+    public final f81 h;
+    public final TextView n;
 
-    public hib(jib jibVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = jibVar;
-        this.c = j;
-        this.d = i;
+    public hib(EditTextBoldCursor editTextBoldCursor, ab8 ab8Var, long j, boolean z, f81 f81Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = ab8Var;
+        this.e = j;
+        this.f = z;
+        this.h = f81Var;
+        this.n = textView;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        jib jibVar = this.b;
-        switch (b) {
-            case 0:
-                en7 en7Var = jibVar.b;
-                SQLiteDatabase sQLiteDatabase = en7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    en7Var.p(th, true);
-                    return;
-                }
-            default:
-                en7 en7Var2 = jibVar.b;
-                SQLiteDatabase sQLiteDatabase2 = en7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    en7Var2.p(th2, true);
-                    return;
-                }
-        }
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hib.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

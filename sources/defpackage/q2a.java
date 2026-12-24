@@ -1,88 +1,159 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class q2a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class q2a extends MetricAffectingSpan {
+    public final t2a a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public final String a(String str, String str2, String str3, boolean z) {
+    public q2a(t2a t2aVar, int i, boolean z) {
+        this.a = t2aVar;
+        this.b = i;
+        this.c = z;
+    }
+
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
         int i;
-        int length = str.length();
-        int i2 = this.a;
-        if (length >= i2) {
-            int i3 = 0;
-            Matcher matcher = c.matcher(str.substring(0, i2));
-            if (matcher.find()) {
-                i = Integer.parseInt(matcher.group(0));
+        int u0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = cn.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = cn.r1("fonts/rmediumitalic.ttf");
             } else {
-                i = 0;
+                typeface = cn.o();
             }
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                nh8 nh8Var = (nh8) obj;
-                if (i >= nh8Var.a && i <= nh8Var.b && str.length() <= nh8Var.c) {
-                    if (z) {
-                        int i5 = nh8Var.d;
-                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
-                            return nh8Var.a(str, str2, str3);
-                        }
-                    } else if (str3 == null) {
-                        if (str2 == null) {
-                            return nh8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null && (nh8Var.d & 2) != 0) {
-                            return nh8Var.a(str, str2, str3);
-                        }
-                    } else {
-                        if ((nh8Var.d & 1) != 0) {
-                            return nh8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null) {
-                            continue;
-                        } else {
-                            return nh8Var.a(str, str2, str3);
-                        }
-                    }
-                }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
             }
-            if (!z) {
-                if (str2 != null) {
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        nh8 nh8Var2 = (nh8) obj2;
-                        if (i >= nh8Var2.a && i <= nh8Var2.b && str.length() <= nh8Var2.c && (str3 == null || (nh8Var2.d & 1) != 0)) {
-                            return nh8Var2.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else if (str3 != null) {
-                    ArrayList arrayList3 = this.b;
-                    int size3 = arrayList3.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        nh8 nh8Var3 = (nh8) obj3;
-                        if (i >= nh8Var3.a && i <= nh8Var3.b && str.length() <= nh8Var3.c && (str2 == null || (nh8Var3.d & 2) != 0)) {
-                            return nh8Var3.a(str, str2, str3);
-                        }
-                    }
-                    return null;
+            if (hasFlag) {
+                if (z) {
+                    typeface = cn.r1("fonts/rmediumitalic.ttf");
                 } else {
-                    return null;
+                    typeface = cn.o();
                 }
+            } else if (z) {
+                typeface = cn.r1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
             }
-            return null;
         }
-        return null;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = yxa.S0;
+        if (i5 == 14 && this.d) {
+            M = cn.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = cn.M(i6 + 4);
+                    break;
+                case 2:
+                    M = cn.M(i6 + 2);
+                    break;
+                case 3:
+                    M = cn.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = cn.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = cn.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = cn.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = cn.M(i6 - 2);
+                    break;
+                case 10:
+                    M = cn.M(i6 - 2);
+                    break;
+                case 14:
+                    M = cn.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = cn.M(i6 - 2);
+                    break;
+                default:
+                    M = cn.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= cn.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                t2a t2aVar = this.a;
+                if (i5 == 11) {
+                    if (t2aVar.D()) {
+                        i3 = l8c.Nb;
+                    } else {
+                        i3 = l8c.Hd;
+                    }
+                    u0 = l8c.u0(i3, t2aVar.D);
+                } else if (i5 == 10) {
+                    if (t2aVar.D()) {
+                        i2 = l8c.Qc;
+                    } else {
+                        i2 = l8c.Pc;
+                    }
+                    u0 = l8c.q1(0.5f, l8c.u0(i2, t2aVar.D));
+                } else {
+                    if (t2aVar.D()) {
+                        i = l8c.Qc;
+                    } else {
+                        i = l8c.Pc;
+                    }
+                    u0 = l8c.u0(i, t2aVar.D);
+                }
+                textPaint.setColor(u0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= cn.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = cn.M(2.0f) + textPaint.baselineShift;
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

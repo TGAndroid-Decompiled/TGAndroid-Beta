@@ -1,48 +1,50 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class dd5 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class dd5 extends f81 {
+    public final RectF p0;
+    public boolean q0;
+    public float r0;
+    public final jh1 s0;
 
-    public dd5(wi6 wi6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = wi6Var;
-        this.b = z;
-        this.c = i;
+    public dd5(Context context, h8c h8cVar) {
+        super(h8cVar, context, true);
+        this.p0 = new RectF();
+        jh1 jh1Var = new jh1();
+        this.s0 = jh1Var;
+        jh1Var.n = 1.2f;
+        jh1Var.k = false;
+        jh1Var.m = 4.0f;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                bm.g3(new pt1((jg5) obj, tLObject, this.c, this.b, (byte) 5));
-                return;
-            case 1:
-                wi6 wi6Var = (wi6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.g3(new pt1(wi6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                return;
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.q0;
+        float f = this.r0;
+        if (z) {
+            float f2 = f + 0.016f;
+            this.r0 = f2;
+            if (f2 > 3.0f) {
+                this.q0 = false;
+            }
+        } else {
+            float f3 = f - 0.016f;
+            this.r0 = f3;
+            if (f3 < 1.0f) {
+                this.q0 = true;
+            }
         }
-    }
-
-    public dd5(tw7 tw7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = tw7Var;
-        this.c = i;
-        this.b = z;
+        RectF rectF = this.p0;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        d29.d().f((-getMeasuredWidth()) * 0.1f * this.r0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), d29.d().e());
+        int measuredWidth = getMeasuredWidth();
+        jh1 jh1Var = this.s0;
+        jh1Var.f = measuredWidth;
+        jh1Var.a(cn.M(8.0f), canvas, rectF, null);
+        super.onDraw(canvas);
+        invalidate();
     }
 }

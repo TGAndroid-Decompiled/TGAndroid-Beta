@@ -1,19 +1,26 @@
 package defpackage;
+public final class jc implements Runnable {
+    public final byte a;
+    public final nc b;
 
-import android.graphics.Canvas;
-public final class jc extends hc {
-    public int n;
-    public boolean r;
+    public jc(nc ncVar, byte b) {
+        this.a = b;
+        this.b = ncVar;
+    }
 
     @Override
-    public final void D0(Canvas canvas, p9d p9dVar) {
-        d(p9dVar);
-        int b = p9dVar.b();
-        if (!this.r || this.n != b) {
-            this.r = true;
-            this.n = b;
-            this.b.setColorUniform("color", b);
+    public final void run() {
+        byte b = this.a;
+        nc ncVar = this.b;
+        switch (b) {
+            case 0:
+                ncVar.V0();
+                return;
+            default:
+                v04 v04Var = ncVar.f2;
+                v04Var.d.requestFocus();
+                cn.I3(v04Var.d);
+                return;
         }
-        a(canvas, p9dVar);
     }
 }

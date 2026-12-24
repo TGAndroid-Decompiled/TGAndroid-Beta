@@ -1,30 +1,31 @@
 package defpackage;
-public final class w01 {
-    public final byte a = 1;
-    public int b;
-    public long c;
-    public int d;
 
-    public w01(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
+import android.animation.ValueAnimator;
+public final class w01 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final d11 b;
+
+    public w01(d11 d11Var, byte b) {
+        this.a = b;
+        this.b = d11Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d11 d11Var = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return nu9.l(sb, this.d, "}");
+                d11Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d11Var.invalidate();
+                return;
+            case 1:
+                d11Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
             default:
-                return super.toString();
+                d11Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d11Var.invalidate();
+                return;
         }
-    }
-
-    public w01() {
     }
 }

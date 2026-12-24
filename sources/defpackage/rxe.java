@@ -1,8 +1,8 @@
 package defpackage;
+public abstract class rxe {
+    public static final int a = 0;
 
-import java.io.IOException;
-public final class rxe extends IOException {
-    public rxe(Exception exc) {
-        super("Error in decoding CborValue from bytes", exc);
+    static {
+        System.currentTimeMillis();
     }
 }

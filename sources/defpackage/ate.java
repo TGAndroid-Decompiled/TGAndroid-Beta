@@ -1,21 +1,28 @@
 package defpackage;
-public abstract class ate {
-    public static jqe a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return jqe.NEVER;
-                    }
-                    return jqe.FAST_IF_RADIO_AWAKE;
-                }
-                return jqe.UNMETERED_OR_DAILY;
+
+import java.lang.ref.WeakReference;
+public final class ate extends WeakReference {
+    public final int a;
+
+    public ate(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == ate.class) {
+            if (this == obj) {
+                return true;
             }
-            return jqe.UNMETERED_ONLY;
+            ate ateVar = (ate) obj;
+            if (this.a == ateVar.a && get() == ateVar.get()) {
+                return true;
+            }
         }
-        return jqe.DEFAULT;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

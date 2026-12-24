@@ -1,29 +1,45 @@
 package defpackage;
-public final class ec7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
 
-    public ec7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        boolean z4;
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        if (z && z3) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.e = z4;
-        this.f = str;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class ec7 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public ec7(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    public ec7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ec7)) {
+            return false;
+        }
+        ec7 ec7Var = (ec7) obj;
+        int i = ec7Var.c;
+        String str = ec7Var.a;
+        int i2 = ec7Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

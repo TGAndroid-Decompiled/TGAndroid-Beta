@@ -1,50 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class a89 extends LinearLayout {
-    public boolean a;
-    public final d89 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class a89 extends di2 {
+    public final boolean[] g1;
+    public final TLRPC.User h1;
+    public final ProfileActivity i1;
 
-    public a89(d89 d89Var, Activity activity) {
-        super(activity);
-        this.b = d89Var;
-        this.a = false;
+    public a89(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.i1 = profileActivity;
+        this.g1 = zArr;
+        this.h1 = user;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        d89 d89Var = this.b;
-        uz7 uz7Var = d89Var.I;
-        uz7 uz7Var2 = d89Var.H;
-        this.a = true;
-        Point point = bm.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.g1[0]) {
+            ProfileActivity profileActivity = this.i1;
+            if (d61.a(profileActivity)) {
+                d61.C(this.h1.first_name, profileActivity).j();
+            }
         }
-        uz7Var2.setItemCount(i3);
-        uz7Var.setItemCount(i3);
-        uz7Var2.getLayoutParams().height = bm.M(54.0f) * i3;
-        uz7Var.getLayoutParams().height = bm.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        d89Var.O = size;
-        if (size != 0) {
-            d89Var.c(false);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
     }
 }

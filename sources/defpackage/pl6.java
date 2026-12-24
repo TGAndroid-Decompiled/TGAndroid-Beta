@@ -1,19 +1,18 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class pl6 {
-    public static pl6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            zk zkVar = new zk((byte) 0);
-            zkVar.b = simpleName;
-            return zkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        zk zkVar2 = new zk((byte) 1);
-        zkVar2.b = Logger.getLogger(simpleName2);
-        return zkVar2;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class pl6 extends s5c {
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    public abstract void b(String str);
+    @Override
+    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setContentDescription(getTextView().getText());
+        setContentDescription(getTextView().getText());
+    }
 }

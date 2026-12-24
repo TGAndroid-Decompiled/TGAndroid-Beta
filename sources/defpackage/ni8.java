@@ -1,182 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.widget.FrameLayout;
-public final class ni8 extends FrameLayout {
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public final oi8 I;
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public float f;
-    public float h;
-    public byte n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public int y;
-
-    public ni8(oi8 oi8Var, Context context) {
-        super(context);
-        this.I = oi8Var;
-        this.a = null;
-        this.b = null;
-        this.c = null;
-        this.d = 600.0f;
-        this.e = 600.0f;
-        this.f = -1.0f;
-        this.h = -1.0f;
-        this.n = (byte) 0;
-        this.r = 0.0f;
-        this.s = 0.0f;
-        Paint paint = new Paint();
-        this.a = paint;
-        paint.setColor(1073412858);
-        this.a.setStrokeWidth(bm.M(2.0f));
-        this.a.setStyle(Paint.Style.STROKE);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setColor(-1);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(-939524096);
-        setBackgroundColor(-13421773);
-        setOnTouchListener(new c7(this, (byte) 13));
-    }
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class ni8 extends yg0 implements gx3 {
+    public RectF K;
+    public RadialProgress2 L;
+    public TLRPC.TL_wallPaper M;
+    public int N;
+    public LinearGradient O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public Paint U;
+    public dv7 V;
+    public int W;
+    public ebc a0;
+    public int b0;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        oi8 oi8Var = this.I;
-        BitmapDrawable bitmapDrawable = oi8Var.b;
-        if (bitmapDrawable != null) {
-            try {
-                int i3 = this.y;
-                int i4 = this.E;
-                bitmapDrawable.setBounds(i3, i4, this.w + i3, this.x + i4);
-                oi8Var.b.draw(canvas);
-            } catch (Throwable th) {
-                zf4.g(th, true);
-            }
-        }
-        canvas.drawRect(this.y, this.E, i + this.w, this.h, this.c);
-        float f = this.h;
-        canvas.drawRect(this.y, f, this.f, f + this.e, this.c);
-        float f2 = this.h;
-        canvas.drawRect(this.f + this.d, f2, this.y + this.w, f2 + this.e, this.c);
-        canvas.drawRect(this.y, this.h + this.e, i2 + this.w, this.E + this.x, this.c);
-        float f3 = this.f;
-        float f4 = this.h;
-        canvas.drawRect(f3, f4, f3 + this.d, f4 + this.e, this.a);
-        int M = bm.M(1.0f);
-        float f5 = M;
-        float f6 = this.f + f5;
-        float f7 = M * 3;
-        canvas.drawRect(f6, this.h + f5, f6 + bm.M(20.0f), this.h + f7, this.b);
-        float f8 = this.f;
-        float f9 = this.h + f5;
-        canvas.drawRect(f8 + f5, f9, f8 + f7, f9 + bm.M(20.0f), this.b);
-        float M2 = ((this.f + this.d) - f5) - bm.M(20.0f);
-        float f10 = this.h;
-        canvas.drawRect(M2, f10 + f5, (this.f + this.d) - f5, f10 + f7, this.b);
-        float f11 = this.f + this.d;
-        float f12 = this.h + f5;
-        canvas.drawRect(f11 - f7, f12, f11 - f5, f12 + bm.M(20.0f), this.b);
-        canvas.drawRect(this.f + f5, ((this.h + this.e) - f5) - bm.M(20.0f), this.f + f7, (this.h + this.e) - f5, this.b);
-        float f13 = this.f + f5;
-        canvas.drawRect(f13, (this.h + this.e) - f7, f13 + bm.M(20.0f), (this.h + this.e) - f5, this.b);
-        float M3 = ((this.f + this.d) - f5) - bm.M(20.0f);
-        float f14 = this.h + this.e;
-        canvas.drawRect(M3, f14 - f7, (this.f + this.d) - f5, f14 - f5, this.b);
-        canvas.drawRect((this.f + this.d) - f7, ((this.h + this.e) - f5) - bm.M(20.0f), (this.f + this.d) - f5, (this.h + this.e) - f5, this.b);
-        for (int i5 = 1; i5 < 3; i5++) {
-            float f15 = this.f;
-            float f16 = i5;
-            float f17 = (this.d / 3.0f) * f16;
-            float f18 = this.h;
-            canvas.drawRect(f17 + f15, f18 + f5, f15 + f5 + f17, (f18 + this.e) - f5, this.b);
-            float f19 = this.f;
-            float B = o40.B(this.e, 3.0f, f16, this.h);
-            canvas.drawRect(f19 + f5, B, (f19 - f5) + this.d, B + f5, this.b);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        oi8 oi8Var;
-        Bitmap bitmap;
-        float f;
-        int i5;
-        int i6;
-        super.onLayout(z, i, i2, i3, i4);
-        this.F = (i3 - i) - bm.M(28.0f);
-        int M = (i4 - i2) - bm.M(28.0f);
-        this.G = M;
-        if (this.F != 0 && M != 0 && (bitmap = (oi8Var = this.I).a) != null) {
-            float f2 = this.f - this.y;
-            float f3 = this.w;
-            float f4 = f2 / f3;
-            float f5 = this.h - this.E;
-            float f6 = this.x;
-            float f7 = f5 / f6;
-            float f8 = this.d / f3;
-            float f9 = this.e / f6;
-            float width = bitmap.getWidth();
-            float height = oi8Var.a.getHeight();
-            int i7 = this.F;
-            float f10 = i7 / width;
-            int i8 = this.G;
-            if (f10 > i8 / height) {
-                this.x = i8;
-                this.w = (int) Math.ceil(width * f);
+    public final void G(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            if (z) {
+                this.L.setIcon(4, false, true);
             } else {
-                this.w = i7;
-                this.x = (int) Math.ceil(height * f10);
+                v(tL_wallPaper2, true, z);
             }
-            this.y = bm.M(14.0f) + ((this.F - this.w) / 2);
-            int M2 = bm.M(14.0f) + ((this.G - this.x) / 2);
-            this.E = M2;
-            if (this.f == -1.0f && this.h == -1.0f) {
-                if (this.H) {
-                    this.h = M2;
-                    this.f = this.y;
-                    this.d = this.w;
-                    this.e = this.x;
+        }
+    }
+
+    @Override
+    public final void S(String str) {
+        this.L.n(true, 1.0f);
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper2, false, true);
+        }
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.W;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        RadialProgress2 radialProgress2 = this.L;
+        radialProgress2.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if (((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) && radialProgress2.i.q != 10) {
+            v(tL_wallPaper2, false, true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        w(false);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(cn.M(100.0f), cn.M(100.0f));
+    }
+
+    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
+        ni8 ni8Var;
+        this.M = tL_wallPaper;
+        if (tL_wallPaper != null) {
+            ni8Var = this;
+            ni8Var.h(1, 0L, xz5.c(ok4.y(tL_wallPaper.document.thumbs, cn.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
+        } else {
+            ni8Var = this;
+            ni8Var.setImageDrawable(null);
+        }
+        ni8Var.w(false);
+    }
+
+    public final void v(Object obj, boolean z, boolean z2) {
+        File M;
+        String str;
+        int i = this.N;
+        RadialProgress2 radialProgress2 = this.L;
+        if (!(obj instanceof TLRPC.TL_wallPaper)) {
+            if (obj instanceof e27) {
+                e27 e27Var = (e27) obj;
+                TLRPC.Photo photo = e27Var.K;
+                if (photo != null) {
+                    TLRPC.PhotoSize y = ok4.y(photo.sizes, this.b0, true, null, false);
+                    ok4.I(i);
+                    M = ok4.M(y, null, true, true);
+                    str = ok4.t(null, y);
                 } else {
-                    if (this.w > this.x) {
-                        this.h = M2;
-                        this.f = bm.M(14.0f) + ((this.F - i6) / 2);
-                        float f11 = this.x;
-                        this.d = f11;
-                        this.e = f11;
-                    } else {
-                        this.f = this.y;
-                        this.h = bm.M(14.0f) + ((this.G - i5) / 2);
-                        float f12 = this.w;
-                        this.d = f12;
-                        this.e = f12;
-                    }
+                    M = wz5.w(e27Var.C);
+                    str = M.getName();
+                }
+                if (TextUtils.isEmpty(str)) {
+                    return;
                 }
             } else {
-                float f13 = this.w;
-                this.f = (f4 * f13) + this.y;
-                float f14 = this.x;
-                this.h = (f7 * f14) + M2;
-                this.d = f8 * f13;
-                this.e = f9 * f14;
+                radialProgress2.setIcon(6, z, z2);
+                return;
             }
-            invalidate();
+        } else {
+            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
+            String t = ok4.t(null, tL_wallPaper.document);
+            if (TextUtils.isEmpty(t)) {
+                return;
+            }
+            ok4.I(i);
+            M = ok4.M(tL_wallPaper.document, null, true, true);
+            str = t;
         }
+        if (M.exists()) {
+            ix3.q(i).v(this);
+            radialProgress2.n(z2, 1.0f);
+            radialProgress2.setIcon(6, z, z2);
+            return;
+        }
+        ix3.q(i).a(str, null, this);
+        ok4.I(i).V(str);
+        Float s = wz5.z().s(str);
+        if (s != null) {
+            radialProgress2.n(z2, s.floatValue());
+        } else {
+            radialProgress2.n(z2, 0.0f);
+        }
+        radialProgress2.setIcon(10, z, z2);
+    }
+
+    public final void w(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper, false, z);
+        } else {
+            this.L.setIcon(4, false, z);
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void n(long j, long j2) {
     }
 }

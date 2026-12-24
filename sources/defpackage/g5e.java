@@ -1,342 +1,146 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.animation.TypeEvaluator;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.view.InflateException;
-import android.view.animation.AnimationUtils;
-import java.util.ArrayList;
-public abstract class g5e {
-    public static android.animation.Animator a(android.content.Context r28, android.content.res.Resources r29, android.content.res.Resources.Theme r30, android.content.res.XmlResourceParser r31, android.util.AttributeSet r32, android.animation.AnimatorSet r33, int r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g5e.a(android.content.Context, android.content.res.Resources, android.content.res.Resources$Theme, android.content.res.XmlResourceParser, android.util.AttributeSet, android.animation.AnimatorSet, int):android.animation.Animator");
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicLong;
+public class g5e {
+    public final byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+
+    public g5e(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 6:
+                g5e g5eVar = new g5e((byte) 3);
+                this.c = g5eVar;
+                this.d = g5eVar;
+                this.b = str;
+                return;
+            case 11:
+                g5e g5eVar2 = new g5e((byte) 5);
+                this.c = g5eVar2;
+                this.d = g5eVar2;
+                this.b = str;
+                return;
+            default:
+                g5e g5eVar3 = new g5e((byte) 1);
+                this.c = g5eVar3;
+                this.d = g5eVar3;
+                this.b = str;
+                return;
+        }
     }
 
-    public static PropertyValuesHolder b(TypedArray typedArray, int i, int i2, int i3, String str) {
-        boolean z;
-        int i4;
-        boolean z2;
-        int i5;
-        boolean z3;
-        ht htVar;
-        int i6;
-        int i7;
-        int i8;
-        float f;
-        PropertyValuesHolder ofFloat;
-        float f2;
-        float f3;
-        TypedValue peekValue = typedArray.peekValue(i2);
-        if (peekValue != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i4 = peekValue.type;
-        } else {
-            i4 = 0;
-        }
-        TypedValue peekValue2 = typedArray.peekValue(i3);
-        if (peekValue2 != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            i5 = peekValue2.type;
-        } else {
-            i5 = 0;
-        }
-        if (i == 4) {
-            if ((z && c(i4)) || (z2 && c(i5))) {
-                i = 3;
-            } else {
-                i = 0;
-            }
-        }
-        if (i == 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        PropertyValuesHolder propertyValuesHolder = null;
-        if (i == 2) {
-            String string = typedArray.getString(i2);
-            String string2 = typedArray.getString(i3);
-            yb8[] c = daf.c(string);
-            yb8[] c2 = daf.c(string2);
-            if (c == null) {
-                if (c2 == null) {
-                    return null;
-                }
-                return PropertyValuesHolder.ofObject(str, (TypeEvaluator) new Object(), c2);
-            }
-            ?? obj = new Object();
-            if (c2 != null) {
-                if (daf.a(c, c2)) {
-                    return PropertyValuesHolder.ofObject(str, (TypeEvaluator) obj, c, c2);
-                }
-                throw new InflateException(ho4.q(" Can't morph from ", string, " to ", string2));
-            }
-            return PropertyValuesHolder.ofObject(str, (TypeEvaluator) obj, c);
-        }
-        if (i == 3) {
-            htVar = ht.a;
-        } else {
-            htVar = null;
-        }
-        if (z3) {
-            if (z) {
-                if (i4 == 5) {
-                    f2 = typedArray.getDimension(i2, 0.0f);
-                } else {
-                    f2 = typedArray.getFloat(i2, 0.0f);
-                }
-                if (z2) {
-                    if (i5 == 5) {
-                        f3 = typedArray.getDimension(i3, 0.0f);
+    public final void a(int i, String str, String str2) {
+        ((HashMap) this.b).put(str, str2);
+        ((HashMap) this.c).put(str2, str);
+        ((HashMap) this.d).put(str, Integer.valueOf(i));
+    }
+
+    public final void b(Object obj, String str) {
+        g5e g5eVar = new g5e((byte) 1);
+        ((g5e) this.d).d = g5eVar;
+        this.d = g5eVar;
+        g5eVar.c = obj;
+        g5eVar.b = str;
+    }
+
+    public final String toString() {
+        String str = "";
+        switch (this.a) {
+            case 2:
+                StringBuilder sb = new StringBuilder(32);
+                sb.append((String) this.b);
+                sb.append('{');
+                g5e g5eVar = (g5e) ((g5e) this.c).d;
+                while (g5eVar != null) {
+                    Object obj = g5eVar.c;
+                    sb.append(str);
+                    String str2 = (String) g5eVar.b;
+                    if (str2 != null) {
+                        sb.append(str2);
+                        sb.append('=');
+                    }
+                    if (obj != null && obj.getClass().isArray()) {
+                        String deepToString = Arrays.deepToString(new Object[]{obj});
+                        sb.append((CharSequence) deepToString, 1, deepToString.length() - 1);
                     } else {
-                        f3 = typedArray.getFloat(i3, 0.0f);
+                        sb.append(obj);
                     }
-                    ofFloat = PropertyValuesHolder.ofFloat(str, f2, f3);
-                } else {
-                    ofFloat = PropertyValuesHolder.ofFloat(str, f2);
+                    g5eVar = (g5e) g5eVar.d;
+                    str = ", ";
                 }
-            } else {
-                if (i5 == 5) {
-                    f = typedArray.getDimension(i3, 0.0f);
-                } else {
-                    f = typedArray.getFloat(i3, 0.0f);
+                sb.append('}');
+                return sb.toString();
+            case 6:
+                StringBuilder sb2 = new StringBuilder(32);
+                sb2.append((String) this.b);
+                sb2.append('{');
+                g5e g5eVar2 = (g5e) ((g5e) this.c).d;
+                while (g5eVar2 != null) {
+                    Object obj2 = g5eVar2.c;
+                    sb2.append(str);
+                    String str3 = (String) g5eVar2.b;
+                    if (str3 != null) {
+                        sb2.append(str3);
+                        sb2.append('=');
+                    }
+                    if (obj2 != null && obj2.getClass().isArray()) {
+                        String deepToString2 = Arrays.deepToString(new Object[]{obj2});
+                        sb2.append((CharSequence) deepToString2, 1, deepToString2.length() - 1);
+                    } else {
+                        sb2.append(obj2);
+                    }
+                    g5eVar2 = (g5e) g5eVar2.d;
+                    str = ", ";
                 }
-                ofFloat = PropertyValuesHolder.ofFloat(str, f);
-            }
-            propertyValuesHolder = ofFloat;
-        } else if (z) {
-            if (i4 == 5) {
-                i7 = (int) typedArray.getDimension(i2, 0.0f);
-            } else if (c(i4)) {
-                i7 = typedArray.getColor(i2, 0);
-            } else {
-                i7 = typedArray.getInt(i2, 0);
-            }
-            if (z2) {
-                if (i5 == 5) {
-                    i8 = (int) typedArray.getDimension(i3, 0.0f);
-                } else if (c(i5)) {
-                    i8 = typedArray.getColor(i3, 0);
-                } else {
-                    i8 = typedArray.getInt(i3, 0);
+                sb2.append('}');
+                return sb2.toString();
+            case 11:
+                StringBuilder sb3 = new StringBuilder(32);
+                sb3.append((String) this.b);
+                sb3.append('{');
+                g5e g5eVar3 = (g5e) ((g5e) this.c).d;
+                while (g5eVar3 != null) {
+                    Object obj3 = g5eVar3.c;
+                    sb3.append(str);
+                    String str4 = (String) g5eVar3.b;
+                    if (str4 != null) {
+                        sb3.append(str4);
+                        sb3.append('=');
+                    }
+                    if (obj3 != null && obj3.getClass().isArray()) {
+                        String deepToString3 = Arrays.deepToString(new Object[]{obj3});
+                        sb3.append((CharSequence) deepToString3, 1, deepToString3.length() - 1);
+                    } else {
+                        sb3.append(obj3);
+                    }
+                    g5eVar3 = (g5e) g5eVar3.d;
+                    str = ", ";
                 }
-                propertyValuesHolder = PropertyValuesHolder.ofInt(str, i7, i8);
-            } else {
-                propertyValuesHolder = PropertyValuesHolder.ofInt(str, i7);
-            }
-        } else if (z2) {
-            if (i5 == 5) {
-                i6 = (int) typedArray.getDimension(i3, 0.0f);
-            } else if (c(i5)) {
-                i6 = typedArray.getColor(i3, 0);
-            } else {
-                i6 = typedArray.getInt(i3, 0);
-            }
-            propertyValuesHolder = PropertyValuesHolder.ofInt(str, i6);
+                sb3.append('}');
+                return sb3.toString();
+            default:
+                return super.toString();
         }
-        if (propertyValuesHolder != null && htVar != null) {
-            propertyValuesHolder.setEvaluator(htVar);
-        }
-        return propertyValuesHolder;
     }
 
-    public static boolean c(int i) {
-        if (i >= 28 && i <= 31) {
-            return true;
-        }
-        return false;
+    public g5e() {
+        this.a = (byte) 4;
+        this.b = new HashMap();
+        this.c = new HashMap();
+        this.d = new HashMap();
     }
 
-    public static ValueAnimator d(Context context, Resources resources, Resources.Theme theme, AttributeSet attributeSet, ObjectAnimator objectAnimator, XmlResourceParser xmlResourceParser) {
-        ValueAnimator valueAnimator;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        ValueAnimator valueAnimator2;
-        int i5;
-        int i6;
-        ValueAnimator valueAnimator3;
-        PropertyValuesHolder propertyValuesHolder;
-        PropertyValuesHolder propertyValuesHolder2;
-        boolean z;
-        int i7;
-        boolean z2;
-        int i8;
-        TypedArray d = mgf.d(resources, theme, attributeSet, af0.h);
-        TypedArray d2 = mgf.d(resources, theme, attributeSet, af0.l);
-        if (objectAnimator == null) {
-            valueAnimator = new ValueAnimator();
-        } else {
-            valueAnimator = objectAnimator;
-        }
-        int i9 = 300;
-        if (mgf.c(xmlResourceParser, "duration")) {
-            i9 = d.getInt(1, 300);
-        }
-        long j = i9;
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "startOffset") != null) {
-            i = d.getInt(2, 0);
-        } else {
-            i = 0;
-        }
-        long j2 = i;
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "valueType") != null) {
-            i2 = d.getInt(7, 4);
-        } else {
-            i2 = 4;
-        }
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "valueFrom") != null && xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "valueTo") != null) {
-            if (i2 == 4) {
-                TypedValue peekValue = d.peekValue(5);
-                if (peekValue != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    i7 = peekValue.type;
-                } else {
-                    i7 = 0;
-                }
-                TypedValue peekValue2 = d.peekValue(6);
-                if (peekValue2 != null) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2) {
-                    i8 = peekValue2.type;
-                } else {
-                    i8 = 0;
-                }
-                if ((z && c(i7)) || (z2 && c(i8))) {
-                    i2 = 3;
-                } else {
-                    i2 = 0;
-                }
-            }
-            PropertyValuesHolder b = b(d, i2, 5, 6, "");
-            if (b != null) {
-                valueAnimator.setValues(b);
-            }
-        }
-        valueAnimator.setDuration(j);
-        valueAnimator.setStartDelay(j2);
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "repeatCount") != null) {
-            i3 = d.getInt(3, 0);
-        } else {
-            i3 = 0;
-        }
-        valueAnimator.setRepeatCount(i3);
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "repeatMode") != null) {
-            i4 = d.getInt(4, 1);
-        } else {
-            i4 = 1;
-        }
-        valueAnimator.setRepeatMode(i4);
-        if (d2 != null) {
-            ObjectAnimator objectAnimator2 = (ObjectAnimator) valueAnimator;
-            String b2 = mgf.b(d2, xmlResourceParser, "pathData", 1);
-            if (b2 != null) {
-                String b3 = mgf.b(d2, xmlResourceParser, "propertyXName", 2);
-                String b4 = mgf.b(d2, xmlResourceParser, "propertyYName", 3);
-                if (b3 == null && b4 == null) {
-                    throw new InflateException(d2.getPositionDescription() + " propertyXName or propertyYName is needed for PathData");
-                }
-                Path d3 = daf.d(b2);
-                PathMeasure pathMeasure = new PathMeasure(d3, false);
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Float.valueOf(0.0f));
-                float f = 0.0f;
-                do {
-                    f += pathMeasure.getLength();
-                    arrayList.add(Float.valueOf(f));
-                } while (pathMeasure.nextContour());
-                PathMeasure pathMeasure2 = new PathMeasure(d3, false);
-                int min = Math.min(100, ((int) (f / 0.5f)) + 1);
-                float[] fArr = new float[min];
-                float[] fArr2 = new float[min];
-                float[] fArr3 = new float[2];
-                float f2 = f / (min - 1);
-                int i10 = 0;
-                valueAnimator2 = valueAnimator;
-                float f3 = 0.0f;
-                int i11 = 0;
-                while (true) {
-                    propertyValuesHolder = null;
-                    if (i10 >= min) {
-                        break;
-                    }
-                    int i12 = min;
-                    pathMeasure2.getPosTan(f3 - ((Float) arrayList.get(i11)).floatValue(), fArr3, null);
-                    fArr[i10] = fArr3[0];
-                    fArr2[i10] = fArr3[1];
-                    int i13 = i11 + 1;
-                    f3 += f2;
-                    if (i13 < arrayList.size() && f3 > ((Float) arrayList.get(i13)).floatValue()) {
-                        pathMeasure2.nextContour();
-                        i11 = i13;
-                    }
-                    i10++;
-                    min = i12;
-                }
-                if (b3 != null) {
-                    propertyValuesHolder2 = PropertyValuesHolder.ofFloat(b3, fArr);
-                } else {
-                    propertyValuesHolder2 = null;
-                }
-                if (b4 != null) {
-                    propertyValuesHolder = PropertyValuesHolder.ofFloat(b4, fArr2);
-                }
-                if (propertyValuesHolder2 == null) {
-                    objectAnimator2.setValues(propertyValuesHolder);
-                } else if (propertyValuesHolder == null) {
-                    objectAnimator2.setValues(propertyValuesHolder2);
-                } else {
-                    objectAnimator2.setValues(propertyValuesHolder2, propertyValuesHolder);
-                }
-                i5 = 0;
-            } else {
-                valueAnimator2 = valueAnimator;
-                i5 = 0;
-                objectAnimator2.setPropertyName(mgf.b(d2, xmlResourceParser, "propertyName", 0));
-            }
-        } else {
-            valueAnimator2 = valueAnimator;
-            i5 = 0;
-        }
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "interpolator") != null) {
-            i6 = d.getResourceId(i5, i5);
-        } else {
-            i6 = i5;
-        }
-        if (i6 > 0) {
-            valueAnimator3 = valueAnimator2;
-            valueAnimator3.setInterpolator(AnimationUtils.loadInterpolator(context, i6));
-        } else {
-            valueAnimator3 = valueAnimator2;
-        }
-        d.recycle();
-        if (d2 != null) {
-            d2.recycle();
-        }
-        return valueAnimator3;
+    public g5e(lr9 lr9Var) {
+        this.a = (byte) 0;
+        this.d = lr9Var;
+        this.c = new AtomicLong((vg1.b.nextLong() & 65535) * 10000);
+    }
+
+    public g5e(byte b) {
+        this.a = b;
     }
 }

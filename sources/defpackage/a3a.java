@@ -1,9 +1,44 @@
 package defpackage;
-public final class a3a extends ax4 implements qw4 {
-    public static final a3a a = new ax4(3, kq4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+public final class a3a extends gtc {
+    public static final int b = 0;
+
+    static {
+        gtc.h(new gtc());
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        return ((kq4) obj).c(obj2, (nz2) obj3);
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        TL_iv.RichText richText;
+        b3a b3aVar = (b3a) view;
+        nn0 nn0Var = (nn0) htcVar.H;
+        z2a z2aVar = (z2a) htcVar.I;
+        px9 px9Var = b3aVar.r;
+        b3aVar.a = nn0Var;
+        b3aVar.s = z2aVar;
+        b3aVar.f(cn.M(16.0f), cn.M(1.0f), cn.M(16.0f), cn.M(8.0f));
+        b3aVar.c(nn0Var);
+        if (z2aVar != null) {
+            richText = (TL_iv.RichText) ((iz9) z2aVar).a.x3.get(Long.valueOf(nn0Var.t));
+        } else {
+            richText = null;
+        }
+        if (!String.valueOf(px9Var.getText()).equals(y3a.l(richText))) {
+            px9Var.setTextSilently(u24.m(y3a.r(richText, null, true), px9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            px9Var.f();
+        }
+    }
+
+    @Override
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new b3a(context, h8cVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

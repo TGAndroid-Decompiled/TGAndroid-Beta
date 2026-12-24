@@ -25,101 +25,101 @@ public final class v7 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 y7 y7Var = (y7) obj;
-                y7Var.U = null;
+                y7Var.a0 = null;
                 y7Var.a = f;
                 y7Var.invalidate();
                 return;
             case 1:
-                mi0 mi0Var = (mi0) obj;
-                mi0Var.g = f;
-                mi0Var.invalidateSelf();
+                yj0 yj0Var = (yj0) obj;
+                yj0Var.g = f;
+                yj0Var.invalidateSelf();
                 return;
             case 2:
-                kz0 kz0Var = (kz0) obj;
-                kz0Var.i = f;
-                kz0Var.b.invalidate();
+                c11 c11Var = (c11) obj;
+                c11Var.i = f;
+                c11Var.b.invalidate();
                 return;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                chatActivityEnterView.Y6 = null;
-                chatActivityEnterView.Z6 = false;
-                if (!chatActivityEnterView.N2) {
-                    ty1 ty1Var = chatActivityEnterView.F0;
-                    if (ty1Var != null) {
-                        ty1Var.setText("");
-                        chatActivityEnterView.F0.setAlpha(1.0f);
+                chatActivityEnterView.b7 = null;
+                chatActivityEnterView.c7 = false;
+                if (!chatActivityEnterView.Q2) {
+                    w02 w02Var = chatActivityEnterView.I0;
+                    if (w02Var != null) {
+                        w02Var.setText("");
+                        chatActivityEnterView.I0.setAlpha(1.0f);
                     }
-                    cq3 cq3Var = chatActivityEnterView.j1;
-                    if (cq3Var != null) {
-                        cq3Var.o();
+                    ut3 ut3Var = chatActivityEnterView.m1;
+                    if (ut3Var != null) {
+                        ut3Var.n();
                     }
-                    chatActivityEnterView.R0.invalidate();
+                    chatActivityEnterView.U0.invalidate();
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new un1(this, f, (byte) 2));
+                    ofFloat.addUpdateListener(new rp1(this, f, (byte) 2));
                     ofFloat.setDuration(200L);
-                    ofFloat.setInterpolator(a73.g);
+                    ofFloat.setInterpolator(m93.g);
                     ofFloat.start();
                     return;
                 }
                 return;
             case 4:
-                tt8 tt8Var = (tt8) obj;
-                tt8Var.I.e();
-                tt8Var.b = f;
+                h09 h09Var = (h09) obj;
+                h09Var.L.e();
+                h09Var.b = f;
                 if (f <= 0.0f) {
-                    tt8Var.H = -1;
+                    h09Var.K = -1;
                 }
-                tt8Var.c(true);
-                tt8Var.f = false;
-                if (tt8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
-                    tt8Var.Q.run();
+                h09Var.c(true);
+                h09Var.f = false;
+                if (h09Var.T != null && Math.abs(f - 1.0f) < 0.01f) {
+                    h09Var.T.run();
                     return;
                 }
                 return;
             case 5:
-                u69 u69Var = (u69) obj;
-                f5d f5dVar = u69Var.r;
-                f5dVar.getClass();
-                f5dVar.setLayerType(0, null);
+                kd9 kd9Var = (kd9) obj;
+                ved vedVar = kd9Var.r;
+                vedVar.getClass();
+                vedVar.setLayerType(0, null);
                 if (f == 0.0f) {
-                    u69Var.b();
+                    kd9Var.b();
                     return;
-                } else if (!u69Var.S) {
-                    ValueAnimator valueAnimator = u69Var.Q;
+                } else if (!kd9Var.V) {
+                    ValueAnimator valueAnimator = kd9Var.T;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(u69Var.R, 1.0f);
-                    u69Var.Q = ofFloat2;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(kd9Var.U, 1.0f);
+                    kd9Var.T = ofFloat2;
                     ofFloat2.setDuration(320L);
-                    u69Var.Q.setInterpolator(a73.g);
-                    u69Var.Q.addUpdateListener(new p69(u69Var, (byte) 0));
-                    u69Var.Q.start();
+                    kd9Var.T.setInterpolator(m93.g);
+                    kd9Var.T.addUpdateListener(new fd9(kd9Var, (byte) 0));
+                    kd9Var.T.start();
                     return;
                 } else {
                     return;
                 }
             case 6:
-                ee9 ee9Var = (ee9) obj;
-                ee9Var.G = f;
-                ee9Var.invalidate();
+                zk9 zk9Var = (zk9) obj;
+                zk9Var.J = f;
+                zk9Var.invalidate();
                 return;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                tya tyaVar = (tya) obj;
-                tyaVar.w = f;
+                n6b n6bVar = (n6b) obj;
+                n6bVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (p0c.I.o()) {
-                    bm.h(colorMatrix, (1.0f - tyaVar.w) * (-0.3f));
+                if (l8c.I.o()) {
+                    cn.h(colorMatrix, (1.0f - n6bVar.w) * (-0.3f));
                 }
-                tyaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                n6bVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             default:
-                s4d s4dVar = (s4d) obj;
-                if (s4dVar.s0 == animator) {
-                    s4dVar.s0 = null;
-                    s4dVar.T0(f);
-                    s4dVar.x0.o(false);
+                ied iedVar = (ied) obj;
+                if (iedVar.v0 == animator) {
+                    iedVar.v0 = null;
+                    iedVar.a1(f);
+                    iedVar.A0.n(false);
                     return;
                 }
                 return;
@@ -130,9 +130,9 @@ public final class v7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                tt8 tt8Var = (tt8) this.c;
-                tt8Var.f = true;
-                tt8Var.c = this.b;
+                h09 h09Var = (h09) this.c;
+                h09Var.f = true;
+                h09Var.c = this.b;
                 return;
             default:
                 super.onAnimationStart(animator);

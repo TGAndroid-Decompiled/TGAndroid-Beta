@@ -1,21 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class jr1 extends l14 {
-    public final zv1 M1;
+import org.telegram.tgnet.TLRPC;
+public final class jr1 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public jr1(zv1 zv1Var, e eVar, Activity activity, k0c k0cVar, ArrayList arrayList) {
-        super(eVar, activity, k0cVar, arrayList);
-        this.M1 = zv1Var;
+    public jr1(dyc dycVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        this.a = (byte) 26;
+        this.b = dycVar;
+        this.d = updates;
+        this.c = tL_error;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        zv1 zv1Var = this.M1;
-        zv1Var.getClass();
-        zv1Var.x6(false, true, 0.0f);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jr1.run():void");
+    }
+
+    public jr1(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.regex.Pattern;
 import org.telegram.messenger.a;
-public final class EncryptedFileDataSource extends ah0 {
+public final class EncryptedFileDataSource extends mi0 {
     private int bytesRemaining;
     EncryptedFileInputStream fileInputStream;
     private boolean opened;
@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(ufc ufcVar) {
+    public EncryptedFileDataSource(snc sncVar) {
         this();
-        if (ufcVar != null) {
-            addTransferListener(ufcVar);
+        if (sncVar != null) {
+            addTransferListener(sncVar);
         }
     }
 
@@ -53,34 +53,34 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Override
-    public long open(da3 da3Var) {
-        this.uri = da3Var.a;
-        File file = new File(da3Var.a.getPath());
+    public long open(sc3 sc3Var) {
+        this.uri = sc3Var.a;
+        File file = new File(sc3Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = uf4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), ho4.o(name, ".key")));
+        Pattern pattern = ok4.M;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), rl4.q(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(da3Var.e);
+        encryptedFileInputStream.skip(sc3Var.e);
         int length = (int) file.length();
-        transferInitializing(da3Var);
-        long j = da3Var.e;
+        transferInitializing(sc3Var);
+        long j = sc3Var.e;
         long j2 = length;
         if (j <= j2) {
             int i = (int) (j2 - j);
             this.bytesRemaining = i;
-            long j3 = da3Var.f;
+            long j3 = sc3Var.f;
             if (j3 != -1) {
                 this.bytesRemaining = (int) Math.min(i, j3);
             }
             this.opened = true;
-            transferStarted(da3Var);
-            long j4 = da3Var.f;
+            transferStarted(sc3Var);
+            long j4 = sc3Var.f;
             if (j4 != -1) {
                 return j4;
             }
             return this.bytesRemaining;
         }
-        throw new aa3(2008);
+        throw new pc3(2008);
     }
 
     @Override

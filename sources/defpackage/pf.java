@@ -1,26 +1,46 @@
 package defpackage;
-public final class pf implements Runnable {
-    public final byte a;
-    public final vm7 b;
 
-    public pf(vm7 vm7Var, byte b) {
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class pf implements View.OnClickListener {
+    public final byte a;
+    public final TLRPC.User b;
+    public final e c;
+    public final AlertDialog$Builder d;
+
+    public pf(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = vm7Var;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        vm7 vm7Var = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                vm7Var.p(false);
-                return;
-            case 1:
-                vm7Var.p(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
+                }
+                alertDialog$Builder.a.M0.run();
                 return;
             default:
-                vm7Var.p(true);
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
+                }
+                alertDialog$Builder.a.M0.run();
                 return;
         }
     }

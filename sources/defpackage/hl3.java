@@ -1,15 +1,10 @@
 package defpackage;
-public final class hl3 extends zba {
-    public final om3 e;
 
-    public hl3(om3 om3Var, gl3 gl3Var) {
-        super(gl3Var);
-        this.e = om3Var;
-    }
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface hl3 {
+    int objectTypeIndication() default -1;
 
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.N0 = null;
-    }
+    int[] tags();
 }

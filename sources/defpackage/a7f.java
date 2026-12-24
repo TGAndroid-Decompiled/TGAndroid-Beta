@@ -1,20 +1,17 @@
 package defpackage;
+public final class a7f implements y68 {
+    public static final a7f a = new Object();
 
-import android.content.Context;
-public abstract class a7f {
-    public static os2 a(String str, String str2) {
-        jb0 jb0Var = new jb0(str, str2);
-        ns2 b = os2.b(jb0.class);
-        b.e = true;
-        b.f = new ms2(jb0Var, (byte) 1);
-        return b.b();
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)));
     }
 
-    public static os2 b(String str, xu3 xu3Var) {
-        ns2 b = os2.b(jb0.class);
-        b.e = true;
-        b.a(ih3.b(Context.class));
-        b.f = new t64(str, xu3Var, (byte) 17);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

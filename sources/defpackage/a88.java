@@ -1,43 +1,24 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 public final class a88 {
-    public final Object a;
-    public final Object b;
+    public static final a88 a = new Object();
 
-    public a88(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public final OnBackInvokedCallback a(a15 a15Var) {
+        a15Var.getClass();
+        return new vq(a15Var, (byte) 1);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a88)) {
-            return false;
-        }
-        a88 a88Var = (a88) obj;
-        if (!Objects.equals(a88Var.a, this.a) || !Objects.equals(a88Var.b, this.b)) {
-            return false;
-        }
-        return true;
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

@@ -1,32 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class d35 extends xkc {
-    public static final int b = 0;
+import android.graphics.Bitmap;
+import android.util.LruCache;
+public final class d35 extends LruCache {
+    public final byte a;
 
-    static {
-        xkc.h(new xkc());
+    public d35(int i, byte b) {
+        super(i);
+        this.a = b;
     }
 
     @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        aea aeaVar = (aea) view;
-        aeaVar.setUser((TLRPC.User) ykcVar.H);
-        CharSequence charSequence = ykcVar.n;
-        if (charSequence != null) {
-            aeaVar.setSubtitle(charSequence);
-            aeaVar.setSubtitleColorKey(p0c.l5);
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                if (!bitmap.isRecycled() && !e35.i0.containsKey(str)) {
+                    bitmap.recycle();
+                    return;
+                }
+                return;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                return;
         }
-        aeaVar.setOptions(ykcVar.E);
-        aeaVar.setDivider(z);
     }
 
     @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        aea aeaVar = new aea(context, false, false, k0cVar, false);
-        aeaVar.setCellBackgroundVisible(false);
-        return aeaVar;
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                Long l = (Long) obj;
+                return ((ya5) obj2).d;
+            case 2:
+                Long l2 = (Long) obj;
+                return ((Bitmap) obj2).getByteCount() / 1024;
+            case 3:
+                Long l3 = (Long) obj;
+                pv8 pv8Var = (pv8) obj2;
+                return Math.max(1, uv8.a(pv8Var.q) + uv8.a(pv8Var.o) + uv8.a(pv8Var.n) + uv8.a(pv8Var.m) + uv8.a(pv8Var.l) + uv8.a(pv8Var.k) + uv8.a(pv8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
+        }
     }
 }

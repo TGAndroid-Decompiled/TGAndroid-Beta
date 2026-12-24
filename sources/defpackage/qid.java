@@ -1,46 +1,34 @@
 package defpackage;
-public final class qid extends rid {
-    public final transient int r;
-    public final transient int s;
-    public final rid w;
 
-    public qid(rid ridVar, int i, int i2) {
-        super((byte) 0);
-        this.w = ridVar;
-        this.r = i;
-        this.s = i2;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class qid extends gtc {
+    public static final int b = 0;
+
+    static {
+        gtc.h(new gtc());
     }
 
     @Override
-    public final Object get(int i) {
-        eif.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
+        rid ridVar = (rid) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) htcVar.H;
+        ridVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                ridVar.b.q(xz5.p(kld.c(webDocument)), "28_28", null, tonconnectsession.manifest);
+            }
+            ridVar.c.setText(tonconnectsession.manifest.name);
+            ridVar.d.setText(cn.L0(tonconnectsession.manifest.url, false));
+        }
     }
 
     @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
-    }
-
-    @Override
-    public final int j() {
-        return this.w.j() + this.r;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final rid subList(int i, int i2) {
-        eif.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
+        return new rid(context, h8cVar);
     }
 }

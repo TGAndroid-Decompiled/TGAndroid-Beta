@@ -1,33 +1,41 @@
 package defpackage;
+public final class jy2 {
+    public final float a;
+    public final double b;
+    public final int c;
+    public final long d;
+    public int e;
 
-import android.content.ClipData;
-import android.net.Uri;
-import android.os.Bundle;
-import android.view.ContentInfo;
-public final class jy2 implements ky2 {
-    public final ContentInfo.Builder a;
-
-    public jy2(ClipData clipData, int i) {
-        this.a = iy2.a(clipData, i);
+    public jy2(float f, int i, long j) {
+        boolean z;
+        boolean z2;
+        if (j > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.f(z);
+        if (f > 0.0f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        alf.f(z2);
+        alf.f(0 < j);
+        this.d = j;
+        this.a = f;
+        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
+        this.b = 1000000.0f / f;
     }
 
-    @Override
-    public final oy2 build() {
-        return new oy2(new my2(this.a.build()));
+    public final jy2 a() {
+        return new jy2(this.a, 0, this.d);
     }
 
-    @Override
-    public final void c(Uri uri) {
-        this.a.setLinkUri(uri);
-    }
-
-    @Override
-    public final void d(int i) {
-        this.a.setFlags(i);
-    }
-
-    @Override
-    public final void setExtras(Bundle bundle) {
-        this.a.setExtras(bundle);
+    public final boolean b() {
+        if (this.e < this.c) {
+            return true;
+        }
+        return false;
     }
 }

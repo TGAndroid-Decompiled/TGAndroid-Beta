@@ -1,86 +1,198 @@
 package defpackage;
 
+import android.os.Looper;
+import android.view.SurfaceHolder;
 import java.util.List;
-public final class ex8 implements nja {
-    public final String a;
-    public final dx8 b;
+public interface ex8 {
+    int A();
 
-    public ex8(String str, dx8 dx8Var) {
-        dx8Var.getClass();
-        this.a = str;
-        this.b = dx8Var;
-    }
+    void A0(int i, s67 s67Var);
 
-    @Override
-    public final String a() {
-        return this.a;
-    }
+    l3d B();
 
-    @Override
-    public final boolean c() {
-        return false;
-    }
+    Looper B0();
 
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
+    void C();
 
-    @Override
-    public final hdf e() {
-        return this.b;
-    }
+    void C0();
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ex8) {
-                ex8 ex8Var = (ex8) obj;
-                if (this.a.equals(ex8Var.a) && ry5.a(this.b, ex8Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
+    float D();
 
-    @Override
-    public final int f() {
-        return 0;
-    }
+    void D0(s67 s67Var);
 
-    @Override
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
+    void E();
 
-    @Override
-    public final List getAnnotations() {
-        return w54.a;
-    }
+    void E0();
 
-    @Override
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
+    e20 F();
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
+    boolean F0();
 
-    @Override
-    public final nja i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
+    void G(int i, boolean z);
 
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
+    anc G0();
 
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
-    }
+    ll3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(anc ancVar);
+
+    a77 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    jd4 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b(ow8 ow8Var);
+
+    long b0();
+
+    void c(long j);
+
+    boolean c0();
+
+    void d();
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    cnc f0();
+
+    boolean g();
+
+    a77 g0();
+
+    long getDuration();
+
+    int h();
+
+    p93 h0();
+
+    void i();
+
+    void i0(e20 e20Var, boolean z);
+
+    ow8 j();
+
+    void j0(a77 a77Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(cx8 cx8Var);
+
+    ax8 q();
+
+    void q0(s67 s67Var);
+
+    void r(s67 s67Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    s67 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(cx8 cx8Var);
+
+    wcc y0();
+
+    long z();
+
+    boolean z0();
 }

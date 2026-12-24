@@ -1,21 +1,15 @@
 package defpackage;
-public final class ed3 extends ai0 {
-    public final dd3 d;
+public final class ed3 implements jv4 {
+    public final byte a;
+    public final Object b;
 
-    public ed3(dd3 dd3Var, long j, long j2) {
-        super(j, j2);
-        this.d = dd3Var;
+    public ed3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override
-    public final long c() {
-        b();
-        return this.d.d(this.c);
+    public final java.lang.Object c(java.lang.Object r9, defpackage.x13 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed3.c(java.lang.Object, x13):java.lang.Object");
     }
 }

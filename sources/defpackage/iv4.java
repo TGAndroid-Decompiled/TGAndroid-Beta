@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class iv4 implements ml5, p4a, mvc {
-    public abstract void a();
+public interface iv4 {
+    Object e(jv4 jv4Var, x13 x13Var);
 }

@@ -1,32 +1,28 @@
 package defpackage;
+public final class ta6 {
+    public static final ta6 a;
+    public static final ta6 b;
+    public static final ta6 c;
+    public static final ta6 d;
+    public static final ta6[] e;
 
-import android.animation.ValueAnimator;
-public final class ta6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final wa6 b;
-    public final va6 c;
-
-    public ta6(wa6 wa6Var, va6 va6Var, byte b) {
-        this.a = b;
-        this.b = wa6Var;
-        this.c = va6Var;
+    static {
+        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
+        a = r0;
+        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = r1;
+        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = r3;
+        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
+        d = r5;
+        e = new ta6[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        va6 va6Var = this.c;
-        wa6 wa6Var = this.b;
-        switch (b) {
-            case 0:
-                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wa6Var.invalidate();
-                return;
-            default:
-                wa6Var.getClass();
-                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wa6Var.invalidate();
-                return;
-        }
+    public static ta6 valueOf(String str) {
+        return (ta6) Enum.valueOf(ta6.class, str);
+    }
+
+    public static ta6[] values() {
+        return (ta6[]) e.clone();
     }
 }

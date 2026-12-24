@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class cte {
-    public static cva a;
+public final class cte implements y68 {
+    public static final cte a = new Object();
 
-    public static final void a() {
-        try {
-            cva cvaVar = a;
-            if (cvaVar == null) {
-                cvaVar = (cva) ((j83) ((dn4) dm4.c().b(dn4.class))).o.mo8get();
-                cvaVar.getClass();
-                a = cvaVar;
-            }
-            if (cvaVar != null) {
-                if (cvaVar.i) {
-                    if (cvaVar != null) {
-                        cvaVar.a();
-                        return;
-                    } else {
-                        ry5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            ry5.e("sharedSessionRepository");
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

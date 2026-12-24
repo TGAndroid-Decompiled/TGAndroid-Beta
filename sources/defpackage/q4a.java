@@ -1,123 +1,104 @@
 package defpackage;
 
-import android.app.Application;
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
-public final class q4a implements kvc {
-    public final Application a;
-    public final jvc b;
-    public final Bundle c;
-    public final ea6 d;
-    public final op e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class q4a extends slb {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    public q4a(Application application, p4a p4aVar, Bundle bundle) {
-        jvc jvcVar;
-        this.e = p4aVar.g();
-        this.d = p4aVar.m();
-        this.c = bundle;
-        this.a = application;
-        if (application != null) {
-            jvcVar = jvc.H;
-            if (jvcVar == null) {
-                jvcVar = new jvc(application);
-                jvc.H = jvcVar;
-            }
+    public q4a(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
+    }
+
+    @Override
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = l8c.a2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        float M = cn.M(6.0f);
+        if (this.a) {
+            f = 8.0f;
         } else {
-            jvcVar = new jvc(null);
+            f = 9.0f;
         }
-        this.b = jvcVar;
-    }
-
-    @Override
-    public final hvc f(Class cls, t43 t43Var) {
-        Constructor a;
-        hvc b;
-        AutoCloseable autoCloseable;
-        Application application;
-        Constructor a2;
-        t43Var.getClass();
-        String str = (String) t43Var.b(lif.e);
-        if (str != null) {
-            if (t43Var.b(yvd.a) != null && t43Var.b(yvd.b) != null) {
-                Application application2 = (Application) t43Var.b(jvc.I);
-                boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
-                if (isAssignableFrom && application2 != null) {
-                    a2 = r4a.a(cls, r4a.a);
-                } else {
-                    a2 = r4a.a(cls, r4a.b);
-                }
-                if (a2 == null) {
-                    return this.b.f(cls, t43Var);
-                }
-                if (isAssignableFrom && application2 != null) {
-                    return r4a.b(cls, a2, application2, yvd.a(t43Var));
-                }
-                return r4a.b(cls, a2, yvd.a(t43Var));
-            } else if (this.d != null) {
-                ea6 ea6Var = this.d;
-                if (ea6Var != null) {
-                    boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
-                    if (isAssignableFrom2 && this.a != null) {
-                        a = r4a.a(cls, r4a.a);
-                    } else {
-                        a = r4a.a(cls, r4a.b);
-                    }
-                    if (a == null) {
-                        if (this.a != null) {
-                            return this.b.e(cls);
-                        }
-                        nm5 nm5Var = nm5.F;
-                        if (nm5Var == null) {
-                            nm5Var = new nm5((byte) 29);
-                            nm5.F = nm5Var;
-                        }
-                        return nm5Var.e(cls);
-                    }
-                    op opVar = this.e;
-                    opVar.getClass();
-                    Bundle bundle = this.c;
-                    Bundle c = opVar.c(str);
-                    Class[] clsArr = i4a.f;
-                    i4a a3 = adf.a(c, bundle);
-                    j4a j4aVar = new j4a(str, a3);
-                    j4aVar.a(opVar, ea6Var);
-                    da6 da6Var = ((oa6) ea6Var).b;
-                    if (da6Var != da6.b && da6Var.compareTo(da6.d) < 0) {
-                        ea6Var.a(new se3(ea6Var, opVar, (byte) 1));
-                    } else {
-                        opVar.g();
-                    }
-                    if (isAssignableFrom2 && (application = this.a) != null) {
-                        b = r4a.b(cls, a, application, a3);
-                    } else {
-                        b = r4a.b(cls, a, a3);
-                    }
-                    hvc hvcVar = b;
-                    hvcVar.getClass();
-                    ivc ivcVar = hvcVar.a;
-                    if (ivcVar.d) {
-                        ivc.a(j4aVar);
-                        return hvcVar;
-                    }
-                    synchronized (ivcVar.a) {
-                        autoCloseable = (AutoCloseable) ivcVar.b.put("androidx.lifecycle.savedstate.vm.tag", j4aVar);
-                    }
-                    ivc.a(autoCloseable);
-                    return hvcVar;
-                }
-                xhc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
-                return null;
-            } else {
-                cub.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
-                return null;
+        canvas.drawCircle(M, cn.M(f), cn.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
+            float f2 = this.d;
+            int i = this.e;
+            float f3 = (((float) (i * j)) / 400.0f) + f2;
+            this.d = f3;
+            if (i > 0 && f3 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f3 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
         }
-        cub.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
-        return null;
     }
 
     @Override
-    public final hvc g(uk2 uk2Var, t43 t43Var) {
-        return m0c.a(this, uk2Var, t43Var);
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(10.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

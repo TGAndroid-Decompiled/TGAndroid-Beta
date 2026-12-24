@@ -1,15 +1,8 @@
 package defpackage;
 public abstract class q1f {
-    public final byte a = 1;
-
-    public abstract Object d();
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
-        }
+    public static ou2 a() {
+        ?? v86Var = new v86(true);
+        v86Var.y(null);
+        return v86Var;
     }
 }

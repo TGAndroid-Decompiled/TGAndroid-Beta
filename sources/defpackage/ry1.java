@@ -1,43 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ry1 extends hq0 {
-    public boolean s;
-    public final ChatActivityEnterView w;
+import org.telegram.ui.Components.l;
+public final class ry1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    public ry1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.w = chatActivityEnterView;
-        this.a = null;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.f = true;
-        this.b = new mb9((byte) 3);
-        cv cvVar = new cv((byte) 1, context, this);
-        this.c = cvVar;
-        cvVar.setOverScrollMode(2);
-        cvVar.setClipToPadding(false);
-        cvVar.setClipToOutline(true);
-        cvVar.l(new y(this, (byte) 7));
-        addView(cvVar);
-        paint.setColor(p0c.v0(null, p0c.rj, false));
-        qm0 qm0Var = this.r;
-        if (qm0Var != null) {
-            qm0Var.updateColors();
-        }
-        invalidate();
-        setClipChildren(false);
-        this.s = false;
+    public ry1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.s) {
-            this.s = true;
-            this.w.t2();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f5 = ChatActivityEnterView.s9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.I7 = rl4.z(1.0f, f4, floatValue, f4);
+                chatActivityEnterView.J7 = rl4.z(1.0f, f3, floatValue, f3);
+                chatActivityEnterView.K7 = rl4.z(1.0f, f2, floatValue, f2);
+                chatActivityEnterView.L7 = rl4.z(1.0f, f, floatValue, f);
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                }
+                l lVar = chatActivityEnterView.G2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                chatActivityEnterView.invalidate();
+                return;
+            default:
+                float f6 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float z = rl4.z(f3, f4, floatValue2, f4);
+                qqa qqaVar = chatActivityEnterView.t0;
+                if (qqaVar != null) {
+                    qqaVar.setAlpha(((f - f2) * floatValue2) + f2);
+                    chatActivityEnterView.t0.setTranslationX(z);
+                }
+                chatActivityEnterView.U0.setTranslationX(z);
+                chatActivityEnterView.K = z;
+                chatActivityEnterView.I2();
+                return;
         }
     }
 }

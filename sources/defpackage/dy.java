@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class dy {
+public interface dy {
+    int getBoundLeft();
+
+    int getBoundRight();
+
+    int getLastLineBoundRight();
 }

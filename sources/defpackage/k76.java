@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class k76 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+public final class k76 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a = true;
+    public final m76 b;
 
-    public k76(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, su suVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = suVar;
-        this.w = eVar;
+    public k76(m76 m76Var) {
+        this.b = m76Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k76.run():void");
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
     }
 
-    public k76(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+        vp9 W;
+        if (this.a) {
+            m76 m76Var = this.b;
+            View m = m76Var.m(motionEvent);
+            j76 j76Var = m76Var.y;
+            if (m != null && (W = m76Var.L.W(m)) != null) {
+                RecyclerView recyclerView = m76Var.L;
+                int f = j76Var.f(recyclerView, W);
+                WeakHashMap weakHashMap = m4d.a;
+                if ((j76Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
+                    int pointerId = motionEvent.getPointerId(0);
+                    int i = m76Var.x;
+                    if (pointerId == i) {
+                        int findPointerIndex = motionEvent.findPointerIndex(i);
+                        float x = motionEvent.getX(findPointerIndex);
+                        float y = motionEvent.getY(findPointerIndex);
+                        m76Var.d = x;
+                        m76Var.e = y;
+                        m76Var.r = 0.0f;
+                        m76Var.n = 0.0f;
+                        if (j76Var.l()) {
+                            m76Var.q(W, 2);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

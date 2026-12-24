@@ -1,3 +1,14 @@
 package defpackage;
-public final class cw7 extends ddd {
+
+import android.graphics.drawable.Drawable;
+public final class cw7 extends Drawable.ConstantState {
+    @Override
+    public final int getChangingConfigurations() {
+        return 0;
+    }
+
+    @Override
+    public final Drawable newDrawable() {
+        return new dw7();
+    }
 }

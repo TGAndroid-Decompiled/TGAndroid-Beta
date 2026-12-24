@@ -1,96 +1,125 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.view.View;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.widget.LinearLayout;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-public class pic extends ry0 {
-    public final int h1;
-    public final GradientDrawable i1;
-    public final djc j1;
-    public int k1;
+public final class pic extends LinearLayout implements e8c {
+    public final h8c a;
+    public final yg0 b;
+    public final vj6 c;
+    public final vj6 d;
+    public int e;
+    public int f;
 
-    public pic(Context context, e eVar, djc djcVar, k0c k0cVar) {
-        super(1, k0cVar, context, true);
-        this.h1 = bm.M(12.0f);
-        this.i1 = new GradientDrawable();
-        oic oicVar = new oic(this, context);
-        oicVar.addView(djcVar, o6f.c(-1.0f, -1));
-        this.b = oicVar;
-        this.j1 = djcVar;
-        djcVar.setParentFragment(eVar);
-        djcVar.setOnScrollListener(new mic(this));
+    public pic(Context context, h8c h8cVar) {
+        super(context);
+        this.e = 90;
+        this.a = h8cVar;
+        setOrientation(1);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.getImageReceiver().M(1);
+        yg0Var.getImageReceiver().L(1);
+        yg0Var.setOnClickListener(new rxa(this, (byte) 28));
+        addView(yg0Var, mgf.t(90, 90, 17, 0, 9, 0, 9));
+        vj6 vj6Var = new vj6(context, null);
+        this.c = vj6Var;
+        vj6Var.setTextSize(1, 20.0f);
+        vj6Var.setGravity(17);
+        vj6Var.setTypeface(cn.o());
+        vj6Var.setTextAlignment(4);
+        addView(vj6Var, mgf.t(-1, -2, 17, 48, 0, 48, 10));
+        vj6 vj6Var2 = new vj6(context, null);
+        this.d = vj6Var2;
+        vj6Var2.setTextSize(1, 14.0f);
+        vj6Var2.setGravity(17);
+        vj6Var2.setTextAlignment(4);
+        addView(vj6Var2, mgf.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
+    }
+
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        vj6 vj6Var = this.c;
+        vj6Var.setText(charSequence);
+        vj6Var.setVisibility(0);
+        vj6 vj6Var2 = this.d;
+        vj6Var2.setText(charSequence2);
+        vj6Var2.setMaxWidth(ws5.a(charSequence2, vj6Var2.getPaint()));
+        vj6Var2.requestLayout();
+        updateColors();
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.A6));
+        hashSet.add(Integer.valueOf(l8c.Rc));
+        hashSet.add(Integer.valueOf(l8c.v6));
     }
 
     @Override
-    public final ArrayList P() {
-        ArrayList arrayList = new ArrayList();
-        djc djcVar = this.j1;
-        Objects.requireNonNull(djcVar);
-        b20 b20Var = new b20(djcVar, (byte) 24);
-        sic sicVar = djcVar.h;
-        arrayList.add(new t1c(sicVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.I5));
-        arrayList.add(new t1c(sicVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.K5));
-        cjc cjcVar = djcVar.s;
-        tic ticVar = djcVar.n;
-        cjcVar.getClass();
-        cc4.a(arrayList, b20Var);
-        arrayList.add(new t1c(ticVar, 4, new Class[]{zb4.class}, new String[]{"delButton"}, (Drawable[]) null, (s1c) null, p0c.Ai));
-        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.wi));
-        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.zi));
-        ugb ugbVar = djcVar.w;
-        ugbVar.getClass();
-        cc4.a(arrayList, b20Var);
-        int i = p0c.Ff;
-        arrayList.add(new t1c(ticVar, 4, new Class[]{pfb.class}, new String[]{"textView"}, (Drawable[]) null, (s1c) null, i));
-        arrayList.add(new t1c(ticVar, 4, new Class[]{pfb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (s1c) null, i));
-        arrayList.add(new t1c(ticVar, 8, new Class[]{pfb.class}, new String[]{"buttonView"}, (Drawable[]) null, (s1c) null, p0c.Hf));
-        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.Gf));
-        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i));
-        ImageView imageView = ugbVar.M;
-        int i2 = p0c.xf;
-        arrayList.add(new t1c(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, i2));
-        arrayList.add(new t1c(ugbVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, i2));
-        arrayList.add(new t1c(djcVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.P5));
-        arrayList.add(new t1c(djcVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.b5));
-        return arrayList;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            vj9 vj9Var = new vj9(i, cn.M(90.0f), cn.M(90.0f));
+            yg0 yg0Var = this.b;
+            yg0Var.setImageDrawable(vj9Var);
+            yg0Var.getImageReceiver().L(2);
+        }
+    }
+
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
+        }
+    }
+
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            yg0 yg0Var = this.b;
+            yg0Var.c();
+            this.f = i;
+            yg0Var.setImageResource(i);
+        }
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        vj6 vj6Var = this.d;
+        vj6Var.setText(charSequence);
+        vj6Var.setMaxWidth(ws5.a(charSequence, vj6Var.getPaint()));
+        vj6Var.requestLayout();
+        updateColors();
     }
 
     @Override
-    public void dismiss() {
-        super.dismiss();
-        djc djcVar = this.j1;
-        xw7 f = xw7.f(djcVar.a);
-        f.n(djcVar, xw7.z0);
-        f.n(djcVar, xw7.B0);
-        xw7.e().k(xw7.m1, 2);
-    }
-
-    @Override
-    public final void n0(boolean z) {
-        this.p0 = true;
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        xw7.e().k(xw7.l1, 2);
-    }
-
-    @Override
-    public final void x(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.rj));
-        hashSet.add(Integer.valueOf(p0c.b5));
+    public final void updateColors() {
+        int i;
+        int i2 = l8c.A6;
+        h8c h8cVar = this.a;
+        int u0 = l8c.u0(i2, h8cVar);
+        vj6 vj6Var = this.c;
+        vj6Var.setTextColor(u0);
+        int i3 = l8c.Rc;
+        vj6Var.setLinkTextColor(l8c.u0(i3, h8cVar));
+        if (vj6Var.getVisibility() != 0) {
+            i2 = l8c.v6;
+        }
+        int u02 = l8c.u0(i2, h8cVar);
+        vj6 vj6Var2 = this.d;
+        vj6Var2.setTextColor(u02);
+        vj6Var2.setLinkTextColor(l8c.u0(i3, h8cVar));
+        int i4 = this.e;
+        if (vj6Var.getVisibility() == 0) {
+            i = 0;
+        } else {
+            i = 9;
+        }
+        this.b.setLayoutParams(mgf.t(i4, i4, 17, 0, i, 0, 9));
     }
 }

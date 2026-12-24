@@ -1,75 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public class i02 extends fd9 {
-    public final gn E;
-    public final f02 F;
-    public g02 r;
-    public h02 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class i02 implements u3d, cl {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public i02(Context context, int i) {
-        super(context);
-        this.E = new gn(this, 0L, 320L, a73.h);
-        this.F = new f02(this, (byte) 0);
-        this.w = i;
-    }
-
-    public g02 getCurrentState() {
-        return this.r;
-    }
-
-    public final void j(defpackage.g02 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i02.j(g02, boolean):void");
+    public i02(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.E.e(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (e < 1.0f) {
-            if (e > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float z = ho4.z(1.0f, e, 0.6f, 0.4f);
-            canvas2.scale(z, z, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+    public final void B(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.b.L1(z, i, 0, 0L, true);
+                return;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
+                fk7 fk7Var = chatActivityEnterView.P0;
+                if (fk7Var != null) {
+                    fk7Var.f(!L1);
+                    chatActivityEnterView.P0 = null;
+                    return;
+                }
+                return;
+            default:
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
+                fk7 fk7Var2 = chatActivityEnterView2.P0;
+                if (fk7Var2 != null) {
+                    fk7Var2.f(!L12);
+                    chatActivityEnterView2.P0 = null;
+                    return;
+                }
+                return;
         }
-        if (e > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131232130).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * e));
-            canvas2.save();
-            float f = (e * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
-        }
-    }
-
-    public i02(Context context) {
-        this(context, 32);
     }
 }

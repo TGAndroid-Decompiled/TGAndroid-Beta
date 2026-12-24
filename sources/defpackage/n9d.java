@@ -1,229 +1,137 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-public final class n9d extends View {
-    public float E;
-    public ObjectAnimator F;
-    public final View G;
-    public int[] H;
-    public final c30 I;
-    public final Paint J;
-    public float K;
-    public final k0c a;
-    public final wja b;
-    public final Paint c;
-    public final Paint d;
-    public final TextPaint e;
-    public final Paint f;
-    public String h;
-    public int n;
-    public int r;
-    public final RectF s;
-    public boolean w;
-    public final Canvas x;
-    public final Bitmap y;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class n9d extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public s9d d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public n9d(Context context, boolean z, View view, k0c k0cVar) {
-        super(context);
-        this.H = new int[4];
-        this.I = new c30(this);
-        this.J = new Paint(1);
-        this.a = k0cVar;
-        this.b = new wja(k0cVar);
-        this.s = new RectF();
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(cn.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new rob(view2, view, (byte) 3));
+        this.h.addListener(new f42(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(m93.f);
+        this.h.start();
+    }
+
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        View[] viewArr = this.a;
         if (z) {
-            Bitmap createBitmap = Bitmap.createBitmap(bm.M(18.0f), bm.M(18.0f), Bitmap.Config.ARGB_4444);
-            this.y = createBitmap;
-            this.x = new Canvas(createBitmap);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new w6d(viewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
-        this.G = view;
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTypeface(bm.o());
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setColor(0);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        paint2.setColor(0);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.f = new Paint(1);
-    }
-
-    private void setProgress(float f) {
-        if (this.E == f) {
-            return;
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z2 = false;
         }
-        this.E = f;
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z == this.w) {
-            return;
-        }
-        this.w = z;
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.I, f);
-            this.F = ofFloat;
-            ofFloat.setDuration(300L);
-            this.F.start();
-            return;
+            this.f = false;
+            viewArr[0].setText(str);
+            viewArr[0].setVisibility(0);
+            viewArr[1].setVisibility(8);
+            view.setVisibility(8);
+        } else if (this.f) {
+            this.e = str;
+        } else if (this.n) {
+            viewArr[0].setText(str);
+            a(view, viewArr[0], null);
+        } else if (!viewArr[0].getText().equals(str)) {
+            viewArr[1].setText(str);
+            a(viewArr[0], viewArr[1], new g8d(this, (byte) 4));
         }
-        ObjectAnimator objectAnimator = this.F;
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
-        }
+    }
+
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
         if (z) {
-            f = 1.0f;
-        }
-        this.E = f;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        int[] iArr = this.H;
-        if (iArr == null) {
-            iArr = new int[4];
-            this.H = iArr;
-        }
-        iArr[i] = i2;
-        invalidate();
-    }
-
-    public TextPaint getTextPaint() {
-        return this.e;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        Canvas canvas2 = canvas;
-        RectF rectF = this.s;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        View view = this.G;
-        wja wjaVar = this.b;
-        p0c.G1(this, view, wjaVar);
-        canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, wjaVar.b(1.0f, 1));
-        if (this.K > 0.0f) {
-            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.J);
-        }
-        int i = p0c.Tc;
-        k0c k0cVar = this.a;
-        int u0 = p0c.u0(i, k0cVar);
-        TextPaint textPaint = this.e;
-        textPaint.setColor(u0);
-        int E = vu8.E(28.0f, getMeasuredWidth() - this.n, 2);
-        canvas2.drawText(this.h, bm.M(28.0f) + E, bm.M(21.0f), textPaint);
-        canvas2.save();
-        canvas2.translate(E, bm.M(7.0f));
-        Bitmap bitmap = this.y;
-        int i2 = 0;
-        Paint paint = this.f;
-        if (bitmap != null) {
-            float f4 = this.E;
-            int i3 = (f4 > 0.5f ? 1 : (f4 == 0.5f ? 0 : -1));
-            float f5 = f4 / 0.5f;
-            if (i3 <= 0) {
-                f = f5;
-                f2 = 1.0f;
-            } else {
-                f5 = 2.0f - f5;
-                f = 1.0f;
-                f2 = 1.0f;
+            if (frameLayout.getVisibility() != 0) {
+                frameLayout.setVisibility(0);
+                frameLayout.setAlpha(0.0f);
+                frameLayout.setScaleY(0.6f);
+                frameLayout.setScaleX(0.6f);
+                frameLayout.animate().setListener(null).cancel();
+                j19.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), m93.k, 300L);
             }
-            float M = bm.M(f2) * f5;
-            rectF.set(M, M, bm.M(18.0f) - M, bm.M(18.0f) - M);
-            bitmap.eraseColor(0);
-            paint.setColor(p0c.u0(i, k0cVar));
-            Canvas canvas3 = this.x;
-            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-            if (f != f2) {
-                float min = Math.min(bm.M(7.0f), (bm.M(7.0f) * f) + M);
-                rectF.set(bm.M(2.0f) + min, bm.M(2.0f) + min, bm.M(16.0f) - min, bm.M(16.0f) - min);
-                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.c);
-            }
-            if (this.E > 0.5f) {
-                Paint paint2 = this.d;
-                canvas3.drawLine(bm.M(7.3f), bm.M(13.0f), (int) (bm.M(7.3f) - (bm.M(2.5f) * f3)), (int) (bm.M(13.0f) - (bm.M(2.5f) * (f2 - f5))), paint2);
-                canvas3.drawLine(bm.M(7.3f), bm.M(13.0f), (int) ((bm.M(6.0f) * f3) + bm.M(7.3f)), (int) (bm.M(13.0f) - (bm.M(6.0f) * f3)), paint2);
-            }
-            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else if (frameLayout.getVisibility() == 8) {
         } else {
-            rectF.set(0.0f, 0.0f, bm.M(18.0f), bm.M(18.0f));
-            int[] iArr = this.H;
-            if (iArr[3] != 0) {
-                while (i2 < 4) {
-                    paint.setColor(this.H[i2]);
-                    RectF rectF2 = rectF;
-                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
-                    i2++;
-                    rectF = rectF2;
-                    canvas2 = canvas;
-                }
-            } else {
-                RectF rectF3 = rectF;
-                if (iArr[2] != 0) {
-                    while (i2 < 3) {
-                        paint.setColor(this.H[i2]);
-                        RectF rectF4 = rectF3;
-                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint);
-                        rectF3 = rectF4;
-                        i2++;
-                    }
-                } else if (iArr[1] != 0) {
-                    while (i2 < 2) {
-                        paint.setColor(this.H[i2]);
-                        RectF rectF5 = rectF3;
-                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint);
-                        i2++;
-                        rectF3 = rectF5;
-                    }
-                } else {
-                    canvas2 = canvas;
-                    paint.setColor(iArr[0]);
-                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
-                }
-            }
-            canvas2 = canvas;
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(m93.f).setListener(new m9d(this, (byte) 1)).setDuration(300L).start();
         }
-        canvas2.restore();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        int i = 0;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            if (!z) {
+                i = 8;
+            }
+            textView.setVisibility(i);
+        } else if (z) {
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
+        } else {
+            textView.animate().alpha(0.0f).setListener(new m9d(this, (byte) 0)).setDuration(150L).start();
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(56.0f) + this.r, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+    public final void e(boolean z) {
+        s9d s9dVar = this.d;
+        View[] viewArr = this.a;
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        s9dVar.a();
+        if (!z) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.n = true;
+            this.f = false;
+            viewArr[0].setVisibility(8);
+            viewArr[1].setVisibility(8);
+            s9dVar.setVisibility(0);
+        } else if (this.f) {
+            this.e = "timer";
+        } else {
+            this.n = true;
+            a(viewArr[0], s9dVar, null);
+        }
     }
 
-    public void setDimAmount(float f) {
-        this.K = f;
-        this.J.setColor(fp2.p(-16777216, (int) (f * 255.0f)));
-        invalidate();
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

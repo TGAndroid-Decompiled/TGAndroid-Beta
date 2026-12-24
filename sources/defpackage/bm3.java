@@ -1,33 +1,163 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class bm3 extends ck4 {
-    public final om3 I0;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class bm3 {
+    public final cm3 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public HashMap f;
+    public CharSequence g;
 
-    public bm3(om3 om3Var, Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        this.I0 = om3Var;
+    public bm3(cm3 cm3Var) {
+        this.a = cm3Var;
     }
 
-    @Override
-    public final void g() {
-        om3 om3Var = this.I0;
-        if (!om3Var.getMessagesController().P3()) {
-            try {
-                performHapticFeedback(3, 1);
-            } catch (Exception unused) {
-            }
-            b41 J = j41.b0(om3Var).J(2131624018, bm.W2(wi6.a0(null, null, 2131748613, wi6.M0(2131750763, null))), wi6.M0(2131746627, null), 5000, false, new uf3(this, (byte) 9));
-            J.k(true);
-            om3Var.q3 = J;
+    public final void a(int i, fi7 fi7Var, TLRPC.Chat chat) {
+        int i2;
+        int i3;
+        int i4;
+        ArrayList arrayList;
+        long j;
+        boolean z;
+        int i5;
+        boolean z2;
+        if (fi7Var != null && chat != null) {
+            i2 = fi7Var.i1();
+        } else {
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.I0.p3 = false;
-        return super.onInterceptTouchEvent(motionEvent);
+        if (this.b != i2 || this.e) {
+            this.f = null;
+            this.c = 0;
+            this.d = false;
+            this.e = false;
+            this.b = i2;
+            TextPaint textPaint = l8c.C0[0];
+            if (chat != null) {
+                ArrayList m = pq7.v1(i).m4.m(chat.id);
+                if (m != null && !m.isEmpty()) {
+                    ArrayList arrayList2 = new ArrayList(m);
+                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new jo((byte) 4)));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    if (fi7Var != null && !hh2.p0(chat)) {
+                        j = fi7.i2(i, fi7Var.k, true, false);
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        TLRPC.TL_forumTopic g = pq7.v1(i).m4.g(chat.id, j);
+                        if (g != null) {
+                            CharSequence j2 = px4.j(g, textPaint, null);
+                            spannableStringBuilder.append(j2);
+                            if (g.unread_count > 0) {
+                                i5 = j2.length();
+                            } else {
+                                i5 = 0;
+                            }
+                            this.c = j2.length();
+                            if (fi7Var.a4()) {
+                                this.d = false;
+                                z2 = false;
+                            } else {
+                                if (g.unread_count > 0) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                this.d = z2;
+                            }
+                        } else {
+                            this.d = false;
+                            z2 = false;
+                            i5 = 0;
+                        }
+                        if (z2) {
+                            spannableStringBuilder.append((CharSequence) " ");
+                            spannableStringBuilder.setSpan(new am3(cn.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                    } else {
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        j = 0;
+                        z = false;
+                        i5 = 0;
+                    }
+                    if (hh2.p0(chat)) {
+                        this.f = new HashMap();
+                        int i6 = 0;
+                        while (i6 < Math.min(4, arrayList.size())) {
+                            if (spannableStringBuilder.length() != 0) {
+                                spannableStringBuilder.append((CharSequence) "  ");
+                            }
+                            ArrayList arrayList3 = arrayList;
+                            long n = km3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
+                            af0 af0Var = new af0(i, this.a);
+                            af0Var.h = false;
+                            af0Var.c(n);
+                            this.f.put(Long.valueOf(n), af0Var);
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(km3.k(hwc.w0, n));
+                            valueOf.insert(0, (CharSequence) "  ");
+                            valueOf.setSpan(af0Var, 0, i4, 33);
+                            spannableStringBuilder.append((CharSequence) valueOf);
+                            i6++;
+                            arrayList = arrayList3;
+                            i4 = 1;
+                        }
+                    } else {
+                        ArrayList arrayList4 = arrayList;
+                        boolean z3 = true;
+                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
+                            TextPaint textPaint2 = textPaint;
+                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
+                                textPaint = textPaint2;
+                            } else {
+                                if (spannableStringBuilder.length() != 0) {
+                                    if (z3 && z) {
+                                        spannableStringBuilder.append((CharSequence) " ");
+                                    } else {
+                                        spannableStringBuilder.append((CharSequence) ", ");
+                                    }
+                                }
+                                textPaint = textPaint2;
+                                spannableStringBuilder.append(px4.j((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
+                                z3 = false;
+                            }
+                        }
+                    }
+                    if (i5 > 0) {
+                        Typeface o = cn.o();
+                        int i8 = l8c.R8;
+                        ?? metricAffectingSpan = new MetricAffectingSpan();
+                        metricAffectingSpan.a = o;
+                        metricAffectingSpan.c = i8;
+                        metricAffectingSpan.b = l8c.v0(null, i8, false);
+                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
+                    }
+                    this.g = spannableStringBuilder;
+                } else if (!pq7.v1(i).m4.f(chat.id)) {
+                    pq7.v1(i).m4.o(0, chat.id, true);
+                    this.g = xo6.M0(2131748415, null);
+                    this.e = true;
+                } else {
+                    if (hh2.p0(chat)) {
+                        i3 = 2131747756;
+                    } else {
+                        i3 = 2131747703;
+                    }
+                    this.g = xo6.M0(i3, null);
+                }
+            }
+        }
     }
 }

@@ -1,190 +1,151 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class yi0 {
-    public static yi0 m;
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public String f;
-    public boolean h;
-    public boolean j;
-    public float k;
-    public HttpGetFileTask l;
-    public boolean g = true;
-    public final wi0 i = new wi0(this, (byte) 0);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.ui.ProfileActivity;
+public final class yi0 implements jv5 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public yi0() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
-        this.a = sharedPreferences.getString("version", null);
-        this.b = sharedPreferences.getInt("versionCode", 0);
-        this.c = sharedPreferences.getString("changelog", null);
-        this.d = sharedPreferences.getString("path", null);
-        this.e = sharedPreferences.getLong("lastCheck", 0L);
-        if (d() < this.b && (TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
-            return;
-        }
-        this.a = null;
-        this.b = 0;
-        this.d = null;
-        this.c = null;
-        this.e = 0L;
-        f();
+    public yi0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public static String c() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return "";
-        }
+    @Override
+    public final void a(zyb zybVar, RectF rectF) {
+        byte b = this.a;
+        zybVar.b = true;
     }
 
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return 0;
-        }
-    }
-
-    public static yi0 e() {
-        yi0 yi0Var = m;
-        if (yi0Var == null) {
-            yi0 yi0Var2 = new yi0();
-            m = yi0Var2;
-            return yi0Var2;
-        }
-        return yi0Var;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        long j;
-        if (!this.h) {
-            if (this.g) {
-                z = true;
-            }
-            if (!z) {
-                long currentTimeMillis = System.currentTimeMillis() - this.e;
-                if (a.x) {
-                    j = 86400000;
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        RectF rectF2;
+        float f;
+        float f2;
+        RectF rectF3 = rectF;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                sga sgaVar = (sga) obj2;
+                vn0.a(sgaVar, canvas, rectF3, sgaVar, (FrameLayout) obj);
+                return;
+            case 1:
+                uo9 uo9Var = (uo9) obj2;
+                vn0.a(uo9Var, canvas, rectF3, uo9Var, (FrameLayout) obj);
+                return;
+            case 2:
+                ((wv0) obj2).f.d(canvas, rectF3, (gf) obj);
+                return;
+            case 3:
+                ((da1) obj2).f0.d(canvas, rectF3, (wg0) obj);
+                return;
+            case 4:
+                fe3 fe3Var = (fe3) obj2;
+                b6 b6Var = (b6) obj;
+                int childCount = fe3Var.a.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = fe3Var.a.getChildAt(i);
+                    if (childAt instanceof uo9) {
+                        uo9 uo9Var2 = (uo9) childAt;
+                        vn0.a(uo9Var2, canvas, rectF3, uo9Var2, b6Var);
+                    }
+                }
+                return;
+            case 5:
+                ((fr5) obj2).n.x(canvas, rectF3, (FrameLayout) obj);
+                return;
+            case 6:
+                ((f07) obj2).V.x(canvas, rectF3, (if6) obj);
+                return;
+            case 7:
+                c18 c18Var = (c18) obj2;
+                if6 if6Var = (if6) obj;
+                y08[] y08VarArr = c18Var.b;
+                int length = y08VarArr.length;
+                int i2 = 0;
+                while (i2 < length) {
+                    y08 y08Var = y08VarArr[i2];
+                    x08 x08Var = y08Var.h;
+                    if (x08Var != null && x08Var.K && x08Var.getVisibility() == 0 && x08Var.getAlpha() > 0.0f) {
+                        float alpha = x08Var.getAlpha();
+                        if (y08Var != y08VarArr[2]) {
+                            if (c18Var.x.getVisibility() == 0 && c18Var.x.getAlpha() > 0.0f) {
+                                alpha *= c18Var.x.getAlpha();
+                            }
+                        }
+                        rectF2 = rectF3;
+                        vn0.b(x08Var, canvas, rectF2, x08Var, if6Var, (int) (Math.min(1.0f, alpha) * 255.0f));
+                        i2++;
+                        rectF3 = rectF2;
+                    }
+                    rectF2 = rectF3;
+                    i2++;
+                    rectF3 = rectF2;
+                }
+                return;
+            case 8:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                p4d p4dVar = (p4d) obj;
+                RectF rectF4 = ProfileActivity.o7;
+                Paint paint = profileActivity.i7;
+                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
+                f79 f79Var = profileActivity.R;
+                if (f79Var != null && f79Var.getParent() == profileActivity.a) {
+                    f = profileActivity.i6;
                 } else {
-                    boolean z2 = l21.a;
-                    j = 1200000;
+                    f = 0.0f;
                 }
-                if (currentTimeMillis < j) {
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
+                int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+                if (i3 < 0) {
+                    t99 t99Var = profileActivity.g1;
+                    RectF rectF5 = ProfileActivity.o7;
+                    if (c6d.c(t99Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
+                        vn0.a(new ud0(profileActivity, (byte) 9), canvas, rectF3, profileActivity.g1, viewGroup);
                     }
-                    return;
+                    h79 h79Var = profileActivity.a;
+                    Objects.requireNonNull(h79Var);
+                    vn0.a(new ud0(h79Var, (byte) 10), canvas, rectF3, profileActivity.a, viewGroup);
+                    p4dVar.e(canvas, rectF3);
                 }
-            }
-            this.h = true;
-            this.g = false;
-            new lp5(new y0(this, runnable, (byte) 4)).execute("null");
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!this.j && TextUtils.isEmpty(this.d)) {
-            this.j = true;
-            this.k = 0.0f;
-            xw7.e().k(xw7.Z4, new Object[0]);
-            if (TextUtils.isEmpty(this.f)) {
-                if (!z) {
-                    a(new wi0(this, (byte) 1), true);
-                    return;
-                } else {
-                    this.j = false;
-                    return;
-                }
-            }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new cqc(this) {
-                public final yi0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(Object obj) {
-                    byte b = r2;
-                    yi0 yi0Var = this.b;
-                    switch (b) {
-                        case 0:
-                            bm.g3(new d40(yi0Var, (File) obj, (byte) 7));
-                            return;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            xw7.e().k(303, new Object[0]);
-                            return;
+                if (f > 0.0f) {
+                    if (i3 < 0) {
+                        f2 = profileActivity.R.getY() + profileActivity.a.getY();
+                    } else {
+                        f2 = Float.MAX_VALUE;
                     }
+                    paint.setColor(l8c.u0(l8c.U6, profileActivity.D0));
+                    paint.setAlpha((int) (f * 255.0f));
+                    canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f2), paint);
                 }
-            }, new cqc(this) {
-                public final yi0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(Object obj) {
-                    byte b = r2;
-                    yi0 yi0Var = this.b;
-                    switch (b) {
-                        case 0:
-                            bm.g3(new d40(yi0Var, (File) obj, (byte) 7));
-                            return;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            xw7.e().k(303, new Object[0]);
-                            return;
-                    }
-                }
-            }).setOverrideExtension("apk");
-            this.l = overrideExtension;
-            overrideExtension.execute(this.f);
+                profileActivity.R.x(canvas, rectF3, viewGroup);
+                ProfileActivity.S1(profileActivity.x0, canvas, rectF3, viewGroup);
+                ProfileActivity.S1(profileActivity.r0, canvas, rectF3, viewGroup);
+                ProfileActivity.S1(profileActivity.q0, canvas, rectF3, viewGroup);
+                return;
+            case 9:
+                ((djb) obj2).Y.d(canvas, rectF3, (yhb) obj);
+                return;
+            case 10:
+                ((d2c) obj2).Y.d(canvas, rectF3, (yhb) obj);
+                return;
+            case 11:
+                thd thdVar = (thd) obj2;
+                vn0.a(new ud0(thdVar, (byte) 14), canvas, rectF3, thdVar.w, (FrameLayout) obj);
+                return;
+            default:
+                jid jidVar = (jid) obj2;
+                vn0.a(new ud0(jidVar, (byte) 15), canvas, rectF3, jidVar.r, (FrameLayout) obj);
+                return;
         }
-    }
-
-    public final void f() {
-        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
-        if (TextUtils.isEmpty(this.a)) {
-            edit.remove("version");
-        } else {
-            edit.putString("version", this.a);
-        }
-        if (TextUtils.isEmpty(this.c)) {
-            edit.remove("changelog");
-        } else {
-            edit.putString("changelog", this.c);
-        }
-        int i = this.b;
-        if (i == 0) {
-            edit.remove("versionCode");
-        } else {
-            edit.putInt("versionCode", i);
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            edit.remove("path");
-        } else {
-            edit.putString("path", this.d);
-        }
-        long j = this.e;
-        if (j == 0) {
-            edit.remove("lastCheck");
-        } else {
-            edit.putLong("lastCheck", j);
-        }
-        edit.apply();
     }
 }

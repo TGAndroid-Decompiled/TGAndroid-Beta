@@ -1,17 +1,4 @@
 package defpackage;
-public final class k5e implements m08 {
-    public static final k5e a = new Object();
-
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class k5e implements oa4 {
+    public static final t96 a = new t96((byte) 2);
 }

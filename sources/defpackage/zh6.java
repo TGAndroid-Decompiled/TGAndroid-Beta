@@ -1,60 +1,87 @@
 package defpackage;
-public final class zh6 extends hr7 {
-    public final zmd l;
-    public ma6 m;
-    public t41 n;
 
-    public zh6(zmd zmdVar) {
-        this.l = zmdVar;
-        if (zmdVar.a == null) {
-            zmdVar.a = this;
+import android.view.View;
+public final class zh6 {
+    public uw2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+
+    public final void a() {
+        int j;
+        boolean z = this.d;
+        uw2 uw2Var = this.a;
+        if (z) {
+            j = uw2Var.f();
         } else {
-            cub.b("There is already a listener registered");
-            throw null;
+            j = uw2Var.j();
+        }
+        this.c = j;
+    }
+
+    public final void b(int i, View view) {
+        int k;
+        uw2 uw2Var = this.a;
+        int i2 = 0;
+        if (Integer.MIN_VALUE == uw2Var.a) {
+            k = 0;
+        } else {
+            k = uw2Var.k() - uw2Var.a;
+        }
+        if (k >= 0) {
+            boolean z = this.d;
+            uw2 uw2Var2 = this.a;
+            if (z) {
+                int a = uw2Var2.a(view);
+                uw2 uw2Var3 = this.a;
+                if (Integer.MIN_VALUE != uw2Var3.a) {
+                    i2 = uw2Var3.k() - uw2Var3.a;
+                }
+                this.c = i2 + a;
+            } else {
+                this.c = uw2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        uw2 uw2Var4 = this.a;
+        if (z2) {
+            int f = (uw2Var4.f() - k) - this.a.a(view);
+            this.c = this.a.f() - f;
+            if (f > 0) {
+                int b = this.c - this.a.b(view);
+                int j = this.a.j();
+                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
+                if (min < 0) {
+                    this.c = Math.min(f, -min) + this.c;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int d = uw2Var4.d(view);
+        int j2 = d - this.a.j();
+        this.c = d;
+        if (j2 > 0) {
+            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+            if (f2 < 0) {
+                this.c -= Math.min(j2, -f2);
+            }
         }
     }
 
-    @Override
-    public final void e() {
-        zmd zmdVar = this.l;
-        zmdVar.b = true;
-        zmdVar.d = false;
-        zmdVar.c = false;
-        zmdVar.i.drainPermits();
-        zmdVar.c();
-    }
-
-    @Override
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override
-    public final void h(p08 p08Var) {
-        super.h(p08Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        ma6 ma6Var = this.m;
-        t41 t41Var = this.n;
-        if (ma6Var != null && t41Var != null) {
-            super.h(t41Var);
-            d(ma6Var, t41Var);
-        }
+    public final void c() {
+        this.b = -1;
+        this.c = Integer.MIN_VALUE;
+        this.d = false;
+        this.e = false;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

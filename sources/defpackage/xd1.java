@@ -1,5 +1,6 @@
 package defpackage;
+public interface xd1 extends x13 {
+    e36 b(Object obj, s15 s15Var);
 
-import android.app.Service;
-public abstract class xd1 extends Service {
+    void e(Object obj);
 }

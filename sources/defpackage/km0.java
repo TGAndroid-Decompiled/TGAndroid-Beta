@@ -1,147 +1,143 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class km0 extends ViewOutlineProvider {
-    public final byte a;
-    public final Object b;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class km0 {
+    public static volatile km0[] f = new km0[4];
+    public static final Object[] g = new Object[4];
+    public final int a;
+    public long b;
+    public im0 c;
+    public final Set d;
+    public boolean e;
 
-    public km0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        for (int i = 0; i < 4; i++) {
+            g[i] = new Object();
+        }
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float f;
-        a aVar;
-        byte b = this.a;
-        float f2 = 0.0f;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qm0) obj).getOutline(outline);
-                return;
-            case 1:
-                k9a k9aVar = (k9a) obj;
-                vs0 vs0Var = (vs0) k9aVar.c;
-                RectF rectF = (RectF) k9aVar.b;
-                a73 a73Var = vs0.F;
-                vs0Var.i0(rectF);
-                eq eqVar = vs0Var.s;
-                if (eqVar != null) {
-                    float height = ((RectF) eqVar.a).height() / 2.0f;
-                    float m0 = vs0Var.m0();
-                    f2 = Math.min(bm.V1(height, m0, vs0Var.x), Math.max(height, m0));
-                }
-                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, f2);
-                return;
-            case 2:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((za1) obj).d);
-                return;
-            case 3:
-                zv1 zv1Var = (zv1) obj;
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
-                if (imageReceiver != null) {
-                    int[] iArr = imageReceiver.X0;
-                    int i = 0;
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        i = Math.max(i, iArr[i2]);
+    public km0(int i) {
+        km0 km0Var;
+        Exception exc;
+        jm0 jm0Var;
+        this.a = i;
+        SharedPreferences sharedPreferences = pq7.v1(i).d4;
+        this.b = sharedPreferences.getLong("bday_check", 0L);
+        jm0 jm0Var2 = null;
+        String string = sharedPreferences.getString("bday_contacts", null);
+        if (string != null) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                int readInt32 = serializedData.readInt32(true);
+                if (readInt32 != 290452237) {
+                    try {
+                        int i2 = jm0.b;
+                    } catch (Exception e) {
+                        exc = e;
+                        km0Var = this;
+                        tk4.g(exc, true);
+                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
-                    return;
-                }
-                outline.setOval(0, 0, bm.f3(zv1Var.d8(), zv1Var.R7()), bm.f3(zv1Var.d8(), zv1Var.R7()));
-                return;
-            case 4:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                u22 u22Var = chatAttachAlertPhotoLayout.d;
-                float f3 = u22Var.P1[1];
-                wc1 wc1Var = u22Var.G4;
-                if (wc1Var != null) {
-                    f = wc1Var.d() + bm.M(16.0f);
                 } else {
-                    f = 0.0f;
-                }
-                int min = (int) Math.min((u22Var.d.getTranslationY() + (f3 - f)) - view.getTranslationY(), view.getMeasuredHeight());
-                if (chatAttachAlertPhotoLayout.n0) {
-                    min = view.getMeasuredHeight();
-                } else if (chatAttachAlertPhotoLayout.p0) {
-                    min = bm.Y1(chatAttachAlertPhotoLayout.q0, min, view.getMeasuredHeight());
-                }
-                boolean z = chatAttachAlertPhotoLayout.p0;
-                if (z) {
-                    RectF rectF2 = bm.P;
-                    rectF2.set(ho4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.M1), Math.max(chatAttachAlertPhotoLayout.J1, chatAttachAlertPhotoLayout.v0(view)), chatAttachAlertPhotoLayout.L1, Math.min(chatAttachAlertPhotoLayout.K1, chatAttachAlertPhotoLayout.u0(view)));
-                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
-                    return;
-                } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-                    int M = bm.M(16.0f);
-                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.l0, view.getMeasuredWidth() + M, Math.min(min, view.getMeasuredHeight()) + M, M);
-                    return;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
-                    return;
-                }
-            case 5:
-                int M2 = bm.M(16.0f);
-                i72 i72Var = (i72) obj;
-                if ((view.getTag() instanceof Integer) && i72Var.O(((Integer) view.getTag()).intValue()) == 0) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth() + M2, view.getMeasuredHeight() + M2, M2);
-                    return;
-                } else {
-                    outline.setRoundRect(-M2, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + M2, M2);
-                    return;
-                }
-            case 6:
-                outline.setRoundRect(0, ((bd7) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(8.0f));
-                return;
-            case 7:
-                int M3 = bm.M(12.0f);
-                aVar = ((e) ((PremiumPreviewFragment) obj)).actionBar;
-                outline.setRoundRect(M3, bm.M(12.0f) + aVar.getBottom(), view.getWidth() - bm.M(12.0f), bm.M(16.0f) + view.getMeasuredHeight(), bm.M(16.0f));
-                return;
-            case 8:
-                oxc oxcVar = (oxc) obj;
-                float f4 = oxcVar.R;
-                if (f4 >= 0.0f) {
-                    if (f4 < 1.0f) {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                        return;
-                    } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), oxcVar.R);
-                        return;
+                    try {
+                        jm0Var2 = new jm0();
+                    } catch (Exception e2) {
+                        km0Var = this;
+                        exc = e2;
+                        tk4.g(exc, true);
+                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
-                } else if (!oxcVar.N) {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    return;
-                } else {
-                    int measuredWidth = view.getMeasuredWidth();
-                    int measuredHeight = view.getMeasuredHeight();
-                    if (oxcVar.N) {
-                        f2 = bm.M(4.0f);
-                    }
-                    outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
-                    return;
                 }
-            default:
-                c0d c0dVar = (c0d) obj;
-                int i3 = (c0dVar.b > 1.0f ? 1 : (c0dVar.b == 1.0f ? 0 : -1));
-                float f5 = c0dVar.P;
-                if (i3 < 0) {
-                    outline.setRect((int) f5, (int) c0dVar.O, (int) (view.getMeasuredWidth() - c0dVar.P), (int) (view.getMeasuredHeight() - c0dVar.O));
-                    return;
-                } else {
-                    outline.setRoundRect((int) f5, (int) c0dVar.O, (int) (view.getMeasuredWidth() - c0dVar.P), (int) (view.getMeasuredHeight() - c0dVar.O), c0dVar.b);
-                    return;
+                jm0Var = (jm0) TLObject.TLdeserialize(jm0.class, jm0Var2, serializedData, readInt32, true);
+            } catch (Exception e3) {
+                e = e3;
+                km0Var = this;
+            }
+            if (jm0Var != null && !jm0Var.a.isEmpty()) {
+                ArrayList arrayList = new ArrayList();
+                for (int i3 = 0; i3 < jm0Var.a.size(); i3++) {
+                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) jm0Var.a.get(i3)).contact_id));
                 }
+                km0Var = this;
+                try {
+                    et7.a0(i).a.b(new u27(km0Var, i, arrayList, jm0Var, (byte) 6));
+                } catch (Exception e4) {
+                    e = e4;
+                    exc = e;
+                    tk4.g(exc, true);
+                    km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                }
+                km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+            }
         }
+        km0Var = this;
+        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+    }
+
+    public static km0 a(int i) {
+        km0 km0Var;
+        km0 km0Var2 = f[i];
+        if (km0Var2 == null) {
+            synchronized (g[i]) {
+                km0Var = f[i];
+                if (km0Var == null) {
+                    km0[] km0VarArr = f;
+                    km0 km0Var3 = new km0(i);
+                    km0VarArr[i] = km0Var3;
+                    km0Var = km0Var3;
+                }
+            }
+            return km0Var;
+        }
+        return km0Var2;
+    }
+
+    public static boolean d(TLRPC.UserFull userFull) {
+        if (userFull == null || !e(userFull.birthday) || uwc.c(userFull)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean e(TL_account.TL_birthday tL_birthday) {
+        if (tL_birthday == null) {
+            return false;
+        }
+        Calendar calendar = Calendar.getInstance();
+        int i = calendar.get(5);
+        int i2 = calendar.get(2) + 1;
+        if (tL_birthday.day != i || tL_birthday.month != i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public final im0 b() {
+        im0 im0Var = this.c;
+        if (im0Var == null || this.d.contains(im0Var.a)) {
+            return null;
+        }
+        return this.c;
+    }
+
+    public final boolean c(long j) {
+        im0 im0Var = this.c;
+        if (im0Var != null && im0Var.a(j)) {
+            return true;
+        }
+        TLRPC.UserFull b2 = pq7.v1(this.a).b2(j);
+        if (b2 != null && e(b2.birthday) && !uwc.c(b2)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,61 +1,64 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class wq0 implements vpc {
+import org.telegram.ui.ProfileActivity;
+public final class wq0 implements Runnable {
     public final byte a;
+    public final yx1 b;
+    public final long c;
 
-    public wq0(byte b) {
-        this.a = b;
+    public wq0(long j, yx1 yx1Var) {
+        this.a = (byte) 7;
+        this.c = j;
+        this.b = yx1Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        yx1 yx1Var = this.b;
+        long j = this.c;
+        switch (b) {
             case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                d61.b0(yx1Var).I(2131624238, xo6.M0(2131744542, null), cn.W2(xo6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 return;
             case 1:
-                ArrayList arrayList = (ArrayList) obj;
-                jmc jmcVar = (jmc) obj2;
-                ArrayList n = bic.n();
-                int size = n.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj3 = n.get(i);
-                    i++;
-                    int i2 = ms0.b;
-                    ykc M = ykc.M(ms0.class);
-                    M.H = (shc) obj3;
-                    arrayList.add(M);
-                }
+                yx1Var.getMessagesController().i3(0, j, true);
                 return;
             case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                return;
-            case 3:
-                ClickableSpan clickableSpan = (ClickableSpan) obj;
-                TextView textView = (TextView) obj2;
-                return;
-            default:
-                Boolean bool2 = (Boolean) obj;
-                HashSet<Long> hashSet = (HashSet) obj2;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.convertToConferenceCall(bool2.booleanValue(), hashSet);
+                yx1Var.i6.put(j, 0);
+                imc imcVar = yx1Var.k2;
+                if (imcVar != null) {
+                    imcVar.setAllTopicsHidden(false);
+                }
+                if (j == yx1Var.w4) {
+                    yx1Var.H0.J(false);
                     return;
                 }
+                return;
+            case 3:
+                yx1 yx1Var2 = this.b;
+                w51 v = d61.v(yx1Var2.getParentActivity(), yx1Var2, null, 1, this.c, 1, yx1Var2.getThemedColor(l8c.oj), yx1Var2.getThemedColor(l8c.qj), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
+            case 4:
+                yx1Var.presentFragment(yx1.na(j));
+                return;
+            case 5:
+                yx1Var.presentFragment(ProfileActivity.m3(j));
+                return;
+            case 6:
+                yx1Var.n9(j);
+                return;
+            default:
+                yx1Var.presentFragment(new ProfileActivity(yz6.i(j, "user_id"), null));
                 return;
         }
     }
 
-    public wq0(Object obj, byte b) {
+    public wq0(yx1 yx1Var, long j, byte b) {
         this.a = b;
+        this.b = yx1Var;
+        this.c = j;
     }
 }

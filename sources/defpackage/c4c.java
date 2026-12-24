@@ -1,15 +1,6 @@
 package defpackage;
-
-import android.os.Handler;
-import android.os.Looper;
-public abstract class c4c {
-    public static final Handler a = new Handler(Looper.getMainLooper());
-
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+public final class c4c extends bf8 {
+    public c4c(String str) {
+        super(str, null, false, 1);
     }
 }

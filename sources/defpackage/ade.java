@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class ade {
-    public static final Object a(Object obj) {
-        if (obj instanceof hs2) {
-            return jcf.a(((hs2) obj).a);
+public final class ade implements y68 {
+    public static final ade a = new Object();
+
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

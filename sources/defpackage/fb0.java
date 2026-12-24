@@ -1,39 +1,28 @@
 package defpackage;
+public final class fb0 extends e43 {
+    public final int a;
 
-import java.util.ArrayList;
-public final class fb0 {
-    public final String a;
-    public final ArrayList b;
-
-    public fb0(String str, ArrayList arrayList) {
-        if (str != null) {
-            this.a = str;
-            this.b = arrayList;
-            return;
-        }
-        hed.e("Null userAgent");
-        throw null;
+    public fb0(int i) {
+        this.a = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof fb0) {
-                fb0 fb0Var = (fb0) obj;
-                if (this.a.equals(fb0Var.a) && this.b.equals(fb0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof e43) {
+            if (this.a == ((fb0) ((e43) obj)).a) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a;
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        return xyb.i(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

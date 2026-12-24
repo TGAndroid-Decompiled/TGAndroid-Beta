@@ -1,17 +1,25 @@
 package defpackage;
-public final class bme implements m08 {
-    public static final bme a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+import android.content.Context;
+public final class bme extends f73 {
+    public final fu7 b;
+
+    public bme(fu7 fu7Var) {
+        super((byte) 4);
+        this.b = fu7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        g4e q61Var;
+        zy5 zy5Var = (zy5) obj;
+        Context b = this.b.b();
+        dc5.b.getClass();
+        if (xc5.a(b) >= 204700000) {
+            q61Var = new ccd(b, zy5Var);
+        } else {
+            q61Var = new q61(b, zy5Var);
         }
-        throw new ClassCastException();
+        return new y4f(zy5Var, q61Var, zxf.c());
     }
 }

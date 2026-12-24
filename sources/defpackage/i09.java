@@ -1,51 +1,44 @@
 package defpackage;
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
-public final class i09 implements Consumer {
+import android.view.View;
+import java.io.Serializable;
+public final class i09 implements we, iyc {
     public final byte a;
-    public final Object b;
+    public final j09 b;
 
-    public i09(Object obj, byte b) {
+    public i09(j09 j09Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = j09Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.g7;
-                HashSet hashSet = profileActivity.o5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().j4.g(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.o4(true);
-                return;
-            default:
-                bm.g3(new c7b((nhb) obj2, (List) obj, (byte) 13));
-                return;
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (((htc) obj).d == 1) {
+            g5c g5cVar = (g5c) view;
+            boolean z = !g5cVar.e.h;
+            j09 j09Var = this.b;
+            j09Var.n = z;
+            g5cVar.setChecked(z);
+            j09Var.d.j3.O(true);
+            j09Var.g0(true);
         }
     }
 
-    public final Consumer andThen(Consumer consumer) {
+    @Override
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+        j09 j09Var = this.b;
+        switch (b) {
+            case 0:
+                j09Var.k0();
+                return;
+            default:
+                j09Var.finishFragment();
+                return;
+        }
     }
 }

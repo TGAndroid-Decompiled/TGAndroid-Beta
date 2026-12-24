@@ -1,101 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class e9d extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public y5d c;
-    public float d;
-    public float e;
-    public boolean f;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e9d implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public e9d(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.r1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, o6f.c(16.0f, 16));
-    }
-
-    public final void a() {
-        float f;
-        float height = (((getHeight() * 0.5f) - bm.M(19.0f)) * this.d) + bm.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - bm.M(8.0f));
-        imageView.setTranslationY(height - bm.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        y5d y5dVar = this.c;
-        if (y5dVar != null) {
-            y5dVar.setTranslationX(width - bm.M(20.0f));
-            this.c.setTranslationY(height - bm.M(20.0f));
-            this.c.setPivotX(bm.M(20.0f));
-            this.c.setPivotY(bm.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            y5d y5dVar2 = this.c;
-            if (this.f) {
-                f = 0.0f;
-            } else {
-                f = this.d;
-            }
-            y5dVar2.setAlpha(f);
-        }
-    }
-
-    public final float b() {
-        return ((bm.M(7.0f) - bm.M(2.0f)) * this.d) + bm.M(2.0f);
-    }
-
-    public final float c() {
-        return ((bm.M(23.0f) - bm.M(16.0f)) * this.d) + bm.M(16.0f);
+    public e9d(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, bm.M(16.0f), bm.M(16.0f));
-        y5d y5dVar = this.c;
-        if (y5dVar != null) {
-            y5dVar.layout(0, 0, bm.M(40.0f), bm.M(40.0f));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                return;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                return;
+            case 2:
+                cn.g3(new h9d((kjd) obj2, tLObject, (jjd) obj, tL_error, (byte) 9));
+                return;
+            default:
+                cn.g3(new a9d((xjd) obj2, (int[]) obj, (byte) 26));
+                return;
         }
-        a();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824);
-        TextView textView = this.a;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), 1073741824));
-        y5d y5dVar = this.c;
-        if (y5dVar != null) {
-            y5dVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
-        }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + m0c.z(this.d, 0.42857146f, 1.0f, textView.getMeasuredWidth())), i), View.resolveSize(bm.M(40.0f), i2));
     }
 }

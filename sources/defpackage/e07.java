@@ -1,62 +1,140 @@
 package defpackage;
-public class e07 {
-    public static final e07 i = new e07(new d07());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
 
-    public e07(d07 d07Var) {
-        this.a = spc.i0(d07Var.a);
-        this.c = spc.i0(d07Var.b);
-        this.b = d07Var.a;
-        this.d = d07Var.b;
-        this.e = d07Var.c;
-        this.f = d07Var.d;
-        this.g = d07Var.e;
-        this.h = d07Var.f;
+import android.content.Context;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+public final class e07 extends a2b {
+    public final f07 n2;
+
+    public e07(f07 f07Var, Context context, long j, s1b s1bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, f07 f07Var2, d07 d07Var, h8c h8cVar, ko0 ko0Var) {
+        super(context, j, s1bVar, 0, null, chatFull, userFull, i, 0, f07Var2, d07Var, 0, h8cVar, ko0Var);
+        this.n2 = f07Var;
     }
 
-    public final d07 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.d;
-        obj.c = this.e;
-        obj.d = this.f;
-        obj.e = this.g;
-        obj.f = this.h;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof e07)) {
+    @Override
+    public final boolean I() {
+        f07 f07Var = this.n2;
+        if (!f07Var.k0() && f07Var.a != 3) {
             return false;
         }
-        e07 e07Var = (e07) obj;
-        if (this.b == e07Var.b && this.d == e07Var.d && this.e == e07Var.e && this.f == e07Var.f && this.g == e07Var.g && this.h == e07Var.h) {
+        return true;
+    }
+
+    @Override
+    public final void P0(SparseArray sparseArray) {
+        boolean z;
+        int size = sparseArray.size();
+        f07 f07Var = this.n2;
+        f07Var.w = sparseArray;
+        f81 f81Var = f07Var.R;
+        if (f81Var != null) {
+            if (size > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            f81Var.setEnabled(z);
+            f07Var.R.c(size, true);
+            if (f07Var.V.getClosestTab() == 8) {
+                f07Var.R.i(xo6.G(size, "ArchiveStories", new Object[0]), true, true);
+            }
+        }
+    }
+
+    @Override
+    public final void X0(boolean z) {
+        f07 f07Var = this.n2;
+        cn.C2(f07Var.getParentActivity(), f07.h0(f07Var));
+    }
+
+    @Override
+    public final void Y0() {
+        super.Y0();
+        this.n2.m0();
+    }
+
+    @Override
+    public final void Z0(float f) {
+        int i;
+        f07 f07Var = this.n2;
+        if (f07Var.a != 1) {
+            return;
+        }
+        if (Math.round(f - 8.0f) > 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        uw6 uw6Var = f07Var.N;
+        if (uw6Var != null && f07Var.P != i) {
+            f07Var.P = i;
+            uw6Var.r(f07Var.O[i], true);
+        }
+        f07Var.n0(true);
+    }
+
+    @Override
+    public final int getInitialTab() {
+        return this.n2.W;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.n2.h;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.n2.n;
+    }
+
+    @Override
+    public final boolean k0() {
+        f07 f07Var = this.n2;
+        if (f07Var.a == 0 && f07Var.e == f07Var.getUserConfig().e() && f07Var.f == 0) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        long j2 = this.b;
-        long j3 = this.d;
-        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+    @Override
+    public final boolean l0() {
+        return this.n2.k0();
+    }
+
+    @Override
+    public final boolean n0() {
+        if (this.n2.a == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return !this.n2.k0();
+    }
+
+    @Override
+    public final void r1(boolean z) {
+        if (this.r1 != z) {
+            super.r1(z);
+            f07 f07Var = this.n2;
+            if (f07Var.k0()) {
+                if (z) {
+                    x1(null);
+                }
+                this.C1 = z;
+            }
+            fp0 fp0Var = f07Var.S;
+            if (fp0Var != null) {
+                fp0Var.a(z, true);
+            }
+        }
+    }
+
+    @Override
+    public final boolean y0() {
+        return this.n2.k0();
     }
 }

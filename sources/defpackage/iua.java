@@ -1,32 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-public final class iua extends hua {
-    public final jua H;
+public final class iua extends q99 {
+    public final rua K;
 
-    public iua(jua juaVar, Context context, int i) {
-        super(juaVar.d, context, i, false);
-        this.H = juaVar;
+    public iua(rua ruaVar, rua ruaVar2, Context context) {
+        super(ruaVar2, context);
+        this.K = ruaVar;
     }
 
     @Override
     public final void f() {
-        boolean z;
-        super.f();
-        jua juaVar = this.H;
-        kua kuaVar = juaVar.d;
-        int i = juaVar.a;
-        int[] iArr = kua.f2;
-        gta Q = kuaVar.Q(i);
-        if (Q != null) {
-            dsa dsaVar = Q.r;
-            rhb rhbVar = this.s;
-            if (rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            dsaVar.e(z, true);
-        }
+        this.K.c.j3.O(true);
     }
 }

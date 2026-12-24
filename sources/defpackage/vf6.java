@@ -1,273 +1,338 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.transition.ChangeBounds;
+import android.transition.Fade;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class vf6 extends e {
-    public FrameLayout a;
-    public bi9 b;
-    public cc6 c;
-    public lb3 d;
-    public b41 e;
-    public int f;
-    public final zh3 h;
-    public final boolean[] n;
-    public final ArrayList r;
-    public final ArrayList s;
+import java.util.Date;
+import java.util.Locale;
+import org.telegram.ui.Components.RadialProgressView;
+public class vf6 extends FrameLayout {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public Drawable L;
+    public l4a M;
+    public final h8c N;
+    public final z04 O;
+    public DecimalFormat P;
+    public boolean a;
+    public final LinearLayout b;
+    public omd[] c;
+    public final TextView d;
+    public final TextView e;
+    public final ImageView f;
+    public final RadialProgressView h;
+    public final SimpleDateFormat n;
+    public final SimpleDateFormat r;
+    public final SimpleDateFormat s;
+    public final SimpleDateFormat w;
+    public final SimpleDateFormat x;
+    public boolean y;
 
-    public vf6() {
-        super(null);
-        this.h = new zh3(this, (byte) 25);
-        this.n = new boolean[3];
-        this.r = new ArrayList();
-        this.s = new ArrayList();
+    public vf6(Context context, h8c h8cVar) {
+        super(context);
+        this.n = new SimpleDateFormat("E, ");
+        this.r = new SimpleDateFormat("MMM dd");
+        this.s = new SimpleDateFormat("d MMM yyyy");
+        this.w = new SimpleDateFormat("d MMM");
+        this.x = new SimpleDateFormat(" HH:mm");
+        this.K = true;
+        this.O = new z04(this, (byte) 22);
+        this.N = h8cVar;
+        setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cn.o());
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(cn.o());
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setImageResource(2131231277);
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.h = radialProgressView;
+        radialProgressView.setSize(cn.M(12.0f));
+        radialProgressView.setStrokeWidth(cn.M(0.5f));
+        radialProgressView.setVisibility(8);
+        addView(linearLayout, mgf.d(-2, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
+        addView(textView, mgf.d(-2, -2.0f, 8388611, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(textView2, mgf.d(-2, -2.0f, 8388613, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, mgf.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        addView(radialProgressView, mgf.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        b();
     }
 
-    public final int Z(int i) {
-        if (i == 3) {
-            return 0;
+    public static String a(String str) {
+        if (str.length() > 0) {
+            return Character.toUpperCase(str.charAt(0)) + str.substring(1);
         }
-        if (i == 28700) {
-            return 1;
-        }
-        if (i == this.f) {
-            return 2;
-        }
-        return -1;
+        return str;
     }
 
-    public final void a0(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.s;
-            if (i2 < arrayList.size()) {
-                if (((pf6) arrayList.get(i2)).e == i) {
-                    this.b.k1(new qh(this, i2, (byte) 9));
-                    return;
-                }
-                i2++;
+    public void b() {
+        int i = l8c.d5;
+        TextView textView = this.d;
+        h8c h8cVar = this.N;
+        n9c.X(textView, i, h8cVar);
+        n9c.X(this.e, i, h8cVar);
+        int i2 = l8c.Pj;
+        n9c.s(this.f, i2, h8cVar, PorterDuff.Mode.SRC_ATOP);
+        this.h.setProgressColor(l8c.u0(i2, h8cVar));
+        this.L = getContext().getResources().getDrawable(2131232793).mutate();
+        int M = cn.M(4.0f);
+        this.M = l8c.h0(M, M, M, M, l8c.u0(l8c.b5, h8cVar), l8c.u0(l8c.c6, h8cVar), -16777216);
+        sr2 sr2Var = new sr2(this.L, this.M, cn.M(3.0f), cn.M(3.0f));
+        sr2Var.x = true;
+        setBackground(sr2Var);
+    }
+
+    public final void c(int i, long j, ArrayList arrayList, boolean z, int i2, float f) {
+        String concat;
+        boolean z2;
+        int i3;
+        int i4;
+        CharSequence charSequence;
+        int i5;
+        int i6;
+        int i7;
+        boolean z3;
+        int i8;
+        int length = this.c.length;
+        int i9 = 2;
+        boolean z4 = true;
+        int i10 = 0;
+        if (z) {
+            TransitionSet transitionSet = new TransitionSet();
+            transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(new ChangeBounds().setDuration(150L)).addTransition(new Fade(1).setDuration(150L));
+            transitionSet.setOrdering(0);
+            TransitionManager.beginDelayedTransition(this, transitionSet);
+        }
+        boolean z5 = this.a;
+        TextView textView = this.d;
+        if (z5) {
+            textView.setText(String.format(Locale.ENGLISH, "%02d:00", Long.valueOf(j)));
+        } else {
+            if (this.y) {
+                textView.setText(this.w.format(new Date(j)) + " — " + this.s.format(new Date(604800000 + j)));
             } else {
-                return;
-            }
-        }
-    }
-
-    public final void b0(int i) {
-        int Z = Z(i);
-        if (Z == -1) {
-            return;
-        }
-        this.n[Z] = true;
-        d0();
-        c0();
-    }
-
-    public final void c0() {
-        String a0;
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new pf6(1, 0, 0, 0, null));
-        if (nf6.c() <= 0) {
-            a0 = wi6.M0(2131748540, null);
-        } else if (nf6.c() >= 100) {
-            a0 = wi6.M0(2131748539, null);
-        } else {
-            a0 = wi6.a0(null, null, 2131748541, String.format("%d%%", Integer.valueOf(nf6.c())));
-        }
-        arrayList2.add(new pf6(2, 0, 0, 0, a0));
-        arrayList2.add(new pf6(0, 0, 0, 0, wi6.M0(2131748517, null)));
-        arrayList2.add(pf6.c(2131232052, 3, wi6.M0(2131748519, null)));
-        boolean[] zArr = this.n;
-        if (zArr[0]) {
-            arrayList2.add(pf6.b(1, wi6.M0(2131748531, null)));
-            arrayList2.add(pf6.b(2, wi6.M0(2131748533, null)));
-        }
-        arrayList2.add(pf6.c(2131232050, 28700, wi6.M0(2131748524, null)));
-        if (zArr[1]) {
-            arrayList2.add(pf6.b(16388, wi6.M0(2131748531, null)));
-            arrayList2.add(pf6.b(8200, wi6.M0(2131748530, null)));
-            arrayList2.add(pf6.b(4112, wi6.M0(2131748533, null)));
-        }
-        arrayList2.add(pf6.c(2131232030, this.f, wi6.M0(2131748525, null)));
-        if (zArr[2]) {
-            arrayList2.add(pf6.b(32, wi6.N0("LiteOptionsBackground")));
-            if (!bm.S1()) {
-                arrayList2.add(pf6.b(64, wi6.N0("LiteOptionsTopics")));
-            }
-            arrayList2.add(pf6.b(128, wi6.N0("LiteOptionsSpoiler")));
-            if (hqa.e()) {
-                arrayList2.add(pf6.b(256, wi6.N0("LiteOptionsBlur2")));
-            }
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (hqa.o() < 1) {
-                    boolean z = l21.a;
+                Date date = new Date(j);
+                boolean z6 = this.H;
+                SimpleDateFormat simpleDateFormat = this.r;
+                if (z6) {
+                    concat = a(simpleDateFormat.format(date));
                 } else {
-                    arrayList2.add(pf6.b(262144, wi6.N0("LiteOptionsLiquidGlass")));
+                    concat = a(this.n.format(date)).concat(a(simpleDateFormat.format(date)));
                 }
+                textView.setText(concat);
             }
-            arrayList2.add(pf6.b(32768, wi6.N0("LiteOptionsScale")));
-            if (wzb.c()) {
-                arrayList2.add(pf6.b(65536, wi6.N0("LiteOptionsThanos")));
+            if (this.H) {
+                this.e.setText(this.x.format(Long.valueOf(j)));
             }
         }
-        arrayList2.add(pf6.c(2131232034, 512, wi6.M0(2131748526, null)));
-        arrayList2.add(pf6.c(2131232054, 1024, wi6.M0(2131748529, null)));
-        arrayList2.add(pf6.c(2131232041, 2048, wi6.M0(2131748532, null)));
-        arrayList2.add(pf6.c(2131232557, 131072, wi6.M0(2131748522, null)));
-        arrayList2.add(new pf6(2, 0, 0, 0, ""));
-        arrayList2.add(new pf6(5, 0, 0, 1, wi6.M0(2131748515, null)));
-        arrayList2.add(new pf6(2, 0, 0, 0, wi6.N0("LiteSmoothTransitionsInfo")));
-        this.d.E(arrayList, arrayList2);
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231248);
-        this.simpleActionBar.setTitle(wi6.M0(2131746660, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new bz5(this, (byte) 3));
-        tr5 tr5Var = this.parentLayout;
-        if (tr5Var != null && ((ActionBarLayout) tr5Var).U0) {
-            this.simpleActionBar.setBackButtonImage(2131231249);
+        long j2 = 0;
+        for (int i11 = 0; i11 < arrayList.size(); i11++) {
+            if (((uh6) arrayList.get(i11)).n) {
+                j2 += ((uh6) arrayList.get(i11)).a.a[i];
+            }
         }
-        this.a = new FrameLayout(context);
-        bi9 bi9Var = new bi9(context, null);
-        this.b = bi9Var;
-        bi9Var.z1();
-        bi9 bi9Var2 = this.b;
-        cc6 cc6Var = new cc6();
-        this.c = cc6Var;
-        bi9Var2.setLayoutManager(cc6Var);
-        bi9 bi9Var3 = this.b;
-        lb3 lb3Var = new lb3(this, (byte) 1);
-        this.d = lb3Var;
-        bi9Var3.setAdapter(lb3Var);
-        this.b.setSectionsDrawBackground(true);
-        qe3 qe3Var = new qe3();
-        qe3Var.n(350L);
-        qe3Var.o(a73.h);
-        qe3Var.C = false;
-        qe3Var.m = false;
-        this.b.setItemAnimator(qe3Var);
-        this.a.addView(this.b, o6f.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new c45(this, (byte) 26));
-        this.fragmentView = this.a;
-        if (bm.S1()) {
-            i = 360864;
-        } else {
-            i = 360928;
-        }
-        this.f = i;
-        c0();
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        boolean z;
-        float f;
-        if (this.b != null) {
-            for (int i = 0; i < this.b.getChildCount(); i++) {
-                View childAt = this.b.getChildAt(i);
-                if (childAt != null) {
-                    this.b.getClass();
-                    int U = RecyclerView.U(childAt);
-                    if (U >= 0) {
-                        ArrayList arrayList = this.s;
-                        if (U < arrayList.size()) {
-                            pf6 pf6Var = (pf6) arrayList.get(U);
-                            int i2 = pf6Var.a;
-                            if (i2 != 3 && i2 != 4) {
-                                if (i2 == 1) {
-                                    ((tf6) childAt).a();
-                                }
-                            } else {
-                                uf6 uf6Var = (uf6) childAt;
-                                ImageView imageView = uf6Var.e;
-                                vf6 vf6Var = uf6Var.E;
-                                int i3 = pf6Var.e;
-                                if (i2 == 3) {
-                                    if (Integer.bitCount(i3) > 1) {
-                                        z = true;
-                                    } else {
-                                        z = false;
-                                    }
-                                    uf6Var.w = z;
-                                    if (z) {
-                                        uf6Var.c(pf6Var, true);
-                                        int Z = vf6Var.Z(i3);
-                                        imageView.clearAnimation();
-                                        ViewPropertyAnimator animate = imageView.animate();
-                                        if (Z >= 0 && vf6Var.n[Z]) {
-                                            f = 180.0f;
-                                        } else {
-                                            f = 0.0f;
-                                        }
-                                        vu8.u(animate.rotation(f), a73.h, 240L);
-                                    }
-                                    uf6Var.f.c(nf6.e(i3), true);
-                                } else {
-                                    uf6Var.h.a(nf6.e(i3), true);
-                                }
-                                uf6Var.b(nf6.f(), true);
-                            }
+        int i12 = 0;
+        while (i12 < length) {
+            omd omdVar = this.c[i12];
+            int i13 = i12 % 2;
+            if (i2 != z4 && i2 != i9) {
+                i4 = i12;
+            } else {
+                i4 = i12 / 2;
+            }
+            uh6 uh6Var = (uh6) arrayList.get(i4);
+            boolean z7 = uh6Var.n;
+            tn1 tn1Var = uh6Var.a;
+            if (!z7) {
+                ((LinearLayout) omdVar.e).setVisibility(8);
+                z3 = z4;
+                i6 = i12;
+                i7 = i9;
+            } else {
+                LinearLayout linearLayout = (LinearLayout) omdVar.e;
+                TextView textView2 = (TextView) omdVar.c;
+                TextView textView3 = (TextView) omdVar.d;
+                bo boVar = (bo) omdVar.b;
+                if (linearLayout.getMeasuredHeight() == 0) {
+                    linearLayout.requestLayout();
+                }
+                linearLayout.setVisibility(i10);
+                int i14 = i12;
+                long j3 = tn1Var.a[i];
+                if (i2 == z4) {
+                    if (i13 == 0) {
+                        if (this.P == null) {
+                            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+                            decimalFormatSymbols.setDecimalSeparator('.');
+                            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+                            this.P = decimalFormat;
+                            decimalFormat.setMinimumFractionDigits(2);
+                            i8 = 6;
+                            this.P.setMaximumFractionDigits(6);
+                            this.P.setGroupingUsed(false);
+                        } else {
+                            i8 = 6;
                         }
+                        DecimalFormat decimalFormat2 = this.P;
+                        if (j3 > 1000000000) {
+                            i8 = 2;
+                        }
+                        decimalFormat2.setMaximumFractionDigits(i8);
+                        charSequence = pm1.L("TON " + this.P.format(j3 / 1.0E9d), boVar.getPaint(), 0.82f, 0.0f, false);
+                    } else {
+                        charSequence = "≈" + yk0.h().e(((float) j3) / f, "USD");
+                    }
+                } else if (i2 == 2) {
+                    if (i13 == 0) {
+                        charSequence = djb.j1(false, "XTR ".concat(xo6.E(j3, ' ')), 0.7f, null);
+                    } else {
+                        charSequence = "≈" + yk0.h().e(((float) j3) / f, "USD");
+                    }
+                } else {
+                    float f2 = (float) j3;
+                    if (j3 < 10000) {
+                        charSequence = String.format("%d", Long.valueOf(j3));
+                    } else {
+                        int i15 = 0;
+                        while (f2 >= 1000.0f && i15 < cn.h0.length - 1) {
+                            f2 /= 1000.0f;
+                            i15++;
+                        }
+                        charSequence = String.format("%.2f", Float.valueOf(f2)) + cn.h0[i15];
                     }
                 }
+                boVar.setText(charSequence);
+                int i16 = 2131752174;
+                if (i2 == 1) {
+                    if (i13 == 0) {
+                        i16 = 2131752175;
+                    }
+                    textView2.setText(xo6.a0(null, null, i16, tn1Var.d));
+                } else if (i2 == 2) {
+                    if (i13 == 0) {
+                        i16 = 2131752173;
+                    }
+                    textView2.setText(djb.j1(false, xo6.a0(null, null, i16, tn1Var.d), 0.7f, null));
+                } else {
+                    textView2.setText(tn1Var.d);
+                }
+                int i17 = tn1Var.g;
+                h8c h8cVar = this.N;
+                if (i17 >= 0 && l8c.e1(i17)) {
+                    n9c.X(boVar, tn1Var.g, h8cVar);
+                } else {
+                    m9c m9cVar = n9c.a;
+                    boVar.setTag(2131296711, null);
+                    if (l8c.B0().o()) {
+                        i5 = tn1Var.i;
+                    } else {
+                        i5 = tn1Var.h;
+                    }
+                    boVar.setTextColor(i5);
+                }
+                int i18 = l8c.d5;
+                n9c.X(textView2, i18, h8cVar);
+                if (this.I && textView3 != null) {
+                    textView3.setVisibility(0);
+                    n9c.X(textView3, i18, h8cVar);
+                    i6 = i14;
+                    float f3 = ((float) ((uh6) arrayList.get(i6)).a.a[i]) / ((float) j2);
+                    if (f3 < 0.1f && f3 != 0.0f) {
+                        i7 = 2;
+                        z3 = true;
+                        textView3.setText(String.format(Locale.ENGLISH, "%.1f%s", Float.valueOf(f3 * 100.0f), "%"));
+                    } else {
+                        i7 = 2;
+                        z3 = true;
+                        Locale locale = Locale.ENGLISH;
+                        textView3.setText(Math.round(f3 * 100.0f) + "%");
+                    }
+                } else {
+                    i6 = i14;
+                    i7 = 2;
+                    z3 = true;
+                }
             }
-            if (this.e != null && !nf6.f()) {
-                this.e.b();
-                this.e = null;
+            int i19 = i6 + 1;
+            i9 = i7;
+            z4 = z3;
+            i10 = 0;
+            i12 = i19;
+        }
+        boolean z8 = z4;
+        boolean z9 = this.J;
+        ImageView imageView = this.f;
+        if (z9) {
+            int i20 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i20 > 0) {
+                z2 = z8;
+            } else {
+                z2 = false;
             }
+            this.K = z2;
+            if (i20 > 0) {
+                i3 = 0;
+            } else {
+                i3 = 8;
+            }
+            imageView.setVisibility(i3);
+            return;
+        }
+        this.K = false;
+        imageView.setVisibility(8);
+    }
+
+    public final void d(boolean z, boolean z2) {
+        z04 z04Var = this.O;
+        if (z) {
+            cn.h3(z04Var, 300L);
+            return;
+        }
+        cn.r(z04Var);
+        RadialProgressView radialProgressView = this.h;
+        if (z2) {
+            radialProgressView.setVisibility(8);
+            return;
+        }
+        this.f.animate().setDuration(80L).alpha(1.0f).start();
+        if (radialProgressView.getVisibility() == 0) {
+            radialProgressView.animate().setDuration(80L).alpha(0.0f).setListener(new so4(this, (byte) 20)).start();
         }
     }
 
-    @Override
-    public final bi9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        super.onBecomeFullyHidden();
-        HashSet hashSet = nf6.n;
-        if (hashSet != null) {
-            hashSet.remove(this.h);
+    public void setSize(int i) {
+        LinearLayout linearLayout = this.b;
+        linearLayout.removeAllViews();
+        this.c = new omd[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            this.c[i2] = new omd(this);
+            linearLayout.addView((LinearLayout) this.c[i2].e);
         }
     }
 
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        nf6.a(this.h);
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        nf6.k();
-        qm.s();
-        p0c.s1(true);
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setUseWeek(boolean z) {
+        this.y = z;
     }
 }

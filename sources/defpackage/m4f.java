@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class m4f {
-    public static nz2 a(nz2 nz2Var) {
-        oz2 oz2Var;
-        nz2 intercepted;
-        nz2Var.getClass();
-        if (nz2Var instanceof oz2) {
-            oz2Var = (oz2) nz2Var;
-        } else {
-            oz2Var = null;
+public final class m4f implements y68 {
+    public static final m4f a = new Object();
+
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (oz2Var != null && (intercepted = oz2Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return nz2Var;
+        throw new ClassCastException();
     }
 }

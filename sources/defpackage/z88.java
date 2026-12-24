@@ -1,46 +1,35 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class z88 implements ActionMode.Callback {
-    public final byte a;
+import org.telegram.messenger.PushListenerController;
+public final class z88 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public z88(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+    public final void run() {
         byte b = this.a;
-        return false;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                w51 t = g98.h().t(xo6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
+                return;
+            default:
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                return;
+        }
     }
 
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    public z88(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

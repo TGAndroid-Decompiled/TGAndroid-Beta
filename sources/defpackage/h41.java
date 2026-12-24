@@ -1,17 +1,9 @@
 package defpackage;
-public enum h41 {
-    SAVED_TO_DOWNLOADS(2131624055, 2, "Box", "Arrow"),
-    SAVED_TO_GALLERY(2131624058, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    SAVED_TO_MUSIC(2131624060, 2, "Box", "Arrow"),
-    SAVED_TO_GIFS(2131624059, 0, "gif");
-    
-    public final int a;
-    public final String[] b;
-    public final byte c;
+public final class h41 extends ik6 {
+    public char g;
 
-    h41(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+    @Override
+    public final void a(lee leeVar) {
+        leeVar.b(this);
     }
 }

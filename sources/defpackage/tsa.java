@@ -1,29 +1,18 @@
 package defpackage;
+public final class tsa extends y13 {
+    public Object a;
+    public final usa b;
+    public int c;
 
-import android.content.Context;
-public final class tsa extends hua {
-    public final kua H;
-
-    public tsa(kua kuaVar, Context context) {
-        super(kuaVar, context, 0, false);
-        this.H = kuaVar;
+    public tsa(usa usaVar, y13 y13Var) {
+        super(y13Var);
+        this.b = usaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        kua kuaVar = this.H;
-        gta Q = kuaVar.Q(8);
-        if (Q != null) {
-            dsa dsaVar = Q.r;
-            rhb rhbVar = this.s;
-            if (rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            dsaVar.e(z, true);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

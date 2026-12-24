@@ -1,58 +1,36 @@
 package defpackage;
-public final class ioa extends koa {
-    public final byte f;
-    public final hoa g;
-    public final loa h;
 
-    public ioa(loa loaVar, hoa hoaVar, byte b) {
-        this.f = b;
-        this.h = loaVar;
-        this.g = hoaVar;
+import org.telegram.tgnet.TLRPC;
+public final class ioa implements Runnable {
+    public final byte a;
+    public final eqa b;
+    public final TLRPC.Message c;
+    public final boolean d;
+
+    public ioa(eqa eqaVar, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = eqaVar;
+        this.c = message;
+        this.d = z;
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        loa loaVar = this.h;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                coa coaVar = loaVar.h;
-                float f = coaVar.i;
-                float f2 = coaVar.j;
-                this.d = f;
-                this.e = f2;
+                eqaVar.c0(message.id);
+                eqaVar.h0(message.id, z);
+                return;
+            case 1:
+                eqaVar.c0(message.id);
+                eqaVar.h0(message.id, z);
                 return;
             default:
-                coa coaVar2 = loaVar.h;
-                float f3 = coaVar2.d;
-                float f4 = coaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        hoa hoaVar = this.g;
-        loa loaVar = this.h;
-        switch (b) {
-            case 0:
-                coa coaVar = loaVar.h;
-                coaVar.i = f;
-                coaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                hoaVar.a();
-                return;
-            default:
-                coa coaVar2 = loaVar.h;
-                coaVar2.d = f;
-                coaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                hoaVar.a();
+                eqaVar.f0(message, z);
                 return;
         }
     }

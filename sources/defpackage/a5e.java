@@ -1,17 +1,23 @@
 package defpackage;
-public final class a5e implements m08 {
-    public static final a5e a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, new gqd(1)));
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class a5e {
+    public static final q6g a = new q6g((byte) 24);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.bc9 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a5e.b(android.content.Context, java.util.concurrent.Executor, bc9, boolean):void");
     }
 }

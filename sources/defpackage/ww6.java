@@ -1,42 +1,36 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.TLRPC;
-public final class ww6 implements Runnable {
-    public final byte a;
-    public final uz6 b;
-    public final TLRPC.Document c;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ww6 extends yg0 {
+    public final h8c K;
+    public final yw6 L;
 
-    public ww6(uz6 uz6Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = uz6Var;
-        this.c = document;
+    public ww6(yw6 yw6Var, Context context, h8c h8cVar) {
+        super(context);
+        this.L = yw6Var;
+        this.K = h8cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        uz6 uz6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = uz6Var.getMessagesStorage().b;
-                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    SQLiteDatabase sQLiteDatabase2 = uz6Var.getMessagesStorage().b;
-                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        int M;
+        yw6 yw6Var = this.L;
+        hqb hqbVar = yw6Var.R;
+        if (yw6Var.r != null) {
+            float M2 = cn.M(1.0f);
+            hqbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            hqbVar.a = false;
+            hqbVar.b = false;
+            hqbVar.v = true;
+            hqbVar.o = false;
+            hqbVar.J = this.K;
+            TL_stories.StoryItem storyItem = yw6Var.r;
+            hqbVar.d = storyItem;
+            kqb.h(storyItem.dialogId, canvas, this.a, hqbVar);
+            return;
         }
+        super.onDraw(canvas);
     }
 }

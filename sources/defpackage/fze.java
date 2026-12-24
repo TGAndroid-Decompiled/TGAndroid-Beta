@@ -1,5 +1,17 @@
 package defpackage;
+public final class fze implements y68 {
+    public static final fze a = new Object();
 
-import java.util.RandomAccess;
-public abstract class fze extends qxe implements bff, RandomAccess {
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,17 +1,27 @@
 package defpackage;
-public final class sde implements m08 {
-    public static final sde a = new Object();
+
+import java.util.concurrent.Executor;
+public final class sde implements Executor {
+    public static final sde a;
+    public static final sde[] b;
 
     static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new sde[]{r0};
+    }
+
+    public static sde[] values() {
+        return (sde[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

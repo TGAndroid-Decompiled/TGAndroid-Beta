@@ -1,30 +1,41 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class geb implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class geb extends AnimatorListenerAdapter {
     public final byte a;
-    public final jeb b;
+    public final ieb b;
 
-    public geb(jeb jebVar, byte b) {
+    public geb(ieb iebVar, byte b) {
         this.a = b;
-        this.b = jebVar;
+        this.b = iebVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        jeb jebVar = this.b;
+        ieb iebVar = this.b;
         switch (b) {
             case 0:
-                jebVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jebVar.invalidate();
+                iebVar.o0 = false;
                 return;
             case 1:
-                jebVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                iebVar.o0 = false;
+                return;
+            case 2:
+                iebVar.T.setVisibility(4);
+                return;
+            case 3:
+                iebVar.D0 = iebVar.C0;
+                iebVar.d(iebVar.f0);
                 return;
             default:
-                jebVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jebVar.invalidate();
+                iebVar.E0 = 1.0f;
+                FrameLayout frameLayout = iebVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(iebVar.E0);
+                iebVar.invalidate();
                 return;
         }
     }

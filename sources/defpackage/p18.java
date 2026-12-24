@@ -1,35 +1,39 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-public final class p18 implements OnBackAnimationCallback {
-    public final aw4 a;
-    public final aw4 b;
-    public final yv4 c;
-    public final yv4 d;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+public final class p18 implements Runnable {
+    public final byte a;
+    public final r18 b;
+    public final long c;
 
-    public p18(aw4 aw4Var, aw4 aw4Var2, yv4 yv4Var, yv4 yv4Var2) {
-        this.a = aw4Var;
-        this.b = aw4Var2;
-        this.c = yv4Var;
-        this.d = yv4Var2;
+    public p18(r18 r18Var, long j, byte b) {
+        this.a = b;
+        this.b = r18Var;
+        this.c = j;
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new qe0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new qe0(backEvent));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        r18 r18Var = this.b;
+        switch (b) {
+            case 0:
+                r18Var.a.presentFragment(yx1.na(j));
+                return;
+            case 1:
+                r18Var.a.presentFragment(ProfileActivity.m3(j));
+                return;
+            default:
+                c18 c18Var = r18Var.a;
+                Activity parentActivity = c18Var.getParentActivity();
+                int i = l8c.oj;
+                h8c h8cVar = r18Var.b;
+                w51 v = d61.v(parentActivity, c18Var, null, 1, this.c, 1, l8c.u0(i, h8cVar), l8c.u0(l8c.qj, h8cVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
+        }
     }
 }

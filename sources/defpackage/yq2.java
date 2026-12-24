@@ -1,54 +1,41 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class yq2 implements TextWatcher {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.q;
+public final class yq2 extends AnimatorListenerAdapter {
     public final byte a;
-    public final gr2 b;
+    public final q b;
 
-    public yq2(gr2 gr2Var, byte b) {
+    public yq2(q qVar, byte b) {
         this.a = b;
-        this.b = gr2Var;
+        this.b = qVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        gr2 gr2Var = this.b;
+        q qVar = this.b;
         switch (b) {
             case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(gr2Var.H1);
-                gr2Var.H1 = obj;
-                gr2Var.v1.h(0L, gr2Var.k1, 0L, 0L, null, false, obj, isEmpty);
+                if (qVar.O == qVar.P) {
+                    qVar.K.setVisibility(4);
+                }
+                qVar.H = null;
                 return;
             default:
-                gr2Var.I1 = editable.toString();
-                gr2Var.w1.g3.O(true);
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = qVar.w;
+                if (qVar.O == 1) {
+                    qVar.J.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(2131296463) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                qVar.H = null;
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,14 +1,53 @@
 package defpackage;
-public abstract class use {
-    public static final lz2 a(a03 a03Var) {
-        if (a03Var.get(nm5.c) == null) {
-            a03Var = a03Var.plus(new h26());
+public abstract class use implements Cloneable {
+    public final sue a;
+    public sue b;
+
+    public use(sue sueVar) {
+        this.a = sueVar;
+        if (!sueVar.m()) {
+            this.b = (sue) sueVar.d(4);
+        } else {
+            wo6.j("Default instance must be immutable.");
+            throw null;
         }
-        return new lz2(a03Var);
     }
 
-    public static final Object b(ow4 ow4Var, nz2 nz2Var) {
-        d5a d5aVar = new d5a(nz2Var, nz2Var.getContext());
-        return ugf.a(d5aVar, d5aVar, ow4Var);
+    public final sue a() {
+        boolean m = this.b.m();
+        sue sueVar = this.b;
+        if (m) {
+            sueVar.getClass();
+            x2f.c.a(sueVar.getClass()).zzf(sueVar);
+            sueVar.j();
+            sueVar = this.b;
+        }
+        sueVar.getClass();
+        if (sue.c(sueVar, true)) {
+            return sueVar;
+        }
+        throw new j6f();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            sue sueVar = (sue) this.a.d(4);
+            x2f.c.a(sueVar.getClass()).zzg(sueVar, this.b);
+            this.b = sueVar;
+        }
+    }
+
+    public final Object clone() {
+        use useVar = (use) this.a.d(5);
+        boolean m = this.b.m();
+        sue sueVar = this.b;
+        if (m) {
+            sueVar.getClass();
+            x2f.c.a(sueVar.getClass()).zzf(sueVar);
+            sueVar.j();
+            sueVar = this.b;
+        }
+        useVar.b = sueVar;
+        return useVar;
     }
 }

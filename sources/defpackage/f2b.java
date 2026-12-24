@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class f2b implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final n48 d;
-    public final int[] e;
-    public final TextView f;
+import android.content.Context;
+import java.util.UUID;
+public final class f2b {
+    public static final yu2 b;
+    public final Context a;
 
-    public f2b(int i, EditTextBoldCursor editTextBoldCursor, n48 n48Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = n48Var;
-        this.e = iArr;
-        this.f = textView;
+    static {
+        xu2 b2 = yu2.b(f2b.class);
+        b2.a(fl3.b(fu7.class));
+        b2.a(fl3.b(Context.class));
+        b2.f = new kod((byte) 5);
+        b = b2.b();
     }
 
-    @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2b.afterTextChanged(android.text.Editable):void");
+    public f2b(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

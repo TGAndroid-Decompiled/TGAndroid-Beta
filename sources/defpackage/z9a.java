@@ -1,22 +1,29 @@
 package defpackage;
-public final class z9a extends zd0 implements aaa {
-    @Override
-    public final long a(long j) {
-        return 0L;
-    }
+
+import java.nio.ByteBuffer;
+public final class z9a extends ni0 {
+    public int d;
 
     @Override
-    public final long b() {
-        return -1L;
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = qef.a(byteBuffer.get());
     }
 
-    @Override
-    public final long c() {
-        return 0L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && z9a.class == obj.getClass() && this.d == ((z9a) obj).d) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int g() {
-        return -2147483647;
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

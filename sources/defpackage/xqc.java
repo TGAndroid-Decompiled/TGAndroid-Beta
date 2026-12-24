@@ -1,93 +1,39 @@
 package defpackage;
+public final class xqc {
+    public final grc a;
+    public final jrc b;
 
-import android.graphics.Paint;
-public final class xqc extends arc {
-    public kq d;
-    public float e;
-    public kq f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+    public xqc(jrc jrcVar, grc grcVar) {
+        this.b = jrcVar;
+        this.a = grcVar;
+    }
 
-    @Override
-    public final boolean a() {
-        if (!this.f.o() && !this.d.o()) {
-            return false;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        jrc jrcVar = this.b;
+        zqc zqcVar = jrcVar.n;
+        if (z) {
+            zo9 adapter = zqcVar.getAdapter();
+            pob pobVar = jrcVar.w;
+            if (adapter != pobVar) {
+                zqcVar.setAdapter(pobVar);
+            } else {
+                return;
+            }
+        } else {
+            zo9 adapter2 = zqcVar.getAdapter();
+            irc ircVar = jrcVar.s;
+            if (adapter2 != ircVar) {
+                zqcVar.setAdapter(ircVar);
+            } else {
+                return;
+            }
         }
-        return true;
-    }
-
-    @Override
-    public final boolean b(int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xqc.b(int[]):boolean");
-    }
-
-    public float getFillAlpha() {
-        return this.h;
-    }
-
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
+        if (zqcVar.getAdapter().b() > 0) {
+            jrcVar.r.h1(0, cn.M(58.0f) + (-zqcVar.getPaddingTop()) + jrcVar.I, false);
+        }
     }
 }

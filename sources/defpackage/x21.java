@@ -1,18 +1,23 @@
 package defpackage;
-public interface x21 {
-    boolean a();
 
-    void b(float f);
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class x21 implements BiFunction {
+    public final byte a;
 
-    void c(b41 b41Var);
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
+    }
 
-    boolean d();
-
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(b41 b41Var);
-
-    int h(int i);
+    @Override
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+        }
+    }
 }

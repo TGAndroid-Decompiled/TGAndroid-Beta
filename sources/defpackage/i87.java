@@ -1,158 +1,117 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class i87 extends ai9 {
-    public final p87 c;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class i87 implements IBinder.DeathRecipient {
+    public final i27 a = new i27(this);
+    public fg3 b;
+    public j27 c;
+    public final byte d;
+    public final er e;
 
-    public i87(p87 p87Var) {
-        this.c = p87Var;
+    public i87(er erVar, byte b) {
+        this.d = b;
+        this.e = erVar;
     }
 
-    @Override
-    public final boolean D(cj9 cj9Var) {
-        if (cj9Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(List list) {
-        p87 p87Var = this.c;
-        ArrayList arrayList = p87Var.c;
-        boolean isEmpty = arrayList.isEmpty();
-        int i = 0;
-        while (i < list.size()) {
-            long j = ((TLRPC.TL_chatInviteImporter) list.get(i)).user_id;
-            int i2 = i + 1;
-            while (true) {
-                if (i2 >= list.size()) {
-                    break;
-                } else if (((TLRPC.TL_chatInviteImporter) list.get(i2)).user_id == j) {
-                    list.remove(i);
-                    i--;
-                    break;
-                } else {
-                    i2++;
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        er erVar = this.e;
+        switch (b) {
+            case 0:
+                l87 l87Var = (l87) erVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
                 }
-            }
-            i++;
+                l87Var.p0 = mediaDescriptionCompat;
+                l87Var.r();
+                l87Var.q(false);
+                return;
+            default:
+                g97 g97Var = (g97) erVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                g97Var.f0 = mediaDescriptionCompat;
+                g97Var.f();
+                g97Var.k();
+                return;
         }
-        arrayList.clear();
-        arrayList.addAll(list);
-        if (isEmpty) {
-            p(!p87Var.B ? 1 : 0, arrayList.size());
-        } else {
-            f();
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                l87 l87Var = (l87) this.e;
+                l87Var.o0 = playbackStateCompat;
+                l87Var.q(false);
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final int b() {
-        p87 p87Var = this.c;
-        int i = 1;
-        return ((p87Var.c.isEmpty() || !p87Var.x) ? 0 : 0) + p87Var.c.size() + (!p87Var.B ? 1 : 0);
+    public final void binderDied() {
+        e(8, null, null);
     }
 
-    @Override
-    public final int d(int i) {
-        p87 p87Var = this.c;
-        if (i == 0 && !p87Var.B) {
-            return 2;
+    public final void d() {
+        byte b = this.d;
+        er erVar = this.e;
+        switch (b) {
+            case 0:
+                l87 l87Var = (l87) erVar;
+                aj4 aj4Var = l87Var.m0;
+                if (aj4Var != null) {
+                    aj4Var.G(l87Var.n0);
+                    l87Var.m0 = null;
+                    return;
+                }
+                return;
+            default:
+                g97 g97Var = (g97) erVar;
+                aj4 aj4Var2 = g97Var.d0;
+                if (aj4Var2 != null) {
+                    aj4Var2.G(g97Var.e0);
+                    g97Var.d0 = null;
+                    return;
+                }
+                return;
         }
-        if (i == b() - 1 && !p87Var.c.isEmpty() && p87Var.x) {
-            return 4;
-        }
-        return 0;
     }
 
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        boolean z;
-        p87 p87Var = this.c;
-        ArrayList arrayList = p87Var.c;
-        int i2 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i2 == 0) {
-            d87 d87Var = (d87) view;
-            int i3 = i - (!p87Var.B ? 1 : 0);
-            LongSparseArray longSparseArray = p87Var.d;
-            TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) arrayList.get(i3);
-            if (i3 == arrayList.size() - 1 && !p87Var.x) {
-                z = false;
-            } else {
-                z = true;
-            }
-            xxa xxaVar = d87Var.d;
-            d87Var.e = tL_chatInviteImporter;
-            d87Var.f = z;
-            d87Var.setWillNotDraw(!z);
-            TLRPC.User user = (TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id);
-            ad0 ad0Var = d87Var.a;
-            ad0Var.q(user);
-            d87Var.b.g(user, ad0Var);
-            d87Var.c.l(moc.r(user), false);
-            String s = wi6.s(tL_chatInviteImporter.date, false);
-            if (tL_chatInviteImporter.via_chatlist) {
-                xxaVar.l(wi6.M0(2131748741, null), false);
+    public final void e(int i, Object obj, Bundle bundle) {
+        fg3 fg3Var = this.b;
+        if (fg3Var != null) {
+            Message obtainMessage = fg3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler == null) {
+            fg3 fg3Var = this.b;
+            if (fg3Var != null) {
+                fg3Var.b = false;
+                fg3Var.removeCallbacksAndMessages(null);
+                this.b = null;
                 return;
             }
-            long j = tL_chatInviteImporter.approved_by;
-            if (j == 0) {
-                xxaVar.l(wi6.a0("RequestedToJoinAt", null, 2131745750, s), false);
-                return;
-            }
-            TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);
-            if (user2 != null) {
-                xxaVar.l(wi6.a0("AddedBy", null, 2131754354, moc.k(user2, true), s), false);
-            } else {
-                xxaVar.l("", false);
-            }
-        } else if (i2 == 2) {
-            view.requestLayout();
+            return;
         }
+        fg3 fg3Var2 = new fg3(this, handler.getLooper());
+        this.b = fg3Var2;
+        fg3Var2.b = true;
     }
 
-    @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        d87 d87Var;
-        p87 p87Var = this.c;
-        boolean z = p87Var.a;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        d87Var = new d87(viewGroup.getContext(), p87Var, z);
-                    } else {
-                        e eVar = p87Var.g;
-                        bo2 bo2Var = new bo2(eVar.getParentActivity(), eVar.getResourceProvider(), (byte) 2);
-                        if (p87Var.B) {
-                            r1c.h(p0c.X5, eVar.getResourceProvider(), bo2Var);
-                        }
-                        bo2Var.e(p0c.X5, p0c.U6, -1);
-                        bo2Var.setViewType(15);
-                        bo2Var.setMemberRequestButton(z);
-                        bo2Var.setIsSingleCell(true);
-                        bo2Var.setItemsCount(1);
-                        bo2Var.setTag(-33024);
-                        d87Var = bo2Var;
-                    }
-                } else {
-                    d87Var = new View(viewGroup.getContext());
-                }
-            } else {
-                i82 i82Var = new i82(viewGroup.getContext(), (byte) 12);
-                i82Var.setTag(-33024);
-                d87Var = i82Var;
-            }
-        } else {
-            d87Var = new View(viewGroup.getContext());
-        }
-        return new cj9(d87Var);
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

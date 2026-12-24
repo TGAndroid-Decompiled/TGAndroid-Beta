@@ -1,28 +1,19 @@
 package defpackage;
 
 import android.os.Parcel;
-public final class nsf extends iid {
-    public final xr5 Z(o08 o08Var, String str, int i, o08 o08Var2) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        rzd.b(R, o08Var2);
-        Parcel P = P(R, 2);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+import android.os.Parcelable;
+public final class nsf extends c4 {
+    public static final Parcelable.Creator<nsf> CREATOR = new psf((byte) 4);
+    public final byte[] a;
+
+    public nsf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public final xr5 a0(o08 o08Var, String str, int i, o08 o08Var2) {
-        Parcel R = R();
-        rzd.b(R, o08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        rzd.b(R, o08Var2);
-        Parcel P = P(R, 3);
-        xr5 T = o08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.c(parcel, 1, this.a);
+        umf.s(parcel, r);
     }
 }

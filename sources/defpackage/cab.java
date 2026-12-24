@@ -1,43 +1,115 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class cab extends kn8 {
-    public final mf0 a;
-    public final LinearLayout b;
-    public final long c;
-
-    public cab(mf0 mf0Var, LinearLayout linearLayout, long j) {
-        this.a = mf0Var;
-        this.b = linearLayout;
-        this.c = j;
-    }
-
-    @Override
-    public final boolean K() {
-        return true;
-    }
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class cab extends i9 implements of7 {
+    public Context c;
+    public ActionBarContextView d;
+    public ab7 e;
+    public WeakReference f;
+    public boolean h;
+    public qf7 n;
 
     @Override
-    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        mf0 mf0Var = this.a;
-        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        mf0Var.getLocationInWindow(iArr);
-        rn8 rn8Var = new rn8();
-        rn8Var.b = iArr[0];
-        rn8Var.c = iArr[1];
-        rn8Var.d = this.b;
-        rn8Var.m = null;
-        rn8Var.a = imageReceiver;
-        if (z) {
-            rn8Var.e = imageReceiver.o();
+    public final void P1(qf7 qf7Var) {
+        h();
+        e9 e9Var = this.d.d;
+        if (e9Var != null) {
+            e9Var.l();
         }
-        rn8Var.h = imageReceiver.y();
-        rn8Var.f = this.c;
-        rn8Var.j = 0;
-        rn8Var.i = 0;
-        return rn8Var;
+    }
+
+    @Override
+    public final void b() {
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.e.u(this);
+    }
+
+    @Override
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override
+    public final qf7 d() {
+        return this.n;
+    }
+
+    @Override
+    public final c0c e() {
+        return new c0c(this.d.getContext());
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        this.e.E(this, this.n);
+    }
+
+    @Override
+    public final boolean i() {
+        return this.d.M;
+    }
+
+    @Override
+    public final void l(View view) {
+        WeakReference weakReference;
+        this.d.setCustomView(view);
+        if (view != null) {
+            weakReference = new WeakReference(view);
+        } else {
+            weakReference = null;
+        }
+        this.f = weakReference;
+    }
+
+    @Override
+    public final boolean m(qf7 qf7Var, MenuItem menuItem) {
+        return ((qra) this.e.b).Q(this, menuItem);
+    }
+
+    @Override
+    public final void n(int i) {
+        o(this.c.getString(i));
+    }
+
+    @Override
+    public final void o(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void p(int i) {
+        q(this.c.getString(i));
+    }
+
+    @Override
+    public final void q(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override
+    public final void r(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

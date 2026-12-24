@@ -1,47 +1,32 @@
 package defpackage;
 
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class gz2 implements vie {
-    public final byte a;
-    public Object b;
-    public volatile Object c;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class gz2 extends pda {
+    public final ContactsActivity O;
 
-    public gz2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (vie) this.c;
-                if (obj == bm2.f) {
-                    obj = ho4.x("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return ho4.x("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
+    public gz2(ContactsActivity contactsActivity, Context context, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
+        this.O = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.L = new ArrayList();
+        this.c = context;
+        this.h = mv6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        wda wdaVar = new wda(true);
+        this.f = wdaVar;
+        wdaVar.a = new nda(this);
     }
 
     @Override
-    public final Object zza() {
-        vie vieVar = (vie) this.c;
-        bm2 bm2Var = bm2.f;
-        if (vieVar != bm2Var) {
-            synchronized (this) {
-                if (((vie) this.c) != bm2Var) {
-                    Object zza = ((vie) this.c).zza();
-                    this.b = zza;
-                    this.c = bm2Var;
-                    return zza;
-                }
-            }
+    public final void F() {
+        if (!this.H && !this.f.e() && b() == 0) {
+            this.O.c.e(false, true);
         }
-        return this.b;
-    }
-
-    public gz2(byte b) {
-        this.a = b;
     }
 }

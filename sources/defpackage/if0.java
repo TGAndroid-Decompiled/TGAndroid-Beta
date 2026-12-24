@@ -1,35 +1,26 @@
 package defpackage;
-public final class if0 implements Runnable {
-    public final byte a;
-    public final xy4 b;
-    public final Object c;
 
-    public if0(xy4 xy4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = xy4Var;
-        this.c = obj;
-    }
+import java.util.ArrayList;
+public final class if0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        xy4 xy4Var = this.b;
-        switch (b) {
-            case 0:
-                if (xy4Var.a == 0) {
-                    xy4Var.t(obj);
-                    return;
-                }
-                return;
-            default:
-                int i = xy4Var.a - 1;
-                xy4Var.a = i;
-                if (i == 0) {
-                    xy4Var.t(obj);
-                    return;
-                }
-                return;
-        }
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

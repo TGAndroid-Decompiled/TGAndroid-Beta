@@ -1,41 +1,61 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-public final class os0 extends sz0 {
-    public final int O1;
-    public final String P1;
-    public jmc Q1;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class os0 implements dyc {
+    public final byte a;
 
-    public os0(e eVar, String str, ah2 ah2Var) {
-        super(eVar, true, false, eVar.getResourceProvider());
-        new FrameLayout(getContext());
-        new ImageView(getContext());
-        this.O1 = eVar.getCurrentAccount();
-        this.P1 = str;
-        S0();
-        this.q1 = 0.6f;
-        this.t1 = true;
-        this.u1 = true;
-        F();
-        P0();
-        bi9 bi9Var = this.j1;
-        int i = this.s0;
-        bi9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new l0(this, ah2Var, (byte) 3));
+    public os0(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(bi9Var, getContext(), this.O1, 0, false, new wq0(this, (byte) 1), this.H0);
-        this.Q1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                return;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                suc sucVar = (suc) obj2;
+                ArrayList n = hqc.n();
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = n.get(i);
+                    i++;
+                    int i2 = eu0.b;
+                    htc M = htc.M(eu0.class);
+                    M.H = (zpc) obj3;
+                    arrayList.add(M);
+                }
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                return;
+            case 3:
+                ClickableSpan clickableSpan = (ClickableSpan) obj;
+                TextView textView = (TextView) obj2;
+                return;
+            default:
+                Boolean bool2 = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool2.booleanValue(), hashSet);
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final CharSequence F0() {
-        return this.P1;
+    public os0(Object obj, byte b) {
+        this.a = b;
     }
 }

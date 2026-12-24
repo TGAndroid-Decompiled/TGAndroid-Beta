@@ -1,110 +1,185 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.provider.Settings;
-import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class f1a implements Runnable {
-    public final byte a;
-    public final y1a b;
-
-    public f1a(y1a y1aVar, byte b) {
-        this.a = b;
-        this.b = y1aVar;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class f1a {
+    public static ArrayList a(int i, ArrayList arrayList) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            b((TL_iv.PageBlock) obj, linkedHashSet);
+        }
+        ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
+        pq7 v1 = pq7.v1(i);
+        Iterator it = linkedHashSet.iterator();
+        while (it.hasNext()) {
+            Long l = (Long) it.next();
+            l.getClass();
+            TLRPC.User a2 = v1.a2(l);
+            if (a2 != null) {
+                TLRPC.InputUser t1 = v1.t1(a2);
+                if (!(t1 instanceof TLRPC.TL_inputUserEmpty)) {
+                    arrayList2.add(t1);
+                }
+            }
+        }
+        return arrayList2;
     }
 
-    @Override
-    public final void run() {
-        String str;
-        Bitmap bitmap;
-        byte b = this.a;
-        y1a y1aVar = this.b;
-        switch (b) {
-            case 0:
-                y1aVar.e();
-                return;
-            case 1:
-                LaunchActivity launchActivity = y1aVar.a;
-                Typeface typeface = bm.a;
-                if (Settings.canDrawOverlays(launchActivity) && !c2a.e()) {
-                    c2a.f(launchActivity);
-                    return;
-                }
-                return;
-            case 2:
-                TextView textView = y1aVar.x;
-                if (!y1aVar.u0 && !y1aVar.J0) {
-                    if (bf2.w(14, y1aVar.d)) {
-                        textView.setText(bm.W2(wi6.M0(2131747760, null)));
-                    } else {
-                        TLRPC.Chat chat = y1aVar.d;
-                        if (chat != null) {
-                            str = chat.title;
-                        } else {
-                            str = "";
-                        }
-                        textView.setText(wi6.a0(null, null, 2131747759, str));
-                    }
-                    y1aVar.w.setVisibility(8);
-                    textView.setAlpha(0.0f);
-                    textView.setVisibility(0);
-                    vu8.t(textView.animate(), 1.0f, 150L);
-                    return;
-                }
-                return;
-            case 3:
-                if (!y1aVar.J0) {
-                    bm.h3(y1aVar.N0, 2000L);
-                    if (y1aVar.u0 && !y1aVar.T && !y1aVar.I0 && y1aVar.s0 && nf6.e(512) && (bitmap = y1aVar.n.getBitmap(4, 4)) != null) {
-                        int b2 = y1a.b(0, bitmap);
-                        int b3 = y1a.b(2, bitmap);
-                        bitmap.recycle();
-                        int i = y1aVar.z0;
-                        int i2 = y1aVar.A0;
-                        if (i != b2 || i2 != b3) {
-                            if (i == 0) {
-                                i = b2 & 16777215;
+    public static void b(TL_iv.PageBlock pageBlock, LinkedHashSet linkedHashSet) {
+        ArrayList<TL_iv.pageTableCell> arrayList;
+        if (pageBlock != null) {
+            d(pageBlock.text, linkedHashSet);
+            TL_iv.PageCaption pageCaption = pageBlock.caption;
+            if (pageCaption != null) {
+                d(pageCaption.text, linkedHashSet);
+                d(pageCaption.credit, linkedHashSet);
+            }
+            int i = 0;
+            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                ArrayList<TL_keyboard.PageButton> arrayList2 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
+                if (arrayList2 != null) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        TL_keyboard.PageButton pageButton = arrayList2.get(i);
+                        i++;
+                        TL_keyboard.PageButton pageButton2 = pageButton;
+                        if (pageButton2 != null) {
+                            TL_keyboard.InlineButtonType inlineButtonType = pageButton2.type;
+                            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                                long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
+                                if (j != 0) {
+                                    linkedHashSet.add(Long.valueOf(j));
+                                }
                             }
-                            y1aVar.B0 = i;
-                            if (i2 == 0) {
-                                i2 = b3 & 16777215;
-                            }
-                            y1aVar.C0 = i2;
-                            y1aVar.D0 = b2;
-                            y1aVar.E0 = b3;
-                            y1aVar.F0 = SystemClock.uptimeMillis();
-                            return;
+                            d(pageButton2.text, linkedHashSet);
                         }
-                        return;
                     }
-                    return;
                 }
-                return;
-            case 4:
-                y1aVar.q();
-                return;
-            case 5:
-                y1aVar.dismiss();
-                return;
-            case 6:
-                y1aVar.a0 = false;
-                y1aVar.k(!y1aVar.n0, true);
-                return;
-            case 7:
-                if (y1aVar.K.I) {
-                    y1aVar.j();
-                    return;
-                } else {
-                    y1aVar.k(false, true);
-                    return;
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                d(((TL_iv.pageBlockBlockquote) pageBlock).caption, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                d(((TL_iv.pageBlockPullquote) pageBlock).caption, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
+                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
+                d(pageblockblockquoteblocks.caption, linkedHashSet);
+                c(pageblockblockquoteblocks.blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+                d(pageblockdetails.title, linkedHashSet);
+                c(pageblockdetails.blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockList) {
+                ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
+                if (arrayList3 != null) {
+                    int size2 = arrayList3.size();
+                    while (i < size2) {
+                        TL_iv.PageListItem pageListItem = arrayList3.get(i);
+                        i++;
+                        TL_iv.PageListItem pageListItem2 = pageListItem;
+                        if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
+                            d(((TL_iv.TL_pageListItemText) pageListItem2).text, linkedHashSet);
+                        } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
+                            c(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, linkedHashSet);
+                        }
+                    }
                 }
-            default:
-                y1a y1aVar2 = y1a.Q0;
-                y1aVar.u();
-                return;
+            } else if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
+                ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
+                if (arrayList4 != null) {
+                    int size3 = arrayList4.size();
+                    while (i < size3) {
+                        TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i);
+                        i++;
+                        TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
+                        if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
+                            d(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, linkedHashSet);
+                        } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
+                            c(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, linkedHashSet);
+                        }
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
+                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
+                d(pageblocktable.title, linkedHashSet);
+                ArrayList<TL_iv.pageTableRow> arrayList5 = pageblocktable.rows;
+                if (arrayList5 != null) {
+                    int size4 = arrayList5.size();
+                    int i2 = 0;
+                    while (i2 < size4) {
+                        TL_iv.pageTableRow pagetablerow = arrayList5.get(i2);
+                        i2++;
+                        TL_iv.pageTableRow pagetablerow2 = pagetablerow;
+                        if (pagetablerow2 != null && (arrayList = pagetablerow2.cells) != null) {
+                            int size5 = arrayList.size();
+                            int i3 = 0;
+                            while (i3 < size5) {
+                                TL_iv.pageTableCell pagetablecell = arrayList.get(i3);
+                                i3++;
+                                TL_iv.pageTableCell pagetablecell2 = pagetablecell;
+                                if (pagetablecell2 != null) {
+                                    d(pagetablecell2.text, linkedHashSet);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                c(((TL_iv.pageBlockCollage) pageBlock).items, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                c(((TL_iv.pageBlockSlideshow) pageBlock).items, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
+                c(((TL_iv.pageBlockEmbedPost) pageBlock).blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
+                b(((TL_iv.pageBlockCover) pageBlock).cover, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
+                d(((TL_iv.pageBlockRelatedArticles) pageBlock).title, linkedHashSet);
+            }
+        }
+    }
+
+    public static void c(ArrayList arrayList, LinkedHashSet linkedHashSet) {
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                b((TL_iv.PageBlock) obj, linkedHashSet);
+            }
+        }
+    }
+
+    public static void d(TL_iv.RichText richText, LinkedHashSet linkedHashSet) {
+        if (richText != null) {
+            if (richText instanceof TL_iv.textButton) {
+                TL_keyboard.InlineButtonType inlineButtonType = ((TL_iv.textButton) richText).type;
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
+                    if (j != 0) {
+                        linkedHashSet.add(Long.valueOf(j));
+                    }
+                }
+            } else if (richText instanceof TL_iv.textDiff) {
+                d(((TL_iv.textDiff) richText).old_text, linkedHashSet);
+            }
+            d(richText.text, linkedHashSet);
+            ArrayList<TL_iv.RichText> arrayList = richText.texts;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i);
+                    i++;
+                    d(richText2, linkedHashSet);
+                }
+            }
         }
     }
 }

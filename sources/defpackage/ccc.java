@@ -1,24 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ccc extends k06 {
-    public final long q2;
-    public final ecc r2;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ccc extends ok9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    public ccc(ecc eccVar, Context context, int i, kp6 kp6Var, long j, e eVar, long j2) {
-        super(context, i, kp6Var, j, eVar, null);
-        this.r2 = eccVar;
-        this.q2 = j2;
+    static {
+        String str = ayc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public ccc() {
+        this.b = false;
+        this.c = false;
     }
 
     @Override
-    public final boolean I0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && bf2.y(3, M0)) {
-            return true;
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ok9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ccc) {
+            ccc cccVar = (ccc) obj;
+            if (this.c == cccVar.c && this.b == cccVar.b) {
+                return true;
+            }
+            return false;
         }
         return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public ccc(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

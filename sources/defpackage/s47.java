@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class s47 extends o47 {
-    @Override
-    public final b67 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new f67(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            vi6.i("packageName should be nonempty");
-            return null;
-        }
-        hed.e("package shouldn't be null");
-        return null;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class s47 implements kyc {
+    public final byte a;
+    public final x57 b;
+    public final TLRPC.StickerSet c;
+
+    public s47(x57 x57Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = x57Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void e(b67 b67Var) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        x57 x57Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
+            case 0:
+                x57Var.i1(stickerSet.id, false);
+                return;
+            default:
+                x57Var.j1(stickerSet.id, false);
+                return;
+        }
     }
 }

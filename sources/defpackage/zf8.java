@@ -1,60 +1,66 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.View;
-public final class zf8 implements gf9 {
-    public final vg8 a;
+import android.graphics.drawable.Drawable;
+public final class zf8 extends Drawable implements Drawable.Callback {
+    public final io0 a;
+    public final RectF b = new RectF();
+    public int c = 255;
 
-    public zf8(vg8 vg8Var) {
-        this.a = vg8Var;
+    public zf8(io0 io0Var) {
+        this.a = io0Var;
+        io0Var.setCallback(this);
     }
 
     @Override
-    public final boolean B() {
-        return false;
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        zg9.c(canvas, rectF, min, f);
+        zg9.a(min, f, 0, canvas, rectF);
     }
 
     @Override
-    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
-        vg8 vg8Var = this.a;
-        if (!z) {
-            vg8Var.X(new sj7(this, view, vf9Var, z, z2));
-        } else {
-            dk.X(vg8Var.d2, vg8Var.c1, 1, new xw1(this, z, vf9Var, view));
-        }
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final boolean c() {
-        return true;
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
     @Override
-    public final boolean p() {
-        return this.a.A0();
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
     }
 
     @Override
-    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        vg8 vg8Var = this.a;
-        Paint paint = vg8Var.O1;
-        eq eqVar = vg8Var.q1;
-        float f4 = -f2;
-        float f5 = -f3;
-        eqVar.j(f4, f5, vg8Var.getMeasuredWidth() + f4, vg8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            return;
-        }
-        canvas.drawRect(rectF, (Paint) eqVar.a);
-        canvas.drawRect(rectF, paint);
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
     }
 
     @Override
-    public final void y() {
-        ((hob) this.a.r1).b(false);
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

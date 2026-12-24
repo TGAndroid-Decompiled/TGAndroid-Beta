@@ -1,99 +1,110 @@
 package defpackage;
+public final class h9b {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final r1 j;
 
-import android.os.Bundle;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class h9b implements Runnable {
-    public final byte a;
-    public final ry0[] b;
-    public final TL_stars.StarsTransaction c;
-    public final long d;
-
-    public h9b(ry0[] ry0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
-        this.a = (byte) 3;
-        this.b = ry0VarArr;
-        this.d = j;
-        this.c = starsTransaction;
+    public h9b() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new Object();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_stars.StarsTransaction starsTransaction = this.c;
-        ry0[] ry0VarArr = this.b;
-        switch (b) {
-            case 0:
-                ry0VarArr[0].dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        T.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        T.presentFragment(zv1.fa(j));
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                ry0VarArr[0].dismiss();
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        T2.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        T2.presentFragment(zv1.fa(j));
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                ry0VarArr[0].dismiss();
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        T3.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        T3.presentFragment(zv1.fa(j));
-                        return;
-                    }
-                }
-                return;
-            case 3:
-                ry0VarArr[0].dismiss();
-                e T4 = LaunchActivity.T();
-                if (T4 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", -j);
-                    bundle.putInt("message_id", starsTransaction.msg_id);
-                    T4.presentFragment(new zv1(bundle));
-                    return;
-                }
-                return;
-            default:
-                ry0VarArr[0].dismiss();
-                e T5 = LaunchActivity.T();
-                if (T5 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        T5.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        T5.presentFragment(zv1.fa(j));
-                        return;
-                    }
-                }
-                return;
+    public final void a(float f) {
+        if (f >= 0.0f) {
+            this.b = f;
+            this.c = false;
+            return;
         }
+        wo6.j("Damping ratio must be non-negative");
     }
 
-    public h9b(ry0[] ry0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
-        this.a = b;
-        this.b = ry0VarArr;
-        this.c = starsTransaction;
-        this.d = j;
+    public final void b(float f) {
+        if (f > 0.0f) {
+            this.a = Math.sqrt(f);
+            this.c = false;
+            return;
+        }
+        wo6.j("Spring stiffness constant must be positive.");
+    }
+
+    public final r1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i != Double.MAX_VALUE) {
+                double d3 = this.b;
+                if (d3 > 1.0d) {
+                    double d4 = this.a;
+                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                    double d5 = this.b;
+                    double d6 = this.a;
+                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+                } else if (d3 >= 0.0d && d3 < 1.0d) {
+                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+                }
+                this.c = true;
+            } else {
+                w5c.h("Error: Final position of the spring must be set before the animation starts");
+                return null;
+            }
+        }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
+        if (i > 0) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (i == 0) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        r1 r1Var = this.j;
+        r1Var.a = (float) (sin + this.i);
+        r1Var.b = (float) cos;
+        return r1Var;
+    }
+
+    public h9b(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new Object();
+        this.i = f;
     }
 }

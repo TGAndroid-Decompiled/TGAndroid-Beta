@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public abstract class oy3 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
+import android.widget.AbsListView;
+public abstract class oy3 {
+    public static boolean a(AbsListView absListView) {
+        return absListView.isSelectedChildViewEnabled();
+    }
 
-    public abstract boolean a();
-
-    public abstract void b();
+    public static void b(AbsListView absListView, boolean z) {
+        absListView.setSelectedChildViewEnabled(z);
+    }
 }

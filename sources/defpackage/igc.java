@@ -1,20 +1,31 @@
 package defpackage;
-
-import android.content.Context;
-public final class igc extends qgc {
-    public final eyb P1;
-
-    public igc(Context context, String str, String str2, CharSequence charSequence, eyb eybVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = eybVar;
+public enum igc extends rhc {
+    public igc() {
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        eyb eybVar = this.P1;
-        if (eybVar != null) {
-            eybVar.run();
+    public final void c(bfc bfcVar, on1 on1Var) {
+        char i = on1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        bfcVar.h(on1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        bfcVar.g(new tec());
+                        return;
+                    }
+                }
+                bfcVar.a(rhc.s);
+                return;
+            }
+            bfcVar.a(rhc.d);
+            return;
         }
+        bfcVar.m(this);
+        on1Var.a();
+        bfcVar.f((char) 65533);
     }
 }

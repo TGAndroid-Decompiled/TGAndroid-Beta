@@ -1,16 +1,17 @@
 package defpackage;
-public final class oaf {
-    public final Long a;
-    public final bcf b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class oaf implements y68 {
+    public static final oaf a = new Object();
 
-    public oaf(ko2 ko2Var) {
-        this.a = (Long) ko2Var.b;
-        this.b = (bcf) ko2Var.c;
-        this.c = (Boolean) ko2Var.d;
-        this.d = (Boolean) ko2Var.e;
-        this.e = (Boolean) ko2Var.f;
+    static {
+        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

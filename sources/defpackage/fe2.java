@@ -1,574 +1,100 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.StaticLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
 public final class fe2 {
-    public boolean A;
-    public boolean A1;
-    public float A2;
-    public boolean B;
-    public int[] B0;
-    public int B1;
-    public float B2;
-    public boolean C;
-    public boolean C0;
-    public boolean C1;
-    public int C2;
-    public float D;
-    public boolean D0;
-    public boolean D1;
-    public int D2;
-    public float E;
-    public boolean E1;
-    public boolean E2;
-    public int F;
-    public boolean F0;
-    public boolean F1;
-    public StaticLayout F2;
-    public boolean G;
-    public boolean G0;
-    public boolean G1;
-    public boolean G2;
-    public StaticLayout H;
-    public boolean H0;
-    public int H1;
-    public int H2;
-    public StaticLayout I;
-    public ArrayList I0;
-    public int I1;
-    public int I2;
-    public float J;
-    public ArrayList J0;
-    public boolean J1;
-    public int J2;
-    public float K;
-    public int K0;
-    public boolean K1;
-    public float K2;
-    public float L;
-    public boolean L0;
-    public boolean L2;
-    public float M;
-    public aw9 M0;
-    public boolean M2;
-    public int N;
-    public aw9 N0;
-    public boolean N2;
-    public int O;
-    public float O0;
-    public boolean O1;
-    public boolean O2;
-    public int P;
-    public xm P0;
-    public int P1;
-    public boolean P2;
-    public int Q;
-    public float Q0;
-    public int Q1;
-    public boolean Q2;
-    public boolean R;
-    public float R0;
-    public boolean R2;
-    public float S;
-    public StaticLayout S0;
-    public boolean S2;
-    public boolean T;
-    public xm T0;
-    public float T1;
-    public int T2;
-    public StaticLayout U;
-    public boolean U0;
-    public float U1;
-    public int U2;
-    public boolean V;
-    public StaticLayout V0;
-    public float V1;
-    public boolean V2;
-    public StaticLayout W;
-    public StaticLayout W0;
-    public float W1;
-    public int W2;
-    public float X;
-    public int X0;
-    public boolean X1;
-    public int X2;
-    public int Y;
-    public int Y0;
-    public int Y1;
-    public boolean Y2;
-    public int Z;
-    public int Z0;
-    public int Z1;
-    public boolean Z2;
-    public final yd2 a;
-    public int a0;
-    public boolean a1;
-    public boolean a2;
-    public boolean a3;
-    public float b;
-    public boolean b0;
-    public boolean b1;
-    public boolean b3;
-    public float c;
-    public boolean c0;
-    public dc7 c1;
-    public int c2;
-    public boolean c3;
-    public float d;
-    public boolean d0;
-    public dc7 d1;
-    public StaticLayout d2;
-    public HashSet d3;
-    public float e;
-    public float e0;
-    public boolean e1;
-    public StaticLayout e2;
-    public HashSet e3;
-    public float f;
-    public String f0;
-    public boolean f1;
-    public boolean f2;
-    public boolean f3;
-    public float g;
-    public boolean g0;
-    public int g1;
-    public boolean g2;
-    public boolean g3;
-    public boolean h;
-    public float h0;
-    public int h1;
-    public boolean h2;
-    public boolean h3;
-    public boolean i;
-    public float i0;
-    public boolean i1;
-    public boolean i2;
-    public boolean i3;
-    public boolean j;
-    public float j0;
-    public int j1;
-    public StaticLayout j2;
-    public boolean j3;
-    public boolean k;
-    public float k0;
-    public int k1;
-    public boolean k2;
-    public StaticLayout k3;
-    public String l;
-    public float l0;
-    public boolean l1;
-    public boolean l2;
-    public StaticLayout l3;
-    public float m;
-    public float m0;
-    public boolean m1;
-    public boolean m2;
-    public xm m3;
-    public StaticLayout n;
-    public float n0;
-    public boolean n1;
-    public float n2;
-    public StaticLayout o;
-    public float o0;
-    public boolean o1;
-    public float o2;
-    public boolean p;
-    public float p0;
-    public float p1;
-    public float p2;
-    public boolean q;
-    public float q0;
-    public float q1;
-    public int q2;
-    public float r;
-    public float r0;
-    public float r1;
-    public int r2;
-    public float s;
-    public float s0;
-    public float s1;
-    public boolean s2;
-    public float t;
-    public boolean t0;
-    public boolean t1;
-    public int t2;
-    public float u;
-    public int u1;
-    public boolean u2;
-    public boolean v;
-    public boolean v1;
-    public int v2;
-    public int w;
-    public boolean w0;
-    public boolean w1;
-    public int w2;
-    public int x;
-    public boolean x0;
-    public boolean x1;
-    public boolean x2;
-    public int y;
-    public boolean y0;
-    public int y1;
-    public boolean z;
-    public boolean z0;
-    public boolean z1;
-    public final int[] u0 = new int[4];
-    public float v0 = 1.0f;
-    public float A0 = 1.0f;
-    public final Rect E0 = new Rect();
-    public float L1 = 1.0f;
-    public final ArrayList M1 = new ArrayList();
-    public final ArrayList N1 = new ArrayList();
-    public float R1 = 0.0f;
-    public float S1 = 1.0f;
-    public int b2 = -1;
-    public final StaticLayout[] y2 = new StaticLayout[2];
-    public final StaticLayout[] z2 = new StaticLayout[2];
+    public static final fe2 H;
+    public static final fe2 I;
+    public static final fe2 J;
+    public static final fe2 K;
+    public static final fe2 L;
+    public static final fe2 M;
+    public static final fe2 N;
+    public static final fe2 O;
+    public static final fe2[] P;
+    public static final fe2[] Q;
+    public static final fe2 a;
+    public static final fe2 b;
+    public static final fe2 c;
+    public static final fe2 d;
+    public static final fe2 e;
+    public static final fe2 f;
+    public static final fe2 h;
+    public static final fe2 n;
+    public static final fe2 r;
+    public static final fe2 s;
+    public static final fe2 w;
+    public static final fe2 x;
+    public static final fe2 y;
 
-    public fe2(yd2 yd2Var) {
-        this.a = yd2Var;
+    static {
+        ?? r0 = new Enum("MESSAGE", 0);
+        a = r0;
+        ?? r1 = new Enum("ACTION", 1);
+        b = r1;
+        ?? r3 = new Enum("UNREAD", 2);
+        c = r3;
+        ?? r5 = new Enum("BOT_INFO", 3);
+        d = r5;
+        ?? r7 = new Enum("LOADING", 4);
+        e = r7;
+        ?? r9 = new Enum("SPACER", 5);
+        f = r9;
+        ?? r11 = new Enum("USER_INFO", 6);
+        h = r11;
+        ?? r13 = new Enum("USER_NAME_TIME", 7);
+        n = r13;
+        ?? r15 = new Enum("BOT_ASK", 8);
+        r = r15;
+        ?? r2 = new Enum("UNSUPPORTED", 9);
+        s = r2;
+        ?? r4 = new Enum("BACKGROUND_BUTTONS", 10);
+        w = r4;
+        ?? r6 = new Enum("MESSAGES_BUTTONS", 11);
+        x = r6;
+        ?? r8 = new Enum("HIDDEN", 12);
+        y = r8;
+        ?? r10 = new Enum("ACTION_GIFT", 13);
+        H = r10;
+        ?? r12 = new Enum("ACTION_OFFER", 14);
+        I = r12;
+        ?? r14 = new Enum("ACTION_NOTICE", 15);
+        J = r14;
+        ?? r02 = new Enum("ACTION_UNIQUE_GIFT", 16);
+        K = r02;
+        ?? r16 = new Enum("ACTION_WALLET", 17);
+        L = r16;
+        ?? r22 = new Enum("ACTION_BIRTHDAY", 18);
+        M = r22;
+        ?? r03 = new Enum("ACTION_PHOTO", 19);
+        N = r03;
+        ?? r17 = new Enum("ACTION_POST_APPROVAL", 20);
+        O = r17;
+        Q = new fe2[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22, r03, r17};
+        P = values();
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.a():boolean");
+    public static defpackage.fe2 a(defpackage.fi7 r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.a(fi7):fe2");
     }
 
-    public final int b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe2.b():int");
+    public static fe2 c(fi7 fi7Var) {
+        fe2 fe2Var = fi7Var.U;
+        if (fe2Var == b) {
+            return a(fi7Var);
+        }
+        return fe2Var;
     }
 
-    public final void c() {
-        ArrayList arrayList;
-        int i;
-        aw9 aw9Var;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        float f;
-        int i2;
-        boolean z6;
-        boolean z7;
-        vk1 vk1Var;
-        boolean z8 = true;
-        this.w0 = true;
-        yd2 yd2Var = this.a;
-        ArrayList arrayList2 = yd2Var.L5;
-        hm hmVar = yd2Var.U0;
-        this.b = hmVar.L0;
-        this.c = hmVar.M0;
-        this.d = hmVar.N0;
-        this.e = hmVar.O0;
-        System.arraycopy(hmVar.X0, 0, this.u0, 0, 4);
-        eb7 eb7Var = yd2Var.Q6;
-        if (eb7Var != null) {
-            this.E0.set(eb7Var.getBounds());
-        }
-        this.F0 = yd2Var.d7;
-        fc7 fc7Var = yd2Var.T5;
-        HashSet hashSet = null;
-        if (fc7Var != null) {
-            arrayList = fc7Var.C2;
-        } else {
-            arrayList = null;
-        }
-        this.J0 = arrayList;
-        if (fc7Var != null) {
-            i = fc7Var.w2;
-        } else {
-            i = 0;
-        }
-        this.K0 = i;
-        this.a1 = yd2Var.Bb;
-        if (fc7Var != null) {
-            aw9Var = fc7Var.z2;
-        } else {
-            aw9Var = null;
-        }
-        this.N0 = aw9Var;
-        this.f = yd2Var.v3;
-        this.g = yd2Var.w3;
-        this.d1 = yd2Var.p3;
-        if (fc7Var != null) {
-            z = fc7Var.N2;
-        } else {
-            z = false;
-        }
-        this.e1 = z;
-        ArrayList arrayList3 = this.M1;
-        arrayList3.clear();
-        if (!arrayList2.isEmpty()) {
-            arrayList3.addAll(arrayList2);
-        }
-        this.v = yd2Var.x1;
-        this.w = yd2Var.g0;
-        this.x = yd2Var.W;
-        this.y = yd2Var.e0;
-        if (yd2Var.T != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.z = z2;
-        if (yd2Var.b0 != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.A = z3;
-        this.H1 = yd2Var.W1;
-        this.D1 = yd2Var.v1;
-        this.F1 = yd2Var.w1;
-        fc7 fc7Var2 = yd2Var.T5;
-        if (fc7Var2 != null && fc7Var2.D == 27 && (vk1Var = yd2Var.s) != null && vk1Var.d()) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.L2 = z4;
-        if (yd2Var.s7 != null) {
-            this.N = yd2Var.getRepliesCount();
-            this.O = yd2Var.A7;
-            this.U = yd2Var.s7;
-            this.P = yd2Var.v7;
-            this.Q = yd2Var.w7;
-            this.R = yd2Var.x7;
-            this.S = yd2Var.z7;
-            this.T = yd2Var.u7;
-        }
-        this.F = yd2Var.getRepliesCount();
-        this.c2 = yd2Var.getMessageObject().k.views;
-        this.H = yd2Var.ya;
-        this.d2 = yd2Var.va;
-        this.B = yd2Var.t6;
-        this.f0 = yd2Var.C5;
-        this.l1 = yd2Var.L6;
-        this.n1 = yd2Var.L4;
-        this.T1 = yd2Var.N3;
-        this.U1 = yd2Var.O3;
-        this.Y1 = yd2Var.X1;
-        this.f1 = !yd2Var.Y9;
-        this.g1 = yd2Var.U9;
-        this.j2 = yd2Var.R9;
-        this.Y0 = yd2Var.S9;
-        this.f2 = yd2Var.X3();
-        this.t2 = yd2Var.getTopMediaOffset();
-        this.h2 = yd2Var.W3();
-        this.k = yd2Var.k3;
-        this.k2 = yd2Var.Rb;
-        this.n2 = yd2Var.u0;
-        this.q2 = yd2Var.q0;
-        this.Q1 = yd2Var.N5;
-        StaticLayout[] staticLayoutArr = yd2Var.I9;
-        StaticLayout staticLayout = staticLayoutArr[0];
-        StaticLayout[] staticLayoutArr2 = this.y2;
-        staticLayoutArr2[0] = staticLayout;
-        staticLayoutArr2[1] = staticLayoutArr[1];
-        fc7 fc7Var3 = yd2Var.T5;
-        if (fc7Var3 != null && fc7Var3.z5()) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        this.x2 = z5;
-        this.B2 = yd2Var.L9;
-        int i3 = yd2Var.mb;
-        this.w2 = i3;
-        this.I2 = i3;
-        this.D2 = yd2Var.J9;
-        this.j1 = yd2Var.getCurrentBackgroundLeft();
-        eb7 eb7Var2 = yd2Var.Q6;
-        if (eb7Var2 != null) {
-            this.k1 = eb7Var2.getBounds().right;
-        }
-        fc7 fc7Var4 = yd2Var.T5;
-        if (fc7Var4 != null) {
-            f = fc7Var4.y2;
-        } else {
-            f = 0.0f;
-        }
-        this.p2 = f;
-        this.Q0 = yd2Var.f8;
-        this.F2 = yd2Var.W7;
-        this.J2 = yd2Var.g8;
-        yd2Var.O.q();
-        if (yd2Var.V7 != null) {
-            this.t = yd2Var.a8;
-        } else {
-            this.t = 0.0f;
-        }
-        this.N2 = yd2Var.B9;
-        this.O2 = yd2Var.C9;
-        ae2 ae2Var = yd2Var.s0;
-        if (ae2Var != null) {
-            i2 = ae2Var.r;
-        } else {
-            i2 = 0;
-        }
-        this.T2 = i2;
-        if (yd2Var.getPrimaryMessageObject() != null && yd2Var.getPrimaryMessageObject().j3) {
-            z6 = true;
-        } else {
-            z6 = false;
-        }
-        this.Z2 = z6;
-        this.R2 = yd2Var.o2();
-        this.W2 = yd2Var.Q1;
-        this.b3 = yd2Var.x8;
-        if (yd2Var.getPrimaryMessageObject() != null) {
-            hashSet = yd2Var.getPrimaryMessageObject().K0;
-        }
-        this.d3 = hashSet;
-        fc7 fc7Var5 = yd2Var.T5;
-        if (fc7Var5 != null && fc7Var5.L0) {
-            z7 = true;
-        } else {
-            z7 = false;
-        }
-        this.g3 = z7;
-        if (fc7Var5 == null || !fc7Var5.M2) {
-            z8 = false;
-        }
-        this.j3 = z8;
-        this.k3 = yd2Var.o2;
+    public static fe2 valueOf(String str) {
+        return (fe2) Enum.valueOf(fe2.class, str);
     }
 
-    public final void d() {
-        yd2 yd2Var = this.a;
-        StaticLayout[] staticLayoutArr = yd2Var.I9;
-        StaticLayout staticLayout = staticLayoutArr[0];
-        StaticLayout[] staticLayoutArr2 = this.y2;
-        staticLayoutArr2[0] = staticLayout;
-        staticLayoutArr2[1] = staticLayoutArr[1];
-        this.x2 = yd2Var.T5.z5();
-        this.B2 = yd2Var.L9;
-        int i = yd2Var.mb;
-        this.w2 = i;
-        this.I2 = i;
-        this.D2 = yd2Var.J9;
+    public static fe2[] values() {
+        return (fe2[]) Q.clone();
     }
 
-    public final void e() {
-        yd2 yd2Var = this.a;
-        hm hmVar = yd2Var.U0;
-        this.h = false;
-        this.C = false;
-        this.x0 = false;
-        this.h0 = 0.0f;
-        this.i0 = 0.0f;
-        this.j0 = 0.0f;
-        this.k0 = 0.0f;
-        this.l0 = 0.0f;
-        this.m0 = 0.0f;
-        if (this.g0) {
-            float f = this.p0;
-            if (f != 0.0f) {
-                float f2 = this.q0;
-                if (f2 != 0.0f) {
-                    hmVar.g0(this.n0, this.o0, f, f2);
-                }
-            }
+    public final boolean b() {
+        if (this != b && this != H && this != I && this != J && this != K && this != L && this != M && this != N && this != O) {
+            return false;
         }
-        if (this.C0) {
-            hmVar.q0(this.B0);
-        }
-        this.n0 = 0.0f;
-        this.o0 = 0.0f;
-        this.p0 = 0.0f;
-        this.q0 = 0.0f;
-        this.g0 = false;
-        this.A0 = 1.0f;
-        this.v0 = 1.0f;
-        this.C0 = false;
-        this.L1 = 1.0f;
-        this.R1 = 0.0f;
-        this.S1 = 1.0f;
-        this.H0 = false;
-        this.L0 = false;
-        this.G0 = false;
-        this.P2 = false;
-        this.Q2 = false;
-        this.I0 = null;
-        aw9 aw9Var = this.M0;
-        if (aw9Var != null) {
-            aw9Var.f(yd2Var);
-        }
-        this.M0 = null;
-        this.V0 = null;
-        this.W0 = null;
-        this.U0 = false;
-        this.b1 = false;
-        this.D0 = false;
-        this.c1 = null;
-        bn.release(yd2Var, this.P0);
-        this.P0 = null;
-        this.t0 = false;
-        this.K1 = false;
-        this.N1.clear();
-        this.X1 = false;
-        this.E2 = false;
-        this.O1 = false;
-        this.a2 = false;
-        this.S0 = null;
-        this.G = false;
-        this.I = null;
-        this.V = false;
-        this.W = null;
-        this.e2 = null;
-        this.g2 = false;
-        this.i2 = false;
-        this.i1 = false;
-        this.m1 = false;
-        this.d0 = false;
-        this.t1 = false;
-        this.v1 = false;
-        this.z1 = false;
-        this.x1 = false;
-        this.A1 = false;
-        this.C1 = false;
-        this.w1 = false;
-        this.E1 = false;
-        this.G1 = false;
-        this.M2 = false;
-        this.K1 = false;
-        this.j = false;
-        this.l2 = false;
-        this.m2 = false;
-        this.s2 = false;
-        this.Y2 = false;
-        this.a3 = false;
-        this.f3 = false;
-        this.i3 = false;
-        this.S2 = false;
-        this.c3 = false;
-        this.u2 = false;
-        this.G2 = false;
-        StaticLayout[] staticLayoutArr = this.z2;
-        staticLayoutArr[0] = null;
-        staticLayoutArr[1] = null;
-        this.q = false;
-        wf9 wf9Var = yd2Var.O;
-        ArrayList arrayList = wf9Var.s;
-        ArrayList arrayList2 = wf9Var.t;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((tf9) arrayList2.get(i)).b();
-        }
-        arrayList2.clear();
-        wf9Var.i = false;
-        wf9Var.j = false;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((tf9) arrayList.get(i2)).b = (byte) 0;
-        }
-        this.l3 = null;
-        bn.release(yd2Var, this.m3);
-    }
-
-    public final void f() {
-        float max = Math.max(0.0f, Math.min(1.0f, this.L1));
-        this.R1 = (float) Math.pow(1.0f - max, 0.5d);
-        this.S1 = (float) Math.pow(max, 0.5d);
+        return true;
     }
 }

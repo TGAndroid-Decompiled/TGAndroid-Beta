@@ -1,8 +1,13 @@
 package defpackage;
+public final class uf2 extends qo {
+    public final eg2 p;
 
-import org.telegram.tgnet.TLRPC;
-public interface uf2 {
-    void a(TLRPC.User user);
+    public uf2(eg2 eg2Var) {
+        this.p = eg2Var;
+    }
 
-    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
+    @Override
+    public final void invalidateSelf() {
+        this.p.invalidate();
+    }
 }

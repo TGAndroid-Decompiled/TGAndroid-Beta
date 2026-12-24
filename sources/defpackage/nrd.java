@@ -1,6 +1,12 @@
 package defpackage;
-public @interface nrd {
-    int zza();
+public final class nrd {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-    hrd zzb() default hrd.a;
+    public nrd(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

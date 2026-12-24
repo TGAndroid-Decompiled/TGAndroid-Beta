@@ -10,7 +10,7 @@ public class TLMethod_messages_getAttachedStickers extends TLMethod<Vector<TLRPC
 
     @Override
     public Vector<TLRPC.StickerSetCovered> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new wtb((byte) 6));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new t1c((byte) 11));
     }
 
     @Override

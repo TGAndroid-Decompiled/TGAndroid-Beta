@@ -1,102 +1,63 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class vy2 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
+public final class vy2 implements Runnable {
+    public final byte a = 0;
+    public final byte b;
     public final Object c;
     public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public vy2(bz2 bz2Var, ArrayList arrayList, boolean z) {
-        this.a = (byte) 0;
+    public vy2(bz2 bz2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
         this.c = bz2Var;
-        this.d = arrayList;
-        this.b = z;
+        this.d = fileLocation;
+        this.f = inputFile;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                fz2 fz2Var = ((bz2) obj2).a;
-                if (fz2Var.w != null && fz2Var.l != null) {
-                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
-                    if (intValue == 0) {
-                        fz2Var.l.A(fz2Var.W);
-                    } else if (intValue == 1) {
-                        fz2Var.l.s(fz2Var.W);
-                    } else if (intValue == 2) {
-                        fz2Var.l.s(null);
-                    } else if (intValue == 3) {
-                        fz2Var.l.G(fz2Var.W);
-                    } else if (intValue == 4) {
-                        fz2Var.l.p(fz2Var.W);
-                    } else if (intValue == 5) {
-                        uz6.e0(fz2Var.r).d(2, fz2Var.b0, fz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                    }
-                    fz2Var.d();
-                    return;
-                }
-                return;
-            case 1:
-                z71 z71Var = (z71) obj2;
-                Runnable runnable = (Runnable) obj;
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    if (z) {
-                        str = "lastseen";
-                    } else {
-                        str = "readtime";
-                    }
-                    R.presentFragment(new PremiumPreviewFragment(0, str));
-                    z71Var.dismiss();
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = (Runnable) obj2;
-                Runnable runnable3 = (Runnable) obj;
-                if (!z) {
-                    runnable2 = runnable3;
-                }
-                runnable2.run();
+                ((bz2) obj5).n0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                k59 k59Var = (k59) obj2;
-                Runnable runnable4 = (Runnable) obj;
-                if (z) {
-                    ((kua) k59Var.b).h.p();
+                x57 x57Var = (x57) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        x57Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                    }
+                    return;
                 }
-                runnable4.run();
                 return;
         }
     }
 
-    public vy2(k59 k59Var, boolean z, Runnable runnable) {
-        this.a = (byte) 3;
-        this.c = k59Var;
-        this.b = z;
-        this.d = runnable;
-    }
-
-    public vy2(boolean z, Object obj, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = obj;
-        this.d = runnable;
+    public vy2(x57 x57Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = x57Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

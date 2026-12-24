@@ -1,9 +1,27 @@
 package defpackage;
-public final class b05 extends vz4 {
-    public static final int b = 0;
-    public static final int c = 0;
 
-    public b05(defpackage.i1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b05.<init>(i1, java.lang.String):void");
+import android.app.Activity;
+import org.telegram.tgnet.tl.TL_fragment;
+public final class b05 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final TL_fragment.TL_collectibleInfo c;
+
+    public b05(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = tL_collectibleInfo;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                m31.u(this.b, this.c.url);
+                return;
+            default:
+                m31.u(this.b, this.c.url);
+                return;
+        }
     }
 }

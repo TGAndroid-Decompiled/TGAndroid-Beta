@@ -1,9 +1,8 @@
 package defpackage;
+public final class zu1 {
+    public final yx1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class zu1 extends fc7 {
-    @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public zu1(yx1 yx1Var) {
+        this.a = yx1Var;
     }
 }

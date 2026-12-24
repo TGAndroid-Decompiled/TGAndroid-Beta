@@ -1,44 +1,37 @@
 package defpackage;
-public abstract class uwd {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    public static boolean a(sd3 sd3Var) {
-        m88 m88Var = new m88(8);
-        int i = sad.a(sd3Var, m88Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
-        }
-        sd3Var.d(m88Var.a, 0, 4, false);
-        m88Var.N(0);
-        int m = m88Var.m();
-        if (m != 1463899717) {
-            rtd.c("WavHeaderReader", "Unsupported form type: " + m);
-            return false;
-        }
-        return true;
+import java.util.Arrays;
+public final class uwd implements yp {
+    public static final uwd c;
+    public final boolean a;
+    public final String b;
+
+    static {
+        s8b s8bVar = new s8b((byte) 14, false);
+        s8bVar.b = Boolean.FALSE;
+        c = new uwd(s8bVar);
     }
 
-    public static sad b(int i, sd3 sd3Var, m88 m88Var) {
-        sad a2 = sad.a(sd3Var, m88Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 != i) {
-                vu8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-                long j = a2.b;
-                long j2 = 8 + j;
-                if (j % 2 != 0) {
-                    j2 = 9 + j;
-                }
-                if (j2 <= 2147483647L) {
-                    sd3Var.m((int) j2, false);
-                    a2 = sad.a(sd3Var, m88Var);
-                } else {
-                    throw p88.d("Chunk is too large (~2GB+) to skip; id: " + i2);
-                }
-            } else {
-                return a2;
-            }
+    public uwd(s8b s8bVar) {
+        this.a = ((Boolean) s8bVar.b).booleanValue();
+        this.b = (String) s8bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof uwd)) {
+            return false;
+        }
+        uwd uwdVar = (uwd) obj;
+        if (tjf.a(null, null) && this.a == uwdVar.a && tjf.a(this.b, uwdVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

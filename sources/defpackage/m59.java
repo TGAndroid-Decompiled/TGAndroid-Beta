@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.view.Choreographer;
-public abstract class m59 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new pv4(runnable, (byte) 2));
+public final class m59 {
+    public final ia6 serializer() {
+        return l59.a;
     }
 }

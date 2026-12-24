@@ -1,637 +1,271 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.ActionProvider;
-import android.view.ContextMenu;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.content.IntentSender;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class t97 implements hsb {
-    public u97 A;
-    public MenuItem.OnActionExpandListener B;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public CharSequence e;
-    public CharSequence f;
-    public Intent g;
-    public char h;
-    public char j;
-    public Drawable l;
-    public final p97 n;
-    public nqb o;
-    public MenuItem.OnMenuItemClickListener p;
-    public CharSequence q;
-    public CharSequence r;
-    public int y;
-    public View z;
-    public int i = 4096;
-    public int k = 4096;
-    public int m = 0;
-    public ColorStateList s = null;
-    public PorterDuff.Mode t = null;
-    public boolean u = false;
-    public boolean v = false;
-    public boolean w = false;
-    public int x = 16;
-    public boolean C = false;
+import java.util.HashMap;
+public final class t97 {
+    public final s97 a;
+    public final String b;
+    public final String c;
+    public String d;
+    public String e;
+    public Uri f;
+    public boolean g;
+    public final boolean h;
+    public int i;
+    public boolean j;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public Bundle s;
+    public IntentSender t;
+    public o87 u;
+    public ru w;
+    public final ArrayList k = new ArrayList();
+    public int r = -1;
+    public ArrayList v = new ArrayList();
 
-    public t97(p97 p97Var, int i, int i2, int i3, int i4, CharSequence charSequence, int i5) {
-        this.n = p97Var;
-        this.a = i2;
-        this.b = i;
-        this.c = i3;
-        this.d = i4;
-        this.e = charSequence;
-        this.y = i5;
+    public t97(s97 s97Var, String str, String str2, boolean z) {
+        this.a = s97Var;
+        this.b = str;
+        this.c = str2;
+        this.h = z;
     }
 
-    public static void c(int i, int i2, String str, StringBuilder sb) {
-        if ((i & i2) == i2) {
-            sb.append(str);
+    public static j97 a() {
+        v97.b();
+        k97 k97Var = v97.c().e;
+        if (k97Var instanceof j97) {
+            return (j97) k97Var;
         }
+        return null;
     }
 
-    @Override
-    public final hsb a(u97 u97Var) {
-        this.z = null;
-        this.A = u97Var;
-        this.n.p(true);
-        u97 u97Var2 = this.A;
-        if (u97Var2 != null) {
-            u97Var2.b = new gm3(this, (byte) 22);
-            u97Var2.a.setVisibilityListener(u97Var2);
+    public final ei3 b(t97 t97Var) {
+        if (t97Var != null) {
+            String str = t97Var.c;
+            ru ruVar = this.w;
+            if (ruVar == null || !ruVar.containsKey(str)) {
+                return null;
+            }
+            return new ei3((i97) this.w.get(str));
         }
-        return this;
+        uod.j("route must not be null");
+        return null;
     }
 
-    @Override
-    public final u97 b() {
-        return this.A;
+    public final l97 c() {
+        v97.b();
+        return this.a.a;
     }
 
-    @Override
-    public final boolean collapseActionView() {
-        if ((this.y & 8) != 0) {
-            if (this.z == null) {
+    public final boolean d() {
+        v97.b();
+        t97 t97Var = v97.c().v;
+        if (t97Var != null) {
+            if (t97Var != this && this.n != 3) {
+                if (!TextUtils.equals(((ComponentName) ((lo4) c().d).b).getPackageName(), "android") || !m("android.media.intent.category.LIVE_AUDIO") || m("android.media.intent.category.LIVE_VIDEO")) {
+                    return false;
+                }
                 return true;
             }
-            MenuItem.OnActionExpandListener onActionExpandListener = this.B;
-            if (onActionExpandListener != null && !onActionExpandListener.onMenuItemActionCollapse(this)) {
-                return false;
-            }
-            return this.n.d(this);
+            return true;
         }
+        w5c.h("There is no default route.  The media router has not yet been fully initialized.");
         return false;
-    }
-
-    public final Drawable d(Drawable drawable) {
-        if (drawable != null && this.w && (this.u || this.v)) {
-            drawable = drawable.mutate();
-            if (this.u) {
-                drawable.setTintList(this.s);
-            }
-            if (this.v) {
-                drawable.setTintMode(this.t);
-            }
-            this.w = false;
-        }
-        return drawable;
     }
 
     public final boolean e() {
-        u97 u97Var;
-        if ((this.y & 8) != 0) {
-            View view = this.z;
-            if (view == null && (u97Var = this.A) != null) {
-                view = u97Var.a.onCreateActionView(this);
-                this.z = view;
+        if (DesugarCollections.unmodifiableList(this.v).size() >= 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        if (this.u != null && this.g) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean g() {
+        v97.b();
+        if (v97.c().e() == this) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h(n97 n97Var) {
+        if (n97Var != null) {
+            v97.b();
+            n97Var.a();
+            if (!n97Var.b.isEmpty()) {
+                ArrayList arrayList = this.k;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        for (String str : n97Var.b) {
+                            if (intentFilter.hasCategory(str)) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
             }
-            if (view != null) {
+            return false;
+        }
+        wo6.j("selector must not be null");
+        return false;
+    }
+
+    public final int i(defpackage.o87 r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t97.i(o87):int");
+    }
+
+    public final void j(int i) {
+        k97 k97Var;
+        k97 k97Var2;
+        v97.b();
+        vb5 c = v97.c();
+        int min = Math.min(this.q, Math.max(0, i));
+        HashMap hashMap = c.b;
+        if (this == c.d && (k97Var2 = c.e) != null) {
+            k97Var2.f(min);
+        } else if (!hashMap.isEmpty() && (k97Var = (k97) hashMap.get(this.c)) != null) {
+            k97Var.f(min);
+        }
+    }
+
+    public final void k(int i) {
+        k97 k97Var;
+        k97 k97Var2;
+        v97.b();
+        if (i != 0) {
+            vb5 c = v97.c();
+            HashMap hashMap = c.b;
+            if (this == c.d && (k97Var2 = c.e) != null) {
+                k97Var2.i(i);
+            } else if (!hashMap.isEmpty() && (k97Var = (k97) hashMap.get(this.c)) != null) {
+                k97Var.i(i);
+            }
+        }
+    }
+
+    public final void l() {
+        v97.b();
+        v97.c().i(this, 3);
+    }
+
+    public final boolean m(String str) {
+        v97.b();
+        ArrayList arrayList = this.k;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((IntentFilter) obj).hasCategory(str)) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override
-    public final boolean expandActionView() {
-        if (e()) {
-            MenuItem.OnActionExpandListener onActionExpandListener = this.B;
-            if (onActionExpandListener != null && !onActionExpandListener.onMenuItemActionExpand(this)) {
-                return false;
-            }
-            return this.n.f(this);
+    public final void n(ArrayList arrayList) {
+        this.v.clear();
+        ru ruVar = this.w;
+        int i = 0;
+        ru ruVar2 = ruVar;
+        if (ruVar == null) {
+            ?? f5bVar = new f5b(0);
+            this.w = f5bVar;
+            ruVar2 = f5bVar;
         }
-        return false;
-    }
-
-    public final void f(boolean z) {
-        int i = this.x;
-        if (z) {
-            this.x = i | 32;
-        } else {
-            this.x = i & (-33);
-        }
-    }
-
-    @Override
-    public final ActionProvider getActionProvider() {
-        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.getActionProvider()");
-    }
-
-    @Override
-    public final View getActionView() {
-        View view = this.z;
-        if (view != null) {
-            return view;
-        }
-        u97 u97Var = this.A;
-        if (u97Var != null) {
-            View onCreateActionView = u97Var.a.onCreateActionView(this);
-            this.z = onCreateActionView;
-            return onCreateActionView;
-        }
-        return null;
-    }
-
-    @Override
-    public final int getAlphabeticModifiers() {
-        return this.k;
-    }
-
-    @Override
-    public final char getAlphabeticShortcut() {
-        return this.j;
-    }
-
-    @Override
-    public final CharSequence getContentDescription() {
-        return this.q;
-    }
-
-    @Override
-    public final int getGroupId() {
-        return this.b;
-    }
-
-    @Override
-    public final Drawable getIcon() {
-        Drawable drawable = this.l;
-        if (drawable != null) {
-            return d(drawable);
-        }
-        int i = this.m;
-        if (i != 0) {
-            Drawable a = q5e.a(this.n.a, i);
-            this.m = 0;
-            this.l = a;
-            return d(a);
-        }
-        return null;
-    }
-
-    @Override
-    public final ColorStateList getIconTintList() {
-        return this.s;
-    }
-
-    @Override
-    public final PorterDuff.Mode getIconTintMode() {
-        return this.t;
-    }
-
-    @Override
-    public final Intent getIntent() {
-        return this.g;
-    }
-
-    @Override
-    public final int getItemId() {
-        return this.a;
-    }
-
-    @Override
-    public final ContextMenu.ContextMenuInfo getMenuInfo() {
-        return null;
-    }
-
-    @Override
-    public final int getNumericModifiers() {
-        return this.i;
-    }
-
-    @Override
-    public final char getNumericShortcut() {
-        return this.h;
-    }
-
-    @Override
-    public final int getOrder() {
-        return this.c;
-    }
-
-    @Override
-    public final SubMenu getSubMenu() {
-        return this.o;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.e;
-    }
-
-    @Override
-    public final CharSequence getTitleCondensed() {
-        CharSequence charSequence = this.f;
-        if (charSequence != null) {
-            return charSequence;
-        }
-        return this.e;
-    }
-
-    @Override
-    public final CharSequence getTooltipText() {
-        return this.r;
-    }
-
-    @Override
-    public final boolean hasSubMenu() {
-        if (this.o != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isActionViewExpanded() {
-        return this.C;
-    }
-
-    @Override
-    public final boolean isCheckable() {
-        if ((this.x & 1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isChecked() {
-        if ((this.x & 2) == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEnabled() {
-        if ((this.x & 16) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isVisible() {
-        u97 u97Var = this.A;
-        if (u97Var != null && u97Var.a.overridesItemVisibility()) {
-            if ((this.x & 8) != 0 || !this.A.a.isVisible()) {
-                return false;
-            }
-            return true;
-        } else if ((this.x & 8) != 0) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    @Override
-    public final MenuItem setActionProvider(ActionProvider actionProvider) {
-        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.setActionProvider()");
-    }
-
-    @Override
-    public final MenuItem setActionView(int i) {
-        int i2;
-        p97 p97Var = this.n;
-        Context context = p97Var.a;
-        View inflate = LayoutInflater.from(context).inflate(i, (ViewGroup) new LinearLayout(context), false);
-        this.z = inflate;
-        this.A = null;
-        if (inflate != null && inflate.getId() == -1 && (i2 = this.a) > 0) {
-            inflate.setId(i2);
-        }
-        p97Var.k = true;
-        p97Var.p(true);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c, int i) {
-        if (this.j == c && this.k == i) {
-            return this;
-        }
-        this.j = Character.toLowerCase(c);
-        this.k = KeyEvent.normalizeMetaState(i);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setCheckable(boolean z) {
-        int i = this.x;
-        int i2 = (i & (-2)) | (z ? 1 : 0);
-        this.x = i2;
-        if (i != i2) {
-            this.n.p(false);
-        }
-        return this;
-    }
-
-    @Override
-    public final MenuItem setChecked(boolean z) {
-        boolean z2;
-        int i;
-        int i2 = this.x;
-        int i3 = i2 & 4;
-        int i4 = 2;
-        p97 p97Var = this.n;
-        if (i3 != 0) {
-            ArrayList arrayList = p97Var.f;
-            int size = arrayList.size();
-            p97Var.w();
-            for (int i5 = 0; i5 < size; i5++) {
-                t97 t97Var = (t97) arrayList.get(i5);
-                if (t97Var.b == this.b && (t97Var.x & 4) != 0 && t97Var.isCheckable()) {
-                    if (t97Var == this) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    int i6 = t97Var.x;
-                    int i7 = i6 & (-3);
-                    if (z2) {
-                        i = 2;
-                    } else {
-                        i = 0;
-                    }
-                    int i8 = i7 | i;
-                    t97Var.x = i8;
-                    if (i6 != i8) {
-                        t97Var.n.p(false);
-                    }
+        ruVar2.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            i97 i97Var = (i97) obj;
+            t97 a = this.a.a(i97Var.a.d());
+            if (a != null) {
+                this.w.put(a.c, i97Var);
+                int i2 = i97Var.b;
+                if (i2 == 2 || i2 == 3) {
+                    this.v.add(a);
                 }
             }
-            p97Var.v();
-            return this;
         }
-        int i9 = i2 & (-3);
-        if (!z) {
-            i4 = 0;
-        }
-        int i10 = i9 | i4;
-        this.x = i10;
-        if (i2 != i10) {
-            p97Var.p(false);
-        }
-        return this;
-    }
-
-    @Override
-    public final hsb setContentDescription(CharSequence charSequence) {
-        this.q = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setEnabled(boolean z) {
-        int i = this.x;
-        if (z) {
-            this.x = i | 16;
-        } else {
-            this.x = i & (-17);
-        }
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(int i) {
-        this.l = null;
-        this.m = i;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.s = colorStateList;
-        this.u = true;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.t = mode;
-        this.v = true;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIntent(Intent intent) {
-        this.g = intent;
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c, int i) {
-        if (this.h == c && this.i == i) {
-            return this;
-        }
-        this.h = c;
-        this.i = KeyEvent.normalizeMetaState(i);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.B = onActionExpandListener;
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.p = onMenuItemClickListener;
-        return this;
-    }
-
-    @Override
-    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
-        this.h = c;
-        this.i = KeyEvent.normalizeMetaState(i);
-        this.j = Character.toLowerCase(c2);
-        this.k = KeyEvent.normalizeMetaState(i2);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final void setShowAsAction(int i) {
-        int i2 = i & 3;
-        if (i2 != 0 && i2 != 1 && i2 != 2) {
-            vi6.i("SHOW_AS_ACTION_ALWAYS, SHOW_AS_ACTION_IF_ROOM, and SHOW_AS_ACTION_NEVER are mutually exclusive.");
-            return;
-        }
-        this.y = i;
-        p97 p97Var = this.n;
-        p97Var.k = true;
-        p97Var.p(true);
-    }
-
-    @Override
-    public final MenuItem setShowAsActionFlags(int i) {
-        setShowAsAction(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitle(CharSequence charSequence) {
-        this.e = charSequence;
-        this.n.p(false);
-        nqb nqbVar = this.o;
-        if (nqbVar != null) {
-            nqbVar.setHeaderTitle(charSequence);
-        }
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitleCondensed(CharSequence charSequence) {
-        this.f = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final hsb setTooltipText(CharSequence charSequence) {
-        this.r = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setVisible(boolean z) {
-        int i;
-        int i2 = this.x;
-        int i3 = i2 & (-9);
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        int i4 = i3 | i;
-        this.x = i4;
-        if (i2 != i4) {
-            p97 p97Var = this.n;
-            p97Var.h = true;
-            p97Var.p(true);
-        }
-        return this;
+        v97.c().a.b(259, this);
     }
 
     public final String toString() {
-        CharSequence charSequence = this.e;
-        if (charSequence != null) {
-            return charSequence.toString();
+        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
+        sb.append(this.c);
+        sb.append(", name=");
+        sb.append(this.d);
+        sb.append(", description=");
+        sb.append(this.e);
+        sb.append(", iconUri=");
+        sb.append(this.f);
+        sb.append(", enabled=");
+        sb.append(this.g);
+        sb.append(", isSystemRoute=");
+        sb.append(this.h);
+        sb.append(", connectionState=");
+        sb.append(this.i);
+        sb.append(", canDisconnect=");
+        sb.append(this.j);
+        sb.append(", playbackType=");
+        sb.append(this.l);
+        sb.append(", playbackStream=");
+        sb.append(this.m);
+        sb.append(", deviceType=");
+        sb.append(this.n);
+        sb.append(", volumeHandling=");
+        sb.append(this.o);
+        sb.append(", volume=");
+        sb.append(this.p);
+        sb.append(", volumeMax=");
+        sb.append(this.q);
+        sb.append(", presentationDisplayId=");
+        sb.append(this.r);
+        sb.append(", extras=");
+        sb.append(this.s);
+        sb.append(", settingsIntent=");
+        sb.append(this.t);
+        sb.append(", providerPackageName=");
+        sb.append(((ComponentName) this.a.d.b).getPackageName());
+        if (e()) {
+            sb.append(", members=[");
+            int size = this.v.size();
+            for (int i = 0; i < size; i++) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                if (this.v.get(i) != this) {
+                    sb.append(((t97) this.v.get(i)).c);
+                }
+            }
+            sb.append(']');
         }
-        return null;
-    }
-
-    @Override
-    public final MenuItem setContentDescription(CharSequence charSequence) {
-        setContentDescription(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTooltipText(CharSequence charSequence) {
-        setTooltipText(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(Drawable drawable) {
-        this.m = 0;
-        this.l = drawable;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitle(int i) {
-        setTitle(this.n.a.getString(i));
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c) {
-        if (this.h == c) {
-            return this;
-        }
-        this.h = c;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setShortcut(char c, char c2) {
-        this.h = c;
-        this.j = Character.toLowerCase(c2);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c) {
-        if (this.j == c) {
-            return this;
-        }
-        this.j = Character.toLowerCase(c);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setActionView(View view) {
-        int i;
-        this.z = view;
-        this.A = null;
-        if (view != null && view.getId() == -1 && (i = this.a) > 0) {
-            view.setId(i);
-        }
-        p97 p97Var = this.n;
-        p97Var.k = true;
-        p97Var.p(true);
-        return this;
+        sb.append(" }");
+        return sb.toString();
     }
 }

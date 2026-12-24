@@ -1,81 +1,90 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class y59 extends d6 {
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class y59 {
     public final String a;
-    public final b69 b;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final dcd g;
 
-    public y59(b69 b69Var, String str) {
-        this.b = b69Var;
-        this.a = str;
-    }
-
-    @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        b69 b69Var = this.b;
-        long j = b69Var.h;
-        long j2 = b69Var.f;
-        String str = this.a;
-        if (i == -1) {
-            if (!b69Var.n && b69Var.r) {
-                i8 = ((e) b69Var).currentAccount;
-                SharedPreferences.Editor edit = pk7.u1(i8).Z3.edit();
-                edit.putInt("notify2_" + str, 0).apply();
-            }
-        } else if (i == 1) {
-            i2 = ((e) b69Var).currentAccount;
-            SharedPreferences sharedPreferences = pk7.u1(i2).Z3;
-            SharedPreferences.Editor edit2 = sharedPreferences.edit();
-            edit2.putBoolean("custom_" + str, true);
-            i3 = ((e) b69Var).currentAccount;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) pk7.u1(i3).T.f(j2);
-            if (b69Var.r) {
-                edit2.putInt("notify2_" + str, 0);
-                if (j == 0) {
-                    i7 = ((e) b69Var).currentAccount;
-                    en7.a0(i7).J1(j2, 0L);
-                    if (dialog != null) {
-                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-                    }
-                }
-            } else {
-                edit2.putInt("notify2_" + str, 2);
-                if (j == 0) {
-                    i4 = ((e) b69Var).currentAccount;
-                    vy7.n(i4).N(j2);
-                    i5 = ((e) b69Var).currentAccount;
-                    en7.a0(i5).J1(j2, 1L);
-                    if (dialog != null) {
-                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
-                        dialog.notify_settings = tL_peerNotifySettings;
-                        tL_peerNotifySettings.mute_until = Integer.MAX_VALUE;
-                    }
-                }
-            }
-            edit2.apply();
-            i6 = ((e) b69Var).currentAccount;
-            vy7.n(i6).c0(b69Var.f, b69Var.h, true);
-            if (b69Var.s != null) {
-                ?? obj = new Object();
-                obj.d = j2;
-                obj.b = true;
-                int g = j47.g("notify2_", str, sharedPreferences, 0);
-                obj.c = g;
-                if (g != 0) {
-                    obj.a = j47.g("notifyuntil_", str, sharedPreferences, 0);
-                }
-                b69Var.s.b(obj);
+    public y59(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        dcd dcdVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
             }
         }
-        b69Var.finishFragment();
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            Object obj = new Object();
+            optJSONObject7.getString("type");
+            dcdVar = obj;
+        }
+        this.g = dcdVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new z59(optJSONObject8));
+                }
+            }
+        }
     }
 }

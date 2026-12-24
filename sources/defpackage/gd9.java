@@ -1,22 +1,44 @@
 package defpackage;
-public enum gd9 implements ek {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
+public final class gd9 implements Runnable {
+    public final byte a;
+    public final kd9 b;
 
-    gd9(int i) {
-        this.a = i;
+    public gd9(kd9 kd9Var, byte b) {
+        this.a = b;
+        this.b = kd9Var;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        kd9 kd9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!kd9Var.W && !kd9Var.V) {
+                    kd9Var.a(1.0f);
+                    return;
+                }
+                return;
+            default:
+                if (!kd9Var.W && !kd9Var.V) {
+                    vn0.d(kd9Var.I, kd9Var.h);
+                    kd9Var.J.d();
+                    ved vedVar = kd9Var.r;
+                    gd9 gd9Var = new gd9(kd9Var, (byte) 0);
+                    oed oedVar = vedVar.H;
+                    if (oedVar != null) {
+                        if (oedVar.b != null) {
+                            gd9Var.run();
+                            return;
+                        } else {
+                            oedVar.d = gd9Var;
+                            return;
+                        }
+                    }
+                    gd9Var.run();
+                    return;
+                }
+                return;
+        }
     }
 }

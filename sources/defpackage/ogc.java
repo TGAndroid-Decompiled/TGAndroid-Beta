@@ -1,52 +1,38 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class ogc extends View {
-    public final byte a;
-
-    public ogc(Context context, byte b) {
-        super(context);
-        this.a = b;
+public enum ogc extends rhc {
+    public ogc() {
+        super("CommentStart", 44);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (wi6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = bm.M(20.0f);
+    public final void c(bfc bfcVar, on1 on1Var) {
+        rec recVar = bfcVar.n;
+        char d = on1Var.d();
+        qgc qgcVar = rhc.n0;
+        if (d != 0) {
+            if (d != '-') {
+                mfc mfcVar = rhc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        recVar.e.append(d);
+                        bfcVar.c = qgcVar;
+                        return;
+                    }
+                    bfcVar.l(this);
+                    bfcVar.i();
+                    bfcVar.c = mfcVar;
+                    return;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (wi6.a0) {
-                    i = bm.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, p0c.h0);
+                bfcVar.m(this);
+                bfcVar.i();
+                bfcVar.c = mfcVar;
                 return;
-            default:
-                super.onDraw(canvas);
-                return;
+            }
+            bfcVar.c = rhc.m0;
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+        bfcVar.m(this);
+        recVar.e.append((char) 65533);
+        bfcVar.c = qgcVar;
     }
 }

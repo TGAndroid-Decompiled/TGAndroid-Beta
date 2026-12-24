@@ -1,28 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface k02 {
-    oya D();
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class k02 implements ko9 {
+    public final ChatActivityEnterView a;
 
-    boolean K();
+    public k02(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
+    }
 
-    long M();
-
-    long a();
-
-    long c();
-
-    TLRPC.Chat f();
-
-    ze2 getGroupCall();
-
-    TLRPC.User i();
-
-    void k(int i, int i2, boolean z, int i3, boolean z2, int i4);
-
-    boolean o();
-
-    z92 q();
-
-    void s();
+    @Override
+    public final boolean d(int i, View view) {
+        if (view instanceof bs0) {
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            chatActivityEnterView.setFieldText(((bs0) view).getCommand() + " ");
+            chatActivityEnterView.q0.c();
+            return true;
+        }
+        return false;
+    }
 }

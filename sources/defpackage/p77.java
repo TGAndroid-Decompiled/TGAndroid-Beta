@@ -1,130 +1,220 @@
 package defpackage;
 
-import android.util.Pair;
-import java.io.IOException;
-public final class p77 implements j77, ou3 {
-    public final r77 a;
-    public final s77 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class p77 extends c4 {
+    public static final Parcelable.Creator<p77> CREATOR = new z8e((byte) 15);
+    public MediaInfo a;
+    public int b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public long[] h;
+    public String n;
+    public JSONObject r;
 
-    public p77(s77 s77Var, r77 r77Var) {
-        this.b = s77Var;
-        this.a = r77Var;
-    }
-
-    @Override
-    public final void I(int i, f77 f77Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new o77(this, b, (byte) 0));
+    public p77(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
+        this.a = mediaInfo;
+        this.b = i;
+        this.c = z;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.h = jArr;
+        this.n = str;
+        if (str != null) {
+            try {
+                this.r = new JSONObject(this.n);
+                return;
+            } catch (JSONException unused) {
+                this.r = null;
+                this.n = null;
+                return;
+            }
         }
+        this.r = null;
     }
 
-    @Override
-    public final void N(int i, f77 f77Var, bm2 bm2Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new vn6(this, b, bm2Var, (byte) 17));
+    public final boolean b(JSONObject jSONObject) {
+        boolean z;
+        long[] jArr;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (jSONObject.has("media")) {
+            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void O(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, int i2) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new ef7(this, b, qh6Var, t07Var, i2, (byte) 22));
+        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
+            this.b = i;
+            z = true;
         }
-    }
-
-    @Override
-    public final void a(int i, f77 f77Var, Exception exc) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new vn6(this, b, exc, (byte) 18));
+        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
+            this.c = z2;
+            z = true;
         }
-    }
-
-    public final Pair b(int i, f77 f77Var) {
-        f77 f77Var2;
-        r77 r77Var = this.a;
-        f77 f77Var3 = null;
-        if (f77Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < r77Var.c.size()) {
-                    if (((f77) r77Var.c.get(i2)).d == f77Var.d) {
-                        Object obj = f77Var.a;
-                        Object obj2 = r77Var.b;
-                        int i3 = er8.n;
-                        f77Var2 = f77Var.a(Pair.create(obj2, obj));
-                        break;
+        double optDouble = jSONObject.optDouble("startTime");
+        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
+            this.d = optDouble;
+            z = true;
+        }
+        if (jSONObject.has("playbackDuration")) {
+            double d = jSONObject.getDouble("playbackDuration");
+            if (Math.abs(d - this.e) > 1.0E-7d) {
+                this.e = d;
+                z = true;
+            }
+        }
+        if (jSONObject.has("preloadTime")) {
+            double d2 = jSONObject.getDouble("preloadTime");
+            if (Math.abs(d2 - this.f) > 1.0E-7d) {
+                this.f = d2;
+                z = true;
+            }
+        }
+        if (jSONObject.has("activeTrackIds")) {
+            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
+            int length = jSONArray.length();
+            jArr = new long[length];
+            for (int i2 = 0; i2 < length; i2++) {
+                jArr[i2] = jSONArray.getLong(i2);
+            }
+            long[] jArr2 = this.h;
+            if (jArr2 != null && jArr2.length == length) {
+                for (int i3 = 0; i3 < length; i3++) {
+                    if (this.h[i3] == jArr[i3]) {
                     }
-                    i2++;
-                } else {
-                    f77Var2 = null;
-                    break;
                 }
             }
-            if (f77Var2 == null) {
-                return null;
+            z3 = true;
+            break;
+        } else {
+            jArr = null;
+        }
+        if (z3) {
+            this.h = jArr;
+            z = true;
+        }
+        if (jSONObject.has("customData")) {
+            this.r = jSONObject.getJSONObject("customData");
+            return true;
+        }
+        return z;
+    }
+
+    public final JSONObject d() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            MediaInfo mediaInfo = this.a;
+            if (mediaInfo != null) {
+                jSONObject.put("media", mediaInfo.b());
             }
-            f77Var3 = f77Var2;
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("itemId", i);
+            }
+            jSONObject.put("autoplay", this.c);
+            if (!Double.isNaN(this.d)) {
+                jSONObject.put("startTime", this.d);
+            }
+            double d = this.e;
+            if (d != Double.POSITIVE_INFINITY) {
+                jSONObject.put("playbackDuration", d);
+            }
+            jSONObject.put("preloadTime", this.f);
+            if (this.h != null) {
+                JSONArray jSONArray = new JSONArray();
+                for (long j : this.h) {
+                    jSONArray.put(j);
+                }
+                jSONObject.put("activeTrackIds", jSONArray);
+            }
+            JSONObject jSONObject2 = this.r;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
         }
-        return Pair.create(Integer.valueOf(i + r77Var.d), f77Var3);
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof p77)) {
+            return false;
+        }
+        p77 p77Var = (p77) obj;
+        JSONObject jSONObject = this.r;
+        if (jSONObject != null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        JSONObject jSONObject2 = p77Var.r;
+        if (jSONObject2 != null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z != z2) {
+            return false;
+        }
+        if ((jSONObject == null || jSONObject2 == null || ba6.a(jSONObject, jSONObject2)) && vg1.d(this.a, p77Var.a) && this.b == p77Var.b && this.c == p77Var.c && (((Double.isNaN(this.d) && Double.isNaN(p77Var.d)) || this.d == p77Var.d) && this.e == p77Var.e && this.f == p77Var.f && Arrays.equals(this.h, p77Var.h))) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
     }
 
     @Override
-    public final void j(int i, f77 f77Var, t07 t07Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new m77(this, b, t07Var, (byte) 1));
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.r;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
+        this.n = jSONObject;
+        int r = umf.r(parcel, 20293);
+        umf.k(parcel, 2, this.a, i);
+        int i2 = this.b;
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        boolean z = this.c;
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(z ? 1 : 0);
+        double d = this.d;
+        umf.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        double d2 = this.e;
+        umf.q(parcel, 6, 8);
+        parcel.writeDouble(d2);
+        double d3 = this.f;
+        umf.q(parcel, 7, 8);
+        parcel.writeDouble(d3);
+        umf.j(parcel, 8, this.h);
+        umf.l(parcel, 9, this.n);
+        umf.s(parcel, r);
     }
 
-    @Override
-    public final void k(int i, f77 f77Var, t07 t07Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new m77(this, b, t07Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void n(int i, f77 f77Var, int i2) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new pf4(this, b, i2, (byte) 9));
-        }
-    }
-
-    @Override
-    public final void s(int i, f77 f77Var, qh6 qh6Var, t07 t07Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new n77(this, b, qh6Var, t07Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void u(int i, f77 f77Var, qh6 qh6Var, t07 t07Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new n77(this, b, qh6Var, t07Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void w(int i, f77 f77Var, qh6 qh6Var, t07 t07Var, IOException iOException, boolean z) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new kha(this, b, qh6Var, t07Var, iOException, z, (byte) 10));
-        }
-    }
-
-    @Override
-    public final void y(int i, f77 f77Var) {
-        Pair b = b(i, f77Var);
-        if (b != null) {
-            this.b.j.e(new o77(this, b, (byte) 1));
-        }
+    public p77(JSONObject jSONObject) {
+        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        b(jSONObject);
     }
 }

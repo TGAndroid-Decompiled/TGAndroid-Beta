@@ -1,54 +1,66 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class m83 extends n83 {
-    public final byte g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class m83 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final n83 s;
 
-    public m83() {
-        this.g = (byte) 0;
-        this.b.put(p0c.X5, -14537933);
-        this.b.put(p0c.b5, -14537933);
-        this.b.put(p0c.U6, -13616313);
-        this.b.put(p0c.Y6, -14142917);
-        this.b.put(p0c.Z6, -8090220);
-        this.b.put(p0c.Li, -14142917);
-        this.b.put(p0c.A8, -13616313);
-        this.b.put(p0c.B8, -14733761);
-        this.b.put(p0c.z8, -1);
-        this.b.put(p0c.y8, -1);
-        this.b.put(p0c.oj, -231982259);
-        this.b.put(p0c.p6, -11683585);
-        this.b.put(p0c.o6, -10637330);
-        this.b.put(p0c.Q6, -12692893);
-        this.b.put(p0c.c7, -15033089);
+    public m83(n83 n83Var, Context context) {
+        super(context);
+        this.s = n83Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
+    }
+
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = cn.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.H) - cn.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - cn.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m83.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m83.b(android.graphics.Canvas, boolean):void");
     }
 
     @Override
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(p0c.X6, 352321535);
-                return;
-            case 2:
-                sparseIntArray.append(p0c.b5, -14671840);
-                return;
-            case 3:
-                int i = p0c.U6;
-                int i2 = p0c.b5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(p0c.X6, -15264235);
-                sparseIntArray.put(p0c.Ie, p0c.p1(0.45f, -1));
-                sparseIntArray.put(p0c.c5, 352321535);
-                sparseIntArray.put(p0c.tf, h(i2));
-                return;
-            default:
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
         }
-    }
-
-    public m83(byte b) {
-        this.g = b;
+        b(canvas, false);
     }
 }

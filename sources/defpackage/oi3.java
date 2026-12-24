@@ -1,90 +1,112 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class oi3 extends rg0 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public int H;
-    public TLRPC.RecentMeUrl e;
-    public ImageReceiver f;
-    public ad0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.HashMap;
+import org.json.JSONObject;
+public final class oi3 implements b1e {
+    public final String a;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.H();
+    public oi3(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.J();
+    public static void a(b73 b73Var, zua zuaVar) {
+        String str = zuaVar.a;
+        if (str != null) {
+            b73Var.w("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+        }
+        b73Var.w("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
+        b73Var.w("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
+        b73Var.w("Accept", "application/json");
+        b73Var.w("X-CRASHLYTICS-DEVICE-MODEL", zuaVar.b);
+        String str2 = zuaVar.c;
+        if (str2 != null) {
+            b73Var.w("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
+        }
+        String str3 = zuaVar.d;
+        if (str3 != null) {
+            b73Var.w("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
+        }
+        String str4 = zuaVar.e.c().a;
+        if (str4 != null) {
+            b73Var.w("X-CRASHLYTICS-INSTALLATION-ID", str4);
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.G) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), p0c.r0);
-        } else {
-            canvas2 = canvas;
+    public static HashMap b(zua zuaVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put("build_version", zuaVar.h);
+        hashMap.put("display_version", zuaVar.g);
+        hashMap.put("source", Integer.toString(zuaVar.i));
+        String str = zuaVar.f;
+        if (!TextUtils.isEmpty(str)) {
+            hashMap.put("instance", str);
         }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, bm.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                zf4.g(e, true);
+        return hashMap;
+    }
+
+    public final JSONObject c(av5 av5Var) {
+        int i = av5Var.b;
+        vrf vrfVar = vrf.d;
+        vrfVar.w4("Settings response code was: " + i);
+        String str = this.a;
+        if (i != 200 && i != 201 && i != 202 && i != 203) {
+            String str2 = "Settings request failed; (status: " + i + ") from " + str;
+            if (vrfVar.D1(6)) {
+                Log.e("FirebaseCrashlytics", str2, null);
             }
-            canvas2.restore();
+            return null;
         }
-        if (this.E) {
-            rg0.r(this.s, bm.M(16.5f), p0c.c1);
-            rg0.r(this.s, bm.M(16.5f), p0c.g1);
-            p0c.c1.draw(canvas2);
-            p0c.g1.draw(canvas2);
+        String str3 = av5Var.c;
+        try {
+            return new JSONObject(str3);
+        } catch (Exception e) {
+            vrfVar.z4("Failed to parse settings JSON from ".concat(str), e);
+            vrfVar.z4("Settings response " + str3, null);
+            return null;
         }
-        this.f.g(canvas2);
     }
 
     @Override
-    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi3.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.G != z) {
-            invalidate();
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = bzd.g.getContentResolver();
+        Uri uri = cag.a;
+        synchronized (cag.class) {
+            cag.c(contentResolver);
+            obj = cag.k;
         }
-        this.G = z;
+        HashMap hashMap = cag.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) cag.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = cag.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (cag.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!cag.d.matcher(b).matches()) {
+                    Log.w("Gservices", y50.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                cag.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            cag.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.e = recentMeUrl;
-        requestLayout();
+    public oi3(String str, cyf cyfVar) {
+        this.a = str;
     }
 }

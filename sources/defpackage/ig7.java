@@ -1,35 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class ig7 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+public final class ig7 extends yk6 implements tf7 {
+    public static final Method X;
+    public n4a W;
 
-    public ig7(y8b y8bVar, pk7 pk7Var, long j) {
-        this.a = (byte) 18;
-        this.d = y8bVar;
-        this.b = pk7Var;
-        this.c = j;
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+        }
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void G(qf7 qf7Var, uf7 uf7Var) {
+        n4a n4aVar = this.W;
+        if (n4aVar != null) {
+            n4aVar.G(qf7Var, uf7Var);
+        }
     }
 
-    public ig7(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
+    @Override
+    public final void i(qf7 qf7Var, uf7 uf7Var) {
+        n4a n4aVar = this.W;
+        if (n4aVar != null) {
+            n4aVar.i(qf7Var, uf7Var);
+        }
     }
 
-    public ig7(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    @Override
+    public final ry3 p(Context context, boolean z) {
+        hg7 hg7Var = new hg7(context, z);
+        hg7Var.setHoverListener(this);
+        return hg7Var;
     }
 }

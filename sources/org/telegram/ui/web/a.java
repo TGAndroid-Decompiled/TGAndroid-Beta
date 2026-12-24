@@ -10,56 +10,56 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements cqc {
-    public final r5c a;
+public final class a implements kyc {
+    public final pdc a;
     public final boolean[] b;
-    public final s5c c;
-    public final dcd d;
-    public final cqc e;
+    public final qdc c;
+    public final sld d;
+    public final kyc e;
 
-    public a(r5c r5cVar, boolean[] zArr, s5c s5cVar, dcd dcdVar, cqc cqcVar) {
-        this.a = r5cVar;
+    public a(pdc pdcVar, boolean[] zArr, qdc qdcVar, sld sldVar, kyc kycVar) {
+        this.a = pdcVar;
         this.b = zArr;
-        this.c = s5cVar;
-        this.d = dcdVar;
-        this.e = cqcVar;
+        this.c = qdcVar;
+        this.d = sldVar;
+        this.e = kycVar;
     }
 
     @Override
     public final void a(Object obj) {
-        r5c r5cVar = this.a;
+        pdc pdcVar = this.a;
         boolean[] zArr = this.b;
-        s5c s5cVar = this.c;
-        dcd dcdVar = this.d;
-        cqc cqcVar = this.e;
+        qdc qdcVar = this.c;
+        sld sldVar = this.d;
+        kyc kycVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        s5c.a(r5cVar);
+        qdc.a(pdcVar);
         if (zArr[0]) {
             return;
         }
-        r5c d = s5c.d(s5cVar, "readHTML");
-        String str = dcdVar.a;
-        final mv0 mv0Var = new mv0(d, zArr, s5cVar, dcdVar, cqcVar, (byte) 9);
+        pdc d = qdc.d(qdcVar, "readHTML");
+        String str = sldVar.a;
+        final dx0 dx0Var = new dx0(d, zArr, qdcVar, sldVar, kycVar, (byte) 9);
         if (inputStream == null) {
-            mv0Var.a(null);
+            dx0Var.a(null);
             return;
         }
-        Context context = LaunchActivity.L1;
+        Context context = LaunchActivity.O1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity X = bm.X(context);
+        Activity X = cn.X(context);
         if (X == null) {
-            mv0Var.a(null);
+            dx0Var.a(null);
             return;
         }
         View rootView = X.findViewById(16908290).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            mv0Var.a(null);
+            dx0Var.a(null);
             return;
         }
-        final y19 y19Var = new y19(context, (byte) 23);
-        ((ViewGroup) rootView).addView(y19Var);
+        final p89 p89Var = new p89(context, (byte) 23);
+        ((ViewGroup) rootView).addView(p89Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements cqc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new ybd(dcdVar, inputStream));
+        webView.setWebViewClient(new nld(sldVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        y19Var.addView(webView, o6f.c(-1.0f, -1));
+        p89Var.addView(webView, mgf.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                bm.g3(new y7b(zArr2, webView, y19Var, str2, mv0Var));
+                cn.g3(new vfb(zArr2, webView, p89Var, str2, dx0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

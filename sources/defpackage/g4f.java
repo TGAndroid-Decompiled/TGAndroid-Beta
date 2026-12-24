@@ -1,18 +1,17 @@
 package defpackage;
+public final class g4f implements y68 {
+    public static final g4f a = new Object();
 
-import java.util.ArrayList;
-public abstract class g4f {
-    public static final Object a(Object obj, Object obj2) {
+    static {
+        xyb.w(ide.h(bde.class, new tbe(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return obj2;
+            z68 z68Var = (z68) obj2;
+            throw null;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        throw new ClassCastException();
     }
 }

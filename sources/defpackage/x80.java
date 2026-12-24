@@ -1,21 +1,26 @@
 package defpackage;
-public final class x80 implements m08 {
+public final class x80 implements y68 {
     public static final x80 a = new Object();
-    public static final pe4 b = pe4.c("rolloutId");
-    public static final pe4 c = pe4.c("parameterKey");
-    public static final pe4 d = pe4.c("parameterValue");
-    public static final pe4 e = pe4.c("variantId");
-    public static final pe4 f = pe4.c("templateVersion");
+    public static final jj4 b = jj4.c("baseAddress");
+    public static final jj4 c = jj4.c("size");
+    public static final jj4 d = jj4.c("name");
+    public static final jj4 e = jj4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ux9 ux9Var = (ux9) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, ((tb0) ux9Var).b);
-        tb0 tb0Var = (tb0) ux9Var;
-        n08Var.a(c, tb0Var.c);
-        n08Var.a(d, tb0Var.d);
-        n08Var.a(e, tb0Var.e);
-        n08Var.g(f, tb0Var.f);
+        byte[] bArr;
+        j43 j43Var = (j43) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.g(b, ((rb0) j43Var).a);
+        rb0 rb0Var = (rb0) j43Var;
+        z68Var.g(c, rb0Var.b);
+        z68Var.a(d, rb0Var.c);
+        String str = rb0Var.d;
+        if (str != null) {
+            bArr = str.getBytes(a53.a);
+        } else {
+            bArr = null;
+        }
+        z68Var.a(e, bArr);
     }
 }

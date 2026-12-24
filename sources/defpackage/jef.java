@@ -1,17 +1,17 @@
 package defpackage;
-public final class jef implements m08 {
-    public static final jef a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class jef {
+    public static x13 a(x13 x13Var) {
+        y13 y13Var;
+        x13 intercepted;
+        x13Var.getClass();
+        if (x13Var instanceof y13) {
+            y13Var = (y13) x13Var;
+        } else {
+            y13Var = null;
         }
-        throw new ClassCastException();
+        if (y13Var != null && (intercepted = y13Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return x13Var;
     }
 }

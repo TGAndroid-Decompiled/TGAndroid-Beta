@@ -1,8 +1,8 @@
 package defpackage;
-
-import android.view.textclassifier.TextClassifier;
-import android.widget.TextView;
 public final class hr {
-    public TextView a;
-    public TextClassifier b;
+    public final ir a;
+
+    public hr(ir irVar) {
+        this.a = irVar;
+    }
 }

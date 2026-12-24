@@ -1,98 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.util.Log;
-import java.io.File;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public class pkc extends pgf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class pkc extends j76 {
+    public boolean e;
+    public final qkc f;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            cub.c(e2);
-            return false;
-        }
+    public pkc(qkc qkcVar) {
+        this.f = qkcVar;
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
+    @Override
+    public final void a(RecyclerView recyclerView, vp9 vp9Var) {
+        super.a(recyclerView, vp9Var);
+        vp9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final int f(RecyclerView recyclerView, vp9 vp9Var) {
+        qkc qkcVar = this.f;
+        ArrayList arrayList = qkcVar.b;
+        int m = j76.m(0, 0);
+        int b = vp9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((jkc) arrayList.get(b)).c != null && hh2.y(15, qkcVar.e())) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((jkc) arrayList.get(b)).c;
+            if (qkcVar.e0.isEmpty()) {
+                View view = vp9Var.a;
+                if ((view instanceof nkc) && tL_forumTopic.id == 1) {
+                    this.e = true;
+                    ((nkc) view).setSliding(true);
+                    return j76.m(0, 4);
+                }
+            }
+            if (tL_forumTopic.pinned) {
+                return j76.m(3, 0);
+            }
+        }
+        return m;
+    }
+
+    @Override
+    public final boolean l() {
+        return !this.f.e0.isEmpty();
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, vp9 vp9Var, vp9 vp9Var2) {
+        int b;
+        qkc qkcVar = this.f;
+        ArrayList arrayList = qkcVar.b;
+        if (vp9Var.f == vp9Var2.f && (b = vp9Var2.b()) >= 0 && b < arrayList.size() && ((jkc) arrayList.get(b)).c != null && ((jkc) arrayList.get(b)).c.pinned) {
+            ikc ikcVar = qkcVar.r;
+            int b2 = vp9Var.b();
+            int b3 = vp9Var2.b();
+            qkc qkcVar2 = ikcVar.d;
+            ArrayList arrayList2 = qkcVar2.b;
+            arrayList2.add(b3, (jkc) arrayList2.remove(b2));
+            ep9 itemAnimator = qkcVar2.R.getItemAnimator();
+            fkc fkcVar = qkcVar2.M0;
+            if (itemAnimator != fkcVar) {
+                qkcVar2.R.setItemAnimator(fkcVar);
+            }
+            ikcVar.j(b2, b3);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void q(vp9 vp9Var, int i) {
+        qkc qkcVar = this.f;
+        if (i == 0) {
+            ArrayList arrayList = qkcVar.b;
+            ArrayList arrayList2 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.TL_forumTopic tL_forumTopic = ((jkc) arrayList.get(i2)).c;
+                if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
+                }
+            }
+            qkcVar.getMessagesController().m4.x(arrayList2, qkcVar.a);
             return;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+        qkcVar.R.P0(false);
+        vp9Var.a.setPressed(true);
     }
 
     @Override
-    public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        bs4[] bs4VarArr;
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (bs4 bs4Var : as4Var.a) {
-                File c2 = qgf.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (qgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
+    public final void r(vp9 vp9Var) {
+        if (vp9Var != null) {
+            nkc nkcVar = (nkc) vp9Var.a;
+            TLRPC.TL_forumTopic tL_forumTopic = nkcVar.Q;
+            qkc qkcVar = this.f;
+            if (tL_forumTopic != null) {
+                qjc qjcVar = qkcVar.getMessagesController().m4;
+                long j = qkcVar.a;
+                TLRPC.TL_forumTopic tL_forumTopic2 = nkcVar.Q;
+                qjcVar.B(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
             }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance(a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                cub.c(e2);
-                return null;
+            qkcVar.g1 = nkcVar;
+            int i = okc.r3;
+            qkcVar.R.J1(!nkcVar.Q.hidden, nkcVar);
+            qkcVar.h1(true, true);
+            TLRPC.TL_forumTopic tL_forumTopic3 = nkcVar.f5;
+            if (tL_forumTopic3 != null) {
+                nkcVar.setTopicIcon(tL_forumTopic3);
             }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            cub.c(e3);
-            return null;
         }
-    }
-
-    @Override
-    public android.graphics.Typeface b(android.content.Context r3, defpackage.es4[] r4, int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pkc.b(android.content.Context, es4[], int):android.graphics.Typeface");
     }
 }

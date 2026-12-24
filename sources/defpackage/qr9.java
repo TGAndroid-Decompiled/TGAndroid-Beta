@@ -1,94 +1,64 @@
 package defpackage;
+public final class qr9 implements yua {
+    public static final int g;
+    public static final kq9 h;
+    public final ncc a;
+    public final qr4 b;
+    public final tt c;
+    public final sr9 d;
+    public final vua e;
+    public final wx7 f;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class qr9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
-
-    public qr9(Context context, int i) {
-        Drawable e = o40.e(context, i);
-        this.d = p0c.X5;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    static {
+        int i = xy3.d;
+        g = (int) xy3.d(i8f.c(24, bz3.HOURS), bz3.SECONDS);
+        h = new kq9("com/google/firebase/sessions//");
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
-            return;
+    public qr9(ncc nccVar, qr4 qr4Var, tt ttVar, sr9 sr9Var, vua vuaVar) {
+        nccVar.getClass();
+        qr4Var.getClass();
+        ttVar.getClass();
+        sr9Var.getClass();
+        vuaVar.getClass();
+        this.a = nccVar;
+        this.b = qr4Var;
+        this.c = ttVar;
+        this.d = sr9Var;
+        this.e = vuaVar;
+        this.f = new wx7();
+    }
+
+    public static String e(String str) {
+        kq9 kq9Var = h;
+        kq9Var.getClass();
+        String replaceAll = kq9Var.a.matcher(str).replaceAll("");
+        replaceAll.getClass();
+        return replaceAll;
+    }
+
+    @Override
+    public final java.lang.Object a(defpackage.x13 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qr9.a(x13):java.lang.Object");
+    }
+
+    @Override
+    public final Boolean b() {
+        return this.e.a().a;
+    }
+
+    @Override
+    public final xy3 c() {
+        Integer num = this.e.a().c;
+        if (num != null) {
+            int i = xy3.d;
+            return new xy3(i8f.c(num.intValue(), bz3.SECONDS));
         }
-        this.g = z;
-        invalidateSelf();
+        return null;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(xr1.A(2, centerX, drawable), xr1.z(2, centerY, drawable), xr1.x(2, centerX, drawable), xr1.m(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = bm.M(9.0f) + centerX;
-            int M2 = bm.M(9.0f) + centerY;
-            int v0 = p0c.v0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = o40.e(context, 2131232788);
-                this.c = e;
-                this.e = v0;
-                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (v0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = o40.e(context, 2131232787);
-            }
-            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.f.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    public final Double d() {
+        return this.e.a().b;
     }
 }

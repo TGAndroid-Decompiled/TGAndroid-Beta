@@ -1,18 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class mi9 {
-    public void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
-        ((oi9) view.getLayoutParams()).a();
-        rect.set(0, 0, 0, 0);
+import java.io.Serializable;
+public final class mi9 implements iyc, jyc {
+    public final ri9 a;
+
+    @Override
+    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (htcVar.a == 16) {
+            Object obj = htcVar.H;
+            if (!(obj instanceof ui9) || !((ui9) obj).g) {
+                this.a.p0(htcVar, view);
+                z = true;
+            }
+        }
+        return Boolean.valueOf(z);
     }
 
-    public void f(Canvas canvas, RecyclerView recyclerView) {
-    }
-
-    public void g(Canvas canvas, RecyclerView recyclerView) {
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.n0((htc) obj, (View) obj2);
     }
 }

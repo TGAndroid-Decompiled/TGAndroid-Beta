@@ -1,32 +1,24 @@
 package defpackage;
-public final class ye4 implements Runnable {
-    public final byte a;
-    public final df4 b;
+public final class ye4 {
+    public String h;
+    public String o;
+    public z06 a = new u06(4);
+    public long b = -9223372036854775807L;
+    public long c = -1;
+    public int d = -2147483647;
+    public int e = -1;
+    public int f = -2147483647;
+    public String g = null;
+    public int i = -2147483647;
+    public tq2 j = null;
+    public int k = -1;
+    public int l = -1;
+    public int m = 0;
+    public String n = null;
+    public byte p = 0;
+    public xe4 q = null;
 
-    public ye4(df4 df4Var, byte b) {
-        this.a = b;
-        this.b = df4Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        df4 df4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = df4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                Runnable runnable2 = df4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-        }
+    public final af4 a() {
+        return new af4(this.a.g(), this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
     }
 }

@@ -1,35 +1,24 @@
 package defpackage;
+public final class ja0 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-import java.util.List;
-public final class ja0 extends d23 {
-    public final String a;
-    public final int b;
-    public final List c;
-
-    public ja0(String str, int i, List list) {
-        this.a = str;
-        this.b = i;
-        this.c = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
         }
-        if (obj instanceof d23) {
-            ja0 ja0Var = (ja0) ((d23) obj);
-            if (this.a.equals(ja0Var.a) && this.b == ja0Var.b && this.c.equals(ja0Var.c)) {
-                return true;
-            }
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (cl6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        return cl6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

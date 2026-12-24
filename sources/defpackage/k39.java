@@ -1,67 +1,124 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class k39 implements ei3 {
-    public final e a;
-    public final Context b;
-    public final d29 c;
+import android.graphics.Matrix;
+public final class k39 implements rz6 {
+    public final int a;
+    public final int b;
+    public float c = -1.0f;
+    public float d = -1.0f;
+    public float e = -1.0f;
+    public Matrix f = new Matrix();
 
-    public k39(d29 d29Var, e eVar, Context context) {
-        this.c = d29Var;
-        this.a = eVar;
-        this.b = context;
+    public k39(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void k(ii3 ii3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().Q1().J(ii3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), ii3Var.getDialogId(), new gib(this.c));
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
+    public static k39 h(int i, int i2) {
         boolean z;
-        e eVar = this.a;
-        yhb Q1 = eVar.getMessagesController().Q1();
-        ArrayList arrayList = Q1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (Q1.D(0, qi3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
+        boolean z2 = false;
+        if (i > 0) {
             z = true;
         } else {
             z = false;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = qi3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || Q1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
+        alf.c(i, "width %s must be positive", z);
+        if (i2 > 0) {
+            z2 = true;
+        }
+        alf.c(i2, "height %s must be positive", z2);
+        return new k39(i, i2);
+    }
+
+    @Override
+    public final Matrix a() {
+        return this.f;
+    }
+
+    @Override
+    public final float[] b(long j) {
+        return rl4.a(this, j);
+    }
+
+    @Override
+    public final int c() {
+        return 9729;
+    }
+
+    @Override
+    public final boolean d(int i, int i2) {
+        e(i, i2);
+        if (this.f.isIdentity() && i == Math.round(this.d) && i2 == Math.round(this.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final d6b e(int i, int i2) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        alf.e("inputWidth must be positive", z);
+        if (i2 > 0) {
+            z2 = true;
+        }
+        alf.e("inputHeight must be positive", z2);
+        Matrix matrix = new Matrix();
+        this.f = matrix;
+        float f = i;
+        this.d = f;
+        float f2 = i2;
+        this.e = f2;
+        int i3 = this.a;
+        int i4 = this.b;
+        if (i3 != -1 && i4 != -1) {
+            this.c = i3 / i4;
+        }
+        float f3 = this.c;
+        if (f3 != -1.0f) {
+            float f4 = f / f2;
+            if (f3 > f4) {
+                matrix.setScale(f4 / f3, 1.0f);
+                float f5 = this.e;
+                float f6 = this.c * f5;
+                this.d = f6;
+                f2 = f5;
+                f = f6;
+            } else {
+                matrix.setScale(1.0f, f3 / f4);
+                f = this.d;
+                f2 = f / this.c;
+                this.e = f2;
             }
         }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new gib(this.c), false);
+        if (i4 != -1) {
+            if (i3 != -1) {
+                this.d = i3;
+                this.e = i4;
+            } else {
+                float f7 = i4;
+                float f8 = (f * f7) / f2;
+                this.d = f8;
+                this.d = (float) Math.round(f8 / 1.0d);
+                this.e = f7;
+            }
+        }
+        return new d6b(Math.round(this.d), Math.round(this.e));
     }
 
     @Override
-    public final void o(ii3 ii3Var) {
+    public final t95 f(Context context, boolean z) {
+        return rl4.c(this, context, z);
     }
 
     @Override
-    public final void u(ii3 ii3Var) {
-    }
-
-    @Override
-    public final void v(ii3 ii3Var) {
+    public final long g(long j) {
+        return j;
     }
 }

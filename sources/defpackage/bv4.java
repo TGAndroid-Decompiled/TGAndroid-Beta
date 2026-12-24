@@ -1,26 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
-public final class bv4 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bv4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Activity b;
-    public final TL_fragment.TL_collectibleInfo c;
+    public final fv4 b;
 
-    public bv4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+    public bv4(fv4 fv4Var, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+        this.b = fv4Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         switch (this.a) {
             case 0:
-                s11.u(this.b, this.c.url);
+                j38.f(hwc.w0).d(new dp4(this, (byte) 11));
                 return;
             default:
-                s11.u(this.b, this.c.url);
+                j38.f(hwc.w0).d(new dp4(this, (byte) 12));
                 return;
         }
     }

@@ -1,52 +1,18 @@
 package defpackage;
-
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class v54 implements ListIterator {
-    public static final v54 a = new Object();
-
+public final class v54 extends e29 {
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void invalidate() {
+        if (cv5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (cv5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

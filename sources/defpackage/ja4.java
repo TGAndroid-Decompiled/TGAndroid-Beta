@@ -1,22 +1,63 @@
 package defpackage;
+public final class ja4 {
+    public static final ja4 H;
+    public static final ja4[] I;
+    public static final ja4 a;
+    public static final ja4 b;
+    public static final ja4 c;
+    public static final ja4 d;
+    public static final ja4 e;
+    public static final ja4 f;
+    public static final ja4 h;
+    public static final ja4 n;
+    public static final ja4 r;
+    public static final ja4 s;
+    public static final ja4 w;
+    public static final ja4 x;
+    public static final ja4 y;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ja4 extends c4 {
-    public static final Parcelable.Creator<ja4> CREATOR = new m41((byte) 17);
-    public final Bundle a;
-
-    public ja4(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    static {
+        ?? r0 = new Enum("ERROR_CORRECTION", 0);
+        a = r0;
+        ?? r1 = new Enum("CHARACTER_SET", 1);
+        b = r1;
+        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
+        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
+        Enum r7 = new Enum("MIN_SIZE", 4);
+        Enum r9 = new Enum("MAX_SIZE", 5);
+        ?? r11 = new Enum("MARGIN", 6);
+        c = r11;
+        ?? r13 = new Enum("PDF417_COMPACT", 7);
+        d = r13;
+        ?? r15 = new Enum("PDF417_COMPACTION", 8);
+        e = r15;
+        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
+        f = r2;
+        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
+        h = r4;
+        ?? r6 = new Enum("AZTEC_LAYERS", 11);
+        n = r6;
+        ?? r8 = new Enum("QR_VERSION", 12);
+        r = r8;
+        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
+        s = r10;
+        ?? r12 = new Enum("QR_COMPACT", 14);
+        w = r12;
+        ?? r14 = new Enum("GS1_FORMAT", 15);
+        x = r14;
+        ?? r02 = new Enum("FORCE_CODE_SET", 16);
+        y = r02;
+        Enum r16 = new Enum("FORCE_C40", 17);
+        ?? r22 = new Enum("CODE128_COMPACT", 18);
+        H = r22;
+        I = new ja4[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = vcf.r(parcel, 20293);
-        vcf.b(parcel, 1, this.a);
-        vcf.s(parcel, r);
+    public static ja4 valueOf(String str) {
+        return (ja4) Enum.valueOf(ja4.class, str);
+    }
+
+    public static ja4[] values() {
+        return (ja4[]) I.clone();
     }
 }

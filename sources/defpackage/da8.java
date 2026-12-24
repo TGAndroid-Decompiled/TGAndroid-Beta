@@ -1,37 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class da8 implements RequestDelegate {
-    public final byte a;
-    public final jb8 b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class da8 implements TextWatcher {
+    public final ea8 a;
 
-    public da8(jb8 jb8Var, byte b) {
-        this.a = b;
-        this.b = jb8Var;
+    public da8(ea8 ea8Var) {
+        this.a = ea8Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        jb8 jb8Var = this.b;
-        switch (b) {
-            case 0:
-                jb8Var.getClass();
-                bm.g3(new w38(jb8Var, tL_error, tLObject, (byte) 1));
-                return;
-            case 1:
-                jb8Var.getClass();
-                bm.g3(new b08(jb8Var, tL_error, (byte) 15));
-                return;
-            case 2:
-                jb8Var.getClass();
-                bm.g3(new z98(jb8Var, (byte) 5));
-                return;
-            default:
-                bm.g3(new b08(jb8Var, tLObject, (byte) 14));
-                return;
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        jl i;
+        long j;
+        if (editable == null) {
+            obj = "";
+        } else {
+            obj = editable.toString();
         }
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
+        }
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = null;
+        } else {
+            i = jl.i(obj, kl.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.A0(j);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

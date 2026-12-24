@@ -1,79 +1,90 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class w3d extends EditTextBoldCursor {
-    public int N1;
-    public final fm O1;
-    public final io P1;
-    public final k0c Q1;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class w3d extends View implements mt4 {
+    public Paint a;
+    public Paint b;
+    public jp c;
+    public boolean d;
+    public io e;
 
-    public w3d(Context context, k0c k0cVar) {
-        super(context);
-        this.Q1 = k0cVar;
-        this.N1 = 960;
-        this.O1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, a73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        ioVar.setCallback(this);
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
+        }
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
+        }
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.N1 <= 0) {
-            i = p0c.j7;
-        } else {
-            i = p0c.J5;
+    public final void b(boolean z, boolean z2) {
+        float f;
+        this.d = z;
+        if (!z2) {
+            io ioVar = this.e;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ioVar.f(true, f);
         }
-        int a = this.O1.a(p0c.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        int scrollX = getScrollX();
-        int M = bm.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
-        ioVar.draw(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String str;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar == null) {
-            return;
-        }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        ioVar.a();
-        int i4 = this.N1;
-        if (i4 <= 100) {
-            str = Integer.toString(i4);
-        } else {
-            str = "";
-        }
-        ioVar.t(str, isAttachedToWindow(), true);
         invalidate();
     }
 
     @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.b;
+        jp jpVar = this.c;
+        super.onDraw(canvas);
+        io ioVar = this.e;
+        if (this.d) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = ioVar.f(false, f);
+        float M = cn.M(12.66f) * f2;
+        float c = jpVar.c() + M;
+        RectF rectF = cn.P;
+        rectF.set(((getWidth() - c) / 2.0f) - cn.M(8.0f), cn.M(18.0f), ((getWidth() + c) / 2.0f) + cn.M(8.0f), cn.M(40.0f));
+        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.a);
+        if (f2 > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin((((float) (System.currentTimeMillis() % 2000)) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + cn.M(10.66f), rectF.centerY(), cn.M(4.0f) * f2, paint);
+        }
+        jpVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - cn.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        jpVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(45.0f), 1073741824));
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.setColor(or2.f(f, 1056964608, 268435456));
+        this.c.u(or2.f(f, -1, -16777216));
+    }
+
+    @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

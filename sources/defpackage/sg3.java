@@ -1,31 +1,11 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
-public final class sg3 implements Callable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.media.MediaCodecInfo;
+public final class sg3 extends bm2 {
+    public final p0d r;
 
-    public sg3(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                return ((tg3) obj3).a.submit(new qy2((Callable) obj2, (mnd) obj, (byte) 28));
-            default:
-                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
-        }
+    public sg3(MediaCodecInfo mediaCodecInfo, ix4 ix4Var, p0d p0dVar) {
+        super(mediaCodecInfo, ix4Var, false, (byte) 21);
+        this.r = p0dVar;
     }
 }

@@ -1,74 +1,25 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class n52 implements TextWatcher {
-    public final byte a = 0;
-    public boolean b;
-    public final TextView c;
+import org.telegram.tgnet.RequestDelegate;
+public final class n52 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public n52(m52 m52Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(m52Var.getText());
+    public n52(int i, st2 st2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = st2Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        int i = 2131754479;
-        TextView textView = this.c;
-        switch (b) {
-            case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    if (isEmpty) {
-                        i = 2131745913;
-                    }
-                    textView.setText(wi6.M0(i, null));
-                    return;
-                }
-                return;
-            default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    if (isEmpty2) {
-                        i = 2131745913;
-                    }
-                    textView.setText(wi6.M0(i, null));
-                    return;
-                }
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n52.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public n52(m52 m52Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(m52Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public n52(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

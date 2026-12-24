@@ -1,203 +1,259 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class tq2 extends LinearLayout implements h0c {
-    public final k0c a;
-    public final cd7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+import java.util.Arrays;
+public final class tq2 {
+    public static final tq2 h = new tq2(1, 2, 3, null, -1, -1);
+    public static final tq2 i = new tq2(1, 1, 2, null, -1, -1);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
+    public final int f;
+    public int g;
 
-    public tq2(k0c k0cVar, Context context, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        this.a = k0cVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        cd7 cd7Var = new cd7((byte) 1);
-        this.b = cd7Var;
-        frameLayout.setBackground(cd7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, o6f.e(24, 24, 17));
-        LinearLayout i5 = nu9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(i5, textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = j;
-        j.setGravity(17);
-        j.setMinWidth(bm.M(20.66f));
-        j.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
-        j.setTextSize(1, 16.0f);
-        if (wi6.a0) {
-            addView(j, o6f.j(13.33f, 0.0f));
-            if (z) {
-                i3 = 12;
-            } else {
-                i3 = 16;
-            }
-            addView(i5, o6f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
-            if (z) {
-                i4 = 9;
-            } else {
-                i4 = 14;
-            }
-            addView(frameLayout, o6f.t(28, 28, 21, 0, 0, i4, 0));
-        } else {
-            if (z) {
-                i = 9;
-            } else {
-                i = 14;
-            }
-            addView(frameLayout, o6f.t(28, 28, 19, i, 0, 0, 0));
-            if (z) {
-                i2 = 12;
-            } else {
-                i2 = 16;
-            }
-            addView(i5, o6f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
-            addView(j, o6f.j(0.0f, 13.33f));
-        }
-        updateColors();
-        setUnreadMode(true);
+    static {
+        String str = ayc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
     }
 
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        int i4;
-        float f;
-        if (i3 != 0) {
-            i4 = 0;
-        } else {
-            i4 = 8;
-        }
-        this.c.setVisibility(i4);
-        if (i3 == 0) {
-            f = bm.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        this.e.setTranslationX(f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
+    public tq2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = bArr;
+        this.e = i5;
+        this.f = i6;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(p0c.A6));
-        hashSet.add(Integer.valueOf(p0c.O8));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.h) {
-            f = 44.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(bm.M(f), 1073741824));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        float f;
-        Typeface typeface;
-        int i;
-        if (this.n != z) {
-            this.n = z;
-            if (z) {
-                f = 13.0f;
-            } else {
-                f = 16.0f;
+    public static String b(int i2) {
+        if (i2 != -1) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    return dg9.m(i2, "Undefined color range ");
+                }
+                return "Limited range";
             }
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            ShapeDrawable shapeDrawable = null;
-            if (z) {
-                typeface = bm.o();
-            } else {
-                typeface = null;
-            }
-            textView.setTypeface(typeface);
-            if (z) {
-                i = p0c.Q8;
-            } else {
-                i = p0c.h6;
-            }
-            k0c k0cVar = this.a;
-            r1c.X(textView, i, k0cVar);
-            if (z) {
-                shapeDrawable = p0c.Z(bm.M(10.33f), p0c.u0(p0c.O8, k0cVar));
-            }
-            textView.setBackground(shapeDrawable);
+            return "Full range";
         }
+        return "Unset color range";
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        } else {
-            i = 8;
+    public static String c(int i2) {
+        if (i2 != -1) {
+            if (i2 != 6) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        return dg9.m(i2, "Undefined color space ");
+                    }
+                    return "BT601";
+                }
+                return "BT709";
+            }
+            return "BT2020";
         }
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+        return "Unset color space";
     }
 
-    @Override
-    public final void updateColors() {
-        int i;
-        ShapeDrawable shapeDrawable;
-        boolean o;
-        int i2 = p0c.A6;
-        k0c k0cVar = this.a;
-        this.e.setTextColor(p0c.u0(i2, k0cVar));
-        if (this.n) {
-            i = p0c.Q8;
-        } else {
-            i = p0c.h6;
+    public static int d(int i2) {
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 6) {
+                    if (i2 != 7) {
+                        if (i2 != 10) {
+                            return 1;
+                        }
+                        return 4;
+                    }
+                    return 18;
+                }
+                return 16;
+            }
+            return 13;
         }
-        int u0 = p0c.u0(i, k0cVar);
-        TextView textView = this.f;
-        textView.setTextColor(u0);
-        if (this.n) {
-            shapeDrawable = p0c.Z(bm.M(10.33f), p0c.u0(p0c.O8, k0cVar));
-        } else {
-            shapeDrawable = null;
+        return 8;
+    }
+
+    public static String e(int i2) {
+        if (i2 != -1) {
+            if (i2 != 10) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            if (i2 != 6) {
+                                if (i2 != 7) {
+                                    return dg9.m(i2, "Undefined color transfer ");
+                                }
+                                return "HLG";
+                            }
+                            return "ST2084 PQ";
+                        }
+                        return "SDR SMPTE 170M";
+                    }
+                    return "sRGB";
+                }
+                return "Linear";
+            }
+            return "Gamma 2.2";
         }
-        textView.setBackground(shapeDrawable);
-        if (k0cVar != null) {
-            o = k0cVar.a();
-        } else {
-            o = p0c.I.o();
+        return "Unset color transfer";
+    }
+
+    public static boolean g(tq2 tq2Var) {
+        if (tq2Var == null) {
+            return true;
         }
-        this.b.b = o;
+        int i2 = tq2Var.a;
+        if (i2 == -1 || i2 == 1 || i2 == 2) {
+            int i3 = tq2Var.b;
+            if (i3 == -1 || i3 == 2) {
+                int i4 = tq2Var.c;
+                if ((i4 == -1 || i4 == 3) && tq2Var.d == null) {
+                    int i5 = tq2Var.f;
+                    if (i5 == -1 || i5 == 8) {
+                        int i6 = tq2Var.e;
+                        if (i6 == -1 || i6 == 8) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean h(tq2 tq2Var) {
+        if (tq2Var != null) {
+            int i2 = tq2Var.c;
+            if (i2 == 7 || i2 == 6) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static int i(int i2) {
+        if (i2 == 1) {
+            return 1;
+        }
+        if (i2 == 9) {
+            return 6;
+        }
+        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
+            return -1;
+        }
+        return 2;
+    }
+
+    public static int j(int i2) {
+        if (i2 != 1) {
+            if (i2 != 4) {
+                if (i2 != 13) {
+                    if (i2 == 16) {
+                        return 6;
+                    }
+                    if (i2 == 18) {
+                        return 7;
+                    }
+                    if (i2 != 6 && i2 != 7) {
+                        return -1;
+                    }
+                    return 3;
+                }
+                return 2;
+            }
+            return 10;
+        }
+        return 3;
+    }
+
+    public final sq2 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.e = this.d;
+        obj.d = this.e;
+        obj.f = this.f;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && tq2.class == obj.getClass()) {
+            tq2 tq2Var = (tq2) obj;
+            if (this.a == tq2Var.a && this.b == tq2Var.b && this.c == tq2Var.c && Arrays.equals(this.d, tq2Var.d) && this.e == tq2Var.e && this.f == tq2Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        if (this.a != -1 && this.b != -1 && this.c != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i2 = this.g;
+        if (i2 == 0) {
+            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
+            this.g = hashCode;
+            return hashCode;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        boolean z;
+        String str;
+        StringBuilder sb = new StringBuilder("ColorInfo(");
+        sb.append(c(this.a));
+        sb.append(", ");
+        sb.append(b(this.b));
+        sb.append(", ");
+        sb.append(e(this.c));
+        sb.append(", ");
+        if (this.d != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        sb.append(z);
+        sb.append(", ");
+        String str2 = "NA";
+        int i2 = this.e;
+        if (i2 == -1) {
+            str = "NA";
+        } else {
+            str = ds1.o(i2, "bit Luma");
+        }
+        sb.append(str);
+        sb.append(", ");
+        int i3 = this.f;
+        if (i3 != -1) {
+            str2 = ds1.o(i3, "bit Chroma");
+        }
+        return y50.k(sb, str2, ")");
     }
 }

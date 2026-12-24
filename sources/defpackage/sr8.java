@@ -1,41 +1,17 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class sr8 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final ImageReceiver b;
-
-    public sr8(ImageReceiver imageReceiver, byte b) {
-        this.a = b;
-        this.b = imageReceiver;
+import android.util.FloatProperty;
+public final class sr8 extends FloatProperty {
+    public sr8() {
+        super("progress");
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.H();
-                return;
-            default:
-                imageReceiver.H();
-                return;
-        }
+    public final Object get(Object obj) {
+        return Float.valueOf(((iu8) obj).a);
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.J();
-                return;
-            default:
-                imageReceiver.J();
-                return;
-        }
+    public final void setValue(Object obj, float f) {
+        ((iu8) obj).b(f);
     }
 }

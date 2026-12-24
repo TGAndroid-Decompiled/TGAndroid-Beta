@@ -1,8 +1,8 @@
 package defpackage;
-public final class ct9 {
-    public final ht9 a;
+public interface ct9 {
+    void e();
 
-    public ct9(ht9 ht9Var) {
-        this.a = ht9Var;
-    }
+    void f();
+
+    void l();
 }

@@ -1,44 +1,49 @@
 package defpackage;
+public final class b2d {
+    public float a;
+    public float b;
+    public long c;
+    public long d;
+    public short e;
+    public m93 f;
 
-import android.animation.ValueAnimator;
-public final class b2d implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final d2d b;
-
-    public b2d(d2d d2dVar, byte b) {
-        this.a = b;
-        this.b = d2dVar;
+    public final boolean a(long j) {
+        long j2 = this.e;
+        if (j2 > 0 && j - this.c < this.d + j2) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        d2d d2dVar = this.b;
-        switch (b) {
-            case 0:
-                d2dVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d2dVar.k.invalidate();
-                if (d2dVar.n > 1.0f && d2dVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(bm.M(12.0f), 0);
-                    d2dVar.r = ofInt;
-                    ofInt.addUpdateListener(new b2d(d2dVar, (byte) 2));
-                    d2dVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    d2dVar.r.start();
-                    return;
-                }
-                return;
-            case 1:
-                d2dVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                d2dVar.k.invalidate();
-                return;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (d2dVar.i <= d2dVar.o / 2) {
-                    intValue = -intValue;
-                }
-                d2dVar.p = intValue;
-                d2dVar.k.invalidate();
-                return;
+    public final void b(float f) {
+        this.b = f;
+        this.a = f;
+        this.e = (short) 0;
+    }
+
+    public final void c(long j, float f, long j2, long j3, m93 m93Var) {
+        this.a = d(j);
+        this.b = f;
+        this.c = j;
+        this.d = j2;
+        this.e = (int) j3;
+        this.f = m93Var;
+    }
+
+    public final float d(long j) {
+        long j2 = this.e;
+        if (j2 <= 0) {
+            return this.b;
         }
+        long j3 = (j - this.c) - this.d;
+        if (j3 <= 0) {
+            return this.a;
+        }
+        if (j3 >= j2) {
+            this.e = (short) 0;
+            return this.b;
+        }
+        float f = this.a;
+        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
     }
 }

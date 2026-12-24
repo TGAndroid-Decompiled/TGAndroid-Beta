@@ -1,65 +1,70 @@
 package defpackage;
 
-import android.util.Range;
-public final class nsc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nsc implements RequestDelegate {
+    public final byte a;
+    public final usc b;
 
-    public nsc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public nsc(usc uscVar, byte b) {
+        this.a = b;
+        this.b = uscVar;
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final usc uscVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        usc uscVar2 = uscVar;
+                        switch (b2) {
+                            case 0:
+                                uscVar2.q0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                uscVar2.r0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                cn.g3(new psc(uscVar, tL_error, (byte) 1));
+                return;
+            case 2:
+                cn.g3(new psc(uscVar, tL_error, (byte) 0));
+                return;
+            case 3:
+                cn.g3(new psc(uscVar, tL_error, (byte) 3));
+                return;
+            default:
+                uscVar.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        usc uscVar2 = uscVar;
+                        switch (b2) {
+                            case 0:
+                                uscVar2.q0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                uscVar2.r0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        vaf.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
-        }
-        vaf.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
-        }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vaf.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
     }
 }

@@ -1,15 +1,14 @@
 package defpackage;
-public final class ixc implements Runnable {
-    public final pzb a;
 
-    public ixc(pzb pzbVar) {
-        this.a = pzbVar;
-    }
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+public final class ixc {
+    public final WeakReference a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public fxc d;
 
-    @Override
-    public final void run() {
-        synchronized (this.a.c) {
-            this.a.d = null;
-        }
+    public ixc(i01 i01Var) {
+        this.a = new WeakReference(i01Var);
     }
 }

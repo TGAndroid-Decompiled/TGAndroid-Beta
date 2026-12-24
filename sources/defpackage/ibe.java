@@ -1,17 +1,36 @@
 package defpackage;
-public final class ibe implements m08 {
-    public static final ibe a = new Object();
 
-    static {
-        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ibe extends c4 {
+    public static final Parcelable.Creator<ibe> CREATOR = new z8e((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public ibe(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        umf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        umf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        umf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        umf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        umf.s(parcel, r);
     }
 }

@@ -1,18 +1,38 @@
 package defpackage;
-public enum wbf implements e3e {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    wbf(int i) {
-        this.a = i;
-    }
+public final class wbf implements y68 {
+    public static final wbf a = new Object();
+    public static final jj4 b = new jj4("appId", y50.o(ide.h(bde.class, new tbe(1))));
+    public static final jj4 c = new jj4("appVersion", y50.o(ide.h(bde.class, new tbe(2))));
+    public static final jj4 d = new jj4("firebaseProjectId", y50.o(ide.h(bde.class, new tbe(3))));
+    public static final jj4 e = new jj4("mlSdkVersion", y50.o(ide.h(bde.class, new tbe(4))));
+    public static final jj4 f = new jj4("tfliteSchemaVersion", y50.o(ide.h(bde.class, new tbe(5))));
+    public static final jj4 g = new jj4("gcmSenderId", y50.o(ide.h(bde.class, new tbe(6))));
+    public static final jj4 h = new jj4("apiKey", y50.o(ide.h(bde.class, new tbe(7))));
+    public static final jj4 i = new jj4("languages", y50.o(ide.h(bde.class, new tbe(8))));
+    public static final jj4 j = new jj4("mlSdkInstanceId", y50.o(ide.h(bde.class, new tbe(9))));
+    public static final jj4 k = new jj4("isClearcutClient", y50.o(ide.h(bde.class, new tbe(10))));
+    public static final jj4 l = new jj4("isStandaloneMlkit", y50.o(ide.h(bde.class, new tbe(11))));
+    public static final jj4 m = new jj4("isJsonLogging", y50.o(ide.h(bde.class, new tbe(12))));
+    public static final jj4 n = new jj4("buildLevel", y50.o(ide.h(bde.class, new tbe(13))));
+    public static final jj4 o = new jj4("optionalModuleVersion", y50.o(ide.h(bde.class, new tbe(14))));
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        rtf rtfVar = (rtf) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, rtfVar.a);
+        z68Var.a(c, rtfVar.b);
+        z68Var.a(d, null);
+        z68Var.a(e, rtfVar.c);
+        z68Var.a(f, rtfVar.d);
+        z68Var.a(g, null);
+        z68Var.a(h, null);
+        z68Var.a(i, rtfVar.e);
+        z68Var.a(j, rtfVar.f);
+        z68Var.a(k, rtfVar.g);
+        z68Var.a(l, rtfVar.h);
+        z68Var.a(m, rtfVar.i);
+        z68Var.a(n, rtfVar.j);
+        z68Var.a(o, rtfVar.k);
     }
 }

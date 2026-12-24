@@ -1,40 +1,22 @@
 package defpackage;
-public final class wd4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
+public final class wd4 implements kd7 {
+    public final Object a;
+    public final mz6 b;
+    public wcc c;
 
-    public wd4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
+    public wd4(Object obj, mz6 mz6Var) {
+        this.a = obj;
+        this.b = mz6Var;
+        this.c = mz6Var.o;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                be4.k.d(i, iArr[0], 0, false);
-                return;
-            case 1:
-                bm.g3(new wd4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    be4.a(be4.k.d(i, i2, 0, false));
-                    return;
-                }
-                return;
-        }
+    public final Object a() {
+        return this.a;
     }
 
-    public wd4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+    @Override
+    public final wcc b() {
+        return this.c;
     }
 }

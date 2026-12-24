@@ -1,25 +1,4 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class e1d extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(h1d.P3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                return;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(t1d.b2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                return;
-        }
-    }
+public interface e1d {
+    public static final zq9 a = b16.u(new Object());
 }

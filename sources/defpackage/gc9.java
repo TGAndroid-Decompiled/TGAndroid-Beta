@@ -1,29 +1,20 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class gc9 implements Interpolator {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final Interpolator d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+public final class gc9 {
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public gc9(boolean z, float f, float f2, Interpolator interpolator) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = interpolator;
-    }
-
-    @Override
-    public final float getInterpolation(float f) {
-        boolean z = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        Interpolator interpolator = this.d;
-        float f4 = (f - f2) / (f3 - f2);
-        if (z) {
-            return 1.0f - interpolator.getInterpolation(1.0f - u7f.a(f4, 0.0f, 1.0f));
+    public final void a() {
+        this.c = true;
+        if (!this.e) {
+            this.d = true;
+            this.b.recycle();
         }
-        return interpolator.getInterpolation(u7f.a(f4, 0.0f, 1.0f));
     }
 }

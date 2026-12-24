@@ -1,17 +1,37 @@
 package defpackage;
-public final class vse implements m08 {
-    public static final vse a = new Object();
+
+import java.io.PrintStream;
+public abstract class vse {
+    public static final cvf a;
 
     static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+        cvf pseVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            if (num != null && num.intValue() >= 19) {
+                pseVar = new pse((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                pseVar = new lte();
+            } else {
+                pseVar = new pse((byte) 0);
+            }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = pse.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            pseVar = new pse((byte) 0);
         }
-        throw new ClassCastException();
+        a = pseVar;
     }
 }

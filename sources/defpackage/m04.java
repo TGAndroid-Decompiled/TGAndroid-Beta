@@ -1,17 +1,59 @@
 package defpackage;
 
-import android.text.Editable;
-public final class m04 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile m04 b;
-    public static Class c;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class m04 extends ShapeDrawable {
+    public final byte a = 1;
+    public final EditTextBoldCursor b;
+
+    public m04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
+        super(rectShape);
+        this.b = editTextBoldCursor;
+    }
 
     @Override
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        if (cls != null) {
-            return new a0b(cls, charSequence);
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                super.draw(canvas);
+                editTextBoldCursor.K0 = true;
+                return;
+            default:
+                if (editTextBoldCursor.h1) {
+                    editTextBoldCursor.K0 = true;
+                    return;
+                } else {
+                    super.draw(canvas);
+                    return;
+                }
         }
-        return super.newEditable(charSequence);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return cn.M(this.b.m0 + 20);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return cn.M(this.b.I0);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    public m04(EditTextBoldCursor editTextBoldCursor) {
+        this.b = editTextBoldCursor;
     }
 }

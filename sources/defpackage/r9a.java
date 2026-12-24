@@ -1,10 +1,10 @@
 package defpackage;
-public final class r9a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
+
+import android.view.Surface;
+public interface r9a {
+    void a(int i, int i2);
+
+    boolean b();
+
+    Surface getSurface();
 }

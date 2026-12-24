@@ -1,17 +1,28 @@
 package defpackage;
-public final class fre implements m08 {
-    public static final fre a = new Object();
 
-    static {
-        m0c.y(m0c.n(lqd.class, new ipd(1)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class fre implements IInterface {
+    public final IBinder a;
+
+    public fre(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

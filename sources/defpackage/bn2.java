@@ -1,72 +1,54 @@
 package defpackage;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public abstract class bn2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class bn2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
+    public bn2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            dg6 dg6Var = (dg6) entry.getValue();
+            List list = (List) this.a.get(dg6Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(dg6Var, list);
+            }
+            list.add((cn2) entry.getKey());
         }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = spc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
     }
 
-    public static Pair b(is4 is4Var) {
-        boolean z;
-        an2 d2 = d(is4Var);
-        if (d2 != null && (z = d2.c)) {
-            vaf.p(z);
-            Integer valueOf = Integer.valueOf(d2.a);
-            vaf.p(z);
-            return new Pair(valueOf, Integer.valueOf(d2.b));
-        }
-        return null;
-    }
-
-    public static defpackage.an2 c(java.lang.String r12, java.lang.String[] r13, defpackage.lo2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn2.c(java.lang.String, java.lang.String[], lo2):an2");
-    }
-
-    public static defpackage.an2 d(defpackage.is4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn2.d(is4):an2");
-    }
-
-    public static boolean e(is4 is4Var) {
-        if (Objects.equals(is4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : is4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
+    public static void a(List list, ng6 ng6Var, dg6 dg6Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                cn2 cn2Var = (cn2) list.get(size);
+                Method method = cn2Var.b;
+                try {
+                    byte b = cn2Var.a;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b == 2) {
+                                method.invoke(obj, ng6Var, dg6Var);
+                            }
+                        } else {
+                            method.invoke(obj, ng6Var);
                         }
+                    } else {
+                        method.invoke(obj, null);
                     }
-                    return true;
+                } catch (IllegalAccessException e) {
+                    w5c.m(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    w5c.i("Failed to call observer method", e2.getCause());
+                    return;
                 }
             }
         }
-        return false;
     }
 }

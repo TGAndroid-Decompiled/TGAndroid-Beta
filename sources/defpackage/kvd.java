@@ -1,3 +1,3 @@
 package defpackage;
-public final class kvd extends Exception {
+public final class kvd extends yrd {
 }

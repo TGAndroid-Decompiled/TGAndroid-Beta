@@ -1,32 +1,74 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
-public final class j6b extends AnimatorListenerAdapter {
-    public final k6b a;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+public abstract class j6b extends i6b {
+    public Activity a0;
+    public final Rect b0;
+    public int c0;
+    public boolean d0;
 
-    public j6b(k6b k6bVar) {
-        this.a = k6bVar;
+    public j6b(Context context, Activity activity) {
+        super(context, null);
+        this.b0 = new Rect();
+        setActivity(activity);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        k6b k6bVar = this.a;
-        jha jhaVar = k6bVar.q0;
-        k6bVar.A0 = k6bVar.z0;
-        k6bVar.d(k6bVar.c0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = k6bVar.e;
-        int i = 2 - k6bVar.z0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) k6bVar.e0.f;
-        fbb.f1(k6bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - k6bVar.z0].document, 160);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) k6bVar.f0.f;
-        if (stargiftattributepattern != null) {
-            qm l = qm.l(znc.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.t();
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.b0;
+        getWindowVisibleDisplayFrame(rect);
+        int i = 0;
+        if (this.d0) {
+            int height = rootView.getHeight();
+            if (rect.top != 0) {
+                i = cn.m;
+            }
+            return ((height - i) - cn.s1(rootView)) - (rect.bottom - rect.top);
         }
-        bm.r(jhaVar);
-        bm.h3(jhaVar, 2500L);
+        int height2 = (this.a0.getWindow().getDecorView().getHeight() - cn.s1(rootView)) - rootView.getBottom();
+        if (height2 <= Math.max(cn.M(10.0f), cn.m)) {
+            return 0;
+        }
+        return height2;
+    }
+
+    @Override
+    public void K() {
+        boolean z;
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.c0 = J();
+        Point point = cn.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new ad8((byte) 13, this, z));
+    }
+
+    @Override
+    public int getKeyboardHeight() {
+        return this.c0;
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setActivity(Activity activity) {
+        this.a0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.d0 = z;
     }
 }

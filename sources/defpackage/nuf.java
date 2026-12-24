@@ -1,35 +1,27 @@
 package defpackage;
-public final class nuf extends xxf {
-    private static final nuf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+public abstract class nuf {
+    public static krf a;
 
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(nuf.class, xxfVar);
+    public static synchronized ttf a(xsf xsfVar) {
+        ttf ttfVar;
+        synchronized (nuf.class) {
+            krf krfVar = a;
+            if (krfVar == null) {
+                krfVar = new krf((byte) 1);
+                a = krfVar;
+            }
+            ttfVar = (ttf) krfVar.c(xsfVar);
+        }
+        return ttfVar;
     }
 
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", rof.E, "zzf", "zzg"});
+    public static boolean b(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        return (byte) 1;
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

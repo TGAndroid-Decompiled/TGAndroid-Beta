@@ -1,49 +1,50 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class tl extends CharacterStyle {
-    public final byte a;
-    public final Object b;
+import android.os.Build;
+import java.util.ArrayList;
+public final class tl {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final r59 d;
+    public final ArrayList e;
 
-    public tl(rc9 rc9Var) {
-        this.a = (byte) 1;
-        this.b = rc9Var;
+    public tl(String str, String str2, String str3, r59 r59Var, ArrayList arrayList) {
+        String str4 = Build.MANUFACTURER;
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = r59Var;
+        this.e = arrayList;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                textPaint.setTypeface(bm.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(p0c.u0(p0c.h6, (k0c) obj));
-                textPaint.setAlpha(alpha);
-                return;
-            case 1:
-                textPaint.setColor(p0c.s(p0c.p1(0.55f, textPaint.getColor()), p0c.p1(0.4f, ((rc9) obj).J)));
-                return;
-            case 2:
-                textPaint.setColor(p0c.s(p0c.p1(0.55f, textPaint.getColor()), p0c.p1(0.4f, p0c.u0(p0c.xi, ((dx9) obj).a))));
-                return;
-            case 3:
-                textPaint.setColor(((x2d) obj).t0);
-                return;
-            default:
-                float[] fArr = ((f5d) obj).c0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = fp2.f(fArr[8], m6d.q(-9577217, 0, fArr), m6d.q(-9577217, 3, fArr));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof tl) {
+                tl tlVar = (tl) obj;
+                if (this.a.equals(tlVar.a) && q46.a(this.b, tlVar.b) && q46.a(this.c, tlVar.c)) {
+                    String str = Build.MANUFACTURER;
+                    if (!q46.a(str, str) || !this.d.equals(tlVar.d) || !this.e.equals(tlVar.e)) {
+                        return false;
+                    }
+                    return true;
                 }
-                textPaint.setColor(i);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public tl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final int hashCode() {
+        int k = ax2.k(ax2.k(ax2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
+        return this.e.hashCode() + ((this.d.hashCode() + k) * 31);
+    }
+
+    public final String toString() {
+        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

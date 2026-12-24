@@ -1,48 +1,41 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-public final class vv2 implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+public final class vv2 extends sv2 {
+    public final ova d;
+    public final ova e;
 
-    public vv2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public vv2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new ova(tileMode);
+        this.e = new ova(tileMode);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 4:
-                bm.r(runnable);
-                bm.g3(runnable);
-                return;
-            case 5:
-                bm.r(runnable);
-                bm.g3(runnable);
-                return;
-            default:
-                bm.r(runnable);
-                bm.g3(runnable);
-                return;
+    public final void u0(Canvas canvas, fjd fjdVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(fjdVar.k, fjdVar);
+        Bitmap bitmap = fjdVar.h;
+        ova ovaVar = this.d;
+        boolean c = r | ovaVar.c(bitmap);
+        Bitmap d = fjdVar.d();
+        ova ovaVar2 = this.e;
+        boolean c2 = c | ovaVar2.c(d);
+        BitmapShader bitmapShader = ovaVar.d;
+        Matrix matrix = fjdVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        ovaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ovaVar.d, new ComposeShader(ovaVar2.d, ((ova) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
+        c(canvas, fjdVar);
     }
 }

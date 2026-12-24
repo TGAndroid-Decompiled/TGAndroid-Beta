@@ -1,81 +1,120 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class of2 implements vd, bk7, ym7 {
-    public final byte a;
-    public final xf2 b;
+import android.graphics.Path;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class of2 {
+    public final eg2 a;
+    private Path b = new Path();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public String e;
 
-    public of2(xf2 xf2Var, byte b) {
-        this.a = b;
-        this.b = xf2Var;
+    public of2(eg2 eg2Var) {
+        this.a = eg2Var;
     }
 
-    @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 2:
-                xf2Var.r0(false);
-                return true;
-            case 3:
-                xf2Var.r0(false);
-                return true;
-            default:
-                return xf2Var.n0(tL_error);
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.m0(j);
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        TLRPC.TL_chatAdminRights e0;
-        byte b = this.a;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 0:
-                xf2Var.p0(true);
-                return;
-            case 1:
-                xf2 xf2Var2 = this.b;
-                xf2Var2.r0(true);
-                qf2 qf2Var = new qf2(xf2Var2, (byte) 0);
-                if (!xf2Var2.L && !xf2Var2.M) {
-                    xf2Var2.getMessagesController().k(xf2Var2.x.id, xf2Var2.w, xf2Var2.Z0, xf2Var2, true, qf2Var, new of2(xf2Var2, (byte) 3));
-                    return;
-                }
-                pk7 messagesController = xf2Var2.getMessagesController();
-                long j = xf2Var2.x.id;
-                TLRPC.User user = xf2Var2.w;
-                if (xf2Var2.L) {
-                    e0 = xf2Var2.N;
+    public final boolean a(MotionEvent motionEvent) {
+        int i;
+        float f;
+        int M;
+        eg2 eg2Var = this.a;
+        ArrayList arrayList = eg2Var.O5;
+        if (!arrayList.isEmpty()) {
+            int x = (int) motionEvent.getX();
+            int S1 = (int) eg2Var.S1(motionEvent);
+            if (motionEvent.getAction() == 0) {
+                int widthForButtons = eg2Var.getWidthForButtons();
+                if (eg2Var.W5.a4()) {
+                    M = (eg2Var.getMeasuredWidth() - widthForButtons) - cn.M(10.0f);
+                } else if (eg2Var.B2()) {
+                    M = eg2Var.getCompactLeft();
                 } else {
-                    e0 = xf2.e0(false);
+                    int i2 = eg2Var.V6;
+                    if (eg2Var.I6) {
+                        f = 1.0f;
+                    } else {
+                        f = 7.0f;
+                    }
+                    M = i2 + cn.M(f);
                 }
-                messagesController.g5(j, user, e0, xf2Var2.T, false, xf2Var2, xf2Var2.a1, xf2Var2.L, xf2Var2.Z0, qf2Var, new of2(xf2Var2, (byte) 2));
-                return;
-            case 2:
-            case 3:
-            default:
-                xf2Var.getClass();
-                xf2Var.presentFragment(new lkc(6, null));
-                return;
-            case 4:
-                xf2Var.finishFragment();
-                return;
-            case 5:
-                xf2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                g92 g92Var = new g92(xf2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.Z = (byte) 0;
-                twoStepVerificationActivity.b0 = g92Var;
-                xf2Var.presentFragment(twoStepVerificationActivity);
-                return;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    vr0 vr0Var = (vr0) arrayList.get(i3);
+                    int M2 = (vr0Var.d + eg2Var.m7) - cn.M(2.0f);
+                    float f2 = x;
+                    float f3 = widthForButtons;
+                    float f4 = (vr0Var.c * f3) + M;
+                    if (f2 >= f4 && f2 <= (vr0Var.e * f3) + f4 && S1 >= M2 && S1 <= vr0Var.f + M2) {
+                        eg2Var.T5 = i3;
+                        eg2Var.y2();
+                        if (vr0Var.s == null) {
+                            l4a W = l8c.W(l8c.u0(l8c.Yc, eg2Var.pc), 6, 6);
+                            vr0Var.s = W;
+                            W.setCallback(eg2Var);
+                            l4a l4aVar = vr0Var.s;
+                            int i4 = ((int) (vr0Var.c * f3)) + M;
+                            l4aVar.setBounds(i4, M2, ((int) (vr0Var.e * f3)) + i4, vr0Var.f + M2);
+                        }
+                        vr0Var.s.setHotspot(f2, S1);
+                        vr0Var.s.setState(eg2Var.Q2);
+                        vr0Var.c(!vr0Var.m);
+                        eg2Var.postDelayed(new cf(this, eg2Var.T5, (byte) 28), ViewConfiguration.getLongPressTimeout() - 1);
+                        return true;
+                    }
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (eg2Var.T5 != -1) {
+                    eg2Var.playSoundEffect(0);
+                    vr0 vr0Var2 = (vr0) arrayList.get(eg2Var.T5);
+                    l4a l4aVar2 = vr0Var2.s;
+                    if (l4aVar2 != null) {
+                        l4aVar2.setState(StateSet.NOTHING);
+                    }
+                    vr0Var2.c(false);
+                    if (eg2Var.W5.r1) {
+                        Toast.makeText(eg2Var.getContext(), xo6.M0(2131748166, null), 1).show();
+                    } else {
+                        xf2 xf2Var = eg2Var.rb;
+                        if (xf2Var != null && !vr0Var2.m) {
+                            ht0 ht0Var = vr0Var2.j;
+                            if (ht0Var != null) {
+                                xf2Var.u1(eg2Var, ht0Var);
+                            } else {
+                                TL_keyboard.KeyboardInlineButton keyboardInlineButton = vr0Var2.i;
+                                if (keyboardInlineButton != null) {
+                                    xf2Var.I0(eg2Var, keyboardInlineButton);
+                                }
+                            }
+                        }
+                    }
+                    eg2Var.T5 = -1;
+                    eg2Var.y2();
+                    return false;
+                }
+            } else if (motionEvent.getAction() == 3 && (i = eg2Var.T5) != -1) {
+                vr0 vr0Var3 = (vr0) arrayList.get(i);
+                l4a l4aVar3 = vr0Var3.s;
+                if (l4aVar3 != null) {
+                    l4aVar3.setState(StateSet.NOTHING);
+                }
+                vr0Var3.c(false);
+                eg2Var.T5 = -1;
+                eg2Var.y2();
+            }
         }
+        return false;
+    }
+
+    public final void b(android.graphics.Canvas r24, java.util.ArrayList r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
+    }
+
+    public final void c(defpackage.fi7 r32, defpackage.re r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.of2.c(fi7, re, int, boolean):void");
     }
 }

@@ -1,9 +1,10 @@
 package defpackage;
-public final class pl4 extends acb {
-    public final Throwable b;
+public final class pl4 {
+    public final String a;
+    public final String b;
 
-    public pl4(Throwable th) {
-        super(Integer.MAX_VALUE);
-        this.b = th;
+    public pl4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

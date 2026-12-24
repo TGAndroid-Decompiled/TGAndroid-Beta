@@ -1,6 +1,11 @@
 package defpackage;
+public final class z26 {
+    public final sv2 a;
+    public qi3 b;
+    public n61 c;
+    public boolean d;
 
-import org.telegram.tgnet.TLRPC;
-public interface z26 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+    public z26(sv2 sv2Var) {
+        this.a = sv2Var;
+    }
 }

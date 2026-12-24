@@ -1,20 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class nb6 extends LimitPreviewView {
-    public final ob6 q0;
+public final class nb6 extends d44 {
+    public final zb6 C1;
 
-    public nb6(ob6 ob6Var, Context context, int i, int i2, int i3, float f, k0c k0cVar) {
-        super(context, i, i2, i3, f, k0cVar);
-        this.q0 = ob6Var;
+    public nb6(zb6 zb6Var, Context context, za6 za6Var) {
+        super(za6Var, context, false, false);
+        this.C1 = zb6Var;
     }
 
     @Override
-    public final void invalidate() {
-        if (this.q0.e.W1) {
-            return;
+    public final boolean A0(Integer num) {
+        if (num.intValue() == 6) {
+            kf1 kf1Var = this.C1.E1;
+            if (kf1Var != null && kf1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
-        super.invalidate();
     }
 }

@@ -1,42 +1,47 @@
 package defpackage;
-public final class in1 implements Runnable {
+public final class in1 extends hn1 {
     public final byte a;
-    public final g5a b;
+    public final char b;
 
-    public in1(g5a g5aVar, byte b) {
+    public in1(char c, byte b) {
         this.a = b;
-        this.b = g5aVar;
+        this.b = c;
     }
 
     @Override
-    public final void run() {
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                    return true;
+                }
+                return false;
+            default:
+                if (c != this.b) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final ln1 c() {
+        switch (this.a) {
+            case 0:
+                return new in1(this.b, (byte) 1);
+            default:
+                return new in1(this.b, (byte) 0);
+        }
+    }
+
+    public final String toString() {
         byte b = this.a;
-        g5a g5aVar = this.b;
+        char c = this.b;
         switch (b) {
             case 0:
-                if (!g5aVar.N) {
-                    g5aVar.N = true;
-                    g5aVar.a(new in1(g5aVar, (byte) 2), false);
-                    g5aVar.s.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                g5aVar.dismiss();
-                return;
-            case 2:
-                g5aVar.getClass();
-                bm.g3(new in1(g5aVar, (byte) 4));
-                return;
-            case 3:
-                bm.g3(new in1(g5aVar, (byte) 5));
-                return;
-            case 4:
-                g5aVar.c();
-                return;
+                return "CharMatcher.is('" + ln1.d(c) + "')";
             default:
-                g5aVar.b();
-                return;
+                return "CharMatcher.isNot('" + ln1.d(c) + "')";
         }
     }
 }

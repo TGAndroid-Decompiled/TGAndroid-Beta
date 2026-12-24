@@ -1,161 +1,167 @@
 package defpackage;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.Components.FragmentContextView;
-public final class w02 extends jn {
-    public qm0 s;
-    private final Path w;
-    public final RectF x;
-    public FragmentContextView y;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class w02 extends z12 {
+    public boolean k2;
+    public float l2;
+    public float m2;
+    public boolean n2;
+    public final ChatActivityEnterView o2;
 
-    public w02(Context context) {
-        super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        setOrientation(1);
-        qm0 qm0Var = this.s;
-        if (qm0Var != null) {
-            qm0Var.updateColors();
-        }
-        p0c.v0(null, p0c.X5, false);
-        invalidate();
+    public w02(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
+        super(chatActivityEnterView, context, h8cVar);
+        this.o2 = chatActivityEnterView;
+        this.k2 = true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ChatActivityEnterView chatActivityEnterView = this.o2;
+        yx1 yx1Var = chatActivityEnterView.H3;
+        View view = chatActivityEnterView.v6;
+        if (view != null) {
+            setWindowView(view);
+        } else if (yx1Var != null && yx1Var.getParentLayout() != null && ((ActionBarLayout) yx1Var.getParentLayout()).b) {
+            setWindowView(yx1Var.getParentLayout().getWindow().getDecorView());
+        } else {
+            setWindowView(chatActivityEnterView.G3.getWindow().getDecorView());
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w02.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         boolean z;
-        FragmentContextView fragmentContextView;
-        int currentStyle;
-        FragmentContextView fragmentContextView2;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a == 0.0f) {
-            return;
-        }
-        qm0 qm0Var = this.s;
-        if (qm0Var != null) {
-            qm0Var.draw(canvas2);
-        }
-        FragmentContextView fragmentContextView3 = this.y;
-        ge6 ge6Var = this.c;
-        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
-            int entriesCount = getEntriesCount();
+        super.onMeasure(i, i2);
+        ChatActivityEnterView chatActivityEnterView = this.o2;
+        if (chatActivityEnterView.a0 != chatActivityEnterView.I0.getLineCount()) {
             boolean z2 = false;
-            for (int i = 0; i < entriesCount; i++) {
-                de6 i2 = ge6Var.i(i);
-                float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((in) i2.a).a;
-                float c = i2.c();
-                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
-                    nc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int M = bm.M(1.0f) + ((int) capsuleBlobDrawable.d());
-                    int i3 = -M;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, bm.M(36.0f) + (M << 1) + i3);
-                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                    canvas2.save();
-                    canvas2.translate(0.0f, paddingTop);
-                    capsuleBlobDrawable.draw(canvas2);
-                    canvas2.restore();
-                    z2 = true;
+            if (chatActivityEnterView.I0.getLineCount() > 2 && chatActivityEnterView.I0.getText() != null && !TextUtils.isEmpty(chatActivityEnterView.I0.getText().toString().trim())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            chatActivityEnterView.j2(z);
+            if (chatActivityEnterView.I0.getLineCount() > 2 && chatActivityEnterView.I0.getText() != null && !TextUtils.isEmpty(chatActivityEnterView.I0.getText().toString().trim())) {
+                z2 = true;
+            }
+            chatActivityEnterView.q2(z2);
+        }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        if (i == 16908322) {
+            float f = ChatActivityEnterView.s9;
+            ChatActivityEnterView chatActivityEnterView = this.o2;
+            if (chatActivityEnterView.I0 != null) {
+                try {
+                    ClipboardManager clipboardManager = (ClipboardManager) chatActivityEnterView.getContext().getSystemService("clipboard");
+                    if (clipboardManager == null) {
+                        primaryClip = null;
+                    } else {
+                        primaryClip = clipboardManager.getPrimaryClip();
+                    }
+                    if (primaryClip != null && primaryClip.getItemCount() >= 1 && primaryClip.getDescription() != null && primaryClip.getDescription().hasMimeType("text/html")) {
+                        String htmlText = primaryClip.getItemAt(0).getHtmlText();
+                        if (!TextUtils.isEmpty(htmlText)) {
+                            HashMap hashMap = new HashMap();
+                            ArrayList z = i0a.z(htmlText, hashMap);
+                            if (!z.isEmpty()) {
+                                if (g1a.d(z, hashMap)) {
+                                    pq7.v1(chatActivityEnterView.U);
+                                    boolean z2 = g41.a;
+                                    int max = Math.max(0, chatActivityEnterView.I0.getSelectionStart());
+                                    int min = Math.min(chatActivityEnterView.I0.getText().length(), chatActivityEnterView.I0.getSelectionEnd());
+                                    chatActivityEnterView.x1(chatActivityEnterView.I0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.I0.getText().subSequence(Math.max(max, min), chatActivityEnterView.I0.getText().length()), htmlText);
+                                    return true;
+                                }
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(g1a.f(z, false));
+                                u24.m(spannableStringBuilder, chatActivityEnterView.I0.getPaint().getFontMetricsInt(), false, null, 0);
+                                co[] coVarArr = (co[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), co.class);
+                                if (coVarArr != null) {
+                                    for (co coVar : coVarArr) {
+                                        coVar.applyFontMetrics(chatActivityEnterView.I0.getPaint().getFontMetricsInt(), rn.f());
+                                    }
+                                }
+                                int max2 = Math.max(0, chatActivityEnterView.I0.getSelectionStart());
+                                int min2 = Math.min(chatActivityEnterView.I0.getText().length(), chatActivityEnterView.I0.getSelectionEnd());
+                                kj9[] kj9VarArr = (kj9[]) chatActivityEnterView.I0.getText().getSpans(max2, min2, kj9.class);
+                                if (kj9VarArr != null && kj9VarArr.length > 0) {
+                                    kj9[] kj9VarArr2 = (kj9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), kj9.class);
+                                    for (int i2 = 0; i2 < kj9VarArr2.length; i2++) {
+                                        spannableStringBuilder.removeSpan(kj9VarArr2[i2]);
+                                        spannableStringBuilder.removeSpan(kj9VarArr2[i2].a);
+                                    }
+                                } else {
+                                    lj9.c(spannableStringBuilder);
+                                }
+                                w02 w02Var = chatActivityEnterView.I0;
+                                w02Var.setText(w02Var.getText().replace(max2, min2, spannableStringBuilder));
+                                chatActivityEnterView.I0.setSelection(Math.min(max2 + spannableStringBuilder.length(), chatActivityEnterView.I0.getText().length()));
+                                return true;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    tk4.g(e, true);
                 }
             }
-            z = z2;
-        } else {
-            z = false;
         }
-        canvas2.save();
-        canvas2.clipPath(this.w);
-        int entriesCount2 = getEntriesCount();
-        int i4 = 0;
-        while (i4 < entriesCount2) {
-            de6 i5 = ge6Var.i(i4);
-            float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((in) i5.a).a;
-            float min = Math.min(1.0f, i5.c.a) * i5.c();
-            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = p0c.h0.getAlpha();
-                p0c.h0.setAlpha((int) (alpha * min));
-                float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, p0c.h0);
-                p0c.h0.setAlpha(alpha);
+        return super.onTextContextMenuItem(i);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.o2;
+        if (chatActivityEnterView.C()) {
+            if (motionEvent.getAction() == 0) {
+                this.l2 = motionEvent.getX();
+                this.m2 = motionEvent.getY();
+                this.n2 = true;
+            } else if (this.n2 && motionEvent.getAction() == 2) {
+                if (Math.abs(motionEvent.getX() - this.l2) > cn.e || Math.abs(motionEvent.getY() - this.m2) > cn.e) {
+                    this.n2 = false;
+                }
+            } else if (this.n2) {
+                if (chatActivityEnterView.R3 != null) {
+                    n9c.l(this, 36, l8c.gg, chatActivityEnterView.N4);
+                    chatActivityEnterView.R3.J0();
+                }
+                w02 w02Var = chatActivityEnterView.I0;
+                if (w02Var != null && !cn.I3(w02Var)) {
+                    chatActivityEnterView.I0.clearFocus();
+                    chatActivityEnterView.I0.requestFocus();
+                }
             }
-            i4++;
-            canvas2 = canvas;
+            return this.n2;
         }
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        qm0 qm0Var;
-        if (!super.dispatchTouchEvent(motionEvent)) {
-            if (motionEvent.getAction() != 0 || (qm0Var = this.s) == null || !qm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                return false;
-            }
-            return true;
+        if (motionEvent.getAction() == 0 && chatActivityEnterView.R3 != null) {
+            n9c.l(this, 36, l8c.gg, chatActivityEnterView.N4);
+            chatActivityEnterView.R3.J0();
         }
-        return true;
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override
-    public final void f() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(bm.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
-        qm0 qm0Var = this.s;
-        if (qm0Var != null) {
-            qm0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - bm.M(7.0f), 0, bm.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(bm.M(18.0f), f / 2.0f));
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(qm0 qm0Var) {
-        this.s = qm0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.y = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        k();
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable)) {
-            FragmentContextView fragmentContextView = this.y;
-            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    public final void setOffsetY(float f) {
+        super.setOffsetY(f);
+        this.o2.q2.invalidate();
     }
 }

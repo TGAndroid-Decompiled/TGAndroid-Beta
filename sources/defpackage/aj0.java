@@ -1,83 +1,104 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class aj0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public zi0 f;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+public abstract class aj0 implements t95 {
+    public final k7c a;
+    public r95 b = new wuf((byte) 14);
+    public s95 c = new cyf((byte) 14);
+    public q95 d = new a00((byte) 12);
+    public Executor e = iv3.a;
+    public int f = -1;
+    public int g = -1;
 
-    public int getRating() {
-        return this.e;
+    public aj0(int i, boolean z) {
+        this.a = new k7c(i, z);
+    }
+
+    public d6b a(int i, int i2) {
+        return new d6b(i, i2);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        Bitmap bitmap;
-        Paint paint = this.c;
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (i2 < this.e) {
-                i = p0c.g5;
-            } else {
-                i = p0c.n5;
+    public final void b() {
+        this.c.m();
+    }
+
+    @Override
+    public void c(n95 n95Var, u95 u95Var, long j) {
+        try {
+            int i = this.f;
+            int i2 = u95Var.c;
+            int i3 = u95Var.d;
+            k7c k7cVar = this.a;
+            if (i != i2 || this.g != i3 || !((r76) k7cVar.e()).hasNext()) {
+                int i4 = u95Var.c;
+                this.f = i4;
+                this.g = i3;
+                d6b a = a(i4, i3);
+                k7cVar.c(n95Var, a.a, a.b);
             }
-            paint.setColor(p0c.v0(null, i, false));
-            if (i2 < this.e) {
-                bitmap = this.a;
-            } else {
-                bitmap = this.b;
+            u95 f = k7cVar.f();
+            q2e.n(f.b, f.c, f.d);
+            if (i()) {
+                q2e.f();
             }
-            canvas.drawBitmap(bitmap, bm.M(48.0f) * i2, 0.0f, paint);
+            h(u95Var.a, j);
+            this.b.Z(u95Var);
+            this.c.H0(f, j);
+        } catch (v0d | w95 e) {
+            this.e.execute(new a30(this, e, (byte) 8));
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(nu9.y(16.0f, b - 1, bm.M(32.0f) * b), bm.M(32.0f));
+    public void d(u95 u95Var) {
+        k7c k7cVar = this.a;
+        ArrayDeque arrayDeque = k7cVar.b;
+        if (!arrayDeque.contains(u95Var)) {
+            return;
+        }
+        alf.q(arrayDeque.contains(u95Var));
+        arrayDeque.remove(u95Var);
+        k7cVar.a.add(u95Var);
+        this.b.J();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        float M = bm.M(-8.0f);
-        boolean z = false;
-        for (int i3 = 0; i3 < this.d; i3++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < bm.M(48.0f) + M && this.e != (i = i3 + 1)) {
-                this.e = i;
-                zi0 zi0Var = this.f;
-                if (zi0Var != null) {
-                    View view = ((ln0) zi0Var).a;
-                    if (i > 0) {
-                        z = true;
-                    }
-                    view.setEnabled(z);
-                    TextView textView = (TextView) view;
-                    if (i < 4) {
-                        i2 = 2131747847;
-                    } else {
-                        i2 = 2131745224;
-                    }
-                    textView.setText(wi6.M0(i2, null).toUpperCase());
-                }
-                invalidate();
-                return true;
-            }
-            M += bm.M(48.0f);
+    public final void e(Executor executor, sj3 sj3Var) {
+        this.e = executor;
+        this.d = sj3Var;
+    }
+
+    @Override
+    public final void f(bb7 bb7Var) {
+        this.c = bb7Var;
+    }
+
+    @Override
+    public void flush() {
+        k7c k7cVar = this.a;
+        ArrayDeque arrayDeque = k7cVar.a;
+        ArrayDeque arrayDeque2 = k7cVar.b;
+        arrayDeque.addAll(arrayDeque2);
+        arrayDeque2.clear();
+        this.b.U0();
+        for (int i = 0; i < k7cVar.c; i++) {
+            this.b.J();
         }
+    }
+
+    @Override
+    public final void g(r95 r95Var) {
+        this.b = r95Var;
+        for (int i = 0; i < this.a.d(); i++) {
+            r95Var.J();
+        }
+    }
+
+    public abstract void h(int i, long j);
+
+    public boolean i() {
         return true;
-    }
-
-    public void setOnRatingChangeListener(zi0 zi0Var) {
-        this.f = zi0Var;
     }
 }

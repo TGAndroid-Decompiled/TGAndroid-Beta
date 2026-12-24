@@ -1,78 +1,99 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
 import android.widget.FrameLayout;
-public abstract class d74 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public int d;
-    public final gn e;
-    public boolean f;
-    public final e74 h;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_reorderStickerSets;
+import org.telegram.ui.ActionBar.e;
+public final class d74 extends y74 {
+    public final e I0;
+    public final boolean J0;
+    public final p94 K0;
 
-    public d74(e74 e74Var, Context context) {
-        super(context);
-        this.h = e74Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new gn(this, 0L, 250L, a73.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{bm.M(10.0f), bm.M(10.0f)}, 0.5f));
-        paint.setShadowLayer(bm.O(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(bm.O(2.66f));
-        paint3.setShadowLayer(bm.O(0.75f), 0.0f, 0.0f, 1342177280);
-    }
-
-    public int a(float f, float f2) {
-        float M = bm.M(19.5f);
-        float M2 = bm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float y = xr1.y(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final void b() {
-        e74 e74Var = this.h;
-        yg9 selectionBounds = e74Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(e74Var.getRotation());
-    }
-
-    public float getShowAlpha() {
-        return this.e.e(this.f);
+    public d74(p94 p94Var, Context context, h8c h8cVar, e eVar, boolean z) {
+        super(p94Var, context, h8cVar);
+        this.K0 = p94Var;
+        this.I0 = eVar;
+        this.J0 = z;
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d74.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void j() {
+        e74 e74Var = this.K0.G0;
+        if (e74Var != null) {
+            e74Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void o(int i, int i2) {
+        p94 p94Var = this.K0;
+        z04 z04Var = p94Var.i2;
+        int i3 = p94Var.I1;
+        int i4 = i - i3;
+        int i5 = i2 - i3;
+        int i6 = p94Var.g1;
+        x57 e0 = x57.e0(i6);
+        ArrayList arrayList = p94Var.h1;
+        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
+        Collections.sort(e0.u0(0), new i21(this, (byte) 4));
+        ArrayList arrayList2 = p94Var.H2;
+        if (arrayList2 != null) {
+            arrayList2.clear();
+            p94Var.H2.addAll(arrayList);
+        }
+        p94Var.C();
+        cn.r(z04Var);
+        cn.h3(z04Var, 1500L);
+        x57 e02 = x57.e0(i6);
+        e02.b0[0] = x57.t(e02.K[0]);
+        TLMethod_messages_reorderStickerSets tLMethod_messages_reorderStickerSets = new TLMethod_messages_reorderStickerSets();
+        tLMethod_messages_reorderStickerSets.masks = false;
+        tLMethod_messages_reorderStickerSets.emojis = false;
+        for (int i7 = p94Var.i0; i7 < arrayList.size(); i7 = ide.f(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tLMethod_messages_reorderStickerSets.order)) {
+        }
+        ConnectionsManager.getInstance(i6).sendRequest(tLMethod_messages_reorderStickerSets, new lj2((byte) 0));
+        j38.f(i6).k(j38.z0, 0, Boolean.TRUE);
+        p94Var.X(true);
+        if (yxa.V) {
+            yxa.P();
+            e eVar = this.I0;
+            if (eVar != null) {
+                d61.b0(eVar).L(2131624018, xo6.M0(2131751260, null), xo6.M0(2131751259, null), xo6.N0("Settings"), new ti0(eVar, (byte) 2)).j();
+                return;
+            }
+            FrameLayout frameLayout = p94Var.r;
+            if (frameLayout != null) {
+                new d61(frameLayout, p94Var.d2).I(2131624018, xo6.M0(2131751260, null), xo6.M0(2131751259, null)).j();
+            }
+        }
+    }
+
+    @Override
+    public final void p() {
+        p94 p94Var = this.K0;
+        p94Var.Y();
+        e74 e74Var = p94Var.G0;
+        if (e74Var != null) {
+            e74Var.invalidate();
+        }
+        invalidate();
+        q84 q84Var = p94Var.x1;
+        if (q84Var != null) {
+            q84Var.t();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            if (!this.J0) {
+                this.K0.B0.invalidate();
+            }
+        }
     }
 }

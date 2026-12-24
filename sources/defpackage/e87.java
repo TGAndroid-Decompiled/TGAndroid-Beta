@@ -1,50 +1,39 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class e87 extends p87 {
-    public final byte E = 1;
-    public final Object F;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class e87 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final View d;
 
-    public e87(vv0 vv0Var, vv0 vv0Var2, FrameLayout frameLayout, long j) {
-        super(vv0Var2, frameLayout, j, true);
-        this.F = vv0Var;
+    public e87(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
     @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                if (z2) {
-                    vv0.Z((vv0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+                l87.o(i2 - ((int) ((i2 - i) * f)), view);
+                return;
             default:
-                n02 n02Var = (n02) obj;
-                teb tebVar = n02Var.M1;
-                if (this.e.isEmpty()) {
-                    if (tebVar.getVisibility() != 4) {
-                        tebVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    n02Var.r1.L.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = g97.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                return;
         }
-    }
-
-    public e87(n02 n02Var, e eVar, iy0 iy0Var, long j) {
-        super(eVar, iy0Var, j, false);
-        this.F = n02Var;
     }
 }

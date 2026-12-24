@@ -1,105 +1,48 @@
 package defpackage;
+public final class d88 implements kg6, wd1 {
+    public final fg6 a;
+    public final zy4 b;
+    public e88 c;
+    public final f88 d;
 
-import android.graphics.Color;
-import java.util.Arrays;
-public final class d88 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public float[] i;
-
-    public d88(int i, int i2) {
-        this.a = Color.red(i);
-        this.b = Color.green(i);
-        this.c = Color.blue(i);
-        this.d = i;
-        this.e = i2;
+    public d88(f88 f88Var, fg6 fg6Var, zy4 zy4Var) {
+        zy4Var.getClass();
+        this.d = f88Var;
+        this.a = fg6Var;
+        this.b = zy4Var;
+        fg6Var.a(this);
     }
 
-    public final void a() {
-        int p;
-        int p2;
-        if (!this.f) {
-            int i = this.d;
-            int i2 = fp2.i(4.5f, -1, i);
-            int i3 = fp2.i(3.0f, -1, i);
-            if (i2 != -1 && i3 != -1) {
-                this.h = fp2.p(-1, i2);
-                this.g = fp2.p(-1, i3);
-                this.f = true;
-                return;
+    @Override
+    public final void b(ng6 ng6Var, dg6 dg6Var) {
+        if (dg6Var == dg6.ON_START) {
+            f88 f88Var = this.d;
+            lu luVar = f88Var.b;
+            zy4 zy4Var = this.b;
+            luVar.addLast(zy4Var);
+            e88 e88Var = new e88(f88Var, zy4Var);
+            zy4Var.b.add(e88Var);
+            f88Var.c();
+            zy4Var.c = new h53(0, f88Var, f88.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = e88Var;
+        } else if (dg6Var == dg6.ON_STOP) {
+            e88 e88Var2 = this.c;
+            if (e88Var2 != null) {
+                e88Var2.cancel();
             }
-            int i4 = fp2.i(4.5f, -16777216, i);
-            int i5 = fp2.i(3.0f, -16777216, i);
-            if (i4 != -1 && i5 != -1) {
-                this.h = fp2.p(-16777216, i4);
-                this.g = fp2.p(-16777216, i5);
-                this.f = true;
-                return;
-            }
-            if (i2 != -1) {
-                p = fp2.p(-1, i2);
-            } else {
-                p = fp2.p(-16777216, i4);
-            }
-            this.h = p;
-            if (i3 != -1) {
-                p2 = fp2.p(-1, i3);
-            } else {
-                p2 = fp2.p(-16777216, i5);
-            }
-            this.g = p2;
-            this.f = true;
+        } else if (dg6Var == dg6.ON_DESTROY) {
+            cancel();
         }
     }
 
-    public final float[] b() {
-        float[] fArr = this.i;
-        if (fArr == null) {
-            fArr = new float[3];
-            this.i = fArr;
+    @Override
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        e88 e88Var = this.c;
+        if (e88Var != null) {
+            e88Var.cancel();
         }
-        fp2.c(this.a, this.b, this.c, fArr);
-        return this.i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && d88.class == obj.getClass()) {
-            d88 d88Var = (d88) obj;
-            if (this.e == d88Var.e && this.d == d88Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.d * 31) + this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(d88.class.getSimpleName());
-        sb.append(" [RGB: #");
-        sb.append(Integer.toHexString(this.d));
-        sb.append("] [HSL: ");
-        sb.append(Arrays.toString(b()));
-        sb.append("] [Population: ");
-        sb.append(this.e);
-        sb.append("] [Title Text: #");
-        a();
-        sb.append(Integer.toHexString(this.g));
-        sb.append("] [Body Text: #");
-        a();
-        sb.append(Integer.toHexString(this.h));
-        sb.append(']');
-        return sb.toString();
+        this.c = null;
     }
 }

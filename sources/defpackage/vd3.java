@@ -1,29 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
-public final class vd3 implements ct2 {
-    public final byte a;
-    public final kb9 b;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class vd3 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final ImageView c;
+    public final TextView d;
+    public boolean e;
 
-    public vd3(kb9 kb9Var, byte b) {
-        this.a = b;
-        this.b = kb9Var;
+    public vd3(fe3 fe3Var, Context context) {
+        super(context);
+        int i;
+        int i2;
+        n9c.h(l8c.X5, null, this);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        if (xo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(imageView, mgf.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setWeightSum(2.0f);
+        if (xo6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(linearLayout, mgf.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        if (xo6.a0) {
+            linearLayout2.setGravity(5);
+        }
+        linearLayout2.setWeightSum(2.0f);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        int i3 = l8c.A6;
+        n9c.X(textView, i3, null);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setSingleLine();
+        textView.setLines(1);
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView2.setImageResource(2131230875);
+        n9c.s(imageView2, i3, null, PorterDuff.Mode.MULTIPLY);
+        imageView2.setTranslationY(cn.M(1.0f));
+        imageView2.setVisibility(8);
+        if (xo6.a0) {
+            linearLayout2.addView(imageView2, mgf.t(16, 16, 21, 3, 0, 0, 0));
+            linearLayout2.addView(textView, mgf.r(-2, -2, 21));
+        } else {
+            linearLayout2.addView(textView, mgf.r(-2, -2, 16));
+            linearLayout2.addView(imageView2, mgf.t(16, 16, 16, 3, 0, 0, 0));
+        }
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 16.0f);
+        n9c.X(textView2, l8c.i6, null);
+        textView2.setGravity(xo6.a0 ? 3 : 5);
+        if (xo6.a0) {
+            linearLayout.addView(textView2, mgf.r(-2, -2, 19));
+            linearLayout.addView(linearLayout2, mgf.p(0, -2, 2.0f, 21));
+            return;
+        }
+        linearLayout.addView(linearLayout2, mgf.p(0, -2, 2.0f, 16));
+        linearLayout.addView(textView2, mgf.r(-2, -2, 21));
     }
 
     @Override
-    public final Object K(ko2 ko2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        kb9 kb9Var = this.b;
-        switch (b) {
-            case 0:
-                return new xd3((Context) ko2Var.b(Context.class), ((dm4) ko2Var.b(dm4.class)).d(), ko2Var.F(nm5.class), ko2Var.d(fg3.class), (Executor) ko2Var.j(kb9Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(kb9Var, ko2Var);
-                return lambda$getComponents$0;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.e) {
+            if (xo6.a0) {
+                M = 0.0f;
+            } else {
+                M = cn.M(64.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (xo6.a0) {
+                i = cn.M(64.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
     }
 }

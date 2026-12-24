@@ -1,22 +1,23 @@
 package defpackage;
-public final class ra0 extends k23 {
-    public final sa0 a;
-    public final String b;
-    public final String c;
-    public final long d;
+public final class ra0 {
+    public final int a;
+    public final long b;
 
-    public ra0(sa0 sa0Var, String str, String str2, long j) {
-        this.a = sa0Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+    public ra0(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        uod.j("Null status");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof k23) {
-                ra0 ra0Var = (ra0) ((k23) obj);
-                if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b) && this.c.equals(ra0Var.c) && this.d == ra0Var.d) {
+            if (obj instanceof ra0) {
+                ra0 ra0Var = (ra0) obj;
+                if (j19.c(this.a, ra0Var.a) && this.b == ra0Var.b) {
                     return true;
                 }
                 return false;
@@ -27,18 +28,33 @@ public final class ra0 extends k23 {
     }
 
     public final int hashCode() {
-        long j = this.d;
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        long j = this.b;
+        return ((j19.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
-        sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return j47.p(sb, this.d, "}");
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return yz6.p(sb, this.b, "}");
     }
 }

@@ -1,77 +1,27 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class qy0 extends DrawableWrapper {
-    public final byte a = 0;
-    public Object b;
+import android.animation.ValueAnimator;
+public final class qy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sz0 b;
 
-    public qy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, tx9 tx9Var) {
-        super(tx9Var);
-        this.b = scrollSlidingTextTabStrip;
+    public qy0(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
     @Override
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
             case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
-        }
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).m0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
-                }
-                rect.set(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.q0;
-                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
-                    drawable.setBounds(bm.M(4.0f) + rect.left, rect.top + d, rect.right - bm.M(4.0f), rect.bottom - d);
-                    return;
-                }
+                sz0Var.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sz0Var.h();
                 return;
             default:
-                super.onBoundsChange(rect);
+                sz0Var.I.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                return;
-            default:
-                super.setColorFilter(colorFilter);
-                return;
-        }
-    }
-
-    public qy0(Drawable drawable) {
-        super(drawable);
     }
 }

@@ -1,39 +1,67 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class pn1 implements View.OnClickListener {
-    public final byte a;
-    public final zv1 b;
-    public final ArrayList c;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+public enum pn1 {
+    EF12(new int[]{0, 2}, new String[0]),
+    EF31(new int[]{1, 3}, "ISO-8859-1"),
+    ISO8859_2(4, "ISO-8859-2"),
+    ISO8859_3(5, "ISO-8859-3"),
+    ISO8859_4(6, "ISO-8859-4"),
+    ISO8859_5(7, "ISO-8859-5"),
+    ISO8859_6(8, "ISO-8859-6"),
+    ISO8859_7(9, "ISO-8859-7"),
+    ISO8859_8(10, "ISO-8859-8"),
+    ISO8859_9(11, "ISO-8859-9"),
+    ISO8859_10(12, "ISO-8859-10"),
+    ISO8859_11(13, "ISO-8859-11"),
+    ISO8859_13(15, "ISO-8859-13"),
+    ISO8859_14(16, "ISO-8859-14"),
+    ISO8859_15(17, "ISO-8859-15"),
+    ISO8859_16(18, "ISO-8859-16"),
+    SJIS(20, "Shift_JIS"),
+    Cp1250(21, "windows-1250"),
+    Cp1251(22, "windows-1251"),
+    Cp1252(23, "windows-1252"),
+    Cp1256(24, "windows-1256"),
+    UnicodeBigUnmarked(25, "UTF-16BE", "UnicodeBig"),
+    UTF8(26, "UTF-8"),
+    EF437(new int[]{27, 170}, "US-ASCII"),
+    EF457(new int[]{28}, new String[0]),
+    GB18030(29, "GB2312", "EUC_CN", "GBK"),
+    EUC_KR(30, "EUC-KR");
+    
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
+    public final int[] a;
+    public final String[] b;
 
-    public pn1(zv1 zv1Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = arrayList;
+    static {
+        pn1[] values;
+        for (pn1 pn1Var : values()) {
+            if (Charset.isSupported(pn1Var.name())) {
+                for (int i : pn1Var.a) {
+                    c.put(Integer.valueOf(i), pn1Var);
+                }
+                d.put(pn1Var.name(), pn1Var);
+                for (String str : pn1Var.b) {
+                    d.put(str, pn1Var);
+                }
+            }
+        }
     }
 
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                zv1 zv1Var = this.b;
-                if (zv1Var.getParentActivity() != null && zv1Var.getParentActivity() != null) {
-                    new l14(zv1Var, zv1Var.getParentActivity(), zv1Var.Ia, this.c).show();
-                    zv1Var.L5(true);
-                    return;
-                }
-                return;
-            default:
-                zv1 zv1Var2 = this.b;
-                yq1 yq1Var = new yq1(zv1Var2, zv1Var2, zv1Var2.getParentActivity(), zv1Var2.Ia, this.c);
-                boolean V7 = zv1Var2.V7();
-                yq1Var.g0 = V7;
-                yq1Var.h = V7;
-                yq1Var.n0 = false;
-                zv1Var2.L5(false);
-                zv1Var2.showDialog(yq1Var);
-                return;
-        }
+    pn1(int i, String... strArr) {
+        this.a = new int[]{i};
+        this.b = strArr;
+    }
+
+    public static pn1 a(Charset charset) {
+        return (pn1) d.get(charset.name());
+    }
+
+    pn1(int[] iArr, String... strArr) {
+        this.a = iArr;
+        this.b = strArr;
     }
 }

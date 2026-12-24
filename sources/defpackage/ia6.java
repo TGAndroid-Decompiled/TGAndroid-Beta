@@ -1,6 +1,8 @@
 package defpackage;
+public interface ia6 {
+    void b(u50 u50Var, Object obj);
 
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class ia6 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+    Object c(u8g u8gVar);
+
+    fra d();
 }

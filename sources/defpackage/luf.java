@@ -1,16 +1,40 @@
 package defpackage;
-public final class luf {
-    public final enf a;
-    public final tmf b;
-    public final qvf c;
-    public final zwd d;
-    public final zwd e;
+public abstract class luf {
+    public void a(lsf lsfVar, lsf lsfVar2) {
+        lsfVar.b = lsfVar2;
+    }
 
-    public luf(ko2 ko2Var) {
-        this.a = (enf) ko2Var.b;
-        this.b = (tmf) ko2Var.c;
-        this.c = (qvf) ko2Var.d;
-        this.d = (zwd) ko2Var.e;
-        this.e = (zwd) ko2Var.f;
+    public void b(lsf lsfVar, Thread thread) {
+        lsfVar.a = thread;
+    }
+
+    public boolean c(mxf mxfVar, u4f u4fVar, u4f u4fVar2) {
+        synchronized (mxfVar) {
+            if (mxfVar.b == u4fVar) {
+                mxfVar.b = u4fVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean d(mxf mxfVar, Object obj, Object obj2) {
+        synchronized (mxfVar) {
+            if (mxfVar.a == obj) {
+                mxfVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean e(mxf mxfVar, lsf lsfVar, lsf lsfVar2) {
+        synchronized (mxfVar) {
+            if (mxfVar.c == lsfVar) {
+                mxfVar.c = lsfVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

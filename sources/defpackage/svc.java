@@ -1,63 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class svc {
-    public static final sj a = new sj((byte) 20);
-    public static final sj b = new sj((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+import android.content.Context;
+import androidx.core.widget.NestedScrollView;
+public final class svc extends NestedScrollView {
+    public boolean c0;
+    public final tvc d0;
 
-    public static void a(Canvas canvas, ce8 ce8Var, qc7 qc7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = ce8Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && ce8Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(ce8Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                qc7Var.a(canvas);
-                canvas.restoreToCount(save);
-                return;
-            }
-            qc7Var.a(canvas);
+    public svc(tvc tvcVar, Context context) {
+        super(context);
+        this.d0 = tvcVar;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.A0();
+    }
+
+    @Override
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.svc.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.d0.A0();
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c0) {
             return;
         }
-        qc7Var.a(canvas);
+        super.requestLayout();
     }
 }

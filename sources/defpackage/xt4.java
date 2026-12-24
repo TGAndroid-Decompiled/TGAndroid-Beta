@@ -1,137 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-public final class xt4 implements LayoutInflater.Factory2 {
-    public final hu4 a;
+public final class xt4 {
+    public final hv4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public xt4(hu4 hu4Var) {
-        this.a = hu4Var;
+    public xt4(hv4 hv4Var) {
+        this.a = hv4Var;
     }
 
-    @Override
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        et4 et4Var;
-        Activity activity;
-        uu4 g;
-        int i;
-        Activity activity2;
-        boolean equals = it4.class.getName().equals(str);
-        hu4 hu4Var = this.a;
-        if (equals) {
-            return new it4(context, attributeSet, hu4Var);
-        }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, uc9.a);
-            int i2 = 0;
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            hv4 hv4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = hv4Var.a;
+                uu4 uu4Var = hv4Var.l;
+                view.removeOnLayoutChangeListener(uu4Var);
+                hv4Var.a.addOnLayoutChangeListener(uu4Var);
+                hv4Var.c();
+                this.g = System.currentTimeMillis();
+                return;
             }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = et4.class.isAssignableFrom(bu4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    if (view != null) {
-                        i2 = view.getId();
-                    }
-                    if (i2 == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    if (resourceId != -1) {
-                        et4Var = hu4Var.C(resourceId);
-                    } else {
-                        et4Var = null;
-                    }
-                    if (et4Var == null && string != null) {
-                        et4Var = hu4Var.D(string);
-                    }
-                    if (et4Var == null && i2 != -1) {
-                        et4Var = hu4Var.C(i2);
-                    }
-                    if (et4Var == null) {
-                        bu4 H = hu4Var.H();
-                        context.getClassLoader();
-                        et4Var = H.a(attributeValue);
-                        et4Var.E = true;
-                        if (resourceId != 0) {
-                            i = resourceId;
-                        } else {
-                            i = i2;
-                        }
-                        et4Var.O = i;
-                        et4Var.P = i2;
-                        et4Var.Q = string;
-                        et4Var.F = true;
-                        et4Var.K = hu4Var;
-                        gt4 gt4Var = hu4Var.w;
-                        et4Var.L = gt4Var;
-                        Context context2 = gt4Var.b;
-                        et4Var.V = true;
-                        if (gt4Var == null) {
-                            activity2 = null;
-                        } else {
-                            activity2 = gt4Var.a;
-                        }
-                        if (activity2 != null) {
-                            et4Var.V = true;
-                        }
-                        g = hu4Var.a(et4Var);
-                        if (hu4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + et4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else if (!et4Var.F) {
-                        et4Var.F = true;
-                        et4Var.K = hu4Var;
-                        gt4 gt4Var2 = hu4Var.w;
-                        et4Var.L = gt4Var2;
-                        Context context3 = gt4Var2.b;
-                        et4Var.V = true;
-                        if (gt4Var2 == null) {
-                            activity = null;
-                        } else {
-                            activity = gt4Var2.a;
-                        }
-                        if (activity != null) {
-                            et4Var.V = true;
-                        }
-                        g = hu4Var.g(et4Var);
-                        if (hu4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + et4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    vu4 vu4Var = wu4.a;
-                    wu4.b(new mu4(et4Var, "Attempting to use <fragment> tag to add fragment " + et4Var + " to container " + viewGroup));
-                    wu4.a(et4Var).getClass();
-                    et4Var.W = viewGroup;
-                    g.j();
-                    g.i();
-                    cub.b(ho4.x("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
+            fv4 fv4Var = hv4Var.b;
+            if (!fv4Var.e()) {
+                return;
             }
+            fv4Var.G = true;
+            fv4Var.x.start();
+            fv4Var.D.setEmpty();
         }
-        return null;
-    }
-
-    @Override
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
     }
 }

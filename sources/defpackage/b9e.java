@@ -1,25 +1,18 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class b9e {
-    public static o8e a(Object obj, Object obj2) {
-        o8e o8eVar = (o8e) obj;
-        o8e o8eVar2 = (o8e) obj2;
-        if (!o8eVar2.isEmpty()) {
-            if (!o8eVar.a) {
-                if (o8eVar.isEmpty()) {
-                    o8eVar = new o8e();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(o8eVar);
-                    linkedHashMap.a = true;
-                    o8eVar = linkedHashMap;
-                }
-            }
-            o8eVar.b();
-            if (!o8eVar2.isEmpty()) {
-                o8eVar.putAll(o8eVar2);
-            }
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class b9e {
+    public static final int a = 0;
+
+    static {
+        b9e.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return o8eVar;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

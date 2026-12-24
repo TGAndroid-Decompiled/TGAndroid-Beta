@@ -1,65 +1,52 @@
 package defpackage;
+public final class jue extends bgf {
+    private static final jue zzf;
+    private static volatile qof zzg;
+    private int zzc;
+    private long zzd;
+    private long zze;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import android.security.keystore.KeyGenParameterSpec;
-import android.util.Log;
-import java.io.IOException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.NoSuchProviderException;
-import java.security.Signature;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.Mac;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.SecretKey;
-public abstract class jue {
-    public static qk0 a() {
-        try {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            KeyGenParameterSpec.Builder b = x63.b("androidxBiometric", 3);
-            x63.d(b);
-            x63.e(b);
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            x63.c(keyGenerator, x63.a(b));
-            keyGenerator.generateKey();
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            cipher.init(1, (SecretKey) keyStore.getKey("androidxBiometric", null));
-            return new qk0(cipher);
-        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
-            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
-            return null;
-        }
+    static {
+        ?? bgfVar = new bgf();
+        zzf = bgfVar;
+        bgf.g(jue.class, bgfVar);
     }
 
-    public static BiometricPrompt.CryptoObject b(qk0 qk0Var) {
-        IdentityCredential identityCredential;
-        if (qk0Var == null) {
-            return null;
+    @Override
+    public final Object d(int i) {
+        qof qofVar;
+        switch (bve.a[i - 1]) {
+            case 1:
+                return new bgf();
+            case 2:
+                return new xff(zzf);
+            case 3:
+                return new fpf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                qof qofVar2 = zzg;
+                if (qofVar2 == null) {
+                    synchronized (jue.class) {
+                        qof qofVar3 = zzg;
+                        qofVar = qofVar3;
+                        if (qofVar3 == null) {
+                            ?? obj = new Object();
+                            zzg = obj;
+                            qofVar = obj;
+                        }
+                    }
+                    return qofVar;
+                }
+                return qofVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                uod.b();
+                break;
         }
-        Cipher cipher = qk0Var.b;
-        if (cipher != null) {
-            return y63.b(cipher);
-        }
-        Signature signature = qk0Var.a;
-        if (signature != null) {
-            return y63.a(signature);
-        }
-        Mac mac = qk0Var.c;
-        if (mac != null) {
-            return y63.c(mac);
-        }
-        if (Build.VERSION.SDK_INT < 30 || (identityCredential = qk0Var.d) == null) {
-            return null;
-        }
-        return z63.a(identityCredential);
+        return null;
     }
 }

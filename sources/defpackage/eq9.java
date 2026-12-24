@@ -1,4 +1,10 @@
 package defpackage;
-public interface eq9 {
-    g16 d(wq9 wq9Var);
+
+import java.io.Serializable;
+public final class eq9 implements Serializable {
+    public long a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

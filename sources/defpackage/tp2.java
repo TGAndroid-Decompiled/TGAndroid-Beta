@@ -1,78 +1,121 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class tp2 extends sz0 {
-    public jmc O1;
-    public boolean P1;
-    public final FrameLayout Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public int T1;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class tp2 extends zo9 {
+    public final byte c;
+    public final Context d;
+    public final Object e;
+    public final KeyEvent.Callback f;
 
-    public tp2(android.content.Context r18, org.telegram.tgnet.TLRPC.Chat r19, long r20, defpackage.cqc r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tp2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, cqc):void");
+    public tp2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
     @Override
-    public final ai9 C0(bi9 bi9Var) {
-        jmc jmcVar = new jmc(this.j1, getContext(), this.a, 0, false, new ka2(this, (byte) 7), this.H0);
-        this.O1 = jmcVar;
-        jmcVar.r = false;
-        return jmcVar;
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return rp2.a().size();
+            default:
+                return ((fk7) this.f).Q.size();
+        }
     }
 
     @Override
-    public final CharSequence F0() {
-        int i;
-        if (this.S1) {
-            i = 2131751938;
-        } else {
-            i = 2131751933;
+    public final void t(vp9 vp9Var, int i) {
+        byte b = this.c;
+        boolean z = true;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                up2 up2Var = (up2) vp9Var.a;
+                rp2 rp2Var = (rp2) rp2.a().get(i);
+                if (i != up2Var.s) {
+                    z = false;
+                }
+                up2Var.setDrawable(new sp2(rp2Var, false));
+                up2Var.b(rp2Var.equals(((vp2) callback).b), z);
+                up2Var.s = i;
+                return;
+            default:
+                fk7 fk7Var = (fk7) callback;
+                ArrayList arrayList = fk7Var.Q;
+                fi7 fi7Var = (fi7) arrayList.get((b() - 1) - i);
+                eg2 eg2Var = (eg2) vp9Var.a;
+                ai7 j = fk7Var.j(fi7Var);
+                if (j == null) {
+                    z = false;
+                }
+                eg2Var.setInvalidatesParent(z);
+                eg2Var.L3(fi7Var, j, false, false, false);
+                if (!fk7Var.S.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !fi7Var.B5()) {
+                    fk7Var.T = eg2Var;
+                    Point point = cn.q;
+                    eg2Var.O3(point.x, point.y);
+                    fk7Var.U = fi7Var.i1();
+                    return;
+                }
+                return;
         }
-        return wi6.M0(i, null);
     }
 
-    public final void U0(cqc cqcVar, boolean z, boolean z2) {
-        int i;
-        if (z2 && !z && !this.S1) {
-            Context context = getContext();
-            k0c k0cVar = this.H0;
-            String M0 = wi6.M0(2131751926, null);
-            if (this.R1) {
-                i = 2131751929;
-            } else {
-                i = 2131751928;
-            }
-            dk.M(context, k0cVar, M0, wi6.M0(i, null), wi6.M0(2131754479, null), new vh7(this, cqcVar, z, (byte) 15)).show();
-            return;
+    @Override
+    public final vp9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                nec necVar = new nec((Activity) context);
+                necVar.setLayoutParams(new hp9(cn.M(46.0f), cn.M(56.0f)));
+                necVar.setBackground(l8c.d0(553648127, 1, -1));
+                return new vp9(necVar);
+            default:
+                fk7 fk7Var = (fk7) this.f;
+                ek7 ek7Var = new ek7(fk7Var, context, fk7Var.c, (h8c) this.e);
+                ek7Var.setDelegate(new ho2((byte) 23));
+                return new vp9(ek7Var);
         }
-        cqcVar.a(Boolean.valueOf(z));
-        dismiss();
     }
 
-    public final void V0(boolean z) {
-        boolean z2;
-        if (this.P1 != z) {
-            this.P1 = z;
-            bi9 bi9Var = this.j1;
-            View b1 = bi9Var.b1(this.T1 + 1);
-            if (b1 instanceof id9) {
-                ((id9) b1).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            View b12 = bi9Var.b1(this.T1 + 2);
-            if (b12 instanceof id9) {
-                ((id9) b12).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.O1.O(true);
-            }
+    @Override
+    public final void y(vp9 vp9Var) {
+        switch (this.c) {
+            case 0:
+                up2 up2Var = (up2) vp9Var.a;
+                ((nt4) this.e).a(up2Var);
+                int i = up2Var.s;
+                if (i >= 0 && i < rp2.a().size()) {
+                    rp2 rp2Var = (rp2) rp2.a().get(up2Var.s);
+                    up2Var.setDrawable(new sp2(rp2Var, false));
+                    up2Var.b(rp2Var.equals(((vp2) this.f).b), false);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void z(vp9 vp9Var) {
+        switch (this.c) {
+            case 0:
+                ((nt4) this.e).d.remove((up2) vp9Var.a);
+                return;
+            default:
+                return;
         }
     }
 }

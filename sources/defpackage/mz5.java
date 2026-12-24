@@ -1,45 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class mz5 extends bi9 {
-    public int f3;
-    public final a06 g3;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class mz5 implements Runnable {
+    public final byte a;
+    public final nz5 b;
+    public final long c;
+    public final long d;
 
-    public mz5(a06 a06Var, Context context) {
-        super(context, null);
-        this.g3 = a06Var;
+    public mz5(nz5 nz5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = nz5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        a06 a06Var = this.g3;
-        mz5 mz5Var = a06Var.L1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            a06Var.Q1 = true;
-            mz5Var.setPadding(0, 0, 0, 0);
-            a06Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < bm.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            a06Var.Q1 = true;
-            mz5Var.setPadding(0, i4, 0, 0);
-            a06Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                nz5 nz5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = nz5Var.i.u;
+                String str = nz5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                cn.g3(new mz5(nz5Var, j, j2, (byte) 1));
+                return;
+            default:
+                nz5 nz5Var2 = this.b;
+                j38.f(nz5Var2.h).k(144, nz5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.g3.Q1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

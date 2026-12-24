@@ -1,47 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
-public final class vr4 implements Callable {
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class vr4 implements OnSuccessListener {
     public final byte a;
-    public final String b;
-    public final Context c;
-    public final int d;
-    public final Object e;
+    public final FirebaseMessaging b;
 
-    public vr4(String str, Context context, Object obj, int i, byte b) {
+    public vr4(FirebaseMessaging firebaseMessaging, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+        this.b = firebaseMessaging;
     }
 
     @Override
-    public final Object call() {
+    public final void onSuccess(Object obj) {
+        boolean z;
         byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
+        FirebaseMessaging firebaseMessaging = this.b;
         switch (b) {
             case 0:
-                Object[] objArr = {(sr4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return yr4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return yr4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new xr4(-3);
+                mlc mlcVar = (mlc) obj;
+                if (firebaseMessaging.f.x() && mlcVar.g.a() != null) {
+                    synchronized (mlcVar) {
+                        z = mlcVar.f;
+                    }
+                    if (!z) {
+                        mlcVar.e(0L);
+                        return;
+                    }
+                    return;
                 }
+                return;
+            default:
+                mo2 mo2Var = (mo2) obj;
+                if (mo2Var != null) {
+                    fif.b(mo2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
         }
     }
 }

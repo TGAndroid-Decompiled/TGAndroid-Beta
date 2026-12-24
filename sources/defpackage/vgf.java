@@ -1,17 +1,12 @@
 package defpackage;
-public final class vgf implements m08 {
-    public static final vgf a = new Object();
+public final class vgf {
+    public final x7f a;
+    public final a9f b;
+    public final vff c;
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vgf(g5e g5eVar) {
+        this.a = (x7f) g5eVar.b;
+        this.b = (a9f) g5eVar.c;
+        this.c = (vff) g5eVar.d;
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public final class u60 implements m08 {
-    public static final u60 a = new Object();
-    public static final pe4 b = pe4.c("originAssociatedProductId");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ((n08) obj2).a(b, ((db0) ((xa4) obj)).a);
+import android.media.AudioTimestamp;
+import android.media.AudioTrack;
+public final class u60 {
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long g;
+
+    public u60(AudioTrack audioTrack) {
+        this.a = audioTrack;
     }
 }

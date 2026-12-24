@@ -1,50 +1,53 @@
 package defpackage;
-public final class eyd extends jyd {
-    public final transient int c;
-    public final transient int d;
-    public final jyd e;
 
-    public eyd(jyd jydVar, int i, int i2) {
-        this.e = jydVar;
-        this.c = i;
-        this.d = i2;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class eyd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
+
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    @Override
-    public final Object get(int i) {
-        pjf.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override
-    public final jyd subList(int i, int i2) {
-        pjf.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (eyd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

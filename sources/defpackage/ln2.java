@@ -1,175 +1,76 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-public final class ln2 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+import android.view.MotionEvent;
+import androidx.core.widget.NestedScrollView;
+public final class ln2 extends NestedScrollView {
+    public boolean c0;
+    public final pn2 d0;
 
-    public ln2(kn2 kn2Var, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        kn2 kn2Var2 = kn2Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
-        paint.setColor(-1);
-        float O = bm.O(13.333333f);
-        float O2 = bm.O(18.666666f);
-        float O3 = bm.O(3.0f);
-        float O4 = bm.O(10.0f);
-        float O5 = bm.O(15.333333f);
-        float O6 = bm.O(1.0f);
-        float f4 = 1.33f;
-        float O7 = bm.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = bm.P;
-        float f5 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = kn2Var2.e;
-        int i = kn2Var2.c;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            jn2 jn2Var = (jn2) obj;
-            int[] iArr = kn2Var2.d;
-            float f6 = f4;
-            int i5 = jn2Var.c;
-            int i6 = jn2Var.b;
-            int i7 = iArr[i5];
-            float f7 = f5;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = bm.P;
-            ArrayList arrayList2 = arrayList;
-            float f8 = (-O4) / f7;
-            int i11 = i;
-            float f9 = i6;
-            float f10 = f9 * O7;
-            int i12 = size;
-            float f11 = (-O5) / f7;
-            float f12 = O4;
-            float f13 = i5;
-            float f14 = f13 * O7;
-            float f15 = O5;
-            float f16 = O6;
-            rectF2.set(f10 + (max * f9) + f8, f14 + (max2 * f13) + f11, xu2.f(max, i6 + 1, f8, f10), xu2.f(max2, i5 + 1, f11, f14));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            if (i6 == 0 && i5 == 0) {
-                f = f16;
-            } else {
-                f = 0.0f;
+    public ln2(pn2 pn2Var, Activity activity) {
+        super(activity);
+        this.d0 = pn2Var;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        pn2 pn2Var = this.d0;
+        int scrollY = (int) ((getScrollY() + (pn2Var.p1 - pn2Var.u0)) - getTranslationY());
+        Drawable drawable = pn2Var.k1;
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), cn.M(19.0f) + pn2Var.m1.getMeasuredHeight() + scrollY + pn2Var.u0);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            pn2 pn2Var = this.d0;
+            if (pn2Var.p1 != 0 && motionEvent.getY() < pn2Var.p1) {
+                pn2Var.dismiss();
+                return true;
             }
-            fArr[1] = f;
-            fArr[i10] = f;
-            if (i6 == i8 && i5 == 0) {
-                f2 = f16;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            if (i6 == i8 && i5 == i9) {
-                f3 = f16;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
-            }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            kn2Var2 = kn2Var;
-            f4 = f6;
-            f5 = f7;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f12;
-            O6 = f16;
-            O5 = f15;
         }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(bm.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(bm.M(f4));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255, 31);
-        } else {
-            canvas.save();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.z0();
+    }
+
+    @Override
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ln2.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.d0.z0();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.d0.L && super.onTouchEvent(motionEvent)) {
+            return true;
         }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.b);
-            canvas.drawLine(-bm.M(8.66f), -bm.M(8.66f), bm.M(8.66f), bm.M(8.66f), this.c);
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c0) {
+            return;
         }
-        canvas.restore();
+        super.requestLayout();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d0.z0();
     }
 }

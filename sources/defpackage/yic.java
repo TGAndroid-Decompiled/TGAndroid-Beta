@@ -1,43 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class yic implements lgb {
-    public final TLRPC.InputStickerSet a;
-    public final djc b;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+public final class yic {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public yic(djc djcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = djcVar;
-        this.a = inputStickerSet;
-    }
-
-    @Override
-    public final void a() {
-        djc djcVar = this.b;
-        gi9 adapter = djcVar.n.getAdapter();
-        cjc cjcVar = djcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == cjcVar) {
-            while (i < cjcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) cjcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    cjcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
+    public yic(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = rl4.r(str, "!", str2);
             return;
         }
-        ugb ugbVar = djcVar.w;
-        ArrayList arrayList = ugbVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                ugbVar.F(stickerSetCovered2, null);
-                return;
+        wo6.j(yz6.m("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof yic) {
+            yic yicVar = (yic) obj;
+            if (this.a.equals(yicVar.a) && this.b.equals(yicVar.b)) {
+                return true;
             }
-            i++;
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

@@ -1,6 +1,9 @@
 package defpackage;
+public final class zr5 extends in0 {
+    public int g;
 
-import android.os.IInterface;
-public interface zr5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+    @Override
+    public final void a(lee leeVar) {
+        leeVar.g(this);
+    }
 }

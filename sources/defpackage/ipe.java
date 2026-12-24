@@ -1,24 +1,17 @@
 package defpackage;
+public final class ipe implements y68 {
+    public static final ipe a = new Object();
 
-import android.os.Bundle;
-public final class ipe extends rnd {
-    public final rh0 g;
-
-    public ipe(rh0 rh0Var, int i, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.g = rh0Var;
+    static {
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(kv2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(kv2 kv2Var) {
-        rh0 rh0Var = this.g;
-        rh0Var.o.a(kv2Var);
-        rh0Var.s(kv2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class s7f implements m08 {
-    public static final s7f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class s7f {
+    public static Exception a(h1 h1Var, String str, Exception exc) {
+        if (exc instanceof s63) {
+            return new s63(h1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof c55) {
+            return new c55(h1Var, str);
+        }
+        throw new Exception();
     }
 }

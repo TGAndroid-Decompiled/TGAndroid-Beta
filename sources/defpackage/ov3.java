@@ -1,19 +1,12 @@
 package defpackage;
-
-import android.util.SparseArray;
 public final class ov3 {
-    public final int a;
-    public final int b;
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public jv3 h;
-    public b01 i;
+    public final boolean a;
+    public final Runnable b;
+    public final long c;
 
-    public ov3(int i, int i2) {
+    public ov3(int i, long j, Runnable runnable) {
         this.a = i;
-        this.b = i2;
+        this.b = runnable;
+        this.c = j;
     }
 }

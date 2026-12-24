@@ -1,12 +1,64 @@
 package defpackage;
-public abstract class ewd {
-    public static final h74 a = new h74("audio_recorder_noise_suppression", m40.a);
-    public static final h74 b = new h74("round_video_output_resolution", a0a.P480);
-    public static final h74 c = new h74("round_video_camera_resolution", wz9.a);
-    public static final h74 d = new h74("round_video_frame_rate", xz9.FPS_30);
-    public static final hy5 e = new Object();
-    public static final pn0 f = new Object();
-    public static final h74 g = new h74("round_video_last_camera", vz9.a);
-    public static final h74 h = new h74("header_done_button_style", fxa.a);
-    public static final h74 i = new h74("header_done_button_shape", exa.b);
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class ewd extends yb5 {
+    public final r4c F;
+
+    public ewd(Context context, Looper looper, am4 am4Var, r4c r4cVar, ec5 ec5Var, fc5 fc5Var) {
+        super(270, am4Var, ec5Var, fc5Var, context, looper);
+        this.F = r4cVar;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof uvd) {
+            return (uvd) queryLocalInterface;
+        }
+        return new yrd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final pg4[] f() {
+        return s6e.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        r4c r4cVar = this.F;
+        r4cVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = r4cVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
 }

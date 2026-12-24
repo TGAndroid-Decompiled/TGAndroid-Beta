@@ -1,34 +1,69 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class cw8 extends jca {
-    public final ji7 f2;
-    public final zba[] g2;
-    public final PremiumPreviewFragment h2;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.view.Surface;
+public final class cw8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final bw8 b;
+    public boolean c;
 
-    public cw8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, k0c k0cVar, int i2, ji7 ji7Var, zba[] zbaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, k0cVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = ji7Var;
-        this.g2 = zbaVarArr;
+    public cw8(bw8 bw8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = bw8Var;
+        this.a = z;
+    }
+
+    public static int a(Context context) {
+        boolean z;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
+                z = false;
+            } else {
+                z = q2e.t("EGL_EXT_protected_content");
+            }
+            if (!z) {
+                return 0;
+            }
+            if (q2e.t("EGL_KHR_surfaceless_context")) {
+                return 1;
+            }
+            return 2;
+        } catch (w95 e2) {
+            j3e.d("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
+        }
+    }
+
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (cw8.class) {
+            z = true;
+            if (!e) {
+                d = a(context);
+                e = true;
+            }
+            if (d == 0) {
+                z = false;
+            }
+        }
+        return z;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        zba zbaVar = this.g2[0];
-        if (zbaVar != null) {
-            this.h2.v0 = null;
-            zbaVar.dismiss();
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                bw8 bw8Var = this.b;
+                bw8Var.b.getClass();
+                bw8Var.b.sendEmptyMessage(2);
+                this.c = true;
+            }
         }
     }
 }

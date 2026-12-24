@@ -1,104 +1,93 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
-public final class d04 extends PopupWindow {
-    public static Field f;
-    public static final g8 g = new Object();
-    public ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-    public final c04 c;
-    public boolean d;
-    public final int e;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public final class d04 extends EdgeEffect {
+    public final byte a;
+    public final c04 b;
+    public final RecyclerView c;
+    public final kg3 d;
+    public boolean e;
+    public boolean f;
 
-    public d04(c04 c04Var) {
-        super(c04Var);
-        float f2;
-        if (bm.S1()) {
-            f2 = 40.0f;
-        } else {
-            f2 = 32.0f;
-        }
-        this.e = bm.M(f2);
-        this.c = c04Var;
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(2);
-        setSoftInputMode(0);
-        c04Var.setFocusableInTouchMode(true);
-        c04Var.setOnKeyListener(new y6(this, (byte) 3));
+    public d04(RecyclerView recyclerView, int i, c04 c04Var) {
+        super(recyclerView.getContext());
+        this.d = new kg3(this, (byte) 22);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = c04Var;
     }
 
-    public final void a(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (this.a != null) {
-            if (view.getWindowToken() != null) {
-                viewTreeObserver = view.getViewTreeObserver();
-            } else {
-                viewTreeObserver = null;
-            }
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(this.a);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(this.a);
-                }
+    public final void a() {
+        boolean b;
+        if (!this.f && this.e != (b = b())) {
+            this.e = b;
+            c04 c04Var = this.b;
+            if (c04Var != null) {
+                c04Var.a(this.a, b);
             }
         }
     }
 
-    @Override
-    public final void dismiss() {
-        ViewTreeObserver viewTreeObserver;
-        setFocusable(false);
-        try {
-            super.dismiss();
-        } catch (Exception unused) {
-        }
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
             }
-            this.b = null;
+            return false;
         }
+        return false;
     }
 
     @Override
-    public final void showAsDropDown(View view, int i, int i2) {
-        try {
-            super.showAsDropDown(view, i, i2);
-            a(view);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
     }
 
     @Override
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
-        }
+    public final void finish() {
+        super.finish();
+        a();
     }
 
     @Override
-    public final void update(View view, int i, int i2, int i3, int i4) {
-        super.update(view, i, i2, i3, i4);
-        a(view);
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
     }
 
     @Override
-    public final void update(View view, int i, int i2) {
-        super.update(view, i, i2);
-        a(view);
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

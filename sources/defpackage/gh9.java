@@ -1,350 +1,394 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.TextureView;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.io.Serializable;
-import java.util.function.IntSupplier;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.FrameDecryptor;
-import org.webrtc.FrameEncryptor;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class gh9 implements aqc, xw3, eq9, im3, vd, m9a, rw9, lh0, um0, ku5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, rh9, l18, ql9, qh9 {
-    public final byte a;
-    public final Object b;
+import android.view.animation.AnimationUtils;
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.messenger.Utilities;
+public final class gh9 implements Consumer {
+    public final mh9 a;
+    public final sg9 b;
+    public final wg9 c;
 
-    public gh9(qh3 qh3Var, ck9 ck9Var) {
-        this.a = (byte) 1;
-        this.b = qh3Var;
+    public gh9(mh9 mh9Var, sg9 sg9Var, wg9 wg9Var) {
+        this.a = mh9Var;
+        this.b = sg9Var;
+        this.c = wg9Var;
     }
 
     @Override
-    public final boolean H() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final bhd N1(View view, bhd bhdVar) {
-        hx5 J0 = bm.J0(bhdVar, false);
-        ((k9a) this.b).setPadding(J0.a, J0.b, J0.c, J0.d);
-        return bhd.b;
-    }
-
-    public final void a(int i) {
-        sp9 sp9Var = (sp9) this.b;
-        sp9Var.c = i;
-        sp9Var.e(i);
-    }
-
-    public final void b(Canvas canvas) {
-        x1a x1aVar = (x1a) this.b;
-        Paint paint = x1aVar.K;
-        RectF rectF = x1aVar.d;
-        x1aVar.d(canvas);
-        y1a y1aVar = x1aVar.P;
-        FrameLayout frameLayout = y1aVar.h;
-        TextureView textureView = y1aVar.n;
-        if (frameLayout.getVisibility() == 0 && frameLayout.getWidth() > 0) {
-            canvas.save();
-            canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
-            canvas.concat(frameLayout.getMatrix());
-            float M = (1.0f - y1aVar.U) * bm.M(12.0f);
-            rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
-            canvas.clipRect(rectF);
-            paint.setColor(-16777216);
-            canvas.drawRoundRect(rectF, M, M, paint);
-            if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
-                canvas.translate(textureView.getLeft(), textureView.getTop());
-                canvas.concat(textureView.getMatrix());
-                textureView.draw(canvas);
+    public final void accept(Object obj) {
+        int[] iArr;
+        float f;
+        boolean z;
+        float f2;
+        float f3;
+        float f4;
+        float max;
+        RectF rectF;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Paint paint;
+        Matrix matrix;
+        float f9;
+        int[] iArr2;
+        int[] iArr3;
+        boolean z2;
+        float f10;
+        Canvas canvas;
+        float f11;
+        float f12;
+        float f13;
+        float f14;
+        Canvas canvas2;
+        float f15;
+        float f16;
+        float f17;
+        sg9 sg9Var;
+        float z3;
+        Canvas canvas3 = (Canvas) obj;
+        mh9 mh9Var = this.a;
+        float[] fArr = mh9Var.W;
+        int[] iArr4 = mh9Var.Y;
+        int[] iArr5 = mh9Var.X;
+        RectF rectF2 = mh9Var.V;
+        RectF rectF3 = mh9Var.l0;
+        Paint paint2 = mh9Var.S;
+        Paint paint3 = mh9Var.N;
+        int[] iArr6 = mh9Var.Q;
+        Paint paint4 = mh9Var.k0;
+        int[] iArr7 = mh9Var.P;
+        Paint paint5 = mh9Var.U;
+        Matrix matrix2 = mh9Var.T;
+        sg9 sg9Var2 = this.b;
+        if (sg9Var2.isVerticalScrollBarEnabled()) {
+            sg9Var2.setVerticalScrollBarEnabled(false);
+        }
+        if (!mh9Var.i0) {
+            iArr = iArr4;
+            kh9 kh9Var = mh9Var.h;
+            if (kh9Var != null) {
+                mh9Var.i0 = true;
+                mh9.h0(kh9Var);
             }
-            canvas.restore();
+        } else {
+            iArr = iArr4;
         }
-    }
-
-    @Override
-    public final void c(float f) {
-        fc7 fc7Var = ((vu9) this.b).Z;
-        if (fc7Var == null) {
-            return;
-        }
-        fc7Var.b0 = f;
-        MediaController.y().f0(fc7Var, f);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 20:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
-            default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
-        }
-    }
-
-    @Override
-    public final g16 d(wq9 wq9Var) {
-        return g16.K((sr9) ((wh8) this.b).b, wq9Var);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 21:
-                ((RtpSender) obj).lambda$dispose$8(j);
-                return;
-            default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 24:
-                w6a w6aVar = (w6a) obj;
-                sy0 sy0Var = w6aVar.c;
-                fc7 E = sy0Var.E(i);
-                w6a w6aVar2 = (w6a) sy0Var.d;
-                if (E == null) {
-                    return false;
+        if (mh9Var.h != null && !Float.isNaN(mh9Var.O)) {
+            bi9 bi9Var = mh9Var.d;
+            if (bi9Var != null) {
+                if (bi9Var.k1 < 0.5f) {
+                    f = (-Utilities.l(((float) (AnimationUtils.currentAnimationTimeMillis() - bi9Var.h6)) / 150.0f)) - 1.0E-4f;
+                } else if (!bi9Var.i6) {
+                    f = 0.0f;
+                } else {
+                    f = Utilities.l(((float) (AnimationUtils.currentAnimationTimeMillis() - bi9Var.g6)) / 470.0f);
                 }
-                if (!w6aVar.J.m()) {
-                    w6aVar.J.c();
-                    sy0Var.m(0, w6aVar2.r);
-                }
-                if (w6aVar.J.m()) {
-                    w6aVar.J.f(E, view, 0);
-                    if (!w6aVar.J.m()) {
-                        sy0Var.m(0, w6aVar2.r);
+            } else {
+                f = 1.0f;
+            }
+            bi9 bi9Var2 = mh9Var.d;
+            if (bi9Var2 != null && bi9Var2.k1 > 0.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (bi9Var2 != null) {
+                f2 = Utilities.l(bi9Var2.j1);
+            } else {
+                f2 = 1.0f;
+            }
+            float f18 = 1.0f - f2;
+            boolean z4 = z;
+            float f19 = ds1.f(f18, f18, f18, 1.0f);
+            if (z4) {
+                f3 = mh9Var.d.V0();
+            } else {
+                f3 = -1.0f;
+            }
+            int i = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+            if (i >= 0) {
+                float f20 = 1.0f - f3;
+                max = ((1.0f - ((f20 * f20) * f20)) * 0.25f) + 0.75f;
+                f4 = f3;
+            } else if (f2 >= 0.999f) {
+                f4 = f3;
+                max = 1.0f;
+            } else {
+                f4 = f3;
+                max = Math.max(sg9Var2.getScaleX(), (0.25f * f19) + 0.75f);
+            }
+            if (z4) {
+                rectF = rectF2;
+                f5 = 1.0f;
+                f6 = Math.min(1.0f, f2 / 0.55f);
+            } else {
+                rectF = rectF2;
+                f5 = 1.0f;
+                f6 = 1.0f;
+            }
+            if (i >= 0 && f4 < f5) {
+                f7 = f5;
+                mh9Var.d.invalidate();
+            } else {
+                f7 = f5;
+            }
+            if (max < f7) {
+                sg9Var2.postInvalidateOnAnimation();
+            }
+            if (sg9Var2.getScaleX() != max) {
+                paint = paint4;
+                View view = sg9Var2;
+                float f21 = 0.0f;
+                while (true) {
+                    f8 = f;
+                    if (view == null || view == mh9Var.h || !(view.getParent() instanceof View)) {
+                        break;
                     }
-                    nk4 nk4Var = w6aVar.K;
-                    int i1 = E.i1();
-                    nk4Var.a = fc7.E0(E.k);
-                    nk4Var.b = i1;
+                    f21 += view.getTop();
+                    view = (View) view.getParent();
+                    f = f8;
                 }
-                return true;
-            default:
-                return ((gda) obj).V0(i, view);
-        }
-    }
-
-    @Override
-    public final void f(float r18, float r19, int r20, android.view.View r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh9.f(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((bi9) obj3).V0(((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), (Canvas) obj, (RectF) obj2);
-                return;
-            case 1:
-            default:
-                ykc ykcVar = (ykc) obj;
-                View view = (View) obj2;
-                Integer num = (Integer) number;
-                Float f = (Float) serializable;
-                Float f2 = (Float) serializable2;
-                if (((ht9[]) obj3)[0] != null && (view instanceof dx9)) {
-                    ((dx9) view).A();
-                    return;
+                if (Float.isNaN(mh9Var.O)) {
+                    z3 = sg9Var2.getHeight();
+                    matrix = matrix2;
+                } else {
+                    matrix = matrix2;
+                    z3 = xyb.z(mh9Var.O, f21, sg9Var2.getHeight(), 0.0f);
                 }
-                return;
-            case 2:
-                lm9 lm9Var = (lm9) obj3;
-                ykc ykcVar2 = (ykc) obj;
-                View view2 = (View) obj2;
-                Integer num2 = (Integer) number;
-                Float f3 = (Float) serializable;
-                Float f4 = (Float) serializable2;
-                mm9 mm9Var = lm9Var.w;
-                if (ykcVar2.a == 30) {
-                    TLRPC.TL_channels_sponsoredMessageReportResultChooseOption tL_channels_sponsoredMessageReportResultChooseOption = lm9Var.b;
-                    if (tL_channels_sponsoredMessageReportResultChooseOption != null) {
-                        TLRPC.TL_sponsoredMessageReportOption tL_sponsoredMessageReportOption = tL_channels_sponsoredMessageReportResultChooseOption.options.get(ykcVar2.d);
-                        if (tL_sponsoredMessageReportOption != null) {
-                            String str = tL_sponsoredMessageReportOption.text;
-                            byte[] bArr = tL_sponsoredMessageReportOption.option;
-                            int i = mm9.r1;
-                            mm9Var.G0(str, bArr, null);
-                            return;
+                sg9Var2.setPivotX(sg9Var2.getWidth() / 2.0f);
+                sg9Var2.setPivotY(z3);
+                sg9Var2.setScaleX(max);
+                sg9Var2.setScaleY(max);
+            } else {
+                f8 = f;
+                paint = paint4;
+                matrix = matrix2;
+            }
+            if (sg9Var2.getAlpha() != f6) {
+                sg9Var2.setAlpha(f6);
+            }
+            sg9Var2.getLocationOnScreen(iArr7);
+            mh9Var.h.getLocationOnScreen(iArr6);
+            float f22 = iArr7[1] - iArr6[1];
+            if (sg9Var2.getScaleY() > 0.01f) {
+                f9 = sg9Var2.getScaleY();
+            } else {
+                f9 = 1.0f;
+            }
+            float width = sg9Var2.getWidth();
+            if (mh9Var.Z == null) {
+                LinearGradient q0 = mh9.q0(false);
+                mh9Var.Z = q0;
+                paint3.setShader(q0);
+                PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+                paint3.setXfermode(new PorterDuffXfermode(mode));
+                LinearGradient q02 = mh9.q0(true);
+                mh9Var.R = q02;
+                paint2.setShader(q02);
+                paint2.setXfermode(new PorterDuffXfermode(mode));
+                paint5.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+            }
+            wg9 wg9Var = this.c;
+            wg9Var.getLocationOnScreen(iArr7);
+            float f23 = iArr7[1] - iArr6[1];
+            float f24 = (f23 - f22) / f9;
+            float M = ((cn.M(12.0f) + wg9Var.getHeight()) / f9) + f24;
+            q54 q54Var = mh9Var.y;
+            if (q54Var != null) {
+                float height = (f23 + wg9Var.getHeight()) - mh9Var.g0;
+                if (q54Var.O != height) {
+                    q54Var.O = height;
+                    q54Var.invalidate();
+                }
+            }
+            wg9Var.getLocationOnScreen(mh9Var.m0);
+            sg9Var2.getLocationOnScreen(mh9Var.n0);
+            float scaleX = (iArr2[0] - iArr3[0]) / sg9Var2.getScaleX();
+            rectF3.set((mh9Var.e0 / f9) + scaleX, (mh9Var.f0 / f9) + f24, ((wg9Var.getWidth() - mh9Var.e0) / f9) + scaleX, ((wg9Var.getHeight() - mh9Var.g0) / f9) + f24);
+            paint5.setAlpha(255);
+            canvas3.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint5);
+            Matrix matrix3 = matrix;
+            matrix3.setScale(1.0f, M - f24);
+            matrix3.postTranslate(0.0f, f24);
+            mh9Var.R.setLocalMatrix(matrix3);
+            Canvas canvas4 = canvas3;
+            canvas4.drawRect(0.0f, Math.min(f24, (-f22) / f9), width, M, paint2);
+            float M2 = cn.M(10.0f);
+            float f25 = ((mh9Var.O - f22) - M2) / f9;
+            float f26 = M2 / f9;
+            matrix3.setScale(1.0f, f26);
+            matrix3.postTranslate(0.0f, f25);
+            mh9Var.Z.setLocalMatrix(matrix3);
+            canvas4.drawRect(0.0f, f25, width, Math.max(f26 + f25, cn.M(200.0f) + sg9Var2.getHeight()), paint3);
+            if (f8 < 1.0f && !z4) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z4) {
+                f10 = f2;
+            } else {
+                f10 = f8;
+            }
+            bi9 bi9Var3 = mh9Var.d;
+            float f27 = 90.0f;
+            if (bi9Var3 != null) {
+                mh9Var.h0 = mh9Var.r - (bi9Var3.H0() - cn.M(8.0f));
+                float translationY = wg9Var.getTranslationY();
+                float f28 = mh9Var.h0;
+                if (translationY != f28) {
+                    wg9Var.setTranslationY(f28);
+                    wg9Var.invalidate();
+                }
+                if (f10 < 1.0f) {
+                    if (f10 >= 0.0f) {
+                        float max2 = Math.max(0.0f, Math.min(1.0f, f10));
+                        float f29 = 1.0f - max2;
+                        f16 = Math.min(1.0f, max2 / 0.35f);
+                        f17 = ((1.0f - ((f29 * f29) * f29)) * 0.15f) + 0.85f;
+                    } else {
+                        float max3 = Math.max(0.0f, Math.min(1.0f, ((-f10) * 150.0f) / 90.0f));
+                        f17 = ds1.f(max3, 0.15f, max3, 1.0f);
+                        f16 = 1.0f - max3;
+                    }
+                } else {
+                    f16 = 1.0f;
+                    f17 = 1.0f;
+                }
+                if (wg9Var.getScaleX() != f17) {
+                    wg9Var.setPivotX(wg9Var.getWidth() / 2.0f);
+                    wg9Var.setPivotY(wg9Var.getHeight() / 2.0f);
+                    wg9Var.setScaleX(f17);
+                    wg9Var.setScaleY(f17);
+                    wg9Var.invalidate();
+                }
+                if (wg9Var.getAlpha() != f16) {
+                    wg9Var.setAlpha(f16);
+                }
+                if ((f17 != 1.0f || f16 != 1.0f) && (sg9Var = mh9Var.d0) != null) {
+                    sg9Var.postInvalidateOnAnimation();
+                }
+            }
+            float max4 = Math.max(0.0f, -f22);
+            float f30 = mh9Var.O - f22;
+            int i2 = 0;
+            float f31 = 0.0f;
+            while (true) {
+                float f32 = f27;
+                if (i2 >= sg9Var2.getChildCount()) {
+                    break;
+                }
+                View childAt = sg9Var2.getChildAt(i2);
+                if (!(childAt instanceof rg9)) {
+                    f14 = f8;
+                    canvas2 = canvas4;
+                } else {
+                    rg9 rg9Var = (rg9) childAt;
+                    if (f31 == 0.0f) {
+                        f31 = childAt.getHeight();
+                    }
+                    if (z2 && f31 > 0.0f) {
+                        float C = ax2.C(f30, max4, f31, 1.0f);
+                        float height2 = (childAt.getHeight() / 2.0f) + childAt.getTop();
+                        if (f8 >= 0.0f) {
+                            f14 = f8;
+                            canvas2 = canvas4;
+                            f15 = (bi9.S(Math.max(0.0f, Math.min(1.0f, ((f8 * 470.0f) - (Math.max(0.0f, ((f30 - height2) / f31) - 0.5f) * Math.min(45.0f, 250.0f / C))) / 220.0f)), 1.2f) * 0.5f) + 0.5f;
+                        } else {
+                            f14 = f8;
+                            canvas2 = canvas4;
+                            float max5 = Math.max(0.0f, Math.min(1.0f, (((-f14) * 150.0f) - (Math.max(0.0f, ((height2 - max4) / f31) - 0.5f) * Math.min(25.0f, 60.0f / Math.max(1.0f, C - 1.0f)))) / f32));
+                            f15 = ds1.f(max5, 0.4f, max5, 1.0f);
                         }
-                        return;
+                    } else {
+                        f14 = f8;
+                        canvas2 = canvas4;
+                        f15 = 1.0f;
                     }
-                    TLRPC.TL_reportResultChooseOption tL_reportResultChooseOption = lm9Var.c;
-                    if (tL_reportResultChooseOption != null) {
-                        TLRPC.TL_messageReportOption tL_messageReportOption = tL_reportResultChooseOption.options.get(ykcVar2.d);
-                        if (tL_messageReportOption != null) {
-                            String str2 = tL_messageReportOption.text;
-                            byte[] bArr2 = tL_messageReportOption.option;
-                            int i2 = mm9.r1;
-                            mm9Var.G0(str2, bArr2, null);
-                            return;
-                        }
-                        return;
+                    if (rg9Var.r != f15) {
+                        rg9Var.r = f15;
+                        rg9Var.invalidate();
                     }
-                    TLRPC.TL_reportResultAddComment tL_reportResultAddComment = lm9Var.d;
-                    if (tL_reportResultAddComment != null) {
-                        byte[] bArr3 = tL_reportResultAddComment.option;
-                        if (bArr3 != null) {
-                            int i3 = mm9.r1;
-                            mm9Var.G0(null, bArr3, null);
-                            return;
-                        }
-                        return;
-                    }
-                    CharSequence charSequence = ykcVar2.m;
-                    int i4 = mm9.r1;
-                    mm9Var.G0(charSequence, null, null);
-                    return;
                 }
-                return;
+                i2++;
+                f27 = f32;
+                canvas4 = canvas2;
+                f8 = f14;
+            }
+            float f33 = f8;
+            Canvas canvas5 = canvas4;
+            if (z2 && f31 > 0.0f) {
+                float C2 = ax2.C(f30, max4, f31, 1.0f);
+                if (mh9Var.j0 == null) {
+                    mh9Var.j0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 0, -16777216, Shader.TileMode.CLAMP);
+                }
+                if (f33 >= 0.0f) {
+                    f11 = 1.0f;
+                    matrix3.setScale(1.0f, f31);
+                    matrix3.postTranslate(0.0f, (f30 - (Math.max(-1.0f, ((f33 * 470.0f) - 38.5f) / Math.min(45.0f, 250.0f / C2)) * f31)) - (f31 / 2.0f));
+                } else {
+                    f11 = 1.0f;
+                    matrix3.setScale(1.0f, f31);
+                    matrix3.postTranslate(0.0f, ((Math.max(-1.0f, (((-f33) * 150.0f) - 76.5f) / Math.min(25.0f, 60.0f / Math.max(1.0f, C2 - 1.0f))) * f31) + max4) - (f31 / 2.0f));
+                }
+                mh9Var.j0.setLocalMatrix(matrix3);
+                Paint paint6 = paint;
+                paint6.setShader(mh9Var.j0);
+                if (paint6.getXfermode() == null) {
+                    paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+                }
+                canvas = canvas5;
+                canvas.drawRect(0.0f, 0.0f, width, sg9Var2.getHeight(), paint6);
+                sg9Var2.invalidate();
+            } else {
+                canvas = canvas5;
+                f11 = 1.0f;
+            }
+            q54 q54Var2 = mh9Var.y;
+            if (q54Var2 != null) {
+                RectF rectF4 = q54Var2.J;
+                if (q54Var2.y > 0.003f && !rectF4.isEmpty()) {
+                    RectF rectF5 = rectF;
+                    rectF5.set(rectF4);
+                    fArr[0] = rectF4.height() / 2.0f;
+                    fArr[1] = q54Var2.H;
+                    mh9Var.y.getLocationOnScreen(iArr5);
+                    int[] iArr8 = iArr;
+                    sg9Var2.getLocationOnScreen(iArr8);
+                    if (sg9Var2.getScaleX() > 0.01f) {
+                        f12 = sg9Var2.getScaleX();
+                    } else {
+                        f12 = f11;
+                    }
+                    if (sg9Var2.getScaleY() > 0.01f) {
+                        f13 = sg9Var2.getScaleY();
+                    } else {
+                        f13 = f11;
+                    }
+                    float f34 = iArr5[0] - iArr8[0];
+                    float f35 = iArr5[1] - iArr8[1];
+                    rectF5.set((rectF5.left + f34) / f12, (rectF5.top + f35) / f13, (rectF5.right + f34) / f12, (rectF5.bottom + f35) / f13);
+                    fArr[0] = fArr[0] / f13;
+                    paint5.setAlpha((int) (fArr[1] * 255.0f));
+                    float f36 = fArr[0];
+                    canvas.drawRoundRect(rectF5, f36, f36, paint5);
+                }
+            }
         }
     }
 
-    @Override
-    public final int m(k0c k0cVar, boolean z) {
-        return ((IntSupplier) this.b).getAsInt();
-    }
-
-    @Override
-    public final void p() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                jq9 jq9Var = (jq9) obj;
-                wq9 wq9Var = jq9Var.d;
-                vl0 vl0Var = jq9Var.f;
-                if (vl0Var != null) {
-                    vl0Var.s = true;
-                    vl0Var.r = wq9Var.r2;
-                }
-                if (vl0Var != null) {
-                    TL_iv.PageBlock pageBlock = vl0Var.b;
-                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        ((TL_iv.pageBlockDetails) pageBlock).title = fx9.f(wq9Var.getText());
-                    }
-                }
-                qs9 qs9Var = jq9Var.h;
-                if (qs9Var != null && jq9Var.f != null) {
-                    qs9Var.a.e4();
-                    return;
-                }
-                return;
-            case 10:
-                ((iw9) obj).g();
-                return;
-            default:
-                qw9 qw9Var = (qw9) obj;
-                vl0 vl0Var2 = qw9Var.a;
-                if (vl0Var2 != null) {
-                    vl0Var2.s = true;
-                    vl0Var2.r = qw9Var.r.r2;
-                }
-                qw9Var.w();
-                ps9 ps9Var = qw9Var.F;
-                if (ps9Var != null && qw9Var.a != null) {
-                    ps9Var.a.e4();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean r(defpackage.om3 r24, java.util.ArrayList r25, java.lang.CharSequence r26, boolean r27, boolean r28, int r29, int r30, defpackage.scc r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh9.r(om3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, scc):boolean");
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 18:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
-                return;
-            default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean t(om3 om3Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        ((sj7) this.b).run();
-    }
-
-    @Override
-    public final boolean v(View view) {
-        return false;
-    }
-
-    @Override
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        a2a a2aVar = (a2a) this.b;
-        if (z && !z2) {
-            a2aVar.a();
-        }
-    }
-
-    @Override
-    public final void x(long j, m88 m88Var) {
-        w9e.a(j, m88Var, ((kaa) this.b).c);
-    }
-
-    public gh9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void g(float f) {
-    }
-
-    @Override
-    public final void o(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void G(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void s(View view, float f, float f2) {
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

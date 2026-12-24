@@ -1,48 +1,35 @@
 package defpackage;
-public final class u0g extends lyf {
-    public static final u0g r = new u0g(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class u0g extends h7g {
+    private static final u0g zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private int zzg;
 
-    public u0g(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    static {
+        ?? h7gVar = new h7g();
+        zzb = h7gVar;
+        h7g.e(u0g.class, h7gVar);
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        nmf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final Object h(int i, h7g h7gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new g7g(zzb);
+                }
+                return new h7g();
+            }
+            return new e9g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", vrf.w, "zzf", "zzg", ho2.n});
+        }
+        return (byte) 1;
     }
 }

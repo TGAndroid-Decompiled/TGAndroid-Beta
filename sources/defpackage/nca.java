@@ -1,27 +1,33 @@
 package defpackage;
+public class nca extends b2 implements u23 {
+    public final x13 e;
 
-import android.os.Build;
-public final class nca implements u45, t45 {
-    public final oca a;
-
-    public nca(oca ocaVar) {
-        this.a = ocaVar;
+    public nca(x13 x13Var, k23 k23Var) {
+        super(k23Var, true);
+        this.e = x13Var;
     }
 
     @Override
-    public final int i() {
-        return p0c.u0(p0c.X5, this.a.H0);
+    public final boolean A() {
+        return true;
     }
 
     @Override
-    public final void o(int i) {
-        oca ocaVar = this.a;
-        wt3 wt3Var = ocaVar.c2;
-        if (Build.VERSION.SDK_INT >= 31 && wt3Var != null) {
-            if (q7e.a(i, 4)) {
-                wt3Var.h(ocaVar.V0.e());
-            }
-            wt3Var.e(ocaVar.e2, ocaVar.b.getWidth(), ocaVar.b.getHeight());
+    public void f(Object obj) {
+        we8.b(jef.a(this.e), v1f.a(obj));
+    }
+
+    @Override
+    public void g(Object obj) {
+        this.e.resumeWith(v1f.a(obj));
+    }
+
+    @Override
+    public final u23 getCallerFrame() {
+        x13 x13Var = this.e;
+        if (x13Var instanceof u23) {
+            return (u23) x13Var;
         }
+        return null;
     }
 }

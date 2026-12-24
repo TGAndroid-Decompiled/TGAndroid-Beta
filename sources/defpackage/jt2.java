@@ -1,30 +1,54 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class jt2 extends it2 {
-    public final yna d;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class jt2 implements TextWatcher {
+    public final byte a;
+    public final qt2 b;
 
-    public jt2() {
-        super((byte) 0);
-        this.d = new yna(Shader.TileMode.CLAMP);
+    public jt2(qt2 qt2Var, byte b) {
+        this.a = b;
+        this.b = qt2Var;
     }
 
     @Override
-    public final void D0(Canvas canvas, p9d p9dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(p9dVar.c(), p9dVar);
-        Bitmap a = p9dVar.a();
-        yna ynaVar = this.d;
-        boolean c = f | ynaVar.c(a);
-        ynaVar.d.setLocalMatrix(p9dVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ynaVar.d, ((yna) this.b).d, PorterDuff.Mode.SRC_OVER));
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        qt2 qt2Var = this.b;
+        switch (b) {
+            case 0:
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(qt2Var.K1);
+                qt2Var.K1 = obj;
+                qt2Var.y1.h(0L, qt2Var.n1, 0L, 0L, null, false, obj, isEmpty);
+                return;
+            default:
+                qt2Var.L1 = editable.toString();
+                qt2Var.z1.j3.O(true);
+                return;
         }
-        c(canvas, p9dVar);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

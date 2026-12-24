@@ -1,73 +1,121 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class akb extends TLObject {
-    public final TL_stories.StoryItem a;
+import java.util.concurrent.atomic.AtomicReference;
+import sun.misc.Unsafe;
+public final class akb implements iv4, d25, jv4 {
+    public static final long e = ez.a.objectFieldOffset(akb.class.getDeclaredField("_state$volatile"));
+    private volatile Object _state$volatile;
+    public bkb[] a;
     public int b;
+    public int c;
+    public int d;
 
-    public akb(TL_stories.StoryItem storyItem) {
+    public akb(Object obj) {
+        this._state$volatile = obj;
+    }
+
+    public final void a(bkb bkbVar) {
+        synchronized (this) {
+            int i = this.b - 1;
+            this.b = i;
+            if (i == 0) {
+                this.c = 0;
+            }
+            bkbVar.getClass();
+            bkbVar.a.set(null);
+        }
+    }
+
+    public final void b(Object obj) {
+        if (obj == null) {
+            obj = l4e.a;
+        }
+        d(null, obj);
+    }
+
+    @Override
+    public final Object c(Object obj, x13 x13Var) {
+        b(obj);
+        return nuc.a;
+    }
+
+    public final boolean d(Object obj, Object obj2) {
         int i;
-        int i2;
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        if (storyItem.detectedLng != null) {
-            i = 2;
-        } else {
-            i = 0;
+        bkb[] bkbVarArr;
+        e36 e36Var;
+        synchronized (this) {
+            Unsafe unsafe = ez.a;
+            long j = e;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (obj != null && !q46.a(objectVolatile, obj)) {
+                return false;
+            }
+            if (q46.a(objectVolatile, obj2)) {
+                return true;
+            }
+            unsafe.putObjectVolatile(this, j, obj2);
+            int i2 = this.d;
+            if ((i2 & 1) == 0) {
+                int i3 = i2 + 1;
+                this.d = i3;
+                bkb[] bkbVarArr2 = this.a;
+                while (true) {
+                    if (bkbVarArr2 != null) {
+                        for (bkb bkbVar : bkbVarArr2) {
+                            if (bkbVar != null) {
+                                AtomicReference atomicReference = bkbVar.a;
+                                while (true) {
+                                    Object obj3 = atomicReference.get();
+                                    if (obj3 != null && obj3 != (e36Var = d6e.b)) {
+                                        e36 e36Var2 = d6e.a;
+                                        if (obj3 == e36Var2) {
+                                            while (!atomicReference.compareAndSet(obj3, e36Var)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                        } else {
+                                            while (!atomicReference.compareAndSet(obj3, e36Var2)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                            ((zd1) obj3).resumeWith(nuc.a);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    synchronized (this) {
+                        i = this.d;
+                        if (i == i3) {
+                            this.d = i3 + 1;
+                            return true;
+                        }
+                        bkbVarArr = this.a;
+                    }
+                    bkbVarArr2 = bkbVarArr;
+                    i3 = i;
+                }
+            } else {
+                this.d = i2 + 2;
+                return true;
+            }
         }
-        int i3 = (z ? 1 : 0) + i;
-        this.b = i3;
-        if (storyItem.translatedText != null) {
-            i2 = 4;
-        } else {
-            i2 = 0;
-        }
-        int i4 = i3 + i2;
-        this.b = i4;
-        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2 = true;
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        if ((readInt32 & 1) == 0) {
-            z2 = false;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
+    public final java.lang.Object e(defpackage.jv4 r14, defpackage.x13 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.akb.e(jv4, x13):java.lang.Object");
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
+    public final iv4 l(int i, y31 y31Var) {
+        if ((((i >= 0 && i < 2) || i == -2) && y31Var == y31.b) || ((i == 0 || i == -3) && y31Var == y31.a)) {
+            return this;
         }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
-        }
+        return new ol1(this, v94.a, i, y31Var, (byte) 1);
     }
 }

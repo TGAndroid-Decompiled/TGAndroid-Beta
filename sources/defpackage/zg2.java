@@ -1,19 +1,30 @@
 package defpackage;
-public final class zg2 implements vpc {
+public final class zg2 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
+    public final fh2 b;
 
-    public zg2(Object obj, Object obj2, boolean z, byte b) {
+    public zg2(fh2 fh2Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+        this.b = fh2Var;
     }
 
     @Override
-    public final void a(java.lang.Object r12, java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg2.a(java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        fh2 fh2Var = this.b;
+        switch (b) {
+            case 0:
+                j38.f(fh2Var.C.a).k(168, Long.valueOf(fh2Var.c), Long.valueOf(fh2Var.b.id), Boolean.FALSE);
+                return;
+            case 1:
+                fh2Var.E = false;
+                fh2Var.d();
+                j38.f(fh2Var.C.a).k(174, new Object[0]);
+                return;
+            case 2:
+            default:
+                fh2Var.e();
+                return;
+        }
     }
 }

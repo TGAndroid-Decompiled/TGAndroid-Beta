@@ -1,197 +1,272 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.TextPaint;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.Random;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class vu8 {
-    public static final int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138};
+public final class vu8 extends a51 {
+    public final LinearLayout a;
+    public final TextView b;
+    public final yj9 c;
+    public final RectF d;
+    private final Path e;
+    public final zn0 f;
+    public ValueAnimator h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public boolean x;
 
-    public static void A(String str, String str2, String str3, StringBuilder sb) {
-        sb.append(str);
-        sb.append(str2);
-        sb.append(str3);
+    public vu8(Context context, h8c h8cVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
+        super(context, h8cVar);
+        this.d = new RectF();
+        this.e = new Path();
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.s = 1.0f;
+        this.w = 1.0f;
+        setPadding(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
+        setBackground(Integer.MIN_VALUE, 24);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
+        ?? imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageDrawable(drawable);
+        imageView.setColorFilter(-1);
+        linearLayout.addView((View) imageView, mgf.o(24, 24));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setGravity(16);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(spannableStringBuilder);
+        linearLayout.addView(textView, mgf.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, mgf.e(-1, 48, 17));
+        this.f = new zn0(new xc8(this, (byte) 12));
     }
 
-    public static boolean B(Object obj) {
-        if (obj != null) {
-            return true;
-        }
-        return false;
+    public static float h(float f) {
+        return Math.max(0.0f, Math.min(1.0f, f));
     }
 
-    public static int C(float f, int i, int i2) {
-        return i2 - (bm.M(f) + i);
+    @Override
+    public final z41 createTransition() {
+        return new oo4(this, (byte) 28);
     }
 
-    public static int D(up5 up5Var, float f, int i) {
-        up5Var.getClass();
-        return bm.M(f) + i;
-    }
-
-    public static int E(float f, int i, int i2) {
-        return (i - bm.M(f)) / i2;
-    }
-
-    public static int F(int i) {
-        if (i != 0) {
-            return i - 1;
-        }
-        throw null;
-    }
-
-    public static int[] G(int i) {
-        int[] iArr = new int[i];
-        System.arraycopy(a, 0, iArr, 0, i);
-        return iArr;
-    }
-
-    public static int a(ax axVar) {
-        int boundLeft = axVar.getBoundLeft();
-        int boundRight = axVar.getBoundRight();
-        if (boundLeft >= 0 && boundRight >= 0 && boundRight >= boundLeft) {
-            return boundRight - boundLeft;
-        }
-        return -1;
-    }
-
-    public static Integer b(int i) {
-        if (i == 0) {
-            return null;
-        }
-        return Integer.valueOf(i - 1);
-    }
-
-    public static boolean c(int i, int i2) {
-        if (i != 0) {
-            if (i == i2) {
-                return true;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float width = (getWidth() - cn.M(8.0f)) * this.n;
+        float M = cn.M(48.0f) * this.r;
+        RectF rectF = this.d;
+        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
+        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+        this.background.setAlpha(Math.round(this.w * 255.0f));
+        this.background.draw(canvas);
+        this.background.setAlpha(255);
+        if (this.s > 0.0f) {
+            canvas.save();
+            this.e.rewind();
+            float f = M / 2.0f;
+            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.e);
+            int i = (this.s > 1.0f ? 1 : (this.s == 1.0f ? 0 : -1));
+            zn0 zn0Var = this.f;
+            if (i < 0 && zn0Var.c == null) {
+                zn0Var.b(getWidth(), getHeight(), 2.0f, cn.M(3.0f));
             }
-            return false;
+            zn0Var.setBounds(0, 0, getWidth(), getHeight());
+            zn0Var.i = Math.round(this.s * 255.0f);
+            zn0Var.draw(canvas);
+            canvas.restore();
         }
-        throw null;
     }
 
-    public static double d(double d, double d2, double d3) {
-        return (Math.cos(d) * d2) + d3;
+    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final oy2 oy2Var) {
+        final boolean z2;
+        float f;
+        long j;
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.transitionRunningEnter = false;
+        }
+        this.f.a();
+        a51.IN_OUT_OFFSET_Y.b(this, 0.0f);
+        runnable.run();
+        if (z && this.x) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            f = 220.0f;
+        } else if (z) {
+            f = 320.0f;
+        } else {
+            f = 180.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, f);
+        this.h = ofFloat;
+        if (z2) {
+            j = 220;
+        } else if (z) {
+            j = 320;
+        } else {
+            j = 180;
+        }
+        ofFloat.setDuration(j);
+        this.h.setInterpolator(null);
+        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                vu8.this.i(z2, oy2Var, z, valueAnimator2);
+            }
+        });
+        this.h.addListener(new fh8(this, runnable2, (byte) 2));
+        if (z2) {
+            this.w = 1.0f;
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            setAlpha(0.0f);
+            setScaleX(0.92f);
+            setScaleY(0.92f);
+            if (Build.VERSION.SDK_INT >= 31) {
+                setRenderEffect(null);
+            }
+        } else if (z) {
+            this.w = 0.0f;
+            this.s = 0.0f;
+            this.r = 0.0f;
+            this.n = 0.0f;
+        } else {
+            setAlpha(1.0f);
+            setScaleX(1.0f);
+            setScaleY(1.0f);
+        }
+        this.h.start();
     }
 
-    public static float e(TextView textView, TextPaint textPaint) {
-        return textPaint.measureText(textView.getText().toString());
+    @Override
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 
-    public static float f(Random random, float f, float f2) {
-        return (random.nextFloat() * f) + f2;
+    public final void i(boolean z, oy2 oy2Var, boolean z2, ValueAnimator valueAnimator) {
+        float h;
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode;
+        float sin;
+        Float valueOf = Float.valueOf(0.0f);
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        if (z) {
+            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            this.w = 1.0f;
+            setAlpha(pow);
+            float f = (pow * 0.08f) + 0.92f;
+            setScaleX(f);
+            setScaleY(f);
+            oy2Var.accept(valueOf);
+            invalidate();
+            return;
+        }
+        if (z2) {
+            if (floatValue <= 200.0f) {
+                float h2 = 1.0f - h(floatValue / 200.0f);
+                this.n = (1.0f - (h2 * h2)) * 1.027027f;
+            } else {
+                float h3 = 1.0f - h((floatValue - 200.0f) / 120.0f);
+                this.n = y50.y(h3, 0.027027028f, h3, 1.0f);
+            }
+            if (floatValue < 160.0f) {
+                sin = 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d));
+            } else {
+                sin = (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
+            }
+            this.r = sin;
+            this.s = h((floatValue - 130.0f) / 70.0f);
+            this.w = h(floatValue / 160.0f);
+        } else {
+            this.s = 1.0f - h(floatValue / 60.0f);
+            float h4 = h(floatValue / 150.0f);
+            this.n = 1.0f - (((float) Math.pow(h4, 0.7d)) * 0.8783784f);
+            this.r = ds1.f(h4, 0.625f, h4, 1.0f);
+            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h4 * 0.15f));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            if (z2) {
+                h = (1.0f - h(floatValue / 160.0f)) * cn.M(6.0f);
+            } else {
+                h = (h(floatValue / 180.0f) + 1.0f) * cn.M(3.0f);
+            }
+            if (h > 0.01f) {
+                tileMode = Shader.TileMode.DECAL;
+                renderEffect = RenderEffect.createBlurEffect(h, h, tileMode);
+            } else {
+                renderEffect = null;
+            }
+            setRenderEffect(renderEffect);
+        }
+        oy2Var.accept(valueOf);
+        invalidate();
     }
 
-    public static int g(float f, int i, int i2) {
-        return View.MeasureSpec.makeMeasureSpec(i - bm.M(f), i2);
+    public final void j(Canvas canvas, int i) {
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
+        drawChild(canvas, this.a, getDrawingTime());
+        canvas.restoreToCount(saveLayerAlpha);
     }
 
-    public static int h(int i, int i2, int i3, int i4) {
-        return ((i - i2) / i3) + i4;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.h = null;
+        }
+        this.f.a();
     }
 
-    public static int i(up5 up5Var, float f, int i) {
-        up5Var.getClass();
-        return i - bm.M(f);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(cn.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - cn.M(24.0f)));
+        if (this.x) {
+            TextView textView = this.b;
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            LinearLayout linearLayout = this.a;
+            int paddingRight2 = linearLayout.getPaddingRight();
+            min = Math.min(min, cn.M(24.0f) + paddingRight2 + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ((int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()))));
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), 1073741824));
     }
 
-    public static ry0 j(Activity activity, boolean z, int i, k0c k0cVar) {
-        ry0 ry0Var = new ry0(i, k0cVar, activity, z);
-        ry0Var.F();
-        return ry0Var;
-    }
-
-    public static qu2 k(String str, int i, int i2, int i3, wu2 wu2Var) {
-        pu2 e = xr1.e();
-        e.b = str;
-        e.w(i);
-        e.x(i2, i3);
-        return e.v(wu2Var);
-    }
-
-    public static qu2 l(String str, String str2, int i, wu2 wu2Var) {
-        pu2 e = xr1.e();
-        e.b = str;
-        e.c = str2;
-        e.w(i);
-        return e.v(wu2Var);
-    }
-
-    public static TextView m(FrameLayout frameLayout, TextView textView, FrameLayout.LayoutParams layoutParams, Context context) {
-        frameLayout.addView(textView, layoutParams);
-        return new TextView(context);
-    }
-
-    public static String n(long j, String str, String str2) {
-        return str + j + str2;
-    }
-
-    public static StringBuilder o(long j, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(j);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static StringBuilder p(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q(int i, String str, String str2) {
-        rtd.f(str2, str + i);
-    }
-
-    public static void r(long j, StringBuilder sb) {
-        sb.append(j);
-        zf4.b(sb.toString());
-    }
-
-    public static void s(qm0 qm0Var, float f, float f2) {
-        qm0Var.s(f);
-        qm0Var.r(bm.M(f2));
-    }
-
-    public static void t(ViewPropertyAnimator viewPropertyAnimator, float f, long j) {
-        viewPropertyAnimator.alpha(f).setDuration(j).start();
-    }
-
-    public static void u(ViewPropertyAnimator viewPropertyAnimator, a73 a73Var, long j) {
-        viewPropertyAnimator.setInterpolator(a73Var).setDuration(j).start();
-    }
-
-    public static void v(FrameLayout frameLayout, k0c k0cVar, TLRPC.TL_error tL_error, boolean z) {
-        new j41(frameLayout, k0cVar).g0(tL_error, z);
-    }
-
-    public static void w(TextView textView, int i, float f) {
-        textView.setTypeface(bm.o());
-        textView.setTextSize(i, f);
-    }
-
-    public static void x(TextView textView, int i, float f, int i2, int i3) {
-        textView.setTextSize(i, f);
-        textView.setLines(i2);
-        textView.setMaxLines(i3);
-    }
-
-    public static void y(TextView textView, int i, k0c k0cVar, String str, int i2) {
-        r1c.X(textView, i, k0cVar);
-        textView.setText(wi6.M0(i2, str));
-    }
-
-    public static void z(String str, int i, AlertDialog$Builder alertDialog$Builder, vd vdVar) {
-        alertDialog$Builder.g(wi6.M0(i, str), vdVar);
-        alertDialog$Builder.o();
+    @Override
+    public final void onShow() {
+        super.onShow();
+        this.c.d();
     }
 }

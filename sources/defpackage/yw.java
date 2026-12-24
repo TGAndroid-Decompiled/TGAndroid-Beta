@@ -1,249 +1,103 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class yw implements azb, jq7, gvb {
-    public SpannableStringBuilder E;
-    public int F = -1;
-    public int G = -1;
-    public int H = -1;
-    public xm I;
-    public ArrayList J;
-    public Stack K;
-    public AtomicReference L;
-    public View M;
-    public final up5 a;
-    public View b;
-    public boolean c;
-    public StaticLayout d;
-    public kd6 e;
-    public kd6 f;
-    public kd6 h;
-    public TL_iv.PageBlock n;
-    public TL_iv.RichText r;
-    public int s;
-    public int w;
-    public int x;
-    public CharSequence y;
+public final class yw extends HorizontalScrollView implements e8c, dy {
+    public final iv5 a;
+    public final FrameLayout b;
+    public final ImageView c;
+    public int d;
 
-    public yw(up5 up5Var) {
-        this.a = up5Var;
+    public yw(Activity activity, iv5 iv5Var) {
+        super(activity);
+        this.a = iv5Var;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        addView(frameLayout, mgf.c(-2.0f, -2));
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, mgf.c(-2.0f, -2));
+        updateColors();
     }
 
     @Override
-    public final Layout a() {
+    public int getBoundLeft() {
+        if (this.d > getMeasuredWidth()) {
+            return 0;
+        }
+        return (getMeasuredWidth() - this.d) / 2;
+    }
+
+    @Override
+    public int getBoundRight() {
+        if (this.d > getMeasuredWidth()) {
+            return getMeasuredWidth();
+        }
+        return (getMeasuredWidth() + this.d) / 2;
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        return getBoundRight();
+    }
+
+    public int getMinWidth() {
         return this.d;
     }
 
     @Override
-    public final int b() {
-        return 0;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final void d(Canvas canvas, View view) {
-        float width;
-        Object obj;
-        TL_iv.RichText richText;
-        this.c = true;
-        this.b = view;
-        up5 up5Var = this.a;
-        float f = 0.0f;
-        if (!up5Var.F.isEmpty()) {
-            lx lxVar = (lx) up5Var.F.get(up5Var.H);
-            if (lxVar.c == this.n && ((obj = lxVar.b) == (richText = this.r) || ((obj instanceof String) && richText == null))) {
-                if (-1 != lxVar.a) {
-                    kd6 kd6Var = new kd6(true);
-                    this.h = kd6Var;
-                    kd6Var.n = false;
-                    kd6Var.d(this.d, lxVar.a, 0.0f);
-                    this.h.o = 0;
-                    StaticLayout staticLayout = this.d;
-                    int i = lxVar.a;
-                    staticLayout.getSelectionPath(i, up5Var.G.length() + i, this.h);
-                    this.h.n = true;
-                }
-            } else {
-                this.h = null;
-            }
-        } else {
-            this.h = null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = this.d;
+        if (i6 > i5) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
         }
-        kd6 kd6Var2 = this.h;
-        if (kd6Var2 != null) {
-            canvas.drawPath(kd6Var2, o.A1);
-        }
-        kd6 kd6Var3 = this.e;
-        if (kd6Var3 != null) {
-            canvas.drawPath(kd6Var3, o.z1);
-        }
-        kd6 kd6Var4 = this.f;
-        if (kd6Var4 != null) {
-            canvas.drawPath(kd6Var4, o.B1);
-        }
-        if (up5Var.c.h(canvas, this)) {
-            view.invalidate();
-        }
-        if (up5Var.d == this && up5Var.b == null && up5Var.h) {
-            int lineCount = this.d.getLineCount();
-            StaticLayout staticLayout2 = this.d;
-            if (lineCount == 1) {
-                width = staticLayout2.getLineWidth(0);
-                f = this.d.getLineLeft(0);
-            } else {
-                width = staticLayout2.getWidth();
-            }
-            canvas.drawRect((-bm.M(2.0f)) + f, 0.0f, f + width + bm.M(2.0f), this.d.getHeight(), o.y1);
-        }
-        ArrayList arrayList = this.J;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            d1b.g(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
-        } else {
-            this.d.draw(canvas);
-        }
-        this.c = false;
+        FrameLayout frameLayout = this.b;
+        frameLayout.layout((i5 - i6) / 2, 0, (i5 + i6) / 2, frameLayout.getMeasuredHeight());
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public final View f() {
-        View view = this.M;
-        if (view != null) {
-            return view;
-        }
-        return this.b;
-    }
-
-    @Override
-    public final String g() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return this.y;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.x;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return this.d.getText();
-    }
-
-    @Override
-    public final int getX() {
-        return this.s;
-    }
-
-    @Override
-    public final int getY() {
-        return this.w;
-    }
-
-    @Override
-    public final void h(View view) {
-        if (view == null) {
-            view = this.M;
-        }
-        bn.release(view, this.I);
-        this.M = null;
-    }
-
-    @Override
-    public final void i(int i) {
-        this.x = i;
-    }
-
-    @Override
-    public final void j(int i) {
-        this.w = i;
-    }
-
-    @Override
-    public final void k(View view) {
-        this.M = view;
-        StaticLayout staticLayout = this.d;
-        if (staticLayout != null) {
-            this.I = bn.update(0, view, false, this.I, staticLayout);
+    public void setBlock(TL_iv.pageBlockMath pageblockmath) {
+        uc6 a;
+        ImageView imageView = this.c;
+        imageView.setImageBitmap(null);
+        iv5 iv5Var = this.a;
+        iv5Var.getClass();
+        int M = cn.M(18.0f);
+        iv5Var.getClass();
+        imageView.setPadding(M, 0, cn.M(18.0f), 0);
+        imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
+        iv5Var.getClass();
+        this.d = cn.M(36.0f);
+        if (pageblockmath != null && (a = uc6.a(pageblockmath.source, cn.M(20.0f), false)) != null) {
+            imageView.setImageBitmap(a.a);
+            int D = j19.D(iv5Var, 36.0f, a.b);
+            this.d = D;
+            imageView.setLayoutParams(new FrameLayout.LayoutParams(D, a.c));
         }
     }
 
     @Override
-    public final void l(int i) {
-        this.s = i;
+    public final void updateColors() {
+        ((o) this.a).getClass();
+        this.c.setColorFilter(new PorterDuffColorFilter(l8c.t0(l8c.A6), PorterDuff.Mode.SRC_IN));
     }
 
-    public final int m() {
-        int i = this.F;
-        if (i != -1) {
-            return i;
-        }
-        this.F = this.d.getWidth();
-        int i2 = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.F;
-            if (i2 < lineCount) {
-                this.F = Math.min(i3, (int) this.d.getLineLeft(i2));
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int n() {
-        int i = this.G;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        this.G = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.G;
-            if (i2 < lineCount) {
-                this.G = Math.max(i3, (int) this.d.getLineRight(i2));
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int o() {
-        int i = this.H;
-        if (i != -1) {
-            return i;
-        }
-        this.H = 0;
-        if (this.d.getLineCount() > 0) {
-            int i2 = this.H;
-            StaticLayout staticLayout = this.d;
-            this.H = Math.max(i2, (int) staticLayout.getLineRight(staticLayout.getLineCount() - 1));
-        }
-        return this.H;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

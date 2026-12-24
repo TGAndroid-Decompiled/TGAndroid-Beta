@@ -1,82 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class cy1 extends b02 {
-    public final ChatActivityEnterView A0;
-    public final byte z0 = 0;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class cy1 extends FrameLayout {
+    public final h8c a;
+    public by1 b;
+    public c33 c;
+    public boolean d;
 
-    public cy1(ChatActivityEnterView chatActivityEnterView, Context context, k0c k0cVar) {
-        super(2131231510, k0cVar, context, true);
-        this.A0 = chatActivityEnterView;
+    public cy1(Context context, h8c h8cVar) {
+        super(context);
+        this.a = h8cVar;
     }
 
-    @Override
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.c();
-            default:
-                return super.b();
+    public final void a(int i, boolean z) {
+        if (this.c == null) {
+            c33 c33Var = new c33(getContext(), this.a);
+            this.c = c33Var;
+            c33Var.setReverse(this.d);
+            addView(this.c, mgf.e(-1, 28, 48));
         }
+        this.c.a.c(i, z);
     }
 
-    @Override
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
-        switch (b) {
-            case 0:
-                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
-                    return true;
-                }
-                return false;
-            default:
-                return !chatActivityEnterView.f4;
-        }
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
     }
 
-    @Override
-    public final boolean d() {
-        switch (this.z0) {
-            case 0:
-                fe7 fe7Var = this.A0.M0;
-                if ((fe7Var != null && !fe7Var.u0) || this.w > 0) {
-                    return true;
-                }
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.i6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.V7;
-                this.A0.q2();
+    public final void c(boolean z, boolean z2) {
+        by1 by1Var = this.b;
+        if (by1Var.d == null) {
+            if (!z) {
                 return;
-            default:
-                super.setAlpha(f);
-                return;
+            }
+            tm2 tm2Var = new tm2(cn.M(18.0f), cn.M(1.7f), -9079435);
+            by1Var.e = tm2Var;
+            tm2Var.f = 90.0f;
+            ImageView imageView = new ImageView(by1Var.getContext());
+            by1Var.d = imageView;
+            imageView.setBackground(by1Var.e);
+            by1Var.d.setVisibility(8);
+            by1Var.addView(by1Var.d, mgf.e(46, 46, 17));
         }
+        fp0 fp0Var = by1Var.a;
+        if (!fp0Var.f && fp0Var.e == 0.0f) {
+            by1Var.e.c = -1L;
+        }
+        fp0Var.a(z, z2);
     }
 
-    public cy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, k0c k0cVar) {
-        super(i, k0cVar, activity, true);
-        this.A0 = chatActivityEnterView;
+    @Override
+    public void setEnabled(boolean z) {
+        b(z, false);
     }
 }

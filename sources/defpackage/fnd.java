@@ -1,83 +1,29 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class fnd extends xmc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ind d;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class fnd {
+    public static final hnd a;
 
-    public fnd(ind indVar, int i) {
-        super((byte) 2);
-        int size = indVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = indVar;
+    static {
+        eg9 eg9Var;
+        try {
+            eg9Var = new eg9((WebViewProviderFactoryBoundaryInterface) m11.a(WebViewProviderFactoryBoundaryInterface.class, trf.a()), (byte) 26);
+        } catch (ClassNotFoundException unused) {
+            eg9Var = new Object();
+        } catch (IllegalAccessException e) {
+            e = e;
+            w5c.m(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            w5c.m(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            w5c.m(e);
             return;
         }
-        xu3.e(jif.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ad5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        a = eg9Var;
     }
 }

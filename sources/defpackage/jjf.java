@@ -1,17 +1,12 @@
 package defpackage;
-public final class jjf extends enc {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+public final class jjf extends use {
+    public final void c(boolean z) {
+        b();
+        rjf.n((rjf) this.b, z);
     }
 
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public final void d() {
+        b();
+        rjf.o((rjf) this.b);
     }
 }

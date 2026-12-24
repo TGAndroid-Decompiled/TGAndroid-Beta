@@ -1,84 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class ih0 implements x21 {
-    public final byte a;
-    public final e b;
-
-    public ih0(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ih0 extends c4 {
+    public static final Parcelable.Creator<ih0> CREATOR = new sxd((byte) 0);
+    public int a;
+    public String[] b;
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(b41 b41Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return bm.n;
-                }
-                return 0;
-            default:
-                return eVar.getBottomInset();
-        }
-    }
-
-    @Override
-    public final boolean f(int i) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void g(b41 b41Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(b41 b41Var) {
-    }
-
-    private final void l(b41 b41Var) {
-    }
-
-    private final void m(b41 b41Var) {
-    }
-
-    private final void n(b41 b41Var) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = umf.r(parcel, 20293);
+        int i2 = this.a;
+        umf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        umf.m(parcel, 3, this.b);
+        umf.s(parcel, r);
     }
 }

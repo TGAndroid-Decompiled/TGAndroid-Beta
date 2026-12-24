@@ -1,32 +1,27 @@
 package defpackage;
+public final class kk9 implements Runnable {
+    public final byte a;
+    public final ir0 b;
+    public final yj9 c;
 
-import j$.util.Objects;
-public final class kk9 extends lv5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public kk9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public kk9(ir0 ir0Var, yj9 yj9Var, byte b) {
+        this.a = b;
+        this.b = ir0Var;
+        this.c = yj9Var;
     }
 
     @Override
-    public final Object get(int i) {
-        vaf.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void run() {
+        byte b = this.a;
+        yj9 yj9Var = this.c;
+        ir0 ir0Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new kk9(ir0Var, yj9Var, (byte) 1));
+                return;
+            default:
+                ir0Var.removeView(yj9Var);
+                return;
+        }
     }
 }

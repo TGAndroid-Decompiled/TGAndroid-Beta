@@ -1,46 +1,24 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class yra extends si9 {
-    public final qra a;
-    public final rra b;
-    public final kua c;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class yra implements View.OnClickListener {
+    public final h22 a;
+    public final TLRPC.TL_authorization b;
+    public final bsa c;
 
-    public yra(kua kuaVar, qra qraVar, rra rraVar) {
-        this.c = kuaVar;
-        this.a = qraVar;
-        this.b = rraVar;
+    public yra(bsa bsaVar, h22 h22Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = bsaVar;
+        this.a = h22Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c.R0 = z;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        kua kuaVar = this.c;
-        zta[] ztaVarArr = kuaVar.f1;
-        rra rraVar = this.b;
-        qra qraVar = this.a;
-        kuaVar.A(qraVar, (bi9) recyclerView, rraVar);
-        if (i2 != 0 && ((i4 = kuaVar.V[0].y) == 0 || i4 == 5)) {
-            ztaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = qraVar.y) == 0 || kua.m0(i3))) {
-            kua.s1(qraVar, ztaVarArr, true);
-        }
-        qraVar.h.S0(true);
-        if (qraVar.E != null) {
-            qraVar.invalidate();
-        }
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

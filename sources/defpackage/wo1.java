@@ -1,37 +1,51 @@
 package defpackage;
-
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
-public final class wo1 implements ToIntFunction {
+public final class wo1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final yx1 b;
+    public final int c;
 
-    public wo1(Object obj, byte b) {
+    public wo1(yx1 yx1Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = yx1Var;
+        this.c = i;
     }
 
     @Override
-    public final int applyAsInt(Object obj) {
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        int i = this.c;
+        yx1 yx1Var = this.b;
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+                yx1Var.h9(i);
+                return;
             case 1:
-                RectF rectF = ProfileActivity.g7;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+                yx1Var.i9(i);
+                return;
             case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((xv9) obj);
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                this.b.l(this.c, 0, false, 0, true, 0);
+                return;
+            case 4:
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                yx1Var.J8(i);
+                return;
+            case 6:
+                yx1Var.I8(i);
+                return;
+            case 7:
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                yx1Var.N9(i);
+                return;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                yx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
         }
     }
 }

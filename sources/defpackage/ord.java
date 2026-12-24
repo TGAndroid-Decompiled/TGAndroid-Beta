@@ -1,29 +1,38 @@
 package defpackage;
-public final class ord extends sr2 {
-    public final byte f;
-    public final ur2 h;
+public final class ord {
+    public static final ord c;
+    public static final ord d;
+    public static final ord e;
+    public static final ord f;
+    public static final ord[] h;
+    public static final lb4 n;
+    public final char a;
+    public final char b;
 
-    public ord(ur2 ur2Var, byte b) {
-        super(ur2Var, (char) 0);
-        this.f = b;
-        this.h = ur2Var;
+    static {
+        ord ordVar = new ord("OBJ", 0, '{', '}');
+        c = ordVar;
+        ord ordVar2 = new ord("LIST", 1, '[', ']');
+        d = ordVar2;
+        ord ordVar3 = new ord("MAP", 2, '{', '}');
+        e = ordVar3;
+        ord ordVar4 = new ord("POLY_OBJ", 3, '[', ']');
+        f = ordVar4;
+        ord[] ordVarArr = {ordVar, ordVar2, ordVar3, ordVar4};
+        h = ordVarArr;
+        n = new lb4(ordVarArr);
     }
 
-    @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        ur2 ur2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = ur2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new osd(ur2Var, i);
-            default:
-                Object[] objArr2 = ur2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public ord(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
+    }
+
+    public static ord valueOf(String str) {
+        return (ord) Enum.valueOf(ord.class, str);
+    }
+
+    public static ord[] values() {
+        return (ord[]) h.clone();
     }
 }

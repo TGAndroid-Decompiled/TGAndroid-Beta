@@ -1,169 +1,104 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class ind extends oid implements List, RandomAccess, j$.util.List {
-    public static final fnd n = new fnd(knd.w, 0);
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ind {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public TLRPC.BotApp j;
+    public boolean k;
+    public String l;
+    public TLRPC.User m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public static ind b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = j;
+        obj.c = j2;
+        obj.e = str;
+        obj.f = str2;
+        obj.g = i2;
+        obj.h = i3;
+        obj.i = j3;
+        obj.j = botApp;
+        obj.k = z;
+        obj.l = str3;
+        obj.m = user;
+        obj.n = i4;
+        obj.o = z2;
+        obj.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return obj;
+            } catch (Exception e) {
+                tk4.g(e, true);
+            }
         }
-        return false;
+        return obj;
     }
 
-    @Override
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
+    }
+
     public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
+        long j;
+        long j2;
+        long j3;
+        if (obj instanceof ind) {
+            ind indVar = (ind) obj;
+            if (this.a == indVar.a && this.b == indVar.b && this.c == indVar.c && TextUtils.equals(this.f, indVar.f) && this.g == indVar.g && this.h == indVar.h) {
+                TLRPC.BotApp botApp = this.j;
+                long j4 = 0;
+                if (botApp == null) {
+                    j = 0;
+                } else {
+                    j = botApp.id;
+                }
+                TLRPC.BotApp botApp2 = indVar.j;
+                if (botApp2 == null) {
+                    j2 = 0;
+                } else {
+                    j2 = botApp2.id;
+                }
+                if (j == j2 && this.k == indVar.k && TextUtils.equals(this.l, indVar.l)) {
+                    TLRPC.User user = this.m;
+                    if (user == null) {
+                        j3 = 0;
+                    } else {
+                        j3 = user.id;
+                    }
+                    TLRPC.User user2 = indVar.m;
+                    if (user2 != null) {
+                        j4 = user2.id;
+                    }
+                    if (j3 == j4 && this.n == indVar.n) {
                         return true;
                     }
-                    fnd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+                    return false;
                 }
+                return false;
             }
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int l(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public ind subList(int i, int i2) {
-        jif.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return knd.w;
-        }
-        return new hnd(this, i, i3);
-    }
-
-    @Override
-    public final fnd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
-            }
-            return new fnd(this, i);
-        }
-        xu3.e(jif.c(i, size, "index"));
-        return null;
+        return false;
     }
 }

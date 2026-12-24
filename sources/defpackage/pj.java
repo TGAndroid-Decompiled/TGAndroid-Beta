@@ -1,65 +1,21 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class pj extends clc {
-    public final byte e;
-    public Object f;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class pj extends FrameLayout {
+    public final jl2[] a;
 
-    public pj(Object obj, byte b) {
-        super("@stickers", (gzb) null);
-        this.e = b;
-        this.f = obj;
+    public pj(Activity activity, jl2[] jl2VarArr) {
+        super(activity);
+        this.a = jl2VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 1:
-                kk5 kk5Var = ((ik5) this.f).d;
-                i = ((e) kk5Var).currentAccount;
-                pk7.u1(i).K3("stickers", kk5Var, 1, null);
-                return;
-            case 2:
-                ((ua8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                pk7.u1(StickersActivity.b0(stickersActivity)).K3("stickers", stickersActivity, 3, null);
-                return;
-            case 4:
-                ngb ngbVar = (ngb) this.f;
-                pk7.u1(ngbVar.a).K3(getURL(), ngbVar.B1, 1, null);
-                ngbVar.dismiss();
-                return;
-            default:
-                bm.g(getURL());
-                j41.b0((t51) this.f).k(false).j();
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        jl2[] jl2VarArr = this.a;
+        if (jl2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), jl2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
-    }
-
-    public pj(Object obj, String str, byte b) {
-        super(str, (gzb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public pj(String str, gzb gzbVar) {
-        super(str, gzbVar);
-        this.e = (byte) 5;
-    }
-
-    public pj(String str, e eVar) {
-        super(str, (gzb) null);
-        this.e = (byte) 0;
-        this.f = eVar;
     }
 }

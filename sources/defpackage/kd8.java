@@ -1,19 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kd8 extends c4 {
-    public static final Parcelable.Creator<kd8> CREATOR = new ynd((byte) 13);
-    public int a;
-    public String b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class kd8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final bm9 b;
+
+    public kd8(bm9 bm9Var, byte b) {
+        this.a = b;
+        this.b = bm9Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        int i2 = this.a;
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        vcf.l(parcel, 3, this.b);
-        vcf.s(parcel, r);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bm9 bm9Var = this.b;
+        switch (b) {
+            case 0:
+                cn.F2(bm9Var);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                bm9Var.P0.e();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                bm9Var.U = null;
+                bm9Var.r0 = 0.0f;
+                bm9Var.p0 = null;
+                bm9Var.invalidate();
+                return;
+        }
     }
 }

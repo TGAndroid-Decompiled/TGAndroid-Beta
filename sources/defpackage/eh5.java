@@ -1,45 +1,68 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class eh5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jh5 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class eh5 {
+    public final long a;
+    public final List b;
+    public final long c;
 
-    public eh5(jh5 jh5Var, byte b) {
-        this.a = b;
-        this.b = jh5Var;
+    public eh5(JSONObject jSONObject) {
+        boolean z;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() != 0 && jSONArray.length() <= 255 && optLong >= 0) {
+            ArrayList arrayList = new ArrayList();
+            long j = 0;
+            int i = 0;
+            while (i < jSONArray.length()) {
+                dh5 dh5Var = new dh5(jSONArray.getJSONObject(i));
+                long j2 = dh5Var.e;
+                long j3 = j + j2;
+                if ((j2 ^ j) < 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z | ((j ^ j3) >= 0)) {
+                    arrayList.add(dh5Var);
+                    i++;
+                    j = j3;
+                } else {
+                    throw new ArithmeticException();
+                }
+            }
+            this.c = j;
+            this.b = DesugarCollections.unmodifiableList(arrayList);
+            return;
+        }
+        throw new JSONException("Invalid transaction");
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        jh5 jh5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jh5Var.a0 = floatValue;
-                jh5Var.b0.setAlpha(floatValue);
-                jh5Var.a.invalidate();
-                return;
-            default:
-                fh5 fh5Var = jh5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !jh5Var.I0) {
-                    jh5Var.x0.setAlpha(1.0f);
-                    jh5Var.I0 = true;
-                    fh5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                jh5Var.x0.setRotationY(f);
-                fh5Var.d.setRotationY(f);
-                return;
+    public final String[] a() {
+        String str;
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            dh5 dh5Var = (dh5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = dh5Var.a;
+            strArr[i2 + 1] = Long.toString(dh5Var.e);
+            strArr[i2 + 2] = dh5Var.b;
+            strArr[i2 + 3] = dh5Var.c;
+            int i3 = i2 + 4;
+            if (dh5Var.f) {
+                str = "1";
+            } else {
+                str = "0";
+            }
+            strArr[i3] = str;
         }
+        return strArr;
     }
 }

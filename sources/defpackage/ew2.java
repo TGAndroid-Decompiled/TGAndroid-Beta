@@ -1,31 +1,14 @@
 package defpackage;
-public final class ew2 implements Runnable {
-    public final byte a;
-    public final qw2 b;
+public final class ew2 {
+    public int a;
+    public final int b;
 
-    public ew2(qw2 qw2Var, byte b) {
-        this.a = b;
-        this.b = qw2Var;
+    public ew2(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        qw2 qw2Var = this.b;
-        switch (b) {
-            case 0:
-                qw2Var.e0();
-                return;
-            case 1:
-                if (qw2Var.K) {
-                    qw2Var.d.d.requestFocus();
-                    bm.I3(qw2Var.d.d);
-                    return;
-                }
-                return;
-            default:
-                qw2Var.presentFragment(zv1.fa(qw2Var.I), true);
-                return;
-        }
+    public final String toString() {
+        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
     }
 }

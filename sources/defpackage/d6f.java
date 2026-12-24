@@ -1,22 +1,18 @@
 package defpackage;
-
-import android.os.Parcel;
-public abstract class d6f extends hid implements jbf {
-    public d6f() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
-    }
+public final class d6f implements y68 {
+    public static final d6f a = new Object();
+    public static final jj4 b = new jj4("imageFormat", y50.o(xyb.p(xae.class, new s8e(1))));
+    public static final jj4 c = new jj4("originalImageSize", y50.o(xyb.p(xae.class, new s8e(2))));
+    public static final jj4 d = new jj4("compressedImageSize", y50.o(xyb.p(xae.class, new s8e(3))));
+    public static final jj4 e = new jj4("isOdmlImage", y50.o(xyb.p(xae.class, new s8e(4))));
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        wzd.b(parcel);
-        t((ape) wzd.a(parcel, ape.CREATOR));
-        return true;
+    public final void a(Object obj, Object obj2) {
+        dwf dwfVar = (dwf) obj;
+        z68 z68Var = (z68) obj2;
+        z68Var.a(b, dwfVar.a);
+        z68Var.a(c, dwfVar.b);
+        z68Var.a(d, null);
+        z68Var.a(e, null);
     }
 }

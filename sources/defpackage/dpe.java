@@ -1,13 +1,17 @@
 package defpackage;
-public final class dpe {
-    public final Throwable a;
+public final class dpe implements y68 {
+    public static final dpe a = new Object();
 
     static {
-        new dpe(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public dpe(Throwable th) {
-        boolean z = bof.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

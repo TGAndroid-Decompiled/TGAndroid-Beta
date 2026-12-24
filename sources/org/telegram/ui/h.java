@@ -39,13 +39,13 @@ public final class h implements Runnable {
                 if (pVar.getParentActivity() != null && str2.equals("payment_form_submit")) {
                     try {
                         JSONObject jSONObject = new JSONObject(str);
-                        pVar.x0 = jSONObject.getJSONObject("credentials").toString();
-                        pVar.y0 = jSONObject.getString("title");
+                        pVar.A0 = jSONObject.getJSONObject("credentials").toString();
+                        pVar.B0 = jSONObject.getString("title");
                     } catch (Throwable th) {
-                        pVar.x0 = str;
-                        zf4.g(th, true);
+                        pVar.A0 = str;
+                        tk4.g(th, true);
                     }
-                    pVar.i0();
+                    pVar.p0();
                     return;
                 }
                 return;

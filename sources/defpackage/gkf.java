@@ -1,28 +1,58 @@
 package defpackage;
-public final class gkf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final myd e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public gkf(sbf sbfVar) {
-        this.a = sbfVar.a;
-        this.b = sbfVar.b;
-        this.c = sbfVar.c;
-        this.d = sbfVar.d;
-        this.e = (myd) sbfVar.k;
-        this.f = sbfVar.e;
-        this.g = sbfVar.f;
-        this.h = sbfVar.g;
-        this.i = sbfVar.h;
-        this.j = sbfVar.i;
-        this.k = sbfVar.j;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import j$.util.Objects;
+public abstract class gkf {
+    public static int a(Context context, String str, int i, int i2, String str2) {
+        int noteProxyOpNoThrow;
+        if (context.checkPermission(str, i, i2) != -1) {
+            String permissionToOp = AppOpsManager.permissionToOp(str);
+            if (permissionToOp != null) {
+                if (str2 == null) {
+                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+                    if (packagesForUid != null && packagesForUid.length > 0) {
+                        str2 = packagesForUid[0];
+                    }
+                }
+                int myUid = Process.myUid();
+                String packageName = context.getPackageName();
+                if (myUid == i2 && Objects.equals(packageName, str2)) {
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
+                        int callingUid = Binder.getCallingUid();
+                        int i3 = 1;
+                        if (appOpsManager == null) {
+                            noteProxyOpNoThrow = 1;
+                        } else {
+                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
+                        }
+                        if (noteProxyOpNoThrow == 0) {
+                            String m = ue.m(context);
+                            if (appOpsManager != null) {
+                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, m);
+                            }
+                            noteProxyOpNoThrow = i3;
+                        }
+                    } else {
+                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                    }
+                } else {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                }
+                if (noteProxyOpNoThrow != 0) {
+                    return -2;
+                }
+            }
+            return 0;
+        }
+        return -1;
+    }
+
+    public static int b(Context context, String str) {
+        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
     }
 }

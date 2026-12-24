@@ -1,89 +1,69 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class r30 {
-    public final gk9 a;
-    public final ArrayList b = new ArrayList();
-    public ByteBuffer[] c = new ByteBuffer[0];
-    public boolean d;
+import android.os.Bundle;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class r30 implements Runnable {
+    public final byte a;
+    public final a50 b;
+    public final fi7 c;
 
-    public r30(gk9 gk9Var) {
-        this.a = gk9Var;
-        s30 s30Var = s30.e;
-        this.d = false;
+    public r30(a50 a50Var, fi7 fi7Var, byte b) {
+        this.a = b;
+        this.b = a50Var;
+        this.c = fi7Var;
     }
 
-    public final int a() {
-        return this.c.length - 1;
-    }
-
-    public final boolean b() {
-        if (this.d && ((w30) this.b.get(a())).a() && !this.c[a()].hasRemaining()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        return !this.b.isEmpty();
-    }
-
-    public final void d(ByteBuffer byteBuffer) {
-        boolean z;
-        ByteBuffer byteBuffer2;
-        boolean z2;
-        for (boolean z3 = true; z3; z3 = z) {
-            z = false;
-            for (int i = 0; i <= a(); i++) {
-                if (!this.c[i].hasRemaining()) {
-                    ArrayList arrayList = this.b;
-                    w30 w30Var = (w30) arrayList.get(i);
-                    if (w30Var.a()) {
-                        if (!this.c[i].hasRemaining() && i < a()) {
-                            ((w30) arrayList.get(i + 1)).f();
-                        }
-                    } else {
-                        if (i > 0) {
-                            byteBuffer2 = this.c[i - 1];
-                        } else if (byteBuffer.hasRemaining()) {
-                            byteBuffer2 = byteBuffer;
-                        } else {
-                            byteBuffer2 = w30.a;
-                        }
-                        w30Var.d(byteBuffer2);
-                        this.c[i] = w30Var.b();
-                        if (byteBuffer2.remaining() - byteBuffer2.remaining() <= 0 && !this.c[i].hasRemaining()) {
-                            z2 = false;
-                        } else {
-                            z2 = true;
-                        }
-                        z |= z2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fi7 fi7Var = this.c;
+        a50 a50Var = this.b;
+        switch (b) {
+            case 0:
+                kq7 kq7Var = a50Var.o2;
+                if (kq7Var != null) {
+                    TLRPC.Document a = kq7Var.a();
+                    kq7Var.c.remove(fi7Var);
+                    if (kq7Var.a() != a) {
+                        kq7Var.e();
                     }
-                }
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof r30) {
-                gk9 gk9Var = ((r30) obj).a;
-                gk9 gk9Var2 = this.a;
-                if (gk9Var2.d == gk9Var.d) {
-                    for (int i = 0; i < gk9Var2.d; i++) {
-                        if (gk9Var2.get(i) == gk9Var.get(i)) {
-                        }
+                    if (a50Var.o2.c.isEmpty()) {
+                        MediaController.x().j();
+                        a50Var.dismiss();
+                        return;
                     }
-                    return true;
+                    j38.f(a50Var.a).k(252, a50Var.o2);
+                    return;
                 }
-            }
-            return false;
+                return;
+            default:
+                LaunchActivity launchActivity = a50Var.y2;
+                int i = hwc.w0;
+                int i2 = a50Var.a;
+                if (i != i2) {
+                    launchActivity.P0(i2);
+                }
+                Bundle bundle = new Bundle();
+                long E0 = fi7.E0(fi7Var.k);
+                if (km3.B(E0)) {
+                    bundle.putInt("enc_id", (int) (E0 & 4294967295L));
+                } else if (km3.D(E0)) {
+                    bundle.putLong("user_id", E0);
+                } else {
+                    TLRPC.Chat N0 = pq7.v1(a50Var.a).N0(Long.valueOf(-E0));
+                    if (N0 != null && N0.migrated_to != null) {
+                        bundle.putLong("migrated_to", E0);
+                        E0 = -N0.migrated_to.channel_id;
+                    }
+                    bundle.putLong("chat_id", -E0);
+                }
+                bundle.putInt("message_id", fi7Var.i1());
+                j38.f(a50Var.a).k(4, new Object[0]);
+                launchActivity.v0(new yx1(bundle), false, false);
+                a50Var.dismiss();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

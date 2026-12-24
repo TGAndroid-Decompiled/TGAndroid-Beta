@@ -1,15 +1,12 @@
 package defpackage;
+
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
 public final class hrd {
-    public static final hrd a;
-    public static final hrd[] b;
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new hrd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static hrd[] values() {
-        return (hrd[]) b.clone();
+    public hrd(Intent intent) {
+        this.a = intent;
     }
 }

@@ -1,38 +1,66 @@
 package defpackage;
 
-import android.database.Observable;
-public final class hi9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class hi9 extends InputStream {
+    public int a;
+    public int b;
+    public final ji9 c;
+
+    public hi9(ji9 ji9Var, gi9 gi9Var) {
+        this.c = ji9Var;
+        this.a = ji9Var.e(gi9Var.b + 4);
+        this.b = gi9Var.c;
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ii9) ((Observable) this).mObservers.get(size)).a();
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    ji9 ji9Var = this.c;
+                    int e = ji9Var.e(i4);
+                    int i5 = e + i2;
+                    int i6 = ji9Var.b;
+                    RandomAccessFile randomAccessFile = ji9Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - e;
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = ji9Var.e(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
+            }
+            throw new ArrayIndexOutOfBoundsException();
         }
+        uod.j("buffer");
+        return 0;
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ii9) ((Observable) this).mObservers.get(size)).e(i, i2);
+    @Override
+    public final int read() {
+        ji9 ji9Var = this.c;
+        RandomAccessFile randomAccessFile = ji9Var.a;
+        if (this.b == 0) {
+            return -1;
         }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ii9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ii9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ii9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = ji9Var.e(this.a + 1);
+        this.b--;
+        return read;
     }
 }

@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class wy0 extends FrameLayout implements jz0 {
-    public final jz0 a;
+import android.view.View;
+public final class wy0 implements View.OnClickListener {
+    public final byte a;
+    public final sz0 b;
 
-    public wy0(jz0 jz0Var) {
-        super(jz0Var.getContext());
-        this.a = jz0Var;
+    public wy0(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
     @Override
-    public RectF getRect() {
-        return this.a.getRect();
-    }
-
-    @Override
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
-    }
-
-    @Override
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    public final void onClick(View view) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                hy0 webView = sz0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
+                    return;
+                }
+                return;
+            default:
+                sz0Var.w();
+                return;
+        }
     }
 }

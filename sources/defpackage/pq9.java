@@ -1,78 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class pq9 extends xkc {
-    public static final int b = 0;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+public final class pq9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final de b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final vq9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    static {
-        xkc.h(new xkc());
+    public pq9(vq9 vq9Var, Messenger messenger) {
+        this.r = vq9Var;
+        this.a = messenger;
+        de deVar = new de(this);
+        this.b = deVar;
+        this.c = new Messenger(deVar);
     }
 
-    @Override
-    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
-        fc7 fc7Var;
-        a87 a87Var;
-        qq9 qq9Var = (qq9) view;
-        vl0 vl0Var = (vl0) ykcVar.H;
-        qq9Var.a = vl0Var;
-        qq9Var.T = (ct9) ykcVar.I;
-        qq9Var.N = wi6.a0;
-        qq9Var.c(vl0Var);
-        qq9Var.G.b();
-        TLRPC.Document i = qq9Var.i();
-        if (qq9Var.V != i) {
-            qq9Var.V = i;
-            if (i == null) {
-                fc7Var = null;
-            } else {
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                tL_message.out = true;
-                tL_message.id = -Long.valueOf(i.id).hashCode();
-                tL_message.peer_id = new TLRPC.TL_peerUser();
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_message.from_id = tL_peerUser;
-                TLRPC.Peer peer = tL_message.peer_id;
-                int i2 = qq9Var.n;
-                long e = znc.h(i2).e();
-                peer.user_id = e;
-                tL_peerUser.user_id = e;
-                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                tL_message.message = "";
-                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                tL_message.media = tL_messageMediaDocument;
-                tL_messageMediaDocument.flags |= 3;
-                tL_messageMediaDocument.document = i;
-                tL_message.flags |= 768;
-                vl0 vl0Var2 = qq9Var.a;
-                if (vl0Var2 != null && (a87Var = vl0Var2.g) != null && !TextUtils.isEmpty(a87Var.e)) {
-                    tL_message.attachPath = qq9Var.a.g.e;
-                }
-                fc7Var = new fc7(i2, tL_message, false, true);
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
             }
-            qq9Var.U = fc7Var;
+            return false;
         }
-        qq9Var.g(i);
-        qq9Var.l();
-        if (qq9Var.O) {
-            qq9Var.n(false);
-        }
-        qq9Var.requestLayout();
-        qq9Var.invalidate();
     }
 
     @Override
-    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
-        qq9 qq9Var = new qq9(i, k0cVar, context);
-        qq9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
-        qq9Var.a0 = true;
-        return qq9Var;
+    public final void binderDied() {
+        this.r.s.post(new oq9(this, (byte) 1));
     }
 
-    @Override
-    public final boolean f() {
-        return false;
+    public final void c(int i, int i2) {
+        Bundle i3 = dg9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(7, i4, i, null, i3);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle i3 = dg9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(8, i4, i, null, i3);
     }
 }

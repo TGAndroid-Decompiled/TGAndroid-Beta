@@ -1,27 +1,31 @@
 package defpackage;
-public final class eqb extends IllegalStateException {
+
+import org.telegram.tgnet.tl.TL_stories;
+public final class eqb implements Runnable {
     public final byte a;
-    public final int b;
+    public final fqb b;
+    public final TL_stories.PeerStories c;
 
-    public eqb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eqb.<init>(int, int):void");
+    public eqb(fqb fqbVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = fqbVar;
+        this.c = peerStories;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && eqb.class == obj.getClass()) {
-                eqb eqbVar = (eqb) obj;
-                if (this.a == eqbVar.a && this.b == eqbVar.b) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        fqb fqbVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    fqbVar.l(km3.n(peerStories.peer), peerStories.stories.get(i));
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                fqbVar.g(km3.n(peerStories.peer), peerStories);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
     }
 }

@@ -1,55 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
-public final class oe7 extends LinearLayout {
-    public static final int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final pe7 c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class oe7 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final pe7 e;
 
     public oe7(pe7 pe7Var, Context context) {
         super(context);
-        float f;
-        this.c = pe7Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
-        for (int i = 0; i < 2; i++) {
-            LinearLayout i2 = nu9.i(context, 0);
-            for (int i3 = 0; i3 < 2; i3++) {
-                LinearLayout i4 = nu9.i(context, 1);
-                LinearLayout i5 = nu9.i(context, 0);
-                int i6 = (i << 1) + i3;
-                this.a[i6] = new TextView(context);
-                this.b[i6] = new TextView(context);
-                this.a[i6].setTypeface(bm.o());
-                this.a[i6].setTextSize(1, 17.0f);
-                this.b[i6].setTextSize(1, 13.0f);
-                this.b[i6].setGravity(3);
-                i5.addView(this.a[i6]);
-                i4.addView(i5);
-                i4.addView(this.b[i6]);
-                i2.addView(i4, o6f.l(1.0f, -1, -2));
+        this.e = pe7Var;
+        this.a = new GestureDetector(getContext(), new js3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int height = getHeight();
+        pe7 pe7Var = this.e;
+        int i5 = pe7Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = pe7Var.f;
+        int i6 = pe7Var.b;
+        int c = (height - pe7Var.c()) / 2;
+        int width = getWidth();
+        pa9 pa9Var = pe7Var.h;
+        int measuredWidth = (width - pa9Var.getMeasuredWidth()) / 2;
+        pa9Var.layout(measuredWidth, c, pa9Var.getMeasuredWidth() + measuredWidth, pa9Var.getMeasuredHeight() + c);
+        me7 me7Var = pe7Var.n;
+        me7Var.layout(pa9Var.getLeft(), pa9Var.getTop(), pa9Var.getRight(), me7Var.getMeasuredHeight() + pa9Var.getTop());
+        int w = dg9.w(12.0f, pa9Var.getMeasuredHeight(), c);
+        TextView textView = pe7Var.d;
+        textView.layout(cn.M(16.0f) + pa9Var.getLeft(), w, pa9Var.getRight() - cn.M(16.0f), textView.getMeasuredHeight() + w);
+        int measuredHeight = textView.getMeasuredHeight() + w;
+        TextView textView2 = pe7Var.e;
+        int i7 = 8;
+        if (textView2.getVisibility() != 8) {
+            int M = cn.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
+        }
+        int M2 = cn.M(12.0f) + measuredHeight;
+        pe7Var.c.setBounds(pa9Var.getLeft() - i6, pa9Var.getTop() - i5, pa9Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((pa9Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, pa9Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
+            i7 = 0;
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
+        int M3 = cn.M(6.0f);
+        RectF rectF = this.c;
+        rectF.set(pa9Var.getLeft(), pa9Var.getTop(), pa9Var.getRight(), pa9Var.getTop() + (M3 << 1));
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, pa9Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (cn.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
+        pe7 pe7Var = this.e;
+        pa9 pa9Var = pe7Var.h;
+        pa9Var.measure(makeMeasureSpec, makeMeasureSpec);
+        pe7Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (cn.M(16.0f) << 1), 1073741824);
+        pe7Var.d.measure(makeMeasureSpec2, 0);
+        pe7Var.e.measure(makeMeasureSpec2, 0);
+        pe7Var.f.measure(View.MeasureSpec.makeMeasureSpec(pa9Var.getMeasuredWidth() + (pe7Var.b << 1), Integer.MIN_VALUE), 0);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = cn.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        pe7 pe7Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
+        }
+        if (i != i3 && i2 != i4) {
+            if (!this.d) {
+                pe7Var.f();
             }
-            if (i == 0) {
-                f = 16.0f;
-            } else {
-                f = 0.0f;
-            }
-            addView(i2, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+            this.d = false;
         }
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = p0c.A6;
-            pe7 pe7Var = this.c;
-            textView.setTextColor(p0c.u0(i2, pe7Var.getResourceProvider()));
-            this.b[i].setTextColor(p0c.u0(p0c.t6, pe7Var.getResourceProvider()));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+            return false;
         }
+        return true;
     }
 }

@@ -1,139 +1,117 @@
 package defpackage;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.content.Context;
+import android.text.method.LinkMovementMethod;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-public abstract class pa6 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class pa6 extends ActionBarPopupWindow$ActionBarPopupWindowLayout implements e8c {
+    public final vj6 a0;
+    public final c8 b0;
+    public final c8 c0;
+    public final c8 d0;
+    public final ArrayList e0;
+    public final oa6 f0;
+    public int g0;
+    public final z81 h0;
+    public ma6 i0;
+    public ArrayList j0;
+    public final e k0;
+    public final FrameLayout l0;
 
-    public static void a(Constructor constructor, Object obj) {
-        try {
-            constructor.newInstance(obj).getClass();
-            throw new ClassCastException();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(e2);
-        } catch (InvocationTargetException e3) {
-            throw new RuntimeException(e3);
+    public pa6(e eVar, Context context) {
+        super(context, null);
+        ArrayList arrayList = new ArrayList();
+        this.e0 = arrayList;
+        this.k0 = eVar;
+        this.h0 = eVar.getMessagesController().n4;
+        setFitItems(true);
+        c8 c = t7.c(false, false, this, 2131232076, xo6.G(1, "Days", new Object[0]), false, null);
+        c8 c2 = t7.c(false, false, this, 2131232079, xo6.G(2, "Days", new Object[0]), false, null);
+        this.d0 = c2;
+        c8 c3 = t7.c(false, false, this, 2131232078, xo6.G(1, "Weeks", new Object[0]), false, null);
+        c8 c4 = t7.c(false, false, this, 2131232077, xo6.G(1, "Months", new Object[0]), false, null);
+        this.c0 = c4;
+        c8 c5 = t7.c(false, false, this, 2131232102, xo6.M0(2131753805, null), false, null);
+        c8 c6 = t7.c(false, false, this, 2131232123, xo6.M0(2131751465, null), false, null);
+        this.b0 = c6;
+        int i = l8c.j7;
+        c6.d(l8c.v0(null, i, false), l8c.v0(null, i, false));
+        arrayList.add(new na6(c, 3));
+        arrayList.add(new na6(c2, 6));
+        arrayList.add(new na6(c3, 0));
+        arrayList.add(new na6(c4, 1));
+        arrayList.add(new na6(c5, 2));
+        arrayList.add(new na6(c6, 4));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.l0 = frameLayout;
+        n9c.h(l8c.B8, null, frameLayout);
+        View view = new View(context);
+        n9c.Z(view, context, 2131231238, l8c.V6);
+        frameLayout.addView(view, mgf.c(-1.0f, -1));
+        frameLayout.setTag(2131296439, 1);
+        a(frameLayout, mgf.o(-1, 8));
+        oa6 oa6Var = new oa6(this, context);
+        this.f0 = oa6Var;
+        a(oa6Var, mgf.o(-1, 48));
+        oa6Var.setOnClickListener(new r46(this, eVar, (byte) 4));
+        for (int i2 = 0; i2 < this.e0.size(); i2++) {
+            ((na6) this.e0.get(i2)).a.setOnClickListener(new lb(this, ((na6) this.e0.get(i2)).b, (byte) 3));
+        }
+        vj6 vj6Var = new vj6(context, null);
+        this.a0 = vj6Var;
+        vj6Var.setTag(2131296439, 1);
+        vj6Var.setPadding(cn.M(13.0f), 0, cn.M(13.0f), cn.M(8.0f));
+        vj6Var.setTextSize(1, 13.0f);
+        n9c.X(vj6Var, l8c.y8, null);
+        vj6Var.setMovementMethod(LinkMovementMethod.getInstance());
+        n9c.G(vj6Var, l8c.D6, null);
+        vj6Var.setText(xo6.M0(2131748696, null));
+        a(vj6Var, mgf.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+    }
+
+    public final void g() {
+        if (this.j0 != null) {
+            this.f0.b.setTranslationX((3 - Math.min(3, this.j0.size())) * cn.M(12.0f));
         }
     }
 
-    public static int b(Class cls) {
-        Constructor constructor;
-        boolean z;
-        String str;
-        HashMap hashMap = a;
-        Integer num = (Integer) hashMap.get(cls);
-        if (num != null) {
-            return num.intValue();
+    public final void h(boolean z) {
+        int i;
+        this.g0 = -1;
+        this.l0.setVisibility(0);
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
         }
-        int i = 1;
-        if (cls.getCanonicalName() != null) {
-            int i2 = 0;
-            ArrayList arrayList = null;
-            try {
-                Package r4 = cls.getPackage();
-                String canonicalName = cls.getCanonicalName();
-                if (r4 != null) {
-                    str = r4.getName();
-                } else {
-                    str = "";
-                }
-                str.getClass();
-                if (str.length() != 0) {
-                    canonicalName.getClass();
-                    canonicalName = canonicalName.substring(str.length() + 1);
-                }
-                canonicalName.getClass();
-                String concat = rpb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
-                if (str.length() != 0) {
-                    concat = str + '.' + concat;
-                }
-                constructor = Class.forName(concat).getDeclaredConstructor(cls);
-                if (!constructor.isAccessible()) {
-                    constructor.setAccessible(true);
-                }
-            } catch (ClassNotFoundException unused) {
-                constructor = null;
-            } catch (NoSuchMethodException e) {
-                cub.c(e);
-                return 0;
+        this.b0.setVisibility(i);
+        this.a0.setVisibility(0);
+        this.f0.setVisibility(8);
+    }
+
+    public void setCallback(ma6 ma6Var) {
+        this.i0 = ma6Var;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            c8 c8Var = this.b0;
+            if (c8Var != null) {
+                int i = l8c.j7;
+                c8Var.d(l8c.v0(null, i, false), l8c.v0(null, i, false));
             }
-            HashMap hashMap2 = b;
-            if (constructor != null) {
-                hashMap2.put(cls, do2.a(constructor));
-            } else {
-                xk2 xk2Var = xk2.c;
-                HashMap hashMap3 = xk2Var.b;
-                Boolean bool = (Boolean) hashMap3.get(cls);
-                if (bool != null) {
-                    z = bool.booleanValue();
-                } else {
-                    try {
-                        Method[] declaredMethods = cls.getDeclaredMethods();
-                        int length = declaredMethods.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < length) {
-                                if (((c28) declaredMethods[i3].getAnnotation(c28.class)) != null) {
-                                    xk2Var.a(cls, declaredMethods);
-                                    z = true;
-                                    break;
-                                }
-                                i3++;
-                            } else {
-                                hashMap3.put(cls, Boolean.FALSE);
-                                z = false;
-                                break;
-                            }
-                        }
-                    } catch (NoClassDefFoundError e2) {
-                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
-                    }
-                }
-                if (!z) {
-                    Class superclass = cls.getSuperclass();
-                    if (superclass != null && la6.class.isAssignableFrom(superclass)) {
-                        superclass.getClass();
-                        if (b(superclass) != 1) {
-                            Object obj = hashMap2.get(superclass);
-                            obj.getClass();
-                            arrayList = new ArrayList((Collection) obj);
-                        }
-                    }
-                    Class<?>[] interfaces = cls.getInterfaces();
-                    interfaces.getClass();
-                    int length2 = interfaces.length;
-                    while (true) {
-                        if (i2 < length2) {
-                            Class<?> cls2 = interfaces[i2];
-                            if (cls2 != null && la6.class.isAssignableFrom(cls2)) {
-                                cls2.getClass();
-                                if (b(cls2) == 1) {
-                                    break;
-                                }
-                                if (arrayList == null) {
-                                    arrayList = new ArrayList();
-                                }
-                                Object obj2 = hashMap2.get(cls2);
-                                obj2.getClass();
-                                arrayList.addAll((Collection) obj2);
-                            }
-                            i2++;
-                        } else if (arrayList != null) {
-                            hashMap2.put(cls, arrayList);
-                        }
-                    }
-                }
-            }
-            i = 2;
+            invalidate();
+        } catch (Exception e) {
+            tk4.g(e, true);
         }
-        hashMap.put(cls, Integer.valueOf(i));
-        return i;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

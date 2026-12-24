@@ -1,75 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class lka {
-    public static final gk9 d;
-    public static final gk9 e;
-    public static final gk9 f;
-    public static final gk9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class lka extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final nka d;
 
-    static {
-        jv5 jv5Var = lv5.b;
-        gk9 gk9Var = gk9.e;
-        d = gk9Var;
-        e = lv5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        j9f.a(7, objArr);
-        f = lv5.o(7, objArr);
-        g = gk9Var;
-        String str = spc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public lka(nka nkaVar, Context context) {
+        super(context);
+        this.d = nkaVar;
+        this.a = new Paint(1);
+        this.b = l8c.u0(l8c.b5, nkaVar.K0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{l8c.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
-    public lka(int i2) {
-        boolean z;
-        if (i2 != 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int u0 = l8c.u0(l8c.b5, this.d.K0);
+        if (u0 != this.b) {
+            this.b = u0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{l8c.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
         }
-        vaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lka) {
-            lka lkaVar = (lka) obj;
-            if (this.a == lkaVar.a && TextUtils.equals(this.b, lkaVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public lka(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

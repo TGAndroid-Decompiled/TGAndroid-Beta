@@ -1,78 +1,105 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
-public abstract class xad {
-    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
-    public static final BigInteger b = BigInteger.valueOf(2);
-    public static ry0 c;
-    public static ko2 d;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class xad implements kyc {
+    public final byte a;
+    public final ebd b;
 
-    public static byte[] a(ko2 ko2Var, String str, int i, boolean z) {
-        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.putInt(bytes.length);
-        allocate.put(bytes);
-        allocate.putInt(i);
-        allocate.put(z ? (byte) 1 : (byte) 0);
-        byte[] array = allocate.array();
-        byte[] bArr = new byte[12];
-        new SecureRandom().nextBytes(bArr);
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, new SecretKeySpec((byte[]) ko2Var.f, "AES"), new GCMParameterSpec(128, bArr));
-        byte[] doFinal = cipher.doFinal(array);
-        byte[] bArr2 = new byte[doFinal.length + 28];
-        System.arraycopy((byte[]) ko2Var.b, 0, bArr2, 0, 16);
-        System.arraycopy(bArr, 0, bArr2, 16, 12);
-        System.arraycopy(doFinal, 0, bArr2, 28, doFinal.length);
-        return bArr2;
+    public xad(ebd ebdVar, byte b) {
+        this.a = b;
+        this.b = ebdVar;
     }
 
-    public static byte[] b(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length == 256) {
-            return byteArray;
-        }
-        if (byteArray.length == 257 && byteArray[0] == 0) {
-            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
-        }
-        if (byteArray.length < 256) {
-            byte[] bArr = new byte[256];
-            System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
-            return bArr;
-        }
-        hed.c(byteArray.length, "unexpected DH value size ");
-        return null;
-    }
-
-    public static String c(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        int length = bArr.length;
-        for (int i = 0; i < length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
-    }
-
-    public static byte[] d(byte[]... bArr) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            for (byte[] bArr2 : bArr) {
-                messageDigest.update(bArr2);
-            }
-            return messageDigest.digest();
-        } catch (Exception e) {
-            cub.c(e);
-            return null;
+    @Override
+    public final void a(Object obj) {
+        hbd hbdVar;
+        String str;
+        int M0;
+        byte b = this.a;
+        ebd ebdVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                if (ebdVar.c == 3 && (hbdVar = ebdVar.h) != null) {
+                    hbdVar.setBusy(false);
+                    if (str2 != null && !str2.trim().isEmpty()) {
+                        ebdVar.n = str2;
+                        ebdVar.h.r(str2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (!ebdVar.n.trim().isEmpty()) {
+                    c cVar = ebdVar.b;
+                    String trim = ebdVar.n.trim();
+                    if (!trim.isEmpty() && ebdVar.h != null) {
+                        cn.r(ebdVar.s0);
+                        cn.r(ebdVar.r0);
+                        Drawable drawable = null;
+                        if (orf.a == ebdVar) {
+                            orf.a = null;
+                        }
+                        xu3 xu3Var = ebdVar.f;
+                        if (xu3Var != null) {
+                            xu3Var.c();
+                            ebdVar.f = null;
+                        }
+                        lt3 lt3Var = ebdVar.d;
+                        if (lt3Var != null) {
+                            lt3Var.d();
+                            ebdVar.d = null;
+                        }
+                        ebdVar.e = null;
+                        ebdVar.c = (byte) 3;
+                        tk4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        ebdVar.h.setListening(false);
+                        cVar.e();
+                        if (ebdVar.N == null) {
+                            ebdVar.N = trim;
+                        }
+                        hbd hbdVar2 = ebdVar.h;
+                        boolean z = obj instanceof ns3;
+                        if (z) {
+                            str = ((ns3) obj).a();
+                        } else {
+                            str = null;
+                        }
+                        hbdVar2.setStyleLabel(str);
+                        hbd hbdVar3 = ebdVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            ns3 ns3Var = (ns3) obj;
+                            long j = ns3Var.b;
+                            if (j != 0) {
+                                drawable = rn.m(chatActivityEnterView.U, j, null, 2);
+                            } else if (ns3Var.d) {
+                                drawable = new ud(chatActivityEnterView.getContext());
+                                if (l8c.I.o()) {
+                                    M0 = -1;
+                                } else {
+                                    int i = l8c.A6;
+                                    float f = ChatActivityEnterView.s9;
+                                    M0 = chatActivityEnterView.M0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        hbdVar3.setStyleIcon(drawable);
+                        ebdVar.h.setReview(true);
+                        ebdVar.h.setBusy(true);
+                        cVar.f(obj, ebdVar.N, new xad(ebdVar, (byte) 0));
+                        cn.h3(ebdVar.O, 400L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

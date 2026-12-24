@@ -1,77 +1,129 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class kd2 implements Runnable {
+public final class kd2 implements RequestDelegate {
     public final byte a;
-    public final int b;
-    public final long c;
-    public final Object d;
+    public final yd2 b;
 
-    public kd2(int i, long j, fc7 fc7Var) {
-        this.a = (byte) 3;
-        this.c = j;
-        this.b = i;
-        this.d = fc7Var;
-    }
-
-    private final void a() {
-        int i;
-        k5 k5Var = (k5) this.d;
-        pia B = pia.B(k5Var.a);
-        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            bia biaVar = (bia) arrayList.get(0);
-            fc7 fc7Var = (fc7) o40.h(1, biaVar.x);
-            biaVar.G = fc7Var.i1();
-            fc7Var.k.params.put("final", "1");
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(fc7Var.k);
-            if (!biaVar.I && !biaVar.J) {
-                en7 a0 = en7.a0(k5Var.a);
-                long j = biaVar.a;
-                if (this.b != 0) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                a0.l1(-2, 0, i, j, 0L, tL_messages_messages, false);
-            }
-            B.s0(biaVar, true);
-        }
-    }
-
-    private final void b() {
-        Long l = (Long) this.d;
-        e T = LaunchActivity.T();
-        if (T != null) {
-            zv1 fa = zv1.fa(l.longValue());
-            T.presentFragment(fa);
-            TLRPC.Chat M0 = pk7.u1(this.b).M0(Long.valueOf(-l.longValue()));
-            if (M0 != null) {
-                bm.h3(new u76(fa, this.c, M0, (byte) 1), 250L);
-            }
-        }
+    public kd2(yd2 yd2Var, byte b) {
+        this.a = b;
+        this.b = yd2Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.run():void");
-    }
-
-    public kd2(Object obj, int i, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = j;
-    }
-
-    public kd2(Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = i;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final yd2 yd2Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    cn.g3(new ld2(yd2Var, (byte) 3));
+                    return;
+                }
+                return;
+            case 1:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        yd2 yd2Var2 = yd2Var;
+                        switch (b2) {
+                            case 0:
+                                ArrayList arrayList = yd2Var2.j0;
+                                yd2Var2.h0 = false;
+                                if (tLObject2 != null && yd2Var2.getParentActivity() != null) {
+                                    for (int i = 0; i < arrayList.size(); i++) {
+                                        yd2Var2.n.removeView((View) arrayList.get(i));
+                                    }
+                                    arrayList.clear();
+                                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject2;
+                                    for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
+                                        nb nbVar = new nb(yd2Var2.getParentActivity(), new od2(yd2Var2, (byte) 0), false, 0);
+                                        TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+                                        boolean z = true;
+                                        if (i2 != tL_messages_chats.chats.size() - 1) {
+                                            z = false;
+                                        }
+                                        nbVar.a(chat, z);
+                                        arrayList.add(nbVar);
+                                        yd2Var2.y.addView(nbVar, mgf.o(-1, 72));
+                                    }
+                                    yd2Var2.p0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    for (int i3 = 0; i3 < yd2Var2.b0.usernames.size(); i3++) {
+                                        TLRPC.TL_username tL_username = yd2Var2.b0.usernames.get(i3);
+                                        if (tL_username != null && tL_username.active && !tL_username.editable) {
+                                            tL_username.active = false;
+                                        }
+                                    }
+                                }
+                                yd2Var2.x0 = false;
+                                cn.g3(new ld2(yd2Var2, (byte) 4));
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 2:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        yd2 yd2Var2 = yd2Var;
+                        switch (b2) {
+                            case 0:
+                                ArrayList arrayList = yd2Var2.j0;
+                                yd2Var2.h0 = false;
+                                if (tLObject2 != null && yd2Var2.getParentActivity() != null) {
+                                    for (int i = 0; i < arrayList.size(); i++) {
+                                        yd2Var2.n.removeView((View) arrayList.get(i));
+                                    }
+                                    arrayList.clear();
+                                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject2;
+                                    for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
+                                        nb nbVar = new nb(yd2Var2.getParentActivity(), new od2(yd2Var2, (byte) 0), false, 0);
+                                        TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+                                        boolean z = true;
+                                        if (i2 != tL_messages_chats.chats.size() - 1) {
+                                            z = false;
+                                        }
+                                        nbVar.a(chat, z);
+                                        arrayList.add(nbVar);
+                                        yd2Var2.y.addView(nbVar, mgf.o(-1, 72));
+                                    }
+                                    yd2Var2.p0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    for (int i3 = 0; i3 < yd2Var2.b0.usernames.size(); i3++) {
+                                        TLRPC.TL_username tL_username = yd2Var2.b0.usernames.get(i3);
+                                        if (tL_username != null && tL_username.active && !tL_username.editable) {
+                                            tL_username.active = false;
+                                        }
+                                    }
+                                }
+                                yd2Var2.x0 = false;
+                                cn.g3(new ld2(yd2Var2, (byte) 4));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cn.g3(new c12(yd2Var, tL_error, (byte) 26));
+                return;
+        }
     }
 }

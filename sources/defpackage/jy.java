@@ -1,75 +1,147 @@
 package defpackage;
-public final class jy implements hh3 {
-    public final char a;
 
-    public jy(byte b) {
-        this('*');
-        switch (b) {
-            case 1:
-                this('_');
-                return;
-            default:
-                return;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class jy implements px0 {
+    public final m a;
+
+    public jy(m mVar) {
+        this.a = mVar;
+    }
+
+    @Override
+    public final tu0 A() {
+        return null;
+    }
+
+    @Override
+    public final void b() {
+        sy syVar = this.a.P.O;
+        if (syVar != null) {
+            syVar.a(true);
         }
     }
 
     @Override
-    public final void a(exb exbVar, exb exbVar2, int i) {
-        o54 o54Var;
-        String.valueOf(this.a);
-        if (i == 1) {
-            o54Var = new o54((byte) 0);
-        } else {
-            o54Var = new o54((byte) 3);
-        }
-        for (jq6 jq6Var = (jq6) exbVar.f; jq6Var != null && jq6Var != exbVar2; jq6Var = (jq6) jq6Var.f) {
-            o54Var.b(jq6Var);
-        }
-        o54Var.g();
-        jq6 jq6Var2 = (jq6) exbVar.f;
-        o54Var.f = jq6Var2;
-        if (jq6Var2 != null) {
-            jq6Var2.e = o54Var;
-        }
-        o54Var.e = exbVar;
-        exbVar.f = o54Var;
-        jq6 jq6Var3 = (jq6) exbVar.b;
-        o54Var.b = jq6Var3;
-        if (((jq6) o54Var.f) == null) {
-            jq6Var3.d = o54Var;
-        }
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
     }
 
     @Override
-    public final char b() {
-        return this.a;
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final int c() {
-        return 1;
-    }
-
-    @Override
-    public final int d(gh3 gh3Var, gh3 gh3Var2) {
-        if (gh3Var.d || gh3Var2.c) {
-            int i = gh3Var2.h;
-            if (i % 3 != 0 && (gh3Var.h + i) % 3 == 0) {
-                return 0;
+    public final void j() {
+        m mVar = this.a;
+        o oVar = mVar.P;
+        sy syVar = oVar.O;
+        if (syVar != null) {
+            if (!syVar.h) {
+                syVar.h = true;
+                syVar.release();
+                syVar.O.p();
             }
+        } else if (oVar.y0[0] == mVar) {
+            oVar.D();
         }
-        if (gh3Var.g >= 2 && gh3Var2.g >= 2) {
-            return 2;
-        }
-        return 1;
     }
 
     @Override
-    public final char e() {
-        return this.a;
+    public final void o(int i, boolean z) {
+        this.a.g(i, z);
     }
 
-    public jy(char c) {
-        this.a = c;
+    @Override
+    public final void z() {
+        m mVar = this.a;
+        o oVar = mVar.P;
+        if (oVar.y0[0] == mVar) {
+            oVar.D();
+        }
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void e(String str) {
+    }
+
+    @Override
+    public final void f(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void i(boolean z) {
+    }
+
+    @Override
+    public final void k(boolean z) {
+    }
+
+    @Override
+    public final void m(int i) {
+    }
+
+    @Override
+    public final void p(boolean z) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void t(boolean z) {
+    }
+
+    @Override
+    public final void w(boolean z) {
+    }
+
+    @Override
+    public final void x(int i) {
+    }
+
+    @Override
+    public final void y(boolean z) {
+    }
+
+    @Override
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+    }
+
+    @Override
+    public final void u(int i, int i2, boolean z) {
+    }
+
+    @Override
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

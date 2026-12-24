@@ -1,123 +1,105 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
-public final class vkd implements dld, q65 {
-    public final ReentrantLock a;
-    public final Condition b;
-    public final Context c;
-    public final p65 d;
-    public final okd e;
-    public final pt f;
-    public final HashMap i = new HashMap();
-    public final eh4 j;
-    public final pt k;
-    public final oy5 l;
-    public volatile tkd m;
-    public int n;
-    public final qkd o;
-    public final cld p;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class vkd extends ib4 {
+    public final Paint n;
+    private Path r;
 
-    public vkd(Context context, qkd qkdVar, ReentrantLock reentrantLock, Looper looper, p65 p65Var, pt ptVar, eh4 eh4Var, pt ptVar2, oy5 oy5Var, ArrayList arrayList, cld cldVar) {
-        this.c = context;
-        this.a = reentrantLock;
-        this.d = p65Var;
-        this.f = ptVar;
-        this.j = eh4Var;
-        this.k = ptVar2;
-        this.l = oy5Var;
-        this.o = qkdVar;
-        this.p = cldVar;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((lmd) arrayList.get(i)).c = this;
+    public vkd(wkd wkdVar, Context context) {
+        super(wkdVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    @Override
+    public final int a(float f, float f2) {
+        float M = cn.M(19.5f);
+        float M2 = cn.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = ds1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
         }
-        this.e = new okd(this, looper, (byte) 1);
-        this.b = reentrantLock.newCondition();
-        this.m = new rdd(this, (byte) 1);
-    }
-
-    @Override
-    public final void a() {
-        this.m.a();
-    }
-
-    @Override
-    public final th0 b(th0 th0Var) {
-        th0Var.l();
-        return this.m.b(th0Var);
-    }
-
-    @Override
-    public final boolean c(zmd zmdVar) {
-        return false;
-    }
-
-    @Override
-    public final void d() {
-        if (this.m.p()) {
-            this.i.clear();
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
         }
+        return 0;
     }
 
     @Override
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        printWriter.append((CharSequence) str).append("mState=").println(this.m);
-        Iterator it = ((nt) this.k.keySet()).iterator();
-        while (it.hasNext()) {
-            ap apVar = (ap) it.next();
-            printWriter.append((CharSequence) str).append((CharSequence) apVar.c).println(":");
-            k65 k65Var = (k65) this.f.get(apVar.b);
-            saf.h(k65Var);
-            k65Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean g() {
-        return this.m instanceof hkd;
-    }
-
-    public final void h() {
-        this.a.lock();
-        try {
-            this.m = new rdd(this, (byte) 1);
-            this.m.r();
-            this.b.signalAll();
-        } finally {
-            this.a.unlock();
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        this.a.lock();
-        try {
-            this.m.d(bundle);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.lock();
-        try {
-            this.m.i(i);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override
-    public final void f() {
+        float O = cn.O(5.66f);
+        float M = cn.M(2.0f) + O + cn.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cn.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = cn.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

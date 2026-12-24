@@ -1,82 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public class i31 extends w21 {
-    public final fd9 a;
-    public TextView b;
-    public int c;
+import org.telegram.tlgen.TLMethod_phone_getGroupCallStreamChannels;
+import org.telegram.tlgen.TLMethod_upload_getFile;
+public final class i31 {
+    public final int a;
+    public final TLRPC.InputGroupCall b;
+    public final int c;
+    public final boolean d;
+    public final Executor e;
+    public final jk9 f;
 
-    public i31(Context context, k0c k0cVar) {
-        super(context, k0cVar);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, o6f.h(56.0f, 48.0f, 8388627));
-        h31 h31Var = new h31(context, null, (byte) 0);
-        h31Var.setDisablePaddingsOffset(true);
-        this.b = h31Var;
-        xw7.i(h31Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(this.b, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        r1c.G(this.b, p0c.pj, k0cVar);
-        setTextColor(getThemedColor(p0c.qj));
-        setBackground(getThemedColor(p0c.oj));
+    public i31(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, jk9 jk9Var) {
+        this.a = i;
+        this.b = inputGroupCall;
+        this.c = i2;
+        this.d = z;
+        this.e = executor;
+        this.f = jk9Var;
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        fd9 fd9Var = this.a;
-        fd9Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            fd9Var.h(this.c, str);
+    public final ri a(p21 p21Var, o21 o21Var) {
+        int i;
+        TLMethod_upload_getFile tLMethod_upload_getFile = new TLMethod_upload_getFile();
+        TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
+        tL_inputGroupCallStream.call = this.b;
+        tL_inputGroupCallStream.time_ms = p21Var.c;
+        tL_inputGroupCallStream.scale = 0;
+        int i2 = p21Var.b;
+        if (i2 != 0) {
+            tL_inputGroupCallStream.flags |= 1;
+            tL_inputGroupCallStream.video_channel = i2;
+            tL_inputGroupCallStream.video_quality = p21Var.d;
         }
-    }
-
-    @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        fd9 fd9Var = this.a;
-        fd9Var.setAutoRepeat(true);
-        fd9Var.g(36, 36, document);
-        for (String str : strArr) {
-            fd9Var.h(this.c, str);
+        tLMethod_upload_getFile.location = tL_inputGroupCallStream;
+        tLMethod_upload_getFile.offset = 0L;
+        if (i2 != 0) {
+            i = 524288;
+        } else {
+            i = 131072;
         }
+        tLMethod_upload_getFile.limit = i;
+        return new ri(this, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_upload_getFile, new g31(this, o21Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
-    }
-
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(o6f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public i31(int i, int i2, k0c k0cVar, Context context) {
-        this(context, k0cVar);
-        setBackground(i);
-        setTextColor(i2);
+    public final void b(c21 c21Var) {
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            this.e.execute(new jv(c21Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+            return;
+        }
+        TLMethod_phone_getGroupCallStreamChannels tLMethod_phone_getGroupCallStreamChannels = new TLMethod_phone_getGroupCallStreamChannels();
+        tLMethod_phone_getGroupCallStreamChannels.call = this.b;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_getGroupCallStreamChannels, new n(this, c21Var, (byte) 29), 2, 2, this.c);
     }
 }

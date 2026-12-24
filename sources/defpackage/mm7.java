@@ -1,125 +1,81 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.TLRPC;
 public final class mm7 implements Runnable {
     public final byte a;
-    public final en7 b;
-    public final ArrayList c;
-    public final long d;
+    public final pq7 b;
+    public final mv6 c;
 
-    public mm7(en7 en7Var, long j, ArrayList arrayList, byte b) {
+    public mm7(pq7 pq7Var, mv6 mv6Var, byte b) {
         this.a = b;
-        this.b = en7Var;
-        this.d = j;
-        this.c = arrayList;
-    }
-
-    private final void a() {
-        en7 en7Var = this.b;
-        ArrayList arrayList = this.c;
-        long j = this.d;
-        try {
-            String join = TextUtils.join(", ", arrayList);
-            SQLiteDatabase sQLiteDatabase = en7Var.b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-            try {
-                SQLiteDatabase sQLiteDatabase2 = en7Var.b;
-                sQLiteDatabase2.executeFast("DELETE FROM messages_v2 WHERE uid = " + j + " AND mid IN (SELECT mid FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + "))").stepThis().dispose();
-            } catch (SQLiteException e) {
-                e.printStackTrace();
-            }
-            SQLiteDatabase sQLiteDatabase3 = en7Var.b;
-            Locale locale2 = Locale.US;
-            sQLiteDatabase3.executeFast("DELETE FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-        } catch (SQLiteException e2) {
-            e2.printStackTrace();
-        }
-    }
-
-    private final void b() {
-        Exception exc;
-        Throwable th;
-        SQLitePreparedStatement executeFast;
-        en7 en7Var = this.b;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        long j2 = -j;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            try {
-                en7Var.b.executeFast("DELETE FROM channel_users_v2 WHERE did = " + j2).stepThis().dispose();
-                en7Var.b.beginTransaction();
-                executeFast = en7Var.b.executeFast("REPLACE INTO channel_users_v2 VALUES(?, ?, ?, ?)");
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e) {
-            exc = e;
-        }
-        try {
-            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-            for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) arrayList.get(i);
-                executeFast.requery();
-                executeFast.bindLong(1, j2);
-                executeFast.bindLong(2, fc7.F1(channelParticipant.peer));
-                executeFast.bindInteger(3, currentTimeMillis);
-                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
-                channelParticipant.serializeToStream(nativeByteBuffer);
-                executeFast.bindByteBuffer(4, nativeByteBuffer);
-                executeFast.step();
-                nativeByteBuffer.reuse();
-                currentTimeMillis--;
-            }
-            executeFast.dispose();
-            en7Var.b.commitTransaction();
-            en7Var.H0(j, true, null, false, true, 0);
-            SQLiteDatabase sQLiteDatabase = en7Var.b;
-            if (sQLiteDatabase != null) {
-                sQLiteDatabase.commitTransaction();
-            }
-        } catch (Exception e2) {
-            exc = e2;
-            sQLitePreparedStatement = executeFast;
-            en7Var.p(exc, true);
-            SQLiteDatabase sQLiteDatabase2 = en7Var.b;
-            if (sQLiteDatabase2 != null) {
-                sQLiteDatabase2.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            sQLitePreparedStatement = executeFast;
-            SQLiteDatabase sQLiteDatabase3 = en7Var.b;
-            if (sQLiteDatabase3 != null) {
-                sQLiteDatabase3.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th;
-        }
+        this.b = pq7Var;
+        this.c = mv6Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm7.run():void");
-    }
-
-    public mm7(en7 en7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = en7Var;
-        this.c = arrayList;
-        this.d = j;
+        TLRPC.Message message;
+        switch (this.a) {
+            case 0:
+                pq7 pq7Var = this.b;
+                mv6 mv6Var = this.c;
+                h58 notificationsController = pq7Var.getNotificationsController();
+                notificationsController.getClass();
+                if (mv6Var.m() != 0) {
+                    for (int i = 0; i < mv6Var.m(); i++) {
+                        ArrayList arrayList = (ArrayList) mv6Var.n(i);
+                        if (arrayList != null) {
+                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                fi7 fi7Var = (fi7) arrayList.get(i2);
+                                if (fi7Var != null && (message = fi7Var.k) != null) {
+                                    TLRPC.MessageAction messageAction = message.action;
+                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
+                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
+                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
+                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, fi7Var.i1());
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    new ArrayList(0);
+                    h58.o0.b(new d28(notificationsController, mv6Var, (byte) 8));
+                }
+                qjc qjcVar = pq7Var.m4;
+                qjcVar.getClass();
+                HashSet hashSet = new HashSet();
+                for (int i3 = 0; i3 < mv6Var.m(); i3++) {
+                    ArrayList arrayList2 = (ArrayList) mv6Var.n(i3);
+                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) qjcVar.e.f(qjc.q(((fi7) arrayList2.get(i4)).i1(), -fi7.E0(((fi7) arrayList2.get(i4)).k)));
+                        if (tL_forumTopic != null) {
+                            tL_forumTopic.topMessage = ((fi7) arrayList2.get(i4)).k;
+                            hashSet.add(Long.valueOf(-fi7.E0(((fi7) arrayList2.get(i4)).k)));
+                        }
+                    }
+                }
+                Iterator it = hashSet.iterator();
+                while (it.hasNext()) {
+                    qjcVar.z(((Long) it.next()).longValue(), true);
+                }
+                return;
+            case 1:
+                cn.g3(new mm7(this.b, this.c, (byte) 0));
+                return;
+            default:
+                pq7 pq7Var2 = this.b;
+                mv6 mv6Var2 = this.c;
+                for (int i5 = 0; i5 < mv6Var2.m(); i5++) {
+                    pq7Var2.E5(0, mv6Var2.j(i5), (ArrayList) mv6Var2.n(i5));
+                }
+                pq7Var2.getNotificationCenter().k(3, new Object[0]);
+                return;
+        }
     }
 }

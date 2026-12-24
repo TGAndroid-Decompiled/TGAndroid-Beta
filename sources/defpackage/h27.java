@@ -1,94 +1,93 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class h27 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final l27 e;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.Parcel;
+import java.lang.ref.WeakReference;
+public final class h27 extends Binder implements uw5 {
+    public final WeakReference a;
 
-    public h27(l27 l27Var) {
-        Bitmap bitmap;
-        this.e = l27Var;
-        MediaDescriptionCompat mediaDescriptionCompat = l27Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = l27Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = l27.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public h27() {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(null);
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h27.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        l27 l27Var = this.e;
-        l27Var.n0 = null;
-        Bitmap bitmap2 = l27Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(l27Var.p0, uri)) {
+    public final void g(int i) {
+        if (this.a.get() == null) {
             return;
         }
-        l27Var.o0 = bitmap3;
-        l27Var.r0 = bitmap;
-        l27Var.p0 = uri;
-        l27Var.s0 = this.c;
-        boolean z = true;
-        l27Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        l27Var.q(z);
+        w5c.o();
     }
 
     @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        l27 l27Var = this.e;
-        l27Var.q0 = false;
-        l27Var.r0 = null;
-        l27Var.s0 = 0;
+    public final void i(int i) {
+        if (this.a.get() == null) {
+            return;
+        }
+        w5c.o();
+    }
+
+    @Override
+    public final void j(sw8 sw8Var) {
+        if (this.a.get() == null) {
+            return;
+        }
+        w5c.o();
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        sw8 sw8Var;
+        if (i != 3) {
+            if (i != 9) {
+                if (i != 1598968902) {
+                    WeakReference weakReference = this.a;
+                    switch (i) {
+                        case 11:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            parcel.readInt();
+                            if (weakReference.get() != null) {
+                                w5c.o();
+                                return false;
+                            }
+                            break;
+                        case 12:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            i(parcel.readInt());
+                            return true;
+                        case 13:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            if (weakReference.get() != null) {
+                                w5c.o();
+                                return false;
+                            }
+                            break;
+                        default:
+                            return super.onTransact(i, parcel, parcel2, i2);
+                    }
+                    return true;
+                }
+                parcel2.getClass();
+                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+                return true;
+            }
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            g(parcel.readInt());
+            return true;
+        }
+        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        if (parcel.readInt() != 0) {
+            sw8Var = sw8.CREATOR.createFromParcel(parcel);
+        } else {
+            sw8Var = null;
+        }
+        j(sw8Var);
+        return true;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

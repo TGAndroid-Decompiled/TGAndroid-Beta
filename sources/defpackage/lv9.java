@@ -1,3 +1,8 @@
 package defpackage;
-public final class lv9 extends sv9 {
+
+import android.util.LongSparseArray;
+public abstract class lv9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

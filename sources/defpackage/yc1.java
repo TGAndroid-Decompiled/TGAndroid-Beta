@@ -1,25 +1,17 @@
 package defpackage;
-public final class yc1 extends io {
-    public final byte e0;
-    public final zc1 f0;
+public final class yc1 extends b4 {
+    public final zc1 n;
 
-    public yc1(zc1 zc1Var, byte b) {
-        super(true, false, false);
-        this.e0 = b;
-        this.f0 = zc1Var;
+    public yc1(zc1 zc1Var) {
+        this.n = zc1Var;
     }
 
     @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        zc1 zc1Var = this.f0;
-        switch (b) {
-            case 0:
-                zc1Var.invalidateSelf();
-                return;
-            default:
-                zc1Var.invalidateSelf();
-                return;
+    public final String i() {
+        xc1 xc1Var = (xc1) this.n.a.get();
+        if (xc1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
+        return "tag=[" + xc1Var.a + "]";
     }
 }

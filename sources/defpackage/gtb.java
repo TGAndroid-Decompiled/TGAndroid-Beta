@@ -1,43 +1,31 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class gtb implements l96, Serializable {
-    public yv4 a;
-    public volatile Object b;
-    public final Object c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class gtb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public gtb(yv4 yv4Var) {
-        yv4Var.getClass();
-        this.a = yv4Var;
-        this.b = nm5.d;
-        this.c = this;
-    }
-
-    @Override
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        nm5 nm5Var = nm5.d;
-        if (obj2 != nm5Var) {
-            return obj2;
+    public gtb(h8c h8cVar, Context context, boolean z) {
+        super(context);
+        int i;
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        rl4.w(textView, l8c.d5, h8cVar, 1, 20.0f);
+        if (z) {
+            i = 4;
+        } else {
+            i = 13;
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == nm5Var) {
-                yv4 yv4Var = this.a;
-                yv4Var.getClass();
-                obj = yv4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
+        addView(textView, mgf.t(-1, -2, 55, 27, 16, 27, i));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        n9c.X(textView2, l8c.k5, h8cVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, mgf.t(-1, -2, 55, 27, 0, 27, 13));
         }
-        return obj;
-    }
-
-    public final String toString() {
-        if (this.b != nm5.d) {
-            return String.valueOf(getValue());
-        }
-        return "Lazy value not initialized yet.";
     }
 }

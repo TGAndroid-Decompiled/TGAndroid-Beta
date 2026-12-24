@@ -1,6 +1,18 @@
 package defpackage;
-public abstract class mxd {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+
+import android.os.Process;
+public final class mxd extends Thread {
+    @Override
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
+        }
+    }
 }

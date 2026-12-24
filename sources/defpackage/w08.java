@@ -1,24 +1,19 @@
 package defpackage;
-public final class w08 implements Runnable {
-    public final byte a;
-    public final y08 b;
+public final class w08 extends di6 {
+    public final int I;
+    public final x08 J;
 
-    public w08(y08 y08Var, byte b) {
-        this.a = b;
-        this.b = y08Var;
+    public w08(x08 x08Var, int i) {
+        super(1, false);
+        this.J = x08Var;
+        this.I = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y08 y08Var = this.b;
-        switch (b) {
-            case 0:
-                y08Var.c0();
-                return;
-            default:
-                y08Var.b0();
-                return;
+    public final boolean e() {
+        if (!this.J.F3.b1(this.I) && super.e()) {
+            return true;
         }
+        return false;
     }
 }

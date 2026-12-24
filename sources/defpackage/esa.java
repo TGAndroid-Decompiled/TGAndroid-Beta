@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class esa extends FragmentContextView {
-    public final kua X0;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class esa {
+    public static final esa b = new esa(new HashSet());
+    public static final String c;
+    public final n16 a;
 
-    public esa(kua kuaVar, Context context, e eVar, kua kuaVar2, k0c k0cVar) {
-        super(context, eVar, kuaVar2, false, k0cVar);
-        this.X0 = kuaVar;
+    static {
+        String str = ayc.a;
+        c = "0";
     }
 
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        kua kuaVar = this.X0;
-        rm3 rm3Var = kuaVar.D0;
-        FrameLayout frameLayout = kuaVar.E0;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public esa(HashSet hashSet) {
+        this.a = n16.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        rm3Var.j(frameLayout, z, true);
+        if (!(obj instanceof esa)) {
+            return false;
+        }
+        return this.a.equals(((esa) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

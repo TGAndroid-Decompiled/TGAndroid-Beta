@@ -1,11 +1,5 @@
 package defpackage;
-public final class gyd {
-    public static final int a = 0;
 
-    static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
-        }
-    }
+import android.os.IInterface;
+public interface gyd extends IInterface {
 }

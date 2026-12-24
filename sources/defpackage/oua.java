@@ -1,183 +1,104 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-public final class oua extends FrameLayout implements h0c {
-    public lua[] a;
-    public fc7[] b;
-    public int[] c;
-    public mua d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
+public final class oua extends LinearLayout implements e8c {
+    public final h8c a;
+    public final bj7 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
     public boolean r;
-    public int s;
 
-    public static int a(int i) {
-        if (bm.S1()) {
-            return (bm.M(490.0f) - (bm.M(2.0f) * (i - 1))) / i;
-        }
-        return (bm.q.x - (bm.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        float f;
-        lua luaVar = this.a[i];
-        FrameLayout frameLayout = luaVar.f;
-        yi2 yi2Var = luaVar.e;
-        if (yi2Var.getVisibility() != 0) {
-            yi2Var.setVisibility(0);
-        }
-        yi2Var.a(z, true);
-        AnimatorSet animatorSet = luaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            luaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        luaVar.h = animatorSet2;
-        float f2 = 0.81f;
-        if (z) {
-            f = 0.81f;
+    public oua(Context context, h8c h8cVar) {
+        super(context);
+        this.n = true;
+        this.a = h8cVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        bj7 bj7Var = new bj7((byte) 1);
+        this.b = bj7Var;
+        frameLayout.setBackground(bj7Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, mgf.e(24, 24, 17));
+        LinearLayout j = dg9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView l = dg9.l(j, textView, mgf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = l;
+        l.setTextSize(1, 13.0f);
+        TextView l2 = dg9.l(j, l, mgf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = l2;
+        l2.setTextSize(1, 16.0f);
+        if (xo6.a0) {
+            addView(l2, mgf.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(j, mgf.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, mgf.t(28, 28, 21, 0, 0, 18, 0));
         } else {
-            f = 1.0f;
+            addView(frameLayout, mgf.t(28, 28, 19, 18, 0, 0, 0));
+            addView(j, mgf.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(l2, mgf.t(-2, -2, 16, 0, 0, 20, 0));
         }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
-        if (!z) {
-            f2 = 1.0f;
-        }
-        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
-        luaVar.h.setDuration(200L);
-        luaVar.h.addListener(new o29(luaVar, (byte) 23));
-        luaVar.h.start();
-    }
-
-    public final void c(int i, int i2, fc7 fc7Var) {
-        fc7[] fc7VarArr = this.b;
-        fc7VarArr[i] = fc7Var;
-        this.c[i] = i2;
-        lua[] luaVarArr = this.a;
-        if (fc7Var != null) {
-            luaVarArr[i].setVisibility(0);
-            luaVarArr[i].setMessageObject(fc7Var);
-            return;
-        }
-        luaVarArr[i].clearAnimation();
-        luaVarArr[i].setVisibility(4);
-        fc7VarArr[i] = null;
-    }
-
-    public mua getDelegate() {
-        return this.d;
-    }
-
-    @Override
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int a;
-        int M;
-        View[] viewArr = this.a;
-        if (this.r) {
-            a = (View.MeasureSpec.getSize(i) - (bm.M(2.0f) * (this.e - 1))) / this.e;
-        } else {
-            a = a(this.e);
-        }
-        this.h = true;
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.e; i4++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
-            if (this.f) {
-                M = 0;
-            } else {
-                M = bm.M(2.0f);
-            }
-            layoutParams.topMargin = M;
-            layoutParams.leftMargin = (bm.M(2.0f) + a) * i4;
-            if (i4 == this.e - 1) {
-                if (bm.S1()) {
-                    layoutParams.width = bm.M(490.0f) - ((bm.M(2.0f) + a) * (this.e - 1));
-                } else {
-                    layoutParams.width = bm.q.x - ((bm.M(2.0f) + a) * (this.e - 1));
-                }
-            } else {
-                layoutParams.width = a;
-            }
-            layoutParams.height = a;
-            layoutParams.gravity = 51;
-            viewArr[i4].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        if (!this.f) {
-            i3 = bm.M(2.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(mua muaVar) {
-        this.d = muaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        int i2;
-        lua[] luaVarArr = this.a;
-        for (int i3 = 0; i3 < luaVarArr.length; i3++) {
-            luaVarArr[i3].clearAnimation();
-            lua luaVar = luaVarArr[i3];
-            if (i3 < i) {
-                i2 = 0;
-            } else {
-                i2 = 4;
-            }
-            luaVar.setVisibility(i2);
-        }
-        this.e = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(p0c.v0(null, p0c.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+        updateColors();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(l8c.A6));
+        hashSet.add(Integer.valueOf(l8c.s6));
+        hashSet.add(Integer.valueOf(l8c.h6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 60.0f;
+        } else {
+            f = 50.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cn.M(f), 1073741824));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i;
+        if (!TextUtils.isEmpty(charSequence)) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
+        int i = l8c.A6;
+        h8c h8cVar = this.a;
+        this.e.setTextColor(l8c.u0(i, h8cVar));
+        this.f.setTextColor(l8c.u0(l8c.s6, h8cVar));
+        this.h.setTextColor(l8c.u0(l8c.h6, h8cVar));
+        if (this.n && (h8cVar == null ? l8c.I.o() : h8cVar.a())) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b.b = z;
     }
 }

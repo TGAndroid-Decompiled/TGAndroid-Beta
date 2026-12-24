@@ -1,45 +1,32 @@
 package defpackage;
+public final class ck7 implements Runnable {
+    public final byte a;
+    public final dk7 b;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class ck7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
-
-    public ck7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    public ck7(dk7 dk7Var, byte b) {
+        this.a = b;
+        this.b = dk7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ck7)) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dk7 dk7Var = this.b;
+        switch (b) {
+            case 0:
+                dk7Var.W = null;
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            default:
+                dk7Var.W = null;
+                if (g41.a) {
+                    tk4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
         }
-        return this.a.equals(((ck7) obj).a);
-    }
-
-    public final String toString() {
-        int i;
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        if (strArr != null) {
-            i = strArr.length;
-        } else {
-            i = 0;
-        }
-        serializedData.writeInt32(i);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
     }
 }

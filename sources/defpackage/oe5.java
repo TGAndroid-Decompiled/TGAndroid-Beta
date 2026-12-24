@@ -1,47 +1,30 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class oe5 implements TextWatcher {
-    public final jg5 a;
+import org.telegram.ui.Wallet.c;
+public final class oe5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final long d;
+    public final String e;
+    public final byte[] f;
+    public final dyc h;
+    public final c n;
 
-    public oe5(jg5 jg5Var) {
-        this.a = jg5Var;
+    public oe5(c cVar, String str, long j, String str2, byte[] bArr, dyc dycVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = dycVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        jg5 jg5Var = this.a;
-        jo joVar = jg5Var.B1;
-        jg5Var.l5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = jg5Var.S1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
-        } else {
-            str = null;
+    public final synchronized void run() {
+        if (this.a) {
+            return;
         }
-        joVar.a();
-        joVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        joVar.setTextColor(i);
-        if (codePointCount > i2) {
-            cy0.APP_ERROR.a();
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new ej2(this, this.h, (byte) 21));
     }
 }

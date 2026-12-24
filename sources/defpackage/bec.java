@@ -1,33 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class bec extends Drawable {
-    public Paint a;
-    public RectF b;
+import java.nio.ByteBuffer;
+public final class bec extends zh0 {
+    public final byte i;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
+    public bec(byte b) {
+        this.i = b;
+    }
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        int floatToIntBits;
+        float f = (float) (i * 4.656612875245797E-10d);
+        if (Float.isNaN(f)) {
+            floatToIntBits = 0;
+        } else {
+            floatToIntBits = Float.floatToIntBits(f);
+        }
+        byteBuffer.putInt(floatToIntBits);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final d50 a(d50 d50Var) {
+        switch (this.i) {
+            case 0:
+                int i = d50Var.c;
+                if (ayc.P(i)) {
+                    if (i != 4) {
+                        return new d50(d50Var.a, d50Var.b, 4);
+                    }
+                    return d50.e;
+                }
+                throw new g50(d50Var);
+            default:
+                int i2 = d50Var.c;
+                if (ayc.P(i2)) {
+                    if (i2 != 2) {
+                        return new d50(d50Var.a, d50Var.b, 2);
+                    }
+                    return d50.e;
+                }
+                throw new g50(d50Var);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void f(java.nio.ByteBuffer r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bec.f(java.nio.ByteBuffer):void");
     }
 }

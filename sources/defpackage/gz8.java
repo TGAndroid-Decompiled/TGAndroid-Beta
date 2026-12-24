@@ -1,90 +1,67 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class gz8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final jpd g;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class gz8 implements View.OnClickListener {
+    public final oj7 a;
+    public final yx1 b;
+    public final uo9 c;
+    public final LinearLayout d;
+    public final g76 e;
+    public final g76 f;
+    public final kz8 h;
 
-    public gz8(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        jpd jpdVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
-            }
-        }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
-            }
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
-            }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
-        }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
-        }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            Object obj = new Object();
-            optJSONObject7.getString("type");
-            jpdVar = obj;
-        }
-        this.g = jpdVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new hz8(optJSONObject8));
+    public gz8(kz8 kz8Var, oj7 oj7Var, yx1 yx1Var, uo9 uo9Var, LinearLayout linearLayout, g76 g76Var, g76 g76Var2) {
+        this.h = kz8Var;
+        this.a = oj7Var;
+        this.b = yx1Var;
+        this.c = uo9Var;
+        this.d = linearLayout;
+        this.e = g76Var;
+        this.f = g76Var2;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        oj7 oj7Var = this.a;
+        ArrayList arrayList = oj7Var.b;
+        ArrayList arrayList2 = oj7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            kz8 kz8Var = this.h;
+            yx1 yx1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
                 }
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                yx1Var.presentFragment(new ProfileActivity(bundle, null));
+                kz8Var.b(false);
+                return;
             }
+            if (yxa.Y0 > 0 && yx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
+                w51 t = new d61(p41.a(kz8Var.getContext()), kz8Var.b).t(cn.W2(xo6.M0(2131748124, null)), null);
+                yx1Var.G1 = t;
+                t.j = 4000;
+                t.j();
+                yxa.Q(yxa.Y0 - 1);
+            }
+            uo9 uo9Var = this.c;
+            uo9Var.requestLayout();
+            this.d.requestLayout();
+            uo9Var.getAdapter().f();
+            this.e.N(this.f);
         }
     }
 }

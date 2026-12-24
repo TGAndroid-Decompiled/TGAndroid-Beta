@@ -1,20 +1,28 @@
 package defpackage;
-public final class bya extends oz2 {
-    public or7 a;
-    public boolean b;
-    public Object c;
-    public final dya d;
-    public int e;
+public final class bya implements Runnable {
+    public final byte a;
+    public final dya b;
 
-    public bya(dya dyaVar, nz2 nz2Var) {
-        super(nz2Var);
-        this.d = dyaVar;
+    public bya(dya dyaVar, byte b) {
+        this.a = b;
+        this.b = dyaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, this);
+    public final void run() {
+        byte b = this.a;
+        dya dyaVar = this.b;
+        switch (b) {
+            case 0:
+                dyaVar.post(new bya(dyaVar, (byte) 1));
+                return;
+            default:
+                dyaVar.f0.N0 = true;
+                dyaVar.L.clear();
+                dyaVar.M.clear();
+                dyaVar.N.clear();
+                dyaVar.invalidate();
+                return;
+        }
     }
 }

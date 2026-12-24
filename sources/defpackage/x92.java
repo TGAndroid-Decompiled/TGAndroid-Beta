@@ -1,20 +1,27 @@
 package defpackage;
+public final class x92 implements kyc {
+    public final byte a;
+    public final va2 b;
+    public final int c;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class x92 extends o8 {
-    public final z92 p;
-
-    public x92(z92 z92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = z92Var;
+    public x92(va2 va2Var, int i, byte b) {
+        this.a = b;
+        this.b = va2Var;
+        this.c = i;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        zv1 zv1Var = this.p.H;
-        if (zv1Var != null) {
-            zv1Var.x6(false, true, 0.0f);
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        va2 va2Var = this.b;
+        switch (b) {
+            case 0:
+                va2Var.w0(i, (ay8) obj);
+                return;
+            default:
+                va2Var.w0(i, new fy8((String) obj));
+                return;
         }
     }
 }

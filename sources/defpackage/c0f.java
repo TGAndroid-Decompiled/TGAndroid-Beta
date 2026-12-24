@@ -1,11 +1,17 @@
 package defpackage;
-public final class c0f {
-    public static final kx5 a;
+public final class c0f implements y68 {
+    public static final c0f a = new Object();
 
     static {
-        int i = s1e.r;
-        Object[] objArr = z4e.F;
-        new e6e("FIDO");
-        a = new kx5(Boolean.FALSE);
+        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

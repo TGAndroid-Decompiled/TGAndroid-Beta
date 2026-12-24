@@ -1,52 +1,67 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.Locale;
-public final class yi6 {
-    public static final yi6 b = a(new Locale[0]);
-    public final aj6 a;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class yi6 implements TextWatcher {
+    public final byte a;
+    public final cj6 b;
 
-    public yi6(aj6 aj6Var) {
-        this.a = aj6Var;
+    public yi6(cj6 cj6Var, byte b) {
+        this.a = b;
+        this.b = cj6Var;
     }
 
-    public static yi6 a(Locale... localeArr) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new yi6(new bj6(ui0.e(localeArr)));
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        cj6 cj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!cj6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        cj6Var.J.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            cj6Var.j0();
+                            return;
+                        } else {
+                            cj6Var.i0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        cj6Var.j0();
+                        return;
+                    }
+                }
+                return;
+            default:
+                u24.l(editable, cj6Var.O.getPaint().getFontMetricsInt(), false);
+                return;
         }
-        return new yi6(new zi6(localeArr));
     }
 
-    public static yi6 b(String str) {
-        if (str != null && !str.isEmpty()) {
-            String[] split = str.split(",", -1);
-            int length = split.length;
-            Locale[] localeArr = new Locale[length];
-            for (int i = 0; i < length; i++) {
-                String str2 = split[i];
-                int i2 = xi6.a;
-                localeArr[i] = Locale.forLanguageTag(str2);
-            }
-            return a(localeArr);
-        }
-        return b;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof yi6) {
-            if (this.a.equals(((yi6) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    public final String toString() {
-        return this.a.toString();
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

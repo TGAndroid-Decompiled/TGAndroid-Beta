@@ -1,26 +1,29 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class p73 implements ValueAnimator.AnimatorUpdateListener {
+public final class p73 implements Runnable {
     public final byte a;
-    public final u73 b;
+    public final q73 b;
+    public final w45 c;
 
-    public p73(u73 u73Var, byte b) {
+    public p73(q73 q73Var, w45 w45Var, byte b) {
         this.a = b;
-        this.b = u73Var;
+        this.b = q73Var;
+        this.c = w45Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        u73 u73Var = this.b;
+        w45 w45Var = this.c;
+        q73 q73Var = this.b;
         switch (b) {
             case 0:
-                u73Var.getClass();
-                u73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                q73Var.e().b(w45Var);
+                return;
+            case 1:
+                q73Var.e().b(w45Var);
                 return;
             default:
-                u73Var.a.invalidate();
+                q73Var.e().b(w45Var);
                 return;
         }
     }

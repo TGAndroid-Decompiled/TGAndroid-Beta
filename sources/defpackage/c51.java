@@ -1,39 +1,77 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_account_disablePeerConnectedBot;
-public final class c51 implements Runnable {
-    public final byte a;
-    public final d51 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class c51 extends vj6 {
+    public final byte P;
 
-    public c51(d51 d51Var, byte b) {
-        this.a = b;
-        this.b = d51Var;
+    public c51(Context context, h8c h8cVar, byte b) {
+        super(context, h8cVar);
+        this.P = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d51 d51Var = this.b;
-        switch (b) {
-            case 0:
-                d51Var.b();
-                return;
-            case 1:
-                TLMethod_account_disablePeerConnectedBot tLMethod_account_disablePeerConnectedBot = new TLMethod_account_disablePeerConnectedBot();
-                int i = d51Var.a;
-                tLMethod_account_disablePeerConnectedBot.peer = pk7.u1(i).l1(d51Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_disablePeerConnectedBot, null);
-                SharedPreferences.Editor edit = pk7.u1(i).Z3.edit();
-                SharedPreferences.Editor remove = edit.remove("dialog_botid" + d51Var.s);
-                SharedPreferences.Editor remove2 = remove.remove("dialog_boturl" + d51Var.s);
-                remove2.remove("dialog_botflags" + d51Var.s).apply();
-                xw7.f(i).k(82, Long.valueOf(d51Var.s));
-                e51.a(i).f = false;
+    public final int a() {
+        switch (this.P) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.P) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.P) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
                 return;
             default:
-                s11.u(d51Var.getContext(), d51Var.y);
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.P) {
+            case 0:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 1:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 2:
+                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
                 return;
         }
     }

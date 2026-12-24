@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-public final class xsc extends gf3 {
-    public final ctc d;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class xsc {
+    public static final rqf a;
+    public static final wv6 b;
 
-    public xsc(ctc ctcVar, Context context) {
-        super(context);
-        this.d = ctcVar;
+    static {
+        iqf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new rqf();
+        } else if (i >= 28) {
+            a = new atc();
+        } else if (i >= 26) {
+            a = new atc();
+        } else {
+            if (i >= 24) {
+                if (zsc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new rqf();
+                }
+            }
+            a = new rqf();
+        }
+        b = new wv6(16);
+        Trace.endSection();
     }
 
-    @Override
-    public final zc3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.d = new float[0];
-        obj2.e = (byte) 3;
-        obj2.c = new float[513];
-        obj2.a = new float[1024];
-        obj2.b = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = obj2.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
-        }
-        obj2.g = new float[1024];
-        obj2.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            obj2.g[i4] = (float) Math.sin(d);
-            obj2.h[i4] = (float) Math.cos(d);
-        }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new b57(new w30[]{new owb(obj)});
-        return k40Var.b();
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.zw4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.js r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xsc.a(android.content.Context, zw4, android.content.res.Resources, int, java.lang.String, int, int, js):android.graphics.Typeface");
+    }
+
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

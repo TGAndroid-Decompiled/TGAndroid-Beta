@@ -1,63 +1,76 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class jz7 {
-    public final int a;
+import android.util.SparseArray;
+public enum jz7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public jz7(int i) {
-        this.a = i;
+    static {
+        jz7 jz7Var;
+        jz7 jz7Var2;
+        jz7 jz7Var3;
+        jz7 jz7Var4;
+        jz7 jz7Var5;
+        jz7 jz7Var6;
+        jz7 jz7Var7;
+        jz7 jz7Var8;
+        jz7 jz7Var9;
+        jz7 jz7Var10;
+        jz7 jz7Var11;
+        jz7 jz7Var12;
+        jz7 jz7Var13;
+        jz7 jz7Var14;
+        jz7 jz7Var15;
+        jz7 jz7Var16;
+        jz7 jz7Var17;
+        jz7 jz7Var18;
+        jz7 jz7Var19;
+        jz7 jz7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, jz7Var);
+        sparseArray.put(1, jz7Var2);
+        sparseArray.put(2, jz7Var3);
+        sparseArray.put(3, jz7Var4);
+        sparseArray.put(4, jz7Var5);
+        sparseArray.put(5, jz7Var6);
+        sparseArray.put(6, jz7Var7);
+        sparseArray.put(7, jz7Var8);
+        sparseArray.put(8, jz7Var9);
+        sparseArray.put(9, jz7Var10);
+        sparseArray.put(10, jz7Var11);
+        sparseArray.put(11, jz7Var12);
+        sparseArray.put(12, jz7Var13);
+        sparseArray.put(13, jz7Var14);
+        sparseArray.put(14, jz7Var15);
+        sparseArray.put(15, jz7Var16);
+        sparseArray.put(16, jz7Var17);
+        sparseArray.put(17, jz7Var18);
+        sparseArray.put(18, jz7Var19);
+        sparseArray.put(19, jz7Var20);
     }
 
-    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
-    }
-
-    public final SharedPreferences b() {
-        return pk7.u1(this.a).Z3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = vy7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains(str + p)) {
-            return j47.g(str, p, b(), i);
-        }
-        return j47.g(str, vy7.p(j, 0L, true), b(), i);
-    }
-
-    public final long d(long j, long j2) {
-        String p = vy7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains("sound_document_id_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = vy7.p(j, 0L, true);
-        SharedPreferences b3 = b();
-        return b3.getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = vy7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("custom_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getBoolean("custom_" + p, false);
-        }
-        String p2 = vy7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = vy7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("sound_path_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getString("sound_path_" + p, null);
-        }
-        String p2 = vy7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getString("sound_path_" + p2, null);
+    jz7(int i) {
     }
 }

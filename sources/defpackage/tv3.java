@@ -1,11 +1,15 @@
 package defpackage;
+public final class tv3 implements Runnable {
+    public final boolean a;
+    public final lz5 b;
 
-import dalvik.system.DelegateLastClassLoader;
-public abstract class tv3 {
-    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
+    public tv3(int i, lz5 lz5Var) {
+        this.a = i;
+        this.b = lz5Var;
     }
 
-    public static void b() {
+    @Override
+    public final void run() {
+        this.b.run();
     }
 }

@@ -1,110 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class mj8 extends oya {
-    public int U;
-    public boolean V;
-    public int W;
-    public final rj8 a0;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class mj8 implements TextWatcher {
+    public final byte a;
+    public final p b;
 
-    public mj8(rj8 rj8Var, Context context) {
-        super(context, null);
-        this.a0 = rj8Var;
+    public mj8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        nx3 nx3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean S1 = bm.S1();
-        rj8 rj8Var = this.a0;
-        if (S1) {
-            rj8Var.h0 = (byte) 4;
-        } else {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                rj8Var.h0 = (byte) 4;
-            } else {
-                rj8Var.h0 = (byte) 3;
-            }
-        }
-        this.V = true;
-        int M = ((size2 - bm.M(4.0f)) - bm.M(4.0f)) / rj8Var.h0;
-        rj8Var.S = M;
-        if (this.W != M) {
-            this.W = M;
-            bm.g3(new a58(this, (byte) 22));
-        }
-        boolean z = rj8Var.Z;
-        nj8 nj8Var = rj8Var.N;
-        if (z) {
-            nj8Var.x1(1);
-        } else {
-            nj8Var.x1(Math.max(1, ((rj8Var.h0 - 1) * bm.M(2.0f)) + (rj8Var.S * rj8Var.h0)));
-        }
-        this.V = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int J = J();
-        if (bm.M(20.0f) >= 0 && !bm.E && rj8Var.e0 != null && rj8Var.a0.getParent() == this) {
-            size4 -= rj8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (J > bm.M(20.0f) && (nx3Var = rj8Var.e0) != null) {
-            this.V = true;
-            nx3Var.k();
-            this.V = false;
-        }
-        nx3 nx3Var2 = rj8Var.e0;
-        if (nx3Var2 != null && nx3Var2.e) {
-            rj8Var.fragmentView.setTranslationY(0.0f);
-            rj8Var.L.setTranslationY(0.0f);
-            rj8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                nx3 nx3Var3 = rj8Var.e0;
-                if (nx3Var3 != null && nx3Var3.n(childAt)) {
-                    if (!bm.E && !bm.S1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (bm.S1()) {
-                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                        if (bm.S1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), getPaddingTop() + (i3 - bm.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - bm.m), 1073741824));
-                    }
-                } else {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.g0 != 0 && editable.length() == pVar.g0) {
+                    pVar.O0(false);
+                    return;
                 }
-            }
+                return;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.q0) {
+                    pVar.q0 = true;
+                    String i = ao8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    rs5 rs5Var = (rs5) pVar.f[9];
+                    if (i.length() == 0) {
+                        rs5Var.setHintText((String) null);
+                        rs5Var.setHint(xo6.M0(2131746934, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        pVar.f[8].setText(substring);
+                                        str = i.substring(i2) + pVar.f[9].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
+                            rs5Var.setHintText(str2.replace('X', (char) 8211));
+                            rs5Var.setHint((CharSequence) null);
+                        } else {
+                            rs5Var.setHintText((String) null);
+                            rs5Var.setHint(xo6.M0(2131746934, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            rs5Var.requestFocus();
+                            rs5Var.setText(str);
+                            rs5Var.setSelection(rs5Var.length());
+                        }
+                    }
+                    pVar.q0 = false;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.V) {
-            return;
-        }
-        super.requestLayout();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -10,7 +10,7 @@ public class TLMethod_messages_getTranscriptionModels extends TLMethod<Vector<TL
 
     @Override
     public Vector<TLRPC.TL_transcriptionModel> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new stb((byte) 2));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 7));
     }
 
     @Override

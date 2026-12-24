@@ -1,16 +1,11 @@
 package defpackage;
-public final class eo1 implements upc {
-    public eo1(zv1 zv1Var) {
-    }
+public final class eo1 {
+    public boolean a;
+    public boolean b;
+    public float c = 1.0f;
+    public final fo1 d;
 
-    @Override
-    public final Object run() {
-        boolean z;
-        if (wzb.c() && nf6.e(65536)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
+    public eo1(fo1 fo1Var) {
+        this.d = fo1Var;
     }
 }

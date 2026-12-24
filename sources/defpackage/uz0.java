@@ -1,54 +1,84 @@
 package defpackage;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Proxy;
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public abstract class uz0 {
-    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class uz0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final j5d f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public static Object a(Class cls, InvocationHandler invocationHandler) {
-        if (invocationHandler == null) {
-            return null;
-        }
-        return cls.cast(Proxy.newProxyInstance(uz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
+    public uz0(Context context, j5d j5dVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = j5dVar;
+        this.h = i;
     }
 
-    public static void b(ByteBuffer byteBuffer, boolean z) {
-        boolean z2;
-        ArrayList b = t9f.b(byteBuffer.asReadOnlyBuffer());
-        int size = b.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = b.get(i);
-            i++;
-            r08 r08Var = (r08) obj;
-            byte b2 = r08Var.a;
-            ByteBuffer byteBuffer2 = r08Var.b;
-            if (b2 == 5) {
-                if (b2 == 5) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                try {
-                    vaf.f(z2);
-                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (t9f.a(asReadOnlyBuffer) == 4) {
-                        if (z && asReadOnlyBuffer.remaining() >= 6) {
-                            int position = asReadOnlyBuffer.position();
-                            for (int i2 = 0; i2 < 6; i2++) {
-                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
-                                }
-                            }
-                        }
-                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
-                        break;
-                    }
-                } catch (BufferUnderflowException unused) {
-                }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF;
+        int M;
+        cn.M(5.0f);
+        int i2 = this.n;
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            paint.setColor((l8c.v0(null, i2, false) & 16777215) | (-1275068416));
+        } else {
+            if (l8c.B0().o()) {
+                i = -11184811;
+            } else {
+                i = -4473925;
             }
+            paint.setColor(i);
         }
+        this.d = this.f.getCurrentItem();
+        int i3 = 0;
+        while (true) {
+            int i4 = this.h;
+            rectF = this.e;
+            if (i3 >= i4) {
+                break;
+            }
+            if (i3 != this.d) {
+                rectF.set(cn.M(11.0f) * i3, 0.0f, cn.M(5.0f) + M, cn.M(5.0f));
+                canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
+            }
+            i3++;
+        }
+        int i5 = this.r;
+        if (i5 >= 0) {
+            paint.setColor(l8c.v0(null, i5, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M2 = cn.M(11.0f) * this.d;
+        if (this.b != 0.0f) {
+            if (this.c >= this.d) {
+                rectF.set(M2, 0.0f, (cn.M(11.0f) * this.b) + cn.M(5.0f) + M2, cn.M(5.0f));
+            } else {
+                rectF.set(dg9.d(1.0f, this.b, cn.M(11.0f), M2), 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
+            }
+        } else {
+            rectF.set(M2, 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

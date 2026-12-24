@@ -1,88 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class rr1 implements View.OnTouchListener {
-    public View a;
-    public o8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final oz4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final ImageView w;
-    public final zv1 x;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rr1 implements we, jo9, l75 {
+    public final byte a;
+    public final long b;
+    public final f38 c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public rr1(zv1 zv1Var, ImageView imageView) {
-        this.x = zv1Var;
-        this.w = imageView;
-        oz4 oz4Var = new oz4((Context) null, new pr4(this, (byte) 13));
-        this.f = oz4Var;
-        this.h = new int[2];
-        oz4Var.v = true;
+    public rr1(yx1 yx1Var, TLRPC.TL_game tL_game, fi7 fi7Var, String str, long j) {
+        this.a = (byte) 0;
+        this.c = yx1Var;
+        this.d = tL_game;
+        this.e = fi7Var;
+        this.f = str;
+        this.b = j;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override
+    public final void a(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        meb mebVar = (meb) this.c;
+        m75 m75Var = (m75) this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
+        kl klVar = (kl) this.f;
+        if (m75Var.E1) {
+            return;
         }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (!rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
+        mebVar.e2.setLoading(true);
+        m75Var.A0(true);
+        ygb u = ygb.u(mebVar.a, klVar);
+        long j = this.b;
+        u.E(tL_starGiftUnique, j, tL_textWithEntities, z, new dbb(mebVar, m75Var, klVar, tL_starGiftUnique, j, tL_textWithEntities, z));
+    }
+
+    @Override
+    public final void f(final float r18, final float r19, int r20, android.view.View r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr1.f(float, float, int, android.view.View):void");
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        f38 f38Var = this.c;
+        switch (b) {
+            case 0:
+                ((yx1) f38Var).M9((TLRPC.TL_game) obj3, (fi7) obj2, (String) obj, this.b);
+                return;
+            case 4:
+                ((meb) f38Var).i1(this.b, ((TL_stars.starGiftDepositPayload[]) obj3)[0], ((long[]) obj2)[0], efVar.h(i, true, true), (g85) obj);
+                return;
+            default:
+                imc imcVar = (imc) f38Var;
+                ArrayList arrayList = (ArrayList) obj3;
+                HashSet hashSet = (HashSet) obj2;
+                wd wdVar = (wd) obj;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    long j = this.b;
+                    if (i2 < size) {
+                        Object obj4 = arrayList.get(i2);
+                        i2++;
+                        if (j == ((Integer) obj4).intValue()) {
+                            imcVar.k(0L, false);
+                        }
                     } else {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
+                        imcVar.o0.addAll(hashSet);
+                        imcVar.n();
+                        d61.b0(imcVar.s).U(xo6.J0(hashSet.size(), "TopicsDeleted"), false, new ti9(imcVar, hashSet, arrayList, j, (byte) 18), new y9c(imcVar, arrayList, wdVar)).j();
+                        efVar.dismiss();
+                        return;
                     }
                 }
-            }
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > bm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > bm.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
-        }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            } else if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
-        }
-        return true;
+    }
+
+    public rr1(f38 f38Var, Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = f38Var;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.f = obj3;
+    }
+
+    public rr1(meb mebVar, long j, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, long[] jArr, g85 g85Var) {
+        this.a = (byte) 4;
+        this.c = mebVar;
+        this.b = j;
+        this.d = stargiftdepositpayloadArr;
+        this.e = jArr;
+        this.f = g85Var;
+    }
+
+    public rr1(imc imcVar, ArrayList arrayList, long j, HashSet hashSet, wd wdVar) {
+        this.a = (byte) 5;
+        this.c = imcVar;
+        this.d = arrayList;
+        this.b = j;
+        this.e = hashSet;
+        this.f = wdVar;
+    }
+
+    @Override
+    public final void x(View view, float f, float f2) {
     }
 }

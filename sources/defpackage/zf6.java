@@ -1,23 +1,24 @@
 package defpackage;
-
-import java.util.concurrent.ConcurrentLinkedQueue;
-import org.telegram.ui.Dictation.DictationAsr;
 public final class zf6 {
-    public final me5 a;
-    public boolean c;
-    public volatile boolean d;
-    public Thread e;
-    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
-    public long f = 1;
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final psa c;
 
-    public zf6(me5 me5Var) {
-        this.a = me5Var;
+    static {
+        String str = ayc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    public static boolean a() {
-        if (!DictationAsr.a0() || !pk7.e1().getBoolean("asr_live_captions", false)) {
-            return false;
-        }
-        return true;
+    public zf6(int i, long j, psa psaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = psaVar;
     }
 }

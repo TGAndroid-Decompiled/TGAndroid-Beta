@@ -1,34 +1,21 @@
 package defpackage;
 
-import java.util.List;
-public final class tga implements Runnable {
-    public final byte a;
-    public final pia b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tga extends TLObject {
+    public final uga a;
+    public final TLRPC.TL_secureFile b;
     public final String c;
-    public final List d;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public tga(pia piaVar, String str, List list, byte b) {
-        this.a = b;
-        this.b = piaVar;
+    public tga(uga ugaVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = ugaVar;
+        this.b = tL_secureFile;
         this.c = str;
-        this.d = list;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        pia piaVar = this.b;
-        switch (b) {
-            case 0:
-                piaVar.r.remove(str);
-                list.remove(str);
-                return;
-            default:
-                piaVar.r.remove(str);
-                list.remove(str);
-                return;
-        }
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

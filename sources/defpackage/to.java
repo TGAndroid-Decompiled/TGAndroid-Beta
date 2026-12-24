@@ -1,23 +1,15 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public abstract class to {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final ro b = new ro("alpha", (byte) 0);
-    public static final pn c;
-    public static final ro d;
-    public static final ro e;
-    public static final pn f;
-    public static final pn g;
-    public static final pn h;
+import android.graphics.Paint;
+import android.view.View;
+public final class to extends Paint {
+    public final h8c a;
+    public final gn b;
 
-    static {
-        new ro("color", (byte) 1);
-        c = new pn("currentAlpha", (byte) 1);
-        d = new ro("alpha", (byte) 2);
-        e = new ro("alpha", (byte) 3);
-        f = new pn("animationProgress", (byte) 2);
-        g = new pn("animationValue", (byte) 3);
-        h = new pn("clipProgress", (byte) 4);
+    public to(View view, h8c h8cVar) {
+        super(3);
+        m93 m93Var = m93.h;
+        this.a = h8cVar;
+        this.b = new gn(view, 320L, m93Var);
     }
 }

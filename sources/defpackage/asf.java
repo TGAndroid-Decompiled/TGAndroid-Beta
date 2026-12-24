@@ -1,34 +1,37 @@
 package defpackage;
-public final class asf extends xxf {
-    private static final asf zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        asf asfVar = new asf();
-        zzb = asfVar;
-        xxf.e(asf.class, asfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new asf();
+public abstract class asf {
+    public static int a(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return 1;
             }
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            if (i == 4) {
+                return 2;
+            }
+            if (i != 8) {
+                if (i == 16) {
+                    return 4;
+                }
+                if (i != 32) {
+                    if (i != 64) {
+                        if (i != 128) {
+                            if (i == 256) {
+                                return 8;
+                            }
+                            if (i == 512) {
+                                return 9;
+                            }
+                            wo6.j(dg9.m(i, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
+            return 3;
         }
-        return (byte) 1;
+        return 0;
     }
 }

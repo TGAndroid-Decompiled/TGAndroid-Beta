@@ -1,23 +1,17 @@
 package defpackage;
+public final class cae implements y68 {
+    public static final cae a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cae extends c4 {
-    public static final Parcelable.Creator<cae> CREATOR = new u8e((byte) 3);
-    public final int a;
-    public final urd b;
-
-    public cae(int i, urd urdVar) {
-        this.a = i;
-        this.b = urdVar;
+    static {
+        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = vcf.r(parcel, 20293);
-        vcf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        vcf.k(parcel, 3, this.b, i);
-        vcf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            z68 z68Var = (z68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

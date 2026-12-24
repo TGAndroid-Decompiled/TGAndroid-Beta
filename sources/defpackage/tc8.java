@@ -1,33 +1,45 @@
 package defpackage;
+public final class tc8 implements lz3 {
+    public final byte a;
+    public final xd8 b;
+    public final boolean c;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
-public final class tc8 implements hd8 {
-    public final p a;
-
-    public tc8(p pVar) {
-        this.a = pVar;
+    public tc8(xd8 xd8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = xd8Var;
+        this.c = z;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tLMethod_payments_validateRequestedInfo;
-        pVar.I0(tLMethod_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void a(g9b g9bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        boolean z2 = this.c;
+        xd8 xd8Var = this.b;
+        switch (b) {
+            case 0:
+                id8 id8Var = xd8Var.c1;
+                if (g9bVar == xd8Var.i1) {
+                    xd8Var.i1 = null;
+                    if (!z2) {
+                        id8Var.setVisibility(8);
+                        vn8.e(xd8Var.l1).g();
+                        id8Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                pc8 pc8Var = xd8Var.Q0;
+                if (g9bVar == xd8Var.b1) {
+                    xd8Var.b1 = null;
+                    if (!z2) {
+                        pc8Var.setVisibility(8);
+                    }
+                    pc8Var.setMaskProvider(null);
+                    return;
+                }
+                return;
+        }
     }
 }

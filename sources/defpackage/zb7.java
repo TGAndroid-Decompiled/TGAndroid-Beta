@@ -1,19 +1,4 @@
 package defpackage;
-public final class zb7 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public yd2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+public interface zb7 {
+    void a(ha7 ha7Var);
 }

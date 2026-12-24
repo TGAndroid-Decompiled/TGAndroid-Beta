@@ -1,59 +1,26 @@
 package defpackage;
-
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 public final class kq3 implements Runnable {
-    public final byte a = 3;
-    public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+    public final byte a;
+    public final rq3 b;
 
-    public kq3(mq3 mq3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = mq3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public kq3(rq3 rq3Var, byte b) {
+        this.a = b;
+        this.b = rq3Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq3.run():void");
-    }
-
-    public kq3(en7 en7Var, long j, List list, boolean z, int i) {
-        this.e = en7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
-    }
-
-    public kq3(en7 en7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = en7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public kq3(TLRPC.TL_error tL_error, boolean z, int i, long j, cqc cqcVar) {
-        this.e = tL_error;
-        this.d = z;
-        this.b = i;
-        this.c = j;
-        this.f = cqcVar;
-    }
-
-    public kq3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+        byte b = this.a;
+        rq3 rq3Var = this.b;
+        switch (b) {
+            case 0:
+                for (fq3 fq3Var : rq3Var.V.i0) {
+                    ((di6) fq3Var.a.getLayoutManager()).u = false;
+                }
+                return;
+            default:
+                rq3Var.K();
+                return;
+        }
     }
 }

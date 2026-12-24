@@ -1,26 +1,33 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class k0d {
-    public float a;
-    public float b;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class k0d extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public l0d b;
+    public byte c;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = j0d.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                ze8.h();
-                return 0.0f;
-            }
-            return 0.0f;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        return 1.0f;
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k0d.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
+        }
     }
 }

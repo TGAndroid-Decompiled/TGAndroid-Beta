@@ -1,17 +1,13 @@
 package defpackage;
-public final class uee implements m08 {
-    public static final uee a = new Object();
-
-    static {
-        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+public abstract class uee {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

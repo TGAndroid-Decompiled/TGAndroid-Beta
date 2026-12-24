@@ -1,63 +1,51 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class cm2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+import java.io.IOException;
+import java.io.InputStream;
+public final class cm2 extends InputStream {
+    public final mc3 a;
+    public final byte[] b = new byte[1];
+    public long c;
 
-    public cm2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(bm.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = bm.M(8.0f);
-    }
-
-    public int a() {
-        return p0c.v0(null, p0c.Zf, false);
+    public cm2(mc3 mc3Var, sc3 sc3Var) {
+        this.a = mc3Var;
+        try {
+            this.c = mc3Var.open(sc3Var);
+        } catch (IOException e) {
+            w5c.m(e);
+            throw null;
+        }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm2.draw(android.graphics.Canvas):void");
+    public final int available() {
+        return (int) this.c;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+    public final void close() {
+        this.a.close();
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+    public final int read() {
+        mc3 mc3Var = this.a;
+        byte[] bArr = this.b;
+        int read = mc3Var.read(bArr, 0, 1);
+        this.c--;
+        if (read == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public cm2() {
-        this(2.0f);
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int read = this.a.read(bArr, i, i2);
+        this.c -= read;
+        return read;
     }
 }

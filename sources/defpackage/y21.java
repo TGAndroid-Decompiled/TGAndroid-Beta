@@ -1,7 +1,30 @@
 package defpackage;
-public final class y21 extends b41 {
+
+import android.media.MediaDataSource;
+public final class y21 extends MediaDataSource {
+    public final byte[] a;
+
+    public y21(byte[] bArr) {
+        this.a = bArr;
+    }
+
     @Override
-    public final b41 j() {
-        return this;
+    public final long getSize() {
+        return this.a.length;
+    }
+
+    @Override
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override
+    public final void close() {
     }
 }

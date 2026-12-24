@@ -1,62 +1,24 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class xv4 extends LinkedHashMap {
-    public static final int b = 0;
+public final class xv4 implements jv4 {
     public final byte a;
+    public final fq9 b;
 
-    public xv4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
-    }
-
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher == null) {
-            Matcher matcher2 = pattern.matcher(str);
-            put(pattern, matcher2);
-            return matcher2;
-        }
-        matcher.reset(str);
-        return matcher;
+    public xv4(fq9 fq9Var, byte b) {
+        this.a = b;
+        this.b = fq9Var;
     }
 
     @Override
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
+    public final Object c(Object obj, x13 x13Var) {
+        byte b = this.a;
+        fq9 fq9Var = this.b;
+        switch (b) {
             case 0:
-                if (size() > 4) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (size() > 32) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (size() > 600) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (size() > 512) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (size() > 100) {
-                    return true;
-                }
-                return false;
+                fq9Var.a = obj;
+                throw new i1(this);
             default:
-                if (size() > 8192) {
-                    return true;
-                }
-                return false;
+                fq9Var.a = obj;
+                throw new i1(this);
         }
     }
 }

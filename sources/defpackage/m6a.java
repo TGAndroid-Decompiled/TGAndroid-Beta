@@ -1,183 +1,153 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class m6a {
-    public l6a a;
-    public ArrayList k;
-    public ArrayList l;
-    public String n;
-    public final boolean o;
-    public ArrayList q;
-    public HashMap r;
-    public final ArrayList b = new ArrayList();
-    public String c = null;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final kp6 f = new kp6();
-    public final ArrayList g = new ArrayList();
-    public final kp6 h = new kp6();
-    public final kp6 i = new kp6();
-    public final ArrayList j = new ArrayList();
-    public final int m = znc.t0;
-    public boolean p = true;
-    public boolean s = false;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public abstract class m6a extends FrameLayout {
+    public ValueAnimator H;
+    public float I;
+    public final l6a a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final j6a h;
+    public pr0 n;
+    public ye1 r;
+    public float s;
+    public r7a w;
+    public ValueAnimator x;
+    public boolean y;
 
-    public m6a(boolean z) {
-        this.o = z;
+    public m6a(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new j6a(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = bsb.w(hwc.w0, "mp4");
+        l6a l6aVar = new l6a(this, context);
+        this.a = l6aVar;
+        l6aVar.setScaleX(0.0f);
+        l6aVar.setScaleY(0.0f);
+        addView(l6aVar);
+        l6aVar.setDelegate(new k6a(this));
+        l6aVar.initTexture();
+        setWillNotDraw(false);
     }
 
-    public final void a(CharSequence charSequence) {
-        if (charSequence != null) {
-            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
-            boolean z = false;
-            while (matcher.find()) {
-                int start = matcher.start();
-                int end = matcher.end();
-                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
-                    start++;
-                }
-                String charSequence2 = charSequence.subSequence(start, end).toString();
-                if (this.r == null) {
-                    this.r = new HashMap();
-                    this.q = new ArrayList();
-                }
-                k6a k6aVar = (k6a) this.r.get(charSequence2);
-                if (k6aVar == 0) {
-                    k6aVar = new Object();
-                    k6aVar.a = charSequence2;
-                    this.r.put(charSequence2, k6aVar);
-                } else {
-                    this.q.remove((Object) k6aVar);
-                }
-                k6aVar.b = (int) (System.currentTimeMillis() / 1000);
-                this.q.add(0, k6aVar);
-                z = true;
+    public final void a(boolean z) {
+        ye1 ye1Var = this.r;
+        if (ye1Var != null) {
+            ye1Var.run();
+            this.r = null;
+        }
+        cn.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
+        }
+        if (z) {
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
             }
-            if (z) {
-                en7.a0(this.m).a.b(new ay9(this, this.q, (byte) 12));
+            return;
+        }
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.I, 1.0f);
+        this.H = ofFloat;
+        ofFloat.addUpdateListener(new f99(this, (byte) 19));
+        this.H.addListener(new j59(this, (byte) 11));
+        this.H.setInterpolator(m93.h);
+        this.H.setDuration(280L);
+        this.H.start();
+    }
+
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = cn.P;
+        l6a l6aVar = this.a;
+        rectF.set(((1.0f - l6aVar.getScaleX()) * (l6aVar.getWidth() / 2.0f)) + l6aVar.getX(), ((1.0f - l6aVar.getScaleY()) * (l6aVar.getHeight() / 2.0f)) + l6aVar.getY(), (l6aVar.getX() + l6aVar.getWidth()) - ((1.0f - l6aVar.getScaleX()) * (l6aVar.getWidth() / 2.0f)), (l6aVar.getY() + l6aVar.getHeight()) - ((1.0f - l6aVar.getScaleY()) * (l6aVar.getHeight() / 2.0f)));
+        int q1 = l8c.q1(this.s, 536870912);
+        Paint paint = this.e;
+        paint.setShadowLayer(cn.M(2.0f), 0.0f, cn.M(0.66f), q1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        r7a r7aVar = this.w;
+        if (r7aVar != null && r7aVar.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
+            canvas.restore();
+        }
+        if (this.c > 0) {
+            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(cn.M(3.33f));
+            paint2.setColor(l8c.q1(this.s, -1090519041));
+            paint2.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.33f), l8c.q1(this.s, 536870912));
+            rectF.inset(-cn.M(7.665f), -cn.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
             }
         }
     }
 
-    public final void b() {
-        this.e.clear();
-        this.f.b();
-        this.d.clear();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        l6a l6aVar = this.a;
+        int measuredWidth = ((i3 - i) - l6aVar.getMeasuredWidth()) - cn.M(16.0f);
+        int M = cn.M(72.0f);
+        l6aVar.layout(measuredWidth, M, l6aVar.getMeasuredWidth() + measuredWidth, l6aVar.getMeasuredHeight() + M);
     }
 
-    public final void c() {
-        this.q = new ArrayList();
-        this.r = new HashMap();
-        en7.a0(this.m).a.b(new j6a(this, (byte) 1));
-    }
-
-    public boolean d(TLObject tLObject) {
-        return true;
-    }
-
-    public final boolean e() {
-        if (this.b.size() > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f(ArrayList arrayList, ArrayList arrayList2) {
-        int size;
-        int size2;
-        Object obj;
-        TLRPC.Chat chat;
-        this.k = arrayList;
-        this.l = arrayList2;
-        kp6 kp6Var = this.f;
-        if (kp6Var.m() != 0) {
-            if (arrayList == null) {
-                if (arrayList2 != null) {
-                    size = 0;
-                } else {
-                    return;
-                }
-            } else {
-                size = arrayList.size();
-            }
-            if (arrayList2 == null) {
-                size2 = 0;
-            } else {
-                size2 = arrayList2.size();
-            }
-            int i = size2 + size;
-            for (int i2 = 0; i2 < i; i2++) {
-                if (i2 < size) {
-                    obj = arrayList.get(i2);
-                } else {
-                    obj = arrayList2.get(i2 - size);
-                }
-                if (obj instanceof lo3) {
-                    obj = ((lo3) obj).a;
-                }
-                if (obj instanceof ipa) {
-                    obj = ((ipa) obj).b;
-                }
-                boolean z = obj instanceof TLRPC.User;
-                ArrayList arrayList3 = this.d;
-                ArrayList arrayList4 = this.e;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    TLRPC.User user2 = (TLRPC.User) kp6Var.f(user.id);
-                    if (user2 != null) {
-                        arrayList4.remove(user2);
-                        arrayList3.remove(user2);
-                        kp6Var.l(user2.id);
-                    }
-                    long j = user.id;
-                    kp6 kp6Var2 = this.h;
-                    TLObject tLObject = (TLObject) kp6Var2.f(j);
-                    if (tLObject != null) {
-                        this.g.remove(tLObject);
-                        kp6Var2.l(user.id);
-                    }
-                    long j2 = user.id;
-                    kp6 kp6Var3 = this.i;
-                    Object f = kp6Var3.f(j2);
-                    if (f != null) {
-                        this.j.remove(f);
-                        kp6Var3.l(user.id);
-                    }
-                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) kp6Var.f(-((TLRPC.Chat) obj).id)) != null) {
-                    arrayList4.remove(chat);
-                    arrayList3.remove(chat);
-                    kp6Var.l(-chat.id);
-                }
-            }
-        }
-    }
-
-    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
-        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
-    }
-
-    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m6a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
-    }
-
-    public final void i() {
-        kp6 kp6Var = this.f;
-        if (kp6Var.m() != 0) {
-            kp6 kp6Var2 = this.h;
-            int m = kp6Var2.m();
-            for (int i = 0; i < m; i++) {
-                TLRPC.User user = (TLRPC.User) kp6Var.f(kp6Var2.j(i));
-                if (user != null) {
-                    this.e.remove(user);
-                    this.d.remove(user);
-                    kp6Var.l(user.id);
-                }
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

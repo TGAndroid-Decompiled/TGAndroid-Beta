@@ -1,47 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public enum n74 implements Parcelable {
-    NOT_SUPPORTED_ERR(9),
-    INVALID_STATE_ERR(11),
-    SECURITY_ERR(18),
-    NETWORK_ERR(19),
-    ABORT_ERR(20),
-    TIMEOUT_ERR(23),
-    ENCODING_ERR(27),
-    UNKNOWN_ERR(28),
-    CONSTRAINT_ERR(29),
-    DATA_ERR(30),
-    NOT_ALLOWED_ERR(35),
-    ATTESTATION_NOT_PRIVATE_ERR(36);
-    
-    public static final Parcelable.Creator<n74> CREATOR = new zyf((byte) 7);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class n74 extends AnimatorListenerAdapter {
     public final byte a;
+    public final boolean b;
+    public final p94 c;
 
-    n74(int i) {
-        this.a = i;
+    public n74(p94 p94Var, boolean z, byte b) {
+        this.a = b;
+        this.c = p94Var;
+        this.b = z;
     }
 
-    public static n74 a(int i) {
-        n74[] values;
-        for (n74 n74Var : values()) {
-            if (i == n74Var.a) {
-                return n74Var;
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p94 p94Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    p94Var.y.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    p94Var.H.setVisibility(4);
+                    return;
+                }
+                return;
         }
-        Locale locale = Locale.US;
-        throw new Exception(ho4.n(i, "Error code ", " is not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
     }
 }

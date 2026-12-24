@@ -1,136 +1,125 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.Calendar;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_updateEmojiStatus;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class xn0 implements sz7, ne9, vd {
-    public final int a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class xn0 {
+    public qv3 a;
+    public final boolean b;
+    public final View c;
+    public final eb1 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public float u;
+    public final Paint x;
+    public final h8c y;
+    public boolean l = true;
+    public boolean p = true;
+    public wn0 v = new wn0(this);
+    public final Paint w = new Paint(2);
 
-    public xn0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, cqc cqcVar) {
-        this.a = i;
-        this.c = zArr;
-        this.d = document;
-        this.b = i2;
-        this.e = zArr2;
-        this.f = cqcVar;
+    public xn0(View view, eb1 eb1Var, h8c h8cVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = eb1Var;
+        this.y = h8cVar;
+        paint.setColor(-16777216);
     }
 
-    @Override
-    public final void e(uz7 uz7Var, int i) {
-        ej ejVar = (ej) this.c;
-        do0 do0Var = (do0) this.d;
-        eo0 eo0Var = (eo0) this.e;
-        uz7 uz7Var2 = (uz7) this.f;
-        try {
-            ejVar.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public final void a() {
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
         }
-        if (uz7Var.getTag() != null && uz7Var.getTag().equals("DAY")) {
-            if (uz7Var.getValue() == uz7Var.getMinValue()) {
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(System.currentTimeMillis());
-                int i2 = calendar.get(11);
-                int i3 = (calendar.get(12) / 5) + 1;
-                if (i3 > 11) {
-                    if (i2 == 23) {
-                        uz7Var.setMinValue(uz7Var.getMinValue() + 1);
-                        do0Var.setMinValue(0);
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
+        }
+        this.v.a = true;
+        this.v = new wn0(this);
+        for (int i = 0; i < 2; i++) {
+            eb1 eb1Var = this.d;
+            int measuredHeight = eb1Var.getMeasuredHeight();
+            int measuredWidth = eb1Var.getMeasuredWidth();
+            int M = cn.M(200.0f) + cn.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
+            }
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != eb1Var.getMeasuredWidth()) {
+                qv3 qv3Var = this.a;
+                if (qv3Var != null) {
+                    qv3Var.cleanupQueue();
+                }
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                h8c h8cVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(l8c.u0(l8c.X5, h8cVar));
+                }
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
+                }
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    if (h8cVar instanceof wx1) {
+                        background = ((wx1) h8cVar).m();
                     } else {
-                        do0Var.setMinValue(i2 + 1);
+                        background = l8c.r0();
                     }
-                    eo0Var.setMinValue(0);
-                } else {
-                    do0Var.setMinValue(i2);
-                    eo0Var.setMinValue(i3);
                 }
-            } else if (uz7Var.getValue() == uz7Var.getMaxValue()) {
-                do0Var.setMaxValue(this.a);
-                eo0Var.setMaxValue(Math.min(this.b / 5, 11));
-            } else {
-                do0Var.setMinValue(0);
-                eo0Var.setMinValue(0);
-                do0Var.setMaxValue(23);
-                eo0Var.setMaxValue(11);
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
+                }
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
+                }
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(255);
+                if (i == 1) {
+                    this.g[i].eraseColor(l8c.u0(l8c.X5, h8cVar));
+                }
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }
         }
-        if (uz7Var.getTag() != null && uz7Var.getTag().equals("HOUR") && uz7Var2.getValue() == uz7Var2.getMinValue()) {
-            if (uz7Var.getValue() == uz7Var.getMinValue()) {
-                Calendar calendar2 = Calendar.getInstance();
-                calendar2.setTimeInMillis(System.currentTimeMillis());
-                int i4 = (calendar2.get(12) / 5) + 1;
-                if (i4 > 11) {
-                    eo0Var.setMinValue(0);
-                    return;
-                } else {
-                    eo0Var.setMinValue(i4);
-                    return;
-                }
-            }
-            eo0Var.setMinValue(0);
-            eo0Var.setMaxValue(11);
-        }
-    }
-
-    @Override
-    public final void i(pe9 pe9Var, int i) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
-        int[] iArr = (int[]) this.f;
-        int i2 = this.b + i;
-        int i3 = this.a;
-        ((SparseIntArray) this.c).put(i3, i2);
-        if (((yvc) this.d).getCurrentItem() == i3) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
-        }
-    }
-
-    @Override
-    public final void u(de deVar, int i) {
-        boolean[] zArr = (boolean[]) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        boolean[] zArr2 = (boolean[]) this.e;
-        cqc cqcVar = (cqc) this.f;
-        int i2 = this.a;
-        if (!znc.h(i2).p()) {
-            new lv8(new e(null), 12, false).show();
-            return;
-        }
-        zArr[0] = true;
-        TLMethod_account_updateEmojiStatus tLMethod_account_updateEmojiStatus = new TLMethod_account_updateEmojiStatus();
-        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-        tL_emojiStatus.document_id = document.id;
-        int i3 = this.b;
-        if (i3 > 0) {
-            tL_emojiStatus.flags |= 1;
-            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
-        }
-        tLMethod_account_updateEmojiStatus.emoji_status = tL_emojiStatus;
-        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_updateEmojiStatus, new fi(zArr2, cqcVar, i2, tLMethod_account_updateEmojiStatus, (byte) 8));
-    }
-
-    public xn0(ej ejVar, do0 do0Var, eo0 eo0Var, int i, int i2, uz7 uz7Var) {
-        this.c = ejVar;
-        this.d = do0Var;
-        this.e = eo0Var;
-        this.a = i;
-        this.b = i2;
-        this.f = uz7Var;
-    }
-
-    public xn0(SparseIntArray sparseIntArray, int i, int i2, yvc yvcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.c = sparseIntArray;
-        this.a = i;
-        this.b = i2;
-        this.d = yvcVar;
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.f = iArr;
     }
 }

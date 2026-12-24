@@ -1,36 +1,18 @@
 package defpackage;
+public final class bw3 extends l86 {
+    public final aw3 e;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-public final class bw3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
-
-    public bw3(Handler handler) {
-        this.a = handler;
+    public bw3(aw3 aw3Var) {
+        this.e = aw3Var;
     }
 
     @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
-            }
-        }
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

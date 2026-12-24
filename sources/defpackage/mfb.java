@@ -1,28 +1,30 @@
 package defpackage;
+public final class mfb implements Runnable {
+    public final byte a;
+    public final g55 b;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class mfb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+    public mfb(g55 g55Var, byte b) {
+        this.a = b;
+        this.b = g55Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - bm.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void run() {
+        byte b = this.a;
+        g55 g55Var = this.b;
+        switch (b) {
+            case 0:
+                g55Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 1:
+                g55Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 2:
+                cn.g3(new mfb(g55Var, (byte) 3));
+                return;
+            default:
+                g55Var.a(Boolean.FALSE, null);
+                return;
         }
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
     }
 }

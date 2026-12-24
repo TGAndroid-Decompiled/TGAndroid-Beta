@@ -1,21 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
-public final class fad implements vd, j3c {
-    public final WallpapersListActivity a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class fad extends Drawable {
+    public final int a = -15130842;
 
-    public fad(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void u(de deVar, int i) {
-        this.a.D0();
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class k8e implements m08 {
-    public static final k8e a = new Object();
+public abstract class k8e {
+    public static final a8e a = new Object();
+    public static final a8e b;
 
     static {
-        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+        a8e a8eVar = null;
+        try {
+            a8eVar = (a8e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = a8eVar;
     }
 }

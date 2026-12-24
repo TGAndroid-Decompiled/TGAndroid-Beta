@@ -1,29 +1,15 @@
 package defpackage;
+public final class ny6 implements m15 {
+    public final up4 a;
+    public final Object b;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class ny6 implements Runnable {
-    public final uz6 a;
-    public final long b;
-    public final byte c;
-
-    public ny6(uz6 uz6Var, long j, int i) {
-        this.a = uz6Var;
-        this.b = j;
-        this.c = i;
+    public ny6(up4 up4Var, Object obj) {
+        this.a = up4Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        uz6 uz6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = uz6Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+    public final Object apply(Object obj) {
+        return ((m15) this.a.b).apply(obj);
     }
 }

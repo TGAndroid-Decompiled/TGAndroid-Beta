@@ -1,55 +1,28 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class ogd extends rgd {
-    public final WindowInsets.Builder c;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ogd implements Runnable {
+    public final byte a;
+    public final pgd b;
 
-    public ogd(bhd bhdVar) {
-        super(bhdVar);
-        WindowInsets.Builder h;
-        WindowInsets g = bhdVar.g();
-        if (g != null) {
-            h = bw1.i(g);
-        } else {
-            h = bw1.h();
+    public ogd(pgd pgdVar, byte b) {
+        this.a = b;
+        this.b = pgdVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pgd pgdVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pgdVar.getResourceProvider(), pgdVar.getParentActivity());
+                alertDialog$Builder.a.X = xo6.M0(2131742564, null);
+                y50.v(null, 2131747393, alertDialog$Builder, null);
+                return;
+            default:
+                pgdVar.k0();
+                return;
         }
-        this.c = h;
-    }
-
-    @Override
-    public bhd b() {
-        a();
-        bhd h = bhd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override
-    public void e(hx5 hx5Var) {
-        this.c.setMandatorySystemGestureInsets(hx5Var.d());
-    }
-
-    @Override
-    public void f(hx5 hx5Var) {
-        this.c.setStableInsets(hx5Var.d());
-    }
-
-    @Override
-    public void g(hx5 hx5Var) {
-        this.c.setSystemGestureInsets(hx5Var.d());
-    }
-
-    @Override
-    public void h(hx5 hx5Var) {
-        this.c.setSystemWindowInsets(hx5Var.d());
-    }
-
-    @Override
-    public void i(hx5 hx5Var) {
-        this.c.setTappableElementInsets(hx5Var.d());
-    }
-
-    public ogd() {
-        this.c = bw1.h();
     }
 }

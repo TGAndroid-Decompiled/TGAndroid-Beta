@@ -1,101 +1,116 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class rb2 extends ai9 {
-    public final sb2 c;
+public final class rb2 extends o42 {
+    public final ca4 M;
+    public final uo9 N;
+    public final byte O;
+    public final lt P;
+    public int Q;
 
-    public rb2(sb2 sb2Var) {
-        this.c = sb2Var;
-    }
-
-    @Override
-    public final boolean D(cj9 cj9Var) {
-        if (cj9Var.f == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.i3.O.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i <= this.c.i3.O.size()) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(cj9 cj9Var, int i) {
-        int i2;
-        int i3;
-        sb2 sb2Var = this.c;
-        tb2 tb2Var = sb2Var.i3;
-        int i4 = cj9Var.f;
-        View view = cj9Var.a;
-        if (i4 != 0) {
-            boolean z = true;
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    wxb wxbVar = (wxb) view;
-                    if (tb2Var.r0) {
-                        i3 = 2131752402;
-                    } else {
-                        i3 = 2131743120;
-                    }
-                    wxbVar.setText(wi6.M0(i3, null));
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_username tL_username = (TLRPC.TL_username) tb2Var.O.get(i - 1);
-            bg1 bg1Var = (bg1) view;
-            if (bg1Var.J) {
-                tb2Var.P = null;
-            }
-            bg1Var.F = !tb2Var.r0;
-            if (i >= tb2Var.O.size()) {
-                z = false;
-            }
-            bg1Var.a(tL_username, z, false, 0L);
-            if (tL_username != null && tL_username.editable) {
-                tb2Var.P = bg1Var;
-                return;
-            }
-            return;
-        }
-        jm5 jm5Var = (jm5) view;
-        r1c.h(p0c.X5, sb2Var.o2, jm5Var);
-        if (tb2Var.r0) {
-            i2 = 2131752403;
+    public rb2(int i, a52 a52Var, h8c h8cVar, Context context) {
+        super(a52Var, h8cVar, context);
+        this.O = i;
+        ca4 ca4Var = new ca4(context, h8cVar);
+        this.M = ca4Var;
+        ca4Var.setText(xo6.M0(2131747746, null));
+        ca4Var.setOnTouchListener(null);
+        ca4Var.setTextSize(16);
+        addView(ca4Var, mgf.c(-2.0f, -1));
+        ca4Var.a(2131624106, 150, 150);
+        TLRPC.Chat g0 = this.d.g0();
+        if (i == 1) {
+            ca4Var.setText(hh2.L(7, g0));
+        } else if (i == 3) {
+            ca4Var.setText(hh2.L(18, g0));
+        } else if (i == 4) {
+            ca4Var.setText(hh2.L(19, g0));
         } else {
-            i2 = 2131743121;
+            ca4Var.setText(hh2.L(22, g0));
         }
-        jm5Var.setText(wi6.M0(i2, null));
+        ca4Var.c();
+        uo9 uo9Var = new uo9(context, h8cVar);
+        this.N = uo9Var;
+        uo9Var.setSectionsType(2);
+        uo9Var.setVerticalScrollBarEnabled(false);
+        uo9Var.setLayoutManager(new di6());
+        uo9Var.setClipToPadding(false);
+        lt ltVar = new lt(this, (byte) 4);
+        this.P = ltVar;
+        uo9Var.setAdapter(ltVar);
+        uo9Var.setPadding(0, 0, 0, cn.M(48.0f));
+        uo9Var.setOnScrollListener(new x(this, (byte) 25));
+        addView(uo9Var, mgf.c(-1.0f, -1));
+        a(uo9Var);
     }
 
     @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        sb2 sb2Var = this.c;
-        k0c k0cVar = sb2Var.o2;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return new cj9(new wxb(12, k0cVar, sb2Var.getContext()));
-            }
-            return new cj9(new xf1(this, sb2Var.getContext(), k0cVar));
+    public final void M(int i, int i2) {
+        int i3;
+        a52 a52Var = this.d;
+        int i4 = 0;
+        int max = Math.max(0, i2 - a52Var.N0());
+        if (this.Q != max) {
+            this.Q = max;
+            this.P.f();
         }
-        return new cj9(new jm5(sb2Var.getContext(), k0cVar));
+        if (a52Var.l()) {
+            i3 = (int) (i2 / 3.5f);
+        } else {
+            i3 = (i2 / 5) << 1;
+        }
+        int M = i3 - cn.M(52.0f);
+        if (M >= 0) {
+            i4 = M;
+        }
+        uo9 uo9Var = this.N;
+        if (uo9Var.getPaddingTop() != i4) {
+            uo9Var.setPadding(cn.M(6.0f), i4, cn.M(6.0f), cn.M(48.0f));
+        }
+    }
+
+    @Override
+    public int getCurrentItemTop() {
+        uo9 uo9Var = this.N;
+        if (uo9Var.getChildCount() <= 0) {
+            return Integer.MAX_VALUE;
+        }
+        int i = 0;
+        View childAt = uo9Var.getChildAt(0);
+        eo9 eo9Var = (eo9) uo9Var.J(childAt);
+        int top = childAt.getTop() - cn.M(8.0f);
+        if (top > 0 && eo9Var != null && eo9Var.b() == 0) {
+            i = top;
+        }
+        if (top < 0 || eo9Var == null || eo9Var.b() != 0) {
+            top = i;
+        }
+        ca4 ca4Var = this.M;
+        ca4Var.setTranslationY(((((getMeasuredHeight() - top) - cn.M(50.0f)) - ca4Var.getMeasuredHeight()) / 2) + top);
+        return cn.M(12.0f) + top;
+    }
+
+    @Override
+    public int getFirstOffset() {
+        return cn.M(4.0f) + getListTopPadding();
+    }
+
+    @Override
+    public int getListTopPadding() {
+        return this.N.getPaddingTop();
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.M);
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
     }
 }

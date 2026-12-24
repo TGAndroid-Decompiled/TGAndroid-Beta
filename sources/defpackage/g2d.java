@@ -1,8 +1,6 @@
 package defpackage;
+public interface g2d {
+    void M(boolean z, float[] fArr);
 
-import android.media.VolumeProvider;
-public abstract class g2d {
-    public static void a(VolumeProvider volumeProvider, int i) {
-        volumeProvider.setCurrentVolume(i);
-    }
+    boolean u();
 }

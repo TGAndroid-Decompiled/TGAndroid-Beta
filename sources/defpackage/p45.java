@@ -1,72 +1,79 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Iterator;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.PhotoViewer;
 public final class p45 {
-    public final x45 a;
+    public static final int x;
+    public static final int y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final c1 f;
+    public final o45 g;
+    public n45 h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public MotionEvent n;
+    public MotionEvent o;
+    public MotionEvent p;
+    public boolean q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public boolean v;
+    public VelocityTracker w;
 
-    public p45(x45 x45Var) {
-        this.a = x45Var;
+    static {
+        ViewConfiguration.getLongPressTimeout();
+        x = ViewConfiguration.getTapTimeout();
+        y = ViewConfiguration.getDoubleTapTimeout();
     }
 
-    public final void a() {
+    public p45(Context context, o45 o45Var) {
+        int scaledTouchSlop;
         int i;
-        x45 x45Var = this.a;
-        ArrayList arrayList = x45Var.c;
-        ArrayList arrayList2 = x45Var.G;
-        long j = x45Var.v;
-        long j2 = x45.I;
-        if (j != j2) {
-            x45Var.v = j2;
-            x45Var.f = true;
-            i = 32;
+        int i2;
+        this.f = new c1(this, (byte) 4);
+        this.g = o45Var;
+        if (o45Var instanceof n45) {
+            this.h = (n45) o45Var;
+        }
+        this.v = true;
+        if (context == null) {
+            i = ViewConfiguration.getTouchSlop();
+            this.d = ViewConfiguration.getMinimumFlingVelocity();
+            this.e = ViewConfiguration.getMaximumFlingVelocity();
+            i2 = 100;
+            scaledTouchSlop = i;
         } else {
-            i = 0;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
+            i = scaledTouchSlop2;
+            i2 = scaledDoubleTapSlop;
         }
-        long j3 = p0c.wm + r1c.b;
-        if (x45Var.u != j3) {
-            x45Var.u = j3;
-            i |= 16;
-        }
-        Iterator it = x45Var.n.iterator();
-        while (it.hasNext()) {
-            if (((bi9) it.next()).f0()) {
-                x45Var.i++;
-            }
-        }
-        if (i == 0) {
-            return;
-        }
-        if (q7e.a(i, 16)) {
-            int size = arrayList2.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                v45 v45Var = (v45) arrayList2.get(i2);
-                v45Var.a.a(v45Var.b.i());
-            }
-        }
-        int size2 = arrayList.size();
-        for (int i3 = 0; i3 < size2; i3++) {
-            w45 w45Var = (w45) arrayList.get(i3);
-            if (q7e.a(i, 32)) {
-                n45 n45Var = w45Var.b;
-                o55 o55Var = x45.H;
-                if (!Objects.equals(n45Var.b, o55Var)) {
-                    n45Var.b = o55Var;
-                    n45Var.g(o55Var);
-                }
-            }
-            if (q7e.a(i, 16)) {
-                w45Var.b.updateColors();
-            }
-            w45Var.b.invalidateSelf();
-            w45Var.a.invalidate();
-            w45Var.h = true;
-        }
-        x45Var.w |= i;
+        this.a = i * i;
+        this.b = scaledTouchSlop * scaledTouchSlop;
+        this.c = i2 * i2;
     }
 
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p45.b():void");
+    public final boolean a(android.view.MotionEvent r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p45.a(android.view.MotionEvent):boolean");
+    }
+
+    public p45(Context context, PhotoViewer photoViewer) {
+        this(context, (o45) photoViewer);
     }
 }

@@ -1,180 +1,289 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Timer;
-public abstract class f6a extends ai9 {
-    public boolean E;
-    public int F;
-    public int G;
-    public ArrayList H;
-    public ArrayList I;
-    public String J;
-    public int K;
-    public Context c;
-    public ArrayList d;
-    public ArrayList e;
-    public m6a f;
-    public kp6 h;
-    public Timer n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public long y;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class f6a implements iv8 {
+    public final lv8 a = zh3.c().h(this);
+    public mv8 b;
+    public p6a c;
 
     @Override
-    public final boolean D(cj9 cj9Var) {
-        int i = cj9Var.f;
-        if (i != 0 && i != 2 && i != 3) {
+    public final boolean A0() {
+        TLRPC.Document I0;
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null && (I0 = fi7Var.I0()) != null && fi7Var.V1(m7a.a(I0.id)) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean B() {
+        return false;
+    }
+
+    @Override
+    public final boolean C0() {
+        return false;
+    }
+
+    @Override
+    public final void E(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override
+    public final boolean E0() {
+        return false;
+    }
+
+    @Override
+    public final View H(LaunchActivity launchActivity) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        n7a n7aVar;
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null && fi7Var.s4() && fi7Var.I0() != null) {
+            n7aVar = fi7Var.V1(m7a.a(fi7Var.I0().id));
+        } else {
+            n7aVar = null;
+        }
+        if (n7aVar != null && MediaController.x().A(fi7Var) <= n7aVar.e + 100) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View Q() {
+        return null;
+    }
+
+    @Override
+    public final boolean R() {
+        return false;
+    }
+
+    @Override
+    public final int T() {
+        return 1;
+    }
+
+    @Override
+    public final int Y() {
+        return 1;
+    }
+
+    @Override
+    public final void a() {
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null) {
+            MediaController.x().P(fi7Var, true);
+        }
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    public final void b() {
+        this.a.b();
+    }
+
+    @Override
+    public final boolean b0() {
+        return false;
+    }
+
+    @Override
+    public final void c(long j) {
+        fi7 fi7Var = MediaController.x().y0;
+        long duration = getDuration();
+        if (fi7Var != null && duration > 0) {
+            MediaController.x().f0(fi7Var, ((float) j) / ((float) duration));
+        }
+    }
+
+    @Override
+    public final ex8 c0() {
+        return null;
+    }
+
+    @Override
+    public final boolean d0() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        if (MediaController.x().y0 != null && !MediaController.x().G()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final long getDuration() {
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null) {
+            return (long) (fi7Var.P0() * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final void h0() {
+        this.b = null;
+        MediaController x = MediaController.x();
+        boolean z = this.a.f;
+        if (x.L0 == this) {
+            x.L0 = null;
+            m2d m2dVar = x.I0;
+            if (m2dVar != null) {
+                m2dVar.z0(null);
+            }
+            if (z) {
+                x.l(true, true, false, false);
+            }
+        }
+    }
+
+    @Override
+    public final void i() {
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null) {
+            MediaController.x().Q(fi7Var);
+        }
+    }
+
+    @Override
+    public final long k() {
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null) {
+            return (long) (fi7Var.P0() * fi7Var.b0 * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int p() {
+        return 0;
+    }
+
+    @Override
+    public final int p0() {
+        return 1;
+    }
+
+    @Override
+    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override
+    public final boolean s() {
+        TLRPC.Message message;
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var == null) {
             return false;
+        }
+        if (!fi7Var.r4() && ((message = fi7Var.k) == null || !message.noforwards)) {
+            long E0 = fi7.E0(message);
+            if (!km3.B(E0) && !pq7.v1(fi7Var.K1).H2(E0)) {
+                return false;
+            }
         }
         return true;
     }
 
-    public final Object E(int i) {
-        int size = this.d.size();
-        int size2 = this.I.size();
-        m6a m6aVar = this.f;
-        int size3 = m6aVar.e.size();
-        ArrayList arrayList = m6aVar.j;
-        int size4 = arrayList.size();
-        if (i >= 0 && i < size) {
-            return this.d.get(i);
-        }
-        int i2 = i - size;
-        if (size2 > 0) {
-            if (i2 != 0) {
-                if (i2 > 0 && i2 <= size2) {
-                    return this.I.get(i2 - 1);
-                }
-                i2 -= size2 + 1;
-            } else {
-                return null;
-            }
-        }
-        if (i2 >= 0 && i2 < size4) {
-            return arrayList.get(i2);
-        }
-        int i3 = i2 - size4;
-        if (i3 > 0 && i3 <= size3) {
-            return m6aVar.e.get(i3 - 1);
-        }
-        return null;
-    }
-
-    public abstract void F();
-
-    public final void G(String str) {
-        try {
-            Timer timer = this.n;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-        this.d.clear();
-        this.I.clear();
-        this.e.clear();
-        if (this.r) {
-            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
-        }
-        f();
-        if (!TextUtils.isEmpty(str)) {
-            Timer timer2 = new Timer();
-            this.n = timer2;
-            timer2.schedule(new w03(this, str, (byte) 3), 200L, 300L);
-        }
-    }
-
     @Override
-    public final int b() {
-        m6a m6aVar = this.f;
-        this.K = -1;
-        int size = this.d.size();
-        if (!this.I.isEmpty()) {
-            this.K = size;
-            size += this.I.size() + 1;
-        }
-        int size2 = m6aVar.e.size();
-        if (size2 != 0) {
-            size += size2 + 1;
-        }
-        int size3 = m6aVar.j.size();
-        if (size3 != 0) {
-            return size + size3;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        Object E = E(i);
-        if (E == null) {
-            return 1;
-        }
-        if (E instanceof String) {
-            if ("section".equals((String) E)) {
-                return 1;
-            }
-            return 2;
-        } else if (E instanceof vx2) {
-            return 3;
+    public final p6a s0() {
+        n7a n7aVar;
+        fi7 fi7Var = MediaController.x().y0;
+        if (fi7Var != null && fi7Var.s4() && fi7Var.I0() != null) {
+            n7aVar = fi7Var.V1(m7a.a(fi7Var.I0().id));
         } else {
-            return 0;
+            n7aVar = null;
         }
+        if (n7aVar == null) {
+            return null;
+        }
+        p6a p6aVar = this.c;
+        if (p6aVar == null) {
+            p6aVar = new p6a();
+            this.c = p6aVar;
+        }
+        p6aVar.f(n7aVar, Math.max(0L, MediaController.x().A(fi7Var)));
+        return this.c;
     }
 
     @Override
-    public final void t(defpackage.cj9 r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f6a.t(cj9, int):void");
+    public final float t0() {
+        return 0.0f;
     }
 
     @Override
-    public final cj9 x(ViewGroup viewGroup, int i) {
-        d69 d69Var;
-        View view;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            view = new gxb(16, context, false);
-                        } else {
-                            po4 po4Var = new po4(context, null);
-                            po4Var.setIsSingleCell(true);
-                            po4Var.setViewType(29);
-                            r1c.h(p0c.X5, null, po4Var);
-                            d69Var = po4Var;
-                        }
-                    } else {
-                        view = new i82(context, (byte) 23);
-                        view.setId(9);
-                        view.setTag(-33024);
-                    }
-                    return new cj9(view);
-                }
-                d69 d69Var2 = new d69(context, null);
-                d69Var2.N0 = true;
-                d69Var2.F0 = true;
-                d69Var = d69Var2;
-            } else {
-                ec5 ec5Var = new ec5(26, null, context);
-                ec5Var.setNoBackground(true);
-                d69Var = ec5Var;
-            }
-        } else {
-            d69 d69Var3 = new d69(context, null);
-            d69Var3.N0 = true;
-            d69Var3.F0 = true;
-            d69Var = d69Var3;
-        }
-        view = d69Var;
-        return new cj9(view);
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final boolean z(boolean z, float f, lha lhaVar) {
+        return false;
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void n0() {
+    }
+
+    @Override
+    public final void F0(int i) {
+    }
+
+    @Override
+    public final void I(View view) {
+    }
+
+    @Override
+    public final void O(View view) {
+    }
+
+    @Override
+    public final void S(mv8 mv8Var) {
+    }
+
+    @Override
+    public final void Z(float f) {
+    }
+
+    @Override
+    public final void j0(View view) {
+    }
+
+    @Override
+    public final void l(View view) {
+    }
+
+    @Override
+    public final void u0(int i, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void z0(Canvas canvas, int i, int i2) {
     }
 }

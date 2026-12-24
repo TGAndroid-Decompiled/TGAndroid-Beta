@@ -1,38 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class gxe {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.Z()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList h = iq3.h(context);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
+import java.util.Arrays;
+import java.util.Set;
+public abstract class gxe extends esd implements Set, j$.util.Set {
+    public static final int r = 0;
+    public transient kwe n;
+
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        } else if (max < 1073741824) {
+            return 1073741824;
+        } else {
+            wo6.j("collection too large");
+            return 0;
+        }
+    }
+
+    public static gxe z(int i, Object... objArr) {
+        if (i != 0) {
+            if (i != 1) {
+                int y = y(i);
+                Object[] objArr2 = new Object[y];
+                int i2 = y - 1;
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < i; i5++) {
+                    Object obj = objArr[i5];
+                    if (obj != null) {
+                        int hashCode = obj.hashCode();
+                        int a = fvf.a(hashCode);
+                        while (true) {
+                            int i6 = a & i2;
+                            Object obj2 = objArr2[i6];
+                            if (obj2 == null) {
+                                objArr[i4] = obj;
+                                objArr2[i6] = obj;
+                                i3 += hashCode;
+                                i4++;
+                                break;
+                            } else if (!obj2.equals(obj)) {
+                                a++;
+                            }
+                        }
+                    } else {
+                        uod.j(dg9.m(i5, "at index "));
+                        return null;
+                    }
                 }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.j0((String) obj2) != null) {
-                    return true;
+                Arrays.fill(objArr, i4, i, (Object) null);
+                if (i4 == 1) {
+                    Object obj3 = objArr[0];
+                    obj3.getClass();
+                    return new g0f(obj3);
                 }
+                if (y(i4) < y / 2) {
+                    return z(i4, objArr);
+                }
+                int length = objArr.length;
+                if (i4 < (length >> 1) + (length >> 2)) {
+                    objArr = Arrays.copyOf(objArr, i4);
+                }
+                return new uze(i3, i2, i4, objArr, objArr2);
+            }
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new g0f(obj4);
+        }
+        return uze.J;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof gxe) && (this instanceof uze) && (((gxe) obj) instanceof uze) && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
         return false;
+    }
+
+    @Override
+    public int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

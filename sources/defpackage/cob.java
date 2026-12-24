@@ -1,32 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cob extends AnimatorListenerAdapter {
-    public final byte a;
-    public final eob b;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class cob extends FrameLayout implements e8c {
+    public h8c a;
+    public ShapeDrawable b;
+    public View c;
 
-    public cob(eob eobVar, byte b) {
-        this.a = b;
-        this.b = eobVar;
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                l8c.B1(l8c.q1(0.12f, l8c.u0(l8c.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            tk4.g(e, true);
+        }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        eob eobVar = this.b;
-        switch (b) {
-            case 0:
-                qob qobVar = eobVar.j0;
-                qobVar.Y = 0.0f;
-                qobVar.V();
-                return;
-            default:
-                qob qobVar2 = eobVar.j0;
-                qobVar2.X = 0.0f;
-                qobVar2.a0 = 0.0f;
-                qobVar2.V();
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

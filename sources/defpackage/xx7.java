@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class xx7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
-    }
+import java.nio.ByteBuffer;
+public interface xx7 extends AutoCloseable {
+    void g(ot7 ot7Var);
+
+    void h(int i, ByteBuffer byteBuffer, x31 x31Var);
+
+    int k(ix4 ix4Var);
 }
